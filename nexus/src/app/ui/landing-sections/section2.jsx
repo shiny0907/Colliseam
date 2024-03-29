@@ -1,8 +1,7 @@
-
 import { roboto, inter } from "@/app/ui/fonts";
 import Image from "next/image"
 import Community from "../../../../public/assets-image/icons8-user-groups.gif"
-import FadeInWhenVisible from "@/app/ui/components/FadeIn"
+import FadeInWhenVisible from "@/app/ui/animations/FadeIn"
 
 import Link from "next/link"
 

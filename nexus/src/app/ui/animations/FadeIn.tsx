@@ -1,11 +1,12 @@
+'use client'
 import React from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
-const FadeInWhenVisible = ({children}) => {
+const FadeInWhenVisible = ({children, delay}: {children: React.ReactNode, delay: number}) => {
   const { ref, inView } = useInView({
     triggerOnce: true, // Only trigger once
-    threshold: 0.5 // When 50% of the element is in viewport
+    threshold: ( ({delay}.toString() === '') ? 0.5 : delay ) // When 50% of the element is in viewport
   });
 
   const fadeInVariants = {
