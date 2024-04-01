@@ -14,17 +14,17 @@ export default function SecondarySection() {
 
 
     return ( 
-        <section className={`${inter.className} flex flex-col h-svh`}>
+        <section className={`${inter.className} flex flex-col h-full`}>
           <div className="flex flex-col">
               <FadeInWhenVisible>
-                <div className="flex justify-center pb-8 text-4xl">
+                <div className="flex justify-center pb-8 text-center text-4xl">
                       <h1 className="font-bold text-transparent bg-clip-text bg-gradient-to-b from-gray-600 to-black">What is Nexus?</h1>
                 </div>
               </FadeInWhenVisible>
 
             </div>
 
-            <div className="grid grid-cols-3 justify-items gap-4 px-8">
+            <div className="grid grid-rows-3 md:grid-cols-3 justify-items gap-4 px-8">
               
               
               <FadeInWhenVisible>
@@ -59,12 +59,10 @@ export default function SecondarySection() {
                   </div>
                   <h1 className="text-xl font-semibold">Finding Gigs and Jobs</h1>
                   <p className="text-lg text-neutral-400">
-                    The market has never been so demanding for your work! With our job finding algorithm, say goodbye to boredom and joblessness.
+                    The market has never been so demanding for your work! Leave the job finding process to us.
                   </p>
                 </div>
               </FadeInWhenVisible>
-
-
             </div>
           
         </section>
