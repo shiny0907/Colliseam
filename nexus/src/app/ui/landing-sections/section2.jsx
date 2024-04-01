@@ -2,6 +2,7 @@ import { roboto, inter } from "@/app/ui/fonts";
 import Image from "next/image"
 import Community from "../../../../public/assets-image/icons8-user-groups.gif"
 import FadeInWhenVisible from "@/app/ui/animations/FadeIn"
+import Sect2 from "@/app/ui/components/Sect2card"
 
 import Link from "next/link"
 
@@ -28,7 +29,11 @@ export default function SecondarySection() {
               
               
               <FadeInWhenVisible>
-                <div className={`rounded-lg p-4 drop-shadow-sm border border-gray`} >
+                <Sect2 title="Courses" 
+                description="Homemade courses, catered to your needs. Providing endless opportunities for growth and 'aha' moments." 
+                image={Community} 
+                alt="gif"/>
+                {/* <div className={`rounded-lg p-4 drop-shadow-sm border border-gray`} >
                   <div className="flex justify-center pb-4">
                     <Image src={Community} width={'60'} height={'60'} alt="gif" unoptimized/>
                   </div>
@@ -36,20 +41,15 @@ export default function SecondarySection() {
                   <p className="text-lg text-neutral-400">
                     Homemade courses, catered to your needs. Providing endless opportunities for growth and 'aha' moments.
                   </p>
-                </div>
+                </div> */}
               </FadeInWhenVisible>
 
               <FadeInWhenVisible>
-                <div className={`rounded-lg p-4 drop-shadow-sm border border-gray`}>
-                  <div className="flex justify-center pb-4">
-                    <Image src={Community} width={'60'} height={'60'} alt="gif" unoptimized/>
-                  </div>
-                  <h1 className="text-xl font-semibold">Communities</h1>
-                  <p className="text-lg text-neutral-400">
-                    Various amount of groups for you to join. Want to create one yourself? Go ahead!
-                    The possibilities are endless.
-                  </p>
-                </div>
+                <Sect2 title="Communities" 
+                  description="Various amount of groups for you to join. Want to create one yourself? Go ahead!
+                    The possibilities are endless."
+                  image={Community}
+                    />
               </FadeInWhenVisible>
 
               <FadeInWhenVisible>
