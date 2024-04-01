@@ -1,4 +1,4 @@
-
+import Link from "next/link"
 
 export default function Navlinks() {
     <div className="flex-1">
