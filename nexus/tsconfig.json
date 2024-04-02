@@ -21,6 +21,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/dashboard/(overview)/page.jsx", "src/app/ui/landing-sections/section2.jsx", "src/app/ui/animations/FadeIn.tsx", "src/app/learn/(overview)/page.jsx", "src/app/accounts/signup/form.tsx", "src/app/accounts/signup/form.tsx", "src/app/accounts/settings/components/ChngPRFL.jsx", "src/app/accounts/get-started/page.jsx", "src/app/accounts/userData.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/dashboard/(overview)/page.jsx", "src/app/ui/landing-sections/section2.jsx", "src/app/ui/animations/FadeIn.tsx", "src/app/learn/(overview)/page.jsx", "src/app/accounts/signup/form.tsx", "src/app/accounts/signup/form.tsx", "src/app/accounts/settings/components/ChngPRFL.jsx", "src/app/accounts/get-started/page.jsx", "src/app/accounts/userData.js", "src/app/accounts/login/form.tsx"],
   "exclude": ["node_modules"]
 }
