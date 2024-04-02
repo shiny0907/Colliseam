@@ -11,26 +11,46 @@ import { handleSave } from "@/global/functionality/storing";
 
 export default function Form(){
     const router = useRouter()
+    // const [username, setUsername] = useState("Loading");
+
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
+        handleSave(formData.get('email') as string, formData.get('password') as string);
         const response = await signIn('credentials', {
           email: formData.get('email'),
           password: formData.get('password'),
           redirect: false,
         });
-        
-        
-        // console.log({ response })
-        // console.log("testt")
-
-        if(!response?.error){
-            router.push("/profile");
+      
+        const username = async () => {
+          try {
+            const email = encodeURIComponent(formData.get('email') as string);
+            const response = await fetch(`/api/userdata?email=${email}`);
+            const data = await response.json();
+            console.log(data);
+            return data.result.rows[0].username;
+          } catch (error) {
+            console.error('There was a problem with the fetch operation:', error);
+            throw error; // Rethrow the error for proper handling
+          }
+        };
+      
+        try {
+          const getusername = await username();
+      
+          if (!response?.error) {
+            router.push(`/profile/${getusername}`);
             router.refresh();
-        }else{
-            alert(response.error)
+          } else {
+            alert(response.error);
+          }
+        } catch (error) {
+          console.error('An error occurred while retrieving username:', error);
+          // Handle the error appropriately
         }
-    }
+      };
+      
 
 
     return(

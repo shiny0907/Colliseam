@@ -1,14 +1,14 @@
 import Image from "next/image"
 
-export default function Sect2({title, description, image, alt, className, w, h}: {w: String, h: String, title: String, description: String, image: string, alt: string, className: String}){
+export default function Sect2({title, description, image, alt, className, w, h, imgW, imgH}: {imgW: string, imgH: string , w: string, h: string, title: string, description: string, image: string, alt: string, className: string}){
     return(
         <div className={`${className} 
-        ${w.toString() == null ? 'w-3/3' : w}
-        ${h.toString() == null ? 'h-7/8' : h}
+        ${w === '' ? 'w-3/3' : `w-` + w }
+        ${h === '' ? 'h-7/8' : `h-` + h }
         
         text-wrap rounded-lg p-4 drop-shadow-sm border border-gray`} >
             <div className="flex justify-center pb-4">
-                <Image src={image as string} width={'60'} height={'60'} alt={alt} unoptimized/>
+                <Image src={image as string} width={imgW === '' ? 60 : parseInt(imgW)}  height={imgH === '' ? 60 : parseInt(imgH)} alt={alt} unoptimized/>
             </div>
             <h1 className="text-xl font-semibold">{title}</h1>
             <p className="text-lg text-neutral-400">

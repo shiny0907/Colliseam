@@ -2,11 +2,10 @@
 import { useState, useEffect } from "react";
 import Socials from "@/app/profile/ui/socials"
 // import ProfilePic from "@/app/profile/ui/profile-pic";
-import { useSession } from "next-auth/react"
-
 
 export default function Profile() {
   // const { data: session, status } = useSession()
+
   const [username, setUsername] = useState("Loading");
   
   useEffect(() => {
@@ -23,6 +22,7 @@ export default function Profile() {
       // Handle error appropriately (e.g., show a message to the user)
     });
   }, []);
+  
 
 
   return (

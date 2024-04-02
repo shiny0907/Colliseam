@@ -2,3 +2,16 @@
     background: radial-gradient(circle at 50% 50%, rgba(140, 173, 255, 0.416) 0%, rgb(255, 255, 255) 40%);
     background-position: fixed;
 }
+
+.infRotate{
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

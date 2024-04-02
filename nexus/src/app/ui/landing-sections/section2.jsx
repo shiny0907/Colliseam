@@ -2,7 +2,9 @@ import { roboto, inter } from "@/app/ui/fonts";
 import Image from "next/image"
 import Community from "../../../../public/assets-image/icons8-user-groups.gif"
 import FadeInWhenVisible from "@/app/ui/animations/FadeIn"
-import Sect2 from "@/app/ui/components/Sect2card"
+import Sect2Card from "@/app/ui/components/Sect2card"
+
+
 
 import Link from "next/link"
 
@@ -29,39 +31,28 @@ export default function SecondarySection() {
               
               
               <FadeInWhenVisible>
-                <Sect2 title="Courses" 
+                <Sect2Card title="Courses" 
                 description="Homemade courses, catered to your needs. Providing endless opportunities for growth and 'aha' moments." 
                 image={Community} 
-                alt="gif"/>
-                {/* <div className={`rounded-lg p-4 drop-shadow-sm border border-gray`} >
-                  <div className="flex justify-center pb-4">
-                    <Image src={Community} width={'60'} height={'60'} alt="gif" unoptimized/>
-                  </div>
-                  <h1 className="text-xl font-semibold">Courses</h1>
-                  <p className="text-lg text-neutral-400">
-                    Homemade courses, catered to your needs. Providing endless opportunities for growth and 'aha' moments.
-                  </p>
-                </div> */}
+                alt="gif" w="2/3" h="6/8"
+                />
               </FadeInWhenVisible>
 
               <FadeInWhenVisible>
-                <Sect2 title="Communities" 
-                  description="Various amount of groups for you to join. Want to create one yourself? Go ahead!
-                    The possibilities are endless."
+                <Sect2Card title="Communities" 
+                  description="Various amount of groups for you to join. Want to create one yourself? Go ahead! The possibilities are endless."
                   image={Community}
-                    />
+                  alt="gif" w="2/3" h="6/8"
+                  />
               </FadeInWhenVisible>
 
               <FadeInWhenVisible>
-                <div className={`rounded-lg p-4 drop-shadow-sm border border-gray`}>
-                  <div className="flex justify-center pb-4">
-                    <Image src={Community} width={'60'} height={'60'} alt="gif" unoptimized/>
-                  </div>
-                  <h1 className="text-xl font-semibold">Finding Gigs and Jobs</h1>
-                  <p className="text-lg text-neutral-400">
-                    The market has never been so demanding for your work! Leave the job finding process to us.
-                  </p>
-                </div>
+                <Sect2Card 
+                title="Finding Gigs and Jobs" 
+                description="The market has never been so demanding for your work! Leave the job finding process to us."
+                image={Community}
+                alt="gif" w="2/3" h="6/8"
+                />
               </FadeInWhenVisible>
             </div>
           
