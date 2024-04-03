@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react"
 import { handleSave } from "@/global/functionality/storing";
+import { handleSpecificLoad } from "@/global/functionality/storing";
 import ExpandingTextInput from "@/app/accounts/get-started/components/ExpandingTextInput"
 import FadeIn from "@/app/ui/animations/FadeIn"
 
@@ -15,14 +16,15 @@ export default function Form(){
 
     const [profileData, setProfileData] = useState({
         email: '',
-        profpic: '',
+        profpic: 'https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg',
         aboutme: '',
         interests: '',
         achievements: '',
         coursestaking: '',
         coursestaken: '',
         g_created: '',
-        g_in: ''
+        g_in: '',
+        username: ''
     });
     let userInfo = {
         email: "",
@@ -40,7 +42,7 @@ export default function Form(){
             
                     // Access the email object within the userData object
                     const emailObject = userData.email;
-                    const usernameObject = userData.username;
+                    // const usernameObject = userData.username;
             
                     // Check if the email object exists
                     if (emailObject) {
@@ -48,23 +50,12 @@ export default function Form(){
                         userInfo.email = emailObject.email;
                         console.log(userInfo.email)
                         setProfileData({email: userInfo.email})
-                        profileData.email = userInfo.email;
+                        // profileData.email = userInfo.email;
                         console.log("Profile Data ", profileData)
                         // Access the email property within the emailObject
-                        // Access the username property within the usernameObject
-                        // console.log("Username:", usernameObject.username);
                         // This will log the email value, e.g., "john@example.com"
                     } else {
                         console.log("Email object not found in userData.");
-                    }
-
-                    if (usernameObject) {
-                        console.log("Username:", usernameObject.userName);
-                        userInfo.username = usernameObject.userName;
-                        console.log(userInfo.username)
-                        // Access the username property within the usernameObject
-                        // console.log("Username:", usernameObject.username);
-                        // This will log the userName value, e.g., "
                     }
                 } catch (error) {
                     console.error("Error parsing userData:", error);
@@ -73,12 +64,13 @@ export default function Form(){
                 console.log("userData not found in localStorage.");
             }
         }
+        
       }, []);
 
     const handleFormData = (e) => {
         setProfileData({
             ...profileData,
-            [e.target.name]: target.value
+            [e.target.name]: e.target.value
         });
     };
 
@@ -111,18 +103,6 @@ export default function Form(){
         } catch (error) {
         console.error('There was a problem with your fetch operation:', error);
         }
-      
-        
-        
-        // console.log({ response })
-        // console.log("testt")
-
-        // if(!response?.error){
-        //     router.push("/profile");
-        //     router.refresh();
-        // }else{
-        //     alert(response.error)
-        // }
     }
 
     

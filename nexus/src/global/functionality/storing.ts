@@ -29,18 +29,20 @@ export function handleSpecificLoad (choice: string) {
           const userEmail = data ? JSON.parse(data) : null;
           const emailObject = userEmail.email;
           if(emailObject) {
+            console.log("Email object found in userData." + emailObject.email)
             return emailObject.email;
           } else {
             console.log("Email object not found in userData.");
           }
         }
         if(choice === "username") {
-          const user_Name = data ? JSON.parse(data) : null;
-          const username = user_Name.username;
-          if(username) {
-            return username.userName;
+          const usersname = data ? JSON.parse(data) : null;
+          const userObject = usersname.username;
+          if(userObject) {
+            console.log("Email object found in userData." + userObject.userName)
+            return userObject.userName;
           } else {
-            console.log("Username object not found in userData.");
+            console.log("Email object not found in userData.");
           }
         }
       } catch (error) {
