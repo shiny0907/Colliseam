@@ -16,6 +16,14 @@ export default function ProfileSettings() {
 
                     <div>
                         <p className="text-lg">Update your About Me</p>
+
+                        <textarea
+                            // value={profileData.aboutme}
+                            name="aboutme"
+                            // onChange={handleFormData}
+                            
+                            className="resize-none h-20 w-40 border border-gray-300 rounded p-2 text-sm shadow appearance-none py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            />
                     </div>
             </div>
             
