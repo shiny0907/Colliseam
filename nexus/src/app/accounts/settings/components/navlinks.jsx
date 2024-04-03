@@ -31,13 +31,17 @@ export default function Navlinks() {
         {
             name: "Privacy Settings",
             href: "/accounts/settings/privacy"
+        },
+        {
+            name: "Setup Profile",
+            href: "/accounts/get-started"
         }
     ];
 
     return(
         <div className="flex flex-col space-y-4">
             {links.map( (link) => (
-                <Link key={link.name} href={link.href} className="text-lg">
+                <Link key={link.name} target={link.name === "Setup Profile" ? "_blank" : ""} href={link.href} className="text-lg font-medium">
                     <p>{link.name}</p>
                 </Link>
             ))}

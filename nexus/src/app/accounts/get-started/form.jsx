@@ -1,12 +1,7 @@
 'use client'
-
-import { FormEvent } from "react";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react"
-import { handleSave } from "@/global/functionality/storing";
 import { handleSpecificLoad } from "@/global/functionality/storing";
-import ExpandingTextInput from "@/app/accounts/get-started/components/ExpandingTextInput"
 import FadeIn from "@/app/ui/animations/FadeIn"
 
 
@@ -19,53 +14,23 @@ export default function Form(){
         profpic: 'https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg',
         aboutme: '',
         interests: '',
-        achievements: '',
-        coursestaking: '',
-        coursestaken: '',
-        g_created: '',
-        g_in: '',
+        achievements: {},
+        coursestaking: {},
+        coursestaken: {},
+        g_created: {},
+        g_in: {},
         username: ''
     });
     let userInfo = {
         email: "",
         username: "",
     }
-    useEffect(() => {
-        if (typeof window !== 'undefined' && window.localStorage) {
-            const userDataString = localStorage.getItem('userData');
-
-            // Check if the userData exists in localStorage
-            if (userDataString) {
-                try {
-                    // Parse the userData object from JSON format
-                    const userData = JSON.parse(userDataString);
-            
-                    // Access the email object within the userData object
-                    const emailObject = userData.email;
-                    // const usernameObject = userData.username;
-            
-                    // Check if the email object exists
-                    if (emailObject) {
-                        console.log("Email:", emailObject.email);
-                        userInfo.email = emailObject.email;
-                        console.log(userInfo.email)
-                        setProfileData({email: userInfo.email})
-                        // profileData.email = userInfo.email;
-                        console.log("Profile Data ", profileData)
-                        // Access the email property within the emailObject
-                        // This will log the email value, e.g., "john@example.com"
-                    } else {
-                        console.log("Email object not found in userData.");
-                    }
-                } catch (error) {
-                    console.error("Error parsing userData:", error);
-                }
-            } else {
-                console.log("userData not found in localStorage.");
-            }
-        }
-        
-      }, []);
+    // useEffect(() => {
+        userInfo.username = handleSpecificLoad("username");
+        userInfo.email = handleSpecificLoad('email');
+        profileData.email = userInfo.email;
+        profileData.username = userInfo.username;
+    // }, []);
 
     const handleFormData = (e) => {
         setProfileData({
@@ -114,7 +79,7 @@ export default function Form(){
         <FadeIn delay={0.5}>
             <div className="min-h-screen flex items-center justify-center w-full dark:bg-gray-950">
                 <div className="bg-white dark:bg-gray-900 shadow-md rounded-lg px-8 py-6 max-w-md">
-                        <h1 className="text-2xl font-bold mb-4">Setup your Profile</h1>
+                        <h1 className="text-2xl font-bold mb-4" suppressHydrationWarning>Setup your Profile {userInfo.username}</h1>
                         <form onSubmit={handleSubmit}>
                             <div className="mb-4">
                                 <FadeIn delay={0.6}>

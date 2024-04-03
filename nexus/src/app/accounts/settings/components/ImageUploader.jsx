@@ -32,7 +32,7 @@ const ImageUploader = () => {
 
   return (
     <div>
-      <input type="file" accept="image/*" onChange={handleImageUpload} />
+      <input type="file" accept="image/*" onChange={handleImageUpload} className='text-sm' />
        {error && <p style={{ color: 'red' }}>{error}</p>}
       {/*
       {image && (

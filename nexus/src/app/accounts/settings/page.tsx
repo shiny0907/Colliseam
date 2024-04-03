@@ -45,13 +45,14 @@ export default async function Settings(){
     const array = ["main settings", "profile settings", "privacy & security" ,"account settings"]
     return(
         <div className={`min-h-screen h-lvh`}>
-                <div className='p-12'>
+                <div className='pl-12'>
                     <h1 className='font-bold text-3xl'>Settings</h1>
                     {links.map( (link) =>(
                         <ul key={link.name} className='inline-block text-sm text-neutral-600'>
                             {link.name==="Main Settings" &&
                             <li className='font-bold mr-4'>{link.name} &rsaquo;</li> }
-                            {link.name !== "Main Settings" &&
+                            {
+                            link.name !== "Main Settings" &&
                             <li className='mr-4'>{link.name} &rsaquo;</li> }
                         </ul>
                     ))}
