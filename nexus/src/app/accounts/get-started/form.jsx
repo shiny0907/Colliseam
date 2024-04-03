@@ -7,31 +7,73 @@ import { useState, useEffect } from "react"
 import { handleSave } from "@/global/functionality/storing";
 import ExpandingTextInput from "@/app/accounts/get-started/components/ExpandingTextInput"
 import FadeIn from "@/app/ui/animations/FadeIn"
-import axios from "axios"
-import { profile } from "console";
 
 
 
 export default function Form(){
     const router = useRouter()
 
-
-    const [text, setText] = useState('');
-    const [about, setAbout] = useState('');
-    const [interest, setInterest] = useState('');
-
     const [profileData, setProfileData] = useState({
         email: '',
         profpic: '',
         aboutme: '',
         interests: '',
-        socials: '',
         achievements: '',
         coursestaking: '',
         coursestaken: '',
         g_created: '',
         g_in: ''
-      });
+    });
+    let userInfo = {
+        email: "",
+        username: "",
+    }
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.localStorage) {
+            const userDataString = localStorage.getItem('userData');
+
+            // Check if the userData exists in localStorage
+            if (userDataString) {
+                try {
+                    // Parse the userData object from JSON format
+                    const userData = JSON.parse(userDataString);
+            
+                    // Access the email object within the userData object
+                    const emailObject = userData.email;
+                    const usernameObject = userData.username;
+            
+                    // Check if the email object exists
+                    if (emailObject) {
+                        console.log("Email:", emailObject.email);
+                        userInfo.email = emailObject.email;
+                        console.log(userInfo.email)
+                        setProfileData({email: userInfo.email})
+                        profileData.email = userInfo.email;
+                        console.log("Profile Data ", profileData)
+                        // Access the email property within the emailObject
+                        // Access the username property within the usernameObject
+                        // console.log("Username:", usernameObject.username);
+                        // This will log the email value, e.g., "john@example.com"
+                    } else {
+                        console.log("Email object not found in userData.");
+                    }
+
+                    if (usernameObject) {
+                        console.log("Username:", usernameObject.userName);
+                        userInfo.username = usernameObject.userName;
+                        console.log(userInfo.username)
+                        // Access the username property within the usernameObject
+                        // console.log("Username:", usernameObject.username);
+                        // This will log the userName value, e.g., "
+                    }
+                } catch (error) {
+                    console.error("Error parsing userData:", error);
+                }
+            } else {
+                console.log("userData not found in localStorage.");
+            }
+        }
+      }, []);
 
     const handleFormData = (e) => {
         setProfileData({
@@ -44,12 +86,32 @@ export default function Form(){
     const handleSubmit = async (e) => {
         e.preventDefault();
         
-        const formData = new FormData(e.currentTarget);
-        axios.post("/api/setprofiledata", profileData).then(
-            (response) => {
-                console.log(response);
+        try {
+            const response = await fetch('/api/setprofiledata', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(profileData)
+            });
+      
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
             }
-        )
+
+            if(!response?.error){
+                router.push(`/profile/${userInfo.username}`);
+                router.refresh();
+            } else{
+                alert(response.error)
+            }
+      
+            const data = await response.json();
+            console.log(data); // Handle response data
+        } catch (error) {
+        console.error('There was a problem with your fetch operation:', error);
+        }
+      
         
         
         // console.log({ response })
@@ -87,7 +149,7 @@ export default function Form(){
                                         Your About Me
                                     </label>
                                     {/* <input name="aboutme" type="text" className="text-sm shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required/> */}
-                                    <input
+                                    <textarea
                                     value={profileData.aboutme}
                                     name="aboutme"
                                     onChange={handleFormData}
@@ -125,14 +187,15 @@ export default function Form(){
                                         Interests
                                     </label>
                                     <textarea
-                                    value={text}
+                                    value={profileData.interests}
                                     name="interests"
                                     onChange={handleFormData}
                                     maxLength={100}
                                     className="resize-none min-h-20 border border-gray-300 rounded p-2 // text-sm shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                                     />
                                 </FadeIn>
-                                <FadeIn delay={1}>
+                                
+                                {/* <FadeIn delay={1}>
                                     <label className="block text-gray-700 text-sm font-bold mb-2">
                                         Socials
                                     </label>
@@ -154,7 +217,8 @@ export default function Form(){
                                             <input type="text" name="socials" placeholder="Twitter" onChange={handleFormData} className="text-sm shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"/>
                                         </div>
                                     </div>
-                                </FadeIn>
+                                </FadeIn> */}
+                                
                                 <button type="submit" className="mt-4 justify-center w-full bg-slate-500 transition-colors duration-150 ease-in-out hover:bg-slate-700 text-white font-bold py-2 px-4 rounded hover:cursor-pointer">Submit</button>
                             </div>
                         </form>

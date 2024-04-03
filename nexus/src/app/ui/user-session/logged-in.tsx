@@ -2,6 +2,7 @@
 import { signOut } from "next-auth/react"
 import React, { useState } from "react"
 import Link from "next/link"
+import { handleSpecificLoad } from "@/global/functionality/storing"
 
 
 export default function LoggedIn() {
@@ -20,7 +21,7 @@ export default function LoggedIn() {
                     </div>
                     <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
                         <li>
-                            <Link href="/profile" className="justify-between">
+                            <Link href={`/profile/${handleSpecificLoad("username")}`} className="justify-between">
                                 Profile
                                 <span className="badge">New</span>
                             </Link>

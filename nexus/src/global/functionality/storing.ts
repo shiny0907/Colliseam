@@ -12,4 +12,44 @@ export function handleSave( email: string, userName: string) {
     //     keys.push(localStorage.key(i)!);
     //   }
     }
-  }
+}
+
+export function handleLoad() {
+    if (typeof window !== "undefined" && window.localStorage) {
+      let userData = JSON.parse(localStorage.getItem("userData")!);
+      return userData;
+    }
+}
+
+export function handleSpecificLoad (choice: string) {
+    if (typeof window !== "undefined" && window.localStorage) {
+      let data = localStorage.getItem("userData");
+      try{
+        if(choice === "email") {
+          const userEmail = data ? JSON.parse(data) : null;
+          const emailObject = userEmail.email;
+          if(emailObject) {
+            return emailObject.email;
+          } else {
+            console.log("Email object not found in userData.");
+          }
+        }
+        if(choice === "username") {
+          const user_Name = data ? JSON.parse(data) : null;
+          const username = user_Name.username;
+          if(username) {
+            return username.userName;
+          } else {
+            console.log("Username object not found in userData.");
+          }
+        }
+      } catch (error) {
+        console.error("Error parsing userData:", error);
+      }
+      // return data;
+    } else {
+      console.log("userData not found in localStorage.");
+    }
+}
+
+  

@@ -21,15 +21,6 @@ export default function Form(){
     });
     const [submitting, setSubmitting] = useState(false);
 
-    // const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    //   e.preventDefault();
-    //   setErrors({ email: validateValues({ email: inputFields.email }) });
-    //   setSubmitting(true);
-    //   if (Object.keys(errors).length === 0 && submitting) {
-    //     handleSubmitData(e);
-    //   }
-    // };
-
         
 
       function handleChangeError(e: { target: { name: any; value: any; }; }){
