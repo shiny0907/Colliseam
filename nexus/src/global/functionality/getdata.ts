@@ -33,3 +33,31 @@ export async function getProfileData({ searchParam, param }: { searchParam: stri
         }
     }
 }
+
+
+export async function userExists({ searchParam }: { searchParam: string }) {
+    // searchParam = username or email
+    // param = what you want to get from the profile
+    console.log("SearchParam:", searchParam);
+    if (searchParam === '') {
+        console.error("Search parameter is missing");
+        return false; // or throw an error
+    } else {
+        try {
+            const profileInfo = await fetch(`/api/profiledata?ident=${searchParam}`).then(res => res.json());
+            console.log("Data:", profileInfo);
+            const profileObject = profileInfo.result.rows[0];
+            // Check if profileObject exists
+            if (profileObject) {
+                // User exists
+                return true;
+            } else {
+                // User does not exist
+                return false;
+            }
+        } catch (error) {
+            console.error("Error parsing profileData:", error);
+            return false; // or throw an error
+        }
+    }
+}
