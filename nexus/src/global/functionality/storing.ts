@@ -1,3 +1,5 @@
+import { FormEvent } from "react";
+
 export function handleSave( email: string, userName: string) {
     if (typeof window !== "undefined" && window.localStorage) {
     //   localStorage.setItem("username", username);
@@ -53,5 +55,3 @@ export function handleSpecificLoad (choice: string) {
       console.log("userData not found in localStorage.");
     }
 }
-
-  

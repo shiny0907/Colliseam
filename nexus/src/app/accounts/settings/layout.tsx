@@ -12,11 +12,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
     
       {/* <Navbar/> */}
-      <div className="flex h-screen flex-col md:flex-row ">
-        <div className="w-full flex-none md:w-64 ">
-          <SideNav/>
-        </div>
-        <div className="grow p-6 md:overflow-y-hidden md:p-12 md:ml-12 md:mt-12">{children}</div>
+      <div className=" h-full md:flex md:flex-row md:space-x-72 overflow-x-hidden ">
+        {/* <div className="flex flex-row md:flex-none"> */}
+          <div className="hidden md:flex w-full md:w-max">
+            <SideNav/>
+          </div>
+
+          {/* Mobile Navbar */}
+          <div className="flex md:hidden md:flex-none md:w-64 ">
+            <SideNav/>
+          </div>
+
+          <div className="md:overflow-y-hidden md:pt-4 md:py-12  md:mt-24 ">{children}</div>
+        {/* </div> */}
+
+        
 
       </div>
     

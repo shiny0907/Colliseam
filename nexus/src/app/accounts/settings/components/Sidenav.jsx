@@ -1,8 +1,8 @@
 import Navlinks from "./navlinks"
 export default function Sidenav() {
     return (
-        <div className="ml-24 mt-24 pr-4 absolute">
-            <div className="p-12 bg-neutral-100 text-black">
+        <div className="md:h-max md:ml-24 md:mt-24 md:absolute md:p-4">
+            <div className="flex grow justify-between space-x-2 md:space-x-0 md:space-y-2">
                 <Navlinks/>
             </div>
         </div>

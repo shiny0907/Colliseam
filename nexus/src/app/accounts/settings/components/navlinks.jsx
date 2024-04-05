@@ -1,6 +1,4 @@
-import Link from "next/link"
-
-
+import Link from "next/link";
 
 export default function Navlinks() {
     const links = [
@@ -21,10 +19,6 @@ export default function Navlinks() {
             href: "/accounts/settings/billing"
         },
         {
-            name: "Notifications",
-            href: "/accounts/settings/notifications"
-        },
-        {
             name: "Course Settings",
             href: "/accounts/settings/course"
         },
@@ -33,18 +27,34 @@ export default function Navlinks() {
             href: "/accounts/settings/privacy"
         },
         {
+            name: "Notifications",
+            href: "/accounts/settings/notifications"
+        },
+        {
             name: "Setup Profile",
             href: "/accounts/get-started"
-        }
+        },
     ];
 
     return(
-        <div className="flex flex-col space-y-4">
+        <div className="flex flex-wrap md:w-full justify-center mt-12 mb-4 md:flex-col md:space-x-0 md:space-y-4 md:mt-0 md:mb-0  ">
             {links.map( (link) => (
-                <Link key={link.name} target={link.name === "Setup Profile" ? "_blank" : ""} href={link.href} className="text-lg font-medium">
+                <Link key={link.name} target={link.name === "Setup Profile" ? "_blank" : ""} 
+                href={link.href} className={`
+                
+                text-center text-sm font-medium 
+                rounded-md bg-gray-50 p-3 hover:bg-sky-100 hover:text-blue-600 
+                md:p-2 md:px-3
+
+                ${link.name === "Billing Settings" ? "mr-0" : ""}
+
+                `}>
+                    {/* <ul className="inline-block">
+                        <li>{link.name}</li>
+                    </ul> */}
                     <p>{link.name}</p>
                 </Link>
             ))}
         </div>
-    )
+    );
 }
