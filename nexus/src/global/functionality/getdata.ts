@@ -1,6 +1,7 @@
-export async function getProfileData({ searchParam, param }: { searchParam: string; param: string }) {
+export async function getProfileData({ searchParam , param }: { searchParam: string; param: string }) {
     // searchParam = username or email
     // param = what you want to get from the profile
+    console.log("getProfileData called from /global/functionality/getdata.ts")
     console.log("SearchParam:", searchParam, "Param:", param)
     if (searchParam === '' || param === '') {
         console.error("Search parameter or parameter is missing");

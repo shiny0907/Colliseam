@@ -10,7 +10,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Search parameter username or email is missing" }, { status: 500 });
     }
 
-    console.log(ident);
+    console.log("Profile Data API called.")
     const result = await sql<QueryResultRow>`
       SELECT username, email, aboutme, interests, achievements, coursestaking, coursestaken 
       FROM profiles 

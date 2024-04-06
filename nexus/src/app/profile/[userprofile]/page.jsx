@@ -1,18 +1,19 @@
 'use client'
 
-import styles from '@/app/ui/styles.module.css';
-import LevelCard from "@/app/profile/components/Levelcard";
 import AboutUserCard from "@/app/profile/components/Aboutusercard"
 import AchievementsCard from "@/app/profile/components/AchievementsCard"
 import { userExists } from '@/global/functionality/getdata'; // Import the function to fetch user by username
+import LevelCard from "@/app/profile/components/Levelcard"; // Import the correct module for LevelCard component
 // import { useRouter } from 'next/router';
 import ActualProfile from "./Profile";
 import NotFound from "@/app/NotFound"
 import { useEffect, useState } from 'react';
+// import { getProfileData } from '@/global/functionality/getdata';
 
 
-export default function ProfileDetails({ params }: { params: { userprofile: string } }) {
-  const [userExistsState, setUserExistsState] = useState<boolean | null>(null);
+
+export default function ProfileDetails({ params }) {
+  const [userExistsState, setUserExistsState] = useState(null);
 
   useEffect (() => {
     const checkExist = async () => {
@@ -30,7 +31,7 @@ export default function ProfileDetails({ params }: { params: { userprofile: stri
   // Render profile details page if user exists
   if (userExistsState === false) {
     // User not found, redirect to not found page
-    return <NotFound user={params.userprofile}/>;
+    return <NotFound user={params}/>;
   }
 
   if (userExistsState === null) {
@@ -51,40 +52,8 @@ export default function ProfileDetails({ params }: { params: { userprofile: stri
             
             <div className="flex flex-col bg-neutral-content p-4 rounded-lg w-80 h-1/3">
                 <div className="flex flex-col space-y-4 w-fit h-max ">
-                    <div className="w-fit h-max ">
-                    <img  className="w-auto h-auto rounded-full" alt={`${params.userprofile}'s profile picture`} src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
-                    </div>
-
-                    {/* <AboutUserCard user={params.userprofile} /> */}
-
-                    <div className="flex flex-col space-y w-fit h-max ">
-                    <div>
-                        <h1 className="text-2xl font-bold mb-2">@{params.userprofile}</h1>
-                    </div>
                     
-                    <div>
-                        <h1 className="text-xl font-semibold">About</h1>
-                        <p className="text-lg">Hello! Welcome to my profile.</p>
-                    </div>
-                    
-                    <div>
-                        <h1 className="text-xl font-semibold">Interests</h1>
-                        <p className="text-lg">I am a student at xyz High School, and in my freetime I work on websites.</p>
-                    </div>
-
-                    <div>
-                        <h1 className="text-xl font-semibold">Socials</h1>
-                        <div className="flex flex-col">
-                        <div>
-                            <p className="inline-block">Website: </p>
-                        </div>
-                        <div>
-                            <p className="inline-block">Instagram</p>
-                        </div>
-                        </div>
-                    </div>
-
-                    </div>
+                    <AboutUserCard user={params.userprofile} interests="" bio="" pfp="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
 
                 </div>
             </div>
