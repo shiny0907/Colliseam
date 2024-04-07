@@ -2,6 +2,7 @@
 
 import AboutUserCard from "@/app/profile/components/Aboutusercard"
 import AchievementsCard from "@/app/profile/components/AchievementsCard"
+import CoursesCard from "@/app/profile/components/Coursescard"
 import { userExists } from '@/global/functionality/getdata'; // Import the function to fetch user by username
 import { handleSpecificLoad } from "@/global/functionality/storing";
 import { getProfileData } from "@/global/functionality/getdata";
@@ -23,10 +24,12 @@ export default function ProfileDetails({ params }) {
           const testAbout = await getProfileData({ searchParam: params.userprofile, param: 'aboutme' });
           if(testAbout === null){
             setProfileExists(false);
-            return (<ProfileDNE user={params.userprofile} />);
+          } else {
+            setUserExistsState(true);
           }
         } else if (handleSpecificLoad('username') !== params.userprofile){
-          return;
+          const userExistsResult = await userExists({ searchParam: params.userprofile });
+          setUserExistsState(userExistsResult);
         }
       } catch (error) {
         console.error('Error fetching user from database:', error);
@@ -39,9 +42,14 @@ export default function ProfileDetails({ params }) {
   // Render profile details page if user exists
   if (userExistsState === false) {
     // User not found, redirect to not found page
-    return <NotFound user={params}/>;
+    return <NotFound user={params.userprofile}/>;
   }
-
+  if (profileExists === false) {
+    // Profile not found, redirect to not found page for Profiles
+    return <ProfileDNE user={params.userprofile}/>;
+  } else {
+    console.log("ProfileExists is null or exists.")
+  }
   if (userExistsState === null) {
     // Loading state, you can render a loading spinner or message here
     return(
@@ -68,11 +76,7 @@ export default function ProfileDetails({ params }) {
 
             <div className={`grid grid-flow-row grid-cols-2 md:grid-cols-4 gap-4 p-2 w-full rounded-lg border-2 border-neutral-content`}>
 
-                <div className="col-span-2 justify-items-center p-4 rounded-lg bg-neutral-100 h-max transition-all duration-150 ease-in-out hover:scale-105 hover:cursor-pointer">
-                    <h1 className="w-full text-xl font-semibold">Courses</h1>
-                    <h2 className="text-lg font-medium">Latest Course Taken</h2>
-                    <p className={` text-base font-bold `}>First user</p> 
-                </div>
+                <CoursesCard courses="HTML" latest="HTML" />
 
                 <LevelCard level={1} xp={1} xpNeeded={100} value={1} max={100} />
                 
