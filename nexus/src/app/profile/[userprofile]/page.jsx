@@ -3,23 +3,31 @@
 import AboutUserCard from "@/app/profile/components/Aboutusercard"
 import AchievementsCard from "@/app/profile/components/AchievementsCard"
 import { userExists } from '@/global/functionality/getdata'; // Import the function to fetch user by username
+import { handleSpecificLoad } from "@/global/functionality/storing";
+import { getProfileData } from "@/global/functionality/getdata";
 import LevelCard from "@/app/profile/components/Levelcard"; // Import the correct module for LevelCard component
-// import { useRouter } from 'next/router';
 import ActualProfile from "./Profile";
 import NotFound from "@/app/NotFound"
+import ProfileDNE from "./ProfileDNE"
 import { useEffect, useState } from 'react';
-// import { getProfileData } from '@/global/functionality/getdata';
-
 
 
 export default function ProfileDetails({ params }) {
   const [userExistsState, setUserExistsState] = useState(null);
+  const [profileExists, setProfileExists] = useState(null);
 
   useEffect (() => {
     const checkExist = async () => {
       try {
-        const userExistsResult = await userExists({ searchParam: params.userprofile });
-        setUserExistsState(userExistsResult);
+        if(handleSpecificLoad('username') === params.userprofile){
+          const testAbout = await getProfileData({ searchParam: params.userprofile, param: 'aboutme' });
+          if(testAbout === null){
+            setProfileExists(false);
+            return (<ProfileDNE user={params.userprofile} />);
+          }
+        } else if (handleSpecificLoad('username') !== params.userprofile){
+          return;
+        }
       } catch (error) {
         console.error('Error fetching user from database:', error);
         // Handle error if necessary
