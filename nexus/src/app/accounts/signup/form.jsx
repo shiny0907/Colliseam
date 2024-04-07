@@ -44,6 +44,13 @@ export default function Form() {
 
         if (Object.keys(validationErrors).length === 0) {
             handleSave(inputFields.email, inputFields.username);
+            await fetch('/api/email', {
+                method: 'POST',
+                body: JSON.stringify({
+                    username: inputFields.username,
+                    email: inputFields.email,
+                }),
+            })
             handleFormSubmission();
         }
     };
