@@ -2,7 +2,10 @@
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react"
 import { handleSpecificLoad } from "@/global/functionality/storing";
+import { getProfileData } from "@/global/functionality/getdata";
 import FadeIn from "@/app/ui/animations/FadeIn"
+import axios from 'axios';
+
 
 
 
@@ -11,7 +14,7 @@ export default function Form(){
 
     const [profileData, setProfileData] = useState({
         email: '',
-        profpic: 'https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg',
+        profpic: null,
         aboutme: '',
         interests: '',
         achievements: {},
@@ -21,6 +24,7 @@ export default function Form(){
         g_in: {},
         username: ''
     });
+    const [submitting, setSubmitting] = useState(false);
     let userInfo = {
         email: "",
         username: "",
@@ -33,17 +37,67 @@ export default function Form(){
     // }, []);
 
     const handleFormData = (e) => {
-        setProfileData({
-            ...profileData,
-            [e.target.name]: e.target.value
-        });
+        if (e.target.name !== 'profpic') {
+            setProfileData({
+                ...profileData,
+                [e.target.name]: e.target.value
+            });
+        }
     };
+
+    const handleImageUpload = async (e) => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        
+        reader.onloadend = async () => {
+          const imageData = reader.result;
+
+          if(submitting === true){
+            try {
+                await axios.post('/api/uploadprflimg', { 
+                    imageData: imageData,
+                    username: profileData.username
+                });
+                console.log('Image uploaded successfully');
+              } catch (error) {
+                console.error('Error uploading image:', error);
+              }
+          }
+        };
+    
+        if (file) {
+          reader.readAsDataURL(file);
+        }
+      };
+    
 
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         
         try {
+            const about = await getProfileData({ searchParam: userInfo.username, param: 'aboutme' });
+            if(about !== null) { // If the user has already set up their profile
+                setSubmitting(true);
+                const response = await fetch('/api/updateprofiledata', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(profileData)
+                  });
+            
+                  if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                  }
+      
+                  if(!response?.error){
+                      router.push(`/profile/${userInfo.username}`);
+                      router.refresh();
+                  } else{
+                      alert(response.error)
+                  }
+            } else { // If the user has not set up their profile yet
             const response = await fetch('/api/setprofiledata', {
               method: 'POST',
               headers: {
@@ -65,6 +119,7 @@ export default function Form(){
       
             const data = await response.json();
             console.log(data); // Handle response data
+            }
         } catch (error) {
         console.error('There was a problem with your fetch operation:', error);
         }
@@ -74,7 +129,6 @@ export default function Form(){
 
 
     return(
-
         <>
         <FadeIn delay={0.5}>
             <div className="min-h-screen flex items-center justify-center w-full dark:bg-gray-950">
@@ -86,7 +140,11 @@ export default function Form(){
                                     <label className="block text-gray-700 text-sm font-bold mb-2">
                                         Profile Picture
                                     </label>
-                                    <input type="file" name="profpic" accept="image/*"/>
+                                    <input type="file" name="profpic" accept="image/*" onChange={handleImageUpload} />
+                                    <div className="text-xs text-red-500 block">
+                                        <b>DISCLAIMER: </b>The image you upload now will get uploaded to your profile immediately.
+                                        If you dislike it, you can change it later.
+                                    </div>
                                 </FadeIn>
 
                                 <FadeIn delay={0.7}>

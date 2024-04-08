@@ -1,5 +1,16 @@
 import { FormEvent } from "react";
 
+export function handleClear(){
+  // Check if localStorage is supported in the current browser
+  if (typeof localStorage !== 'undefined') {
+    // Remove the 'userData' item from localStorage
+    localStorage.removeItem('userData');
+    console.log('userData has been cleared from localStorage.');
+  } else {
+    console.log('localStorage is not supported in this browser.');
+  }
+}
+
 export function handleSave( email: string, userName: string) {
     if (typeof window !== "undefined" && window.localStorage) {
     //   localStorage.setItem("username", username);

@@ -3,12 +3,32 @@ import { getServerSession } from "next-auth";
 import { inter, roboto } from "@/app/ui/fonts"
 // import NavLinks from "@/app/dashboard/ui/nav-links";
 import LoggedIn from "@/app/ui/user-session/logged-in"
+import axios from "axios";
+import { handleSpecificLoad } from "@/global/functionality/storing";
 
 
 
 
 export default async function Navbar() {
     const session = await getServerSession();
+    
+
+    const fetchImage = async () => {
+        const profileId = 1; // Assuming you have a profile ID
+        const userName = handleSpecificLoad('username');
+    
+        try {
+          const response = await axios.get(`/api/getprflimg`, {
+            responseType: 'BYTEA',
+            username: userName
+          });
+    
+          setImage(URL.createObjectURL(response.data));
+        } catch (error) {
+          console.error('Error fetching image:', error);
+        }
+      };
+
     return (
         <div className={`${inter.className} z-20 navbar bg-base-100 flex space-x-5 sticky top-0 drop-shadow-md`}>
             <div className="flex-0">
