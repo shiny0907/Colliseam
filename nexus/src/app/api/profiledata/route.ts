@@ -12,7 +12,7 @@ export async function GET(request: Request) {
 
     console.log("Profile Data API called.")
     const result = await sql<QueryResultRow>`
-      SELECT username, email, aboutme, interests, achievements, coursestaking, coursestaken 
+      SELECT username, email, aboutme, interests, achievements, coursestaking, coursestaken, profpic 
       FROM profiles 
       WHERE username = ${ident} OR email = ${ident}`;
       

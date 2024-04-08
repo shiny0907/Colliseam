@@ -1,3 +1,5 @@
+import React from 'react';
+import axios from 'axios';
 export async function getProfileData({ searchParam , param }: { searchParam: string; param: string }) {
     // searchParam = username or email
     // param = what you want to get from the profile
@@ -33,6 +35,31 @@ export async function getProfileData({ searchParam , param }: { searchParam: str
             return null; // or throw an error
         }
     }
+}
+
+export async function getProfileImage({ username }: { username: string }) {
+        try {
+            const response = await axios.get(`/api/getprflimg?username=${username}`, {
+                responseType: 'arraybuffer'
+            });
+
+            if (response.status !== 200) {
+                alert('Error fetching image')
+                throw new Error('Error fetching image');
+            }
+
+            // Convert array buffer to blob
+            const blob = new Blob([Buffer.from(response.data)], { type: 'image/jpeg' });
+            alert("Blob created: " + blob);
+            // Create object URL from blob
+            const imageUrl = URL.createObjectURL(blob);
+            alert("Object URL created: " + " " + imageUrl);
+
+            // Set the image URL
+            return imageUrl;
+        } catch (error) {
+            console.error('Error fetching image:', error);
+        }
 }
 
 
