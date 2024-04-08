@@ -7,7 +7,6 @@ import { userExists } from '@/global/functionality/getdata'; // Import the funct
 import { handleSpecificLoad } from "@/global/functionality/storing";
 import { getProfileData } from "@/global/functionality/getdata";
 import LevelCard from "@/app/profile/components/Levelcard"; // Import the correct module for LevelCard component
-import ActualProfile from "./Profile";
 import NotFound from "@/app/NotFound"
 import ProfileDNE from "./ProfileDNE"
 import { useEffect, useState } from 'react';
@@ -16,6 +15,7 @@ import { useEffect, useState } from 'react';
 export default function ProfileDetails({ params }) {
   const [userExistsState, setUserExistsState] = useState(null);
   const [profileExists, setProfileExists] = useState(null);
+  const [prfl, setPrfl] = useState("https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg");
 
   useEffect (() => {
     const checkExist = async () => {
@@ -36,6 +36,8 @@ export default function ProfileDetails({ params }) {
         // Handle error if necessary
       }
     }
+
+    
     checkExist();
   }, [params.userprofile]);
 
@@ -69,7 +71,7 @@ export default function ProfileDetails({ params }) {
             <div className="flex flex-col bg-neutral-content p-4 rounded-lg w-80 h-1/3">
                 <div className="flex flex-col space-y-4 w-fit h-max ">
                     
-                    <AboutUserCard user={params.userprofile} interests="" bio="" pfp="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
+                    <AboutUserCard user={params.userprofile} interests="" bio="" />
 
                 </div>
             </div>
