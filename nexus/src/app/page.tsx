@@ -11,6 +11,7 @@ import "animate.css/animate.min.css";
 // };
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
+// https://webdevresources.info/
 
 export default function Home() {
 

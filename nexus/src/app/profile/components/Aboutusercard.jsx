@@ -21,32 +21,24 @@ export default function AboutUserCard({user, pfp}) {
                 console.error('Error fetching user bio:', error);
             }
         }
+        // Correct the URL construction
         const fetchImage = async () => {
           try {
-              const response = await axios.get(`/api/getprflimg?username=${user}`, {
-                  responseType: 'arraybuffer'
-              });
-    
-              if (response.status !== 200) {
+              const response = await axios.get(`/api/getprflimg?username=${user}`);
+              if (response.status === 200) {
+                  // Set the image URL
+                  setPrfl(response.data);
+              } else {
                   throw new Error('Error fetching image');
               }
-    
-              // Convert array buffer to blob
-              const blob = new Blob([Buffer.from(response.data)], { type: 'image/jpeg' });
-              // Create object URL from blob
-              const imageUrl = URL.createObjectURL(blob);
-    
-              // Set the image URL
-              setPrfl(imageUrl);
-              alert("Image URL set: " + imageUrl);
-    
-            } catch (error) {
-                console.error('Error fetching image:', error);
-            }
+          } catch (error) {
+              console.error('Error fetching image:', error);
+          }
         };
+
         fetchImage();
         fetchData();
-    }}, [])
+    }}, [user])
     // let aboutme = await getProfileData({ searchParam: user, param: 'aboutme' });
     
     // console.log(aboutme)

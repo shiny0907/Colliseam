@@ -17,6 +17,11 @@ const config: Config = {
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
+      dropShadow: {
+        'courses' : '0px 0px 5px rgba(44, 62, 80, 0.30)',
+        'glow' : '0px 0px 10px rgba(255, 255, 255, 0.30)',
+
+      },
       screens: {
         'phone': '375px',    // Phone (portrait)
         'tablet': '768px',   // Tablet (portrait)

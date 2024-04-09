@@ -3,12 +3,14 @@
 import AboutUserCard from "@/app/profile/components/Aboutusercard"
 import AchievementsCard from "@/app/profile/components/AchievementsCard"
 import CoursesCard from "@/app/profile/components/Coursescard"
-import { userExists } from '@/global/functionality/getdata'; // Import the function to fetch user by username
-import { handleSpecificLoad } from "@/global/functionality/storing";
-import { getProfileData } from "@/global/functionality/getdata";
 import LevelCard from "@/app/profile/components/Levelcard"; // Import the correct module for LevelCard component
 import NotFound from "@/app/NotFound"
 import ProfileDNE from "./ProfileDNE"
+import CommunitiesIn from "@/app/profile/components/CommunitiesIn"
+import { userExists } from '@/global/functionality/getdata'; // Import the function to fetch user by username
+import { handleSpecificLoad } from "@/global/functionality/storing";
+import { getProfileData } from "@/global/functionality/getdata";
+
 import { useEffect, useState } from 'react';
 
 
@@ -76,13 +78,17 @@ export default function ProfileDetails({ params }) {
                 </div>
             </div>
 
-            <div className={`grid grid-flow-row grid-cols-2 md:grid-cols-4 gap-4 p-2 w-full rounded-lg border-2 border-neutral-content`}>
+            <div className={`grid grid-flow-row grid-cols-2 md:grid-cols-4 gap-4 p-2 w-full h-96 rounded-lg border-2 border-neutral-content`}>
+
+                <CommunitiesIn user={params.userprofile} />
 
                 <CoursesCard courses="HTML" latest="HTML" />
 
+                <AchievementsCard latest="First user" />
+
                 <LevelCard level={1} xp={1} xpNeeded={100} value={1} max={100} />
                 
-                <AchievementsCard latest="First user" />
+                
                 
             </div>
         

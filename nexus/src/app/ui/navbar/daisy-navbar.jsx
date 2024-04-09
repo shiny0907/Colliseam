@@ -3,31 +3,12 @@ import { getServerSession } from "next-auth";
 import { inter, roboto } from "@/app/ui/fonts"
 // import NavLinks from "@/app/dashboard/ui/nav-links";
 import LoggedIn from "@/app/ui/user-session/logged-in"
-import axios from "axios";
 import { handleSpecificLoad } from "@/global/functionality/storing";
-
 
 
 
 export default async function Navbar() {
     const session = await getServerSession();
-    
-
-    const fetchImage = async () => {
-        const profileId = 1; // Assuming you have a profile ID
-        const userName = handleSpecificLoad('username');
-    
-        try {
-          const response = await axios.get(`/api/getprflimg`, {
-            responseType: 'BYTEA',
-            username: userName
-          });
-    
-          setImage(URL.createObjectURL(response.data));
-        } catch (error) {
-          console.error('Error fetching image:', error);
-        }
-      };
 
     return (
         <div className={`${inter.className} z-20 navbar bg-base-100 flex space-x-5 sticky top-0 drop-shadow-md`}>
@@ -35,11 +16,11 @@ export default async function Navbar() {
                 <a className="btn bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold" href="/">Nexus<span className="ml-6 text-4xl text-neutral-content font-extralight">/</span></a>
             </div>
             <div className="flex-1 space-x-5 text-neutral-500">
-            <div className="dropdown">
-                <div tabIndex={0} role="button" className="text-sm m-1">Learn</div>
-                    <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
-                        <li><Link href="/learn/courses">Visit Courses</Link></li>
-                        <li><Link href="/learn">Solo Learn</Link></li>
+                <div className="dropdown">
+                    <div tabIndex={0} role="button" className="text-sm m-1">Learn</div>
+                    <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-max">
+                        <li><Link href="/learn" className="flex flex-col -space-y-2 w-max"><p className="w-full">Our Courses</p> <p className="text-neutral-400">Courses created by the community!</p></Link></li>
+                        <li><Link href="/learn/solo" className="flex flex-col -space-y-2 w-max"><p className="w-full">Solo Learn</p> <p className="text-neutral-400">Learn on your own</p></Link></li>
                     </ul>
                 </div>
                 <div className="">
@@ -51,6 +32,13 @@ export default async function Navbar() {
                 </div>
                 <div className="">
                     <Link className="text-sm" href="/mission">Our Mission</Link>
+                </div>
+                <div className="dropdown">
+                    <div tabIndex={0} role="button" className="text-sm m-1">Tools</div>
+                    <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-max">
+                        <li><Link href="/learn" className="flex flex-col -space-y-2 w-max"><p className="w-full">Web Dev</p><p className="text-neutral-400">Tools for Web Developers</p></Link></li>
+                        <li><Link href="/learn" className="flex flex-col -space-y-2 w-max"><p className="w-full">Web Design</p><p className="text-neutral-400">Tools for Web Design</p></Link></li>
+                    </ul>
                 </div>
             </div>
 

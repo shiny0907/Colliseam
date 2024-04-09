@@ -1,5 +1,4 @@
 import Card from "@/app/learn/ui/components/CourseCard"
-import { inter } from "@/app/ui/fonts"
 
 
 

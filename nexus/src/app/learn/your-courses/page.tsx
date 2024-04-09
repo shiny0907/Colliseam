@@ -5,7 +5,10 @@ import SideNav from "@/app/learn/ui/components/sidenav";
 export default function Learn() {
     return (
       <div className="h-lvh">
-        <Section1/>
+
+        <div className="flex justify-center my-14">
+            <h1 className="font-bold text-4xl">Your Courses</h1>
+        </div>
         {/* <Footer/> */}
       </div>
     );

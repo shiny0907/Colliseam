@@ -12,31 +12,21 @@ export default function LoggedIn() {
     };
 
     const [prfl, setPrfl] = useState("https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg");
-    const userName = "RegentNight2907";
+    const userName = handleSpecificLoad("username");
 
     useEffect(() => {
         const fetchImage = async () => {
-            try {
-                const response = await axios.get(`/api/getprflimg?username=${userName}`, {
-                    responseType: 'arraybuffer'
-                });
-
-                if (response.status !== 200) {
-                    throw new Error('Error fetching image');
-                }
-
-                // Convert array buffer to blob
-                const blob = new Blob([Buffer.from(response.data)], { type: 'image/jpeg' });
-                // Create object URL from blob
-                const imageUrl = URL.createObjectURL(blob);
-
-                // Set the image URL
-                setPrfl(imageUrl);
-                alert("Image URL set: " + imageUrl);
-
-            } catch (error) {
-                console.error('Error fetching image:', error);
-            }
+          try {
+              const response = await axios.get(`/api/getprflimg?username=${userName}`);
+              if (response.status === 200) {
+                  // Set the image URL
+                  setPrfl(response.data);
+              } else {
+                  throw new Error('Error fetching image');
+              }
+          } catch (error) {
+              console.error('Error fetching image:', error);
+          }
         };
 
         fetchImage();
