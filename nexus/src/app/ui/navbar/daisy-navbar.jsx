@@ -1,14 +1,31 @@
+'use client'
+
 import Link from "next/link";
-import { getServerSession } from "next-auth";
+// import { getServerSession } from "next-auth";
+import { useState, useEffect } from "react";
 import { inter, roboto } from "@/app/ui/fonts"
 // import NavLinks from "@/app/dashboard/ui/nav-links";
 import LoggedIn from "@/app/ui/user-session/logged-in"
 import { handleSpecificLoad } from "@/global/functionality/storing";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
 
 
+export default function Navbar() {
+    // const session = await getServerSession();
+    const supabase = createClientComponentClient();
+    const [user, setUser] = useState(null);
 
-export default async function Navbar() {
-    const session = await getServerSession();
+    useEffect(() => {
+
+        async function getUser(){
+            const {data: {user}} = await supabase.auth.getUser()
+            setUser(user)
+            // console.log("User is: " + user.email)
+        }
+        getUser();
+        
+    }, []);
+
 
     return (
         <div className={`${inter.className} z-20 navbar bg-base-100 flex space-x-5 sticky top-0 drop-shadow-md`}>
@@ -42,7 +59,7 @@ export default async function Navbar() {
                 </div>
             </div>
 
-            {!session && <>
+            {!user && <>
             <div className="ml-auto">
                 <Link className="btn btn-ghost btn-md text-lg" href="/accounts/signup">Sign Up</Link>
             </div>
@@ -51,7 +68,7 @@ export default async function Navbar() {
             </div></>
             }
             
-            {!!session && <>
+            {!!user && <>
                 <LoggedIn/>
             </>
             }

@@ -20,6 +20,7 @@ export default function LoginPage(){
       async function getUser(){
           const {data: {user}} = await supabase.auth.getUser()
           setUser(user)
+          // console.log("User is: " + user.email)
           setLoading(false)
       }
       getUser();
@@ -27,14 +28,14 @@ export default function LoginPage(){
 
 
     const handleSignUp = async () => {
-      const res = await supabase.auth.signUp({
+      const {data, error} = await supabase.auth.signUp({
         email,
         password,
         options: {
           emailRedirectTo: `${location.origin}/auth/callback`
         }
       });
-      setUser(res.data.user)
+      setUser(data.user)
       router.refresh();
       setEmail('')
       setPassword('')
@@ -42,23 +43,24 @@ export default function LoginPage(){
     
 
     const handleSignIn = async () => {
-      const res = await supabase.auth.signInWithPassword({
-        email,
-        password
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
       })
-      setUser(res.data.user)
+      setUser(data.user)
       router.refresh();
       setEmail('')
       setPassword('')
     }
+    console.log("User is: " + user)
 
     const handleLogout = async () => {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: 'local'});
       router.refresh();
       setUser(null)
     }
 
-    console.log("Loading: " + loading, user)
+    console.log("Loading: " + loading)
 
     if(loading){
       return <h1>Loading...</h1>

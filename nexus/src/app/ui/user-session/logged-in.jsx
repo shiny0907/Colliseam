@@ -5,32 +5,29 @@ import Link from "next/link";
 import { handleSpecificLoad } from "@/global/functionality/storing";
 import axios from "axios";
 import Image from "next/image";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+
 
 export default function LoggedIn() {
+    const supabase = createClientComponentClient();
+
     const handleSignOut = () => {
         signOut();
     };
-
+    const [user, setUser] = useState(null);
     const [prfl, setPrfl] = useState("https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg");
     const userName = handleSpecificLoad("username");
 
     useEffect(() => {
-        const fetchImage = async () => {
-          try {
-              const response = await axios.get(`/api/getprflimg?username=${userName}`);
-              if (response.status === 200) {
-                  // Set the image URL
-                  setPrfl(response.data);
-              } else {
-                  throw new Error('Error fetching image');
-              }
-          } catch (error) {
-              console.error('Error fetching image:', error);
-          }
-        };
 
-        fetchImage();
-    }, [userName]);
+        async function getUser(){
+            const {data: {user}} = await supabase.auth.getUser()
+            setUser(user)
+            // console.log("User is: " + user.email)
+        }
+        getUser();
+        
+    }, []);
 
     return (
         <div className="flex-none">

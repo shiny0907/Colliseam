@@ -1,17 +1,29 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend'
-import Email from '@/emails/welcome'
+import { NextResponse } from "next/server";
+import mail from '@sendgrid/mail';
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const apiKey = process.env.SENDGRID_API_KEY || ''; // Set a default value if the environment variable is undefined
+mail.setApiKey(apiKey);
 
-export async function POST(request: Request) {
-  const { username, email } = await request.json();
-  await resend.emails.send({
-    from: 'abrabta123@gmail.com',
-    to: 'xtremeyolotube10@gmail.com',
-    subject: 'Welcome to Nexus',
-    react: Email(username, email),
-  });
-    
-  return NextResponse.json({ status: true });
+export async function POST(req: Request){
+    const { name, email, message } = await req.json();
+    console.log("Name: ", name)
+    console.log("Email: ", email)
+    console.log("Message: ", message)
+
+    const msg = `
+    Name: ${name}\r\n
+    Email: ${email}\r\n
+    Message: ${message}
+    `;
+
+    const data = {
+        to: 'abrabta123@gmail.com',
+        from: 'contact@nexdev.org',
+        subject: 'Contact Form Submission',
+        text: msg,
+        html: msg.replace(/\r\n/g, '<br>')
+    };
+    mail.send(data);
+
+    return NextResponse.json({ status: 'Ok', name, email, message});
 }

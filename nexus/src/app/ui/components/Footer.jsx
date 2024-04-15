@@ -32,6 +32,7 @@ export default function Footer() {
                     <div>
                         <ul>
                             <li><Link href="">Our Mission</Link></li>
+                            <li><Link href="/contact">Contact</Link></li>
                         </ul>
                     </div>
                 </div>
