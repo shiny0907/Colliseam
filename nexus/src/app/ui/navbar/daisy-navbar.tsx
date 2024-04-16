@@ -32,7 +32,7 @@ export default async function Navbar() {
         {
             cookies: {
                 get(name: string) {
-                    return cookieStore.get(name)?.value
+                    return cookieStore.get(name)?.value || undefined;
                 }
             }
         }
