@@ -1,11 +1,9 @@
+
 import Link from "next/link"
-import { roboto, inter } from "@/app/ui/fonts";
+import { inter } from "@/app/ui/fonts";
 import FadeInWhenVisible from "@/app/ui/animations/FadeIn"
 import styles from "@/app/ui/styles.module.css"
 // import { Icon } from '@iconify-icon/react';
-import { motion } from "framer-motion"
-import "animate.css/animate.min.css";
-import "react-daisyui"
 
 
  
@@ -38,7 +36,7 @@ export default function MainSection() {
               <div className="mockup-browser border bg-base-300 ">
                 <div className="mockup-browser-toolbar">
                   <div className="input">
-                      nexdevelopment.vercel.app/accounts/get-started
+                      nexdev.org/learn
                   </div>
                 </div>
                 <div className="flex justify-center px-4 py-16 bg-base-200 text-2xl"><Link href="/get-started">Get Started Today!</Link></div>

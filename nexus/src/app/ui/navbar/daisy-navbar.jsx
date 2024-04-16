@@ -1,36 +1,53 @@
-'use client'
+// 'use client'
 
 import Link from "next/link";
-// import { getServerSession } from "next-auth";
-import { useState, useEffect } from "react";
-import { inter, roboto } from "@/app/ui/fonts"
-// import NavLinks from "@/app/dashboard/ui/nav-links";
+import { inter } from "@/app/ui/fonts"
 import LoggedIn from "@/app/ui/user-session/logged-in"
 import { handleSpecificLoad } from "@/global/functionality/storing";
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js";
+import { cookies } from 'next/headers'
+import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
 
 
-export default function Navbar() {
+
+export default async function Navbar() {
     // const session = await getServerSession();
-    const supabase = createClientComponentClient();
-    const [user, setUser] = useState(null);
+    // const supabase = createClientComponentClient();
+    // const [user, setUser] = useState(null);
+    // const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    //     cookies: () => cookies()
+    // });
 
-    useEffect(() => {
+    const supabase = createRouteHandlerClient({
+        cookies: () => cookies()
+    });
 
-        async function getUser(){
-            const {data: {user}} = await supabase.auth.getUser()
-            setUser(user)
-            // console.log("User is: " + user.email)
-        }
-        getUser();
-        
-    }, []);
+    const { data: { session }, error } = await supabase.auth.getSession();
+    
+
+    // async function getUser(){
+    const {data: {user}} = await supabase.auth.getUser()
+    if(session){
+        console.log("User is: " + user.email);
+    }
+    console.log("Error is: " + error)
+    console.log("Session is: " + session);
+    // }
+    // getUser();
+
+    if (error) {
+        console.error("An error occurred while fetching session data: ", error);
+    }
+
+    // const session = true;
 
 
     return (
         <div className={`${inter.className} z-20 navbar bg-base-100 flex space-x-5 sticky top-0 drop-shadow-md`}>
             <div className="flex-0">
-                <a className="btn bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold" href="/">Nexus<span className="ml-6 text-4xl text-neutral-content font-extralight">/</span></a>
+                <Link className="btn bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold" href={session ? '/home' : "/"}> {/* {session ? '/home' : "/"} */}
+                    Nexus
+                <span className="ml-6 text-4xl text-neutral-content font-extralight">/</span></Link>
             </div>
             <div className="flex-1 space-x-5 text-neutral-500">
                 <div className="dropdown">
@@ -59,7 +76,7 @@ export default function Navbar() {
                 </div>
             </div>
 
-            {!user && <>
+            {!session && <>
             <div className="ml-auto">
                 <Link className="btn btn-ghost btn-md text-lg" href="/accounts/signup">Sign Up</Link>
             </div>
@@ -68,7 +85,7 @@ export default function Navbar() {
             </div></>
             }
             
-            {!!user && <>
+            {!!session && <>
                 <LoggedIn/>
             </>
             }

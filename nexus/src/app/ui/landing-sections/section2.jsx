@@ -1,8 +1,9 @@
-import { roboto, inter } from "@/app/ui/fonts";
+import { inter } from "@/app/ui/fonts";
 import Image from "next/image"
 import Community from "../../../../public/assets-image/icons8-user-groups.gif"
 import FadeInWhenVisible from "@/app/ui/animations/FadeIn"
 import Sect2Card from "@/app/ui/components/Sect2card"
+import styles from "@/app/ui/styles.module.css"
 
 
 
@@ -16,8 +17,9 @@ export default function SecondarySection() {
 
 
 
-    return ( 
-        <section className={`${inter.className} flex flex-col h-full`}>
+    return (<>
+        
+        <section className={`${inter.className} flex flex-col h-full w-full`}>
           <div className="flex flex-col">
               <FadeInWhenVisible>
                 <div className="flex justify-center pb-8 text-center text-4xl">
@@ -57,7 +59,8 @@ export default function SecondarySection() {
             </div>
           
         </section>
-    );
+        
+    </>);
 
 }
 
