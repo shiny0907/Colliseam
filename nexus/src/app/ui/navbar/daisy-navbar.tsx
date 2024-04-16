@@ -7,37 +7,53 @@ import { handleSpecificLoad } from "@/global/functionality/storing";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from 'next/headers'
 import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createBrowserClient } from "@supabase/ssr";
 
 
 
 export default async function Navbar() {
-    // const session = await getServerSession();
-    // const supabase = createClientComponentClient();
-    // const [user, setUser] = useState(null);
+    const cookieStore = cookies();
     // const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
     //     cookies: () => cookies()
     // });
 
-    const supabase = createRouteHandlerClient({
-        cookies: () => cookies()
-    });
+    // const supabase = createRouteHandlerClient({
+    //     cookies: () => cookies()
+    // });
 
-    const { data: { session }, error } = await supabase.auth.getSession();
+    // const { data: { session }, error } = await supabase.auth.getSession();
+
+    // const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+
+    const supabase = createServerClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!, 
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        {
+            cookies: {
+                get(name: string) {
+                    return cookieStore.get(name)?.value
+                }
+            }
+        }
+    );
+
+    // const { data: { session }, error } = await supabase.auth.getUser();
     
 
     // async function getUser(){
     const {data: {user}} = await supabase.auth.getUser()
-    if(session){
-        console.log("User is: " + user.email);
+    if(user){
+        console.log("User is: ehheeh " + user!.email);
     }
-    console.log("Error is: " + error)
-    console.log("Session is: " + session);
+    // console.log("Error is: " + error)
+    console.log("Session is: " + user);
     // }
     // getUser();
 
-    if (error) {
-        console.error("An error occurred while fetching session data: ", error);
-    }
+    // if (error) {
+    //     console.error("An error occurred while fetching session data: ", error);
+    // }
 
     // const session = true;
 
@@ -45,7 +61,7 @@ export default async function Navbar() {
     return (
         <div className={`${inter.className} z-20 navbar bg-base-100 flex space-x-5 sticky top-0 drop-shadow-md`}>
             <div className="flex-0">
-                <Link className="btn bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold" href={session ? '/home' : "/"}> {/* {session ? '/home' : "/"} */}
+                <Link className="btn bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold" href={user ? '/home' : "/"}> {/* {session ? '/home' : "/"} */}
                     Nexus
                 <span className="ml-6 text-4xl text-neutral-content font-extralight">/</span></Link>
             </div>
@@ -76,7 +92,7 @@ export default async function Navbar() {
                 </div>
             </div>
 
-            {!session && <>
+            {!user && <>
             <div className="ml-auto">
                 <Link className="btn btn-ghost btn-md text-lg" href="/accounts/signup">Sign Up</Link>
             </div>
@@ -85,7 +101,7 @@ export default async function Navbar() {
             </div></>
             }
             
-            {!!session && <>
+            {!!user && <>
                 <LoggedIn/>
             </>
             }
