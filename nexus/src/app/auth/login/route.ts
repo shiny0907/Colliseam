@@ -1,38 +1,46 @@
-import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs"
-import { cookies } from "next/headers";
-import { NextRequest, NextResponse } from "next/server";
+'use server'
 
-export async function POST(req: NextRequest){
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 
-    const url = new URL(req.url);
+import { createClient } from '@/utils/supabase/server'
 
-    const formData = await req.formData()
-    const email = String(formData.get('email'))
-    console.log("Email is: " + email)
-    const password = String(formData.get('password'))
-    console.log("Password is: " + password)
+export async function login(formData: FormData) {
+  const supabase = createClient()
 
-    const cookieStore = cookies();
+  // type-casting here for convenience
+  // in practice, you should validate your inputs
+  const data = {
+    email: formData.get('email') as string,
+    password: formData.get('password') as string,
+  }
 
-    const supabase = createRouteHandlerClient({
-        cookies: () => cookieStore
-    })
+  const { error } = await supabase.auth.signInWithPassword(data)
 
-    const { data, error } = await supabase
-        .auth
-        .signInWithPassword({
-            email, password
-    });
+  if (error) {
+    redirect('/error')
+  }
 
-    if(!data){
-        console.log("User data: " + data)
-    }
-    if(error){
-        console.log("Error: " + error)
-    }
+  revalidatePath('/', 'layout')
+  redirect('/account/settings')
+}
 
+export async function signup(formData: FormData) {
+  const supabase = createClient()
 
-    return NextResponse.redirect(url.origin, {
-        status: 301
-    })
+  // type-casting here for convenience
+  // in practice, you should validate your inputs
+  const data = {
+    email: formData.get('email') as string,
+    password: formData.get('password') as string,
+  }
+
+  const { error } = await supabase.auth.signUp(data)
+
+  if (error) {
+    redirect('/error')
+  }
+
+  revalidatePath('/', 'layout')
+  redirect('/account/settings')
 }

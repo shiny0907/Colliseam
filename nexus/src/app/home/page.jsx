@@ -1,14 +1,10 @@
-import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
-import { cookies } from 'next/headers'
 import { redirect } from "next/navigation"
+import { createClient } from "@/utils/supabase/server";
 import Link from "next/link"
 
 export default async function() {
-    const cookieStore = cookies();
-    const supabase = createRouteHandlerClient({
-        cookies: () => cookieStore
-    });
-    const { data: { session }, error } = await supabase.auth.getSession();
+    const supabase = createClient()
+    
 
     const userInfo = {
         email: "",
@@ -16,17 +12,17 @@ export default async function() {
         id: ""
     }
 
-    const {data: {user}} = await supabase.auth.getUser()
-    if(session){
-        userInfo.email = user.email;
+    const {data, error} = await supabase.auth.getUser()
+    if(data?.user){
+        userInfo.email = data?.user.email;
     }
 
 
-    if(session){
+    if(data?.user){
         return(
             <>
                 <div className="flex flex-col p-4">
-                    <div className="flex flex-col items-center bg-red-500">
+                    <div className="flex flex-row items-center bg-red-500">
                         {/* <h1 className='text-3xl font-bold'>Home</h1> */}
                         <div>[Insert profile picture]</div>
                         <h4 className='text-3xl font-semibold'>Welcome {userInfo.email}!</h4>

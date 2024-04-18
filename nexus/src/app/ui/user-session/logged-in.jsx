@@ -1,11 +1,21 @@
 import Link from "next/link";
 import { handleSpecificLoad } from "@/global/functionality/storing";
 import Image from "next/image";
+import { createClient } from "@/utils/supabase/server";
+import { redirect } from "next/navigation";
 
-
-export default function LoggedIn() {
+export default async function LoggedIn() {
+    const supabase = createClient();
+    const { data, error } = await supabase.auth.getUser();
     
-    const userName = handleSpecificLoad("username");
+    const logout = async () => {
+        "use server"
+        const supabase = await createClient();
+        await supabase.auth.signOut();
+        redirect("/")
+    }
+    
+    
 
     return (
         <div className="flex-none">
@@ -32,9 +42,9 @@ export default function LoggedIn() {
                     <li><Link href="settings">Your Courses</Link></li>
                     <li><Link href="settings">Notifications</Link></li>
                     <li><Link href="/accounts/settings">Settings</Link></li>
-                    <form action="/auth/logout" method="post">
-                        {/* <li><Link href="" onClick={handleSignOut}>Logout</Link></li> */}
-                        <li><button>Sign Out</button></li>
+                    {/* <form action="/auth/logout" method="post"> */}
+                    <form action="/auth/signout" method="post">
+                        <li><button >Sign Out</button></li>
                     </form>
                     {/* <li><button href="">Logout</button></li> */}
                 </ul>

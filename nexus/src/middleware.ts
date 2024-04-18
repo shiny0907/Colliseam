@@ -1,65 +1,34 @@
-import {createMiddlewareClient} from '@supabase/auth-helpers-nextjs'
-import { NextRequest, NextResponse } from "next/server";
-import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
-import { cookies } from 'next/headers'
+import { type NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
+import { updateSession } from '@/utils/supabase/middleware'
+import { createClient } from '@/utils/supabase/server'
+// import { redirect } from 'next/navigation'
+
+export async function middleware(request: NextRequest) {
+  const supabase = createClient()
+  const { data, error } = await supabase.auth.getUser();
+  
+  if(!error && data?.user && request.nextUrl.pathname.startsWith('home.nexdev.org')) {
+    return NextResponse.rewrite(new URL('/home', request.url))
+  } else if(!error && !data?.user && request.nextUrl.pathname.startsWith('home.nexdev.org')){
+    console.log('User is not logged in and trying to go to home.nexdev.org. Redirecting to login page.')
+    return NextResponse.redirect('/accounts/login')
+  }
 
 
-export async function middleware(req: NextRequest){
-    const res = NextResponse.next();
-    // const supabase = createMiddlewareClient({req, res});
-
-    const cookieStore = cookies();
-    const supaabase = createRouteHandlerClient({
-        cookies: () => cookieStore
-    });
-    const { data: { session }, error } = await supaabase.auth.getSession();
-
-
-    let signedIn = false;
-    // async function getUser(){
-    const {data: {user}} = await supaabase.auth.getUser()
-    if (user) {
-        console.log("User is:" + user.email)
-        signedIn = true;
-    }
-    console.log("Signed in is: " + signedIn)
-
-
-    if (session) {
-        signedIn = true;
-        console.log("Signed in is: " + signedIn);
-    } else if (!session) {
-        console.log("User is not signed in.")
-        signedIn = false;
-    }
-    if(session && req.nextUrl.pathname.startsWith('/accounts/login')) {
-        console.log("Redirecting to /home")
-        return NextResponse.rewrite(new URL('/home', req.url))
-    } else if(!session && req.nextUrl.pathname.startsWith('/accounts/login')){
-        console.log("Redirecting to /accounts/login from login.jsx")
-        return NextResponse.next();
-    }
-
-    
-    
-    
-    if(session && req.nextUrl.pathname.startsWith('/accounts/')) {
-        console.log("Redirecting to settings page.")
-        return NextResponse.redirect('/accounts/settings')
-    }
-
-    if(!session && req.nextUrl.pathname.startsWith('/accounts/settings')) {
-        console.log("No session. Redirecting to /")
-        return NextResponse.redirect('/')
-
-    }
-
-    return res;
+  return await updateSession(request)
 }
 
 export const config = {
-    matcher: [
-        '/home',
-        '/accounts/settings'
-    ]
+
+  matcher: [
+    /*
+     * Match all request paths except for the ones starting with:
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     * Feel free to modify this pattern to include more paths.
+     */
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
 }

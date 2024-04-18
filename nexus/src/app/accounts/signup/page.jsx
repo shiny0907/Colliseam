@@ -1,6 +1,8 @@
 // import { useRouter } from "next/navigation";
 // import { useState, useEffect } from "react"
 import { handleSave } from "@/global/functionality/storing";
+import { login, signup } from "@/app/login/action"
+
 
 export default function SignUpPage(){
   
@@ -35,7 +37,7 @@ export default function SignUpPage(){
                                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-slate-500"/>
                             
                             <a href="/accounts/signup" className="text-blue-500 hover:underline">Already a member?</a>
-                            <button className="mt-4 justify-center w-full bg-slate-500 transition-colors duration-100 ease-in-out hover:bg-slate-700 text-white font-bold py-2 px-4 rounded hover:cursor-pointer">
+                            <button formAction={signup} className="mt-4 justify-center w-full bg-slate-500 transition-colors duration-100 ease-in-out hover:bg-slate-700 text-white font-bold py-2 px-4 rounded hover:cursor-pointer">
                                 Sign Up
                             </button>
                         </div>
