@@ -55,6 +55,17 @@ export default function Navlinks() {
                     <p>{link.name}</p>
                 </Link>
             ))}
+            <div>
+                <form action="/auth/signout" method="post">
+                    <button className="button block w-full
+                    text-center text-sm font-medium 
+                    rounded-md bg-gray-50 p-3 hover:bg-sky-100 hover:text-blue-600 
+                    md:p-2 md:px-3
+                    " type="submit">
+                        Sign out
+                    </button>
+                </form>
+            </div>
         </div>
     );
 }

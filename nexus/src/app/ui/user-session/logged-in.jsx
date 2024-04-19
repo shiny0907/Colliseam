@@ -5,16 +5,30 @@ import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 
 export default async function LoggedIn() {
-    const supabase = createClient();
-    const { data, error } = await supabase.auth.getUser();
-    
-    const logout = async () => {
-        "use server"
-        const supabase = await createClient();
-        await supabase.auth.signOut();
-        redirect("/")
+    let user = {
+        img: "",
+        username: "",
     }
+    const supabase = createClient();
     
+    try{
+        const { data, error, status } = await supabase
+        .from('profiles')
+        .select(`full_name, username, website, avatar_url`)
+        .eq('id', user?.id)
+        .single()
+        console.log(user?.id)
+        if (error && status !== 406) {
+            throw error
+        }
+        if (data) {
+            user.username = data.username
+            user.img = data.avatar_url
+        }
+    } catch (error){
+        console.log('Error loading user data!')
+        console.log('Error: ' + error.message)
+    }
     
 
     return (
