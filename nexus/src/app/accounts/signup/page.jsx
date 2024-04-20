@@ -1,7 +1,7 @@
 // import { useRouter } from "next/navigation";
 // import { useState, useEffect } from "react"
 import { handleSave } from "@/global/functionality/storing";
-import { signup } from "@/app/auth/signup"
+import { signup } from "@/app/auth/signup/route"
 
 
 export default function SignUpPage(){

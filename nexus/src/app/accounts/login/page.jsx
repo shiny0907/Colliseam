@@ -5,7 +5,7 @@ import { cookies } from 'next/headers'
 import { handleSave } from "@/global/functionality/storing";
 import { redirect } from "next/navigation"
 import { createClient } from "@supabase/supabase-js";
-import { login } from "@/app/auth/login"
+import { login } from "@/app/auth/login/route"
 
 
 
