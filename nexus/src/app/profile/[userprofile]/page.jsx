@@ -34,7 +34,7 @@ export default async function ProfileDetails({ params }) {
 
       const { data, error, status } = await supabase
         .from('profiles')
-        .select(`full_name, username, website, avatar_url`)
+        .select(`full_name, username, website, avatar_url, aboutme`)
         .eq('id', user?.id)
         .single()
 
@@ -45,7 +45,7 @@ export default async function ProfileDetails({ params }) {
       if (data) {
         userInfo.fullname = data.full_name
         userInfo.username = data.username
-        userInfo.aboutme = data.about_me
+        userInfo.aboutme = data.aboutme
         userInfo.website = data.website
         userInfo.avatarUrl = data.avatar_url
         // userInfo.optimizedUrl = supabaseLoader({ src: "bucket/" + data.avatar_url, width: 100, quality: 75 })
@@ -57,10 +57,7 @@ export default async function ProfileDetails({ params }) {
       }
     } catch (error) {
       console.log('Error loading user data! ' + error.message)
-      // alert('Error loading user data!')
-      // alert('Error: ' + error)
     }
-  // }, [user, supabase])
 
 
   // Render profile details page

@@ -60,7 +60,7 @@ export default function AccountForm({ user }) {
       if (error) throw error
       alert('Profile updated!')
     } catch (error) {
-      alert('User ID: ' + user?.id)
+      // alert('User ID: ' + user?.id)
       alert('Error updating the data!')
       setErrorr(error.message)
     } finally {
