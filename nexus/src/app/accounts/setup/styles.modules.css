@@ -1,0 +1,39 @@
+/* styles.modules.css */
+
+/* Common styles for setup steps */
+
+  
+.visible {
+opacity: 1;
+transform: translateY(0);
+}
+  
+.hidden {
+opacity: 0;
+transform: translateY(10px);
+}
+
+
+
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+.shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right, transparent 0%, #f0f0f0 50%, transparent 100%);
+    animation: shimmerAnimation 1.5s infinite;
+}
+@keyframes shimmerAnimation {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}

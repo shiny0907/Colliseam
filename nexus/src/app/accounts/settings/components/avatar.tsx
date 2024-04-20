@@ -76,7 +76,7 @@ export default function Avatar({
           style={{ height: size, width: size }}
         />
       ) : (
-        <div className="avatar no-image" style={{ height: size, width: size }} />
+        <div className="avatar no-image bg-blue-400 rounded-full" style={{ height: size, width: size }} />
       )}
       <div style={{ width: size }} className='flex items-center justify-center'>
         <label className="ml-8 bg-gray-200 py-2 px-4 hover:cursor-pointer transition-all ease-in-out duration-100 hover:scale-105 rounded-lg" htmlFor="single">

@@ -11,7 +11,14 @@ const nextConfig = {
             // port: '',
             // pathname: '/account123/**',
           },
+          {
+            protocol: 'https',
+            hostname: '**.**.png'
+          }
         ],
+        loader: 'custom',
+        loaderFile: './supabase-image-loader.js',
+
       },
     
 };

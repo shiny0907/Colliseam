@@ -42,5 +42,5 @@ export async function signup(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/account/settings')
+  redirect('/account/setup')
 }

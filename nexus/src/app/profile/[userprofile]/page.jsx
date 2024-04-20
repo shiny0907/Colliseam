@@ -1,5 +1,3 @@
-'use client'
-
 import AboutUserCard from "@/app/profile/components/Aboutusercard"
 import AchievementsCard from "@/app/profile/components/AchievementsCard"
 import CoursesCard from "@/app/profile/components/Coursescard"
@@ -10,60 +8,59 @@ import CommunitiesIn from "@/app/profile/components/CommunitiesIn"
 import { userExists } from '@/global/functionality/getdata'; // Import the function to fetch user by username
 import { handleSpecificLoad } from "@/global/functionality/storing";
 import { getProfileData } from "@/global/functionality/getdata";
+import { createClient } from "@/utils/supabase/server";
 
-import { useEffect, useState } from 'react';
+export default async function ProfileDetails({ params }) {
+  let profileExists = true;
 
+  let userInfo = {
+    fullname: '',
+    username: '',
+    aboutme: '',
+    website: '',
+    avatarUrl: '',
+    // optimizedUrl: ''
+  }
 
-export default function ProfileDetails({ params }) {
-  const [userExistsState, setUserExistsState] = useState(null);
-  const [profileExists, setProfileExists] = useState(null);
-  const [prfl, setPrfl] = useState("https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg");
+  
 
-  useEffect (() => {
-    const checkExist = async () => {
-      try {
-        if(handleSpecificLoad('username') === params.userprofile){
-          const testAbout = await getProfileData({ searchParam: params.userprofile, param: 'aboutme' });
-          if(testAbout === null){
-            setProfileExists(false);
-          } else {
-            setUserExistsState(true);
-          }
-        } else if (handleSpecificLoad('username') !== params.userprofile){
-          const userExistsResult = await userExists({ searchParam: params.userprofile });
-          setUserExistsState(userExistsResult);
-        }
-      } catch (error) {
-        console.error('Error fetching user from database:', error);
-        // Handle error if necessary
+  const supabase = createClient();
+
+  const { data: {user}, error } = await supabase.auth.getUser()
+
+  // const getProfile = useCallback(async () => {
+    try {
+      // setLoading(true)
+
+      const { data, error, status } = await supabase
+        .from('profiles')
+        .select(`full_name, username, website, avatar_url`)
+        .eq('id', user?.id)
+        .single()
+
+      if (error && status !== 406) {
+        throw error
       }
+
+      if (data) {
+        userInfo.fullname = data.full_name
+        userInfo.username = data.username
+        userInfo.aboutme = data.about_me
+        userInfo.website = data.website
+        userInfo.avatarUrl = data.avatar_url
+        // userInfo.optimizedUrl = supabaseLoader({ src: "bucket/" + data.avatar_url, width: 100, quality: 75 })
+        console.log('User data loaded successfully!')
+        for (let key in userInfo) {
+          console.log(`${key}: ${userInfo[key]}`)
+        }
+
+      }
+    } catch (error) {
+      console.log('Error loading user data! ' + error.message)
+      // alert('Error loading user data!')
+      // alert('Error: ' + error)
     }
-
-    
-    checkExist();
-  }, [params.userprofile]);
-
-  // Render profile details page if user exists
-  if (userExistsState === false) {
-    // User not found, redirect to not found page
-    return <NotFound user={params.userprofile}/>;
-  }
-  if (profileExists === false) {
-    // Profile not found, redirect to not found page for Profiles
-    return <ProfileDNE user={params.userprofile}/>;
-  } else {
-    console.log("ProfileExists is null or exists.")
-  }
-  if (userExistsState === null) {
-    // Loading state, you can render a loading spinner or message here
-    return(
-      <>
-        <div className='flex justify-center items-center h-lvh'>
-          <span className="loading loading-spinner loading-lg"></span>
-        </div>
-      </>
-    )
-  }
+  // }, [user, supabase])
 
 
   // Render profile details page
@@ -73,7 +70,7 @@ export default function ProfileDetails({ params }) {
             <div className="flex flex-col bg-neutral-content p-4 rounded-lg w-80 h-1/3">
                 <div className="flex flex-col space-y-4 w-fit h-max ">
                     
-                    <AboutUserCard user={params.userprofile} interests="" bio="" />
+                    <AboutUserCard userid={user?.id} username={params.userprofile} website={userInfo.website} bio="" url={userInfo.avatarUrl} />
 
                 </div>
             </div>
