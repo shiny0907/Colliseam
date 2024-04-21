@@ -1,5 +1,7 @@
 {
-  "extends": ["next/core-web-vitals", "next", "next/babel"],
+  "extends": ["next/core-web-vitals", "next"],
+  "presets": ["next/babel"],
+  "plugins": ["@babel/plugin-proposal-do-expressions"],
   // "plugins": ["babel"],
   "rules": {
     "react/no-unescaped-entities": "off",
