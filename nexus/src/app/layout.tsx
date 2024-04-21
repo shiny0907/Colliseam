@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from '@vercel/analytics/react';
 import DNavbar from "@/app/ui/navbar/daisy-navbar"
 import Footer from "@/app/ui/components/Footer"
+
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -26,6 +28,7 @@ export default async function RootLayout({
           {/* <SessionProvider> */}
             <DNavbar/>
             {children}
+            <Analytics/>
             
           {/* </SessionProvider> */}
 
