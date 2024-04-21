@@ -1,13 +1,11 @@
+'use client'
 import { inter } from "@/app/ui/fonts";
 import Image from "next/image"
 import Community from "../../../../public/assets-image/icons8-user-groups.gif"
 import FadeInWhenVisible from "@/app/ui/animations/FadeIn"
 import Sect2Card from "@/app/ui/components/Sect2card"
 import styles from "@/app/ui/styles.module.css"
-
-
-
-import Link from "next/link"
+// import ParallaxText from "@/app/ui/animations/ParallaxText"
 
 
 export default function SecondarySection() {
@@ -19,7 +17,7 @@ export default function SecondarySection() {
 
     return (<>
         
-        <section className={`${inter.className} flex flex-col h-full w-full`}>
+        <section className={`${inter.className} flex flex-col h-96 w-full`}>
           <div className="flex flex-col">
               <FadeInWhenVisible>
                 <div className="flex justify-center pb-8 text-center text-4xl">
@@ -56,8 +54,8 @@ export default function SecondarySection() {
                 alt="gif" w="2/3" h="6/8"
                 />
               </FadeInWhenVisible>
+              
             </div>
-          
         </section>
         
     </>);
