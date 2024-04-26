@@ -3,6 +3,9 @@ import { Inter } from "next/font/google";
 import { Analytics } from '@vercel/analytics/react';
 import DNavbar from "@/app/ui/navbar/daisy-navbar"
 import Head from 'next/head'
+import styles from "@/app/ui/styles.module.css"
+
+
 
 import "./globals.css";
 
@@ -23,11 +26,12 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} `}>
-        <main className="min-h-screen overflow-x-hidden">
+        <main className={`${styles.scroll} min-h-screen overflow-x-hidden`}>
           
             <DNavbar/>
             {children}
             <Analytics/>
+            
 
         </main>
       </body>
