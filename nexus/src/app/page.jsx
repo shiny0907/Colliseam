@@ -76,7 +76,7 @@ export default function Home() {
             start: 'top bottom',
             end: 'top 10%',
             scrub: true,
-            markers: true,
+            // markers: true,
           },
         });
       });
