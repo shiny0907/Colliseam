@@ -1,10 +1,5 @@
 "use client";
-// "use client";
-// import { Metadata } from "next";
-import MainSection from "@/app/ui/landing-sections/section1";
-import SecondarySection from "@/app/ui/landing-sections/section2";
-import TertiarySection from "@/app/ui/landing-sections/section3";
-import Footer from "@/app/ui/components/Footer";
+
 import Link from "next/link";
 import Image from "next/image";
 import Learn from "../.././public/assets-image/learn.png";
@@ -12,20 +7,21 @@ import Freelance from "../.././public/assets-image/freelance.png";
 import Tools from "../.././public/assets-image/tools.png";
 import { Analytics } from "@vercel/analytics/react";
 import { useRef } from "react";
+import { useIntersection } from "react-use"
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "animate.css/animate.min.css";
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
-// export const metadata: Metadata = {
-//   title: 'Nexus | Home',
-// };
+
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
 // https://webdevresources.info/
 
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
+}
+
 export default function Home() {
-  gsap.registerPlugin(useGSAP, ScrollTrigger);
   // gsap.registerPlugin(ScrollTrigger);
   let landText = useRef(null);
   let landSlogan = useRef(null);
@@ -35,36 +31,60 @@ export default function Home() {
   let landPnl2 = useRef(null);
   let landPnl3 = useRef(null);
   let landPnl4 = useRef(null);
-
-  let landLearn = useRef(null);
-  let landFreelance = useRef(null);
-  let landTools = useRef(null);
-
-  // let learnText = useRef(null); // using .slogan class
-  // let createText = useRef(null);
-  // let exploreText = useRef(null);
-
   
-
   useGSAP(() => {
     gsap.to(landText, { y: -10, opacity: 1 });
     gsap.to(landSlogan, { y: -5, opacity: 1, delay: 0.5 });
     gsap.to(landButton, { y: -3, opacity: 1, delay: 1.1 });
 
-    // gsap.to(landLearn, {
-    //   scrollTrigger: {
-    //     trigger: landLearn,
-    //     start: "top -0",
-    //     end: "bottom -110rem",
-    //     scale: "10px",
-    //     scrub: true,
-    //     markers: true,
-    //   },
-    //   stagger: 1,
-    //   translateY: "100px",
-    //   duration: 0.2,
-    // });
   });
+
+  let theSlogans = useRef(null);
+  useGSAP(
+    () => {
+      const slogans = gsap.utils.toArray('.slogan');
+      slogans.forEach((slogan) => {
+        gsap.to(slogan, {
+          x: -20,
+          opacity: 1,
+          scrollTrigger: {
+            trigger: slogan,
+            start: 'top bottom',
+            end: 'bottm 20%',
+            scrub: true,
+            markers: true,
+          },
+        });
+      });
+    },
+    { scope: theSlogans }
+  );
+
+  let theLandLearns = useRef(null);
+
+  useGSAP(
+    () => {
+      const landLearn = gsap.utils.toArray('.landLearns');
+      landLearn.forEach((learn) => {
+        gsap.to(learn, {
+          scale: 1.1,
+          translateX: 20,
+          opacity: 1,
+          stagger: 0.5,
+          scrollTrigger: {
+            trigger: learn,
+            start: 'top bottom',
+            end: 'top 10%',
+            scrub: true,
+            markers: true,
+          },
+        });
+      });
+    },
+    { scope: theLandLearns }
+  );
+
+
   return (
     <>
       <Analytics />
@@ -120,12 +140,12 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="h-svh flex flex-col md:flex-row space-x-0 md:space-x-12 justify-center items-center px-0 md:px-12 ">
+        <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-x-0 md:space-x-12 justify-center items-center px-0 md:px-12 ">
           {/* <div><Image src={Learn} width={140} height={140} alt="" /></div>
           <div><Image src={Freelance} width={140} height={140} alt="" /></div>
           <div><Image src={Tools} width={140} height={140} alt="" /></div> */}
-          <div ref={(el) => (landLearn = el)} 
-          className=" flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
+          <div
+          className="landLearns -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
           >
             {/* <div className="mb-2"> */}
               <Image src={Learn} width={140} height={140} alt="" />
@@ -138,8 +158,7 @@ export default function Home() {
           </div>
 
           <div
-            ref={(el) => (landFreelance = el)}
-            className="flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
+            className="landLearns -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
           >
             {/* <div className="mb-2 flex items-center "> */}
               <Image src={Freelance} width={100} height={100} alt="" />
@@ -152,8 +171,7 @@ export default function Home() {
           </div>
 
           <div
-            ref={(el) => (landTools = el)}
-            className="flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
+            className="landLearns -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
           >
             <div className="mb-2">
               <Image src={Tools} width={120} height={120} alt="" />
@@ -168,10 +186,10 @@ export default function Home() {
         </div>
         <div className="h-svh flex items-center space-x-12">
             <div className="w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-r-xl" />
-            <div className=" text-left font-bold text-8xl text-sky-900">
-              <h1 className="slogan">LEARN.</h1>
-              <h1 className="slogan">CREATE.</h1>
-              <h1 className="slogan">EXPLORE.</h1>
+            <div ref={theSlogans} className=" text-left flex flex-col relative font-bold text-8xl text-sky-900">
+              <h1 className="slogan translate-x-80 opacity-0">LEARN.</h1>
+              <h1 className="slogan translate-x-80 opacity-0">CREATE.</h1>
+              <h1 className="slogan translate-x-80 opacity-0">EXPLORE.</h1>
             </div>
         </div>
         <div className="h-svh grid items-center justify-items-center md:justify-items-start">
