@@ -3,6 +3,14 @@ import React, { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import Image from 'next/image'
 
+const supabaseLoader = ({src, width, quality, }: { src: string; width: number; quality: number;}) => {
+  const projectId = process.env.SUPABASE_PROJ_ID // your supabase project id
+
+  return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${
+    quality || 75
+  }`;
+};
+
 export default function Avatar({
   uid,
   url,
@@ -66,6 +74,7 @@ export default function Avatar({
     <div className='flex flex-col space-y-4 items-center w-full'>
       {avatarUrl ? (
         <Image
+          loader={supabaseLoader}
           width={size}
           height={size}
           src={avatarUrl}
