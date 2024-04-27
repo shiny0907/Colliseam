@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 
-const supabaseLoader = ({src, width, quality, }: { src: string; width: number; quality: number;}) => {
+const supabaseLoader = ({src, width, quality, }) => {
   const projectId = process.env.SUPABASE_PROJ_ID // your supabase project id
 
   return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${
@@ -16,18 +16,13 @@ export default function Avatar({
   url,
   size,
   onUpload,
-}: {
-  uid: string | null;
-  url: string | null;
-  size: number;
-  onUpload: (url: string) => void;
 }) {
   const supabase = createClient();
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(url);
+  const [avatarUrl, setAvatarUrl] = useState(url);
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
-    async function downloadImage(path: string) {
+    async function downloadImage(path) {
       try {
         const { data, error } = await supabase.storage
           .from("avatars")
@@ -46,7 +41,7 @@ export default function Avatar({
     if (url) downloadImage(url);
   }, [url, supabase]);
 
-  const uploadAvatar: React.ChangeEventHandler<HTMLInputElement> = async (
+  const uploadAvatar = async (
     event,
   ) => {
     try {
@@ -80,7 +75,7 @@ export default function Avatar({
     <div className="flex flex-col space-y-4 items-center w-full">
       {avatarUrl ? (
         <Image
-          loader={supabaseLoader}
+          loader={supabaseLoader !==null ? supabaseLoader : ''}
           width={size}
           height={size}
           src={avatarUrl}
