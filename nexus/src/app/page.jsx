@@ -9,6 +9,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { IoSearchSharp } from "react-icons/io5";
 
 
 // Icons: https://icons8.com/icons
@@ -37,6 +38,28 @@ export default function Home() {
 
   });
 
+  let theLandLearns = useRef(null);
+
+  useGSAP(
+    () => {
+      const landLearn = gsap.utils.toArray('.landTexts');
+      landLearn.forEach((learn) => {
+        gsap.to(learn, {
+          scale: 1,
+          translateX: 20,
+          opacity: 1,
+          stagger: 0.2,
+          scrollTrigger: {
+            trigger: learn,
+            toggleActions: 'play none none reset' ,
+          },
+          duration: 0.5
+        });
+      });
+    },
+    { scope: theLandLearns }
+  );
+
   let theSlogans = useRef(null);
   useGSAP(
     () => {
@@ -47,41 +70,71 @@ export default function Home() {
           opacity: 1,
           scrollTrigger: {
             trigger: slogan,
-            start: 'top bottom',
-            end: 'bottm 20%',
-            scrub: true,
-            // markers: true,
+            toggleActions: 'play none none reset' ,
           },
         });
       });
     },
     { scope: theSlogans }
   );
+  
+  let sloganSection = useRef(null);
 
-  let theLandLearns = useRef(null);
+  useGSAP( () => {
+    gsap.to(sloganSection, {
+      scrollTrigger: {
+        trigger: ".sloganVideo",
+        start: 'top top',
+        end: '+=650',
+        scrub: true,
+        pinSpacing: true,
+        pin: true,
+      },
+      // duration: 20,
+    })
+    
+  })
 
-  useGSAP(
-    () => {
-      const landLearn = gsap.utils.toArray('.landLearns');
-      landLearn.forEach((learn) => {
-        gsap.to(learn, {
-          scale: 1.1,
-          translateX: 20,
-          opacity: 1,
-          stagger: 0.5,
-          scrollTrigger: {
-            trigger: learn,
-            start: 'top bottom',
-            end: 'top 10%',
-            scrub: true,
-            // markers: true,
-          },
-        });
-      });
-    },
-    { scope: theLandLearns }
-  );
+  useGSAP( () => {
+    gsap.to('.aniVideo', {
+      translateY: 10,
+      opacity: 1,
+      scrollTrigger: {
+        trigger: '.aniVideo',
+        // toggleActions: 'play none none reset' ,
+        start: 'top top',
+        scrub: true,
+      }
+    })
+  })
 
+  useGSAP( () => {
+    gsap.to('.sololearn', {
+      translateX: 4,
+      opacity: 1,
+      scrollTrigger: {
+        trigger: '.sololearn',
+        start: 'top top',
+        end: '+=70',
+        scrub: true
+      },
+      ease: "slow(0.7,0.7,false)",
+    })
+  })
+
+  useGSAP( () => {
+    gsap.to('.solodocs', {
+      translateX: -4,
+      opacity: 1,
+      scrollTrigger: {
+        trigger: '.sololearn',
+        start: 'top top',
+        end: '+=70',
+        scrub: true
+      },
+      ease: "slow(0.7,0.7,false)",
+    })
+  })
 
   return (
     <>
@@ -139,12 +192,7 @@ export default function Home() {
         </div>
 
         <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-x-0 md:space-x-12 justify-center items-center px-0 md:px-12 ">
-          {/* <div><Image src={Learn} width={140} height={140} alt="" /></div>
-          <div><Image src={Freelance} width={140} height={140} alt="" /></div>
-          <div><Image src={Tools} width={140} height={140} alt="" /></div> */}
-          <div
-          className="landLearns -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
-          >
+          <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
             {/* <div className="mb-2"> */}
               <Image src={Learn} width={140} height={140} alt="" />
             {/* </div> */}
@@ -155,9 +203,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div
-            className="landLearns -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
-          >
+          <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
             {/* <div className="mb-2 flex items-center "> */}
               <Image src={Freelance} width={100} height={100} alt="" />
             {/* </div> */}
@@ -168,9 +214,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div
-            className="landLearns -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center"
-          >
+          <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
             <div className="mb-2">
               <Image src={Tools} width={120} height={120} alt="" />
             </div>
@@ -181,16 +225,59 @@ export default function Home() {
               creativity and projects.
             </p>
           </div>
+
         </div>
-        <div className="h-svh flex items-center space-x-12">
-            <div className="w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-r-xl" />
-            <div ref={theSlogans} className=" text-left flex flex-col relative font-bold text-8xl text-sky-900">
-              <h1 className="slogan translate-x-80 opacity-0">LEARN.</h1>
-              <h1 className="slogan translate-x-80 opacity-0">CREATE.</h1>
-              <h1 className="slogan translate-x-80 opacity-0">EXPLORE.</h1>
+        <div ref={(el) => sloganSection = el} className="sloganVideo z-0 h-svh flex items-center">
+            <div className=" flex items-center space-x-12">
+
+                <div className="flex items-center justify-center w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-r-xl">
+
+                    <div className="flex flex-col space-y-8 w-5/6 h-4/5 bg-[#E4E4E4] rounded-lg p-2 drop-shadow-lg">
+                      <div className="aniVideo -translate-y-4 opacity-0 flex items-center w-full h-12 bg-[#F0F0F0] rounded-full">
+                          <div className="px-4 flex space-x-4">
+                            <IoSearchSharp className="w-5 h-6" /> <Link href="https://www.nexdev.org/learn/solo" target="_blank" className="font-semibold">https://www.nexdev.org/learn/solo</Link>
+                          </div>
+                      </div>
+                      <div className="flex flex-row space-x-4 w-full h-full">
+                          <div className="sololearn -translate-x-8 opacity-0 bg-[#F4F4F4] w-1/4 h-full p-4 rounded-lg">
+                              <h1 className="font-medium text-lg">Solo Learn</h1>
+                              <div className="flex flex-col space-y-4">
+                                <div className="flex flex-col">
+                                  <p className="text-sm">JavaScript</p>
+                                    <ul className="ml-2 text-sm">
+                                      <li>What is it?</li>
+                                      <li>Basic Syntax</li>
+                                      <li>Primitives</li>
+                                      <li>Variables</li>
+                                    </ul>
+                                </div>
+                              </div>
+                          </div>
+                          <div className="solodocs translate-x-8 opacity-0 flex flex-col space-y-4 bg-[#F4F4F4] w-4/5 h-full p-4 rounded-lg">
+                              <h1 className="font-medium text-lg">JavaScript</h1>
+                              <div>
+                                <h2 className="text-lg">What is JavaScript?</h2>
+                                <p className="text-sm">
+                                  JavaScript is a scripting or programming language that allows you to implement complex features on web pages 
+                                  <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript"> (MDN Web Docs)</Link>.
+                                </p>
+                              </div>
+                          </div>
+
+                      </div>
+
+                    </div>
+
+                </div>
+                <div ref={theSlogans} className=" text-left flex flex-col relative font-bold text-8xl text-sky-900">
+                  <h1 className="slogan translate-x-80 opacity-0">LEARN.</h1>
+                  <h1 className="slogan translate-x-80 opacity-0">CREATE.</h1>
+                  <h1 className="slogan translate-x-80 opacity-0">EXPLORE.</h1>
+                </div>
+
             </div>
         </div>
-        <div className="h-svh grid items-center justify-items-center md:justify-items-start">
+        <div className="bg-[#E2E7EB] z-10 h-svh grid items-center justify-items-center md:justify-items-start">
             <div className="ml-12 flex items-center justify-center md:w-[65rem] h-[35rem] bg-[#4161C3] rounded-xl">
                 <div className="flex flex-col justify-center space-y-6 h-full p-12">
                   <div className="w-3/4 px-2">
