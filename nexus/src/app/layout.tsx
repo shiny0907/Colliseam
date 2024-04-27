@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import DNavbar from "@/app/ui/navbar/daisy-navbar";
 import Head from "next/head";
 import styles from "@/app/ui/styles.module.css";
@@ -28,6 +29,7 @@ export default async function RootLayout({
           <DNavbar />
           <SmoothScroll>{children}</SmoothScroll>
           <Analytics />
+          <SpeedInsights/>
         </main>
       </body>
     </html>
