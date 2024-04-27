@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import Learn from "../.././public/assets-image/learn.png";
@@ -7,7 +6,6 @@ import Freelance from "../.././public/assets-image/freelance.png";
 import Tools from "../.././public/assets-image/tools.png";
 import { Analytics } from "@vercel/analytics/react";
 import { useRef } from "react";
-import { useIntersection } from "react-use"
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';

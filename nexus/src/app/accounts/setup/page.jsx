@@ -77,7 +77,7 @@ export default function SetupProfile() {
 
       useEffect( () => {
         getProfile()
-    }, [])
+    }, [getProfile])
 
 
     

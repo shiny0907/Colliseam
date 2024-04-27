@@ -33,7 +33,7 @@ export default function Profile() {
           
           <div className="flex items-center space-x-2 w-6/7 text-4xl bg-neutral-content p-4 rounded-lg font-bold">
               <div className="w-14 h-14 rounded-full">
-                <img  className="w-22 rounded-full" alt="Tailwind CSS Navbar component" src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
+                {/* <img  className="w-22 rounded-full" alt="Tailwind CSS Navbar component" src="https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" /> */}
               </div>
             
             <h1>@{username}'s profile</h1>
