@@ -52,7 +52,7 @@ export default function Home() {
             start: 'top bottom',
             end: 'bottm 20%',
             scrub: true,
-            markers: true,
+            // markers: true,
           },
         });
       });
