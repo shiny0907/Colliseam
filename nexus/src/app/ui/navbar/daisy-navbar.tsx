@@ -14,15 +14,30 @@ export default async function Navbar() {
     }
 
     return (
-        <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}>
+        <div className={`${inter.className} bg-[#C8D9E8] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}>
             <div className="flex-0">
                 <Link className=" bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold" href={(data?.user) ? '/home' : "/"}> {/* {session ? '/home' : "/"} */}
                     Nexus
                 </Link>
             </div>
             <div className="flex flex-1 ml-auto space-x-5 text-sm text-black font-bold justify-end">
-                    <div className="">
-                        <Link className="-mr-4" href="/learn">Learn</Link>
+                    <div className="dropdown -mr-6">
+                        <div tabIndex={0} role="button" className="text-sm m-1">Learn</div>
+                        <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB]  rounded-box w-max">
+                            <li>
+                                <Link href="/learn" className="flex flex-col -space-y-2 w-full">
+                                    <p className="w-full">Courses</p>
+                                    <p className="text-neutral-400">Tools for Web Developers</p>
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/learn" className="flex flex-col -space-y-2 w-full">
+                                    <p className="w-full">Solo Learn</p>
+                                    <p className="w-full text-neutral-400">Learn what it takes</p>
+                                    {/* <p className="text-neutral-400">Tools for Web Developers</p> */}
+                                </Link>
+                            </li>
+                        </ul>
                     </div>
                     <div className="dropdown">  
                         <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-max">
@@ -42,11 +57,11 @@ export default async function Navbar() {
                     </div>
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="text-sm m-1">Communities</div>
-                        <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-max">
+                        <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max">
                             <li>
                                 <Link href="/community/you" className="flex flex-col -space-y-2 w-full">
                                     <p className="w-full">Your Communities</p>
-                                    <p className="text-neutral-400">Communities you're apart of</p>
+                                    <p className="w-full text-neutral-400">Communities you're apart of</p>
                                 </Link>
                             </li>
                             <li>
@@ -92,7 +107,7 @@ export default async function Navbar() {
                     </div>
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="text-sm m-1">Creators</div>
-                        <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-max">
+                        <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max">
                             <li>
                                 <Link href="/learn" className="flex flex-col -space-y-2 w-full">
                                     <p className="w-full">Become a Creator</p>

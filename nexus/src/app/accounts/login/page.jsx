@@ -14,8 +14,8 @@ export default async function LoginPage(){
     return(
         <>
         <div className="min-h-screen flex items-center justify-center dark:bg-gray-950">
-            <div className="bg-white dark:bg-gray-900 shadow-md rounded-lg px-8 py-6 max-w-md overflow-y-hidden">
-                    <h1 className="text-2xl font-bold mb-4">Sign In</h1>
+            <div className="bg-[#EAEEF1] dark:bg-gray-900 drop-shadow-xl rounded-lg px-8 py-6 max-w-md overflow-y-hidden">
+                    <h1 className="text-2xl text-[#363840] drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] font-bold mb-4">Sign In</h1>
                     <form >
                         <div className="mb-4">
                             <label htmlFor="email" className="block text-gray-700 text-sm font-bold mb-2">

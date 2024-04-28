@@ -6,6 +6,7 @@ import DNavbar from "@/app/ui/navbar/daisy-navbar";
 import Head from "next/head";
 import styles from "@/app/ui/styles.module.css";
 import SmoothScroll from "@/app/ui/webanimate/SmoothScroll";
+import Footer from '@/app/ui/components/Footer'
 
 import "./globals.css";
 
@@ -27,7 +28,11 @@ export default async function RootLayout({
       <body className={`${inter.className} `}>
         <main className={`${styles.scroll} min-h-screen overflow-x-hidden`}>
           <DNavbar />
-          <SmoothScroll>{children}</SmoothScroll>
+          <SmoothScroll>
+            {children}
+            <Footer/>
+          </SmoothScroll>
+
           <Analytics />
           <SpeedInsights/>
         </main>

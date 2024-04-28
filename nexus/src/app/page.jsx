@@ -5,11 +5,17 @@ import Learn from "../.././public/assets-image/learn.png";
 import Freelance from "../.././public/assets-image/freelance.png";
 import Tools from "../.././public/assets-image/tools.png";
 import ManPrgm from "../.././public/assets-image/man-programming.png";
+import Plane from "../.././public/assets-image/ppr-air.png";
+import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
+import Footer from "@/app/ui/components/Footer"
 import { Analytics } from "@vercel/analytics/react";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { CustomEase } from "gsap/CustomEase";
+
 import { IoSearchSharp } from "react-icons/io5";
 import { CiChat1 } from "react-icons/ci";
 
@@ -19,7 +25,7 @@ import { CiChat1 } from "react-icons/ci";
 // https://unicode.org/emoji/charts/full-emoji-list.html
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
+  gsap.registerPlugin(ScrollTrigger, useGSAP, MotionPathPlugin, CustomEase);
 }
 
 export default function Home() {
@@ -62,6 +68,23 @@ export default function Home() {
     }) 
   })
   // end of panel animations
+  useGSAP( () => {
+    gsap.to('.planee', {
+      // duration: 20,
+      rotate: -2,
+      opacity:0,
+      motionPath: 'M1920,0Q1627.50675,765.688569,960,540t-960,539.999999',
+      ease: CustomEase.create("custom", "M0,0 C0,0.704 0.904,0.216 0.964,0.995 0.977,0.998 0.989,1 1,1 "),
+
+      scrollTrigger: {
+        trigger: '.planee',
+        toggleActions: 'play none none reset' ,
+        start: 'top top',
+        end: '+=600',
+        scrub: true,
+      }
+    })
+  })
 
 
 
@@ -167,12 +190,12 @@ export default function Home() {
     gsap.to('.chat', {
       translateY: -4,
       opacity: 1,
-      stagger: 2,
+      stagger: 1.5,
       scrollTrigger: {
         trigger: '.chat',
         toggleActions: 'play none reverse reset' ,
         start: 'top top',
-        end: '+=50',
+        end: '+=150',
         // scrub: true
       },
       ease: "bounce.in",
@@ -189,7 +212,7 @@ export default function Home() {
         trigger: '.end',
         toggleActions: 'play none reverse reset' ,
         start: 'top top',
-        pinSpacing: false
+        // pinSpacing: false
         // end: '+=800',
         // scrub: true,
       }
@@ -207,14 +230,37 @@ export default function Home() {
           trigger: en,
           toggleActions: 'play none reverse reset' ,
           start: 'top center',
-          end: '+=362',
-          pinSpacer: false,
-          pinSpacing: false,
+          end: '+=365',
+          // pinSpacer: false,
+          // pinSpacing: false,
+          // pin: true,
           // pin: true,
           scrub: true,
         }
       })
     })
+  })
+
+  useGSAP( () => {
+    // const endd = gsap.utils.toArray('.endPin');
+    // endd.forEach((en) => {
+      gsap.to('.endPin', {
+        // translateY: -10,
+        // opacity: 1,
+        // stagger: 2,
+        scrollTrigger: {
+          trigger: '.endPin',
+          toggleActions: 'play none reverse reset' ,
+          start: 'top center',
+          end: '+=3',
+          // pinSpacer: false,
+          pinSpacing: true,
+          pin: true,
+          // pin: true,
+          scrub: true,
+        }
+      })
+    // })
   })
 
   return (
@@ -271,6 +317,20 @@ export default function Home() {
             </div>
           </div>
         </div>
+        {/* <div className="z-0"> */}
+          <div id='plane' className="planee">
+            <Image  src={Plane2} width={48} height={48} className=""/>
+            {/* <div className="bg-[#00317D] w-4 h-4 rounded-full"/> */}
+
+          </div>
+          {/* <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            // xmlns:xlink="http://www.w3.org/1999/xlink" 
+            viewBox="0 0 1920 1080" 
+            shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+            <path d="M1920,0Q1627.50675,765.688569,960,540t-960,539.999999" transform="translate(0 0.000002)" fill="none" stroke="#3f5787" stroke-width="3.84"/>
+          </svg>
+        </div> */}
 
         <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-x-0 md:space-x-12 justify-center items-center px-0 md:px-12 ">
           <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
@@ -441,43 +501,14 @@ export default function Home() {
           </div>
           
         </div>
-        <div ref={(el) => theEnd = el} className="h-svh flex flex-col items-center justify-center">
-          <h1 className="end opacity-1 translate-y-4 font-bold text-8xl text-[#396BB7]">If you've reached</h1>
-          <h1 className="end2 opacity-0 translate-y-6 font-bold text-8xl text-[#396BB7]">this part then you</h1>
-          <h1 className="end2 opacity-0 translate-y-6 font-bold text-8xl text-[#396BB7]">must be <span className="underline">interested</span>.</h1>
+        <div ref={(el) => theEnd = el} className="endPin h-svh flex flex-col items-center justify-center">
+          <h1 className="end opacity-1 translate-y-4 font-bold text-8xl text-[#396BB7] mb-8">If you've reached</h1>
+          <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">this part then you</h1>
+          <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">must be <span className="underline">interested</span>.</h1>
           <Link href="/accounts/signup" 
           className="end2 opacity-0 translate-y-6 bg-[#396BB7] mt-4 px-4 py-2 rounded-full font-bold text-lg text-white transition-all ease-in-out duration-150 hover:scale-105 ">Get started today</Link>
         </div>
-        <div className="h-[16rem] w-full bg-[#396BB7] flex flex-row space-x-6 p-8">
-            <div className="mr-16">
-              <h1 className="text-xl font-bold text-blue-200">Nexus</h1>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-medium text-blue-200">Resources</h1>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-semibold text-blue-200">Partners</h1>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-semibold text-blue-200">Contact</h1>
-              <ul className="text-blue-200 text-sm font-medium">
-                <li className="">Contact Us</li>
-              </ul>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-semibold text-blue-200">Legal</h1>
-              <ul className="text-blue-200 text-sm font-medium">
-                <li className="">Privacy Policy</li>
-                <li className="">Terms of Service</li>
-              </ul>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-semibold text-blue-200">Join our Newsletter</h1>
-              <ul className="text-blue-200 text-sm font-medium">
-                <li className=""><Link href="/newsletter">Newsletter</Link></li>
-              </ul>
-            </div>
-        </div>
+        {/* <Footer/> */}
       </div>
       {/* </SmoothScroll> */}
       {/* </ReactLenis> */}

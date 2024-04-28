@@ -2,58 +2,35 @@ import Link from "next/link";
 
 export default function Footer() {
     return(
-        <section className="flex flex-row space-x-24 mt-12 p-12 px-24 border-2 border-neutral-100">
-
-            <div className="text-xl font-bold">
-                Nexus
+        <div className="h-[16rem] w-full bg-[#396BB7] grid grid-cols-3 grid-rows-2 md:flex flex-row space-x-6 p-8">
+            <div className="mr-16">
+              <h1 className="text-xl font-bold text-blue-200">Nexus</h1>
             </div>
-
-            <div className="flex flex-col text-sm font-semibold mt-1">
-                
-                <div>
-                    <h1>Resources</h1>
-                </div>
-                <div className="font-normal text-neutral-500">
-                    <div>
-                        <ul>
-                            <li><Link href="">Our platform</Link></li>
-                        </ul>
-                    </div>
-                </div>
-
+            <div className="flex flex-col">
+              <h1 className="text-lg font-medium text-blue-200">Resources</h1>
             </div>
-
-            <div className="flex flex-col text-sm font-semibold mt-1">
-                
-                <div>
-                    <h1>About Us</h1>
-                </div>
-                <div className="font-normal text-neutral-500">
-                    <div>
-                        <ul>
-                            <li><Link href="">Our Mission</Link></li>
-                            <li><Link href="/contact">Contact</Link></li>
-                        </ul>
-                    </div>
-                </div>
-
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Partners</h1>
             </div>
-            
-            <div className="flex flex-col text-sm font-semibold mt-1">
-                
-                <div>
-                    <h1>Legal</h1>
-                </div>
-                <div className="font-normal text-neutral-500">
-                    <div>
-                        <ul>
-                            <li><Link href="">Privacy Policy</Link></li>
-                        </ul>
-                    </div>
-                </div>
-
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Contact</h1>
+              <ul className="text-blue-200 text-sm font-medium">
+                <li className="">Contact Us</li>
+              </ul>
             </div>
-
-        </section>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Legal</h1>
+              <ul className="text-blue-200 text-sm font-medium">
+                <li className="">Privacy Policy</li>
+                <li className="">Terms of Service</li>
+              </ul>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Join our Newsletter</h1>
+              <ul className="text-blue-200 text-sm font-medium">
+                <li className=""><Link href="/newsletter">Newsletter</Link></li>
+              </ul>
+            </div>
+        </div>
     )
 }
