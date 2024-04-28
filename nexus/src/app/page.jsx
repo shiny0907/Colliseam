@@ -4,17 +4,19 @@ import Image from "next/image";
 import Learn from "../.././public/assets-image/learn.png";
 import Freelance from "../.././public/assets-image/freelance.png";
 import Tools from "../.././public/assets-image/tools.png";
+import ManPrgm from "../.././public/assets-image/man-programming.png";
 import { Analytics } from "@vercel/analytics/react";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { IoSearchSharp } from "react-icons/io5";
-
+import { CiChat1 } from "react-icons/ci";
 
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
 // https://webdevresources.info/
+// https://unicode.org/emoji/charts/full-emoji-list.html
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -37,6 +39,32 @@ export default function Home() {
     gsap.to(landButton, { y: -3, opacity: 1, delay: 1.1 });
 
   });
+  // panels
+  useGSAP( () => {
+    const pnls = gsap.utils.toArray('.panel');
+    pnls.forEach( (pnl) => {
+      gsap.to(pnl, {
+        translateY: -6,
+        opacity: 1,
+        duration: 1
+      })
+    }) 
+  })
+
+  useGSAP( () => {
+    const pnls = gsap.utils.toArray('.panel2');
+    pnls.forEach( (pnl) => {
+      gsap.to(pnl, {
+        translateY: 6,
+        opacity: 1,
+        duration: 1
+      })
+    }) 
+  })
+  // end of panel animations
+
+
+
 
   let theLandLearns = useRef(null);
 
@@ -85,14 +113,13 @@ export default function Home() {
       scrollTrigger: {
         trigger: ".sloganVideo",
         start: 'top top',
-        end: '+=650',
+        end: '+=780',
         scrub: true,
         pinSpacing: true,
         pin: true,
       },
       // duration: 20,
     })
-    
   })
 
   useGSAP( () => {
@@ -115,10 +142,10 @@ export default function Home() {
       scrollTrigger: {
         trigger: '.sololearn',
         start: 'top top',
-        end: '+=70',
+        end: '+=45',
         scrub: true
       },
-      ease: "slow(0.7,0.7,false)",
+      // ease: "slow(0.7,0.7,false)",
     })
   })
 
@@ -133,6 +160,61 @@ export default function Home() {
         scrub: true
       },
       ease: "slow(0.7,0.7,false)",
+    })
+  })
+
+  useGSAP( () => {
+    gsap.to('.chat', {
+      translateY: -4,
+      opacity: 1,
+      stagger: 2,
+      scrollTrigger: {
+        trigger: '.chat',
+        toggleActions: 'play none reverse reset' ,
+        start: 'top top',
+        end: '+=50',
+        // scrub: true
+      },
+      ease: "bounce.in",
+      duration: .8,
+    })
+  } )
+
+  let theEnd = useRef(null);
+  useGSAP( () => {
+    gsap.to('.end', {
+      translateY: -6,
+      opacity: 0,
+      scrollTrigger: {
+        trigger: '.end',
+        toggleActions: 'play none reverse reset' ,
+        start: 'top top',
+        pinSpacing: false
+        // end: '+=800',
+        // scrub: true,
+      }
+    })
+  })
+
+  useGSAP( () => {
+    const endd = gsap.utils.toArray('.end2');
+    endd.forEach((en) => {
+      gsap.to(en, {
+        translateY: -10,
+        opacity: 1,
+        // stagger: 2,
+        scrollTrigger: {
+          trigger: en,
+          toggleActions: 'play none reverse reset' ,
+          start: 'top center',
+          end: '+=400',
+          pinSpacer: false,
+          pinSpacing: false,
+          // pin: true,
+          scrub: true,
+          markers: true
+        }
+      })
     })
   })
 
@@ -181,12 +263,12 @@ export default function Home() {
 
           <div className="hidden md:flex flex-col justify-items-center h-4 -space-y-12 pl-24">
             <div className="flex flex-row space-x-4 space-y-24">
-              <div ref={(el) => (landPnl1 = el)} className="w-48 h-72 bg-[#D9D9D9] p rounded-xl" />
-              <div ref={(el) => (landPnl2 = el)} className="w-48 h-72 bg-[#D9D9D9] p rounded-xl" />
+              <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-xl" />
+              <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-xl" />
             </div>
             <div className="flex flex-row space-x-4 space-y-24">
-              <div ref={(el) => (landPnl3 = el)} className="w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-xl" />
-              <div ref={(el) => (landPnl4 = el)} className="w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-xl" />
+              <div className="panel opacity-0 translate-y-6 w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-xl" />
+              <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-xl" />
             </div>
           </div>
         </div>
@@ -245,7 +327,8 @@ export default function Home() {
                                 <div className="flex flex-col">
                                   <p className="text-sm">JavaScript</p>
                                     <ul className="ml-2 text-sm">
-                                      <li>What is it?</li>
+                                      <li>Setup</li>
+                                      <li>What is JS?</li>
                                       <li>Basic Syntax</li>
                                       <li>Primitives</li>
                                       <li>Variables</li>
@@ -261,13 +344,18 @@ export default function Home() {
                                   JavaScript is a scripting or programming language that allows you to implement complex features on web pages 
                                   <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript"> (MDN Web Docs)</Link>.
                                 </p>
+                                <p className="ml-1 font-medium">Here's an example:</p>
+                                <div className=" bg-zinc-700 text-gray-100 p-1 px-2 rounded-full flex w-max">
+                                  <pre data-prefix="1"><code>console.log('Hello World!')</code></pre>  
+                                </div>
+                              </div>
+                              <div className="flex flex-col space-y-2 h-full">
+                                <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md"><h1 className="text-white font-semibold">"Woah! This is intimidating..."</h1></div>
+                                <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md"><h1 className="text-white font-semibold">"Let me ask someone for help..."</h1></div>
                               </div>
                           </div>
-
                       </div>
-
                     </div>
-
                 </div>
                 <div ref={theSlogans} className=" text-left flex flex-col relative font-bold text-8xl text-sky-900">
                   <h1 className="slogan translate-x-80 opacity-0">LEARN.</h1>
@@ -277,7 +365,7 @@ export default function Home() {
 
             </div>
         </div>
-        <div className="bg-[#E2E7EB] z-10 h-svh grid items-center justify-items-center md:justify-items-start">
+        <div className="z-10 h-svh grid items-center justify-items-center md:justify-items-start">
             <div className="ml-12 flex items-center justify-center md:w-[65rem] h-[35rem] bg-[#4161C3] rounded-xl">
                 <div className="flex flex-col justify-center space-y-6 h-full p-12">
                   <div className="w-3/4 px-2">
@@ -292,15 +380,103 @@ export default function Home() {
                   </div>
 
                   <div className="bg-gray-200 rounded-xl flex flex-col justify-center max-h-28 grow p-2">
-                    <h1 className="text-xl text-sky-900 font-bold ">Recruiters  & Skill seekers</h1>
+                    <h1 className="text-xl text-sky-900 font-bold ">Recruiters & Clients</h1>
                     <p className="text-stone-900 font-semibold">
                     Stop scrolling the web searching for the right developer to help you on your project because you’ve found the right place. 
                     Nexus is your last stop in finding skilled and well-trained developers ready for your tasks.
                     </p>
                   </div>
-
                 </div>
                 <div className="md:ml-auto w-[100rem] h-5/6 bg-zinc-300 rounded-xl -mr-48 " />
+            </div>
+        </div>
+        <div className="h-svh grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
+          <div className="flex items-center space-x-20">
+            <Image src={ManPrgm} width={400} height={600}/>
+            <div className="bg-[#D9D9D9] h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
+              <div className="bg-indigo-700 w-12 h-12 rounded-full -mt-1 -ml-6 "/>
+              <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt-1 -ml-6 "/>
+              <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt-1 -ml-6 "/>
+              <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt -ml-6 "/>
+
+          
+            </div>
+          </div>
+          {/* <div className="bg-[#D9D9D9] h-full w-2 rounded-full">
+
+
+          </div> */}
+          <div className="flex flex-col space-y-6 w-full">
+            <div className="flex flex-col w-full">
+              <h1 className="font-bold text-xl text-sky-900 mb-2">Community</h1>
+              <p className="font-semibold text-sm">
+                Unlike other course platforms, we provide communities where you can interact with 
+                others which smoothens out the learning process which can get intimidating at times.
+              </p>
+            </div>
+
+            <div className="flex flex-col w-full">
+              <h1 className="font-bold text-xl text-[#396BB7] mb-2">Productivity</h1>
+              <p className="font-semibold text-sm">
+                An important step to becoming a good developer is learning when to take breaks. 
+                Can’t do it on your own? We got you covered. 
+                Set break intervals so you can go spend time AFK.
+              </p>
+            </div>
+
+            <div className="flex flex-col w-full">
+              <h1 className="font-bold text-xl text-[#396BB7] mb-2">User safety and positivity</h1>
+              <p className="font-semibold text-sm">
+                On our platform we value a safe and positive environment which enables growth and an enjoyable learning experience. 
+                As a result, we are implementing parental controls policy for kids under the age of 14years old.
+              </p>
+            </div>
+
+            <div className="flex flex-col w-full">
+              <h1 className="font-bold text-xl text-[#396BB7] mb-2">Giving back</h1>
+              <p className="font-semibold text-sm">
+                It’s important to give back to the community, whether through donations or simply writing courses to share your knowledge. 
+                What good is knowledge if you can share it?
+              </p>
+            </div>
+          </div>
+          
+        </div>
+        <div ref={(el) => theEnd = el} className="h-svh flex flex-col items-center justify-center">
+          <h1 className="end opacity-1 translate-y-4 font-bold text-8xl text-[#396BB7]">If you've reached this</h1>
+          <h1 className="end2 opacity-0 translate-y-6 font-bold text-8xl text-[#396BB7]">this part then you</h1>
+          <h1 className="end2 opacity-0 translate-y-6 font-bold text-8xl text-[#396BB7]">must be <span className="underline">interested</span>.</h1>
+          <Link href="/accounts/signup" 
+          className="end2 opacity-0 translate-y-6 bg-[#396BB7] mt-4 px-4 py-2 rounded-full font-bold text-lg text-white transition-all ease-in-out duration-150 hover:scale-105 ">Get started today</Link>
+        </div>
+        <div className="h-[16rem] w-full bg-[#396BB7] flex flex-row space-x-6 p-8">
+            <div className="mr-16">
+              <h1 className="text-xl font-bold text-blue-200">Nexus</h1>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-medium text-blue-200">Resources</h1>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Partners</h1>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Contact</h1>
+              <ul className="text-blue-200 text-sm font-medium">
+                <li className="">Contact Us</li>
+              </ul>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Legal</h1>
+              <ul className="text-blue-200 text-sm font-medium">
+                <li className="">Privacy Policy</li>
+                <li className="">Terms of Service</li>
+              </ul>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="text-lg font-semibold text-blue-200">Join our Newsletter</h1>
+              <ul className="text-blue-200 text-sm font-medium">
+                <li className=""><Link href="/newsletter">Newsletter</Link></li>
+              </ul>
             </div>
         </div>
       </div>
