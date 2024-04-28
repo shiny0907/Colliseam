@@ -449,7 +449,7 @@ export default function Home() {
           <Link href="/accounts/signup" 
           className="end2 opacity-0 translate-y-6 bg-[#396BB7] mt-4 px-4 py-2 rounded-full font-bold text-lg text-white transition-all ease-in-out duration-150 hover:scale-105 ">Get started today</Link>
         </div>
-        <div className="h-[16rem] w-full bg-[#396BB7] flex flex-row space-x-6 p-8">
+        <div className="h-[17rem] w-full bg-[#396BB7] flex flex-row space-x-6 p-8">
             <div className="mr-16">
               <h1 className="text-xl font-bold text-blue-200">Nexus</h1>
             </div>
