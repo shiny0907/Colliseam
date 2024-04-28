@@ -207,12 +207,11 @@ export default function Home() {
           trigger: en,
           toggleActions: 'play none reverse reset' ,
           start: 'top center',
-          end: '+=400',
+          end: '+=370',
           pinSpacer: false,
           pinSpacing: false,
           // pin: true,
           scrub: true,
-          markers: true
         }
       })
     })
@@ -392,7 +391,7 @@ export default function Home() {
         </div>
         <div className="h-svh grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
           <div className="flex items-center space-x-20">
-            <Image src={ManPrgm} width={400} height={600}/>
+            <Image src={ManPrgm} width={400} height={600} alt="Man programming."/>
             <div className="bg-[#D9D9D9] h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
               <div className="bg-indigo-700 w-12 h-12 rounded-full -mt-1 -ml-6 "/>
               <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt-1 -ml-6 "/>
