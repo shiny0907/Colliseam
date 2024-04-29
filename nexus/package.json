@@ -24,6 +24,7 @@
     "@vercel/analytics": "^1.2.2",
     "@vercel/postgres": "^0.7.2",
     "@vercel/speed-insights": "^1.0.10",
+    "animate.css": "^4.1.1",
     "axios": "^1.6.8",
     "bcrypt": "^5.1.1",
     "daisyui": "^4.9.0",
