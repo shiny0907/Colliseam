@@ -12,8 +12,8 @@ export default function CoursesSearch() {
             
             <div className="text-2xl pb-4">
                 <form action="">
-                    <label htmlFor="" className="mr-4">Search:</label>
-                    <input type="text" placeholder="web development" className="px-2 border rounded-lg" />
+                    <label htmlFor="" className="mr-4 text-[#396BB7] font-bold">Search for courses:</label>
+                    <input type="text" className="bg-[#A4BDE2] placeholder:text-slate-400 outline-none focus:outline-[#AEC4E6] text-white text-lg px-2 rounded-full" />
                 </form>
             </div>
             

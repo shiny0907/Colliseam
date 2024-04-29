@@ -1,10 +1,10 @@
-import { type NextRequest } from 'next/server'
+import { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { updateSession } from '@/utils/supabase/middleware'
 import { createClient } from '@/utils/supabase/server'
 // import { redirect } from 'next/navigation'
 
-export async function middleware(request: NextRequest) {
+export async function middleware(request) {
   const supabase = createClient()
   const { data, error } = await supabase.auth.getUser();
   
@@ -18,31 +18,28 @@ export async function middleware(request: NextRequest) {
   let username = '';
 
   try {
-    // setLoading(true)
 
-    const { data: {data: any}, error }: { data: any, error: any } = await supabase
+    let { data: profiles, error } = await supabase
       .from('profiles')
-      .select(`username`)
-      .eq('id', data?.user?.id)
-      .single()
+      .select('username')
 
     if (error) {
       throw error
     }
-    const userData = data as unknown as { username: string } | null;
+    username = profiles[0].username
 
-    if (data && userData !== null) {
-      username = userData.username
-      console.log('Username: ' + username)
+    if (data && username !== null) {
+      // username = userData.username
+      console.log('Username is, gotten from middleware: ' + username)
     }
   } catch (error) {
     console.log('Error loading user data! ' + error)
   }
 
-  if(data?.user && (username === '' || username === null) && request.nextUrl.pathname.startsWith('/accounts/setup')) {
+  if(data?.user && (username === '' || username === null || username === 'undefined') && request.nextUrl.pathname.startsWith('/accounts/setup')) {
     console.log('User is logged in, but hasnt setup their profile. Redirecting to /accounts/setup.')
     return NextResponse.next();
-  } else if(data?.user && (username !== '' || username !== null) && request.nextUrl.pathname.startsWith('/accounts/setup')) {
+  } else if(data?.user && (username !== '' || username !== null || username !== 'undefined') && request.nextUrl.pathname.startsWith('/accounts/setup')) {
     console.log('User is logged in and has setup their profile. Redirecting to /home.')
     const url = request.nextUrl.clone();
     url.pathname = '/home'

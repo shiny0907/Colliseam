@@ -15,7 +15,7 @@ export default function Footer() {
             <div className="flex flex-col">
               <h1 className="text-lg font-semibold text-blue-200">Contact</h1>
               <ul className="text-blue-200 text-sm font-medium">
-                <li className="">Contact Us</li>
+                <li className=""><Link href='/contact'>Contact Us</Link></li>
               </ul>
             </div>
             <div className="flex flex-col">

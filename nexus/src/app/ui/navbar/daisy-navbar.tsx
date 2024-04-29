@@ -31,7 +31,7 @@ export default async function Navbar() {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/learn" className="flex flex-col -space-y-2 w-full">
+                                <Link href="/learn/solo" className="flex flex-col -space-y-2 w-full">
                                     <p className="w-full">Solo Learn</p>
                                     <p className="w-full text-neutral-400">Learn what it takes</p>
                                     {/* <p className="text-neutral-400">Tools for Web Developers</p> */}

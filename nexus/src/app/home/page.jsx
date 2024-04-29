@@ -21,7 +21,7 @@ export default async function Home() {
     if(data?.user){
         return(
             <>
-                <div className="flex flex-col p-4">
+                <div className="h-svh flex flex-col p-4">
                     <div className="flex flex-row items-center bg-red-500">
                         {/* <h1 className='text-3xl font-bold'>Home</h1> */}
                         <div>[Insert profile picture]</div>

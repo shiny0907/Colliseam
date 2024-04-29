@@ -3,11 +3,11 @@ import Link from "next/link";
 export default function SoloLearn() {
 
     return (
-        <div className="ml-10 flex flex-col space-y-12">
+        <div className="ml-10 flex flex-col space-y-12 bg-[#EEEFF0] p-4 rounded-lg">
             <div className="text-3xl mb-2">
-                <h1 className="font-bold">Introduction</h1>
+                <h1 className="font-bold text-[#396BB7]">Introduction</h1>
             </div>
-            <div className="text-wrap w-5/6">
+            <div className="text-wrap w-5/6 ">
                 <h1 className="text-xl font-semibold">Welcome!</h1>
                 <p>
                     Welcome to the Nexus Solo Learn page! 
