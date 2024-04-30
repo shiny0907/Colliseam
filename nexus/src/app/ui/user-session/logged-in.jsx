@@ -1,9 +1,6 @@
 // 'use client'
 import Link from "next/link";
-import { handleSpecificLoad } from "@/global/functionality/storing";
-import Image from "next/image";
 import { createClient } from "@/utils/supabase/server";
-import { useCallback} from "react";
 import AvatarPic from "@/app/accounts/settings/components/AvatarPic"
 
 export default async function LoggedIn() {

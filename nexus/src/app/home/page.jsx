@@ -1,5 +1,9 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/utils/supabase/server";
+import AvatarPic from "@/app/accounts/settings/components/AvatarPic"
+import LevelCard from "@/app/profile/components/Levelcard";
+import AchievementsCard from "@/app/profile/components/AchievementsCard";
+
 import Link from "next/link"
 
 export default async function Home() {
@@ -9,30 +13,72 @@ export default async function Home() {
     const userInfo = {
         email: "",
         username: "",
-        id: ""
+        userId: "",
+        avatarUrl: ''
     }
 
-    const {data, error} = await supabase.auth.getUser()
-    if(data?.user){
-        userInfo.email = data?.user.email;
+    const { data: {user}, error } = await supabase.auth.getUser()    
+    if(user){
+        userInfo.email = user?.email;
+    }
+
+    try{
+        const { data, error, status } = await supabase
+            .from('profiles')
+            .select(`username, avatar_url`)
+            .eq('id', user?.id)
+            .single()
+        console.log("User ID is: " + user?.id)
+        if(error && status !== 406){
+            throw error
+        }
+
+        if(user){
+            console.log("User id is: " + user?.id)
+            userInfo.avatarUrl = data.avatar_url
+            userInfo.username = data.username
+            userInfo.userId = user?.id
+            
+            // setUserId(user?.id)
+            // setUsername(data.username)
+            // setAvatarUrl(data.avatar_url)
+        }
+    } catch (error) {
+        // alert('Error loading user data!')
+        // alert('Error: ' + error)
+        console.log('Error loading user data! ' + error.message)
     }
 
 
-    if(data?.user){
+    if(user){
         return(
             <>
-                <div className="h-svh flex flex-col p-4">
-                    <div className="flex flex-row items-center bg-red-500">
-                        {/* <h1 className='text-3xl font-bold'>Home</h1> */}
-                        <div>[Insert profile picture]</div>
-                        <h4 className='text-3xl font-semibold'>Welcome {userInfo.email}!</h4>
-                    </div>
-                    <div>
-                        <h2 className='text-2xl'>Recommended Courses</h2>
-                        <div>
-                            [insert carousal of courses]
+                <div className="h-dvh grid grid-rows-2 p-4">
+                    <div className="">
+                        <div className="flex flex-col items-center justify-center rounded-full">
+                            <AvatarPic
+                                uid={user?.id ?? null}
+                                url={"/"+ userInfo.avatarUrl ?? "https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"}
+                                size={200}                            
+                            />
+                            <h4 className='text-3xl font-semibold'>Welcome {userInfo.username}!</h4>
+
                         </div>
                     </div>
+                    <div className="h-full flex flex-row space-x-8">
+                        <div className="p-4 bg-[#EEEFF0] h-full w-1/4 md:w-1/6 rounded-lg flex justify-center">
+                            <h2 className='text-2xl font-bold'>Friends</h2>                                                        
+                        </div>
+                        <div className="flex flex-row space-x-4 w-full">
+                            <div className="w-full md:w-2/5 h-1/2 md:h-full">
+                                <AchievementsCard className={`h-full md:h-1/2`}/>
+                            </div>
+                        </div>
+                        <div className="flex self-end">
+                                <LevelCard className={`w-full`} xp={0}/>
+                            </div>
+                    </div>
+                    
                 </div>
             </>
         )
