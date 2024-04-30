@@ -272,14 +272,14 @@ export default function Home() {
         options={{ lerp: 0.1, duration: 1.5, smoothTouch: true }}
       > */}
       <div className="bg-[#E2E7EB] flex flex-col  ">
-        <div className="h-svh flex flex-row mt-12">
+        <div className="h-svh flex justify-center flex-row mt-12">
           <div className="flex flex-col justify-center -mt-48 p-12 w-full md:w-1/2">
             <h1
               ref={(el) => (landText = el)}
               className=" opacity-0 translate-y-10 text-6xl text-[#1E1E1E] font-bold"
             >
-              A home for <span className="text-[#00317D]">developers,</span>{" "}
-              market for <span className="text-[#00317D]">recruiters</span>
+              A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
+              market<br></br> for <span className="text-[#00317D]">recruiters</span>
             </h1>
             <p
               ref={(el) => (landSlogan = el)}
