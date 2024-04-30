@@ -9,7 +9,7 @@ import Plane from "../.././public/assets-image/ppr-air.png";
 import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
 import Footer from "@/app/ui/components/Footer"
 import { Analytics } from "@vercel/analytics/react";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
@@ -263,14 +263,17 @@ export default function Home() {
     // })
   })
 
+
+  const [counter, setCounter] = useState(0);
+
+  useEffect( () => {
+
+  }, [])
+
   return (
     <>
       <Analytics />
-      {/* <SmoothScroll> */}
-      {/* <ReactLenis
-        root
-        options={{ lerp: 0.1, duration: 1.5, smoothTouch: true }}
-      > */}
+
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className="h-svh flex flex-row mt-12">
           <div className="flex flex-col justify-center -mt-48 p-12 w-full md:w-1/2">

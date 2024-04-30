@@ -7,6 +7,7 @@ import Head from "next/head";
 import styles from "@/app/ui/styles.module.css";
 import SmoothScroll from "@/app/ui/webanimate/SmoothScroll";
 import Footer from '@/app/ui/components/Footer'
+import Preload from '@/utils/preload'
 
 import "./globals.css";
 
@@ -26,7 +27,9 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} `}>
+      {/* <Preload/> */}
         <main className={`${styles.scroll} min-h-screen overflow-x-hidden`}>
+          
           <DNavbar />
           <SmoothScroll>
             {children}
