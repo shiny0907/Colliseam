@@ -280,7 +280,7 @@ export default function Home() {
             <div>
             <h1
               ref={(el) => (landText = el)}
-              className=" opacity-0 translate-y-10 text-6xl text-[#1E1E1E] font-bold"
+              className=" opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold"
             >
               A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
               market<br></br> for <span className="text-[#00317D]">recruiters</span>

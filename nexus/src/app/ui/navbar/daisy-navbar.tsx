@@ -16,11 +16,11 @@ export default async function Navbar() {
 
   return (
     <div
-      className={`${inter.className} bg-[#C8D9E8] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}
+      className={`${inter.className} bg-[#E2E7EB] px-4  navbar flex space-x-11 sticky top-0 justify-between`}
     >
       <div className="flex-0 items-center">
         <Link
-          className="w-1/2 h-12 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold"
+          className="w-1/2 h-14 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold"
           href={data?.user ? "/home" : "/"}
         >
           <Image
@@ -184,7 +184,7 @@ export default async function Navbar() {
       {!data?.user && (
         <div className="ml-auto">
           <Link
-            className=" bg-[#00317D] text-white font-bold py-2 px-5 rounded-full text-lg"
+            className=" bg-[#00317D] text-[#f2f2f2] text-white font-bold py-2 px-4 text-sm m-1 rounded-full text-lg"
             href="/accounts/signup"
           >
             Get Started
