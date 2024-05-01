@@ -273,7 +273,8 @@ export default function Home() {
       > */}
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className="h-svh flex justify-center flex-row mt-12">
-          <div className="flex flex-col justify-center -mt-48 p-12 w-full md:w-1/2">
+          <div className="flex flex-col justify-center items-center -mt-48 p-12 w-full md:w-3/5">
+            <div>
             <h1
               ref={(el) => (landText = el)}
               className=" opacity-0 translate-y-10 text-6xl text-[#1E1E1E] font-bold"
@@ -283,7 +284,7 @@ export default function Home() {
             </h1>
             <p
               ref={(el) => (landSlogan = el)}
-              className="opacity-0 translate-y-5 text-[#396BB7] text-lg font-semibold"
+              className="opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold"
             >
               Learn. Create. Explore.
             </p>
@@ -304,16 +305,17 @@ export default function Home() {
                 Login
               </Link>
             </div>
+            </div>
           </div>
 
-          <div className="hidden md:flex flex-col justify-items-center h-4 -space-y-12 pl-24">
+          <div className="hidden md:flex flex-col h-4 -space-y-12 w-2/5	">
             <div className="flex flex-row space-x-4 space-y-24">
-              <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-xl" />
-              <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-xl" />
+              <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-3xl" />
+              <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-3xl" />
             </div>
             <div className="flex flex-row space-x-4 space-y-24">
-              <div className="panel opacity-0 translate-y-6 w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-xl" />
-              <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-xl" />
+              <div className="panel opacity-0 translate-y-6 w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-3xl" />
+              <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-3xl" />
             </div>
           </div>
         </div>
