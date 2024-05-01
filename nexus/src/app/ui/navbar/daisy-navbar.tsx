@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from 'next/image';
 import { inter } from "@/app/ui/fonts";
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
+import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp"
 
 export default async function Navbar() {
   const supabase = createClient();
@@ -16,14 +18,19 @@ export default async function Navbar() {
     <div
       className={`${inter.className} bg-[#C8D9E8] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}
     >
-      <div className="flex-0">
+      <div className="flex-0 items-center">
         <Link
-          className=" bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold"
+          className="w-1/2 h-12 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold"
           href={data?.user ? "/home" : "/"}
         >
-          {" "}
-          {/* {session ? '/home' : "/"} */}
-          Nexus
+          <Image
+          src={NexusLogoWebp}
+          width={350}
+          height={300}
+          alt=''
+          />
+          
+
         </Link>
       </div>
       <div className="flex flex-1 ml-auto space-x-5 text-sm text-black font-bold justify-end">
@@ -159,17 +166,17 @@ export default async function Navbar() {
             className="dropdown-content z-[1] menu p-2 -translate-x-20 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
           >
             <li>
-              <Link href="/learn" className="flex flex-col -space-y-2 w-full">
+              <Link href="/creator/become-a-creator" className="flex flex-col -space-y-2 w-full">
                 <p className="w-full">Become a Creator</p>
-                <p className="text-neutral-400">Tools for Web Developers</p>
+                <p className="text-neutral-400">Tools for future prospects<br/> and what it takes.</p>
               </Link>
             </li>
-            <li>
-              <Link href="/learn" className="flex flex-col -space-y-2 w-full">
-                <p className="w-full">Learn what it takes</p>
+            {/* <li> */}
+              {/* <Link href="/learn" className="flex flex-col -space-y-2 w-full"> */}
+                {/* <p className="w-full">Learn what it takes</p> */}
                 {/* <p className="text-neutral-400">Tools for Web Developers</p> */}
-              </Link>
-            </li>
+              {/* </Link> */}
+            {/* </li> */}
           </ul>
         </div>
       </div>
