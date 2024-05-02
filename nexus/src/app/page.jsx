@@ -15,6 +15,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
+import {AlergiaWideBold} from '@/utils/fonts/font'
 
 import { IoSearchSharp } from "react-icons/io5";
 import { CiChat1 } from "react-icons/ci";
@@ -263,24 +264,17 @@ export default function Home() {
     // })
   })
 
-
-  const [counter, setCounter] = useState(0);
-
-  useEffect( () => {
-
-  }, [])
-
   return (
     <>
       <Analytics />
 
       <div className="bg-[#E2E7EB] flex flex-col  ">
-        <div className="h-svh flex justify-center flex-row mt-12">
+        <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12`}>
           <div className="flex flex-col justify-center items-center -mt-48 p-12 w-full md:w-3/5">
             <div>
             <h1
               ref={(el) => (landText = el)}
-              className=" opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold"
+              className={`opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}
             >
               A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
               market<br></br> for <span className="text-[#00317D]">recruiters</span>
@@ -328,14 +322,6 @@ export default function Home() {
             {/* <div className="bg-[#00317D] w-4 h-4 rounded-full"/> */}
 
           </div>
-          {/* <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            // xmlns:xlink="http://www.w3.org/1999/xlink" 
-            viewBox="0 0 1920 1080" 
-            shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
-            <path d="M1920,0Q1627.50675,765.688569,960,540t-960,539.999999" transform="translate(0 0.000002)" fill="none" stroke="#3f5787" stroke-width="3.84"/>
-          </svg>
-        </div> */}
 
         <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-x-0 md:space-x-12 justify-center items-center px-0 md:px-12 ">
           <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">

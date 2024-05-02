@@ -21,7 +21,7 @@ export async function login(formData: FormData) {
     redirect('/error')
   }
 
-  revalidatePath('/', 'layout')
+  revalidatePath('/home', 'layout')
   redirect('/home')
 }
 
@@ -36,11 +36,12 @@ export async function signup(formData: FormData) {
   }
 
   const { error } = await supabase.auth.signUp(data)
+  console.log("Error with sign up: " + error?.message, "Error code: " + error?.code)
 
   if (error) {
     redirect('/error')
   }
 
-  revalidatePath('/', 'layout')
+  revalidatePath('/auth/notification', 'layout')
   redirect('/auth/notification')
 }

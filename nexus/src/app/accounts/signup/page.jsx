@@ -10,7 +10,7 @@ export default function SignUpPage() {
       <div className="min-h-screen flex items-center justify-center dark:bg-gray-950">
         <div className="bg-[#EAEEF1] dark:bg-gray-900 drop-shadow-xl rounded-lg px-8 py-6 max-w-md overflow-y-hidden">
           <h1 className="text-2xl text-[#363840] drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] font-bold mb-4">Sign Up</h1>
-          <form action="/auth/signup" method="post">
+          <form >
             <div className="mb-4">
               <label
                 htmlFor="email"
