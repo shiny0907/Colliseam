@@ -35,7 +35,7 @@ export default function AccountForm({ user }) {
       }
     } catch (error) {
       alert('Error loading user data!')
-      alert('Error: ' + error)
+      alert('Error: ' + error.message)
     } finally {
       setLoading(false)
     }
@@ -62,6 +62,7 @@ export default function AccountForm({ user }) {
     } catch (error) {
       // alert('User ID: ' + user?.id)
       alert('Error updating the data!')
+      alert('Error: ' + error.message)
       setErrorr(error.message)
     } finally {
       setLoading(false)

@@ -15,46 +15,12 @@ export async function middleware(request) {
     return NextResponse.redirect('/accounts/login')
   }
 
-  let username = '';
-
-  try {
-
-    let { data: profiles, error } = await supabase
-      .from('profiles')
-      .select('username')
-
-    if (error) {
-      throw error
-    }
-    username = profiles[0].username
-
-    if (data && username !== null) {
-      // username = userData.username
-      console.log('Username is, gotten from middleware: ' + username)
-    }
-  } catch (error) {
-    console.log('Error loading user data! ' + error)
-  }
-
-  if(data?.user && (username === '' || username === null || username === 'undefined') && request.nextUrl.pathname.startsWith('/accounts/setup')) {
-    console.log('User is logged in, but hasnt setup their profile. Redirecting to /accounts/setup.')
-    return NextResponse.next();
-  } else if(data?.user && (username !== '' || username !== null || username !== 'undefined') && request.nextUrl.pathname.startsWith('/accounts/setup')) {
-    console.log('User is logged in and has setup their profile. Redirecting to /home.')
-    const url = request.nextUrl.clone();
-    url.pathname = '/home'
-
-    return NextResponse.redirect(url)
-  } else if(!data?.user && request.nextUrl.pathname.startsWith('/accounts/setup')) {
-    console.log('User is not logged in and trying to go to /accounts/setup. Redirecting to login page.')
-    return NextResponse.redirect('/accounts/login')
-  }
+  
 
   if(data?.user && request.nextUrl.pathname.startsWith('/accounts/login')) {
     console.log('User is logged in and trying to go to /accounts/login. Redirecting to /home.')
     const url = request.nextUrl.clone();
     url.pathname = '/home'
-
     return NextResponse.redirect(url)
   } else if(!data?.user && request.nextUrl.pathname.startsWith('/accounts/login')) {
     console.log('User is not logged in and trying to go to /accounts/login. Redirecting to login page.')
@@ -70,7 +36,7 @@ export async function middleware(request) {
   }
 
   if(data?.user && request.nextUrl.pathname.startsWith('/accounts/logout')) {
-    console.log('User is logged in and trying to go to /accounts/logout. Redirecting to /accounts/login.')
+    console.log('User is logged in and trying to go to /accounts/logout. Redirecting to /home.')
     const url = request.nextUrl.clone();
     url.pathname = '/home'
     return NextResponse.redirect(url)

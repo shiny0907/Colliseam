@@ -76,6 +76,28 @@ export default function SetupProfile() {
       }, [supabase])
 
       useEffect( () => {
+        const signedIn = async () => {
+            let { data: profiles, error } = await supabase
+            .from('profiles')
+            .select('username')
+
+            if(error){
+                alert('Error fetching profiles ' + error.message)
+                console.log(error)
+            }
+
+            if(profiles[0].username === 'NULL') {
+                // router.push('/home')
+                alert(profiles[0].username)
+                console.log('User doesnt have profile.')
+            } else {
+                // console.log('No profiles found')
+                alert(`You already have a profile! ${profiles[0].username}`)
+                router.push('/home')
+                router.refresh()
+            }
+        }
+        signedIn()
         getProfile()
     }, [getProfile])
 
@@ -85,6 +107,7 @@ export default function SetupProfile() {
     async function updateProfile({ username, website, avatar_url }) {
         try {
           setLoading(true)
+
           const { data: {user} } = await supabase.auth.getUser()
     
           const { error } = await supabase.from('profiles').upsert({
@@ -98,7 +121,6 @@ export default function SetupProfile() {
           if (error) throw error
           alert('Profile updated!')
         } catch (error) {
-          alert('User ID: ' + user?.id)
           alert('Error updating the data!')
           setErrorr(error.message)
         } finally {
