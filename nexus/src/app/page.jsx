@@ -1,13 +1,16 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import Learn from "../.././public/assets-image/learn.png";
-import Freelance from "../.././public/assets-image/freelance.png";
-import Tools from "../.././public/assets-image/tools.png";
-import ManPrgm from "../.././public/assets-image/man-programming.png";
-import Plane from "../.././public/assets-image/ppr-air.png";
+import Learn from "../.././public/landing-images/canvas.webp";
+import Freelance from '../.././public/landing-images/resume.webp'
+import Tools from "../.././public/landing-images/target.webp";
+import ChattingPhone from "../.././public/landing-images/chatting.webp"
+import Config from "../.././public/landing-images/systemconfig.webp";
+
+// import Freelance from "../.././public/assets-image/freelance.png";
+// import Tools from "../.././public/assets-image/tools.png";
+// import ManPrgm from "../.././public/assets-image/man-programming.png";
 import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
-import Footer from "@/app/ui/components/Footer"
 import { Analytics } from "@vercel/analytics/react";
 import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
@@ -18,7 +21,10 @@ import { CustomEase } from "gsap/CustomEase";
 import {AlergiaWideBold} from '@/utils/fonts/font'
 
 import { IoSearchSharp } from "react-icons/io5";
-import { CiChat1 } from "react-icons/ci";
+import { IoIosArrowDropleft } from "react-icons/io";
+import { IoIosArrowDropright } from "react-icons/io";
+import { IoIosArrowDropleftCircle } from "react-icons/io";
+import { IoIosArrowDroprightCircle } from "react-icons/io";
 
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
@@ -68,6 +74,7 @@ export default function Home() {
       })
     }) 
   })
+
   // end of panel animations
   useGSAP( () => {
     gsap.to('.planee', {
@@ -85,10 +92,7 @@ export default function Home() {
         scrub: true,
       }
     })
-  })
-
-
-
+  });
 
   let theLandLearns = useRef(null);
 
@@ -112,23 +116,23 @@ export default function Home() {
     { scope: theLandLearns }
   );
 
-  let theSlogans = useRef(null);
-  useGSAP(
-    () => {
-      const slogans = gsap.utils.toArray('.slogan');
-      slogans.forEach((slogan) => {
-        gsap.to(slogan, {
-          x: -20,
-          opacity: 1,
-          scrollTrigger: {
-            trigger: slogan,
-            toggleActions: 'play none none reset' ,
-          },
-        });
-      });
-    },
-    { scope: theSlogans }
-  );
+  // let theSlogans = useRef(null);
+  // useGSAP(
+  //   () => {
+  //     const slogans = gsap.utils.toArray('.slogan');
+  //     slogans.forEach((slogan) => {
+  //       gsap.to(slogan, {
+  //         x: -20,
+  //         opacity: 1,
+  //         scrollTrigger: {
+  //           trigger: slogan,
+  //           toggleActions: 'play none none reset' ,
+  //         },
+  //       });
+  //     });
+  //   },
+  //   { scope: theSlogans }
+  // );
   
   let sloganSection = useRef(null);
 
@@ -323,46 +327,48 @@ export default function Home() {
 
           </div>
 
-        <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-x-0 md:space-x-12 justify-center items-center px-0 md:px-12 ">
-          <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
+        <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-y-4 md:space-y-0 space-x-0 md:space-x-12 justify-center items-center px-6 md:px-12 ">
+        <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             {/* <div className="mb-2"> */}
-              <Image src={Learn} width={140} height={140} alt="" />
+              <Image src={Learn} width={140} height={140} alt="" className="" />
             {/* </div> */}
-            <h1 className="text-2xl text-[#00317D] font-bold">Learn</h1>
-            <p className="font-semibold">
+            <h1 className="text-2xl text-zinc-100 font-bold">Learn</h1>
+            <p className="text-zinc-100 font-semibold">
               We provide a wide range of learning tools, from doc-styled self
               pace courses, to video content. The choice is yours!
             </p>
+            <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
-          <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
+          <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             {/* <div className="mb-2 flex items-center "> */}
               <Image src={Freelance} width={100} height={100} alt="" />
             {/* </div> */}
-            <h1 className="text-2xl text-[#00317D] font-bold">Freelance</h1>
-            <p className="font-semibold">
+            <h1 className="text-2xl text-zinc-100 font-bold">Freelance</h1>
+            <p className="text-zinc-100 font-semibold">
               Think you’ve learned enough to start getting paid? Let’s go! Find
               a gig or job without having to go 3rd party.
             </p>
+            <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
-          <div className="landTexts -translate-x-80 opacity-0 flex flex-col p-4 w-full md:w-1/4 justify-center items-center text-center">
+          <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             <div className="mb-2">
               <Image src={Tools} width={120} height={120} alt="" />
             </div>
-            <h1 className="text-2xl text-[#00317D] font-bold">Tools</h1>
-            <p className="font-semibold">
-              Looking for tools to help you on your coding journey? Check out
-              our beginner friendly, intuitive tools to help enhance your
-              creativity and projects.
+            <h1 className="text-2xl text-zinc-100 font-bold">Tools</h1>
+            <p className="text-zinc-100 font-semibold">
+              Looking for tools to help you on your coding journey? 
+              Check out our beginner friendly tools to help enhance your creativity.
             </p>
+            <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
         </div>
-        <div ref={(el) => sloganSection = el} className="sloganVideo z-0 h-svh flex items-center">
+        <div ref={(el) => sloganSection = el} className="sloganVideo z-0 bg-cyan-900 h-svh flex justify-center items-center">
             <div className=" flex items-center space-x-12">
 
-                <div className="flex items-center justify-center w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-r-xl">
+                <div className="flex items-center justify-center w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-xl">
 
                     <div className="flex flex-col space-y-8 w-5/6 h-4/5 bg-[#E4E4E4] rounded-lg p-2 drop-shadow-lg">
                       <div className="aniVideo -translate-y-4 opacity-0 flex items-center w-full h-12 bg-[#F0F0F0] rounded-full">
@@ -371,52 +377,46 @@ export default function Home() {
                           </div>
                       </div>
                       <div className="flex flex-row space-x-4 w-full h-full">
-                          <div className="sololearn -translate-x-8 opacity-0 bg-[#F4F4F4] w-1/4 h-full p-4 rounded-lg">
-                              <h1 className="font-medium text-lg">Solo Learn</h1>
-                              <div className="flex flex-col space-y-4">
-                                <div className="flex flex-col">
-                                  <p className="text-sm">JavaScript</p>
-                                    <ul className="ml-2 text-sm">
-                                      <li>Setup</li>
-                                      <li>What is JS?</li>
-                                      <li>Basic Syntax</li>
-                                      <li>Primitives</li>
-                                      <li>Variables</li>
-                                    </ul>
-                                </div>
+                        <div className="sololearn -translate-x-8 opacity-0 bg-[#F4F4F4] w-1/4 h-full p-4 rounded-lg">
+                            <h1 className="font-medium text-lg">Solo Learn</h1>
+                            <div className="flex flex-col space-y-4">
+                              <div className="flex flex-col">
+                                <p className="text-sm">JavaScript</p>
+                                  <ul className="ml-2 text-sm">
+                                    <li>Setup</li>
+                                    <li>What is JS?</li>
+                                    <li>Basic Syntax</li>
+                                    <li>Primitives</li>
+                                    <li>Variables</li>
+                                  </ul>
                               </div>
-                          </div>
-                          <div className="solodocs translate-x-8 opacity-0 flex flex-col space-y-4 bg-[#F4F4F4] w-4/5 h-full p-4 rounded-lg">
-                              <h1 className="font-medium text-lg">JavaScript</h1>
-                              <div>
-                                <h2 className="text-lg">What is JavaScript?</h2>
-                                <p className="text-sm">
-                                  JavaScript is a scripting or programming language that allows you to implement complex features on web pages 
-                                  <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript"> (MDN Web Docs)</Link>.
-                                </p>
-                                <p className="ml-1 font-medium">Here's an example:</p>
-                                <div className=" bg-zinc-700 text-gray-100 p-1 px-2 rounded-full flex w-max">
-                                  <pre data-prefix="1"><code>console.log('Hello World!')</code></pre>  
-                                </div>
+                            </div>
+                        </div>
+                        <div className="solodocs translate-x-8 opacity-0 flex flex-col space-y-4 bg-[#F4F4F4] w-4/5 h-full p-4 rounded-lg">
+                            <h1 className="font-medium text-lg">JavaScript</h1>
+                            <div>
+                              <h2 className="text-lg">What is JavaScript?</h2>
+                              <p className="text-sm">
+                                JavaScript is a scripting or programming language that allows you to implement complex features on web pages 
+                                <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript"> (MDN Web Docs)</Link>.
+                              </p>
+                              <p className="ml-1 font-medium">Here's an example:</p>
+                              <div className=" bg-zinc-700 text-gray-100 p-1 px-2 rounded-full flex w-max">
+                                <pre data-prefix="1"><code>console.log('Hello World!')</code></pre>  
                               </div>
-                              <div className="flex flex-col space-y-2 h-full">
-                                <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md"><h1 className="text-white font-semibold">"Woah! This is intimidating..."</h1></div>
-                                <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md"><h1 className="text-white font-semibold">"Let me ask someone for help..."</h1></div>
-                              </div>
-                          </div>
+                            </div>
+                            <div className="flex flex-col space-y-2 h-full">
+                              <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md"><h1 className="text-white font-semibold">"Woah! This is intimidating..."</h1></div>
+                              <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md"><h1 className="text-white font-semibold">"Let me ask someone for help..."</h1></div>
+                            </div>
+                        </div>
                       </div>
                     </div>
                 </div>
-                <div ref={theSlogans} className=" text-left flex flex-col relative font-bold text-8xl text-sky-900">
-                  <h1 className="slogan translate-x-80 opacity-0">LEARN.</h1>
-                  <h1 className="slogan translate-x-80 opacity-0">CREATE.</h1>
-                  <h1 className="slogan translate-x-80 opacity-0">EXPLORE.</h1>
-                </div>
-
             </div>
         </div>
         <div className="z-10 h-svh grid items-center justify-items-center md:justify-items-start">
-            <div className="ml-12 flex items-center justify-center md:w-[65rem] h-[35rem] bg-[#4161C3] rounded-xl">
+            <div className="ml-12 flex items-center justify-center md:w-[65rem] h-[35rem] bg-[#1D3D69] rounded-xl">
                 <div className="flex flex-col justify-center space-y-6 h-full p-12">
                   <div className="w-3/4 px-2">
                     <h1 className="text-3xl font-bold text-white drop-shadow-lg">A home for developers, market for recruiters</h1>
@@ -437,12 +437,20 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <div className="md:ml-auto w-[100rem] h-5/6 bg-zinc-300 rounded-xl -mr-48 " />
+                <div className=" md:ml-auto w-[100rem] h-5/6 rounded-xl mt-[14rem] -mr-[30rem] ">
+                  {/* <div className=" md:ml-auto w-[100rem] h-5/6 bg-zinc-300 rounded-xl -mr-48 "> */}
+                  <Image
+                    src={Config}
+                    width={400}
+                    height='auto'
+                    className=""
+                  />
+                </div>
             </div>
         </div>
         <div className="h-svh grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
           <div className="flex items-center space-x-20">
-            <Image src={ManPrgm} width={400} height={600} alt="Man programming."/>
+            <Image src={ChattingPhone} width={400} height={600} alt="Man programming."/>
             <div className="bg-[#D9D9D9] h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
               <div className="bg-indigo-700 w-12 h-12 rounded-full -mt-1 -ml-6 "/>
               <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt-1 -ml-6 "/>
@@ -490,8 +498,31 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </div>
+        <div className="h-svh w-full bg-blue-950 p-6 flex flex-col items-center ">
+          <div className="mt-20">
+            <h1 className={`${AlergiaWideBold.className} text-4xl font-bold text-white`}>How it works</h1>
+          </div>
+          <div className={`flex items-center justify-center w-full h-full`}>
+            
+          <div className="bg-gray-300 w-max h-max z-20 rounded-full p-1"><IoIosArrowDropleft className="w-28 h-12" /></div>
+            <div className="flex w-full h-full -space-x-12 items-center justify-center">
+              
+              <div className="bg-zinc-300 p-2 w-1/6 h-[15rem] rounded-3xl z-0" />
+              <div className="bg-zinc-300 p-2 w-2/5 h-3/4 rounded-3xl z-10 drop-shadow-lg" />
+              <div className="bg-zinc-300 p-2 w-1/6 h-[15rem] rounded-3xl z-0" />
+            </div>
+            <div className="bg-gray-300 w-max h-max z-20 rounded-full p-1"><IoIosArrowDropright className="w-28 h-12" /></div>
+
+          </div>
+          <div className="flex space-x-4 mb-12">
+              <div className="bg-gray-200 rounded-full p-2"/>
+              <div className="bg-gray-500 rounded-full p-2"/>
+              <div className="bg-gray-500 rounded-full p-2"/>
+          </div>
           
         </div>
+
         <div ref={(el) => theEnd = el} className="endPin h-svh flex flex-col items-center justify-center">
           <h1 className="end opacity-1 translate-y-4 font-bold text-8xl text-[#396BB7] mb-8">If you've reached</h1>
           <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">this part then you</h1>

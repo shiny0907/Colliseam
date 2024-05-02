@@ -50,56 +50,39 @@ export default function SetupProfile() {
 
     const supabase = createClient()
 
-    const getProfile = useCallback(async () => {
-        try {
-          const { data: {user}, error } = await supabase.auth.getUser()
-        //   const { data, error, status } = await supabase
-        //     .from('profiles')
-        //     .select(`avatar_url`)
-        //     .eq('id', user?.id)
-        //     .single()
-    
-          if (error) {
-            throw error
-          }
-    
-          if (user) {
-            // alert("User id: " + user?.id)
-            setUserId(user?.id)
-          }
-        } catch (error) {
-          alert('Error loading user data!')
-          alert('Error: ' + error.message)
-        } finally {
-          setLoading(false)
-        }
-      }, [supabase])
 
       useEffect( () => {
+        
+        
         const signedIn = async () => {
-            let { data: profiles, error } = await supabase
-            .from('profiles')
-            .select('username')
-
-            if(error){
-                alert('Error fetching profiles ' + error.message)
-                console.log(error)
+            const { data: {user}, error } = await supabase.auth.getUser()    
+            if (error) {
+                throw error
+            }
+            if (user) {
+                setUserId(user?.id)
             }
 
-            if(profiles[0].username === 'NULL') {
-                // router.push('/home')
-                alert(profiles[0].username)
+            let { data } = await supabase
+            .from('profiles')
+            .select('username')
+            .eq('id', user?.id)
+            .single()
+
+            if(data?.username === 'NULL') {
                 console.log('User doesnt have profile.')
             } else {
                 // console.log('No profiles found')
-                alert(`You already have a profile! ${profiles[0].username}`)
+                alert(`You already have a profile! ${data?.username}`)
                 router.push('/home')
                 router.refresh()
             }
         }
+
+        
+
         signedIn()
-        getProfile()
-    }, [getProfile])
+    }, [])
 
 
     
