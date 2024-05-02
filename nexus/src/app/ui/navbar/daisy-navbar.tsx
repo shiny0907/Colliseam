@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { inter } from "@/app/ui/fonts";
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
-import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp"
+import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png"
 
 export default async function Navbar() {
   const supabase = createClient();
@@ -20,20 +20,20 @@ export default async function Navbar() {
     >
       <div className="flex-0 items-center">
         <Link
-          className="w-1/2 h-14 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold"
+          className="flex w-1/2 h-14 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold items-center"
           href={data?.user ? "/home" : "/"}
         >
           <Image
           src={NexusLogoWebp}
-          width={350}
-          height={300}
+          width={275}
+          height={250}
           alt=''
           />
           
 
         </Link>
       </div>
-      <div className="flex flex-1 ml-auto space-x-5 text-sm text-black font-bold justify-end">
+      <div className="flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end">
         <div className="dropdown -mr-6">
           <div tabIndex={0} role="button" className="text-sm m-1">
             Learn
@@ -184,7 +184,7 @@ export default async function Navbar() {
       {!data?.user && (
         <div className="ml-auto">
           <Link
-            className=" bg-[#00317D] text-[#f2f2f2] text-white font-bold py-2 px-4 text-sm m-1 rounded-full text-lg"
+            className=" bg-[#00317D] text-[#f2f2f2] font-bold py-2 px-4 text-sm m-1 rounded-full text-lg"
             href="/accounts/signup"
           >
             Get Started

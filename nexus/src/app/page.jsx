@@ -293,17 +293,17 @@ export default function Home() {
             </p>
             <div
               ref={(el) => (landButton = el)}
-              className="opacity-0 translate-y-5 flex space-x-2 mt-2"
+              className="opacity-0 translate-y-5 flex items-center mt-2"
             >
               <Link
-                className="w-max bg-[#00317D] text-white font-bold py-1 px-5 rounded-full text-lg"
+                className="w-max bg-[#00317D] text-white font-bold py-1.5 px-5 rounded-full text-lg"
                 href="/accounts/signup"
               >
                 Sign Up
               </Link>
               <Link
                 href="/accounts/login"
-                className="text-xl font-bold py-1 px-5"
+                className="text-lg font-bold px-5"
               >
                 Login
               </Link>
