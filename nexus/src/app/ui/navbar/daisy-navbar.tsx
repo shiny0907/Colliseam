@@ -16,7 +16,7 @@ export default async function Navbar() {
 
   return (
     <div
-      className={`${inter.className} bg-[#E2E7EB] px-4  navbar flex space-x-11 sticky top-0 justify-between`}
+      className={`${inter.className} bg-[#E2E7EB] px-4 navbar flex space-x-11 sticky top-0 justify-between`}
     >
       <div className="flex-0 items-center">
         <Link
@@ -35,15 +35,15 @@ export default async function Navbar() {
       </div>
       <div className="flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end">
         <div className="dropdown -mr-6">
-          <div tabIndex={0} role="button" className="text-sm m-1">
+          <div tabIndex={4} role="button" className="text-sm m-1">
             Learn
           </div>
           <ul
-            tabIndex={0}
-            className="dropdown-content z-[1] menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB]  rounded-box w-max"
+            tabIndex={4}
+            className="dropdown-content z-100 menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB]  rounded-box w-max"
           >
             <li>
-              <Link href="/learn" className="flex flex-col -space-y-2 w-full">
+              <Link href="/learn" className="flex flex-col -space-y-2 w-full ">
                 <p className="w-full">Courses</p>
                 <p className="text-neutral-400">Tools for Web Developers</p>
               </Link>
@@ -51,7 +51,7 @@ export default async function Navbar() {
             <li>
               <Link
                 href="/learn/solo"
-                className="flex flex-col -space-y-2 w-full"
+                className="flex flex-col z-[1000] -space-y-2 w-full"
               >
                 <p className="w-full">Solo Learn</p>
                 <p className="w-full text-neutral-400">Learn what it takes</p>
@@ -63,7 +63,7 @@ export default async function Navbar() {
         <div className="dropdown">
           <ul
             tabIndex={0}
-            className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-max"
+            className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-max"
           >
             <li>
               <Link href="/learn" className="flex flex-col -space-y-2 w-full">
@@ -90,7 +90,7 @@ export default async function Navbar() {
           </div>
           <ul
             tabIndex={0}
-            className="dropdown-content z-[1] menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
+            className="dropdown-content menu p-2 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
           >
             <li>
               <Link
@@ -141,7 +141,7 @@ export default async function Navbar() {
           </div>
           <ul
             tabIndex={0}
-            className="dropdown-content z-[1] menu p-2 -translate-x-18 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
+            className="dropdown-content menu p-2 -translate-x-18 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
           >
             <li>
               <Link href="/learn" className="flex flex-col -space-y-2 w-max">
@@ -163,7 +163,7 @@ export default async function Navbar() {
           </div>
           <ul
             tabIndex={0}
-            className="dropdown-content z-[1] menu p-2 -translate-x-20 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
+            className="dropdown-content menu p-2 -translate-x-20 shadow outline-none outline-[#E4E9ED] bg-[#E2E7EB] rounded-box w-max"
           >
             <li>
               <Link href="/creator/become-a-creator" className="flex flex-col -space-y-2 w-full">
@@ -184,7 +184,7 @@ export default async function Navbar() {
       {!data?.user && (
         <div className="ml-auto">
           <Link
-            className=" bg-[#00317D] text-[#f2f2f2] font-bold py-2 px-4 text-sm m-1 rounded-full text-lg"
+            className=" bg-[#00317D] text-[#f2f2f2] font-bold py-2 px-4 text-sm m-1 rounded-full"
             href="/accounts/signup"
           >
             Get Started

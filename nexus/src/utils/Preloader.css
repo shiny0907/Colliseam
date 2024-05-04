@@ -6,6 +6,9 @@
     position: fixed;
     bottom: 0;
     z-index: 55;
+    border-color: gray;
+    border-width: 2px 0;
+    overflow: hidden;
 }
 
 .network {

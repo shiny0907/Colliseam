@@ -30,6 +30,8 @@ import {landFirst} from '@/utils/animations/loadIn'
 import {landPnls} from '@/utils/animations/loadIn'
 import {landPnls2} from '@/utils/animations/loadIn'
 
+import '@/app/ui/Styles.css'
+
 
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
@@ -260,30 +262,20 @@ export default function Home() {
       <Analytics />
       <Preloader />
       <div className="bg-[#E2E7EB] flex flex-col  ">
-        <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12`}>
+        <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12 z-10`}>
           <div className="flex flex-col justify-center items-center -mt-48 p-12 w-full md:w-3/5">
             <div>
-            <h1
-              // ref={(el) => (landText = el)}
-              className={`text opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}
-            >
+            <h1 className={`text opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}>
               A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
               market<br></br> for <span className="text-[#00317D]">recruiters</span>
             </h1>
-            <p
-              // ref={(el) => (landSlogan = el)}
-              className="landSlogan opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold"
-            >
+            <p className="landSlogan opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold">
               Learn. Create. Explore.
             </p>
-            <div
-              // ref={(el) => (landButton = el)}
-              className="landButton opacity-0 translate-y-5 flex items-center mt-2"
-            >
+            <div className="landButton opacity-0 translate-y-5 flex items-center mt-2">
               <Link
                 className="w-max bg-[#00317D] text-white font-bold py-1.5 px-5 rounded-full text-lg"
-                href="/accounts/signup"
-              >
+                href="/accounts/signup">
                 Sign Up
               </Link>
               <Link
@@ -296,16 +288,17 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hidden md:flex flex-col h-4 -space-y-12 w-2/5	">
+          <div className="hidden md:flex flex-col h-4 -space-y-12 w-2/5 ">
             <div className="flex flex-row space-x-4 space-y-24">
-              <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-3xl" />
-              <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#D9D9D9] p rounded-3xl" />
+              <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#D9D9D9] rounded-3xl z-0" />
+              <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#D9D9D9] rounded-3xl z-10" />
             </div>
             <div className="flex flex-row space-x-4 space-y-24">
-              <div className="panel opacity-0 translate-y-6 w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-3xl" />
-              <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent p rounded-3xl" />
+              <div className="panel opacity-0 translate-y-6 w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent rounded-3xl z-10" />
+              <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent rounded-3xl z-10" />
             </div>
           </div>
+
         </div>
         {/* <div className="z-0"> */}
           <div id='plane' className="planee">
@@ -408,7 +401,7 @@ export default function Home() {
                 </div>
             </div>
         </div>
-        <div className="z-10 h-svh grid items-center justify-items-center md:justify-items-start">
+        <div className=" h-svh grid items-center justify-items-center md:justify-items-start">
             <div className="ml-12 flex items-center justify-center md:w-[65rem] h-[35rem] bg-[#1D3D69] rounded-xl">
                 <div className="flex flex-col justify-center space-y-6 h-full p-12">
                   <div className="w-3/4 px-2">

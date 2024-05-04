@@ -29,7 +29,9 @@ export default async function RootLayout({
       {/* <Preload/> */}
         <main className={`${styles.scroll} min-h-screen overflow-x-hidden`}>
           
-          <DNavbar />
+          <div className="z-50">
+            <DNavbar />
+          </div>
           <SmoothScroll>
             {children}
             <Footer/>

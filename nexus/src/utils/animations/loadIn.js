@@ -46,8 +46,13 @@ export const preloadAnimation = () => {
         ease: "power4.out",
     }, "-=0.3")
     .to('.preloader', {
-        display: 'none',
+        
     })
+    .to('.preloader', {
+        opacity: 0,
+        display: 'none',
+        duration: 0.1,
+    }, '-=0.8')
 }
 
 export const landFirst = () => {
