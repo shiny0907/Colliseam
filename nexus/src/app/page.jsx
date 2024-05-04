@@ -30,6 +30,8 @@ import {landFirst} from '@/utils/animations/loadIn'
 import {landPnls} from '@/utils/animations/loadIn'
 import {landPnls2} from '@/utils/animations/loadIn'
 
+import Panels from '@/app/ui/components/Panels'
+
 import '@/app/ui/Styles.css'
 
 
@@ -78,8 +80,8 @@ export default function Home() {
 
   useEffect( () => {
     landFirst();
-    landPnls();
-    landPnls2();
+    // landPnls();
+    // landPnls2();
   })
 
   // end of panel animations
@@ -263,45 +265,35 @@ export default function Home() {
       <Preloader />
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12 z-10`}>
-          <div className="flex flex-col justify-center items-center -mt-48 p-12 w-full md:w-3/5">
-            <div>
-            <h1 className={`text opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}>
-              A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
-              market<br></br> for <span className="text-[#00317D]">recruiters</span>
-            </h1>
-            <p className="landSlogan opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold">
-              Learn. Create. Explore.
-            </p>
-            <div className="landButton opacity-0 translate-y-5 flex items-center mt-2">
-              <Link
-                className="w-max bg-[#00317D] text-white font-bold py-1.5 px-5 rounded-full text-lg"
-                href="/accounts/signup">
-                Sign Up
-              </Link>
-              <Link
-                href="/accounts/login"
-                className="text-lg font-bold px-5"
-              >
-                Login
-              </Link>
-            </div>
-            </div>
-          </div>
-
-          <div className="hidden md:flex flex-col h-4 -space-y-12 w-2/5 ">
-            <div className="flex flex-row space-x-4 space-y-24">
-              <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#D9D9D9] rounded-3xl z-0" />
-              <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#D9D9D9] rounded-3xl z-10" />
-            </div>
-            <div className="flex flex-row space-x-4 space-y-24">
-              <div className="panel opacity-0 translate-y-6 w-48 h-48 bg-gradient-to-b from-[#D9D9D9] to-transparent rounded-3xl z-10" />
-              <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#D9D9D9] to-transparent rounded-3xl z-10" />
+          <div className="flex flex-col justify-center items-center p-12 w-full -mt-40 md:w-3/5">
+            <div className="">
+              <h1 className={`text opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}>
+                A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
+                market<br></br> for <span className="text-[#00317D]">recruiters</span>
+              </h1>
+              <p className="landSlogan opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold">
+                Learn. Create. Explore.
+              </p>
+              <div className="landButton opacity-0 translate-y-5 flex items-center mt-2">
+                <Link
+                  className="w-max bg-[#00317D] text-white font-bold py-1.5 px-5 rounded-full text-lg"
+                  href="/accounts/signup">
+                  Sign Up
+                </Link>
+                <Link
+                  href="/accounts/login"
+                  className="text-lg font-bold px-5"
+                >
+                  Login
+                </Link>
+              </div>
             </div>
           </div>
+          
+          <Panels />
 
         </div>
-        {/* <div className="z-0"> */}
-          <div id='plane' className="planee">
+          <div id='plane' className="planee z-0">
             <Image  src={Plane2} width={48} height={48} className=""/>
             {/* <div className="bg-[#00317D] w-4 h-4 rounded-full"/> */}
 
@@ -310,44 +302,44 @@ export default function Home() {
         <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-y-4 md:space-y-0 space-x-0 md:space-x-12 justify-center items-center px-6 md:px-12 ">
         <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             {/* <div className="mb-2"> */}
-              <Image src={Learn} width={140} height={140} alt="" className="-translate-y-12" />
+              <Image src={Learn} width={150} height={150} alt="" className="-translate-y-20" />
             {/* </div> */}
-            <div className="flex flex-col">
+            <div className="flex flex-col -mt-12">
               <h1 className="text-2xl text-zinc-100 font-bold">Learn</h1>
               <p className="text-zinc-100 font-semibold">
                 We provide a wide range of learning tools, from doc-styled self
                 pace courses, to video content. The choice is yours!
               </p>
             </div>
-            <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
+            <Link href="https://www.nexdev.org/learn" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             {/* <div className="mb-2 flex items-center "> */}
-              <Image src={Freelance} width={140} height={140} alt="" className="-translate-y-12"/>
+              <Image src={Freelance} width={140} height={140} alt="" className="-translate-y-20"/>
             {/* </div> */}
-            <div className="flex flex-col">
+            <div className="flex flex-col -mt-8">
               <h1 className="text-2xl text-zinc-100 font-bold">Freelance</h1>
               <p className="text-zinc-100 font-semibold">
                 Think you’ve learned enough to start getting paid? Let’s go! Find
                 a gig or job without having to go 3rd party.
               </p>
             </div>
-            <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
+            <Link href="https://www.nexdev.org/learn" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             <div className="mb-2">
               <Image src={Tools} width={140} height={140} alt="" className="-mt-8 -translate-y-16" />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col -mt-10">
               <h1 className="text-2xl text-zinc-100 font-bold">Tools</h1>
               <p className="text-zinc-100 font-semibold">
                 Looking for tools to help you on your coding journey? 
                 Check out our beginner friendly tools to help enhance your creativity.
               </p>
             </div>
-            <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
+            <Link href="https://www.nexdev.org/learn" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
         </div>
