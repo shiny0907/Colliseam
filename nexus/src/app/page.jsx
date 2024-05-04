@@ -6,25 +6,26 @@ import Freelance from '../.././public/landing-images/resume.webp'
 import Tools from "../.././public/landing-images/target.webp";
 import ChattingPhone from "../.././public/landing-images/chatting.webp"
 import Config from "../.././public/landing-images/systemconfig.webp";
-
-// import Freelance from "../.././public/assets-image/freelance.png";
-// import Tools from "../.././public/assets-image/tools.png";
-// import ManPrgm from "../.././public/assets-image/man-programming.png";
 import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
+import gsap from "gsap"; // GSAP
+import Preloader from '@/utils/Preloader'
+
 import { Analytics } from "@vercel/analytics/react";
 import { useRef, useState, useEffect } from "react";
-import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
-import {AlergiaWideBold} from '@/utils/fonts/font'
+
 
 import { IoSearchSharp } from "react-icons/io5";
 import { IoIosArrowDropleft } from "react-icons/io";
 import { IoIosArrowDropright } from "react-icons/io";
 import { IoIosArrowDropleftCircle } from "react-icons/io";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
+
+import {AlergiaWideBold} from '@/utils/fonts/font'
+
 
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
@@ -271,7 +272,7 @@ export default function Home() {
   return (
     <>
       <Analytics />
-
+      <Preloader />
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12`}>
           <div className="flex flex-col justify-center items-center -mt-48 p-12 w-full md:w-3/5">
@@ -330,37 +331,43 @@ export default function Home() {
         <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-y-4 md:space-y-0 space-x-0 md:space-x-12 justify-center items-center px-6 md:px-12 ">
         <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             {/* <div className="mb-2"> */}
-              <Image src={Learn} width={140} height={140} alt="" className="" />
+              <Image src={Learn} width={140} height={140} alt="" className="-translate-y-12" />
             {/* </div> */}
-            <h1 className="text-2xl text-zinc-100 font-bold">Learn</h1>
-            <p className="text-zinc-100 font-semibold">
-              We provide a wide range of learning tools, from doc-styled self
-              pace courses, to video content. The choice is yours!
-            </p>
+            <div className="flex flex-col">
+              <h1 className="text-2xl text-zinc-100 font-bold">Learn</h1>
+              <p className="text-zinc-100 font-semibold">
+                We provide a wide range of learning tools, from doc-styled self
+                pace courses, to video content. The choice is yours!
+              </p>
+            </div>
             <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             {/* <div className="mb-2 flex items-center "> */}
-              <Image src={Freelance} width={100} height={100} alt="" />
+              <Image src={Freelance} width={140} height={140} alt="" className="-translate-y-12"/>
             {/* </div> */}
-            <h1 className="text-2xl text-zinc-100 font-bold">Freelance</h1>
-            <p className="text-zinc-100 font-semibold">
-              Think you’ve learned enough to start getting paid? Let’s go! Find
-              a gig or job without having to go 3rd party.
-            </p>
+            <div className="flex flex-col">
+              <h1 className="text-2xl text-zinc-100 font-bold">Freelance</h1>
+              <p className="text-zinc-100 font-semibold">
+                Think you’ve learned enough to start getting paid? Let’s go! Find
+                a gig or job without having to go 3rd party.
+              </p>
+            </div>
             <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             <div className="mb-2">
-              <Image src={Tools} width={120} height={120} alt="" />
+              <Image src={Tools} width={140} height={140} alt="" className="-mt-8 -translate-y-16" />
             </div>
-            <h1 className="text-2xl text-zinc-100 font-bold">Tools</h1>
-            <p className="text-zinc-100 font-semibold">
-              Looking for tools to help you on your coding journey? 
-              Check out our beginner friendly tools to help enhance your creativity.
-            </p>
+            <div className="flex flex-col">
+              <h1 className="text-2xl text-zinc-100 font-bold">Tools</h1>
+              <p className="text-zinc-100 font-semibold">
+                Looking for tools to help you on your coding journey? 
+                Check out our beginner friendly tools to help enhance your creativity.
+              </p>
+            </div>
             <Link href="https://www.nexdev.org/learn" target="_blank" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 

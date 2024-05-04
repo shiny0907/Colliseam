@@ -7,7 +7,6 @@ import Head from "next/head";
 import styles from "@/app/ui/styles.module.css";
 import SmoothScroll from "@/app/ui/webanimate/SmoothScroll";
 import Footer from '@/app/ui/components/Footer'
-import Preload from '@/utils/preload'
 
 import "./globals.css";
 
