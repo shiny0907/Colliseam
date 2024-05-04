@@ -8,7 +8,6 @@ import ChattingPhone from "../.././public/landing-images/chatting.webp"
 import Config from "../.././public/landing-images/systemconfig.webp";
 import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
 import gsap from "gsap"; // GSAP
-import Preloader from '@/utils/Preloader'
 
 import { Analytics } from "@vercel/analytics/react";
 import { useRef, useState, useEffect } from "react";
@@ -26,6 +25,11 @@ import { IoIosArrowDroprightCircle } from "react-icons/io";
 
 import {AlergiaWideBold} from '@/utils/fonts/font'
 
+import Preloader from '@/utils/Preloader'
+import {landFirst} from '@/utils/animations/loadIn'
+import {landPnls} from '@/utils/animations/loadIn'
+import {landPnls2} from '@/utils/animations/loadIn'
+
 
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
@@ -38,42 +42,42 @@ if (typeof window !== 'undefined') {
 
 export default function Home() {
   // gsap.registerPlugin(ScrollTrigger);
-  let landText = useRef(null);
-  let landSlogan = useRef(null);
-  let landButton = useRef(null);
-
-  let landPnl1 = useRef(null);
-  let landPnl2 = useRef(null);
-  let landPnl3 = useRef(null);
-  let landPnl4 = useRef(null);
+  // let landText = useRef(null);
+  // let landSlogan = useRef(null);
+  // let landButton = useRef(null);
   
-  useGSAP(() => {
-    gsap.to(landText, { y: -10, opacity: 1 });
-    gsap.to(landSlogan, { y: -5, opacity: 1, delay: 0.5 });
-    gsap.to(landButton, { y: -3, opacity: 1, delay: 1.1 });
+  // useEffect(() => {
+  //   gsap.to('.text', { y: -10, opacity: 1 });
+  //   gsap.to('.landSlogan', { y: -5, opacity: 1, delay: 0.5 });
+  //   gsap.to('.landButton', { y: -3, opacity: 1, delay: 1.1 });
+  // });
+  // // panels
+  // useEffect( () => {
+  //   const pnls = gsap.utils.toArray('.panel');
+  //   pnls.forEach( (pnl) => {
+  //     gsap.to(pnl, {
+  //       translateY: -6,
+  //       opacity: 1,
+  //       duration: 1
+  //     })
+  //   }) 
+  // })
 
-  });
-  // panels
-  useGSAP( () => {
-    const pnls = gsap.utils.toArray('.panel');
-    pnls.forEach( (pnl) => {
-      gsap.to(pnl, {
-        translateY: -6,
-        opacity: 1,
-        duration: 1
-      })
-    }) 
-  })
+  // useEffect( () => {
+  //   const pnls = gsap.utils.toArray('.panel2');
+  //   pnls.forEach( (pnl) => {
+  //     gsap.to(pnl, {
+  //       translateY: 6,
+  //       opacity: 1,
+  //       duration: 1
+  //     })
+  //   }) 
+  // })
 
-  useGSAP( () => {
-    const pnls = gsap.utils.toArray('.panel2');
-    pnls.forEach( (pnl) => {
-      gsap.to(pnl, {
-        translateY: 6,
-        opacity: 1,
-        duration: 1
-      })
-    }) 
+  useEffect( () => {
+    landFirst();
+    landPnls();
+    landPnls2();
   })
 
   // end of panel animations
@@ -117,24 +121,6 @@ export default function Home() {
     { scope: theLandLearns }
   );
 
-  // let theSlogans = useRef(null);
-  // useGSAP(
-  //   () => {
-  //     const slogans = gsap.utils.toArray('.slogan');
-  //     slogans.forEach((slogan) => {
-  //       gsap.to(slogan, {
-  //         x: -20,
-  //         opacity: 1,
-  //         scrollTrigger: {
-  //           trigger: slogan,
-  //           toggleActions: 'play none none reset' ,
-  //         },
-  //       });
-  //     });
-  //   },
-  //   { scope: theSlogans }
-  // );
-  
   let sloganSection = useRef(null);
 
   useGSAP( () => {
@@ -278,21 +264,21 @@ export default function Home() {
           <div className="flex flex-col justify-center items-center -mt-48 p-12 w-full md:w-3/5">
             <div>
             <h1
-              ref={(el) => (landText = el)}
-              className={`opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}
+              // ref={(el) => (landText = el)}
+              className={`text opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}
             >
               A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
               market<br></br> for <span className="text-[#00317D]">recruiters</span>
             </h1>
             <p
-              ref={(el) => (landSlogan = el)}
-              className="opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold"
+              // ref={(el) => (landSlogan = el)}
+              className="landSlogan opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold"
             >
               Learn. Create. Explore.
             </p>
             <div
-              ref={(el) => (landButton = el)}
-              className="opacity-0 translate-y-5 flex items-center mt-2"
+              // ref={(el) => (landButton = el)}
+              className="landButton opacity-0 translate-y-5 flex items-center mt-2"
             >
               <Link
                 className="w-max bg-[#00317D] text-white font-bold py-1.5 px-5 rounded-full text-lg"
