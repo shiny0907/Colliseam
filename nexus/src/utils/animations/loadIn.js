@@ -46,13 +46,8 @@ export const preloadAnimation = () => {
         ease: "power4.out",
     }, "-=0.3")
     .to('.preloader', {
-        
-    })
-    .to('.preloader', {
-        opacity: 0,
         display: 'none',
-        duration: 0.1,
-    }, '-=0.8')
+    })
 }
 
 export const landFirst = () => {
@@ -78,7 +73,7 @@ export const landPnls = () => {
         translateY: -6,
         opacity: 1,
         duration: 1
-      }, "-=1.8")
+      }, "-=1.5")
     // }, "-=3") 
 } 
 
@@ -90,6 +85,6 @@ export const landPnls2 = () => {
         translateY: 6,
         opacity: 1,
         duration: 1
-      }, "-=1.8")
+      }, "-=1.5")
     // }) 
 }

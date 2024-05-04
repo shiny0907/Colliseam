@@ -82,7 +82,7 @@ export default function SetupProfile() {
         
 
         signedIn()
-    }, [])
+    }, [supabase])
 
 
     
