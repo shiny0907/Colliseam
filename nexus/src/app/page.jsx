@@ -187,7 +187,7 @@ export default function Home() {
   return (
     <>
       <Analytics />
-      {/* <Preloader /> */}
+      <Preloader />
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12 z-10`}>
           <div className="flex flex-col justify-center items-center p-12 w-full -mt-40 md:w-3/5">
