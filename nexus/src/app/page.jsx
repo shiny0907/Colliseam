@@ -10,7 +10,7 @@ import Config from "../.././public/landing-images/systemconfig.webp";
 import DataPrivacy from "../.././public/landing-images/data_privacy_and_security_on_laptop_1x.webp";
 import GiftsInABag from "../.././public/landing-images/gifts_in_a_bag_and_boxes_1x.webp";
 import MedalAndTrophy from "../.././public/landing-images/medal_and_trophy_awarded_for_success_1x.webp";
-import TimeManagement from "../.././public/landing-images/time_management_4x.webp";
+import TimeManagement from "../.././public/landing-images/time_management_1x.webp";
 
 import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
 import gsap from "gsap"; // GSAP
@@ -49,63 +49,11 @@ if (typeof window !== 'undefined') {
 }
 
 export default function Home() {
-  // gsap.registerPlugin(ScrollTrigger);
-  // let landText = useRef(null);
-  // let landSlogan = useRef(null);
-  // let landButton = useRef(null);
-  
-  // useEffect(() => {
-  //   gsap.to('.text', { y: -10, opacity: 1 });
-  //   gsap.to('.landSlogan', { y: -5, opacity: 1, delay: 0.5 });
-  //   gsap.to('.landButton', { y: -3, opacity: 1, delay: 1.1 });
-  // });
-  // // panels
-  // useEffect( () => {
-  //   const pnls = gsap.utils.toArray('.panel');
-  //   pnls.forEach( (pnl) => {
-  //     gsap.to(pnl, {
-  //       translateY: -6,
-  //       opacity: 1,
-  //       duration: 1
-  //     })
-  //   }) 
-  // })
-
-  // useEffect( () => {
-  //   const pnls = gsap.utils.toArray('.panel2');
-  //   pnls.forEach( (pnl) => {
-  //     gsap.to(pnl, {
-  //       translateY: 6,
-  //       opacity: 1,
-  //       duration: 1
-  //     })
-  //   }) 
-  // })
-
   useEffect( () => {
     landFirst();
     landPnls();
     landPnls2();
   })
-
-  // end of panel animations
-  useGSAP( () => {
-    gsap.to('.planee', {
-      // duration: 20,
-      rotate: -2,
-      opacity:0,
-      motionPath: 'M1920,0Q1627.50675,765.688569,960,540t-960,539.999999',
-      ease: CustomEase.create("custom", "M0,0 C0,0.704 0.904,0.216 0.964,0.995 0.977,0.998 0.989,1 1,1 "),
-
-      scrollTrigger: {
-        trigger: '.planee',
-        toggleActions: 'play none none reset' ,
-        start: 'top top',
-        end: '+=600',
-        scrub: true,
-      }
-    })
-  });
 
   let theLandLearns = useRef(null);
 
@@ -203,70 +151,43 @@ export default function Home() {
     })
   } )
 
-  let theEnd = useRef(null);
   useGSAP( () => {
-    gsap.to('.end', {
-      translateY: -6,
-      opacity: 0,
+    gsap.to('.prplinfo', {
       scrollTrigger: {
-        trigger: '.end',
-        toggleActions: 'play none reverse reset' ,
+        trigger: '.prplinfo',
         start: 'top top',
-        // pinSpacing: false
-        // end: '+=800',
-        // scrub: true,
+        end: '+=850',
+        scrub: true,
+        pinSpacing: true,
+        pin: true,
       }
     })
+  
   })
 
+
+
   useGSAP( () => {
-    const endd = gsap.utils.toArray('.end2');
-    endd.forEach((en) => {
-      gsap.to(en, {
-        translateY: -10,
-        opacity: 1,
-        // stagger: 2,
-        scrollTrigger: {
-          trigger: en,
-          toggleActions: 'play none reverse reset' ,
-          start: 'top center',
-          end: '+=365',
-          // pinSpacer: false,
-          // pinSpacing: false,
-          // pin: true,
-          // pin: true,
-          scrub: true,
-        }
-      })
+    gsap.to('.purpleball', {
+      translateY: 335,
+      scrollTrigger: {
+        trigger: '.purpleball',
+        start: 'top -=100',
+        end: '+=250',
+        pinSpacer: true,
+        // pin: true,
+        scrub: true
+      },
+      ease: "sine.inOut",
     })
+  
   })
 
-  useGSAP( () => {
-    // const endd = gsap.utils.toArray('.endPin');
-    // endd.forEach((en) => {
-      gsap.to('.endPin', {
-        // translateY: -10,
-        // opacity: 1,
-        // stagger: 2,
-        scrollTrigger: {
-          trigger: '.endPin',
-          toggleActions: 'play none reverse reset' ,
-          start: 'top center',
-          end: '+=3',
-          // pinSpacer: false,
-          pinSpacing: true,
-          pin: true,
-          // pin: true,
-          scrub: true,
-        }
-      })
-    // })
-  })
 
   return (
     <>
       <Analytics />
-      <Preloader />
+      {/* <Preloader /> */}
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12 z-10`}>
           <div className="flex flex-col justify-center items-center p-12 w-full -mt-40 md:w-3/5">
@@ -294,30 +215,26 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max ">
-            <div className="flex flex-row space-x-4 space-y-24 ">
-                <div className="panel relative  flex items-center justify-center opacity-0 translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl overflow-visible">
-                    <Image src={TimeManagement} width={600} height={'auto'} className='absolute -top-1/4 -left-1/3' />
+          <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max -translate-y-12">
+              <div className="flex flex-row space-x-8 space-y-20 ">
+                <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl relative ">
+                  <Image src={TimeManagement} width={200} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}} />
                 </div>
-
-
-
-                <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl " />
-            </div>
-            <div className="flex flex-row space-x-4 space-y-24">
+                <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl relative ">
+                  <Image src={GiftsInABag} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
+                </div>
+              </div>
+              <div className="flex flex-row space-x-8 space-y-20">
                 <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-48 h-60 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
-
+                  <Image src={DataPrivacy} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
-                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10" />
-            </div>
+                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
+                  <Image src={MedalAndTrophy} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
+                </div>
+              </div>
           </div>  
 
         </div>
-          <div id='plane' className="planee z-0">
-            <Image  src={Plane2} width={48} height={48} className=""/>
-            {/* <div className="bg-[#00317D] w-4 h-4 rounded-full"/> */}
-
-          </div>
 
         <div ref={theLandLearns} className="h-svh flex flex-col md:flex-row space-y-4 md:space-y-0 space-x-0 md:space-x-12 justify-center items-center px-6 md:px-12 ">
         <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
@@ -447,11 +364,12 @@ export default function Home() {
                 </div>
             </div>
         </div>
-        <div className="h-svh grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
+        <div className="prplinfo h-svh grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
           <div className="flex items-center space-x-20">
             <Image src={ChattingPhone} width={400} height={600} alt="Man programming."/>
             <div className="bg-[#D9D9D9] h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
-              <div className="bg-indigo-700 w-12 h-12 rounded-full -mt-1 -ml-6 "/>
+            
+              <div className="purpleball bg-indigo-700 w-12 h-12 rounded-full -mt-1 -ml-6 "/>
               <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt-1 -ml-6 "/>
               <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt-1 -ml-6 "/>
               <div className="bg-[#D9D9D9] w-12 h-12 rounded-full -mt -ml-6 "/>
@@ -572,17 +490,8 @@ export default function Home() {
 
         </div>
 
-        {/* <div ref={(el) => theEnd = el} className="endPin h-svh flex flex-col items-center justify-center">
-          <h1 className="end opacity-1 translate-y-4 font-bold text-8xl text-[#396BB7] mb-8">If you've reached</h1>
-          <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">this part then you</h1>
-          <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">must be <span className="underline">interested</span>.</h1>
-          <Link href="/accounts/signup" 
-          className="end2 opacity-0 translate-y-6 bg-[#396BB7] mt-4 px-4 py-2 rounded-full font-bold text-lg text-white transition-all ease-in-out duration-150 hover:scale-105 ">Get started today</Link>
-        </div> */}
-        {/* <Footer/> */}
+        
       </div>
-      {/* </SmoothScroll> */}
-      {/* </ReactLenis> */}
     </>
   );
 }
