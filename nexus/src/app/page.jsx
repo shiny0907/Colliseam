@@ -572,13 +572,13 @@ export default function Home() {
 
         </div>
 
-        <div ref={(el) => theEnd = el} className="endPin h-svh flex flex-col items-center justify-center">
+        {/* <div ref={(el) => theEnd = el} className="endPin h-svh flex flex-col items-center justify-center">
           <h1 className="end opacity-1 translate-y-4 font-bold text-8xl text-[#396BB7] mb-8">If you've reached</h1>
           <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">this part then you</h1>
           <h1 className="end2 opacity-0 translate-y-8 font-bold text-8xl text-[#396BB7]">must be <span className="underline">interested</span>.</h1>
           <Link href="/accounts/signup" 
           className="end2 opacity-0 translate-y-6 bg-[#396BB7] mt-4 px-4 py-2 rounded-full font-bold text-lg text-white transition-all ease-in-out duration-150 hover:scale-105 ">Get started today</Link>
-        </div>
+        </div> */}
         {/* <Footer/> */}
       </div>
       {/* </SmoothScroll> */}
