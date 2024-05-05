@@ -6,11 +6,17 @@ import Freelance from '../.././public/landing-images/resume.webp'
 import Tools from "../.././public/landing-images/target.webp";
 import ChattingPhone from "../.././public/landing-images/chatting.webp"
 import Config from "../.././public/landing-images/systemconfig.webp";
+
+import DataPrivacy from "../.././public/landing-images/data_privacy_and_security_on_laptop_1x.webp";
+import GiftsInABag from "../.././public/landing-images/gifts_in_a_bag_and_boxes_1x.webp";
+import MedalAndTrophy from "../.././public/landing-images/medal_and_trophy_awarded_for_success_1x.webp";
+import TimeManagement from "../.././public/landing-images/time_management_4x.webp";
+
 import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
 import gsap from "gsap"; // GSAP
 
 import { Analytics } from "@vercel/analytics/react";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
@@ -24,15 +30,13 @@ import { IoIosArrowDropleftCircle } from "react-icons/io";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
 
 import {AlergiaWideBold} from '@/utils/fonts/font'
+import {AlbulaRegular} from '@/utils/fonts/font'
+import {AlbulaPro} from '@/utils/fonts/font'
 
 import Preloader from '@/utils/Preloader'
 import {landFirst} from '@/utils/animations/loadIn'
 import {landPnls} from '@/utils/animations/loadIn'
 import {landPnls2} from '@/utils/animations/loadIn'
-
-import Panels from '@/app/ui/components/Panels'
-
-import '@/app/ui/Styles.css'
 
 
 // Icons: https://icons8.com/icons
@@ -291,13 +295,20 @@ export default function Home() {
           </div>
           
           <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max ">
-            <div className="flex flex-row space-x-4 space-y-24">
-                <div className="panel opacity-0 translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl z-0" />
-                <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl z-10" />
+            <div className="flex flex-row space-x-4 space-y-24 ">
+                <div className="panel relative  flex items-center justify-center opacity-0 translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl overflow-visible">
+                    <Image src={TimeManagement} width={600} height={'auto'} className='absolute -top-1/4 -left-1/3' />
+                </div>
+
+
+
+                <div className="panel2 opacity-0 -translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl " />
             </div>
             <div className="flex flex-row space-x-4 space-y-24">
-                <div className="panel opacity-0 translate-y-6 w-48 h-60 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10" />
-                <div className="panel2 opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10" />
+                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-48 h-60 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
+
+                </div>
+                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10" />
             </div>
           </div>  
 
@@ -314,13 +325,14 @@ export default function Home() {
               <Image src={Learn} width={150} height={150} alt="" className="-translate-y-20" />
             {/* </div> */}
             <div className="flex flex-col -mt-12">
-              <h1 className="text-2xl text-zinc-100 font-bold">Learn</h1>
-              <p className="text-zinc-100 font-semibold">
+              <h1 className={`${AlergiaWideBold.className} text-2xl text-zinc-100 font-bold`}>Learn</h1>
+              <p
+              className={`${AlbulaRegular.className} text-sm text-zinc-100 font-semibold`}>
                 We provide a wide range of learning tools, from doc-styled self
                 pace courses, to video content. The choice is yours!
               </p>
             </div>
-            <Link href="https://www.nexdev.org/learn" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
+            <Link href="https://www.nexdev.org/learn" className=" bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
@@ -328,13 +340,13 @@ export default function Home() {
               <Image src={Freelance} width={140} height={140} alt="" className="-translate-y-20"/>
             {/* </div> */}
             <div className="flex flex-col -mt-8">
-              <h1 className="text-2xl text-zinc-100 font-bold">Freelance</h1>
-              <p className="text-zinc-100 font-semibold">
+              <h1 className={`${AlergiaWideBold.className} text-2xl text-zinc-100 font-bold`}>Freelance</h1>
+              <p className={`${AlbulaRegular.className} text-sm text-zinc-100 font-semibold`}>
                 Think you’ve learned enough to start getting paid? Let’s go! Find
                 a gig or job without having to go 3rd party.
               </p>
             </div>
-            <Link href="https://www.nexdev.org/learn" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
+            <Link href="https://www.nexdev.org/learn" className="bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
@@ -342,17 +354,17 @@ export default function Home() {
               <Image src={Tools} width={140} height={140} alt="" className="-mt-8 -translate-y-16" />
             </div>
             <div className="flex flex-col -mt-10">
-              <h1 className="text-2xl text-zinc-100 font-bold">Tools</h1>
-              <p className="text-zinc-100 font-semibold">
+              <h1 className={`${AlergiaWideBold.className} text-2xl text-zinc-100 font-bold`}>Tools</h1>
+              <p className={`${AlbulaRegular.className} text-sm text-zinc-100 font-semibold`}>
                 Looking for tools to help you on your coding journey? 
                 Check out our beginner friendly tools to help enhance your creativity.
               </p>
             </div>
-            <Link href="https://www.nexdev.org/learn" className="bg-gray-200 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
+            <Link href="https://www.nexdev.org/learn" className="bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">Learn more</Link>
           </div>
 
         </div>
-        <div ref={(el) => sloganSection = el} className="sloganVideo z-0 bg-cyan-900 h-svh flex justify-center items-center">
+        <div ref={(el) => sloganSection = el} className="sloganVideo z-0 bg-[#12315B] h-svh flex justify-center items-center">
             <div className=" flex items-center space-x-12">
 
                 <div className="flex items-center justify-center w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-xl">
@@ -403,22 +415,22 @@ export default function Home() {
             </div>
         </div>
         <div className=" h-svh grid items-center justify-items-center md:justify-items-start">
-            <div className="ml-12 flex items-center justify-center md:w-[65rem] h-[35rem] bg-[#1D3D69] rounded-xl">
-                <div className="flex flex-col justify-center space-y-6 h-full p-12">
+            <div className="ml-16 flex items-center justify-center md:w-[55rem] h-[35rem] bg-[#12315B] rounded-3xl">
+                <div className="flex flex-col justify-center space-y-6 h-full p-12 text-[#E2E7EB]">
                   <div className="w-3/4 px-2">
-                    <h1 className="text-3xl font-bold text-white drop-shadow-lg">A home for developers, market for recruiters</h1>
+                    <h1 className={`${AlergiaWideBold.className} text-3xl font-bold drop-shadow-lg`}>A home for developers, market for recruiters</h1>
                   </div>
-                  <div className="bg-gray-200 rounded-xl flex flex-col justify-center max-h-28 grow p-2">
-                    <h1 className="text-xl text-sky-900 font-bold ">Developers</h1>
-                    <p className="text-stone-900 font-semibold text-wrap">
+                  <div className="bg-[#346D99] rounded-3xl flex flex-col justify-center w-4/5 h-1/3 p-6">
+                    <h1 className={`${AlergiaWideBold.className} text-xl font-bold `}>Developers</h1>
+                    <p className={`${AlbulaRegular.className} font-semibold text-wrap text-sm`}>
                       Whether you’re a junior or senior level developer, what we offer is only restricted to your imagination. 
                       Think you know it all? Teach it to the community, and become a creator.
                     </p>
                   </div>
 
-                  <div className="bg-gray-200 rounded-xl flex flex-col justify-center max-h-28 grow p-2">
-                    <h1 className="text-xl text-sky-900 font-bold ">Recruiters & Clients</h1>
-                    <p className="text-stone-900 font-semibold">
+                  <div className="bg-[#346D99] rounded-3xl flex flex-col justify-center w-4/5 h-1/3 p-6">
+                    <h1 className={`${AlergiaWideBold.className} text-xl font-bold `}>Recruiters & Clients</h1>
+                    <p className={`${AlbulaRegular.className} font-semibold text-wrap text-sm`}>
                     Stop scrolling the web searching for the right developer to help you on your project because you’ve found the right place. 
                     Nexus is your last stop in finding skilled and well-trained developers ready for your tasks.
                     </p>
@@ -486,7 +498,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="h-svh w-full bg-blue-950 p-6 flex flex-col items-center ">
+        <div className="h-svh w-full bg-[#12315B] p-6 flex flex-col items-center ">
           <div className="mt-20">
             <h1 className={`${AlergiaWideBold.className} text-4xl font-bold text-white`}>How it works</h1>
           </div>
@@ -508,6 +520,56 @@ export default function Home() {
               <div className="bg-gray-500 rounded-full p-2"/>
           </div>
           
+        </div>
+        <div className=" h-svh grid grid-cols-3">
+
+          <div className="w-full h-full flex flex-col space-y-20 space-x-20 justify-center items-center">
+            <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl"/>
+            <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl"/>
+          </div>
+
+          <div className="w-full h-full flex flex-col space-y-8 justify-center items-center">
+            <div className="bg-[#D9D9D9] w-3/4 h-1/3 p-2 rounded-3xl"/>
+            <div className="">
+              <h1 className={`${AlergiaWideBold.className} text-[#12315B] text-5xl font-bold "`}>Lorem</h1>
+            </div>
+            <div className={`${AlbulaPro.className} flex justify-evenly w-4/5 text-center text-[#1E1E1E] text-sm `}>
+              <p>
+                Lorem ipsum dolor sit amet consectetur. 
+                Dignissim fames mauris eu at. 
+                Duis tempor nec gravida pretium sed facilisi in.
+                Lorem ipsum dolor sit amet . 
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full h-full flex flex-col space-y-20 -space-x-20 justify-center items-center">
+            <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl"/>
+            <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl"/>
+          </div>
+        </div>
+
+        <div className="h-svh bg-[#12315B]">
+
+          <div className="w-full h-full flex items-center justify-center">
+            <div className="absolute mr-36">
+              <h1 className={`${AlergiaWideBold.className} leading-[3.5rem] text-4xl font-bold text-[#E2E7EB]`}>
+                Let's Make <br/> Something Happen.
+              </h1>
+              <div className="w-1/2 translate-y-5 ">
+                <p className={`${AlbulaPro.className} text-sm font-bold text-[#E2E7EB]`}>
+                  Lorem ipsum dolor sit amet consectetur. 
+                  Enim aliquet mattis ac purus aliquam amet.
+                </p>
+              </div>
+            </div>
+            <div className={`bg-[#D9D9D9] w-[20rem] h-[20rem] ml-48 rounded-full`}>
+              <div className={`bg-[#E2E7EB] w-[5rem] h-[5rem] transition-all duration-200 ease-in-out hover:scale-125 hover:cursor-pointer rounded-full flex items-center justify-center left-3/4 top-3/4 bottom-full`}>
+                <Link href="/contact" className={`${AlbulaPro.className} text-xs text-center font-bold`}>CONTACT US</Link>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <div ref={(el) => theEnd = el} className="endPin h-svh flex flex-col items-center justify-center">
