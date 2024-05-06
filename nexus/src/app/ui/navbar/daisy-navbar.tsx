@@ -151,7 +151,7 @@ export default async function Navbar() {
       {!data?.user && (
         <div className="ml-auto">
           <Link
-            className=" bg-[#00317D] text-[#f2f2f2] font-bold py-2 px-4 m-1 rounded-full text-lg"
+            className=" bg-[#00317D] text-[#f2f2f2] font-bold py-2 px-4 m-1 rounded-full text-sm m-1"
             href="/accounts/signup"
           >
             Get Started
