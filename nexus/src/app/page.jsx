@@ -218,18 +218,18 @@ export default function Home() {
           <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max -translate-y-12">
               <div className="flex flex-row space-x-8 space-y-20 ">
                 <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl relative ">
-                  <Image src={TimeManagement} width={200} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}} />
+                  <Image src={TimeManagement} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}} />
                 </div>
                 <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl relative ">
-                  <Image src={GiftsInABag} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
+                  <Image src={GiftsInABag} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
               <div className="flex flex-row space-x-8 space-y-20">
-                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-60 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
-                  <Image src={DataPrivacy} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
+                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl z-10">
+                  <Image src={DataPrivacy} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
-                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
-                  <Image src={MedalAndTrophy} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
+                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl z-10">
+                  <Image src={MedalAndTrophy} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
           </div>  
