@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from 'next/image';
 import { inter } from "@/app/ui/fonts";
+import { AlergiaWideBold } from "@/utils/fonts/font";
+import { AlbulaPro } from "@/utils/fonts/font";
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png"
@@ -16,7 +18,7 @@ export default async function Navbar() {
   }
 
   return (
-    <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}>
+    <div className={`${AlbulaPro.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-9 sticky top-0 justify-between`}>
   {/* <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}> */}
       <div className="flex-0 items-center">
         <Link
@@ -151,7 +153,7 @@ export default async function Navbar() {
       {!data?.user && (
         <div className="ml-auto">
           <Link
-            className=" bg-[#00317D] text-[#f2f2f2] font-bold py-2 px-4 m-1 rounded-full text-sm m-1"
+            className=" bg-[#12315B] text-[#f2f2f2] py-2 px-4 m-1 rounded-full"
             href="/accounts/signup"
           >
             Get Started

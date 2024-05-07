@@ -191,23 +191,23 @@ export default function Home() {
       <div className="bg-[#E2E7EB] flex flex-col  ">
         <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12 z-10`}>
           <div className="flex flex-col justify-center items-center p-12 w-full -mt-40 md:w-3/5">
-            <div className="">
-              <h1 className={`text opacity-0 translate-y-10 text-[4rem] leading-[5.5rem] text-[#1E1E1E] font-bold`}>
-                A home for <br></br><span className="text-[#00317D]">developers,</span>{" "}
-                market<br></br> for <span className="text-[#00317D]">recruiters</span>
+            <div className="space-y-5">
+              <h1 className={`text opacity-0 translate-y-10 text-[3.5rem] leading-[5.5rem] text-[#1E1E1E]`}>
+                A home for <br></br><span className="text-[#12315B]">developers,</span>{" "}
+                market<br></br> for <span className="text-[#12315B]">recruiters</span>
               </h1>
-              <p className="landSlogan opacity-0 translate-y-5  text-[#396BB7] text-lg font-semibold">
+              <p className="landSlogan opacity-0 translate-y-5  text-[#346D99] text-[1.75rem]">
                 Learn. Create. Explore.
               </p>
-              <div className="landButton opacity-0 translate-y-5 flex items-center mt-2">
+              <div className="landButton opacity-0 translate-y-5 flex items-center">
                 <Link
-                  className="w-max bg-[#00317D] text-white font-bold py-1.5 px-5 rounded-full text-lg"
+                  className={`${AlbulaPro.className} w-max bg-[#12315B] text-white py-2 px-4 rounded-full mt-4 text-base`}
                   href="/accounts/signup">
                   Sign Up
                 </Link>
                 <Link
                   href="/accounts/login"
-                  className="text-lg font-bold px-5"
+                  className={`${AlbulaPro.className} text-base mt-4 px-4`}
                 >
                   Login
                 </Link>
@@ -217,18 +217,18 @@ export default function Home() {
           
           <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max -translate-y-12">
               <div className="flex flex-row space-x-8 space-y-20 ">
-                <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl relative ">
+                <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl relative ">
                   <Image src={TimeManagement} width={200} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}} />
                 </div>
-                <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-48 h-72 bg-[#12315B] rounded-3xl relative ">
+                <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl relative ">
                   <Image src={GiftsInABag} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
               <div className="flex flex-row space-x-8 space-y-20">
-                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-48 h-60 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
+                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-60 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
                   <Image src={DataPrivacy} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
-                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-48 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
+                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-52 bg-gradient-to-b from-[#12315B] to-transparent rounded-3xl z-10">
                   <Image src={MedalAndTrophy} width={200} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
