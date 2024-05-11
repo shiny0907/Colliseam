@@ -12,7 +12,6 @@ import GiftsInABag from "../.././public/landing-images/gifts_in_a_bag_and_boxes_
 import MedalAndTrophy from "../.././public/landing-images/medal_and_trophy_awarded_for_success_1x.webp";
 import TimeManagement from "../.././public/landing-images/time_management_1x.webp";
 
-import Plane2 from "../.././public/assets-image/ppr-air-flip.png";
 import gsap from "gsap"; // GSAP
 
 import { Analytics } from "@vercel/analytics/react";
