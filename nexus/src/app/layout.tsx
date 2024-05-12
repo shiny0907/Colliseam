@@ -18,11 +18,8 @@ export const metadata: Metadata = {
     "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({children,}: Readonly<{children: React.ReactNode;}>){
+
   return (
     <html lang="en">
       <body className={`${inter.className} `}>
@@ -30,7 +27,7 @@ export default async function RootLayout({
         <main className={`${styles.scroll} min-h-screen overflow-x-hidden`}>
           
           <div className="z-50">
-            <DNavbar />
+            <DNavbar/>
           </div>
           <SmoothScroll>
             {children}

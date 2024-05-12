@@ -8,6 +8,7 @@ import { createClient } from "@/utils/supabase/server";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png"
 
 
+
 export default async function Navbar() {
   const supabase = createClient();
 
@@ -16,6 +17,10 @@ export default async function Navbar() {
   if (!error && data?.user) {
     console.log("User email is: " + data?.user?.email);
   }
+
+  
+
+  
 
   return (
     <div className={`${AlbulaPro.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-9 sticky top-0 justify-between`}>

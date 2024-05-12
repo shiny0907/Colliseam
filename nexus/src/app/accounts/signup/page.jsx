@@ -1,57 +1,55 @@
-// import { useRouter } from "next/navigation";
-// import { useState, useEffect } from "react"
-import { handleSave } from "@/global/functionality/storing";
 import { signup } from "@/app/login/action";
 import Link from "next/link";
+import Image from 'next/image';
+import { AlergiaWideBold } from '@/utils/fonts/font';
+import { AlbulaRegular } from '@/utils/fonts/font';
+import { AlbulaPro } from '@/utils/fonts/font';
+import ContractSigning from '../../../../public/accounts-images/contract_signing_1x.webp';
+import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp'
 
 export default function SignUpPage() {
   return (
     <>
-      <div className="min-h-screen flex items-center justify-center dark:bg-gray-950">
-        <div className="bg-[#EAEEF1] dark:bg-gray-900 drop-shadow-xl rounded-lg px-8 py-6 max-w-md overflow-y-hidden">
-          <h1 className="text-2xl text-[#363840] drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] font-bold mb-4">Sign Up</h1>
-          <form >
+      <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
+        <div className={`${AlergiaWideBold.className} w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative`}>
+          <h1 className="text-6xl font-bold mb-4">Sign Up and Get Started!</h1>
+          <div className="w-max flex self-end justify-end rounded-xl ml-auto -mr-40 ">
+            <Image
+              src={ContractSigning}
+              width={500}
+              height='auto'
+              className=""
+            />
+          </div>
+          
+        </div>
+        <div className="h-screen bg-[#e1eaf2] w-3/5 rounded-l-3xl p-12 flex flex-col items-center">
+          <div className="ml-auto">
+            <Image
+            src={NexusLogoWebp}
+            width={100}
+            height={'auto'}
+            alt=''
+            />
+          </div>
+          <form className=" w-full px-28">
+            <div className={`${AlergiaWideBold.className} text-[#1E1E1E] mb-8`}>
+              <h1 className="font-medium mb-2 text-5xl">Join Us</h1>
+              <p>Already have an account? <Link href="/accounts/login" className=" text-[#1736A6]">Login</Link></p>
+            </div>
             <div className="mb-4">
-              <label
-                htmlFor="email"
-                className="block text-gray-700 text-sm font-bold mb-2"
-              >
+              <label htmlFor="email" className="block text-gray-700 text-sm font-bold ">
                 Email
               </label>
-              <input
-                type="email"
-                name="email"
-                placeholder="johndoe@example.com"
-                // value={email}
-                // onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com"
-                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-slate-500"
-              />
-
-              <label
-                htmlFor="password"
-                className="block text-gray-700 text-sm font-bold mb-2"
-              >
+              <input type="email" name="email" placeholder="johndoe@example.com"
+                className="mb-2 appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
+              <label htmlFor="password" className="block text-gray-700 text-sm font-bold">
                 Password
               </label>
-              <input
-                type="password"
-                name="password"
-                // value={password}
-                // onChange={(e) => setPassword(e.target.value)}
-                placeholder="password123"
-                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-slate-500"
-              />
-
-              <Link
-                href="/accounts/login"
-                className="text-blue-500 hover:underline"
-              >
-                Already a member?
-              </Link>
-              <button
-                formAction={signup}
-                className="mt-4 justify-center w-full bg-slate-500 transition-colors duration-100 ease-in-out hover:bg-slate-700 text-white font-bold py-2 px-4 rounded hover:cursor-pointer"
-              >
+              <input type="password" name="password" placeholder="password123"
+                className="appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
+              <button formAction={signup} 
+                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6]  py-2 px-4 hover:cursor-pointer">
                 Sign Up
               </button>
             </div>
