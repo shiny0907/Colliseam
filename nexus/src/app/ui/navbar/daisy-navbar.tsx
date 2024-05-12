@@ -56,7 +56,7 @@ export default async function Navbar() {
                 className="flex flex-col -space-y-2 w-full"
               >
                 <p className="w-full">Solo Learn</p>
-                <p className="w-full text-neutral-400">Learn what it takes</p>
+                <p className="w-full text-neutral-400">Self-paced doc-style courses.</p>
                 {/* <p className="text-neutral-400">Tools for Web Developers</p> */}
               </Link>
             </li>

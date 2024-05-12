@@ -48,25 +48,19 @@ export const landFirst = () => {
 }
 
 export const landPnls = () => {
-    // const tl = gsap.timeline();
     const pnls = gsap.utils.toArray('.panel');
-    // pnls.forEach( (pnl) => {
       tl.to(pnls, {
         translateY: -6,
         opacity: 1,
         duration: 1
       }, "-=1.5")
-    // }, "-=3") 
 } 
 
 export const landPnls2 = () => {
-    // const tl = gsap.timeline();
     const pnls = gsap.utils.toArray('.panel2');
-    // pnls.forEach( (pnl) => {
       tl.to(pnls, {
         translateY: 6,
         opacity: 1,
         duration: 1
       }, "-=1.5")
-    // }) 
 }
