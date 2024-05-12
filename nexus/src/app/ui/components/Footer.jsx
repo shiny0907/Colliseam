@@ -2,12 +2,6 @@ import Link from "next/link";
 import Image from 'next/image'
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp"
 import {AlbulaPro} from '@/utils/fonts/font'
-
-import { IoMailOutline } from "react-icons/io5";
-import { FaDiscord } from "react-icons/fa";
-import { BiPointer } from "react-icons/bi";
-import { FaGlobe } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa6";
 import { TbCircleArrowUpRightFilled } from "react-icons/tb";
 
 import Discord from '../../../../public/icons/discord.webp'
@@ -36,8 +30,8 @@ export default function Footer() {
                 <div className="flex flex-col">
                   <h1 className="text-lg font-medium ">About</h1>
                   <p className="text-sm">
-                    Lorem ipsum dolor sit amet consectetur. 
-                    Mauris odio felis semper tellus aliquam amet odio viverra.
+                    Nexus - Learn. Create. Explore.<br/>
+                    A platform for all developers to learn, create and explore new technologies.
                   </p>
                 </div>
                 <div className="flex flex-col">

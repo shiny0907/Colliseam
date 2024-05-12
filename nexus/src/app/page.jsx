@@ -448,14 +448,12 @@ export default function Home() {
           <div className="w-full h-full flex flex-col space-y-8 justify-center items-center">
             <div className="bg-[#D9D9D9] w-3/4 h-1/3 p-2 rounded-3xl"/>
             <div className="">
-              <h1 className={`${AlergiaWideBold.className} text-[#12315B] text-5xl font-bold "`}>Lorem</h1>
+              <h1 className={`${AlergiaWideBold.className} text-[#12315B] text-5xl font-bold "`}>Features</h1>
             </div>
             <div className={`${AlbulaPro.className} flex justify-evenly w-4/5 text-center text-[#1E1E1E] text-sm `}>
               <p>
-                Lorem ipsum dolor sit amet consectetur. 
-                Dignissim fames mauris eu at. 
-                Duis tempor nec gravida pretium sed facilisi in.
-                Lorem ipsum dolor sit amet . 
+                Nexus offers a wide range of features to not only help you become a better developer, 
+                but to also network and find your place in the community.
               </p>
             </div>
           </div>
@@ -475,9 +473,11 @@ export default function Home() {
               </h1>
               <div className="w-1/2 translate-y-5 ">
                 <p className={`${AlbulaPro.className} text-sm font-bold text-[#E2E7EB]`}>
-                  Lorem ipsum dolor sit amet consectetur. 
-                  Enim aliquet mattis ac purus aliquam amet.
+                  Get started with Nexus today and start your journey to becoming a better developer.
                 </p>
+                <Link href="/accounts/signup" className={`${AlbulaPro.className} text-sm font-bold bg-sky-300 px-4 py-2 text-stone-900 translate-y-12 rounded-full
+                  transition-all duration-200 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-sky-400
+                `}>Sign Up</Link>
               </div>
             </div>
             <div className={`bg-[#D9D9D9] w-[20rem] h-[20rem] ml-48 rounded-full`}>
