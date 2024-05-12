@@ -15,7 +15,7 @@ import TimeManagement from "../.././public/landing-images/time_management_1x.web
 import gsap from "gsap"; // GSAP
 
 import { Analytics } from "@vercel/analytics/react";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
@@ -37,6 +37,9 @@ import {landFirst} from '@/utils/animations/loadIn'
 import {landPnls} from '@/utils/animations/loadIn'
 import {landPnls2} from '@/utils/animations/loadIn'
 
+import useEmblaCarousel from 'embla-carousel-react'
+
+import '@/app/ui/Carousel.css'
 
 // Icons: https://icons8.com/icons
 // Helpful: https://angrytools.com/gradient/
@@ -181,6 +184,23 @@ export default function Home() {
     })
   
   })
+
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false })
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) 
+      emblaApi.scrollPrev()
+  }, [emblaApi])
+
+  const scrollNext = useCallback(() => {    
+    if (emblaApi) 
+      emblaApi.scrollNext()  
+  }, [emblaApi])
+  useEffect(() => {    
+    if (emblaApi) {      
+      console.log(emblaApi.slideNodes()) // Access API    
+    }  
+  }, [emblaApi])
 
 
   return (
@@ -417,24 +437,24 @@ export default function Home() {
         </div>
         <div className="h-svh w-full bg-[#12315B] p-6 flex flex-col items-center ">
           <div className="mt-20">
-            <h1 className={`${AlergiaWideBold.className} text-4xl font-bold text-white`}>How it works</h1>
+            <h1 className={`${AlergiaWideBold.className} text-4xl font-bold text-white mb-4`}>How it works</h1>
           </div>
-          <div className={`flex items-center justify-center w-full h-full`}>
-            
-          <div className="bg-gray-300 w-max h-max z-20 rounded-full p-1"><IoIosArrowDropleft className="w-28 h-12" /></div>
-            <div className="flex w-full h-full -space-x-12 items-center justify-center">
-              
-              <div className="bg-zinc-300 p-2 w-1/6 h-[15rem] rounded-3xl z-0" />
-              <div className="bg-zinc-300 p-2 w-2/5 h-3/4 rounded-3xl z-10 drop-shadow-lg" />
-              <div className="bg-zinc-300 p-2 w-1/6 h-[15rem] rounded-3xl z-0" />
-            </div>
-            <div className="bg-gray-300 w-max h-max z-20 rounded-full p-1"><IoIosArrowDropright className="w-28 h-12" /></div>
+          <div className={`flex items-center justify-center md:w-auto p-4 md:h-full w-full h-full rounded-3xl bg-[#D9D9D9] `}>
 
-          </div>
-          <div className="flex space-x-4 mb-12">
-              <div className="bg-gray-200 rounded-full p-2"/>
-              <div className="bg-gray-500 rounded-full p-2"/>
-              <div className="bg-gray-500 rounded-full p-2"/>
+            <div className="embla text-xl w-auto h-5/6 font-bold flex flex-col space-y-12 justify-center items-center">  
+              <div className="embla__viewport h-1/2 flex items-center justify-center" ref={emblaRef}>    
+                <div className="embla__container h-full w-full bg-[#D9D9D9]">      
+                  <div className="embla__slide bg-[#90c9ff] w-[10rem] h-full p-4">Slide 1</div>      
+                  <div className="embla__slide bg-[#90c9ff] w-[10rem] h-full p-4">Slide 2</div>      
+                  <div className="embla__slide bg-[#90c9ff] w-[10rem] h-full p-4">Slide 3</div>    
+                </div>  
+              </div>  
+              <div className="flex space-x-12 ">
+                <button className="embla__prev text-sm px-4 py-2 text-stone-900 bg-sky-400 rounded-full" onClick={scrollPrev}>Prev</button>
+                <button className="embla__next text-sm px-4 py-2 text-stone-900 bg-sky-400 rounded-full" onClick={scrollNext}>Next</button>
+              </div>
+            </div>
+           
           </div>
           
         </div>

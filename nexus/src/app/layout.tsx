@@ -24,7 +24,7 @@ export default async function RootLayout({children,}: Readonly<{children: React.
     <html lang="en">
       <body className={`${inter.className} `}>
       {/* <Preload/> */}
-        <main className={`${styles.scroll} min-h-screen overflow-x-hidden `}>
+        <main className={`${styles.scroll} min-h-screen overflow-x-hidden bg-[#E2E7EB]`}>
           
           <div className="z-50">
             <DNavbar/>
