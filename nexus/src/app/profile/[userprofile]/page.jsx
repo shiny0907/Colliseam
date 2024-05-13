@@ -2,7 +2,6 @@ import AboutUserCard from "@/app/profile/components/Aboutusercard";
 import AchievementsCard from "@/app/profile/components/AchievementsCard";
 import CoursesCard from "@/app/profile/components/Coursescard";
 import LevelCard from "@/app/profile/components/Levelcard"; // Import the correct module for LevelCard component
-import NotFound from "@/app/NotFound";
 import ProfileDNE from "./ProfileDNE";
 import CommunitiesIn from "@/app/profile/components/CommunitiesIn";
 import { createClient } from "@/utils/supabase/server";
@@ -21,10 +20,7 @@ export default async function ProfileDetails({ params }) {
 
   const supabase = createClient();
 
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  const { data: { user }, error, } = await supabase.auth.getUser();
 
   // const getProfile = useCallback(async () => {
   try {
