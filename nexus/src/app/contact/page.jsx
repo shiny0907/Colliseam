@@ -6,11 +6,6 @@ import { AlbulaPro } from '@/utils/fonts/font';
 
 
 export default function ContactPage() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: ''
-    })
 
     async function handleOnSubmit(e) {
         e.preventDefault();

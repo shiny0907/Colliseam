@@ -1,9 +1,5 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/utils/supabase/server";
-import AvatarPic from "@/app/accounts/settings/components/AvatarPic"
-import LevelCard from "@/app/profile/components/Levelcard";
-import AchievementsCard from "@/app/profile/components/AchievementsCard";
-import CoursesCard from "@/app/profile/components/Coursescard"
 
 import Link from "next/link"
 
@@ -39,10 +35,6 @@ export default async function Home() {
             userInfo.avatarUrl = data.avatar_url
             userInfo.username = data.username
             userInfo.userId = user?.id
-            
-            // setUserId(user?.id)
-            // setUsername(data.username)
-            // setAvatarUrl(data.avatar_url)
         }
     } catch (error) {
         // alert('Error loading user data!')
@@ -50,44 +42,14 @@ export default async function Home() {
         console.log('Error loading user data! ' + error.message)
     }
 
-    let courses = {
-        name: 'woah'
-    }
-
 
     if(user){
         return(
             <>
                 <div className="h-dvh grid grid-rows-2 p-4">
-                    <div className="">
-                        <div className="flex flex-col items-center justify-center rounded-full">
-                            <AvatarPic
-                                uid={user?.id ?? null}
-                                url={"/"+ userInfo.avatarUrl ?? "https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"}
-                                size={200}                            
-                            />
-                            <h4 className='text-3xl font-semibold'>Welcome {userInfo.username}!</h4>
-
-                        </div>
-                    </div>
+                   
                     <div className="h-full flex flex-row space-x-8">
-                        <div className="p-4 bg-[#EEEFF0] h-full w-1/4 md:w-1/6 rounded-lg flex justify-center">
-                            <h2 className='text-2xl font-bold'>Friends</h2>                                                        
-                        </div>
-                        
-                        <div className="flex flex-row space-x-4 w-full">
-                            <div className="w-full md:w-2/5 h-1/2 md:h-full">
-                                <AchievementsCard className={`h-full md:h-1/2`}/>
-                            </div>
-                        </div>
-                        <div className="p-4 bg-[#EEEFF0] h-full w-1/4 md:w-full rounded-lg flex flex-col justify-center border-2 border-gray-300">
-                            <h2 className='text-2xl font-bold'>Continue where you left off</h2>
-                            {courses.name !== ''?   <CoursesCard className={`h-full md:h-3/6 w-1/2`} latest={'HTML'}/> : ''}
-                                                     
-                        </div>
-                        {/* <div className="flex self-end">
-                            <LevelCard className={`w-full`} xp={0}/>
-                        </div> */}
+                        {/* Insert a feed component */}
                     </div>
                     
                 </div>

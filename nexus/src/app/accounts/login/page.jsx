@@ -19,6 +19,7 @@ export default function LoginPage() {
               width={500}
               height='auto'
               className=""
+              alt=""
             />
           </div>
           

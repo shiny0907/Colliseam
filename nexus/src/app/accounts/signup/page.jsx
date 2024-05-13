@@ -2,8 +2,6 @@ import { signup } from "@/app/login/action";
 import Link from "next/link";
 import Image from 'next/image';
 import { AlergiaWideBold } from '@/utils/fonts/font';
-import { AlbulaRegular } from '@/utils/fonts/font';
-import { AlbulaPro } from '@/utils/fonts/font';
 import ContractSigning from '../../../../public/accounts-images/contract_signing_1x.webp';
 import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp'
 
@@ -19,6 +17,7 @@ export default function SignUpPage() {
               width={500}
               height='auto'
               className=""
+              alt=""
             />
           </div>
           
@@ -32,11 +31,12 @@ export default function SignUpPage() {
             alt=''
             />
           </div>
+          <div className={`${AlergiaWideBold.className} w-full px-28 text-[#1E1E1E] mb-8`}>
+            <h1 className="font-medium mb-2 text-5xl">Join Us</h1>
+            <p>Already have an account? <Link href="/accounts/login" className=" text-[#1736A6]">Login</Link></p>
+          </div>
           <form className=" w-full px-28">
-            <div className={`${AlergiaWideBold.className} text-[#1E1E1E] mb-8`}>
-              <h1 className="font-medium mb-2 text-5xl">Join Us</h1>
-              <p>Already have an account? <Link href="/accounts/login" className=" text-[#1736A6]">Login</Link></p>
-            </div>
+            
             <div className="mb-4">
               <label htmlFor="email" className="block text-gray-700 text-sm font-bold ">
                 Email

@@ -19,8 +19,8 @@ export async function POST(req: Request){
     `;
 
     const data = {
-        to: 'abrabta123@gmail.com',
-        from: 'contact@nexdev.org',
+        to: 'contact@nexdev.org',
+        from: 'nexus@nexdev.org',
         subject: `Contact Form Submission | ${subject}`,
         text: msg,
         html: msg.replace(/\r\n/g, '<br>')
