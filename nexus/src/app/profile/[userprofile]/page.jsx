@@ -5,9 +5,6 @@ import LevelCard from "@/app/profile/components/Levelcard"; // Import the correc
 import NotFound from "@/app/NotFound";
 import ProfileDNE from "./ProfileDNE";
 import CommunitiesIn from "@/app/profile/components/CommunitiesIn";
-import { userExists } from "@/global/functionality/getdata"; // Import the function to fetch user by username
-import { handleSpecificLoad } from "@/global/functionality/storing";
-import { getProfileData } from "@/global/functionality/getdata";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function ProfileDetails({ params }) {
