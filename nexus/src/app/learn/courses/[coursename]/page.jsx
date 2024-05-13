@@ -1,4 +1,3 @@
-import { handleSpecificLoad } from "@/global/functionality/storing";
 import CourseDescr from "@/app/learn/courses/components/CourseDescr"
 import CourseMain from "@/app/learn/courses/components/CourseMain"
 

@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss";
-import {nextui} from "@nextui-org/react";
 
 const config: Config = {
   content: [
@@ -37,7 +36,7 @@ const config: Config = {
         'computer-landscape': { 'raw': '(min-width: 1440px) and (orientation: landscape)' },
       },
       darkMode: "class",
-      plugins: [nextui()]
+      plugins: []
     },
     daisyui: {
       themes: [
