@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { handleSpecificLoad } from "@/global/functionality/storing";
 
 export default function ProfileDNE({user}) {
     return (
