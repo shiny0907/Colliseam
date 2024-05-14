@@ -51,9 +51,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <>
-      <div className=" min-h-screen md:flex md:flex-row overflow-x-hidden ">
+      <div className=" min-h-screen md:flex md:flex-row space-x-4 overflow-x-hidden ">
         <div className="hidden md:flex w-full md:w-max">
-          <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username}/>
+          <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} aboutme={''}/>
         </div>
 
         {/* Mobile Navbar */}
@@ -61,7 +61,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <SideNav/>
         </div> */}
 
-        <div className="mt-10 ml-1 overflow-x-hidden w-4/5 ">{children}</div>
+        <div className="mt-10 overflow-x-hidden w-4/5 ">{children}</div>
       {/* </div> */}
 
       

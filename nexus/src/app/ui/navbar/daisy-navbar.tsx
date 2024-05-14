@@ -23,7 +23,7 @@ export default async function Navbar() {
   
 
   return (
-    <div className={`${AlbulaPro.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-9 sticky top-0 justify-between`}>
+    <div className={`${AlbulaPro.className} bg-[#E2E7EB] px-4 z-20 navbar drop-shadow-lg flex space-x-9 sticky top-0 justify-between`}>
   {/* <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}> */}
       <div className="flex-0 items-center">
         <Link
