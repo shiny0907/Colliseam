@@ -7,7 +7,7 @@ import Link from 'next/link'
 export default function ProfileQuickLinks({ uid, url, username}) {
 
     return (
-        <div className=" w-64 h-4/6 ml-12 mt-20 absolute p-2 pb-2 rounded-3xl bg-[#E6DACE]">
+        <div className=" w-64 h-4/6 ml-12 mt-14  p-2 pb-2 rounded-3xl bg-[#E6DACE]">
             <div className="flex flex-col items-center grow justify-between space-y-2 p-6">
                 <AvatarPic
                     uid={uid ?? null}

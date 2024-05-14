@@ -1,5 +1,9 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/utils/supabase/server";
+import Feed from "./functionality/feed";
+import Trending from "./components/trending"
+import Jobs from "./components/jobs"
+import Search from "./components/search"
 
 import Link from "next/link"
 
@@ -46,10 +50,20 @@ export default async function Home() {
     if(user){
         return(
             <>
-                <div className="h-dvh grid grid-rows-2 p-4">
+                <div className="h-svh flex space-x-4 p-4">
                    
-                    <div className="h-full flex flex-row space-x-8">
+                    <div className="h-full w-3/4 bg-orange-500 flex flex-row items-center">
                         {/* Insert a feed component */}
+                        <Feed /> 
+                    </div>
+                    <div className="h-full w-1/4 flex flex-col space-y-10 items-center">
+                        {/* Insert trending things, jobs */}
+                        <div className="-mb-6 w-full">
+                            <Search/>
+                        </div>
+                        <Trending/>
+                        <Jobs/>
+                        
                     </div>
                     
                 </div>
