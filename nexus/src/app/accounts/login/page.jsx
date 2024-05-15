@@ -1,13 +1,46 @@
+'use client'
+import { useState } from "react";
 import { login } from "@/app/login/action";
 import Link from "next/link";
 import Image from 'next/image';
 import { AlergiaWideBold } from '@/utils/fonts/font';
-import { AlbulaRegular } from '@/utils/fonts/font';
-import { AlbulaPro } from '@/utils/fonts/font';
-import MedalTrophy from '../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp'
-import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp'
+import MedalTrophy from '../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp';
+import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp';
 
 export default function LoginPage() {
+  const [error, setError] = useState({
+    email: '',
+    password: '',
+  });
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+    let validationErrors = {
+      email: '',
+      password: '',
+    };
+
+    if (email === '') {
+      validationErrors.email = 'Please fill in this field.';
+    }
+
+    if (password === '') {
+      validationErrors.password = 'Please fill in this field.';
+    }
+
+    setError(validationErrors);
+
+    if (validationErrors.email === '' && validationErrors.password === '') {
+      // If no errors, proceed with login
+      await login(formData);
+    }
+  };
+
   return (
     <>
       <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
@@ -22,18 +55,17 @@ export default function LoginPage() {
               alt=""
             />
           </div>
-          
         </div>
         <div className="h-screen bg-[#e1eaf2] w-3/5 rounded-l-3xl p-12 flex flex-col items-center">
           <div className="ml-auto">
             <Image
-            src={NexusLogoWebp}
-            width={100}
-            height={'auto'}
-            alt=''
+              src={NexusLogoWebp}
+              width={100}
+              height={'auto'}
+              alt=''
             />
           </div>
-          <form className=" w-full px-28">
+          <form className="w-full px-28" onSubmit={handleSubmit}>
             <div className={`${AlergiaWideBold.className} text-[#1E1E1E] mb-8`}>
               <h1 className="font-medium mb-2 text-5xl">Welcome Back</h1>
               <p>Don’t have an account yet? <Link href="/accounts/signup" className=" text-[#1736A6]">Sign Up</Link></p>
@@ -44,13 +76,17 @@ export default function LoginPage() {
               </label>
               <input type="email" name="email" placeholder="johndoe@example.com"
                 className="mb-2 appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
+              <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
+
               <label htmlFor="password" className="block text-gray-700 text-sm font-bold">
                 Password
               </label>
               <input type="password" name="password" placeholder="password123"
                 className="appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
-              <button formAction={login} 
-                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6]  py-2 px-4 hover:cursor-pointer">
+              <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
+
+              <button type="submit" 
+                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6] py-2 px-4 hover:cursor-pointer">
                 Login
               </button>
             </div>
