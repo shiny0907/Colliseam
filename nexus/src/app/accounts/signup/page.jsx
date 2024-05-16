@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { AlergiaWideBold } from '@/utils/fonts/font';
 import ContractSigning from '../../../../public/accounts-images/contract_signing_1x.webp';
 import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp';
+import { accountExists } from '@/utils/supabase/checks/functs'
+
 
 export default function SignUpPage() {
   const [error, setError] = useState({
@@ -15,6 +17,7 @@ export default function SignUpPage() {
     name: '',
     all: ''
   });
+
 
   function containsNumbersAndUppercase(str) {
     let containsNumber = false;
@@ -33,6 +36,7 @@ export default function SignUpPage() {
     }
     return false;
   }
+  
 
   function isValidUsername(str) {
     const usernamePattern = /^[a-zA-Z0-9]{1,12}$/; // Only letters and numbers, no spaces, max 12 characters
@@ -64,10 +68,22 @@ export default function SignUpPage() {
     //   validationErrors.username = 'Username must be at least 5 characters long.';
     // }
 
+    const accExists = async () => {
+      const exists = await accountExists(email);
+      if (exists === true) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+    
+
     if (email === '') {
       validationErrors.email = 'Please fill in this field.';
     } else if (!email.includes('@')) {
       validationErrors.email = 'Please enter a valid email.';
+    } else if (await accExists() === true) {
+      validationErrors.email = 'Account with this email already exists.';
     }
 
     if (password === '') {

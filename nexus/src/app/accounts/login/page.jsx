@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { AlergiaWideBold } from '@/utils/fonts/font';
 import MedalTrophy from '../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp';
 import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp';
+import { accountExists } from '@/utils/supabase/checks/functs'
+
 
 export default function LoginPage() {
   const [error, setError] = useState({
@@ -25,8 +27,19 @@ export default function LoginPage() {
       password: '',
     };
 
+    const accExists = async () => {
+      const exists = await accountExists(email);
+      if (exists === true) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+
     if (email === '') {
       validationErrors.email = 'Please fill in this field.';
+    } else if (await accExists() === false){
+      validationErrors.email = 'Account does not exist.';
     }
 
     if (password === '') {

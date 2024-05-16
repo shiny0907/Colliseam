@@ -5,6 +5,7 @@ import {AlergiaWideBold} from '@/utils/fonts/font'
 import {AlbulaRegular} from '@/utils/fonts/font'
 import {AlbulaPro} from '@/utils/fonts/font'
 
+import RightPanel from '@/app/home/components/rightpanel'
 
 export const metadata: Metadata = {
     title: "Nexus | Home",
@@ -15,7 +16,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   const supabase = createClient()
     
-
   const userInfo = {
       email: "",
       username: "",
@@ -51,9 +51,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <>
-      <div className=" min-h-screen md:flex md:flex-row space-x-4 overflow-x-hidden ">
-        <div className="hidden md:flex w-full md:w-max">
-          <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} aboutme={''}/>
+      <div className="min-h-screen md:flex md:flex-row overflow-x-hidden">
+        <div className="hidden md:flex w-1/4">
+          <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
         </div>
 
         {/* Mobile Navbar */}
@@ -61,11 +61,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <SideNav/>
         </div> */}
 
-        <div className="mt-10 overflow-x-hidden w-4/5 ">{children}</div>
-      {/* </div> */}
+        <div className=" px-24 overflow-x-hidden flex-grow w-full">
+          {children}
+        </div>
 
-      
-
+        <div className="hidden pt-10 md:flex md:justify-end w-1/4 mr-6">
+          <RightPanel/>
+        </div>
       </div>
     </>
   );

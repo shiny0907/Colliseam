@@ -50,21 +50,16 @@ export default async function Home() {
     if(user){
         return(
             <>
-                <div className="h-svh flex space-x-4 p-4 px-8">
+                <div className="h-svh ">
                    
-                    <div className="h-full w-3/4  flex flex-row items-center pr-8">
                         {/* Insert a feed component */}
                         <Feed />
-                    </div>
-                    <div className="h-full w-1/4 flex flex-col space-y-10 items-center">
-                        {/* Insert trending things, jobs */}
-                        <div className="-mb-6 w-full">
-                            <Search/>
-                        </div>
-                        <Trending/>
-                        <Jobs/>
+                        {/* <div className="flex flex-col w-full">
+                            Crazy
+                        </div> */}
                         
-                    </div>
+                    
+                    
                     
                 </div>
             </>
