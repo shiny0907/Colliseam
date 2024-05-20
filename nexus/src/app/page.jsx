@@ -28,10 +28,6 @@ import { IoIosArrowDropright } from "react-icons/io";
 import { IoIosArrowDropleftCircle } from "react-icons/io";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
 
-import {AlergiaWideBold} from '@/utils/fonts/font'
-import {AlbulaRegular} from '@/utils/fonts/font'
-import {AlbulaPro} from '@/utils/fonts/font'
-
 import Preloader from '@/utils/Preloader'
 import {landFirst} from '@/utils/animations/loadIn'
 import {landPnls} from '@/utils/animations/loadIn'
@@ -207,28 +203,28 @@ export default function Home() {
     <>
       <Analytics />
       <Preloader />
-      <div className="bg-[#E2E7EB] flex flex-col  ">
-        <div className={`${AlergiaWideBold.className} h-svh flex justify-center flex-row mt-12 z-10`}>
-          <div className="flex flex-col justify-center items-center p-12 w-full -mt-40 md:w-3/5">
+      <div className="bg-[#EAEBED] flex flex-col font-bold">
+        <div className="h-svh flex justify-center flex-row mt-12 z-10">
+          <div className="flex flex-col justify-center items-center w-full -mt-40 md:w-3/5">
             <div className="space-y-5">
-              <h1 className={`text opacity-0 translate-y-10 text-[3.5rem] leading-[5.5rem] text-[#1E1E1E]`}>
-                A home for <br></br><span className="text-[#12315B]">developers,</span>{" "}
-                market<br></br> for <span className="text-[#12315B]">recruiters</span>
+              <h1 className={`text-[3.5rem] text-[#1E1E1E]`}>
+                A home for <br></br><span className="text-[#1736A6]">developers,</span>{" "}
+                market<br></br> for <span className="text-[#1736A6]">recruiters</span>
               </h1>
-              <p className="landSlogan opacity-0 translate-y-5  text-[#346D99] text-[1.75rem]">
+              <p className="landSlogan opacity-0 translate-y-5  text-[#142B56] text-[1.75rem]">
                 Learn. Create. Explore.
               </p>
               <div className="landButton opacity-0 translate-y-5 flex items-center">
                 <Link
-                  className={`${AlbulaPro.className} w-max bg-[#12315B] text-white py-2 px-4 rounded-full mt-4 text-base`}
+                  className={"w-max text-sm bg-[#1736A6] text-[#f7f7f7] py-2.5 px-5 rounded-full mt-4 "}
                   href="/accounts/signup">
                   Sign Up
                 </Link>
                 <Link
                   href="/accounts/login"
-                  className={`${AlbulaPro.className} text-base mt-4 px-4`}
+                  className={"w-max ml-2 text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"}
                 >
-                  Login
+                  Log in
                 </Link>
               </div>
             </div>
@@ -236,18 +232,18 @@ export default function Home() {
           
           <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max -translate-y-12">
               <div className="flex flex-row space-x-8 space-y-20 ">
-                <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl relative ">
+                <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
                   <Image src={TimeManagement} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}} />
                 </div>
-                <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl relative ">
+                <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
                   <Image src={GiftsInABag} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
               <div className="flex flex-row space-x-8 space-y-20">
-                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl z-10">
+                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
                   <Image src={DataPrivacy} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
-                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#12315B] rounded-3xl z-10">
+                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
                   <Image src={MedalAndTrophy} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
@@ -261,9 +257,9 @@ export default function Home() {
               <Image src={Learn} width={150} height={150} alt="" className="-translate-y-20" />
             {/* </div> */}
             <div className="flex flex-col -mt-12">
-              <h1 className={`${AlergiaWideBold.className} text-2xl text-zinc-100 font-bold`}>Learn</h1>
+              <h1 className={"text-2xl text-zinc-100 font-bold"}>Learn</h1>
               <p
-              className={`${AlbulaRegular.className} text-sm text-zinc-100 font-semibold`}>
+              className={"text-sm text-zinc-100 font-semibold"}>
                 We provide a wide range of learning tools, from doc-styled self
                 pace courses, to video content. The choice is yours!
               </p>
@@ -276,8 +272,8 @@ export default function Home() {
               <Image src={Freelance} width={140} height={140} alt="" className="-translate-y-20"/>
             {/* </div> */}
             <div className="flex flex-col -mt-8">
-              <h1 className={`${AlergiaWideBold.className} text-2xl text-zinc-100 font-bold`}>Freelance</h1>
-              <p className={`${AlbulaRegular.className} text-sm text-zinc-100 font-semibold`}>
+              <h1 className={"text-2xl text-zinc-100 font-bold"}>Freelance</h1>
+              <p className={" text-sm text-zinc-100 font-semibold"}>
                 Think you’ve learned enough to start getting paid? Let’s go! Find
                 a gig or job without having to go 3rd party.
               </p>
@@ -290,8 +286,8 @@ export default function Home() {
               <Image src={Tools} width={140} height={140} alt="" className="-mt-8 -translate-y-16" />
             </div>
             <div className="flex flex-col -mt-10">
-              <h1 className={`${AlergiaWideBold.className} text-2xl text-zinc-100 font-bold`}>Tools</h1>
-              <p className={`${AlbulaRegular.className} text-sm text-zinc-100 font-semibold`}>
+              <h1 className={"text-2xl text-zinc-100 font-bold"}>Tools</h1>
+              <p className={"text-sm text-zinc-100 font-semibold"}>
                 Looking for tools to help you on your coding journey? 
                 Check out our beginner friendly tools to help enhance your creativity.
               </p>
@@ -354,19 +350,19 @@ export default function Home() {
             <div className="ml-16 flex items-center justify-center md:w-[55rem] h-[35rem] bg-[#12315B] rounded-3xl">
                 <div className="flex flex-col justify-center space-y-6 h-full p-12 text-[#E2E7EB]">
                   <div className="w-3/4 px-2">
-                    <h1 className={`${AlergiaWideBold.className} text-3xl font-bold drop-shadow-lg`}>A home for developers, market for recruiters</h1>
+                    <h1 className={" text-3xl font-bold drop-shadow-lg"}>A home for developers, market for recruiters</h1>
                   </div>
                   <div className="bg-[#346D99] rounded-3xl flex flex-col justify-center w-4/5 h-1/3 p-6">
-                    <h1 className={`${AlergiaWideBold.className} text-xl font-bold `}>Developers</h1>
-                    <p className={`${AlbulaRegular.className} font-semibold text-wrap text-sm`}>
+                    <h1 className={" text-xl font-bold "}>Developers</h1>
+                    <p className={"font-semibold text-wrap text-sm"}>
                       Whether you’re a junior or senior level developer, what we offer is only restricted to your imagination. 
                       Think you know it all? Teach it to the community, and become a creator.
                     </p>
                   </div>
 
                   <div className="bg-[#346D99] rounded-3xl flex flex-col justify-center w-4/5 h-1/3 p-6">
-                    <h1 className={`${AlergiaWideBold.className} text-xl font-bold `}>Recruiters & Clients</h1>
-                    <p className={`${AlbulaRegular.className} font-semibold text-wrap text-sm`}>
+                    <h1 className={"text-xl font-bold"}>Recruiters & Clients</h1>
+                    <p className={"font-semibold text-wrap text-sm"}>
                     Stop scrolling the web searching for the right developer to help you on your project because you’ve found the right place. 
                     Nexus is your last stop in finding skilled and well-trained developers ready for your tasks.
                     </p>
@@ -437,7 +433,7 @@ export default function Home() {
         </div>
         <div className="h-svh w-full bg-[#12315B] p-6 flex flex-col items-center ">
           <div className="mt-20">
-            <h1 className={`${AlergiaWideBold.className} text-4xl font-bold text-white mb-4`}>How it works</h1>
+            <h1 className={"text-4xl font-bold text-white mb-4"}>How it works</h1>
           </div>
           <div className={`flex items-center justify-center md:w-auto p-4 md:h-full w-full h-full rounded-3xl bg-[#D9D9D9] `}>
 
@@ -468,9 +464,9 @@ export default function Home() {
           <div className="w-full h-full flex flex-col space-y-8 justify-center items-center">
             <div className="bg-[#D9D9D9] w-3/4 h-1/3 p-2 rounded-3xl"/>
             <div className="">
-              <h1 className={`${AlergiaWideBold.className} text-[#12315B] text-5xl font-bold "`}>Features</h1>
+              <h1 className={"text-[#12315B] text-5xl font-bold "}>Features</h1>
             </div>
-            <div className={`${AlbulaPro.className} flex justify-evenly w-4/5 text-center text-[#1E1E1E] text-sm `}>
+            <div className={"flex justify-evenly w-4/5 text-center text-[#1E1E1E] text-sm "}>
               <p>
                 Nexus offers a wide range of features to not only help you become a better developer, 
                 but to also network and find your place in the community.
@@ -482,34 +478,7 @@ export default function Home() {
             <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl"/>
             <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl"/>
           </div>
-        </div>
-
-        <div className="h-svh bg-[#12315B]">
-
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="absolute mr-36">
-              <h1 className={`${AlergiaWideBold.className} leading-[3.5rem] text-4xl font-bold text-[#E2E7EB]`}>
-                Let's Make <br/> Something Happen.
-              </h1>
-              <div className="w-1/2 translate-y-5 ">
-                <p className={`${AlbulaPro.className} text-sm font-bold text-[#E2E7EB]`}>
-                  Get started with Nexus today and start your journey to becoming a better developer.
-                </p>
-                <Link href="/accounts/signup" className={`${AlbulaPro.className} text-sm font-bold bg-sky-300 px-4 py-2 text-stone-900 translate-y-12 rounded-full
-                  transition-all duration-200 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-sky-400
-                `}>Sign Up</Link>
-              </div>
-            </div>
-            <div className={`bg-[#D9D9D9] w-[20rem] h-[20rem] ml-48 rounded-full`}>
-              <div className={`bg-[#E2E7EB] w-[5rem] h-[5rem] transition-all duration-200 ease-in-out hover:scale-125 hover:cursor-pointer rounded-full flex items-center justify-center left-3/4 top-3/4 bottom-full`}>
-                <Link href="/contact" className={`${AlbulaPro.className} text-xs text-center font-bold`}>CONTACT US</Link>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        
+        </div>  
       </div>
     </>
   );
