@@ -14,7 +14,8 @@ import Internet from '../../../../public/icons/internet.webp'
 
 export default function Footer() {
     return(
-        <div className={`${AlbulaPro.className} 
+        <div className={`${AlbulaPro.className}
+        border-t-gray-400 border-x-0 border-opacity-50 border-2
               h-[21rem] px-4 pr-12 w-full bg-[#E2E7EB] text-[#1E1E1E] grid grid-rows-3 overflow-hidden`}>
             <div className="w-svw h-[25rem] grid grid-rows-4 grid-cols-5 gap-x-10 overflow-hidden">
                 <div className="select-none row-span-1 col-span-5 grid justify-items-center items-center">

@@ -16,9 +16,11 @@ export async function login(formData: FormData) {
   }
 
   const { error } = await supabase.auth.signInWithPassword(data)
+  console.log(error?.message)
 
-  if (error) {
-    redirect('/error')
+
+  if (error?.message && error?.message === 'Invalid login credentials'){
+    return error?.message;
   }
 
   revalidatePath('/home', 'layout')

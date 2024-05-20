@@ -25,7 +25,7 @@ export default function Preloader() {
         <div className=' flex justify-center items-center w-full'>
           <Image src={logoNetwork} alt="Nexus Network" width={250} height={'auto'} className='network' /> 
         </div>
-        <div className="counter text-4xl text-black">100</div>
+        <div className="counter text-4xl text-black mt-8">100</div>
       
     </div>
   );

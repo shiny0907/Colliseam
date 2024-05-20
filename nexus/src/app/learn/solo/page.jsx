@@ -1,3 +1,4 @@
+'use client'
 import Link from "next/link";
 import Welcome from '@/markdown/welcome.mdx'
 
@@ -12,9 +13,8 @@ const overrideComponents = {
 export default function SoloLearn() {
 
     return (
-        <div className="ml-10 flex flex-col space-y-12 bg-[#EEEFF0] p-4 rounded-lg" suppressHydrationWarning>
+        <div className=" sticky ml-10 flex flex-col space-y-12 bg-[#EEEFF0] p-4 rounded-lg" suppressHydrationWarning>
             <Welcome components={overrideComponents}/>
-
         </div>
     )
 }

@@ -46,11 +46,17 @@ export default function LoginPage() {
       validationErrors.password = 'Please fill in this field.';
     }
 
+    let afterLogin = await login(formData);
+    
+    if (afterLogin !== undefined){
+      validationErrors.password = 'Password is incorrect. Please try again.'
+    }
+
     setError(validationErrors);
 
     if (validationErrors.email === '' && validationErrors.password === '') {
       // If no errors, proceed with login
-      await login(formData);
+      await login(formData)
     }
   };
 
@@ -59,7 +65,7 @@ export default function LoginPage() {
       <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
         <div className={`${AlergiaWideBold.className} w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative`}>
           <h1 className="text-6xl font-bold mb-4">Login and Resume <br/>Your Journey!</h1>
-          <div className="w-max flex self-end justify-end rounded-xl ml-auto -mr-40 ">
+          <div className="w-max flex self-end justify-end rounded-xl ml-auto -mt-16 -mr-40 ">
             <Image
               src={MedalTrophy}
               width={500}

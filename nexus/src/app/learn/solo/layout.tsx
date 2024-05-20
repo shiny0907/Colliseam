@@ -19,7 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     
       {/* <Navbar/> */}
       <div className="flex flex-col md:flex-row p-4" suppressHydrationWarning>
-        <div className={` md:top-0 md:sticky w-full h-[35rem] overflow-y-auto flex-none md:w-64`}>
+        <div className={` md:top-0 md:sticky w-full h-full overflow-y-auto flex-none md:w-64`}>
           <SideNav />
         </div>
         <div className="grow pr-2">
