@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { AlergiaWideBold } from '@/utils/fonts/font';
 import MedalTrophy from '../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp';
 import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp';
-import { accountExists } from '@/utils/supabase/checks/functs'
+// import { accountExists } from '@/utils/supabase/checks/functs'
 
 
 export default function LoginPage() {
@@ -27,14 +27,14 @@ export default function LoginPage() {
       password: '',
     };
 
-    const accExists = async () => {
-      const exists = await accountExists(email);
-      if (exists === true) {
-        return true;
-      } else {
-        return false;
-      }
-    }
+    // const accExists = async () => {
+    //   const exists = await accountExists(email);
+    //   if (exists === true) {
+    //     return true;
+    //   } else {
+    //     return false;
+    //   }
+    // }
 
     if (email === '') {
       validationErrors.email = 'Please fill in this field.';
@@ -46,11 +46,11 @@ export default function LoginPage() {
       validationErrors.password = 'Please fill in this field.';
     }
 
-    let afterLogin = await login(formData);
+    // let afterLogin = await login(formData);
     
-    if (afterLogin !== undefined){
-      validationErrors.password = 'Password is incorrect. Please try again.'
-    }
+    // if (afterLogin !== undefined){
+    //   validationErrors.password = 'Password is incorrect. Please try again.'
+    // }
 
     setError(validationErrors);
 
