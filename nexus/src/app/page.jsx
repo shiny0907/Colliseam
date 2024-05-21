@@ -222,7 +222,7 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/accounts/login"
-                  className={"w-max ml-2 text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"}
+                  className={"w-max ml-2 border border-[#1736A6] text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"}
                 >
                   Log in
                 </Link>
@@ -232,18 +232,18 @@ export default function Home() {
           
           <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max -translate-y-12">
               <div className="flex flex-row space-x-8 space-y-20 ">
-                <div className="panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
+                <div className="border border-[#1736A6] panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
                   <Image src={TimeManagement} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}} />
                 </div>
-                <div className="panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
+                <div className="border border-[#1736A6] panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
                   <Image src={GiftsInABag} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
               <div className="flex flex-row space-x-8 space-y-20">
-                <div className="panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
+                <div className="border border-[#1736A6] panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
                   <Image src={DataPrivacy} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
-                <div className="panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
+                <div className="border border-[#1736A6] panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
                   <Image src={MedalAndTrophy} width={225} height={'auto'} className='absolute z-20' style={{width: 'auto', height: 'auto', maxWidth: 'none', maxHeight: 'none'}}/>
                 </div>
               </div>
