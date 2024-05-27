@@ -4,11 +4,9 @@ import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp"
 import {AlbulaPro} from '@/utils/fonts/font'
 import { TbCircleArrowUpRightFilled } from "react-icons/tb";
 
-import Discord from '../../../../public/icons/discord.webp'
-import Instagram from '../../../../public/icons/instagram.webp'
-import Mail from '../../../../public/icons/email.webp'
-import Internet from '../../../../public/icons/internet.webp'
-
+import { FaDiscord, FaInstagram } from 'react-icons/fa'
+import { BsGlobe } from "react-icons/bs";
+import { IoMdMail } from "react-icons/io";
 
 
 
@@ -74,16 +72,16 @@ export default function Footer() {
 
                 <div className="flex items-center justify-center space-x-4 w-full h-full">
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <Image src={Discord} width={24} height={24} alt='' className="select-none" />
+                    <FaDiscord width={24} height={24} alt='' className="text-white select-none" />
                   </div>
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <Image src={Instagram} width={24} height={24} alt='' className="select-none" />
+                    <FaInstagram width={24} height={24} alt='' className="text-white select-none" />
                   </div>
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <Image src={Internet} width={24} height={24} alt='' className="select-none" />
+                    <BsGlobe width={24} height={24} alt='' className="text-white select-none" />
                   </div>
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <Image src={Mail} width={24} height={24} alt='' className="select-none" />
+                    <IoMdMail width={24} height={24} alt='' className="text-white select-none" />
                   </div>
                 </div>
                 <div className="grid row-span-1 col-span-5 border-t-2 justify-items-start border-[#1E1E1E] p-2">
