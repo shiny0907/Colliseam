@@ -202,7 +202,7 @@ export default function Home() {
   return (
     <>
       <Analytics />
-      <Preloader />
+      {/* <Preloader /> */}
       <div className="bg-[#EAEBED] flex flex-col font-bold">
         <div className="h-svh flex justify-center flex-row mt-12 z-10">
           <div className="flex flex-col justify-center items-center w-full -mt-40 md:w-3/5">

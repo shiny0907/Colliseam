@@ -10,7 +10,9 @@ gsap.registerPlugin(useGSAP, CustomEase);
 const tl = gsap.timeline();
 
 export const preloadAnimation = () => {
-
+    tl.to('.counter', {
+      translateY: 10,
+    })
     tl.from('.counter', {
       textContent: 1,
       duration: 4,

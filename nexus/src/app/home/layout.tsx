@@ -6,6 +6,7 @@ import {AlbulaRegular} from '@/utils/fonts/font'
 import {AlbulaPro} from '@/utils/fonts/font'
 
 import RightPanel from '@/app/home/components/rightpanel'
+import { VisibilityProvider } from '@/app/home/statemanagement/VisibilityContext'
 
 export const metadata: Metadata = {
     title: "Nexus | Home",
@@ -51,8 +52,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <>
-      <div className="min-h-screen md:flex md:flex-row overflow-x-hidden">
-        <div className="hidden md:flex w-1/4">
+    <VisibilityProvider>
+      <div className="min-h-screen md:flex md:flex-row overflow-x-hidden bg-[#EAEBED] mt-[1px]">
+        <div className="hidden md:flex w-[15%]">
           <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
         </div>
 
@@ -62,13 +64,15 @@ export default async function Layout({ children }: { children: React.ReactNode }
         </div> */}
 
         <div className=" px-24 overflow-x-hidden flex-grow w-full">
-          {children}
+          
+            {children}
         </div>
 
-        <div className="hidden pt-10 md:flex md:justify-end w-1/4 mr-6">
+        <div className="hidden pt-10 md:flex md:justify-end w-[23%] mr-6">
           <RightPanel/>
         </div>
       </div>
+    </VisibilityProvider>
     </>
   );
 }

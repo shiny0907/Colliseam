@@ -1,5 +1,8 @@
+'use client'
 import Link from "next/link";
 import Image from 'next/image'
+import { useState, useEffect } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp"
 import {AlbulaPro} from '@/utils/fonts/font'
 import { TbCircleArrowUpRightFilled } from "react-icons/tb";
@@ -11,8 +14,23 @@ import { IoMdMail } from "react-icons/io";
 
 
 export default function Footer() {
+
+  const [visible, setVisible] = useState(true);
+  const pathname = usePathname();
+
+  const restrictFooter = ['/home', '/accounts/login', '/accounts/signup', '/accounts/settings'];
+
+  useEffect(() => {
+    if (restrictFooter.includes(pathname)) {
+      setVisible(false);
+    } else {
+      setVisible(true);
+    }
+  }, [pathname]); // depend on pathname instead of visible
+
+
     return(
-        <div className={`${AlbulaPro.className}
+        <div className={`${AlbulaPro.className} ${visible === false ? 'hidden' : 'block'} 
         border-t-gray-400 border-x-0 border-opacity-50 border-2
               h-[21rem] px-4 pr-12 w-full bg-[#E2E7EB] text-[#1E1E1E] grid grid-rows-3 overflow-hidden`}>
             <div className="w-svw h-[25rem] grid grid-rows-4 grid-cols-5 gap-x-10 overflow-hidden">

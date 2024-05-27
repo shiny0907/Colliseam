@@ -96,13 +96,7 @@ export default function SignUpPage() {
 
     setError(validationErrors);
 
-    if (
-      validationErrors.email === '' &&
-      validationErrors.password === '' &&
-      // validationErrors.username === '' &&
-      // validationErrors.name === '' &&
-      validationErrors.all === ''
-    ) {
+    if (validationErrors.email === '' && validationErrors.password === '' && validationErrors.all === '') {
       // If no errors, proceed with signup
       await signup(formData);
     }
