@@ -1,13 +1,13 @@
 'use client'
 import Image from "next/image"
 import Link from "next/link"
-import FilledStar from '../../../../public/icons/star_1x.webp'
+import FilledStar from '../../../../public/icons/home/star.webp'
 
 
 
 import { AlbulaRegular, AlbulaPro } from "@/utils/fonts/font"
 
-export default function CommunitiesItem({title, description, image, link, source, date}) {
+export default function CommunitiesItem({title, image, link, source}) {
     return (
         <div className="flex w-full h-full pr-1">
             <div className="w-full h-full flex flex-row space-x-8">
