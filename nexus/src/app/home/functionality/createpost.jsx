@@ -4,7 +4,8 @@ export default function CreatePost() {
     const { isVisible, toggleVisibility } = useVisibility();
 
     return (
-        <div className="h-full w-full">
+    <div className='w-full h-full flex items-center'>
+        <div className="h-11/12 w-full">
             <div className="flex flex-col items-center justify-center h-full w-full">
                 <div className="flex flex-col items-center bg-[#F7F7F7] w-4/5 h-3/4 p-4 rounded-3xl">
                     <div className="flex justify-start w-full font-bold text-base mb-2">Create Post</div>
@@ -37,5 +38,6 @@ export default function CreatePost() {
                 </div>
             </div>
         </div>
+    </div>
     )
 }
