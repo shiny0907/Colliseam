@@ -1,23 +1,19 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState } from "react";
 
 const VisibilityContext = createContext();
 
 export function VisibilityProvider({ children }) {
-    const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
-    const toggleVisibility = (visibility) => {
-        setIsVisible(visibility);
-    };
+  const toggleVisibility = (visibility) => {
+    setIsVisible(visibility);
+  };
 
-    return (
-        <VisibilityContext.Provider value={{ isVisible, toggleVisibility }}>
-            {children}
-        </VisibilityContext.Provider>
-    );
+  return <VisibilityContext.Provider value={{ isVisible, toggleVisibility }}>{children}</VisibilityContext.Provider>;
 }
 
 export function useVisibility() {
-    return useContext(VisibilityContext);
+  return useContext(VisibilityContext);
 }

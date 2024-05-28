@@ -1,68 +1,86 @@
-import React from 'react';
-import gsap from 'gsap';
+import React from "react";
+import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { CustomEase } from 'gsap/CustomEase';
-
+import { CustomEase } from "gsap/CustomEase";
 
 gsap.registerPlugin(useGSAP, CustomEase);
-
 
 const tl = gsap.timeline();
 
 export const preloadAnimation = () => {
-    tl.to('.counter', {
-      translateY: 10,
-    })
-    tl.from('.counter', {
-      textContent: 1,
-      duration: 4,
-      ease: 'power1.in',
-      snap: { textContent: 1 },
-      stagger: 1,
-    })
-    .to('.preloader', {
+  tl.to(".counter", {
+    translateY: 10,
+  });
+  tl.from(".counter", {
+    textContent: 1,
+    duration: 4,
+    ease: "power1.in",
+    snap: { textContent: 1 },
+    stagger: 1,
+  })
+    .to(
+      ".preloader",
+      {
         height: 0,
         duration: 1,
         ease: "power4.out",
-    }, "-=0.3")
-    .to('.preloader', {
+      },
+      "-=0.3",
+    )
+    .to(
+      ".preloader",
+      {
         opacity: 0,
         duration: 0.5,
-    }, "-=0.55")
-    .to('.preloader', {
-        display: 'none',
-    })
-}
+      },
+      "-=0.55",
+    )
+    .to(".preloader", {
+      display: "none",
+    });
+};
 
 export const landFirst = () => {
-    // const tl = gsap.timeline()
-    tl.to('.text', { y: -10, opacity: 1 })
-    .to('.landSlogan', { 
-        y: -5, 
-        opacity: 1, 
-        delay: 0.5 
+  // const tl = gsap.timeline()
+  tl.to(".text", { y: -10, opacity: 1 })
+    .to(".landSlogan", {
+      y: -5,
+      opacity: 1,
+      delay: 0.5,
     })
-    .to('.landButton', { 
-        y: -3, 
-        opacity: 1, 
-        // delay: 1.1 
-    }, "-=0.8")
-}
+    .to(
+      ".landButton",
+      {
+        y: -3,
+        opacity: 1,
+        // delay: 1.1
+      },
+      "-=0.8",
+    );
+};
 
 export const landPnls = () => {
-    const pnls = gsap.utils.toArray('.panel');
-      tl.to(pnls, {
-        translateY: -6,
-        opacity: 1,
-        duration: 1
-      }, "-=1.5")
-} 
+  const pnls = gsap.utils.toArray(".panel");
+  tl.to(
+    pnls,
+    {
+      translateY: -6,
+      opacity: 1,
+      duration: 1,
+    },
+    "-=1.5",
+  );
+};
 
 export const landPnls2 = () => {
-    const pnls = gsap.utils.toArray('.panel2');
-      tl.to(pnls, {
-        translateY: 6,
-        opacity: 1,
-        duration: 1
-      }, "-=1.5")
-}
+  const pnls = gsap.utils.toArray(".panel2");
+  tl.to(
+    pnls,
+    {
+      translateY: 6,
+      opacity: 1,
+      duration: 1,
+    },
+    "-=1.5",
+  );
+};

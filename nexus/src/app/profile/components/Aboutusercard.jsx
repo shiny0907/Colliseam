@@ -4,18 +4,10 @@ import Link from "next/link";
 import AvatarPic from "@/app/accounts/settings/components/AvatarPic";
 
 const supabaseLoader = ({ src, width, quality }) => {
-  return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${
-    quality || 75
-  }`;
+  return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${quality || 75}`;
 };
 
-export default function AboutUserCard({
-  username,
-  userid,
-  url,
-  about,
-  website,
-}) {
+export default function AboutUserCard({ username, userid, url, about, website }) {
   return (
     <div className="flex flex-col space-y-4 w-full h-max ">
       <div className="ml-2 w-full flex justify-center ">

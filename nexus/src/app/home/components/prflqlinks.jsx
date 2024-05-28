@@ -1,30 +1,28 @@
 // 'use client'
-import AvatarPic from "@/app/accounts/settings/components/AvatarPic"
-import CommunityItem from "@/app/home/components/communities-item"
-import ForYouItem from "@/app/home/components/foryou-item"
-import Home from '../../../../public/icons/home_1x.webp'
-import Dropdown from '../../../../public/icons/forward_1x.webp'
-import Bookmark from '../../../../public/icons/bookmark_1x.webp'
-import LeftPnlSect1 from '@/app/home/components/panelsections/leftpnl-sect1'
-import LeftPnlCommunities from '@/app/home/components/panelsections/leftpnl-communities'
-import LeftPnlRecent from '@/app/home/components/panelsections/leftpnl-recent'
-import LeftPnlForYou from '@/app/home/components/panelsections/leftpnl-foryou'
+import AvatarPic from "@/app/accounts/settings/components/AvatarPic";
+import CommunityItem from "@/app/home/components/communities-item";
+import ForYouItem from "@/app/home/components/foryou-item";
+import Home from "../../../../public/icons/home_1x.webp";
+import Dropdown from "../../../../public/icons/forward_1x.webp";
+import Bookmark from "../../../../public/icons/bookmark_1x.webp";
+import LeftPnlSect1 from "@/app/home/components/panelsections/leftpnl-sect1";
+import LeftPnlCommunities from "@/app/home/components/panelsections/leftpnl-communities";
+import LeftPnlRecent from "@/app/home/components/panelsections/leftpnl-recent";
+import LeftPnlForYou from "@/app/home/components/panelsections/leftpnl-foryou";
 
-import {AlbulaPro, AlbulaRegular, AlergiaWideBold} from '@/utils/fonts/font'
-import Link from 'next/link'
-import Image from 'next/image'
+import { AlbulaPro, AlbulaRegular, AlergiaWideBold } from "@/utils/fonts/font";
+import Link from "next/link";
+import Image from "next/image";
 
-export default function ProfileQuickLinks({ uid, url, username}) {
+export default function ProfileQuickLinks({ uid, url, username }) {
+  return (
+    <div className="text-[#1E1E1E] bg-[#F7F7F7] h-svh overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between scrollbar-thin scrollbar-hidden">
+      <LeftPnlSect1 />
+      <LeftPnlCommunities />
+      <LeftPnlRecent />
+      <LeftPnlForYou />
 
-    return (
-        <div className="text-[#1E1E1E] bg-[#F7F7F7] h-svh overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between scrollbar-thin scrollbar-hidden">
-            
-            <LeftPnlSect1/>
-            <LeftPnlCommunities/>
-            <LeftPnlRecent/>
-            <LeftPnlForYou/>
-
-            {/* <div className="flex space-x-4 w-full items-center mt-auto self-start py-2
+      {/* <div className="flex space-x-4 w-full items-center mt-auto self-start py-2
                 border-t-gray-400 border-opacity-50 border-2 border-x-0 border-b-0
             ">
                 <div className="flex self-start">
@@ -39,7 +37,6 @@ export default function ProfileQuickLinks({ uid, url, username}) {
                     <h1 className={`${AlbulaPro.className} text-[#1E1E1E80] opacity-55 ml-2`}>@{username}</h1>
                 </div>
             </div> */}
-
-        </div>
-    )
+    </div>
+  );
 }

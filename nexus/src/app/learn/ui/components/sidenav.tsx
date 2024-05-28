@@ -1,6 +1,6 @@
-'use client'
-import Link from 'next/link';
-import NavLinks from '@/app/learn/ui/components/nav-links';
+"use client";
+import Link from "next/link";
+import NavLinks from "@/app/learn/ui/components/nav-links";
 
 export default function SideNav() {
   return (
