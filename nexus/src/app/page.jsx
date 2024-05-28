@@ -35,6 +35,8 @@ import {landPnls2} from '@/utils/animations/loadIn'
 
 import useEmblaCarousel from 'embla-carousel-react'
 
+import SmoothScroll from "@/app/ui/webanimate/SmoothScroll";
+
 import '@/app/ui/Carousel.css'
 
 // Icons: https://icons8.com/icons
