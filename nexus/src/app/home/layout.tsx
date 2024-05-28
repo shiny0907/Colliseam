@@ -1,9 +1,6 @@
 import { Metadata } from "next";
 import ProfileQuickLinks from "@/app/home/components/prflqlinks";
 import { createClient } from "@/utils/supabase/server";
-import { AlergiaWideBold } from "@/utils/fonts/font";
-import { AlbulaRegular } from "@/utils/fonts/font";
-import { AlbulaPro } from "@/utils/fonts/font";
 
 import RightPanel from "@/app/home/components/rightpanel";
 import { VisibilityProvider } from "@/app/home/statemanagement/VisibilityContext";
@@ -53,7 +50,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <>
       <VisibilityProvider>
         <div className="h-auto md:grid md:grid-cols-10 bg-[#EAEBED] mt-[1px]">
-          <div className="hidden md:flex md:col-span-2">
+          <div className="hidden md:flex md:col-span-2 md:w-9/12">
             <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
           </div>
 

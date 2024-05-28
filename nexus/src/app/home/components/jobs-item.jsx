@@ -2,8 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { AlbulaRegular, AlbulaPro } from "@/utils/fonts/font";
-
 export default function JobsItem({ title, description, image, link, source, date }) {
   return (
     <div className="flex w-full h-1/3">
@@ -12,8 +10,8 @@ export default function JobsItem({ title, description, image, link, source, date
           <Image src={image} alt="" width={100} height={"auto"} className="object-cover rounded-full border-none" />
         </div>
         <div className="flex flex-col">
-          <h1 className={`${AlbulaPro.className} text-lg`}>{title}</h1>
-          <p className={`${AlbulaRegular.className} font-extrabold text-xs`}>
+          <h1 className={`text-lg font-semibold`}>{title}</h1>
+          <p className={` text-xs font-medium`}>
             {" "}
             {description}
             <br />
