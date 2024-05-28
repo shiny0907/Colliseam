@@ -29,9 +29,6 @@ import { IoIosArrowDropleftCircle } from "react-icons/io";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
 
 import Preloader from "@/utils/Preloader";
-import { landFirst } from "@/utils/animations/loadIn";
-import { landPnls } from "@/utils/animations/loadIn";
-import { landPnls2 } from "@/utils/animations/loadIn";
 
 import useEmblaCarousel from "embla-carousel-react";
 
@@ -190,8 +187,8 @@ export default function Home() {
       <Analytics />
       {/* <Preloader /> */}
       <main className="bg-[#EAEBED] font-bold">
-        <section className="h-svh flex justify-evenly items-center">
-          <article>
+        <section className="h-svh flex justify-evenly items-center pt-20">
+          <article className="-mt-24">
             <h1 className={`text-6xl leading-[1.3] text-[#1E1E1E]`}>
               A home for <br></br>
               <span className="text-[#1736A6]">developers,</span> market<br></br> for <span className="text-[#1736A6]">recruiters</span>
@@ -207,9 +204,9 @@ export default function Home() {
             </div>
           </article>
 
-          <article className="flex flex-col gap-8">
-            <div className="flex flex-row gap-8">
-              <div className="-translate-y-10 flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
+          <article className="flex gap-8">
+            <div className="flex flex-col gap-8">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={TimeManagement}
                   width={225}
@@ -218,7 +215,7 @@ export default function Home() {
                   style={{ width: "auto", height: "auto", maxWidth: "none", maxHeight: "none" }}
                 />
               </div>
-              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={GiftsInABag}
                   width={225}
@@ -228,8 +225,8 @@ export default function Home() {
                 />
               </div>
             </div>
-            <div className="flex flex-row gap-8">
-              <div className="-translate-y-10  relative flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
+            <div className="flex flex-col gap-8 mt-24">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={DataPrivacy}
                   width={225}
@@ -238,7 +235,7 @@ export default function Home() {
                   style={{ width: "auto", height: "auto", maxWidth: "none", maxHeight: "none" }}
                 />
               </div>
-              <div className="relative flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={MedalAndTrophy}
                   width={225}
