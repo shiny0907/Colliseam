@@ -29,9 +29,6 @@ import { IoIosArrowDropleftCircle } from "react-icons/io";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
 
 import Preloader from "@/utils/Preloader";
-import { landFirst } from "@/utils/animations/loadIn";
-import { landPnls } from "@/utils/animations/loadIn";
-import { landPnls2 } from "@/utils/animations/loadIn";
 
 import useEmblaCarousel from "embla-carousel-react";
 
@@ -47,12 +44,6 @@ if (typeof window !== "undefined") {
 }
 
 export default function Home() {
-  useEffect(() => {
-    landFirst();
-    landPnls();
-    landPnls2();
-  });
-
   let theLandLearns = useRef(null);
 
   useGSAP(
@@ -195,32 +186,27 @@ export default function Home() {
     <SmoothScroll>
       <Analytics />
       {/* <Preloader /> */}
-      <div className="bg-[#EAEBED] flex flex-col font-bold">
-        <div className="h-svh flex justify-center flex-row mt-12 z-10">
-          <div className="flex flex-col justify-center items-center w-full -mt-40 md:w-3/5">
-            <div className="space-y-5">
-              <h1 className={`text-[3.5rem] text-[#1E1E1E]`}>
-                A home for <br></br>
-                <span className="text-[#1736A6]">developers,</span> market<br></br> for <span className="text-[#1736A6]">recruiters</span>
-              </h1>
-              <p className="landSlogan opacity-0 translate-y-5  text-[#142B56] text-[1.75rem]">Learn. Create. Explore.</p>
-              <div className="landButton opacity-0 translate-y-5 flex items-center">
-                <Link className={"w-max text-sm bg-[#1736A6] text-[#f7f7f7] py-2.5 px-5 rounded-full mt-4 "} href="/accounts/signup">
-                  Sign Up
-                </Link>
-                <Link
-                  href="/accounts/login"
-                  className={"w-max ml-2 border border-[#1736A6] text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"}
-                >
-                  Log in
-                </Link>
-              </div>
+      <main className="bg-[#EAEBED] font-bold">
+        <section className="h-svh flex justify-evenly items-center pt-20">
+          <article className="-mt-24">
+            <h1 className={`text-6xl leading-[1.3] text-[#1E1E1E]`}>
+              A home for <br></br>
+              <span className="text-[#1736A6]">developers,</span> market<br></br> for <span className="text-[#1736A6]">recruiters</span>
+            </h1>
+            <p className="text-[#142B56] text-[1.75rem] md:my-8 my-12">Learn. Create. Explore.</p>
+            <div className="flex items-center gap-4">
+              <Link className={"w-max text-sm bg-[#1736A6] text-white py-2.5 px-5 rounded-full mt-4"} href="/accounts/signup">
+                Sign Up
+              </Link>
+              <Link href="/accounts/login" className={"w-max text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"}>
+                Log in
+              </Link>
             </div>
-          </div>
+          </article>
 
-          <div className="hidden md:flex flex-col h-max -space-y-12 mt-11 w-max -translate-y-12">
-            <div className="flex flex-row space-x-8 space-y-20 ">
-              <div className="border border-[#1736A6] panel flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
+          <article className="flex gap-8">
+            <div className="flex flex-col gap-8">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={TimeManagement}
                   width={225}
@@ -229,7 +215,7 @@ export default function Home() {
                   style={{ width: "auto", height: "auto", maxWidth: "none", maxHeight: "none" }}
                 />
               </div>
-              <div className="border border-[#1736A6] panel2 flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl relative ">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={GiftsInABag}
                   width={225}
@@ -239,8 +225,8 @@ export default function Home() {
                 />
               </div>
             </div>
-            <div className="flex flex-row space-x-8 space-y-20">
-              <div className="border border-[#1736A6] panel relative flex items-center justify-center opacity-0 translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
+            <div className="flex flex-col gap-8 mt-24">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={DataPrivacy}
                   width={225}
@@ -249,7 +235,7 @@ export default function Home() {
                   style={{ width: "auto", height: "auto", maxWidth: "none", maxHeight: "none" }}
                 />
               </div>
-              <div className="border border-[#1736A6] panel2 relative flex items-center justify-center opacity-0 -translate-y-6 w-52 h-72 bg-[#C4D0E7] rounded-3xl z-10">
+              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
                 <Image
                   src={MedalAndTrophy}
                   width={225}
@@ -259,8 +245,8 @@ export default function Home() {
                 />
               </div>
             </div>
-          </div>
-        </div>
+          </article>
+        </section>
 
         <div
           ref={theLandLearns}
@@ -312,7 +298,7 @@ export default function Home() {
           </div>
         </div>
         <div ref={(el) => (sloganSection = el)} className="sloganVideo z-0 bg-[#12315B] h-svh flex justify-center items-center">
-          <div className=" flex items-center space-x-12">
+          <div className="flex items-center space-x-12">
             <div className="flex items-center justify-center w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-xl">
               <div className="flex flex-col space-y-8 w-5/6 h-4/5 bg-[#E4E4E4] rounded-lg p-2 drop-shadow-lg">
                 <div className="aniVideo -translate-y-4 opacity-0 flex items-center w-full h-12 bg-[#F0F0F0] rounded-full">
@@ -348,7 +334,7 @@ export default function Home() {
                         <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript"> (MDN Web Docs)</Link>.
                       </p>
                       <p className="ml-1 font-medium">Here's an example:</p>
-                      <div className=" bg-zinc-700 text-gray-100 p-1 px-2 rounded-full flex w-max">
+                      <div className="bg-zinc-700 text-gray-100 p-1 px-2 rounded-full flex w-max">
                         <pre data-prefix="1">
                           <code>console.log('Hello World!')</code>
                         </pre>
@@ -368,7 +354,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className=" h-svh grid items-center justify-items-center md:justify-items-start">
+        <div className="h-svh grid items-center justify-items-center md:justify-items-start">
           <div className="ml-16 flex items-center justify-center md:w-[55rem] h-[35rem] bg-[#12315B] rounded-3xl">
             <div className="flex flex-col justify-center space-y-6 h-full p-12 text-[#E2E7EB]">
               <div className="w-3/4 px-2">
@@ -390,8 +376,8 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className=" md:ml-auto w-[100rem] h-5/6 rounded-xl mt-[14rem] -mr-[30rem] ">
-              {/* <div className=" md:ml-auto w-[100rem] h-5/6 bg-zinc-300 rounded-xl -mr-48 "> */}
+            <div className="md:ml-auto w-[100rem] h-5/6 rounded-xl mt-[14rem] -mr-[30rem] ">
+              {/* <div className="md:ml-auto w-[100rem] h-5/6 bg-zinc-300 rounded-xl -mr-48 "> */}
               <Image src={Config} width={400} height="auto" className="" />
             </div>
           </div>
@@ -468,7 +454,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className=" h-svh grid grid-cols-3">
+        <div className="h-svh grid grid-cols-3">
           <div className="w-full h-full flex flex-col space-y-20 space-x-20 justify-center items-center">
             <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl" />
             <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl" />
@@ -492,7 +478,7 @@ export default function Home() {
             <div className="bg-[#D9D9D9] w-1/3 h-1/5 p-2 rounded-3xl" />
           </div>
         </div>
-      </div>
+      </main>
     </SmoothScroll>
   );
 }

@@ -1,4 +1,3 @@
-import React from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
@@ -38,49 +37,4 @@ export const preloadAnimation = () => {
     .to(".preloader", {
       display: "none",
     });
-};
-
-export const landFirst = () => {
-  // const tl = gsap.timeline()
-  tl.to(".text", { y: -10, opacity: 1 })
-    .to(".landSlogan", {
-      y: -5,
-      opacity: 1,
-      delay: 0.5,
-    })
-    .to(
-      ".landButton",
-      {
-        y: -3,
-        opacity: 1,
-        // delay: 1.1
-      },
-      "-=0.8",
-    );
-};
-
-export const landPnls = () => {
-  const pnls = gsap.utils.toArray(".panel");
-  tl.to(
-    pnls,
-    {
-      translateY: -6,
-      opacity: 1,
-      duration: 1,
-    },
-    "-=1.5",
-  );
-};
-
-export const landPnls2 = () => {
-  const pnls = gsap.utils.toArray(".panel2");
-  tl.to(
-    pnls,
-    {
-      translateY: 6,
-      opacity: 1,
-      duration: 1,
-    },
-    "-=1.5",
-  );
 };
