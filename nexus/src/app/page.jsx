@@ -66,7 +66,7 @@ export default function Home() {
         });
       });
     },
-    { scope: theLandLearns }
+    { scope: theLandLearns },
   );
 
   let sloganSection = useRef(null);
@@ -194,23 +194,14 @@ export default function Home() {
           <article>
             <h1 className={`text-6xl leading-[1.3] text-[#1E1E1E]`}>
               A home for <br></br>
-              <span className="text-[#1736A6]">developers,</span> market<br></br> for{" "}
-              <span className="text-[#1736A6]">recruiters</span>
+              <span className="text-[#1736A6]">developers,</span> market<br></br> for <span className="text-[#1736A6]">recruiters</span>
             </h1>
             <p className="text-[#142B56] text-[1.75rem] md:my-8 my-12">Learn. Create. Explore.</p>
             <div className="flex items-center gap-4">
-              <Link
-                className={"w-max text-sm bg-[#1736A6] text-white py-2.5 px-5 rounded-full mt-4"}
-                href="/accounts/signup"
-              >
+              <Link className={"w-max text-sm bg-[#1736A6] text-white py-2.5 px-5 rounded-full mt-4"} href="/accounts/signup">
                 Sign Up
               </Link>
-              <Link
-                href="/accounts/login"
-                className={
-                  "w-max text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"
-                }
-              >
+              <Link href="/accounts/login" className={"w-max text-sm bg-[#C4D0E7] text-[#1e1e1e] py-2.5 px-5 rounded-full mt-4"}>
                 Log in
               </Link>
             </div>
@@ -271,14 +262,10 @@ export default function Home() {
             <div className="flex flex-col -mt-12">
               <h1 className={"text-2xl text-zinc-100 font-bold"}>Learn</h1>
               <p className={"text-sm text-zinc-100 font-semibold"}>
-                We provide a wide range of learning tools, from doc-styled self pace courses, to
-                video content. The choice is yours!
+                We provide a wide range of learning tools, from doc-styled self pace courses, to video content. The choice is yours!
               </p>
             </div>
-            <Link
-              href="https://www.nexdev.org/learn"
-              className=" bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold"
-            >
+            <Link href="https://www.nexdev.org/learn" className=" bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">
               Learn more
             </Link>
           </div>
@@ -290,58 +277,37 @@ export default function Home() {
             <div className="flex flex-col -mt-8">
               <h1 className={"text-2xl text-zinc-100 font-bold"}>Freelance</h1>
               <p className={" text-sm text-zinc-100 font-semibold"}>
-                Think you’ve learned enough to start getting paid? Let’s go! Find a gig or job
-                without having to go 3rd party.
+                Think you’ve learned enough to start getting paid? Let’s go! Find a gig or job without having to go 3rd party.
               </p>
             </div>
-            <Link
-              href="https://www.nexdev.org/learn"
-              className="bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold"
-            >
+            <Link href="https://www.nexdev.org/learn" className="bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">
               Learn more
             </Link>
           </div>
 
           <div className="landTexts bg-[#1D3D69] rounded-3xl w-full md:w-1/4 md:h-3/5 -translate-x-80 opacity-0 flex flex-col p-8 justify-center items-center text-center">
             <div className="mb-2">
-              <Image
-                src={Tools}
-                width={140}
-                height={140}
-                alt=""
-                className="-mt-8 -translate-y-16"
-              />
+              <Image src={Tools} width={140} height={140} alt="" className="-mt-8 -translate-y-16" />
             </div>
             <div className="flex flex-col -mt-10">
               <h1 className={"text-2xl text-zinc-100 font-bold"}>Tools</h1>
               <p className={"text-sm text-zinc-100 font-semibold"}>
-                Looking for tools to help you on your coding journey? Check out our beginner
-                friendly tools to help enhance your creativity.
+                Looking for tools to help you on your coding journey? Check out our beginner friendly tools to help enhance your creativity.
               </p>
             </div>
-            <Link
-              href="https://www.nexdev.org/learn"
-              className="bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold"
-            >
+            <Link href="https://www.nexdev.org/learn" className="bg-sky-300 text-stone-900 rounded-full px-4 py-2 mt-4 font-semibold">
               Learn more
             </Link>
           </div>
         </div>
-        <div
-          ref={(el) => (sloganSection = el)}
-          className="sloganVideo z-0 bg-[#12315B] h-svh flex justify-center items-center"
-        >
+        <div ref={(el) => (sloganSection = el)} className="sloganVideo z-0 bg-[#12315B] h-svh flex justify-center items-center">
           <div className="flex items-center space-x-12">
             <div className="flex items-center justify-center w-[50rem] h-[30rem] bg-[#D9D9D9] p rounded-xl">
               <div className="flex flex-col space-y-8 w-5/6 h-4/5 bg-[#E4E4E4] rounded-lg p-2 drop-shadow-lg">
                 <div className="aniVideo -translate-y-4 opacity-0 flex items-center w-full h-12 bg-[#F0F0F0] rounded-full">
                   <div className="px-4 flex space-x-4">
                     <IoSearchSharp className="w-5 h-6" />{" "}
-                    <Link
-                      href="https://www.nexdev.org/learn/solo"
-                      target="_blank"
-                      className="font-semibold"
-                    >
+                    <Link href="https://www.nexdev.org/learn/solo" target="_blank" className="font-semibold">
                       https://www.nexdev.org/learn/solo
                     </Link>
                   </div>
@@ -367,13 +333,8 @@ export default function Home() {
                     <div>
                       <h2 className="text-lg">What is JavaScript?</h2>
                       <p className="text-sm">
-                        JavaScript is a scripting or programming language that allows you to
-                        implement complex features on web pages
-                        <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript">
-                          {" "}
-                          (MDN Web Docs)
-                        </Link>
-                        .
+                        JavaScript is a scripting or programming language that allows you to implement complex features on web pages
+                        <Link href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript"> (MDN Web Docs)</Link>.
                       </p>
                       <p className="ml-1 font-medium">Here's an example:</p>
                       <div className="bg-zinc-700 text-gray-100 p-1 px-2 rounded-full flex w-max">
@@ -384,14 +345,10 @@ export default function Home() {
                     </div>
                     <div className="flex flex-col space-y-2 h-full">
                       <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md">
-                        <h1 className="text-white font-semibold">
-                          "Woah! This is intimidating..."
-                        </h1>
+                        <h1 className="text-white font-semibold">"Woah! This is intimidating..."</h1>
                       </div>
                       <div className="chat opacity-0 translate-y-4 bg-sky-400 flex rounded-full w-max px-2 drop-shadow-md">
-                        <h1 className="text-white font-semibold">
-                          "Let me ask someone for help..."
-                        </h1>
+                        <h1 className="text-white font-semibold">"Let me ask someone for help..."</h1>
                       </div>
                     </div>
                   </div>
@@ -404,25 +361,21 @@ export default function Home() {
           <div className="ml-16 flex items-center justify-center md:w-[55rem] h-[35rem] bg-[#12315B] rounded-3xl">
             <div className="flex flex-col justify-center space-y-6 h-full p-12 text-[#E2E7EB]">
               <div className="w-3/4 px-2">
-                <h1 className={" text-3xl font-bold drop-shadow-lg"}>
-                  A home for developers, market for recruiters
-                </h1>
+                <h1 className={" text-3xl font-bold drop-shadow-lg"}>A home for developers, market for recruiters</h1>
               </div>
               <div className="bg-[#346D99] rounded-3xl flex flex-col justify-center w-4/5 h-1/3 p-6">
                 <h1 className={" text-xl font-bold "}>Developers</h1>
                 <p className={"font-semibold text-wrap text-sm"}>
-                  Whether you’re a junior or senior level developer, what we offer is only
-                  restricted to your imagination. Think you know it all? Teach it to the community,
-                  and become a creator.
+                  Whether you’re a junior or senior level developer, what we offer is only restricted to your imagination. Think you know it all?
+                  Teach it to the community, and become a creator.
                 </p>
               </div>
 
               <div className="bg-[#346D99] rounded-3xl flex flex-col justify-center w-4/5 h-1/3 p-6">
                 <h1 className={"text-xl font-bold"}>Recruiters & Clients</h1>
                 <p className={"font-semibold text-wrap text-sm"}>
-                  Stop scrolling the web searching for the right developer to help you on your
-                  project because you’ve found the right place. Nexus is your last stop in finding
-                  skilled and well-trained developers ready for your tasks.
+                  Stop scrolling the web searching for the right developer to help you on your project because you’ve found the right place. Nexus is
+                  your last stop in finding skilled and well-trained developers ready for your tasks.
                 </p>
               </div>
             </div>
@@ -450,34 +403,32 @@ export default function Home() {
             <div className="flex flex-col w-full">
               <h1 className="font-bold text-xl text-sky-900 mb-2">Community</h1>
               <p className="font-semibold text-sm">
-                Unlike other course platforms, we provide communities where you can interact with
-                others which smoothens out the learning process which can get intimidating at times.
+                Unlike other course platforms, we provide communities where you can interact with others which smoothens out the learning process
+                which can get intimidating at times.
               </p>
             </div>
 
             <div className="flex flex-col w-full">
               <h1 className="font-bold text-xl text-[#396BB7] mb-2">Productivity</h1>
               <p className="font-semibold text-sm">
-                An important step to becoming a good developer is learning when to take breaks.
-                Can’t do it on your own? We got you covered. Set break intervals so you can go spend
-                time AFK.
+                An important step to becoming a good developer is learning when to take breaks. Can’t do it on your own? We got you covered. Set break
+                intervals so you can go spend time AFK.
               </p>
             </div>
 
             <div className="flex flex-col w-full">
               <h1 className="font-bold text-xl text-[#396BB7] mb-2">User safety and positivity</h1>
               <p className="font-semibold text-sm">
-                On our platform we value a safe and positive environment which enables growth and an
-                enjoyable learning experience. As a result, we are implementing parental controls
-                policy for kids under the age of 14years old.
+                On our platform we value a safe and positive environment which enables growth and an enjoyable learning experience. As a result, we
+                are implementing parental controls policy for kids under the age of 14years old.
               </p>
             </div>
 
             <div className="flex flex-col w-full">
               <h1 className="font-bold text-xl text-[#396BB7] mb-2">Giving back</h1>
               <p className="font-semibold text-sm">
-                It’s important to give back to the community, whether through donations or simply
-                writing courses to share your knowledge. What good is knowledge if you can share it?
+                It’s important to give back to the community, whether through donations or simply writing courses to share your knowledge. What good
+                is knowledge if you can share it?
               </p>
             </div>
           </div>
@@ -486,14 +437,9 @@ export default function Home() {
           <div className="mt-20">
             <h1 className={"text-4xl font-bold text-white mb-4"}>How it works</h1>
           </div>
-          <div
-            className={`flex items-center justify-center md:w-auto p-4 md:h-full w-full h-full rounded-3xl bg-[#D9D9D9] `}
-          >
+          <div className={`flex items-center justify-center md:w-auto p-4 md:h-full w-full h-full rounded-3xl bg-[#D9D9D9] `}>
             <div className="embla text-xl w-auto h-5/6 font-bold flex flex-col space-y-12 justify-center items-center">
-              <div
-                className="embla__viewport h-1/2 flex items-center justify-center"
-                ref={emblaRef}
-              >
+              <div className="embla__viewport h-1/2 flex items-center justify-center" ref={emblaRef}>
                 <div className="embla__container h-full w-full bg-[#D9D9D9]">
                   <div className="embla__slide bg-[#90c9ff] w-[10rem] h-full p-4">Slide 1</div>
                   <div className="embla__slide bg-[#90c9ff] w-[10rem] h-full p-4">Slide 2</div>
@@ -501,16 +447,10 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex space-x-12 ">
-                <button
-                  className="embla__prev text-sm px-4 py-2 text-stone-900 bg-sky-400 rounded-full"
-                  onClick={scrollPrev}
-                >
+                <button className="embla__prev text-sm px-4 py-2 text-stone-900 bg-sky-400 rounded-full" onClick={scrollPrev}>
                   Prev
                 </button>
-                <button
-                  className="embla__next text-sm px-4 py-2 text-stone-900 bg-sky-400 rounded-full"
-                  onClick={scrollNext}
-                >
+                <button className="embla__next text-sm px-4 py-2 text-stone-900 bg-sky-400 rounded-full" onClick={scrollNext}>
                   Next
                 </button>
               </div>
@@ -530,8 +470,8 @@ export default function Home() {
             </div>
             <div className={"flex justify-evenly w-4/5 text-center text-[#1E1E1E] text-sm "}>
               <p>
-                Nexus offers a wide range of features to not only help you become a better
-                developer, but to also network and find your place in the community.
+                Nexus offers a wide range of features to not only help you become a better developer, but to also network and find your place in the
+                community.
               </p>
             </div>
           </div>

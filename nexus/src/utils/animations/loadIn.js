@@ -24,7 +24,7 @@ export const preloadAnimation = () => {
         duration: 1,
         ease: "power4.out",
       },
-      "-=0.3"
+      "-=0.3",
     )
     .to(
       ".preloader",
@@ -32,7 +32,7 @@ export const preloadAnimation = () => {
         opacity: 0,
         duration: 0.5,
       },
-      "-=0.55"
+      "-=0.55",
     )
     .to(".preloader", {
       display: "none",
