@@ -8,6 +8,7 @@ export default function SmoothScroll({ children }) {
   const [visible, setVisible] = useState(true);
   const pathname = usePathname();
 
+  // Conditional smooth scroll
   const enableScroll = ['/'];
 
   useEffect(() => {
