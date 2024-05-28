@@ -3,49 +3,79 @@
 @tailwind utilities;
 
 body {
-	margin: 0;
-	padding: 0;
-	overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
 }
 
 /* width */
 body::-webkit-scrollbar {
     width: 10px;
-	margin-right: 1px
+    margin-right: 1px;
 }
- 
+
 /* Track */
 body::-webkit-scrollbar-track {
-    background: #E2E7EB; /* Set scrollbar track background to transparent */
+    background: #e2e7eb; /* Set scrollbar track background to transparent */
     border-radius: 5px;
 }
- 
+
 /* Handle */
 body::-webkit-scrollbar-thumb {
     background: #808080;
     border-radius: 5px;
 }
- 
+
 /* Handle on hover */
 body::-webkit-scrollbar-thumb:hover {
     background: #555;
 }
 
-
 /* main { */
-	/* background: radial-gradient(circle at 50% 50%, rgba(140, 173, 255, 0.416) 0%, rgb(255, 255, 255) 40%); */
+/* background: radial-gradient(circle at 50% 50%, rgba(140, 173, 255, 0.416) 0%, rgb(255, 255, 255) 40%); */
 /* } */
 
 /* Styles for mobile devices */
 @media screen and (max-width: 767px) {
-	.content {
-		overflow: hidden;
-	}
+    .content {
+        overflow: hidden;
+    }
 }
 
 /* Styles for desktop and laptop */
 @media screen and (min-width: 768px) {
-	.content {
-		overflow: visible;
-	}
+    .content {
+        overflow: visible;
+    }
+}
+
+/* Scrollbars */
+
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: lightgray transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: lightgray;
+}
+
+.scrollbar-hidden:not(:hover) {
+    scrollbar-color: transparent transparent;
+}
+
+.scrollbar-hidden:not(:hover)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-hidden:not(:hover)::-webkit-scrollbar-thumb {
+    background-color: transparent;
 }

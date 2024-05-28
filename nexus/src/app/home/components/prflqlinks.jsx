@@ -17,7 +17,7 @@ import Image from 'next/image'
 export default function ProfileQuickLinks({ uid, url, username}) {
 
     return (
-        <div className="text-[#1E1E1E] bg-[#F7F7F7] h-svh overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between">
+        <div className="text-[#1E1E1E] bg-[#F7F7F7] h-svh overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between scrollbar-thin scrollbar-hidden">
             
             <LeftPnlSect1/>
             <LeftPnlCommunities/>
