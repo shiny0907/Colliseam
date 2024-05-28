@@ -1,24 +1,32 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import CommunityItem from '@/app/home/components/communities-item'
-import Dropdown from '../../../../../public/icons/forward_1x.webp'
+import Link from "next/link";
+import Image from "next/image";
+import CommunityItem from "@/app/home/components/communities-item";
+import Dropdown from "../../../../../public/icons/forward_1x.webp";
 
 export default function LeftPnlCommunities() {
-
-    return (
-        <div className={` flex flex-col justify-center items-center mt-6 space-y-4
+  return (
+    <div
+      className={` flex flex-col justify-center items-center mt-6 space-y-4
             border-t-gray-400 border-b-0 border-opacity-50 border-2 border-x-0 py-2
-        `}>
-            <div className="flex w-full items-center">
-                <Link href="" className="text-base font-bold">Communities</Link>
-                <Image src={Dropdown} width={30} height={'auto'} className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 hover:cursor-pointer"/> 
-            </div>
-            <div className="flex flex-col space-y-4 w-full ">
-                <CommunityItem title={`Nexus`}/>
-                <CommunityItem title={`Neuralink`}/>
-                <CommunityItem title={`Nexus`}/>
-                <CommunityItem title={`Nexus`}/>
-            </div>
-        </div>
-    )
+        `}
+    >
+      <div className="flex w-full items-center">
+        <Link href="" className="text-base font-bold">
+          Communities
+        </Link>
+        <Image
+          src={Dropdown}
+          width={30}
+          height={"auto"}
+          className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 hover:cursor-pointer"
+        />
+      </div>
+      <div className="flex flex-col space-y-4 w-full ">
+        <CommunityItem title={`Nexus`} />
+        <CommunityItem title={`Neuralink`} />
+        <CommunityItem title={`Nexus`} />
+        <CommunityItem title={`Nexus`} />
+      </div>
+    </div>
+  );
 }

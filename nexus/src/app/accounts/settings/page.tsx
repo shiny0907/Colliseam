@@ -1,12 +1,12 @@
-import AccountForm from './account-form'
-import { createClient } from '@/utils/supabase/server'
+import AccountForm from "./account-form";
+import { createClient } from "@/utils/supabase/server";
 
 export default async function Settings() {
-  const supabase = createClient()
+  const supabase = createClient();
 
   const {
     data: { user },
-  } = await supabase.auth.getUser()
+  } = await supabase.auth.getUser();
 
-  return <AccountForm user={user} />
+  return <AccountForm user={user} />;
 }

@@ -1,14 +1,14 @@
 .community {
-    transition: all 10s ease-in-out;
-    animation-duration: infinite;
-    animation-name: slide;
+  transition: all 10s ease-in-out;
+  animation-duration: infinite;
+  animation-name: slide;
 }
 
 @keyframes slide {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(100%);
-    }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }

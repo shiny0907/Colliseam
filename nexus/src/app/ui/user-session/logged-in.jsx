@@ -23,11 +23,7 @@ export default async function LoggedIn() {
 
   // const getProfile = useCallback(async () => {
   try {
-    const { data, error, status } = await supabase
-      .from("profiles")
-      .select(`username, avatar_url`)
-      .eq("id", user?.id)
-      .single();
+    const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url`).eq("id", user?.id).single();
     console.log("User ID is: " + user?.id);
     if (error && status !== 406) {
       throw error;
@@ -58,38 +54,21 @@ export default async function LoggedIn() {
   return (
     <div className="flex-none">
       <div className="dropdown dropdown-end">
-        <div
-          tabIndex={0}
-          role="button"
-          className="btn btn-ghost btn-circle avatar"
-        >
+        <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
           <div className="w-12 rounded-full">
             <AvatarPic
               uid={user?.id ?? null}
-              url={
-                "/" + userInfo.avatarUrl ??
-                "https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"
-              }
+              url={"/" + userInfo.avatarUrl ?? "https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"}
               size={49}
             />
           </div>
         </div>
-        <ul
-          tabIndex={0}
-          className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
-        >
+        <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
           <li>
             <Link href="/home">Home</Link>
           </li>
           <li>
-            <Link
-              href={
-                userInfo.username !== null
-                  ? `/profile/${userInfo.username}`
-                  : `/nouser`
-              }
-              className="justify-between"
-            >
+            <Link href={userInfo.username !== null ? `/profile/${userInfo.username}` : `/nouser`} className="justify-between">
               Profile
               <span className="badge">New</span>
             </Link>
