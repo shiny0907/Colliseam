@@ -1,30 +1,29 @@
-'use client'
+"use client";
 import { useState } from "react";
 import { login } from "@/app/login/action";
 import Link from "next/link";
-import Image from 'next/image';
-import { AlergiaWideBold } from '@/utils/fonts/font';
-import MedalTrophy from '../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp';
-import NexusLogoWebp from '../../../../public/nexusbrand/nexuslogowebp.webp';
-import { accountExists } from '@/utils/supabase/checks/functs'
-
+import Image from "next/image";
+import { AlergiaWideBold } from "@/utils/fonts/font";
+import MedalTrophy from "../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp";
+import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
+import { accountExists } from "@/utils/supabase/checks/functs";
 
 export default function LoginPage() {
   const [error, setError] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     const formData = new FormData(event.target);
-    const email = formData.get('email');
-    const password = formData.get('password');
+    const email = formData.get("email");
+    const password = formData.get("password");
 
     let validationErrors = {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     };
 
     const accExists = async () => {
@@ -34,29 +33,29 @@ export default function LoginPage() {
       } else {
         return false;
       }
+    };
+
+    if (email === "") {
+      validationErrors.email = "Please fill in this field.";
+    } else if ((await accExists()) === false) {
+      validationErrors.email = "Account does not exist.";
     }
 
-    if (email === '') {
-      validationErrors.email = 'Please fill in this field.';
-    } else if (await accExists() === false){
-      validationErrors.email = 'Account does not exist.';
-    }
-
-    if (password === '') {
-      validationErrors.password = 'Please fill in this field.';
+    if (password === "") {
+      validationErrors.password = "Please fill in this field.";
     }
 
     let afterLogin = await login(formData);
-    
-    if (afterLogin !== undefined){
-      validationErrors.password = 'Password is incorrect. Please try again.'
+
+    if (afterLogin !== undefined) {
+      validationErrors.password = "Password is incorrect. Please try again.";
     }
 
     setError(validationErrors);
 
-    if (validationErrors.email === '' && validationErrors.password === '') {
+    if (validationErrors.email === "" && validationErrors.password === "") {
       // If no errors, proceed with login
-      await login(formData)
+      await login(formData);
     }
   };
 
@@ -64,48 +63,55 @@ export default function LoginPage() {
     <>
       <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
         <div className={`${AlergiaWideBold.className} w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative`}>
-          <h1 className="text-6xl font-bold mb-4">Login and Resume <br/>Your Journey!</h1>
+          <h1 className="text-6xl font-bold mb-4">
+            Login and Resume <br />
+            Your Journey!
+          </h1>
           <div className="w-max flex self-end justify-end rounded-xl ml-auto -mt-16 -mr-40 ">
-            <Image
-              src={MedalTrophy}
-              width={500}
-              height='auto'
-              className=""
-              alt=""
-            />
+            <Image src={MedalTrophy} width={500} height="auto" className="" alt="" />
           </div>
         </div>
         <div className="h-screen bg-[#e1eaf2] w-3/5 rounded-l-3xl p-12 flex flex-col items-center">
           <div className="ml-auto">
-            <Image
-              src={NexusLogoWebp}
-              width={100}
-              height={'auto'}
-              alt=''
-            />
+            <Image src={NexusLogoWebp} width={100} height={"auto"} alt="" />
           </div>
           <form className="w-full px-28" onSubmit={handleSubmit}>
             <div className={`${AlergiaWideBold.className} text-[#1E1E1E] mb-8`}>
               <h1 className="font-medium mb-2 text-5xl">Welcome Back</h1>
-              <p>Don’t have an account yet? <Link href="/accounts/signup" className=" text-[#1736A6]">Sign Up</Link></p>
+              <p>
+                Don’t have an account yet?{" "}
+                <Link href="/accounts/signup" className=" text-[#1736A6]">
+                  Sign Up
+                </Link>
+              </p>
             </div>
             <div className="mb-4">
               <label htmlFor="email" className="block text-gray-700 text-sm font-bold ">
                 Email
               </label>
-              <input type="email" name="email" placeholder="johndoe@example.com"
-                className="mb-2 appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
+              <input
+                type="email"
+                name="email"
+                placeholder="johndoe@example.com"
+                className="mb-2 appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"
+              />
               <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
 
               <label htmlFor="password" className="block text-gray-700 text-sm font-bold">
                 Password
               </label>
-              <input type="password" name="password" placeholder="password123"
-                className="appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
+              <input
+                type="password"
+                name="password"
+                placeholder="password123"
+                className="appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"
+              />
               <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
 
-              <button type="submit" 
-                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6] py-2 px-4 hover:cursor-pointer">
+              <button
+                type="submit"
+                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6] py-2 px-4 hover:cursor-pointer"
+              >
                 Login
               </button>
             </div>

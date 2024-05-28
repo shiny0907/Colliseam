@@ -3,20 +3,13 @@ import React, { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 
-const supabaseLoader = ({src, width, quality, }) => {
-  const projectId = process.env.SUPABASE_PROJ_ID // your supabase project id
+const supabaseLoader = ({ src, width, quality }) => {
+  const projectId = process.env.SUPABASE_PROJ_ID; // your supabase project id
 
-  return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${
-    quality || 75
-  }`;
+  return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${quality || 75}`;
 };
 
-export default function Avatar({
-  uid,
-  url,
-  size,
-  onUpload,
-}) {
+export default function Avatar({ uid, url, size, onUpload }) {
   const supabase = createClient();
   const [avatarUrl, setAvatarUrl] = useState(url);
   const [uploading, setUploading] = useState(false);
@@ -24,9 +17,7 @@ export default function Avatar({
   useEffect(() => {
     async function downloadImage(path) {
       try {
-        const { data, error } = await supabase.storage
-          .from("avatars")
-          .download(path);
+        const { data, error } = await supabase.storage.from("avatars").download(path);
         if (error) {
           throw error;
         }
@@ -41,9 +32,7 @@ export default function Avatar({
     if (url) downloadImage(url);
   }, [url, supabase]);
 
-  const uploadAvatar = async (
-    event,
-  ) => {
+  const uploadAvatar = async (event) => {
     try {
       setUploading(true);
 
@@ -55,9 +44,7 @@ export default function Avatar({
       const fileExt = file.name.split(".").pop();
       const filePath = `${uid}-${Math.random()}.${fileExt}`;
 
-      const { error: uploadError } = await supabase.storage
-        .from("avatars")
-        .upload(filePath, file);
+      const { error: uploadError } = await supabase.storage.from("avatars").upload(filePath, file);
 
       if (uploadError) {
         throw uploadError;
@@ -75,7 +62,7 @@ export default function Avatar({
     <div className="flex flex-col space-y-4 items-center w-full">
       {avatarUrl ? (
         <Image
-          loader={supabaseLoader !==null ? supabaseLoader : ''}
+          loader={supabaseLoader !== null ? supabaseLoader : ""}
           width={size}
           height={size}
           src={avatarUrl}
@@ -84,10 +71,7 @@ export default function Avatar({
           style={{ height: size, width: size }}
         />
       ) : (
-        <div
-          className="avatar no-image"
-          style={{ height: size, width: size }}
-        />
+        <div className="avatar no-image" style={{ height: size, width: size }} />
       )}
     </div>
   );

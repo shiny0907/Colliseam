@@ -12,27 +12,27 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-    title: "Nexus",
-    description:
-        "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+  title: "Nexus",
+  description:
+    "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    return (
-        <html lang="en">
-            <body className={`${inter.className} `}>
-                {/* <Preload/> */}
-                <main className={`${styles.scroll} min-h-screen overflow-x-hidden bg-[#E2E7EB]`}>
-                    <div className="z-50">
-                        <DNavbar />
-                    </div>
-                    {children}
-                    <Footer />
+  return (
+    <html lang="en">
+      <body className={`${inter.className} `}>
+        {/* <Preload/> */}
+        <main className={`${styles.scroll} min-h-screen overflow-x-hidden bg-[#E2E7EB]`}>
+          <div className="z-50">
+            <DNavbar />
+          </div>
+          {children}
+          <Footer />
 
-                    <Analytics />
-                    <SpeedInsights />
-                </main>
-            </body>
-        </html>
-    );
+          <Analytics />
+          <SpeedInsights />
+        </main>
+      </body>
+    </html>
+  );
 }

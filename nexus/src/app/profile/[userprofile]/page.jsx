@@ -20,7 +20,10 @@ export default async function ProfileDetails({ params }) {
 
   const supabase = createClient();
 
-  const { data: { user }, error, } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
   // const getProfile = useCallback(async () => {
   try {
@@ -57,19 +60,11 @@ export default async function ProfileDetails({ params }) {
     <section className="flex flex-row space-x-10 h-full py-12 px-12 ">
       <div className="flex flex-col bg-neutral-content p-4 rounded-lg w-80 h-1/3">
         <div className="flex flex-col space-y-4 w-fit h-max ">
-          <AboutUserCard
-            userid={user?.id}
-            username={params.userprofile}
-            website={userInfo.website}
-            bio=""
-            url={userInfo.avatarUrl}
-          />
+          <AboutUserCard userid={user?.id} username={params.userprofile} website={userInfo.website} bio="" url={userInfo.avatarUrl} />
         </div>
       </div>
 
-      <div
-        className={`grid grid-flow-row grid-cols-2 md:grid-cols-4 gap-4 p-2 w-full h-96 rounded-lg border-2 border-neutral-content`}
-      >
+      <div className={`grid grid-flow-row grid-cols-2 md:grid-cols-4 gap-4 p-2 w-full h-96 rounded-lg border-2 border-neutral-content`}>
         <CommunitiesIn user={params.userprofile} />
 
         <CoursesCard courses="HTML" latest="HTML" />
