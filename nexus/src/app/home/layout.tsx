@@ -52,19 +52,19 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <>
       <VisibilityProvider>
-        <div className="min-h-screen md:flex md:flex-row overflow-x-hidden bg-[#EAEBED] mt-[1px]">
-          <div className="hidden md:flex w-[15%]">
+        <div className="h-auto md:grid md:grid-cols-5 bg-[#EAEBED] mt-[1px]">
+          <div className="hidden md:flex md:col-span-1">
             <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
           </div>
 
           {/* Mobile Navbar */}
           {/* <div className="flex md:hidden md:flex-none md:w-64 ">
           <SideNav/>
-        </div> */}
+          </div> */}
 
-          <div className=" px-24 overflow-x-hidden flex-grow w-full">{children}</div>
+          <div className="h-max px-24 overflow-x-hidden md:col-span-3 w-full">{children}</div>
 
-          <div className="hidden pt-10 md:flex md:justify-end w-[23%] mr-6">
+          <div className="right-0 hidden pt-10 md:flex md:justify-end md:col-span-1 mr-6">
             <RightPanel />
           </div>
         </div>

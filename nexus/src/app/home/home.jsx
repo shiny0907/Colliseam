@@ -15,13 +15,18 @@ export default function Home() {
 
   return (
     <>
-      <div className="h-svh ">
-        {/* Insert a feed component */}
-        {isVisible ? <CreatePost /> : <Feed />}
-        {/* <div className="flex flex-col w-full">
+      {/* Insert a feed component */}
+      {isVisible ? (
+        <CreatePost />
+      ) : (
+        <>
+          <Feed />
+          <Feed /> {/* Duplicate for testing */}
+        </>
+      )}
+      {/* <div className="flex flex-col w-full">
                             Crazy
                         </div> */}
-      </div>
     </>
   );
 }
