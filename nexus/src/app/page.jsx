@@ -20,6 +20,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
+import SmoothScroll from "@/app/ui/webanimate/SmoothScroll";
 
 
 import { IoSearchSharp } from "react-icons/io5";
@@ -202,7 +203,7 @@ export default function Home() {
 
 
   return (
-    <>
+    <SmoothScroll>
       <Analytics />
       {/* <Preloader /> */}
       <div className="bg-[#EAEBED] flex flex-col font-bold">
@@ -482,6 +483,6 @@ export default function Home() {
           </div>
         </div>  
       </div>
-    </>
+    </SmoothScroll>
   );
 }

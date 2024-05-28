@@ -90,16 +90,16 @@ export default function Footer() {
 
                 <div className="flex items-center justify-center space-x-4 w-full h-full">
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <FaDiscord width={24} height={24} alt='' className="text-white select-none" />
+                    <FaDiscord alt='' className="text-white select-none" />
                   </div>
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <FaInstagram width={24} height={24} alt='' className="text-white select-none" />
+                    <FaInstagram alt='' className="text-white select-none" />
                   </div>
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <BsGlobe width={24} height={24} alt='' className="text-white select-none" />
+                    <BsGlobe alt='' className="text-white select-none" />
                   </div>
                   <div className="bg-[#1E1E1E] flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full">
-                    <IoMdMail width={24} height={24} alt='' className="text-white select-none" />
+                    <IoMdMail alt='' className="text-white select-none" />
                   </div>
                 </div>
                 <div className="grid row-span-1 col-span-5 border-t-2 justify-items-start border-[#1E1E1E] p-2">
