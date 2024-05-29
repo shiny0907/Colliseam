@@ -1,11 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import AvatarPic from "@/app/accounts/settings/components/AvatarPic";
 
-const supabaseLoader = ({ src, width, quality }) => {
-  return `https://${projectId}.supabase.co/storage/v1/render/image/public/${src}?width=${width}&quality=${quality || 75}`;
-};
 
 export default function AboutUserCard({ username, userid, url, about, website }) {
   return (

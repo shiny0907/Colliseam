@@ -1,16 +1,16 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import Learn from "../.././public/landing-images/canvas.webp";
-import Freelance from "../.././public/landing-images/resume.webp";
-import Tools from "../.././public/landing-images/target.webp";
-import ChattingPhone from "../.././public/landing-images/chatting.webp";
-import Config from "../.././public/landing-images/systemconfig.webp";
+import Learn from "../.././public/images/landing-canvas.webp";
+import Freelance from "../.././public/images/landing-resume.webp";
+import Tools from "../.././public/images/landing-target.webp";
+import ChattingPhone from "../.././public/images/landing-chatting.webp";
+import Config from "../.././public/images/landing-systemconfig.webp";
 
-import DataPrivacy from "../.././public/landing-images/data_privacy_and_security_on_laptop_1x.webp";
-import GiftsInABag from "../.././public/landing-images/gifts_in_a_bag_and_boxes_1x.webp";
-import MedalAndTrophy from "../.././public/landing-images/medal_and_trophy_awarded_for_success_1x.webp";
-import TimeManagement from "../.././public/landing-images/time_management_1x.webp";
+import DataPrivacy from "../.././public/images/landing-dtaprvcy.webp";
+import GiftsInABag from "../.././public/images/landing-giftsinbag.webp";
+import MedalAndTrophy from "../.././public/images/landing-medal.webp";
+import TimeManagement from "../.././public/images/landing-timemngmnt_4x.webp";
 
 import gsap from "gsap"; // GSAP
 

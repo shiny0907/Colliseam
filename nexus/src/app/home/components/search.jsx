@@ -1,5 +1,5 @@
 import Image from "next/image";
-import srch from "../../../../public/icons/home/search_01_2x.webp";
+import srch from "../../../../public/icons/home-search_2x.webp";
 
 export default function Search() {
   return (

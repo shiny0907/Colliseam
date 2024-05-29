@@ -1,9 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import FilledStar from "../../../../public/icons/home/star.webp";
-
-import { AlbulaRegular, AlbulaPro } from "@/utils/fonts/font";
+import FilledStar from "../../../../public/icons/home-star.webp";
 
 export default function CommunitiesItem({ title, image, link, source }) {
   return (
