@@ -4,7 +4,7 @@ import { signup } from "@/app/login/action"; // Ensure this import is correct
 import Link from "next/link";
 import Image from "next/image";
 import { AlergiaWideBold } from "@/utils/fonts/font";
-import ContractSigning from "../../../../public/accounts-images/contract_signing_1x.webp";
+import ContractSigning from "../../../../public/images/accounts-signing.webp";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
 import { accountExists } from "@/utils/supabase/checks/functs";
 

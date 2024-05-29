@@ -4,7 +4,7 @@ import { login } from "@/app/login/action";
 import Link from "next/link";
 import Image from "next/image";
 import { AlergiaWideBold } from "@/utils/fonts/font";
-import MedalTrophy from "../../../../public/accounts-images/medal_and_trophy_awarded_for_success_1x.webp";
+import MedalTrophy from "../../../../public/images/accounts-medal.webp";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
 import { accountExists } from "@/utils/supabase/checks/functs";
 

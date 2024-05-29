@@ -4,9 +4,49 @@ import { updateSession } from "@/utils/supabase/middleware";
 import { createClient } from "@/utils/supabase/server";
 // import { redirect } from 'next/navigation'
 
+async function checkUserLoggedIn() {
+  const supabase = createClient();
+  const { data } = await supabase.auth.getUser();
+  const { data: { session }, error } = await supabase.auth.getSession()
+
+  if (error) {
+    console.error('Error getting session:', error)
+    return false
+  }
+
+  if (session) {
+    
+    return true
+  } else {
+    console.log('No user is logged in.')
+    return false
+  }
+}
+
+
 export async function middleware(request) {
   const supabase = createClient();
   const { data, error } = await supabase.auth.getUser();
+  const userLoggedIn = await checkUserLoggedIn()
+  
+  
+
+
+  console.log('data?.user:')
+
+  if(request.nextUrl.pathname.startsWith("/home") && !userLoggedIn) {
+    return NextResponse.redirect(new URL('/accounts/login', request.url))
+  } else if (request.nextUrl.pathname.startsWith("/home") && userLoggedIn) {
+    return NextResponse.next()
+  }
+
+  if(request.nextUrl.pathname === '/'  && userLoggedIn) {
+    return NextResponse.redirect(new URL('/home', request.url))
+  }
+
+  // if(!error && !data?.user && request.nextUrl.pathname.startsWith("/auth/signout")) {
+  //   return NextResponse.redirect("/accounts/login")
+  // }
 
   if (!error && data?.user && request.nextUrl.pathname.startsWith("home.nexdev.org")) {
     return NextResponse.rewrite(new URL("/home", request.url));
@@ -45,6 +85,8 @@ export async function middleware(request) {
     url.pathname = "/home";
     return NextResponse.redirect(url);
   }
+
+
 
   return await updateSession(request);
 }
