@@ -1,5 +1,5 @@
 import JobsItem from "@/app/home/components/jobs-item";
-import Default from "../../../../public/prflpic/default.jpg";
+import Default from "../../../../public/images/default-jobs.jpg";
 
 export default function Jobs() {
   // bg-[#F7F7F7]

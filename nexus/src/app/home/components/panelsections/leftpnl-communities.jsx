@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import CommunityItem from "@/app/home/components/communities-item";
-import Dropdown from "../../../../../public/icons/forward_1x.webp";
+import Dropdown from "../../../../../public/icons/home-forward.webp";
 
 export default function LeftPnlCommunities() {
   return (

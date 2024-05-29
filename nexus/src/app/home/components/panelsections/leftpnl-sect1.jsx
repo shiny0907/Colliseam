@@ -2,11 +2,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useVisibility } from "@/app/home/statemanagement/VisibilityContext";
-import Home from "../../../../../public/icons/home/home.webp";
-import Globe from "../../../../../public/icons/home/globe.webp";
-import Box from "../../../../../public/icons/home/box.webp";
-import Inbox from "../../../../../public/icons/home/inbox.webp";
-import Bell from "../../../../../public/icons/home/bell.webp";
+import Home from "../../../../../public/icons/home-home.webp";
+import Globe from "../../../../../public/icons/home-globe.webp";
+import Box from "../../../../../public/icons/home-box.webp";
+import Inbox from "../../../../../public/icons/home-inbox.webp";
+import Bell from "../../../../../public/icons/home-bell.webp";
 
 export default function LeftPnlSect1() {
   const { isVisible, toggleVisibility } = useVisibility();
