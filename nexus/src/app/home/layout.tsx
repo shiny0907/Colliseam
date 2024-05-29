@@ -1,9 +1,6 @@
 import { Metadata } from "next";
 import ProfileQuickLinks from "@/app/home/components/prflqlinks";
 import { createClient } from "@/utils/supabase/server";
-import { AlergiaWideBold } from "@/utils/fonts/font";
-import { AlbulaRegular } from "@/utils/fonts/font";
-import { AlbulaPro } from "@/utils/fonts/font";
 
 import RightPanel from "@/app/home/components/rightpanel";
 import { VisibilityProvider } from "@/app/home/statemanagement/VisibilityContext";
@@ -52,8 +49,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <>
       <VisibilityProvider>
-        <div className="h-auto md:grid md:grid-cols-5 bg-[#EAEBED] mt-[1px]">
-          <div className="hidden md:flex md:col-span-1">
+        <div className="h-auto md:grid md:grid-cols-10 bg-[#EAEBED] mt-[1px]">
+          <div className="hidden md:flex md:col-span-2 md:w-9/12">
             <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
           </div>
 
@@ -62,9 +59,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <SideNav/>
           </div> */}
 
-          <div className="h-max px-24 overflow-x-hidden md:col-span-3 w-full">{children}</div>
+          <div className="h-max px-12 overflow-x-hidden md:col-span-5 w-full">{children}</div>
 
-          <div className="right-0 hidden pt-10 md:flex md:justify-end md:col-span-1 mr-6">
+          <div className="right-0 hidden md:flex md:col-span-3 justify-center">
             <RightPanel />
           </div>
         </div>

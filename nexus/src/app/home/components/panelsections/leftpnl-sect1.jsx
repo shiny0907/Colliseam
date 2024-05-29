@@ -20,19 +20,19 @@ export default function LeftPnlSect1() {
             Home
           </Link>
         </div>
-        <div className="flex space-x-2 h-max items-center ml-2 text-lg">
+        <div className="flex space-x-2 h-max items-center ml-2">
           <Image src={Globe} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Explore</Link>
         </div>
-        <div className="flex space-x-2 h-max items-center ml-2 text-lg">
+        <div className="flex space-x-2 h-max items-center ml-2">
           <Image src={Box} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Work</Link>
         </div>
-        <div className="flex space-x-2 h-max items-center ml-2 text-lg">
+        <div className="flex space-x-2 h-max items-center ml-2">
           <Image src={Inbox} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Messages</Link>
         </div>
-        <div className="flex space-x-2 h-max items-center ml-2 text-lg">
+        <div className="flex space-x-2 h-max items-center ml-2">
           <Image src={Bell} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Notifications</Link>
         </div>

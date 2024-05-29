@@ -15,7 +15,7 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-[#f7f7f7] px-4 z-20 navbar flex space-x-6 sticky top-0 justify-between font-bold">
+    <div className="bg-[#f7f7f7] px-4 z-20 navbar flex space-x-6 sticky top-0 justify-between font-bold h-16 z-50">
       {/* <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}> */}
       <div className="flex-0 items-center">
         <Link
