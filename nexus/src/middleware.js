@@ -5,6 +5,7 @@ import { createClient } from "@/utils/supabase/server";
 // import { redirect } from 'next/navigation'
 
 async function checkUserLoggedIn() {
+  //check
   const supabase = createClient();
   const { data } = await supabase.auth.getUser();
   const { data: { session }, error } = await supabase.auth.getSession()
