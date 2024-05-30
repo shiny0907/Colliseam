@@ -2,8 +2,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useVisibility } from "@/app/home/statemanagement/VisibilityContext";
-import Home from "../../../../../public/icons/home-home.webp";
-import Globe from "../../../../../public/icons/home-globe.webp";
+import Home from "../../../../../public/icons/home-homeFilled.svg";
+import Globe from "../../../../../public/icons/home-explore.svg";
 import Box from "../../../../../public/icons/home-box.webp";
 import Inbox from "../../../../../public/icons/home-inbox.webp";
 import Bell from "../../../../../public/icons/home-bell.webp";
@@ -16,7 +16,7 @@ export default function LeftPnlSect1() {
       <div className="w-full text-base font-medium self-start space-y-2">
         <div className="flex space-x-2 h-max items-center ml-2 text-lg">
           <Image src={Home} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
-          <Link href="" className="font-bold ">
+          <Link href="" className="font-bold text-[#1736A6]">
             Home
           </Link>
         </div>
