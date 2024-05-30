@@ -59,7 +59,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <SideNav/>
           </div> */}
 
-          <div className="h-max px-12 overflow-x-hidden md:col-span-5 w-full">{children}</div>
+          <div className="h-max px-[5%] md:px-12 overflow-x-hidden md:col-span-5 w-full">{children}</div>
 
           <div className="right-0 hidden md:flex md:col-span-3 justify-center">
             <RightPanel />

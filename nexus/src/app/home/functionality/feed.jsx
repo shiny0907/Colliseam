@@ -1,13 +1,81 @@
 import { AlergiaWideBold } from "@/utils/fonts/font";
 import { AlbulaRegular } from "@/utils/fonts/font";
 import { AlbulaPro } from "@/utils/fonts/font";
+import { createClient } from "@/utils/supabase/client";
+import Post from "../components/post";
+import { useEffect, useState } from "react";
 
 export default function Feed() {
+  const supabase = createClient();
+  const [author, setAuthor] = useState(null);
+  const [community, setCommunity] = useState(null);
+
+  // Dummy data
+  const { datePosted, authorID, title, communityID, numUpvotes, numDownvotes, comments, numViews, images, flairs, content } = {
+    datePosted: new Date().toISOString(),
+    authorID: "a1983a9e-dbd9-4b28-a255-3f395627c8ce",
+    title: "title",
+    communityID: "1",
+    numUpvotes: 0,
+    numDownvotes: 0,
+    comments: [],
+    numViews: 0,
+    images: [
+      "https://cdn.discordapp.com/attachments/1238446257861693531/1245579199020793856/image.png?ex=66594386&is=6657f206&hm=13746f70b20d610f3dfd97f35dacab811e2663d77951eaac397e8c46cc5f9250&",
+    ],
+    flairs: ["flair1", "flair2", "flair3"],
+    content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam consectetur,
+    elit nec gravida ultricies, felis nisi aliquam nunc, nec ultricies nunc nunc nec nunc.`,
+  };
+
+  useEffect(() => {
+    const fetchAuthorAndCommunity = async () => {
+      const user = supabase.auth.getUser();
+      if (!user) {
+        console.log("Error fetching user info");
+        return;
+      }
+
+      const { data: authorData, error: authorError } = await supabase
+        .from("profiles")
+        .select("full_name, username, avatar_url")
+        .eq("id", authorID)
+        .single();
+      if (authorError) console.log("Error fetching author info: ", authorError.message);
+      setAuthor(authorData);
+
+      const { data: communityData, error: communityError } = await supabase
+        .from("communities")
+        .select("name, icon_image")
+        .eq("id", communityID)
+        .single();
+      if (communityError) console.log("Error fetching community info: ", communityError.message);
+      setCommunity(communityData);
+    };
+
+    fetchAuthorAndCommunity();
+  }, []);
+
   return (
-    <div className={` ${AlbulaPro.className} h-screen w-full bg-red-400 overflow-x-hidden`}>
-      <div className=" flex flex-col items-center justify-center h-full w-full">
-        <div className="flex flex-col items-center justify-center">Feed</div>
-      </div>
+    <div className={` ${AlbulaPro.className} h-screen w-full bg-red-400 overflow-x-hidden flex flex-col`}>
+      {author && community && (
+        <Post
+          datePosted={datePosted}
+          authorID={authorID}
+          authorName={author.full_name}
+          authorUsername={author.username}
+          title={title}
+          communityName={community.name}
+          communityIcon={community.icon_image}
+          numUpvotes={numUpvotes}
+          numDownvotes={numDownvotes}
+          comments={comments}
+          numViews={numViews}
+          images={images}
+          flairs={flairs}
+          content={content}
+        />
+      )}
     </div>
   );
 }

@@ -36,8 +36,8 @@ export default function LeftPnlSect1() {
           <Image src={Bell} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Notifications</Link>
         </div>
-        <div className="w-full flex ">
-          <button onClick={() => toggleVisibility(!isVisible)} className="bg-[#1736A6] w-5/6 text-white rounded-full p-2">
+        <div className="w-full flex">
+          <button onClick={() => toggleVisibility(!isVisible)} className="bg-[#1736A6] w-full text-white rounded-full p-2">
             Create Post
           </button>
         </div>

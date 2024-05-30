@@ -21,7 +21,6 @@ export default function Home() {
       ) : (
         <>
           <Feed />
-          <Feed /> {/* Duplicate for testing */}
         </>
       )}
       {/* <div className="flex flex-col w-full">
