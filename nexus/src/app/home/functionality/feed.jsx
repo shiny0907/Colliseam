@@ -1,6 +1,3 @@
-import { AlergiaWideBold } from "@/utils/fonts/font";
-import { AlbulaRegular } from "@/utils/fonts/font";
-import { AlbulaPro } from "@/utils/fonts/font";
 import { createClient } from "@/utils/supabase/client";
 import Post from "../components/post";
 import { useEffect, useState } from "react";
@@ -9,10 +6,11 @@ export default function Feed() {
   const supabase = createClient();
   const [author, setAuthor] = useState(null);
   const [community, setCommunity] = useState(null);
+  const date = new Date();
 
   // Dummy data
-  const { datePosted, authorID, title, communityID, numUpvotes, numDownvotes, comments, numViews, images, flairs, content } = {
-    datePosted: new Date().toISOString(),
+  const { datePosted, authorID, title, communityID, numUpvotes, numDownvotes, comments, numViews, images, images2, flairs, content } = {
+    datePosted: `${date.getDate()}/${date.getMonth()}/${date.getFullYear()}`,
     authorID: "a1983a9e-dbd9-4b28-a255-3f395627c8ce",
     title: "title",
     communityID: "1",
@@ -22,6 +20,10 @@ export default function Feed() {
     numViews: 0,
     images: [
       "https://cdn.discordapp.com/attachments/1238446257861693531/1245579199020793856/image.png?ex=66594386&is=6657f206&hm=13746f70b20d610f3dfd97f35dacab811e2663d77951eaac397e8c46cc5f9250&",
+    ],
+    images2: [
+      "https://cdn.discordapp.com/attachments/1238446257861693531/1245549964688490516/image.png?ex=6659284c&is=6657d6cc&hm=5cc3fdc723a0a871e3c0d29c148000c8f5f091041daf120bf671249bc71de87e&",
+      "https://cdn.discordapp.com/attachments/1238446257861693531/1245423902524702760/image.png?ex=66595ba5&is=66580a25&hm=b7f9e1e49ea7e721cc9a263e31214f7e1bc9f8c84afd2d23c24d8154e3fd79bc&",
     ],
     flairs: ["flair1", "flair2", "flair3"],
     content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam consectetur,
@@ -57,24 +59,58 @@ export default function Feed() {
   }, []);
 
   return (
-    <div className={` ${AlbulaPro.className} h-screen w-full bg-red-400 overflow-x-hidden flex flex-col`}>
+    <div className={`w-full bg-red-400 overflow-x-hidden flex flex-col`}>
       {author && community && (
-        <Post
-          datePosted={datePosted}
-          authorID={authorID}
-          authorName={author.full_name}
-          authorUsername={author.username}
-          title={title}
-          communityName={community.name}
-          communityIcon={community.icon_image}
-          numUpvotes={numUpvotes}
-          numDownvotes={numDownvotes}
-          comments={comments}
-          numViews={numViews}
-          images={images}
-          flairs={flairs}
-          content={content}
-        />
+        <>
+          <Post
+            datePosted={datePosted}
+            authorID={authorID}
+            authorName={author.full_name}
+            authorUsername={author.username}
+            title={title}
+            communityName={community.name}
+            communityIcon={community.icon_image}
+            numUpvotes={numUpvotes}
+            numDownvotes={numDownvotes}
+            comments={comments}
+            numViews={numViews}
+            images={[]}
+            flairs={flairs}
+            content={content}
+          />
+          <Post
+            datePosted={datePosted}
+            authorID={authorID}
+            authorName={author.full_name}
+            authorUsername={author.username}
+            title={title}
+            communityName={community.name}
+            communityIcon={community.icon_image}
+            numUpvotes={numUpvotes}
+            numDownvotes={numDownvotes}
+            comments={comments}
+            numViews={numViews}
+            images={images}
+            flairs={flairs}
+            content={content}
+          />
+          <Post
+            datePosted={datePosted}
+            authorID={authorID}
+            authorName={author.full_name}
+            authorUsername={author.username}
+            title={title}
+            communityName={community.name}
+            communityIcon={community.icon_image}
+            numUpvotes={numUpvotes}
+            numDownvotes={numDownvotes}
+            comments={comments}
+            numViews={numViews}
+            images={images2}
+            flairs={flairs}
+            content={content}
+          />
+        </>
       )}
     </div>
   );

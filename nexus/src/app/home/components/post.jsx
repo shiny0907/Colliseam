@@ -1,3 +1,8 @@
+import { AlbulaPro } from "@/utils/fonts/font";
+import { BiUpvote, BiDownvote } from "react-icons/bi";
+import { GoComment } from "react-icons/go";
+import { IoStatsChart } from "react-icons/io5";
+
 export default function Post({
   datePosted,
   authorID,
@@ -15,34 +20,68 @@ export default function Post({
   content,
 }) {
   return (
-    <div className="flex flex-col w-full bg-white border-b border-gray-200">
+    <div className="flex flex-col w-full bg-white border-b border-gray-200 ">
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center">
-          <img src={communityIcon} alt="Community Icon" className="w-8 h-8 rounded-full" />
-          <span className="text-sm font-semibold text-gray-600 ml-2">{communityName}</span>
+          <img
+            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityIcon}`}
+            alt="Community Icon"
+            className="w-10 h-10 rounded-full"
+          />
+          <div className="flex flex-col ml-2">
+            <span className={`${AlbulaPro.className} text-lg font-semibold text-black leading-none`}>{communityName}</span>
+            <span className="text-[12px] text-gray-400 leading-none">{datePosted}</span>
+          </div>
+          <ul className="flex ml-4">
+            {flairs.map((flair, index) => (
+              <li key={index} className="text-xs font-medium text-gray-700 bg-gray-100 rounded-full px-2 py-1 mr-2">
+                {flair}
+              </li>
+            ))}
+          </ul>
         </div>
-        <span className="text-sm text-gray-400">{datePosted}</span>
       </div>
       <div className="p-4">
-        <h1 className="text-lg font-semibold">{title}</h1>
-        <p className="text-sm text-gray-600 mt-2">{content}</p>
-        {images.length > 0 && (
-          <div className="flex flex-wrap mt-4">
-            {images.map((image, index) => (
-              <img key={index} src={image} alt="Post Image" className="w-32 h-32 object-cover rounded-lg mr-2 mb-2" />
-            ))}
-          </div>
-        )}
+        <h1 className="text-lg text-zinc-800 font-semibold">{title}</h1>
+        <p className="text-sm font-medium text-gray-600 mt-2">{content}</p>
+        {images.length > 0 &&
+          (images.length == 1 || images.length > 4 ? (
+            <img src={images[0]} alt="Post Image" className="w-full h-64 object-cover mt-4 rounded-lg" />
+          ) : (
+            <div className="grid grid-cols-2 gap-4 mt-4">
+              {images.map((image, index) => (
+                <img key={index} src={image} alt="Post Image" className="w-full h-32 object-cover rounded-lg" />
+              ))}
+            </div>
+          ))}
       </div>
-      <div className="flex items-center justify-between p-4 border-t border-gray-200">
+      <div className="flex items-center justify-between p-4 ">
         <div className="flex items-center">
           <span className="text-sm font-semibold text-gray-600 ml-2">Posted by {authorUsername}</span>
         </div>
-        <div className="flex items-center">
-          <span className="text-sm text-gray-400 mr-2">{numUpvotes} Upvotes</span>
-          <span className="text-sm text-gray-400 mr-2">{numDownvotes} Downvotes</span>
-          <span className="text-sm text-gray-400 mr-2">{numViews} Views</span>
-          <span className="text-sm text-gray-400">{comments.length} Comments</span>
+        <div className="flex items-center text-gray-500">
+          <span className="text-sm mr-3 leading-none flex items-center">
+            <button className="mr-1">
+              <BiUpvote />
+            </button>
+            {numUpvotes}
+          </span>
+          <span className="text-sm mr-3 leading-none flex items-center">
+            <button className="mr-1">
+              <BiDownvote />
+            </button>
+            {numDownvotes}
+          </span>
+          <span className="text-sm mr-3 leading-none flex items-center">
+            <IoStatsChart className="mr-1" />
+            {numViews}
+          </span>
+          <span className="text-sm leading-none flex items-center">
+            <button className="mr-1">
+              <GoComment />
+            </button>
+            {comments.length}
+          </span>
         </div>
       </div>
     </div>
