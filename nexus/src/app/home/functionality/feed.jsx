@@ -4,18 +4,33 @@ import { useEffect, useState } from "react";
 
 export default function Feed() {
   const supabase = createClient();
-  const [author, setAuthor] = useState(null);
-  const [community, setCommunity] = useState(null);
+  const [posts, setPosts] = useState([]);
+
+  // For dummy posts
   const date = new Date();
 
-  // Dummy data
-  const { datePosted, authorID, title, communityID, numUpvotes, numDownvotes, comments, numViews, images, images2, flairs, content } = {
+  const {
+    datePosted,
+    authorUsername,
+    title,
+    communityName,
+    communityIcon,
+    numUpvotes,
+    numDownvotes,
+    comments,
+    numViews,
+    images,
+    images2,
+    flairs,
+    content,
+  } = {
     datePosted: `${date.getDate()}/${date.getMonth()}/${date.getFullYear()}`,
-    authorID: "a1983a9e-dbd9-4b28-a255-3f395627c8ce",
-    title: "title",
-    communityID: "1",
-    numUpvotes: 0,
-    numDownvotes: 0,
+    authorUsername: "test cat 1",
+    title: "hello",
+    communityName: "test community",
+    communityIcon: "1.png",
+    numUpvotes: 3498,
+    numDownvotes: 5,
     comments: [],
     numViews: 0,
     images: [
@@ -31,87 +46,87 @@ export default function Feed() {
   };
 
   useEffect(() => {
-    const fetchAuthorAndCommunity = async () => {
+    const fetchPosts = async () => {
       const user = supabase.auth.getUser();
       if (!user) {
         console.log("Error fetching user info");
         return;
       }
 
-      const { data: authorData, error: authorError } = await supabase
-        .from("profiles")
-        .select("full_name, username, avatar_url")
-        .eq("id", authorID)
-        .single();
-      if (authorError) console.log("Error fetching author info: ", authorError.message);
-      setAuthor(authorData);
+      const { data: postsData, error: postsError } = await supabase.from("posts").select("*");
+      if (postsError) console.log("Error fetching posts: ", postsError.message);
 
-      const { data: communityData, error: communityError } = await supabase
-        .from("communities")
-        .select("name, icon_image")
-        .eq("id", communityID)
-        .single();
-      if (communityError) console.log("Error fetching community info: ", communityError.message);
-      setCommunity(communityData);
+      const postsPromises = postsData.map(async (postData) => {
+        const { data: authorData, error: authorError } = await supabase
+          .from("profiles")
+          .select("full_name, username, avatar_url")
+          .eq("id", postData.author)
+          .single();
+        if (authorError) console.log("Error fetching author info: ", authorError.message);
+
+        const { data: communityData, error: communityError } = await supabase
+          .from("communities")
+          .select("name, icon_image")
+          .eq("id", postData.community)
+          .single();
+        if (communityError) console.log("Error fetching community info: ", communityError.message);
+
+        return {
+          datePosted: new Date(postData.created_at).toLocaleDateString(),
+          authorID: postData.author_id,
+          authorName: authorData.full_name,
+          authorUsername: authorData.username,
+          title: postData.title,
+          communityName: communityData.name,
+          communityIcon: communityData.icon_image,
+          numUpvotes: postData.num_upvotes,
+          numDownvotes: postData.num_downvotes,
+          comments: postData.comments,
+          numViews: postData.num_views,
+          images: postData.images,
+          flairs: postData.flairs,
+          content: postData.content,
+        };
+      });
+
+      const posts = await Promise.all(postsPromises);
+      setPosts(posts);
     };
 
-    fetchAuthorAndCommunity();
+    fetchPosts();
   }, []);
 
   return (
     <div className={`w-full bg-red-400 overflow-x-hidden flex flex-col`}>
-      {author && community && (
-        <>
-          <Post
-            datePosted={datePosted}
-            authorID={authorID}
-            authorName={author.full_name}
-            authorUsername={author.username}
-            title={title}
-            communityName={community.name}
-            communityIcon={community.icon_image}
-            numUpvotes={numUpvotes}
-            numDownvotes={numDownvotes}
-            comments={comments}
-            numViews={numViews}
-            images={[]}
-            flairs={flairs}
-            content={content}
-          />
-          <Post
-            datePosted={datePosted}
-            authorID={authorID}
-            authorName={author.full_name}
-            authorUsername={author.username}
-            title={title}
-            communityName={community.name}
-            communityIcon={community.icon_image}
-            numUpvotes={numUpvotes}
-            numDownvotes={numDownvotes}
-            comments={comments}
-            numViews={numViews}
-            images={images}
-            flairs={flairs}
-            content={content}
-          />
-          <Post
-            datePosted={datePosted}
-            authorID={authorID}
-            authorName={author.full_name}
-            authorUsername={author.username}
-            title={title}
-            communityName={community.name}
-            communityIcon={community.icon_image}
-            numUpvotes={numUpvotes}
-            numDownvotes={numDownvotes}
-            comments={comments}
-            numViews={numViews}
-            images={images2}
-            flairs={flairs}
-            content={content}
-          />
-        </>
-      )}
+      {posts.length > 0 ? posts.map((post, index) => <Post key={index} {...post} />) : <p>No posts to display</p>}
+      <Post
+        datePosted={datePosted}
+        authorUsername={authorUsername}
+        title={title}
+        communityName={communityName}
+        communityIcon={communityIcon}
+        numUpvotes={numUpvotes}
+        numDownvotes={numDownvotes}
+        comments={comments}
+        numViews={numViews}
+        images={images}
+        flairs={flairs}
+        content={content}
+      />
+      <Post
+        datePosted={datePosted}
+        authorUsername={authorUsername}
+        title={title}
+        communityName={communityName}
+        communityIcon={communityIcon}
+        numUpvotes={numUpvotes}
+        numDownvotes={numDownvotes}
+        comments={comments}
+        numViews={numViews}
+        images={images2}
+        flairs={flairs}
+        content={content}
+      />
     </div>
   );
 }
