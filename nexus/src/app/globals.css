@@ -84,3 +84,13 @@ body::-webkit-scrollbar-thumb:hover {
 .scrollbar-hidden:not(:hover)::-webkit-scrollbar-thumb {
   background-color: transparent;
 }
+
+.gridbg,
+.gridbg2 {
+  background: url("/images/landing-gridbg.png");
+  background-size: cover;
+  background-attachment: fixed;
+}
+.gridbg2 {
+  background-attachment: unset !important;
+}

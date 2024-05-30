@@ -16,7 +16,7 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-[#fAFAFA] px-4 z-20 navbar flex space-x-6 sticky top-0 justify-between font-bold h-16">
+    <div className="bg-[#fAFAFA] px-4 z-[9999] navbar flex space-x-6 fixed top-0 justify-between font-bold h-16">
       <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />
       <div className="flex-0 items-center justify-center md:justify-start">
         <Link
@@ -42,7 +42,6 @@ export default async function Navbar() {
               <Link href="/learn/solo" className="flex flex-col -space-y-2 w-full">
                 <p className="w-full">Solo Learn</p>
                 <p className="w-full text-neutral-400">Self-paced doc-style courses.</p>
-                {/* <p className="text-neutral-400">Tools for Web Developers</p> */}
               </Link>
             </li>
           </ul>
