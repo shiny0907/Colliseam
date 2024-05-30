@@ -4,39 +4,39 @@ import Image from "next/image";
 import { useVisibility } from "@/app/home/statemanagement/VisibilityContext";
 import Home from "../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../public/icons/home-explore.svg";
-import Box from "../../../../../public/icons/home-box.webp";
-import Inbox from "../../../../../public/icons/home-inbox.webp";
-import Bell from "../../../../../public/icons/home-bell.webp";
+import Box from "../../../../../public/icons/home-workIcon.svg";
+import Inbox from "../../../../../public/icons/home-messagesIcon.svg";
+import Bell from "../../../../../public/icons/home-notificationIcon.svg";
 
 export default function LeftPnlSect1() {
   const { isVisible, toggleVisibility } = useVisibility();
 
   return (
-    <div className={`flex flex-col justify-start items-start mt-6 space-y-4 `}>
-      <div className="w-full text-base font-medium self-start space-y-2">
-        <div className="flex space-x-2 h-max items-center ml-2 text-lg">
-          <Image src={Home} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
+    <div className={`flex flex-col justify-start items-start space-y-4 `}>
+      <div className="w-full text-xl font-medium self-start space-y-3">
+        <div className="flex space-x-2 h-max items-center ml-2 ">
+          <Image src={Home} width={30} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="" className="font-bold text-[#1736A6]">
             Home
           </Link>
         </div>
         <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Globe} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
+          <Image src={Globe} width={30} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Explore</Link>
         </div>
         <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Box} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
+          <Image src={Box} width={30} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Work</Link>
         </div>
         <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Inbox} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
+          <Image src={Inbox} width={30} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Messages</Link>
         </div>
         <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Bell} width={30} height={"auto"} className="mb-1 transition-all duration-150 ease-in-out hover:cursor-pointer" />
+          <Image src={Bell} width={30} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
           <Link href="">Notifications</Link>
         </div>
-        <div className="w-full flex">
+        <div className="w-full flex text-lg font-bold">
           <button onClick={() => toggleVisibility(!isVisible)} className="bg-[#1736A6] w-full text-white rounded-full p-2">
             Create Post
           </button>

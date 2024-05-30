@@ -16,8 +16,7 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-[#f7f7f7] px-4 z-20 navbar flex space-x-6 sticky top-0 justify-between font-bold h-16">
-      {/* <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}> */}
+    <div className="bg-[#fAFAFA] px-4 z-20 navbar flex space-x-6 sticky top-0 justify-between font-bold h-16">
       <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />
       <div className="flex-0 items-center justify-center md:justify-start">
         <Link
@@ -79,7 +78,7 @@ export default async function Navbar() {
         </div>
 
         <div className="">
-          <Link className="text-sm" href="/jobs">
+          <Link className="text-sm m-1" href="/jobs">
             Jobs
           </Link>
         </div>
@@ -137,7 +136,7 @@ export default async function Navbar() {
 
       {!data?.user && (
         <div className="ml-auto">
-          <Link className=" bg-[#1736A6] text-[#f7f7f7] py-2.5 px-5 m-1 text-sm rounded-full" href="/accounts/signup">
+          <Link className=" bg-[#1736A6] text-[#fafafa] py-2.5 px-5 m-1 text-sm rounded-full" href="/accounts/signup">
             Get Started
           </Link>
         </div>
