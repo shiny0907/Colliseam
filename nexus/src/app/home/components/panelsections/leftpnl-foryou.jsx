@@ -5,7 +5,9 @@ import Dropdown from "../../../../../public/icons/home-dropdownBigIcon.svg";
 
 export default function LeftPnlForYou() {
   return (
-    <div className={`flex flex-col justify-center items-center space-y-4 py-2`}>
+    <div
+      className={`flex flex-col justify-center items-center space-y-4 py-4 border-t-[#1e1e1e] border-b-0 border-opacity-10 border-[1px] border-x-0 `}
+    >
       <div className="flex w-full items-center">
         <Link href="" className="text-base font-bold">
           For You

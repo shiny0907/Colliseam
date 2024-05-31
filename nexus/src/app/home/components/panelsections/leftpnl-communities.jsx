@@ -6,8 +6,8 @@ import Dropdown from "../../../../../public/icons/home-dropdownBigIcon.svg";
 export default function LeftPnlCommunities() {
   return (
     <div
-      className={` flex flex-col justify-center items-center mt-6 space-y-4
-            border-t-[#1e1e1e] border-b-0 border-opacity-10 border-[1px] border-x-0 py-2
+      className={` flex flex-col justify-center items-center py-4 space-y-4
+            border-t-[#1e1e1e] border-x-0 border-opacity-10 border-[1px] border-x-0 
         `}
     >
       <div className="flex w-full items-center">
