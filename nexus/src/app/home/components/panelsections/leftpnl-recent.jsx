@@ -10,7 +10,7 @@ export default function LeftPnlRecent() {
              
         `}
     >
-      <div className="flex w-full items-center">
+      <div className="flex w-full items-center pl-2 pr-2">
         <Link href="" className="text-base font-bold">
           Recent
         </Link>

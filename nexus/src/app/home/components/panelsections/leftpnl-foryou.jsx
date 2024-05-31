@@ -8,7 +8,7 @@ export default function LeftPnlForYou() {
     <div
       className={`flex flex-col justify-center items-center space-y-4 py-4 border-t-[#1e1e1e] border-b-0 border-opacity-10 border-[1px] border-x-0 `}
     >
-      <div className="flex w-full items-center">
+      <div className="flex w-full items-center pl-2 pr-2">
         <Link href="" className="text-base font-bold">
           For You
         </Link>

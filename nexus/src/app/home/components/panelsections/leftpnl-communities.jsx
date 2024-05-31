@@ -10,7 +10,7 @@ export default function LeftPnlCommunities() {
             border-t-[#1e1e1e] border-x-0 border-opacity-10 border-[1px] border-x-0 
         `}
     >
-      <div className="flex w-full items-center">
+      <div className="flex w-full items-center pl-2 pr-2">
         <Link href="" className="text-base font-bold">
           Communities
         </Link>
