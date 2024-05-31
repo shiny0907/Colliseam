@@ -23,6 +23,7 @@ export default function Feed() {
     images2,
     flairs,
     content,
+    id
   } = {
     datePosted: `${date.getDate()}/${date.getMonth()}/${date.getFullYear()}`,
     authorUsername: "test cat 1",
@@ -43,6 +44,7 @@ export default function Feed() {
     flairs: ["flair1", "flair2", "flair3"],
     content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam consectetur,
     elit nec gravida ultricies, felis nisi aliquam nunc, nec ultricies nunc nunc nec nunc.`,
+    id: 0,
   };
 
   useEffect(() => {
@@ -63,6 +65,8 @@ export default function Feed() {
           .eq("id", postData.author)
           .single();
         if (authorError) console.log("Error fetching author info: ", authorError.message);
+
+        console.log("Post data: ", postData[0]);
 
         const { data: communityData, error: communityError } = await supabase
           .from("communities")
@@ -86,6 +90,7 @@ export default function Feed() {
           images: postData.images,
           flairs: postData.flairs,
           content: postData.content,
+          id: postData.id,
         };
       });
 
@@ -112,8 +117,9 @@ export default function Feed() {
         images={images}
         flairs={flairs}
         content={content}
+        id={id}
       />
-      <Post
+      {/* <Post
         datePosted={datePosted}
         authorUsername={authorUsername}
         title={title}
@@ -126,7 +132,7 @@ export default function Feed() {
         images={images2}
         flairs={flairs}
         content={content}
-      />
+      /> */}
     </div>
   );
 }

@@ -1,7 +1,10 @@
-import { AlbulaPro } from "@/utils/fonts/font";
+'use client'
 import { BiUpvote, BiDownvote } from "react-icons/bi";
 import { GoComment } from "react-icons/go";
 import { IoStatsChart } from "react-icons/io5";
+
+import { useState, useEffect } from "react";
+import { createClient } from "@/utils/supabase/client";
 
 export default function Post({
   datePosted,
@@ -18,7 +21,37 @@ export default function Post({
   images,
   flairs,
   content,
+  id
 }) {
+  let postID = id
+  console.log('post id: ', postID)
+
+  const supabase = createClient();
+
+
+  let [upvotes, setUpvotes] = useState(numUpvotes);
+  let [downvotes, setDownvotes] = useState(numDownvotes);
+
+  const onUpvote = async () => {
+    setUpvotes(upvotes++);
+    try {
+      console.log('onUpvote called. Upvotes: ' + upvotes)
+      const { error } = await supabase.from('posts').update({
+        num_upvotes: upvotes
+      }).eq('author', 'a1983a9e-dbd9-4b28-a255-3f395627c8ce').select()
+      // console.log(error.message)
+      if (error) throw error
+    } catch (error) {
+      console.log('Error updating upvotes: ', error.message)
+    }
+  }
+  
+
+  useEffect( () => {
+    
+
+    onUpvote()
+  }, [upvotes])
   return (
     <div className="flex flex-col w-full bg-white border-b border-gray-200 ">
       <div className="flex items-center justify-between p-4">
@@ -29,7 +62,7 @@ export default function Post({
             className="w-10 h-10 rounded-full"
           />
           <div className="flex flex-col ml-2">
-            <span className={`${AlbulaPro.className} text-lg font-semibold text-black leading-none`}>{communityName}</span>
+            <span className={`text-lg font-semibold text-black leading-none`}>{communityName}</span>
             <span className="text-[12px] text-gray-400 leading-none">{datePosted}</span>
           </div>
           <ul className="flex ml-4">
@@ -50,7 +83,7 @@ export default function Post({
           ) : (
             <div className="grid grid-cols-2 gap-4 mt-4">
               {images.map((image, index) => (
-                <img key={index} src={image} alt="Post Image" className="w-full h-32 object-cover rounded-lg" />
+                <img key={index} src={image} alt="Post Image" className="w-full h-32 object-cover rounded-lg"/>
               ))}
             </div>
           ))}
@@ -61,16 +94,16 @@ export default function Post({
         </div>
         <div className="flex items-center text-gray-500">
           <span className="text-sm mr-3 leading-none flex items-center">
-            <button className="mr-1">
+            <button onClick={() => setUpvotes(upvotes++)} className="mr-1">
               <BiUpvote />
             </button>
-            {numUpvotes}
+            {upvotes}
           </span>
           <span className="text-sm mr-3 leading-none flex items-center">
-            <button className="mr-1">
+            <button onClick={() => setDownvotes(downvotes++)} className="mr-1">
               <BiDownvote />
             </button>
-            {numDownvotes}
+            {downvotes}
           </span>
           <span className="text-sm mr-3 leading-none flex items-center">
             <IoStatsChart className="mr-1" />

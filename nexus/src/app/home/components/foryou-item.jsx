@@ -17,6 +17,7 @@ export default function ForYouItem({ title, description, image, link, source, da
             width={20}
             height={"auto"}
             className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 hover:cursor-pointer"
+            alt=""
           />
         </div>
       </div>

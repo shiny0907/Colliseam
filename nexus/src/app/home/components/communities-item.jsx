@@ -12,7 +12,7 @@ export default function CommunitiesItem({ title, image, link, source }) {
         </div>
         <div className="flex items-center w-full">
           <h1 className={`text-base`}>{title}</h1>
-          <Image src={FilledStar} width={20} height={"auto"} className="ml-auto" />
+          <Image src={FilledStar} width={20} height={"auto"} className="ml-auto" alt="" />
         </div>
       </div>
     </div>
