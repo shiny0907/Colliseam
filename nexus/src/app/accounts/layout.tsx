@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="bg-[#E2E7EB]">{children}</div>
+      <div className="bg-[#EAEBED]">{children}</div>
     </>
   );
 }
