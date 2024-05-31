@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import CommunityItem from "@/app/home/components/communities-item";
-import Dropdown from "../../../../../public/icons/home-forward.webp";
+import Dropdown from "../../../../../public/icons/home-dropdownBigIcon.svg";
 
 export default function LeftPnlRecent() {
   return (
@@ -16,7 +16,7 @@ export default function LeftPnlRecent() {
         </Link>
         <Image
           src={Dropdown}
-          width={30}
+          width={20}
           height={"auto"}
           className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 hover:cursor-pointer"
         />
