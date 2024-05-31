@@ -6,7 +6,7 @@ import LeftPnlForYou from "@/app/home/components/panelsections/leftpnl-foryou";
 
 export default function ProfileQuickLinks({ uid, url, username }) {
   return (
-    <div className="sticky top-[var(--header-height)] text-[#1E1E1E] bg-[#F7F7F7] h-[var(--screen-height)] overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between scrollbar-thin scrollbar-hidden">
+    <div className="sticky top-[var(--header-height)] text-[#1E1E1E] bg-[#ffffff] h-[var(--screen-height)] overflow-y-scroll w-72 pb-2 p-4 flex flex-col justify-between scrollbar-thin scrollbar-hidden">
       <LeftPnlSect1 />
       <LeftPnlCommunities />
       <LeftPnlRecent />
