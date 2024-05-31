@@ -85,6 +85,8 @@ body::-webkit-scrollbar-thumb:hover {
   background-color: transparent;
 }
 
+/*  */
+
 .gridbg,
 .gridbg2 {
   background: url("/images/landing-gridbg.png");
