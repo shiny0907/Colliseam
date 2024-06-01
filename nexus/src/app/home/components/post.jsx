@@ -24,10 +24,8 @@ export default function Post({
   flairs,
   content,
   id,
+  isAd,
 }) {
-  let postID = id;
-  console.log("post id: ", postID);
-
   const supabase = createClient();
 
   let [upvotes, setUpvotes] = useState(numUpvotes);
@@ -57,7 +55,7 @@ export default function Post({
   return (
     <div className="flex flex-col w-full bg-white border-b border-gray-200 ">
       <div className="flex items-center justify-between p-4">
-        <div className="flex items-center">
+        <div className="flex items-center w-full">
           <img
             src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityIcon}`}
             alt="Community Icon"
@@ -74,6 +72,7 @@ export default function Post({
               </li>
             ))}
           </ul>
+          {isAd && <span className="text-xs font-medium text-gray-700 bg-gray-100 rounded-full px-2 py-1">Ad</span>}
         </div>
       </div>
       <div className="p-4">
