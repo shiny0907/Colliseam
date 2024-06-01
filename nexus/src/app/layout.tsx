@@ -21,11 +21,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body className={`${inter.className} `}>
-        <main className={`${styles.scroll} min-h-screen bg-[#E2E7EB]`}>
+        <main className={`min-h-screen bg-[#EAEBED]`}>
           <DNavbar />
           {children}
           <Footer />
-
           <Analytics />
           <SpeedInsights />
         </main>

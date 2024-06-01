@@ -23,6 +23,7 @@ export default function Feed() {
     images2,
     flairs,
     content,
+    id,
   } = {
     datePosted: `${date.getDate()}/${date.getMonth()}/${date.getFullYear()}`,
     authorUsername: "test cat 1",
@@ -34,15 +35,16 @@ export default function Feed() {
     comments: [],
     numViews: 0,
     images: [
-      "https://cdn.discordapp.com/attachments/1238446257861693531/1245579199020793856/image.png?ex=66594386&is=6657f206&hm=13746f70b20d610f3dfd97f35dacab811e2663d77951eaac397e8c46cc5f9250&",
+      "https://cdn.vox-cdn.com/thumbor/VZNJM5S4Cw2i3JaycT9waVLCwqw=/715x248:1689x721/1200x800/filters:focal(972x299:1278x605)/cdn.vox-cdn.com/uploads/chorus_image/image/69305239/shrek4_disneyscreencaps.com_675.0.jpg",
     ],
     images2: [
-      "https://cdn.discordapp.com/attachments/1238446257861693531/1245549964688490516/image.png?ex=6659284c&is=6657d6cc&hm=5cc3fdc723a0a871e3c0d29c148000c8f5f091041daf120bf671249bc71de87e&",
-      "https://cdn.discordapp.com/attachments/1238446257861693531/1245423902524702760/image.png?ex=66595ba5&is=66580a25&hm=b7f9e1e49ea7e721cc9a263e31214f7e1bc9f8c84afd2d23c24d8154e3fd79bc&",
+      "https://cdn.vox-cdn.com/thumbor/BFFNzo51G3ZnFbHKzLxryqskR5Y=/0x0:599x500/1200x800/filters:focal(286x259:380x353)/cdn.vox-cdn.com/uploads/chorus_image/image/69634797/download__5_.0.jpg",
+      "https://a.pinatafarm.com/574x1002/8ba0745820/megamind-peeking.jpg",
     ],
     flairs: ["flair1", "flair2", "flair3"],
     content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam consectetur,
-    elit nec gravida ultricies, felis nisi aliquam nunc, nec ultricies nunc nunc nec nunc.`,
+      elit nec gravida ultricies, felis nisi aliquam nunc, nec ultricies nunc nunc nec nunc.`,
+    id: 0,
   };
 
   useEffect(() => {
@@ -86,6 +88,8 @@ export default function Feed() {
           images: postData.images,
           flairs: postData.flairs,
           content: postData.content,
+          id: postData.id,
+          isAd: postData.ad,
         };
       });
 
@@ -94,6 +98,17 @@ export default function Feed() {
     };
 
     fetchPosts();
+
+    const subscription = supabase
+      .channel("posts")
+      .on("*", async (payload) => {
+        await fetchPosts();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(subscription);
+    };
   }, []);
 
   return (
@@ -112,6 +127,7 @@ export default function Feed() {
         images={images}
         flairs={flairs}
         content={content}
+        id={id}
       />
       <Post
         datePosted={datePosted}
@@ -124,8 +140,9 @@ export default function Feed() {
         comments={comments}
         numViews={numViews}
         images={images2}
-        flairs={flairs}
+        flairs={[]}
         content={content}
+        isAd={true}
       />
     </div>
   );

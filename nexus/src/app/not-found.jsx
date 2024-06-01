@@ -4,7 +4,7 @@ import image404 from "../../public/images/error-404.webp";
 
 export default function Error() {
   return (
-    <div className={`font-bold h-screen w-full flex flex-col items-center justify-center`}>
+    <div className={`font-bold h-screen w-full flex flex-col items-center justify-center text-[#1e1e1e] space-y-4`}>
       <Image src={image404} width={350} height={"auto"} />
       <div className="text-center w-1/3 flex flex-col justify-center items-center">
         <h1 className="text-4xl font-bold text-[#1E1E1E] mt-8">Page Not Found</h1>

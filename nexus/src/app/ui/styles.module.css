@@ -1,23 +1,26 @@
 /* width */
 .scroll::-webkit-scrollbar {
-  width: 1px;
+  width: 8px;
 }
 
 /* Track */
 .scroll::-webkit-scrollbar-track {
-  background: #b9b9b9;
-  border-radius: 5px;
+  background: transparent;
 }
 
 /* Handle */
 .scroll::-webkit-scrollbar-thumb {
-  background: #808080;
-  border-radius: 5px;
+  background: lightgray;
 }
 
 /* Handle on hover */
 .scroll::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: lightgray;
+}
+
+/* Hide on unhover */
+.scroll:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
 }
 
 .rbg {
