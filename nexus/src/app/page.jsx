@@ -76,7 +76,7 @@ const dataObj3 = [
   {
     heading: "User safety and positivity",
     desc: `On our platform we value a safe and positive environment which enables growth and an enjoyable learning experience. As a result, we
-    are implementing parental controls policy for kids under the age of 14years old.`,
+    are implementing parental controls policy for kids under the age of 14 years old.`,
   },
   {
     heading: "Giving back",
@@ -197,7 +197,7 @@ export default function Home() {
         </section>
 
         <section className="h-svh">
-          <h1 className={"text-4xl text-center font-bold text-[#142b56] mb-10"}>Become a Developer or Recruiter</h1>
+          <h1 className={"text-4xl text-center font-bold text-[#142b56]"}>Become a Developer or Recruiter</h1>
           <div className="flex items-center justify-between gap-16 w-[80%] mx-auto">
             <div className="w-1/2">
               <Image src={Globe} className="w-full" height="auto" />
