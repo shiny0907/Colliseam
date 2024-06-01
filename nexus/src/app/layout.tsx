@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import DNavbar from "@/app/ui/navbar/daisy-navbar";
-import Head from "next/head";
+
 import styles from "@/app/ui/styles.module.css";
+import DNavbar from "@/app/ui/components/Navbar";
 import Footer from "@/app/ui/components/Footer";
 
 import "./globals.css";
@@ -21,12 +21,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body className={`${inter.className} `}>
-        {/* <Preload/> */}
-        <main className={`${styles.scroll} min-h-screen bg-[#E2E7EB]`}>
+        <main className={`min-h-screen bg-[#EAEBED]`}>
           <DNavbar />
           {children}
           <Footer />
-
           <Analytics />
           <SpeedInsights />
         </main>

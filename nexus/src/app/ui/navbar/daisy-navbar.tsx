@@ -4,6 +4,7 @@ import { inter } from "@/app/ui/fonts";
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png";
+import { IoIosMenu } from "react-icons/io";
 
 export default async function Navbar() {
   const supabase = createClient();
@@ -15,17 +16,17 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-[#f7f7f7] px-4 z-20 navbar flex space-x-6 sticky top-0 justify-between font-bold h-16">
-      {/* <div className={`${inter.className} bg-[#E2E7EB] px-4 z-20 navbar flex space-x-5 sticky top-0 justify-between`}> */}
-      <div className="flex-0 items-center">
+    <div className="bg-[#ffffff] px-4 z-[9999] navbar flex fixed top-0 justify-between font-bold h-16 border-b-[#1e1e1e] border-t-0 border-opacity-10 border-[1px] border-x-0">
+      <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />
+      <div className="flex-0 items-center justify-center md:justify-start">
         <Link
-          className="flex w-1/2 h-14 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold items-center"
+          className="flex w-1/2 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold items-center ml-2"
           href={data?.user ? "/home" : "/"}
         >
           <Image src={NexusLogoWebp} width={275} height={250} alt="" />
         </Link>
       </div>
-      <div className="flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end">
+      <div className="hidden md:flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end mr-6">
         <div className="dropdown ">
           <div tabIndex={0} role="button" className="text-sm m-1">
             Learn
@@ -41,7 +42,6 @@ export default async function Navbar() {
               <Link href="/learn/solo" className="flex flex-col -space-y-2 w-full">
                 <p className="w-full">Solo Learn</p>
                 <p className="w-full text-neutral-400">Self-paced doc-style courses.</p>
-                {/* <p className="text-neutral-400">Tools for Web Developers</p> */}
               </Link>
             </li>
           </ul>
@@ -77,7 +77,7 @@ export default async function Navbar() {
         </div>
 
         <div className="">
-          <Link className="text-sm" href="/jobs">
+          <Link className="text-sm m-1" href="/jobs">
             Jobs
           </Link>
         </div>
@@ -135,7 +135,7 @@ export default async function Navbar() {
 
       {!data?.user && (
         <div className="ml-auto">
-          <Link className=" bg-[#1736A6] text-[#f7f7f7] py-2.5 px-5 m-1 text-sm rounded-full" href="/accounts/signup">
+          <Link className="btn m-1" href="/accounts/signup">
             Get Started
           </Link>
         </div>

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { login } from "@/app/login/action";
 import Link from "next/link";
 import Image from "next/image";
-import { AlergiaWideBold } from "@/utils/fonts/font";
 import MedalTrophy from "../../../../public/images/accounts-medal.webp";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
 import { accountExists } from "@/utils/supabase/checks/functs";
@@ -62,7 +61,7 @@ export default function LoginPage() {
   return (
     <>
       <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
-        <div className={`${AlergiaWideBold.className} w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative`}>
+        <div className=" w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative">
           <h1 className="text-6xl font-bold mb-4">
             Login and Resume <br />
             Your Journey!
@@ -76,11 +75,11 @@ export default function LoginPage() {
             <Image src={NexusLogoWebp} width={100} height={"auto"} alt="" />
           </div>
           <form className="w-full px-28" onSubmit={handleSubmit}>
-            <div className={`${AlergiaWideBold.className} text-[#1E1E1E] mb-8`}>
+            <div className=" text-[#1E1E1E] mb-8">
               <h1 className="font-medium mb-2 text-5xl">Welcome Back</h1>
               <p>
                 Don’t have an account yet?{" "}
-                <Link href="/accounts/signup" className=" text-[#1736A6]">
+                <Link href="/accounts/signup" className=" text-primary">
                   Sign Up
                 </Link>
               </p>
@@ -110,7 +109,7 @@ export default function LoginPage() {
 
               <button
                 type="submit"
-                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6] py-2 px-4 hover:cursor-pointer"
+                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-primary py-2 px-4 hover:cursor-pointer"
               >
                 Login
               </button>

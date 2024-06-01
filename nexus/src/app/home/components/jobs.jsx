@@ -2,10 +2,9 @@ import JobsItem from "@/app/home/components/jobs-item";
 import Default from "../../../../public/images/default-jobs.jpg";
 
 export default function Jobs() {
-  // bg-[#F7F7F7]
   return (
     <div className={` flex w-full rounded-3xl`}>
-      <div className="  w-full h-full flex flex-col space-y-2 rounded-3xl p-4  bg-[#F7F7F7] bg-opacity-40 ">
+      <div className="  w-full h-full flex flex-col space-y-2 rounded-3xl p-4  bg-[#ffffff] ">
         <div className="flex items-center  border-b-2 border-b-[#1E1E1E] border-opacity-10">
           <h1 className={`text-xl font-bold `}>Jobs</h1>
           <button className="ml-auto text-sm font-medium text-sky-700">Learn More</button>
