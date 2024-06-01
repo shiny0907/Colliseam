@@ -16,17 +16,17 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-[#ffffff] px-4 z-[9999] navbar flex space-x-6 fixed top-0 justify-between font-bold h-16 border-b-[#1e1e1e] border-t-0 border-opacity-10 border-[1px] border-x-0">
+    <div className="bg-[#ffffff] px-4 z-[9999] navbar flex fixed top-0 justify-between font-bold h-16 border-b-[#1e1e1e] border-t-0 border-opacity-10 border-[1px] border-x-0">
       <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />
       <div className="flex-0 items-center justify-center md:justify-start">
         <Link
-          className="flex w-1/2 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold items-center"
+          className="flex w-1/2 bg-transparent hover:bg-transparent border-0 drop-shadow-none hover:border-0 text-xl font-bold items-center ml-2"
           href={data?.user ? "/home" : "/"}
         >
           <Image src={NexusLogoWebp} width={275} height={250} alt="" />
         </Link>
       </div>
-      <div className="hidden md:flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end">
+      <div className="hidden md:flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end mr-4">
         <div className="dropdown ">
           <div tabIndex={0} role="button" className="text-sm m-1">
             Learn

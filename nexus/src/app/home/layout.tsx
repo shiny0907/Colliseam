@@ -49,7 +49,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <>
       <VisibilityProvider>
-        <div className="h-auto md:flex md:flex-row bg-[#EAEBED] mt-[1px] relative top-[var(--header-height)]">
+        <div className="h-auto md:flex md:flex-row bg-[#EAEBED] relative top-[var(--header-height)]">
           <div className="hidden md:flex md:w-60">
             <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
           </div>

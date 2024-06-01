@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en">
       <body className={`${inter.className} `}>
         {/* <Preload/> */}
-        <main className={`${styles.scroll} min-h-screen bg-[#EAEBED]`}>
+        <main className={`min-h-screen bg-[#EAEBED]`}>
           <DNavbar />
           {children}
           <Footer />
