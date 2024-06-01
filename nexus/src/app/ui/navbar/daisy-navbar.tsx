@@ -26,7 +26,7 @@ export default async function Navbar() {
           <Image src={NexusLogoWebp} width={275} height={250} alt="" />
         </Link>
       </div>
-      <div className="hidden md:flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end mr-4">
+      <div className="hidden md:flex flex-1 ml-auto space-x-6 text-sm text-black font-bold justify-end mr-6">
         <div className="dropdown ">
           <div tabIndex={0} role="button" className="text-sm m-1">
             Learn

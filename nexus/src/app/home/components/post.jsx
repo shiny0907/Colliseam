@@ -59,11 +59,11 @@ export default function Post({
           <img
             src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityIcon}`}
             alt="Community Icon"
-            className="w-10 h-10 rounded-full"
+            className="w-9 h-9 rounded-full"
           />
-          <div className="flex flex-col ml-2">
-            <span className={`text-lg font-semibold text-black leading-none`}>{communityName}</span>
-            <span className="text-[12px] text-gray-400 leading-none">{datePosted}</span>
+          <div className="flex flex-col ml-2 space-y-1 ">
+            <span className={`text-lg font-bold text-[#1e1e1e] leading-none`}>{communityName}</span>
+            <span className="text-[12px] text-[#1e1e1e] font-semibold text-opacity-50 leading-none">{datePosted}</span>
           </div>
           <ul className="flex ml-4">
             {flairs.map((flair, index) => (
@@ -75,22 +75,22 @@ export default function Post({
           {isAd && <span className="text-xs font-medium text-gray-700 bg-gray-100 rounded-full px-2 py-1">Ad</span>}
         </div>
       </div>
-      <div className="p-4">
-        <h1 className="text-lg text-zinc-800 font-semibold">{title}</h1>
-        <p className="text-sm font-medium text-gray-600 mt-2">{content}</p>
+      <div className="px-4">
+        <h1 className="text-base text-[#1e1e1e] font-bold">{title}</h1>
+        <p className="text-sm font-medium text-[#1e1e1e]">{content}</p>
         {images.length > 0 &&
           (images.length == 1 || images.length > 4 ? (
-            <img src={images[0]} alt="Post Image" className="w-full h-64 object-cover mt-4 rounded-lg" />
+            <img src={images[0]} alt="Post Image" className="w-full h-75 object-cover mt-4 rounded-2xl" />
           ) : (
-            <div className="grid grid-cols-2 gap-4 mt-4">
+            <div className="grid grid-cols-2 gap-1 mt-4">
               {images.map((image, index) => (
-                <img key={index} src={image} alt="Post Image" className="w-full h-32 object-cover rounded-lg" />
+                <img key={index} src={image} alt="Post Image" className="w-full h-75 object-cover rounded-2xl" />
               ))}
             </div>
           ))}
       </div>
       <div className="flex items-center justify-between p-4 ">
-        <div className="flex items-center w-full text-black font-normal text-sm">
+        <div className="flex items-center w-full text-[#1e1e1e] font-medium text-sm">
           <span className="mr-1 leading-none flex items-center">
             <button onClick={() => setUpvotes(upvotes++)} className="mr-1 text-lg">
               {isUpvoted ? <BiSolidUpvote /> : <BiUpvote />}
