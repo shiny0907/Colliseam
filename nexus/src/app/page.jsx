@@ -185,7 +185,7 @@ export default function Home() {
               >
                 <Image src={item.imgName.src} width={200} height={200} className="-translate-y-2/3" />
                 <div className="flex flex-col -mt-12">
-                  <h1 className={"text-3xl text-[#142B56] font-bold -mt-2 mb-6"}>{item.heading}</h1>
+                  <h1 className={`text-3xl text-[#142B56] font-bold mb-6 ${item.heading === "Freelance" ? "-mt-2" : " -mt-8"}`}>{item.heading}</h1>
                   <p className={"text-base text-[#1e1e1e] font-semibold"}>{item.desc} </p>
                 </div>
                 <Link href={item.url} className="bg-[#1736a6] text-white rounded-full px-5 py-2.5 mt-8 font-semibold">
