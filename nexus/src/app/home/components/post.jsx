@@ -61,18 +61,20 @@ export default function Post({
             alt="Community Icon"
             className="w-9 h-9 rounded-full"
           />
-          <div className="flex flex-col ml-2 space-y-1 ">
-            <span className={`text-lg font-bold text-[#1e1e1e] leading-none`}>{communityName}</span>
+          <div className="flex flex-col ml-2 space-y-[1px]">
+            <div className="flex flex-row items-center">
+              <span className={`text-lg font-bold text-[#1e1e1e] leading-none`}>{communityName}</span>
+              <ul className="flex ml-2 self-start	">
+                {flairs.map((flair, index) => (
+                  <li key={index} className="text-xs font-medium text-[#1e1e1e] bg-[#EAEBED] rounded-xl px-3 py-1 mr-2">
+                    {flair}
+                  </li>
+                ))}
+              </ul>
+              {isAd && <span className="text-xs font-medium text-[#1e1e1e] bg-[#EAEBED] rounded-xl px-2 py-1 self-start	">Ad</span>}
+            </div>
             <span className="text-[12px] text-[#1e1e1e] font-semibold text-opacity-50 leading-none">{datePosted}</span>
           </div>
-          <ul className="flex ml-4">
-            {flairs.map((flair, index) => (
-              <li key={index} className="text-xs font-medium text-gray-700 bg-gray-100 rounded-full px-2 py-1 mr-2">
-                {flair}
-              </li>
-            ))}
-          </ul>
-          {isAd && <span className="text-xs font-medium text-gray-700 bg-gray-100 rounded-full px-2 py-1">Ad</span>}
         </div>
       </div>
       <div className="px-4">
