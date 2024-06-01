@@ -5,6 +5,14 @@
 :root {
   --header-height: 4rem;
   --screen-height: calc(100vh - var(--header-height));
+
+  /* Colors */
+  --primary: #1736a6;
+  --primaryLight: #c4d0e7;
+
+  --white: #fff;
+  --gray: #eaebed;
+  --black: #1e1e1e;
 }
 
 body {
@@ -27,17 +35,12 @@ body::-webkit-scrollbar-track {
 /* Handle */
 body::-webkit-scrollbar-thumb {
   background: darkgray;
- 
 }
 
 /* Handle on hover */
 body::-webkit-scrollbar-thumb:hover {
   background: grey;
 }
-
-/* main { */
-/* background: radial-gradient(circle at 50% 50%, rgba(140, 173, 255, 0.416) 0%, rgb(255, 255, 255) 40%); */
-/* } */
 
 /* Styles for mobile devices */
 @media screen and (max-width: 767px) {

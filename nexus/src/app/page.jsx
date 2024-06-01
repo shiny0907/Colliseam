@@ -106,9 +106,9 @@ export default function Home() {
       <main className="bg-[#EAEBED] gridbg font-bold">
         <section className="h-screen flex justify-evenly items-center">
           <article className="">
-            <h1 className={`text-6xl leading-[1.2] text-[#1E1E1E]`}>
+            <h1 className={`text-6xl leading-[1.2] text-black`}>
               A home for <br></br>
-              <span className="text-[#1736A6]">developers,</span> market<br></br> for <span className="text-[#1736A6]">recruiters</span>
+              <span className="text-primary">developers,</span> market<br></br> for <span className="text-primary">recruiters</span>
             </h1>
             <p className="text-[#142B56] text-[1.75rem] md:my-8 my-12">Learn. Create. Explore.</p>
             <div className="flex items-center gap-4">
@@ -117,7 +117,7 @@ export default function Home() {
                   key={link}
                   href={`/accounts/${link}`}
                   className={`${
-                    link === "login" ? "bg-[#C4D0E7] text-[#1e1e1e]" : "bg-[#1736A6] text-white"
+                    link === "login" ? "bg-primaryLight text-black" : "bg-primary text-white"
                   } w-24 text-center text-sm py-2.5 px-5 rounded-full mt-4`}
                 >
                   {link === "login" ? "Login" : "Sign Up"}
@@ -128,7 +128,7 @@ export default function Home() {
 
           <article className="flex gap-8 pt-64">
             <div className="flex flex-col gap-8">
-              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
+              <div className="flex items-center justify-center w-52 h-72 bg-primaryLight rounded-3xl">
                 <Image
                   src={TimeManagement}
                   width={225}
@@ -137,7 +137,7 @@ export default function Home() {
                   style={{ width: "auto", height: "auto", maxWidth: "none", maxHeight: "none" }}
                 />
               </div>
-              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
+              <div className="flex items-center justify-center w-52 h-72 bg-primaryLight rounded-3xl">
                 <Image
                   src={GiftsInABag}
                   width={225}
@@ -148,7 +148,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex flex-col gap-8 mt-24">
-              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
+              <div className="flex items-center justify-center w-52 h-72 bg-primaryLight rounded-3xl">
                 <Image
                   src={DataPrivacy}
                   width={225}
@@ -157,7 +157,7 @@ export default function Home() {
                   style={{ width: "auto", height: "auto", maxWidth: "none", maxHeight: "none" }}
                 />
               </div>
-              <div className="flex items-center justify-center w-52 h-72 bg-[#C4D0E7] rounded-3xl">
+              <div className="flex items-center justify-center w-52 h-72 bg-primaryLight rounded-3xl">
                 <Image
                   src={MedalAndTrophy}
                   width={225}
@@ -172,7 +172,7 @@ export default function Home() {
 
         {/* Video Section */}
         <section className="min-h-screen border-2 m-12 flex items-end">
-          <div className="bg-[#C4D0E7] h-[80vh] w-full rounded-xl flex items-center justify-center">Video</div>
+          <div className="bg-primaryLight h-[80vh] w-full rounded-xl flex items-center justify-center">Video</div>
         </section>
 
         <section className="h-screen flex flex-1 flex-col md:flex-row space-y-4 md:space-y-0 space-x-0 md:space-x-12 justify-center items-center px-6 md:px-12">
@@ -181,14 +181,14 @@ export default function Home() {
               <div
                 key={item.heading}
                 style={i === 1 ? { transform: "translateY(-15%)" } : {}}
-                className="bg-[#C4D0E7] rounded-3xl w-full md:w-1/4 flex flex-col px-8 py-10 justify-center items-center text-center"
+                className="bg-primaryLight rounded-3xl w-full md:w-1/4 flex flex-col px-8 py-10 justify-center items-center text-center"
               >
                 <Image src={item.imgName.src} width={200} height={200} className="-translate-y-2/3" />
                 <div className="flex flex-col -mt-12">
                   <h1 className={`text-3xl text-[#142B56] font-bold mb-6 ${item.heading === "Freelance" ? "-mt-2" : " -mt-8"}`}>{item.heading}</h1>
-                  <p className={"text-base text-[#1e1e1e] font-semibold"}>{item.desc} </p>
+                  <p className={"text-base text-black font-semibold"}>{item.desc} </p>
                 </div>
-                <Link href={item.url} className="bg-[#1736a6] text-white rounded-full px-5 py-2.5 mt-8 font-semibold">
+                <Link href={item.url} className="bg-primary text-white rounded-full px-5 py-2.5 mt-8 font-semibold">
                   Learn More
                 </Link>
               </div>
@@ -205,9 +205,9 @@ export default function Home() {
             <div className="flex flex-col gap-8 w-1/2">
               {dataObj2.map(({ heading, desc }) => {
                 return (
-                  <div key={heading} className="bg-[#C4D0E7] rounded-full flex flex-col justify-center w-full p-6 px-16">
+                  <div key={heading} className="bg-primaryLight rounded-full flex flex-col justify-center w-full p-6 px-16">
                     <h1 className={"text-2xl text-[#142b56] font-bold"}>{heading}</h1>
-                    <p className={"text-[#1e1e1e] font-semibold text-sm mt-3"}>{desc}</p>
+                    <p className={"text-black font-semibold text-sm mt-3"}>{desc}</p>
                   </div>
                 );
               })}
@@ -218,19 +218,19 @@ export default function Home() {
         <section className="h-screen grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
           <div className="flex items-center space-x-20">
             <Image src={ChattingPhone} width={400} height={600} alt="Man programming." />
-            <div className="bg-[#C4D0E7] h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
-              <div className="bg-[#1736A6] w-12 h-12 rounded-full -mt-1 -ml-6 " />
-              <div className="bg-[#C4D0E7] w-12 h-12 rounded-full -mt-1 -ml-6 " />
-              <div className="bg-[#C4D0E7] w-12 h-12 rounded-full -mt-1 -ml-6 " />
-              <div className="bg-[#C4D0E7] w-12 h-12 rounded-full -mt -ml-6 " />
+            <div className="bg-primaryLight h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
+              <div className="bg-primary w-12 h-12 rounded-full -mt-1 -ml-6 " />
+              <div className="bg-primaryLight w-12 h-12 rounded-full -mt-1 -ml-6 " />
+              <div className="bg-primaryLight w-12 h-12 rounded-full -mt-1 -ml-6 " />
+              <div className="bg-primaryLight w-12 h-12 rounded-full -mt -ml-6 " />
             </div>
           </div>
 
-          <div className="flex flex-col space-y-6 w-full text-[#1e1e1e]">
+          <div className="flex flex-col space-y-6 w-full text-black">
             {dataObj3.map(({ heading, desc }) => {
               return (
                 <div key={heading} className="flex flex-col w-full">
-                  <h1 className={`font-bold text-xl ${heading === "Community" ? "text-[#1736A6]" : ""} mb-2`}>{heading}</h1>
+                  <h1 className={`font-bold text-xl ${heading === "Community" ? "text-primary" : ""} mb-2`}>{heading}</h1>
                   <p className="font-semibold text-sm">{desc}</p>
                 </div>
               );
@@ -246,16 +246,16 @@ export default function Home() {
             <div className="embla text-xl w-auto h-5/6 font-bold flex flex-col space-y-12 justify-center items-center">
               <div className="embla__viewport h-1/2 flex items-center justify-center" ref={emblaRef}>
                 <div className="embla__container h-full w-full">
-                  <div className="embla__slide bg-[#C4D0E7] rounded-3xl w-[8.2rem] h-full flex items-center justify-center">Slide 1</div>
-                  <div className="embla__slide bg-[#C4D0E7] rounded-3xl w-[8.2rem] h-full flex items-center justify-center">Slide 2</div>
-                  <div className="embla__slide bg-[#C4D0E7] rounded-3xl w-[8.2rem] h-full flex items-center justify-center">Slide 3</div>
+                  <div className="embla__slide bg-primaryLight rounded-3xl w-[8.2rem] h-full flex items-center justify-center">Slide 1</div>
+                  <div className="embla__slide bg-primaryLight rounded-3xl w-[8.2rem] h-full flex items-center justify-center">Slide 2</div>
+                  <div className="embla__slide bg-primaryLight rounded-3xl w-[8.2rem] h-full flex items-center justify-center">Slide 3</div>
                 </div>
               </div>
               <div className="flex space-x-12">
-                <button className="embla__prev text-sm px-4 py-2 text-[#1e1e1e] bg-[#C4D0E7] rounded-full" onClick={scrollPrev}>
+                <button className="embla__prev text-sm px-4 py-2 text-black bg-primaryLight rounded-full" onClick={scrollPrev}>
                   Prev
                 </button>
-                <button className="embla__next text-sm px-4 py-2 text-[#1e1e1e] bg-[#C4D0E7] rounded-full" onClick={scrollNext}>
+                <button className="embla__next text-sm px-4 py-2 text-black bg-primaryLight rounded-full" onClick={scrollNext}>
                   Next
                 </button>
               </div>
@@ -265,25 +265,25 @@ export default function Home() {
 
         <section className="h-svh grid grid-cols-3">
           <div className="w-full h-full flex flex-col space-y-20 space-x-20 justify-center items-center">
-            <div className="bg-[#C4D0E7] w-1/3 h-1/5 p-2 rounded-3xl" />
-            <div className="bg-[#C4D0E7] w-1/3 h-1/5 p-2 rounded-3xl" />
+            <div className="bg-primaryLight w-1/3 h-1/5 p-2 rounded-3xl" />
+            <div className="bg-primaryLight w-1/3 h-1/5 p-2 rounded-3xl" />
           </div>
 
           <div className="w-full h-full flex flex-col space-y-8 justify-center items-center">
-            <div className="bg-[#C4D0E7] w-3/4 h-1/3 p-2 rounded-3xl" />
+            <div className="bg-primaryLight w-3/4 h-1/3 p-2 rounded-3xl" />
             <h1 className={"text-[#12315B] text-4xl font-bold "}>Features</h1>
-            <p className="w-4/5 text-center text-[#1E1E1E] text-sm ">
+            <p className="w-4/5 text-center text-black text-sm ">
               Nexus offers a wide range of features to not only help you become a better developer, but to also network and find your place in the
               community.
             </p>
-            <Link href={`/accounts/login`} className={`bg-[#1736A6] text-white text-center text-sm py-2.5 px-5 rounded-full mt-4`}>
+            <Link href={`/accounts/login`} className={`bg-primary text-white text-center text-sm py-2.5 px-5 rounded-full mt-4`}>
               Get Started
             </Link>
           </div>
 
           <div className="w-full h-full flex flex-col space-y-20 -space-x-20 justify-center items-center">
-            <div className="bg-[#C4D0E7] w-1/3 h-1/5 p-2 rounded-3xl" />
-            <div className="bg-[#C4D0E7] w-1/3 h-1/5 p-2 rounded-3xl" />
+            <div className="bg-primaryLight w-1/3 h-1/5 p-2 rounded-3xl" />
+            <div className="bg-primaryLight w-1/3 h-1/5 p-2 rounded-3xl" />
           </div>
         </section>
       </main>
