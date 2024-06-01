@@ -110,7 +110,7 @@ export default function Home() {
               A home for <br></br>
               <span className="text-primary">developers,</span> market<br></br> for <span className="text-primary">recruiters</span>
             </h1>
-            <p className="text-[#142B56] text-[1.75rem] md:my-8 my-12">Learn. Create. Explore.</p>
+            <p className="text-primaryDark text-[1.75rem] md:my-8 my-12">Learn. Create. Explore.</p>
             <div className="flex items-center gap-4">
               {["signup", "login"].map((link) => (
                 <Link
@@ -171,7 +171,7 @@ export default function Home() {
         </section>
 
         {/* Video Section */}
-        <section className="min-h-screen border-2 m-12 flex items-end">
+        <section className="min-h-screen pt-32 m-12">
           <div className="bg-primaryLight h-[80vh] w-full rounded-xl flex items-center justify-center">Video</div>
         </section>
 
@@ -185,10 +185,10 @@ export default function Home() {
               >
                 <Image src={item.imgName.src} width={200} height={200} className="-translate-y-2/3" />
                 <div className="flex flex-col -mt-12">
-                  <h1 className={`text-3xl text-[#142B56] font-bold mb-6 ${item.heading === "Freelance" ? "-mt-2" : " -mt-8"}`}>{item.heading}</h1>
-                  <p className={"text-base text-black font-semibold"}>{item.desc} </p>
+                  <h1 className={`text-3xl text-primaryDark font-bold mb-6 ${item.heading === "Freelance" ? "-mt-2" : " -mt-8"}`}>{item.heading}</h1>
+                  <p className="text-base text-black font-semibold mb-8">{item.desc} </p>
                 </div>
-                <Link href={item.url} className="bg-primary text-white rounded-full px-5 py-2.5 mt-8 font-semibold">
+                <Link href={item.url} className="btn">
                   Learn More
                 </Link>
               </div>
@@ -197,7 +197,7 @@ export default function Home() {
         </section>
 
         <section className="h-svh">
-          <h1 className={"text-4xl text-center font-bold text-[#142b56]"}>Become a Developer or Recruiter</h1>
+          <h1 className={"text-4xl text-center font-bold text-primaryDark"}>Become a Developer or Recruiter</h1>
           <div className="flex items-center justify-between gap-16 w-[80%] mx-auto">
             <div className="w-1/2">
               <Image src={Globe} className="w-full" height="auto" />
@@ -206,7 +206,7 @@ export default function Home() {
               {dataObj2.map(({ heading, desc }) => {
                 return (
                   <div key={heading} className="bg-primaryLight rounded-full flex flex-col justify-center w-full p-6 px-16">
-                    <h1 className={"text-2xl text-[#142b56] font-bold"}>{heading}</h1>
+                    <h1 className={"text-2xl text-primaryDark font-bold"}>{heading}</h1>
                     <p className={"text-black font-semibold text-sm mt-3"}>{desc}</p>
                   </div>
                 );
@@ -240,7 +240,7 @@ export default function Home() {
 
         <section className="h-screen w-full flex flex-col items-center">
           <div className="mt-20">
-            <h1 className={"text-4xl font-bold text-[#142B56] mb-4"}>How it works</h1>
+            <h1 className={"text-4xl font-bold text-primaryDark mb-4"}>How it works</h1>
           </div>
           <div className={`flex items-center justify-center md:w-auto p-4 md:h-full w-full h-full rounded-3xl`}>
             <div className="embla text-xl w-auto h-5/6 font-bold flex flex-col space-y-12 justify-center items-center">
@@ -276,7 +276,7 @@ export default function Home() {
               Nexus offers a wide range of features to not only help you become a better developer, but to also network and find your place in the
               community.
             </p>
-            <Link href={`/accounts/login`} className={`bg-primary text-white text-center text-sm py-2.5 px-5 rounded-full mt-4`}>
+            <Link href={`/accounts/login`} className="btn">
               Get Started
             </Link>
           </div>

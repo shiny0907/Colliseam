@@ -8,11 +8,21 @@
 
   /* Colors */
   --primary: #1736a6;
+  --primaryDark: #142b56;
   --primaryLight: #c4d0e7;
 
   --white: #fff;
   --gray: #eaebed;
   --black: #1e1e1e;
+}
+
+/* Utility Classes */
+.btn {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: 9999px;
 }
 
 body {

@@ -52,7 +52,7 @@ export default function CreatePost() {
                 >
                   Save Draft
                 </button>
-                <button onClick={() => toggleVisibility(!isVisible)} className="bg-[#1736A6] text-white text-sm font-semibold rounded-full py-2 px-4">
+                <button onClick={() => toggleVisibility(!isVisible)} className="bg-primary text-white text-sm font-semibold rounded-full py-2 px-4">
                   Post
                 </button>
               </div>

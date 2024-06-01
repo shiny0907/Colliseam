@@ -10,9 +10,12 @@ const config: Config = {
   theme: {
     extend: {
       // use these like so: bg-primary, text-black, border-primary etc
+      // .btn class can be used now to add our button classes
+      // Check Global.css for the variable values
       colors: {
         primary: "var(--primary)",
         primaryLight: "var(--primaryLight)",
+        primaryDark: "var(--primaryDark)",
         white: "var(--white)",
         gray: "var(--gray)",
         black: "var(--black)",

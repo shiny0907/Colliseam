@@ -79,7 +79,7 @@ export default function LoginPage() {
               <h1 className="font-medium mb-2 text-5xl">Welcome Back</h1>
               <p>
                 Don’t have an account yet?{" "}
-                <Link href="/accounts/signup" className=" text-[#1736A6]">
+                <Link href="/accounts/signup" className=" text-primary">
                   Sign Up
                 </Link>
               </p>
@@ -109,7 +109,7 @@ export default function LoginPage() {
 
               <button
                 type="submit"
-                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6] py-2 px-4 hover:cursor-pointer"
+                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-primary py-2 px-4 hover:cursor-pointer"
               >
                 Login
               </button>
