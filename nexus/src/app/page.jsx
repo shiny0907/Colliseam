@@ -103,8 +103,8 @@ export default function Home() {
   return (
     <SmoothScroll>
       <Analytics />
-      <main className="bg-[#EAEBED] font-bold">
-        <section className="gridbg h-screen flex justify-evenly items-center">
+      <main className="bg-[#EAEBED] gridbg font-bold">
+        <section className="h-screen flex justify-evenly items-center">
           <article className="">
             <h1 className={`text-6xl leading-[1.2] text-[#1E1E1E]`}>
               A home for <br></br>
@@ -185,10 +185,10 @@ export default function Home() {
               >
                 <Image src={item.imgName.src} width={200} height={200} className="-translate-y-2/3" />
                 <div className="flex flex-col -mt-12">
-                  <h1 className={"text-2xl text-[#142B56] font-bold -mt-2 mb-4"}>{item.heading}</h1>
-                  <p className={"text-xs text-[#1e1e1e] font-semibold"}>{item.desc} </p>
+                  <h1 className={"text-2xl text-[#142B56] font-bold -mt-2 mb-6"}>{item.heading}</h1>
+                  <p className={"text-sm text-[#1e1e1e] font-semibold"}>{item.desc} </p>
                 </div>
-                <Link href={item.url} className="bg-[#1736a6] text-white rounded-full px-4 py-2 mt-4 font-semibold">
+                <Link href={item.url} className="bg-[#1736a6] text-white rounded-full px-4 py-2 mt-8 font-semibold">
                   Learn More
                 </Link>
               </div>
@@ -197,7 +197,7 @@ export default function Home() {
         </section>
 
         <section className="h-svh">
-          <h1 className={"text-4xl text-center font-bold text-[#142b56] mb-16"}>Become a Developer or Recruiter</h1>
+          <h1 className={"text-4xl text-center font-bold text-[#142b56] mb-10"}>Become a Developer or Recruiter</h1>
           <div className="flex items-center justify-between gap-16 w-[80%] mx-auto">
             <div className="w-1/2">
               <Image src={Globe} className="w-full" height="auto" />
@@ -238,7 +238,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-screen gridbg2 w-full flex flex-col items-center">
+        <section className="h-screen w-full flex flex-col items-center">
           <div className="mt-20">
             <h1 className={"text-4xl font-bold text-[#142B56] mb-4"}>How it works</h1>
           </div>
@@ -263,7 +263,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-svh gridbg2 grid grid-cols-3">
+        <section className="h-svh grid grid-cols-3">
           <div className="w-full h-full flex flex-col space-y-20 space-x-20 justify-center items-center">
             <div className="bg-[#C4D0E7] w-1/3 h-1/5 p-2 rounded-3xl" />
             <div className="bg-[#C4D0E7] w-1/3 h-1/5 p-2 rounded-3xl" />
