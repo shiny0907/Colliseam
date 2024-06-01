@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
-import { AlbulaPro } from "@/utils/fonts/font";
 import { TbCircleArrowUpRightFilled } from "react-icons/tb";
 
 import { FaDiscord, FaInstagram } from "react-icons/fa";
@@ -27,7 +26,7 @@ export default function Footer() {
 
   return (
     <div
-      className={`${AlbulaPro.className} ${visible === false ? "hidden" : "block"} 
+      className={` ${visible === false ? "hidden" : "block"} 
         border-t-gray-400 border-x-0 border-opacity-50 border-2
               h-[21rem] px-4 pr-12 w-full bg-[#E2E7EB] text-[#1E1E1E] grid grid-rows-3 overflow-hidden`}
     >
