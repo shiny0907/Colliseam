@@ -7,7 +7,7 @@ export default function LeftPnlCommunities() {
   return (
     <div
       className={` flex flex-col justify-center items-center py-4 space-y-4
-            border-t-[#1e1e1e] border-x-0 border-opacity-10 border-[1px] border-x-0 
+            border-t-[#1e1e1e] border-x-0 border-opacity-10 border-[1px] 
         `}
     >
       <div className="flex w-full items-center pl-2 pr-2">
