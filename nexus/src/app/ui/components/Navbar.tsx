@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { inter } from "@/app/ui/fonts";
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png";
@@ -81,9 +80,7 @@ export default async function Navbar() {
             Jobs
           </Link>
         </div>
-        {/* <div className="">
-                        <Link className="text-sm" href="/mission">Our Mission</Link>
-                    </div> */}
+
         <div className="dropdown">
           <div tabIndex={0} role="button" className="text-sm m-1">
             Tools

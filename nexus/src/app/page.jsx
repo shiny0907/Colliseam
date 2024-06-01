@@ -19,7 +19,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
-import SmoothScroll from "@/app/ui/webanimate/SmoothScroll";
+import SmoothScroll from "@/app/ui/components/SmoothScroll";
 import useEmblaCarousel from "embla-carousel-react";
 
 import { Analytics } from "@vercel/analytics/react";
