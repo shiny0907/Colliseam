@@ -39,7 +39,7 @@ const dataObj = [
   {
     heading: "Freelance",
     imgName: Freelance,
-    desc: `Think you’ve learned enough to start getting paid? Let’s go! Find a gig or job without having to go 3rd party.`,
+    desc: `Think you’ve learned enough to start getting paid? There are endless opportunities here! Find a gig or job without having to go third party.`,
     url: "https://www.nexdev.org/learn",
   },
   {
@@ -181,14 +181,14 @@ export default function Home() {
               <div
                 key={item.heading}
                 style={i === 1 ? { transform: "translateY(-15%)" } : {}}
-                className="bg-[#C4D0E7] rounded-3xl w-full md:w-1/4 flex flex-col p-8 justify-center items-center text-center"
+                className="bg-[#C4D0E7] rounded-3xl w-full md:w-1/4 flex flex-col px-8 py-10 justify-center items-center text-center"
               >
                 <Image src={item.imgName.src} width={200} height={200} className="-translate-y-2/3" />
                 <div className="flex flex-col -mt-12">
-                  <h1 className={"text-2xl text-[#142B56] font-bold -mt-2 mb-6"}>{item.heading}</h1>
-                  <p className={"text-sm text-[#1e1e1e] font-semibold"}>{item.desc} </p>
+                  <h1 className={"text-3xl text-[#142B56] font-bold -mt-2 mb-6"}>{item.heading}</h1>
+                  <p className={"text-base text-[#1e1e1e] font-semibold"}>{item.desc} </p>
                 </div>
-                <Link href={item.url} className="bg-[#1736a6] text-white rounded-full px-4 py-2 mt-8 font-semibold">
+                <Link href={item.url} className="bg-[#1736a6] text-white rounded-full px-5 py-2.5 mt-8 font-semibold">
                   Learn More
                 </Link>
               </div>
