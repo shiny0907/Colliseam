@@ -55,7 +55,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </div>
 
           <div className="flex flex-grow justify-center">
-            <div className="h-max px-[5%] md:px-6 overflow-x-hidden w-full max-w-[750px] md:w-4/5">{children}</div>
+            <div className="h-max px-[5%] md:px-4 overflow-x-hidden w-full max-w-[750px] md:w-4/5">{children}</div>
 
             <div className="right-0 hidden md:flex flex-shrink max-w-96 justify-center">
               <RightPanel />
