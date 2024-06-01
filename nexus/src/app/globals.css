@@ -21,19 +21,18 @@ body::-webkit-scrollbar {
 
 /* Track */
 body::-webkit-scrollbar-track {
-  background: #e2e7eb; /* Set scrollbar track background to transparent */
-  border-radius: 5px;
+  background: rgb(217, 217, 217); /* Set scrollbar track background to transparent */
 }
 
 /* Handle */
 body::-webkit-scrollbar-thumb {
-  background: #808080;
-  border-radius: 5px;
+  background: darkgray;
+ 
 }
 
 /* Handle on hover */
 body::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: grey;
 }
 
 /* main { */
