@@ -8,7 +8,7 @@ import styles from "@/app/ui/styles.module.css";
 export default function ProfileQuickLinks({ uid, url, username }) {
   return (
     <div
-      className={`sticky top-[var(--header-height)] text-[#1E1E1E] bg-[#F7F7F7] h-[var(--screen-height)] overflow-y-scroll w-full pb-2 p-4 flex flex-col justify-between ${styles.scroll}`}
+      className={`sticky top-[var(--header-height)] text-[#1E1E1E] bg-[#fff] h-[var(--screen-height)] overflow-y-scroll w-full pb-2 py-4 pl-4 pr-2 flex flex-col justify-between ${styles.scroll}`}
     >
       <LeftPnlSect1 />
       <LeftPnlCommunities />
