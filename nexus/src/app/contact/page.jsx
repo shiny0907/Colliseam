@@ -1,8 +1,5 @@
 "use client";
 import { useState } from "react";
-import { AlergiaWideBold } from "@/utils/fonts/font";
-import { AlbulaRegular } from "@/utils/fonts/font";
-import { AlbulaPro } from "@/utils/fonts/font";
 
 export default function ContactPage() {
   async function handleOnSubmit(e) {
