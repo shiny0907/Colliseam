@@ -84,7 +84,7 @@ export default function Post({
           (images.length == 1 || images.length > 4 ? (
             <img src={images[0]} alt="Post Image" className="w-full h-760 object-cover mt-4 rounded-2xl" />
           ) : (
-            <div className="grid grid-cols-2 gap-1 mt-4">
+            <div className="grid grid-cols-2 gap-[0.1rem] mt-4">
               {images.map((image, index) => (
                 <img key={index} src={image} alt="Post Image" className="w-full h-60 object-cover rounded-2xl" />
               ))}
