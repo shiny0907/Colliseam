@@ -16,7 +16,7 @@ export default function LeftPnlSect1() {
       <div className="w-full text-lg font-medium self-start space-y-4">
         <div className="flex space-x-2 h-max items-center ml-2 ">
           <Image src={Home} width={27} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
-          <Link href="" className="font-bold text-[#1736A6]">
+          <Link href="" className="font-bold text-primary">
             Home
           </Link>
         </div>
@@ -37,7 +37,7 @@ export default function LeftPnlSect1() {
           <Link href="">Notifications</Link>
         </div>
         <div className="w-full flex text-base pb-5">
-          <button onClick={() => toggleVisibility(!isVisible)} className="bg-[#1736A6] w-full text-white rounded-full p-2">
+          <button onClick={() => toggleVisibility(!isVisible)} className="bg-primary w-full text-white rounded-full p-2">
             Create Post
           </button>
         </div>

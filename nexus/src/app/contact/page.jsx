@@ -59,7 +59,7 @@ export default function ContactPage() {
             ></textarea>
             <button
               type="submit"
-              className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-[#1736A6]  py-2 px-4 hover:cursor-pointer"
+              className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-primary  py-2 px-4 hover:cursor-pointer"
             >
               Submit
             </button>
