@@ -14,6 +14,11 @@
   --white: #fff;
   --gray: #eaebed;
   --black: #1e1e1e;
+
+  --bodyBackground: #eaebed;
+  --componentBackground: #fff;
+  --textColor: #1e1e1e;
+  --borderColor: #e9e9e9;
 }
 
 /* Utility Classes */
