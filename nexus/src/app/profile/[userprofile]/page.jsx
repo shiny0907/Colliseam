@@ -4,7 +4,8 @@ import CoursesCard from "@/app/profile/components/Coursescard";
 import LevelCard from "@/app/profile/components/Levelcard"; // Import the correct module for LevelCard component
 import ProfileDNE from "./ProfileDNE";
 import CommunitiesIn from "@/app/profile/components/CommunitiesIn";
-import ProfileQuickLinks from "@/app/home/components/prflqlinks";
+import LeftPanel from "@/app/ui/components/leftpanel";
+import { VisibilityProvider } from "@/app/ui/statemanagement/VisibilityContext";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function ProfileDetails({ params }) {
@@ -58,9 +59,17 @@ export default async function ProfileDetails({ params }) {
 
   // Render profile details page
   return (
-    <section className="grid grid-cols-5">
-      <ProfileQuickLinks />
-      <div className="col-span-4"></div>
-    </section>
+    <VisibilityProvider>
+      <section className="flex relative top-[var(--header-height)]">
+        <LeftPanel uid={user?.id} username={userInfo.username} />
+        <div className="p-4 flex flex-col gap-4 w-full max-w-[1000px] mx-auto">
+          <section className="w-full rounded h-64 bg-red-400"></section>
+          <section className="flex gap-4">
+            <div className="w-1/3 bg-componentBackground rounded">d</div>
+            <div className="w-2/3 bg-componentBackground rounded">b</div>
+          </section>
+        </div>
+      </section>
+    </VisibilityProvider>
   );
 }

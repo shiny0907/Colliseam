@@ -24,7 +24,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <main className={`min-h-screen bg-[#EAEBED]`}>
           <DNavbar />
           {children}
-          <Footer />
           <Analytics />
           <SpeedInsights />
         </main>
