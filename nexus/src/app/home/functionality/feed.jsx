@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 export default function Feed() {
   const supabase = createClient();
   const [posts, setPosts] = useState([]);
+  const [newPostsCount, setNewPostsCount] = useState(0);
 
   // For dummy posts
   const date = new Date();
@@ -21,6 +22,7 @@ export default function Feed() {
     numViews,
     images,
     images2,
+    images3,
     flairs,
     content,
     id,
@@ -34,12 +36,17 @@ export default function Feed() {
     numDownvotes: 5,
     comments: [],
     numViews: 0,
-    images: [
-      "https://cdn.vox-cdn.com/thumbor/VZNJM5S4Cw2i3JaycT9waVLCwqw=/715x248:1689x721/1200x800/filters:focal(972x299:1278x605)/cdn.vox-cdn.com/uploads/chorus_image/image/69305239/shrek4_disneyscreencaps.com_675.0.jpg",
-    ],
+    images: ["https://markpacks.net/static/images/headerBackgroundNight.png"],
     images2: [
-      "https://cdn.vox-cdn.com/thumbor/BFFNzo51G3ZnFbHKzLxryqskR5Y=/0x0:599x500/1200x800/filters:focal(286x259:380x353)/cdn.vox-cdn.com/uploads/chorus_image/image/69634797/download__5_.0.jpg",
       "https://a.pinatafarm.com/574x1002/8ba0745820/megamind-peeking.jpg",
+      "https://cdn.vox-cdn.com/thumbor/BFFNzo51G3ZnFbHKzLxryqskR5Y=/0x0:599x500/1200x800/filters:focal(286x259:380x353)/cdn.vox-cdn.com/uploads/chorus_image/image/69634797/download__5_.0.jpg",
+      "https://markpacks.net/static/images/headerBackgroundNight.png",
+    ],
+    images3: [
+      "https://a.pinatafarm.com/574x1002/8ba0745820/megamind-peeking.jpg",
+      "https://cdn.vox-cdn.com/thumbor/BFFNzo51G3ZnFbHKzLxryqskR5Y=/0x0:599x500/1200x800/filters:focal(286x259:380x353)/cdn.vox-cdn.com/uploads/chorus_image/image/69634797/download__5_.0.jpg",
+      "https://markpacks.net/static/images/headerBackgroundNight.png",
+      "https://markpacks.net/static/images/BP1.png",
     ],
     flairs: ["flair1", "flair2", "flair3"],
     content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam consectetur,
@@ -101,7 +108,8 @@ export default function Feed() {
 
     const subscription = supabase
       .channel("posts")
-      .on("*", async (payload) => {
+      .on("INSERT", async (payload) => {
+        setNewPostsCount((count) => count + 1);
         await fetchPosts();
       })
       .subscribe();
@@ -113,6 +121,23 @@ export default function Feed() {
 
   return (
     <div className={`w-full bg-red-400 overflow-x-hidden flex flex-col`}>
+      {newPostsCount > 0 && (
+        <button
+          className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#E9E9E9] font-medium"
+          onClick={() => setNewPostsCount(0)}
+        >
+          <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
+            <path
+              d="M20.2777 6.01736C18.5402 3.01798 15.2928 1 11.5735 1C7.35641 1 3.74608 3.59419 2.25542 7.2717M17.2258 7.2717H22.25V2.25434M2.97234 16.0521C4.70977 19.0515 7.95716 21.0694 11.6765 21.0694C15.8936 21.0694 19.5039 18.4753 20.9946 14.7977M6.02424 14.7977H1V19.8151"
+              stroke="#1736A6"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          View {newPostsCount} New Posts
+        </button>
+      )}
       {posts.length > 0 ? posts.map((post, index) => <Post key={index} {...post} />) : <p>No posts to display</p>}
       <Post
         datePosted={datePosted}
@@ -143,6 +168,20 @@ export default function Feed() {
         flairs={[]}
         content={content}
         isAd={true}
+      />
+      <Post
+        datePosted={datePosted}
+        authorUsername={authorUsername}
+        title={title}
+        communityName={communityName}
+        communityIcon={communityIcon}
+        numUpvotes={numUpvotes}
+        numDownvotes={numDownvotes}
+        comments={comments}
+        numViews={numViews}
+        images={images3}
+        flairs={[]}
+        content={content}
       />
     </div>
   );

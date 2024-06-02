@@ -20,6 +20,11 @@ const config: Config = {
         white: "var(--white)",
         gray: "var(--gray)",
         black: "var(--black)",
+
+        bodyBackground: "var(--bodyBackground)",
+        componentBackground: "var(--componentBackground)",
+        textColor: "var(--textColor)",
+        borderColor: "var(--borderColor)",
       },
 
       dropShadow: {
