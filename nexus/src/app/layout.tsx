@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import styles from "@/app/ui/styles.module.css";
 import DNavbar from "@/app/ui/components/Navbar";
+import Navbar from "@/app/ui/navbar/navbar"
 import Footer from "@/app/ui/components/Footer";
 
 import "./globals.css";
