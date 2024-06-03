@@ -26,7 +26,7 @@ export default function BioCard({
           <p className="text-sm font-semibold">{nexPoints}</p>
         </div>
         <div className="flex justify-between">
-          <p className="text-sm font-semibold">Views</p>
+          <p className="text-sm font-semibold">Profile Views</p>
           <p className="text-sm font-semibold">{views}</p>
         </div>
         <div className="flex justify-between">
@@ -44,7 +44,7 @@ export default function BioCard({
       </div>
       <div>
         <h2 className="font-semibold">Biography</h2>
-        <p className="text-sm font-normal">{bio}</p>
+        <p className="text-xs font-normal">{bio}</p>
       </div>
       <div>
         <p className="font-semibold">Skills</p>
@@ -56,24 +56,26 @@ export default function BioCard({
           ))}
         </div>
       </div>
-      <div>
-        <p className="font-semibold">Hire {name}</p>
-        <div className="flex justify-between rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
-          <div className="flex flex-col">
-            <p className="font-semibold">Open for {availability}</p>
-            <p className="font-semibold text-stone-400">{hours}h/week</p>
+      {hours > 0 && (
+        <div>
+          <p className="font-semibold">Hire {name}</p>
+          <div className="flex justify-between rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
+            <div className="flex flex-col">
+              <p className="font-semibold">Open for {availability}</p>
+              <p className="font-semibold text-stone-400">{hours}h/week</p>
+            </div>
+            <a href="#" className="bg-gray p-2 rounded-lg font-semibold">
+              View Work Profile
+            </a>
           </div>
-          <a href="#" className="bg-gray p-2 rounded-lg font-semibold">
-            View Work Profile
-          </a>
         </div>
-      </div>
+      )}
       <div>
         <p className="font-semibold">Top Communities</p>
         <div className="flex flex-col gap-2">
           {topCommunities.map((community, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <img src={community.icon} alt={community.name} className="w-8 h-8 rounded-full" />
+            <div key={index} className="flex items-center gap-2 rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
+              <img src={community.icon} alt={community.name} className="w-6 rounded-full" />
               <p className="font-semibold">{community.name}</p>
             </div>
           ))}
@@ -83,8 +85,18 @@ export default function BioCard({
         <p className="font-semibold">Connections</p>
         <div className="flex flex-col gap-2">
           {connections.map((connection, index) => (
-            <a key={index} href={connection.url} className="flex items-center gap-2" target="_blank" rel="noopener noreferrer">
-              <img src={connection.icon} alt={connection.name} className="w-8 h-8 rounded-full" />
+            <a
+              key={index}
+              href={connection.url}
+              className="flex items-center gap-2 rounded-2xl border-borderColor border w-full px-4 py-2 text-xs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src={`https://s2.googleusercontent.com/s2/favicons?domain_url=${connection.url}`}
+                alt={connection.name}
+                className="w-6 rounded-full"
+              />
               <p className="font-semibold">{connection.name}</p>
             </a>
           ))}

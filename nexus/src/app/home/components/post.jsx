@@ -73,7 +73,7 @@ export default function Post({
               </ul>
               {isAd && <span className="text-xs font-medium text-textColor bg-gray rounded-xl px-2 py-1 self-start	">Ad</span>}
             </div>
-            <span className="text-[12px] text-textColor font-semibold text-opacity-50 leading-none">{datePosted}</span>
+            <span className="text-[12px] text-stone-500 font-semibold leading-none">{datePosted}</span>
           </div>
         </div>
       </div>

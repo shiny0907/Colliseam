@@ -20,6 +20,12 @@ export default async function ProfileDetails({ params }) {
     website: "",
     avatarUrl: "",
     bannerUrl: "",
+    connections: [],
+    top3Communities: [],
+    postIDs: [],
+    skills: [],
+    availability: "",
+    hours: 0,
     // optimizedUrl: ''
   };
 
@@ -36,12 +42,14 @@ export default async function ProfileDetails({ params }) {
 
     const { data, error, status } = await supabase
       .from("profiles")
-      .select(`full_name, website, avatar_url, banner_url, aboutme`)
+      .select(`full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability`)
       .eq("username", params.userprofile)
       .single();
 
-    if (error) profileExists = false;
-
+    if (error) {
+      console.log("Error fetching user data: ", error.message);
+      profileExists = false;
+    }
     if (error && status !== 406) {
       throw error;
     }
@@ -53,6 +61,33 @@ export default async function ProfileDetails({ params }) {
       userInfo.website = data.website;
       userInfo.avatarUrl = data.avatar_url;
       userInfo.bannerUrl = data.banner_url;
+      userInfo.connections = data.connections;
+      userInfo.postIDs = data.list_posts;
+      userInfo.skills = data.skills;
+
+      if (data.availability) {
+        userInfo.availability = data.availability.role;
+        userInfo.hours = data.availability.hours;
+      }
+
+      if (data.comm_in) {
+        data.comm_in.sort((a, b) => b.posts - a.posts);
+        const top3CommunityIDs = data.comm_in.slice(0, 3);
+        for (let i = 0; i < top3CommunityIDs.length; i++) {
+          const { data: communityData, error: communityError } = await supabase
+            .from("communities")
+            .select("name, icon_image")
+            .eq("id", top3CommunityIDs[i].id)
+            .single();
+          if (communityError) console.log("Error fetching community info: ", communityError.message);
+
+          userInfo.top3Communities.push({
+            name: communityData.name,
+            icon: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityData.icon_image}`,
+          });
+        }
+      }
+
       // userInfo.optimizedUrl = supabaseLoader({ src: "bucket/" + data.avatar_url, width: 100, quality: 75 })
       console.log("User data loaded successfully!");
       for (let key in userInfo) {
@@ -66,10 +101,10 @@ export default async function ProfileDetails({ params }) {
   // Render profile details page
   return (
     <VisibilityProvider>
-      <section className="flex relative top-[var(--header-height)]">
+      <section className="flex mt-[var(--header-height)]">
         <LeftPanel uid={user?.id} username={userInfo.username} />
         {profileExists ? (
-          <div className="py-4 px-4 md:px-24 flex flex-col gap-4 w-full mx-auto">
+          <div className="py-4 px-4 md:px-8 flex flex-col gap-4 w-full mx-auto max-w-[1000px]">
             <BannerCard
               bannerUrl={userInfo.bannerUrl}
               username={userInfo.username}
@@ -87,13 +122,13 @@ export default async function ProfileDetails({ params }) {
                 reached="0"
                 answers="0"
                 questions="0"
-                skills={["Java", "CSS", "Web Design"]}
-                availability="Part Time"
-                hours={20}
-                topCommunities={[{ name: "Java", icon: "" }]}
-                connections={[{ name: "Discord", url: "https://discord.com" }]}
+                skills={userInfo.skills}
+                availability={userInfo.availability}
+                hours={userInfo.hours}
+                topCommunities={userInfo.top3Communities}
+                connections={userInfo.connections}
               />
-              <div className="w-2/3 bg-componentBackground rounded-2xl">b</div>
+              <div className="w-2/3 bg-componentBackground rounded-2xl"></div>
             </section>
           </div>
         ) : (
