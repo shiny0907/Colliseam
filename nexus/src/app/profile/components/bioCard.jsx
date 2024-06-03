@@ -77,6 +77,7 @@ export default function BioCard({
             <div key={index} className="flex items-center gap-2 rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
               <img src={community.icon} alt={community.name} className="w-6 rounded-full" />
               <p className="font-semibold">{community.name}</p>
+              <p className="font-semibold text-stone-400 ml-auto">{community.numPosts}</p>
             </div>
           ))}
         </div>

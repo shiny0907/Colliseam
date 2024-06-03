@@ -84,6 +84,7 @@ export default async function ProfileDetails({ params }) {
           userInfo.top3Communities.push({
             name: communityData.name,
             icon: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityData.icon_image}`,
+            numPosts: top3CommunityIDs[i].posts,
           });
         }
       }
