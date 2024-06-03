@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useVisibility } from "@/app/home/statemanagement/VisibilityContext";
+import { useVisibility } from "@/app/ui/statemanagement/VisibilityContext";
 import Home from "../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../public/icons/home-explore.svg";
 import Box from "../../../../../public/icons/home-workIcon.svg";
