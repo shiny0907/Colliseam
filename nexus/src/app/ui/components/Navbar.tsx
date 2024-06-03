@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
+
 import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png";
 import { IoIosMenu } from "react-icons/io";
 

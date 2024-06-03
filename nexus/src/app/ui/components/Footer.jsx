@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
-import { TbCircleArrowUpRightFilled } from "react-icons/tb";
 
+import { TbCircleArrowUpRightFilled } from "react-icons/tb";
 import { FaDiscord, FaInstagram } from "react-icons/fa";
 import { BsGlobe } from "react-icons/bs";
 import { IoMdMail } from "react-icons/io";

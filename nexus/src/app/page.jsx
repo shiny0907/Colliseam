@@ -104,7 +104,7 @@ export default function Home() {
   return (
     <SmoothScroll>
       <Analytics />
-      <main className="bg-[#EAEBED] gridbg font-bold">
+      <main className="bg-gray gridbg font-bold">
         <section className="h-screen flex justify-evenly items-center">
           <article className="">
             <h1 className={`text-6xl leading-[1.2] text-black`}>
@@ -221,22 +221,27 @@ export default function Home() {
             <Image src={ChattingPhone} width={400} height={600} alt="Man programming." />
           </div>
 
-          <div className="flex pl-12 w-[55%]">
-            <div className="bg-primaryLight h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
-              <div className="bg-primary w-12 h-12 rounded-full -mt-1 -ml-6 " />
-              <div className="bg-primaryLight w-12 h-12 rounded-full -mt-1 -ml-6 " />
-              <div className="bg-primaryLight w-12 h-12 rounded-full -mt-1 -ml-6 " />
-              <div className="bg-primaryLight w-12 h-12 rounded-full -mt -ml-6 " />
+          <div className="flex pt-16 w-[55%] pr-20">
+            <div className="mx-20 bg-primaryLight h-[26rem] p-1 w-2 rounded-full flex flex-col">
+              <div className="bg-primary w-12 h-12 rounded-full" />
+              <div className="bg-primaryLight w-12 h-12 rounded-full" />
+              <div className="bg-primaryLight w-12 h-12 rounded-full" />
+              <div className="bg-primaryLight w-12 h-12 rounded-full" />
             </div>
-            <div className="flex flex-col">
-              {dataObj3.map(({ heading, desc }) => {
-                return (
-                  <div key={heading} className="flex flex-col w-full">
-                    <h1 className={`font-bold text-xl ${heading === "Community" ? "text-primary" : ""} mb-2`}>{heading}</h1>
-                    <p className="font-semibold text-sm">{desc}</p>
-                  </div>
-                );
-              })}
+
+            <div>
+              <h1 className={"text-4xl font-bold text-primaryDark mb-4"}>Our Features</h1>
+
+              <div className="flex flex-col gap-8 mt-16 border-l-2">
+                {dataObj3.map(({ heading, desc }) => {
+                  return (
+                    <div key={heading} className="flex flex-col w-full">
+                      <h1 className={`font-bold text-2xl mb-2 ${heading === "Community" ? "text-primary" : "text-black opacity-75"}`}>{heading}</h1>
+                      <p className="font-semibold text-black text-sm">{desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>

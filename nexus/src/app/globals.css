@@ -110,10 +110,10 @@ body::-webkit-scrollbar-thumb:hover {
   background-size: cover;
   background-attachment: fixed;
 }
+
 .gridbg2 {
   background-attachment: unset !important;
 }
-
 
 /* Animation Styles */
 .shimmer {
