@@ -54,7 +54,7 @@ export default async function LoggedIn() {
   return (
     <div className="flex-none">
       <div className="dropdown dropdown-end">
-        <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar flex items-center ">
+        <div tabIndex={0} role="button" className=" flex items-center ">
           <div className="w-12 rounded-full">
             <AvatarPic
               uid={user?.id ?? null}
