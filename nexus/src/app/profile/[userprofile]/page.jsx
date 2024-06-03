@@ -35,9 +35,11 @@ export default async function ProfileDetails({ params }) {
 
     const { data, error, status } = await supabase
       .from("profiles")
-      .select(`full_name, username, website, avatar_url, banner_url, aboutme`)
-      .eq("id", user?.id)
+      .select(`full_name, website, avatar_url, banner_url, aboutme`)
+      .eq("username", params.userprofile)
       .single();
+
+    if (error) profileExists = false;
 
     if (error && status !== 406) {
       throw error;
@@ -45,7 +47,7 @@ export default async function ProfileDetails({ params }) {
 
     if (data) {
       userInfo.fullname = data.full_name;
-      userInfo.username = data.username;
+      userInfo.username = params.userprofile;
       userInfo.aboutme = data.aboutme;
       userInfo.website = data.website;
       userInfo.avatarUrl = data.avatar_url;
@@ -65,18 +67,24 @@ export default async function ProfileDetails({ params }) {
     <VisibilityProvider>
       <section className="flex relative top-[var(--header-height)]">
         <LeftPanel uid={user?.id} username={userInfo.username} />
-        <div className="py-4 px-4 md:px-24 flex flex-col gap-4 w-full mx-auto">
-          <BannerCard
-            bannerUrl={userInfo.bannerUrl}
-            username={userInfo.username}
-            fullname={userInfo.fullname}
-            avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
-          />
-          <section className="flex gap-4">
-            <div className="w-1/3 bg-componentBackground rounded-2xl">d</div>
-            <div className="w-2/3 bg-componentBackground rounded-2xl">b</div>
-          </section>
-        </div>
+        {profileExists ? (
+          <div className="py-4 px-4 md:px-24 flex flex-col gap-4 w-full mx-auto">
+            <BannerCard
+              bannerUrl={userInfo.bannerUrl}
+              username={userInfo.username}
+              fullname={userInfo.fullname}
+              avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
+            />
+            <section className="flex gap-4">
+              <div className="w-1/3 bg-componentBackground rounded-2xl">d</div>
+              <div className="w-2/3 bg-componentBackground rounded-2xl">b</div>
+            </section>
+          </div>
+        ) : (
+          <div className="flex w-full h-full justify-center items-center">
+            <ProfileDNE />
+          </div>
+        )}
       </section>
     </VisibilityProvider>
   );
