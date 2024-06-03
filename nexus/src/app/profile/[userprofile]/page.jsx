@@ -6,6 +6,7 @@ import ProfileDNE from "./ProfileDNE";
 import CommunitiesIn from "@/app/profile/components/CommunitiesIn";
 import LeftPanel from "@/app/ui/components/leftpanel";
 import BannerCard from "@/app/profile/components/bannerCard";
+import BioCard from "@/app/profile/components/bioCard";
 import { VisibilityProvider } from "@/app/ui/statemanagement/VisibilityContext";
 import { createClient } from "@/utils/supabase/server";
 
@@ -76,7 +77,22 @@ export default async function ProfileDetails({ params }) {
               avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
             />
             <section className="flex gap-4">
-              <div className="w-1/3 bg-componentBackground rounded-2xl">d</div>
+              <BioCard
+                name={userInfo.fullname}
+                title={userInfo.aboutme.title}
+                subtitle={userInfo.aboutme.subtitle}
+                bio={userInfo.aboutme.bio}
+                nexPoints="0"
+                views="0"
+                reached="0"
+                answers="0"
+                questions="0"
+                skills={["Java", "CSS", "Web Design"]}
+                availability="Part Time"
+                hours={20}
+                topCommunities={[{ name: "Java", icon: "" }]}
+                connections={[{ name: "Discord", url: "https://discord.com" }]}
+              />
               <div className="w-2/3 bg-componentBackground rounded-2xl">b</div>
             </section>
           </div>

@@ -1,0 +1,95 @@
+export default function BioCard({
+  name,
+  title,
+  subtitle,
+  bio,
+  nexPoints,
+  views,
+  reached,
+  answers,
+  questions,
+  skills,
+  availability,
+  hours,
+  topCommunities,
+  connections,
+}) {
+  return (
+    <div className="w-1/3 bg-componentBackground rounded-2xl flex flex-col gap-4 p-4 text-textColor">
+      <div className="flex flex-col">
+        <h1 className="text-2xl font-bold">{title}</h1>
+        <p className="text-sm font-semibold text-stone-400">{subtitle}</p>
+      </div>
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-between">
+          <p className="text-sm font-semibold">NexPoints</p>
+          <p className="text-sm font-semibold">{nexPoints}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-sm font-semibold">Views</p>
+          <p className="text-sm font-semibold">{views}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-sm font-semibold">Reached</p>
+          <p className="text-sm font-semibold">{reached}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-sm font-semibold">Answers</p>
+          <p className="text-sm font-semibold">{answers}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-sm font-semibold">Questions</p>
+          <p className="text-sm font-semibold">{questions}</p>
+        </div>
+      </div>
+      <div>
+        <h2 className="font-semibold">Biography</h2>
+        <p className="text-sm font-normal">{bio}</p>
+      </div>
+      <div>
+        <p className="font-semibold">Skills</p>
+        <div className="flex flex-wrap gap-2">
+          {skills.map((skill, index) => (
+            <div key={index} className="bg-gray p-2 rounded-lg text-xs font-semibold">
+              {skill}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="font-semibold">Hire {name}</p>
+        <div className="flex justify-between rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
+          <div className="flex flex-col">
+            <p className="font-semibold">Open for {availability}</p>
+            <p className="font-semibold text-stone-400">{hours}h/week</p>
+          </div>
+          <a href="#" className="bg-gray p-2 rounded-lg font-semibold">
+            View Work Profile
+          </a>
+        </div>
+      </div>
+      <div>
+        <p className="font-semibold">Top Communities</p>
+        <div className="flex flex-col gap-2">
+          {topCommunities.map((community, index) => (
+            <div key={index} className="flex items-center gap-2">
+              <img src={community.icon} alt={community.name} className="w-8 h-8 rounded-full" />
+              <p className="font-semibold">{community.name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="font-semibold">Connections</p>
+        <div className="flex flex-col gap-2">
+          {connections.map((connection, index) => (
+            <a key={index} href={connection.url} className="flex items-center gap-2" target="_blank" rel="noopener noreferrer">
+              <img src={connection.icon} alt={connection.name} className="w-8 h-8 rounded-full" />
+              <p className="font-semibold">{connection.name}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
