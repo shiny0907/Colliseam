@@ -5,6 +5,7 @@ import LevelCard from "@/app/profile/components/Levelcard"; // Import the correc
 import ProfileDNE from "./ProfileDNE";
 import CommunitiesIn from "@/app/profile/components/CommunitiesIn";
 import LeftPanel from "@/app/ui/components/leftpanel";
+import BannerCard from "@/app/profile/components/bannerCard";
 import { VisibilityProvider } from "@/app/ui/statemanagement/VisibilityContext";
 import { createClient } from "@/utils/supabase/server";
 
@@ -17,6 +18,7 @@ export default async function ProfileDetails({ params }) {
     aboutme: "",
     website: "",
     avatarUrl: "",
+    bannerUrl: "",
     // optimizedUrl: ''
   };
 
@@ -47,6 +49,7 @@ export default async function ProfileDetails({ params }) {
       userInfo.aboutme = data.aboutme;
       userInfo.website = data.website;
       userInfo.avatarUrl = data.avatar_url;
+      userInfo.bannerUrl = data.banner_url;
       // userInfo.optimizedUrl = supabaseLoader({ src: "bucket/" + data.avatar_url, width: 100, quality: 75 })
       console.log("User data loaded successfully!");
       for (let key in userInfo) {
@@ -62,11 +65,16 @@ export default async function ProfileDetails({ params }) {
     <VisibilityProvider>
       <section className="flex relative top-[var(--header-height)]">
         <LeftPanel uid={user?.id} username={userInfo.username} />
-        <div className="p-4 flex flex-col gap-4 w-full max-w-[1000px] mx-auto">
-          <section className="w-full rounded h-64 bg-red-400"></section>
+        <div className="py-4 px-4 md:px-24 flex flex-col gap-4 w-full mx-auto">
+          <BannerCard
+            bannerUrl={userInfo.bannerUrl}
+            username={userInfo.username}
+            fullname={userInfo.fullname}
+            avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
+          />
           <section className="flex gap-4">
-            <div className="w-1/3 bg-componentBackground rounded">d</div>
-            <div className="w-2/3 bg-componentBackground rounded">b</div>
+            <div className="w-1/3 bg-componentBackground rounded-2xl">d</div>
+            <div className="w-2/3 bg-componentBackground rounded-2xl">b</div>
           </section>
         </div>
       </section>
