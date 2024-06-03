@@ -10,7 +10,7 @@ export default function TrendItem({ title, description, image, link, source, dat
           <h1 className={`text-lg font-semibold`}>{title}</h1>
           <p className={`font-medium text-xs`}>{description}</p>
         </div>
-        <div className="shimmer flex rounded-2xl w-1/4 h-[4rem] bg-[#D9D9D9] shrink-0 ">
+        <div className="shimmer flex rounded-xl w-[4.75rem] h-[3.5rem] bg-[#D9D9D9] shrink-0 ">
           <Image src={image} alt="" width={100} className="object-contain rounded-2xl border-none" />
         </div>
       </div>
