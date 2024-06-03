@@ -12,7 +12,7 @@ import GiftsInABag from "../.././public/images/landing-giftsinbag.webp";
 import MedalAndTrophy from "../.././public/images/landing-medal.webp";
 import TimeManagement from "../.././public/images/landing-timemngmnt_4x.webp";
 
-import { useRef, useEffect, useCallback } from "react";
+import { useEffect, useCallback } from "react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -215,26 +215,28 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-screen grid grid-cols-2 -gap-x-12 p-12 items-center justify-items-center overflow-y-hidden">
-          <div className="flex items-center space-x-20">
+        <section className="h-screen flex">
+          <div className="flex items-center justify-center w-[45%] h-full bg-primaryLight rounded-xl">
             <Image src={ChattingPhone} width={400} height={600} alt="Man programming." />
+          </div>
+
+          <div className="flex pl-12 w-[55%]">
             <div className="bg-primaryLight h-[26rem] p-1 w-2 rounded-full flex flex-col space-y-16  ">
               <div className="bg-primary w-12 h-12 rounded-full -mt-1 -ml-6 " />
               <div className="bg-primaryLight w-12 h-12 rounded-full -mt-1 -ml-6 " />
               <div className="bg-primaryLight w-12 h-12 rounded-full -mt-1 -ml-6 " />
               <div className="bg-primaryLight w-12 h-12 rounded-full -mt -ml-6 " />
             </div>
-          </div>
-
-          <div className="flex flex-col space-y-6 w-full text-black">
-            {dataObj3.map(({ heading, desc }) => {
-              return (
-                <div key={heading} className="flex flex-col w-full">
-                  <h1 className={`font-bold text-xl ${heading === "Community" ? "text-primary" : ""} mb-2`}>{heading}</h1>
-                  <p className="font-semibold text-sm">{desc}</p>
-                </div>
-              );
-            })}
+            <div className="flex flex-col">
+              {dataObj3.map(({ heading, desc }) => {
+                return (
+                  <div key={heading} className="flex flex-col w-full">
+                    <h1 className={`font-bold text-xl ${heading === "Community" ? "text-primary" : ""} mb-2`}>{heading}</h1>
+                    <p className="font-semibold text-sm">{desc}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
