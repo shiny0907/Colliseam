@@ -27,6 +27,7 @@
     "bcrypt": "^5.1.1",
     "daisyui": "^4.9.0",
     "embla-carousel-react": "^8.0.4",
+    "fast-average-color": "^9.4.0",
     "gsap": "^3.12.5",
     "next": "^14.2.3",
     "pg": "^8.11.3",

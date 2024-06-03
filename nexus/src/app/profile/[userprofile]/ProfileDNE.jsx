@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function ProfileDNE({ user }) {
   return (
-    <div className="flex flex-col justify-center items-center h-svh">
+    <div className="flex flex-col justify-center items-center h-[var(--screen-height)]">
       <h1 className="text-4xl font-bold">Your Profile does not exist.</h1>
       {user ? (
         <>

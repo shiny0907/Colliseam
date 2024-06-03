@@ -20,6 +20,7 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import SmoothScroll from "@/app/ui/components/SmoothScroll";
+import Footer from "./ui/components/Footer";
 import useEmblaCarousel from "embla-carousel-react";
 
 import { Analytics } from "@vercel/analytics/react";
@@ -289,6 +290,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <Footer />
     </SmoothScroll>
   );
 }

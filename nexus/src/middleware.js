@@ -54,7 +54,7 @@ export async function middleware(request) {
   } else if (!error && !data?.user && request.nextUrl.pathname.startsWith("home.nexdev.org")) {
     console.log("User is not logged in and trying to go to home.nexdev.org. Redirecting to login page.");
     return NextResponse.redirect("/accounts/login");
-  }
+  } 
 
   if (data?.user && request.nextUrl.pathname.startsWith("/accounts/login")) {
     console.log("User is logged in and trying to go to /accounts/login. Redirecting to /home.");

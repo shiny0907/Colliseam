@@ -1,9 +1,9 @@
 import { Metadata } from "next";
-import ProfileQuickLinks from "@/app/home/components/prflqlinks";
+import LeftPanel from "@/app/ui/components/leftpanel";
 import { createClient } from "@/utils/supabase/server";
 
 import RightPanel from "@/app/home/components/rightpanel";
-import { VisibilityProvider } from "@/app/home/statemanagement/VisibilityContext";
+import { VisibilityProvider } from "@/app/ui/statemanagement/VisibilityContext";
 
 export const metadata: Metadata = {
   title: "Nexus | Home",
@@ -50,9 +50,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <>
       <VisibilityProvider>
         <div className="h-auto md:flex md:flex-row bg-[#EAEBED] relative top-[var(--header-height)]">
-          <div className="hidden md:flex md:w-60 flex-shrink-0">
-            <ProfileQuickLinks uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
-          </div>
+          <LeftPanel uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
 
           <div className="flex flex-grow justify-center">
             <div className="h-max px-[5%] md:px-4 overflow-x-hidden w-full max-w-[750px] md:w-4/5">{children}</div>
