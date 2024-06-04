@@ -60,7 +60,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
+      <div className="bg-[#12315B] z-[99999px] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
         <div className=" w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative">
           <h1 className="text-6xl font-bold mb-4">
             Login and Resume <br />

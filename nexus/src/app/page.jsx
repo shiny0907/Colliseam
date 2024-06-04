@@ -12,7 +12,7 @@ import GiftsInABag from "../.././public/images/landing-giftsinbag.webp";
 import MedalAndTrophy from "../.././public/images/landing-medal.webp";
 import TimeManagement from "../.././public/images/landing-timemngmnt_4x.webp";
 
-import { useRef, useEffect, useCallback } from "react";
+import { useEffect, useCallback } from "react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
