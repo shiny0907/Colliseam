@@ -1,7 +1,7 @@
 "use client";
 import { useVisibility } from "@/app/ui/statemanagement/VisibilityContext";
 export default function CreatePost() {
-  const { isVisible, toggleVisibility } = useVisibility();
+  const { toggleVisibility } = useVisibility();
 
   return (
     <div className="fixed w-lvw h-lvh flex items-center justify-center bg-[#00000050] z-50 top-0 left-0">
@@ -28,7 +28,7 @@ export default function CreatePost() {
             <div className="flex w-full ">
               <div className="flex space-x-2 mr-auto ">
                 <button
-                  onClick={() => toggleVisibility(!isVisible)}
+                  onClick={() => toggleVisibility("")}
                   className="text-[#1E1E1E] text-sm font-semibold rounded-full py-2 px-4
                                 border border-[#1E1E1E] border-opacity-50
                             "
@@ -44,7 +44,7 @@ export default function CreatePost() {
                 >
                   Save Draft
                 </button>
-                <button onClick={() => toggleVisibility(!isVisible)} className="bg-primary text-white text-sm font-semibold rounded-full py-2 px-4">
+                <button onClick={() => toggleVisibility("")} className="bg-primary text-white text-sm font-semibold rounded-full py-2 px-4">
                   Post
                 </button>
               </div>

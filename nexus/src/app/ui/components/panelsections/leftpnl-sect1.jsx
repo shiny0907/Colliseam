@@ -9,7 +9,7 @@ import Inbox from "../../../../../public/icons/home-messagesIcon.svg";
 import Bell from "../../../../../public/icons/home-notificationIcon.svg";
 
 export default function LeftPnlSect1() {
-  const { isVisible, toggleVisibility } = useVisibility();
+  const { toggleVisibility } = useVisibility();
 
   return (
     <div className={`flex flex-col justify-start items-start space-y-4 `}>
@@ -37,7 +37,7 @@ export default function LeftPnlSect1() {
           <Link href="">Notifications</Link>
         </div>
         <div className="w-full flex text-base pb-5">
-          <button onClick={() => toggleVisibility(!isVisible)} className="bg-primary w-full text-white rounded-full p-2">
+          <button onClick={() => toggleVisibility("post")} className="bg-primary w-full text-white rounded-full p-2">
             Create Post
           </button>
         </div>

@@ -8,41 +8,39 @@ async function checkUserLoggedIn() {
   //check
   const supabase = createClient();
   const { data } = await supabase.auth.getUser();
-  const { data: { session }, error } = await supabase.auth.getSession()
+  const {
+    data: { session },
+    error,
+  } = await supabase.auth.getSession();
 
   if (error) {
-    console.error('Error getting session:', error)
-    return false
+    console.error("Error getting session:", error);
+    return false;
   }
 
   if (session) {
-    
-    return true
+    return true;
   } else {
-    console.log('No user is logged in.')
-    return false
+    console.log("No user is logged in.");
+    return false;
   }
 }
-
 
 export async function middleware(request) {
   const supabase = createClient();
   const { data, error } = await supabase.auth.getUser();
-  const userLoggedIn = await checkUserLoggedIn()
-  
-  
+  const userLoggedIn = await checkUserLoggedIn();
 
+  console.log("data?.user:");
 
-  console.log('data?.user:')
-
-  if(request.nextUrl.pathname.startsWith("/home") && !userLoggedIn) {
-    return NextResponse.redirect(new URL('/accounts/login', request.url))
+  if (request.nextUrl.pathname.startsWith("/home") && !userLoggedIn) {
+    return NextResponse.redirect(new URL("/accounts/login", request.url));
   } else if (request.nextUrl.pathname.startsWith("/home") && userLoggedIn) {
-    return NextResponse.next()
+    return NextResponse.next();
   }
 
-  if(request.nextUrl.pathname === '/'  && userLoggedIn) {
-    return NextResponse.redirect(new URL('/home', request.url))
+  if (request.nextUrl.pathname === "/" && userLoggedIn) {
+    return NextResponse.redirect(new URL("/home", request.url));
   }
 
   // if(!error && !data?.user && request.nextUrl.pathname.startsWith("/auth/signout")) {
@@ -54,7 +52,7 @@ export async function middleware(request) {
   } else if (!error && !data?.user && request.nextUrl.pathname.startsWith("home.nexdev.org")) {
     console.log("User is not logged in and trying to go to home.nexdev.org. Redirecting to login page.");
     return NextResponse.redirect("/accounts/login");
-  } 
+  }
 
   if (data?.user && request.nextUrl.pathname.startsWith("/accounts/login")) {
     console.log("User is logged in and trying to go to /accounts/login. Redirecting to /home.");
@@ -81,13 +79,11 @@ export async function middleware(request) {
     return NextResponse.redirect(url);
   }
 
-  if (request.nextUrl.pathname.startsWith("/api")) {
+  if (request.nextUrl.pathname.startsWith("/api") && request.method === "GET") {
     const url = request.nextUrl.clone();
     url.pathname = "/home";
     return NextResponse.redirect(url);
   }
-
-
 
   return await updateSession(request);
 }

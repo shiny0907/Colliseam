@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import ForYou from "../../../../public/icons/plus_math_1x.webp";
+import ForYou from "../../../../../public/icons/plus_math_1x.webp";
 
 export default function ForYouItem({ title, description, image, link, source, date }) {
   return (
