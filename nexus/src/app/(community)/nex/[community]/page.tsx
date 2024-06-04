@@ -94,14 +94,14 @@ export default function CommunityPage() {
 
             </div>
             {/* Posts */}
-            <div className="row-start-3 row-span-12 col-start-3 col-end-8 rounded-xl pt-2 bg-[#FFFF]">
+            <div className="row-start-3 row-span-12 col-start-4 col-end-9 rounded-xl pt-2 bg-[#FFFF]">
                 <Post headerData={headerData1} bodyData={bodyData1} footerData={footerData1}/>
                 <Post headerData={headerData2} bodyData={bodyData2} footerData={footerData2} />
                 <Post headerData={headerData3} bodyData={bodyData3} footerData={footerData3} />
                 <Post headerData={headerData4} bodyData={bodyData4} footerData={footerData4} />
             </div>
             {/* Infobar */}
-            <div className="">
+            <div className="bg-white col-start-10 col-end-12">
 
             </div>
 
