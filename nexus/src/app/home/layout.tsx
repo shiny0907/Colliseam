@@ -49,7 +49,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <>
       <VisibilityProvider>
-        <div className="h-auto md:flex md:flex-row bg-[#EAEBED] relative top-[var(--header-height)]">
+        <div className="h-auto md:flex md:flex-row bg-gray relative top-[var(--header-height)]">
           <LeftPanel uid={userInfo.userId} url={userInfo.avatarUrl} username={userInfo.username} />
 
           <div className="flex flex-grow justify-center">

@@ -1,6 +1,4 @@
 import { Metadata } from "next";
-import SideNav from "@/app/learn/ui/components/sidenav";
-import Footer from "@/app/ui/components/Footer";
 
 export const metadata: Metadata = {
   title: "Nexus | Accounts",
@@ -11,7 +9,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="bg-[#EAEBED]">{children}</div>
+      <div className="bg-gray">{children}</div>
     </>
   );
 }

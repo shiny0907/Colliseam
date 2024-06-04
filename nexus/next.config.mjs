@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
-import createMDX from '@next/mdx'
+import createMDX from "@next/mdx";
 
 const nextConfig = {
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   experimental: {
     // serverActions: false
   },
@@ -18,6 +18,20 @@ const nextConfig = {
         protocol: "https",
         hostname: "**.**.png",
       },
+      {
+        protocol: "https",
+        hostname: "yerinlyysexrpzplasnt.supabase.co",
+      },
+      {
+        protocol: "https",
+        hostname: "*",
+        pathname: "/**/*.png",
+      },
+      {
+        protocol: "https",
+        hostname: "*",
+        pathname: "/**/*.jpg",
+      },
     ],
     // loader: "custom",
     // loaderFile: "./supabase-image-loader.js",
@@ -26,7 +40,7 @@ const nextConfig = {
 
 const withMDX = createMDX({
   // Add markdown plugins here, as desired
-})
+});
 
 // export default nextConfig;
-export default withMDX(nextConfig)
+export default withMDX(nextConfig);

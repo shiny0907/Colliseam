@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/server";
+
 import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png";
 import { IoIosMenu } from "react-icons/io";
 
@@ -15,7 +17,7 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-[#ffffff] px-4 z-[9999] navbar flex fixed top-0 justify-between font-bold h-16 border-b-[#1e1e1e] border-t-0 border-opacity-10 border-[1px] border-x-0">
+    <div className="bg-[#ffffff] px-4 z-40 navbar flex fixed top-0 justify-between font-bold h-16 border-b-[#1e1e1e] border-t-0 border-opacity-10 border-[1px] border-x-0">
       <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />
       <div className="flex-0 items-center justify-center md:justify-start">
         <Link

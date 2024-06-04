@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import CommunityItem from "@/app/home/components/communities-item";
+import CommunityItem from "@/app/ui/components/panelsections/communities-item";
 import Dropdown from "../../../../../public/icons/home-dropdownBigIcon.svg";
 
 export default function LeftPnlRecent() {

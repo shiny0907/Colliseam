@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import Pin from "../../../../public/icons/Home-pinHoverIcon.svg";
+import Pin from "../../../../../public/icons/Home-pinHoverIcon.svg";
 
 export default function CommunitiesItem({ title, image, link, source }) {
   return (

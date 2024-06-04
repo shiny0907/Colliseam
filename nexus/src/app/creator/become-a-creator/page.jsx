@@ -22,7 +22,7 @@ export default function BecomeCreator() {
   });
 
   return (
-    <div className="bg-[#EAEBED] flex flex-col  ">
+    <div className="bg-gray flex flex-col  ">
       <div className="h-svh flex flex-row justify-center mt-48">
         <div className="flex space-x-4 text-[#1E1E1E]  text-6xl">
           <h1 className="start font-bold opacity-0 translate-y-10"> So... </h1>
