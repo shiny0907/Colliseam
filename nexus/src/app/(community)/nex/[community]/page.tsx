@@ -27,7 +27,7 @@ export default function CommunityPage() {
   const bodyData1: bodyData = {
     title: "Best AI works I have ever seen",
     content: "",
-    images: [discord],
+    images: [img2,img1,img3],
     isQuestion:false,
   };
 
