@@ -1,0 +1,47 @@
+"use server";
+
+import { createClient } from "@/utils/supabase/server";
+import LeftPanel from "./ui/components/leftpanel";
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const supabase = createClient();
+
+  const userInfo = {
+    email: "",
+    username: "",
+    userId: "",
+    avatarUrl: "",
+  };
+
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+  if (user) {
+    userInfo.email = user?.email || "";
+  }
+
+  try {
+    const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url`).eq("id", user?.id).single();
+    console.log("User ID is: " + user?.id);
+    if (error && status !== 406) {
+      throw error;
+    }
+
+    if (user) {
+      console.log("User id is: " + user?.id);
+      userInfo.userId = user?.id;
+      userInfo.avatarUrl = data?.avatar_url;
+      userInfo.username = data?.username;
+    }
+  } catch (error) {
+    console.log("Error loading user data! " + (error as Error).message);
+  }
+
+  return (
+    <div className="h-auto md:flex md:flex-row bg-gray relative top-[var(--header-height)]">
+      <LeftPanel />
+      {children}
+    </div>
+  );
+}

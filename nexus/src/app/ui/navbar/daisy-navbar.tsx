@@ -140,7 +140,7 @@ export default async function Navbar() {
         </div>
       )}
 
-      {!!data?.user && <LoggedIn />}
+      {!!data?.user && <LoggedIn user={data.user} uid={data.user.id} />}
     </div>
   );
 }

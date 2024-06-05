@@ -29,6 +29,7 @@
     "@vercel/analytics": "^1.2.2",
     "@vercel/postgres": "^0.7.2",
     "@vercel/speed-insights": "^1.0.10",
+    "base64-arraybuffer": "^1.0.2",
     "bcrypt": "^5.1.1",
     "daisyui": "^4.9.0",
     "embla-carousel-react": "^8.0.4",
