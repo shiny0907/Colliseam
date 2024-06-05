@@ -99,19 +99,19 @@ export default function SignUpPage() {
 
   return (
     <>
-      <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950">
-        <div className="w-1/2 h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative">
+      <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950 md:overflow-y-hidden">
+        <div className="w-[40%] h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative">
           <h1 className="text-6xl font-bold mb-4">Sign Up and Get Started!</h1>
           <div className="w-max flex self-end justify-end rounded-xl ml-auto -mr-40 ">
             <Image src={ContractSigning} width={500} height="auto" className="" alt="" />
           </div>
         </div>
-        <div className="h-screen bg-[#e1eaf2] w-3/5 rounded-l-3xl p-12 flex flex-col items-center">
+        <div className="h-screen bg-[#e1eaf2] w-[60%] rounded-l-3xl p-12 flex flex-col items-center">
           <div className="ml-auto">
             <Image src={NexusLogoWebp} width={100} height={"auto"} alt="" />
           </div>
           <div className="w-full px-28 text-[#1E1E1E] mb-8">
-            <h1 className="font-medium mb-2 text-5xl">Join Us</h1>
+            <h1 className="font-bold mb-2 text-5xl">Join Us</h1>
             <p>
               Already have an account?{" "}
               <Link href="/accounts/login" className=" text-primary">

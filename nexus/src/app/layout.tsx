@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+import { createClient } from '@/utils/supabase/server'
+
 import DNavbar from "@/app/ui/components/Navbar";
 
 import "./globals.css";
@@ -16,11 +18,13 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const supabase = createClient();
+  const { data, error } = await supabase.auth.getUser();
   return (
     <html lang="en">
       <body className={`${inter.className} `}>
         <main className={`min-h-screen bg-gray`}>
-          <DNavbar />
+          <DNavbar user={data?.user} uid={data?.user?.id} />
           {children}
           <Analytics />
           <SpeedInsights />
