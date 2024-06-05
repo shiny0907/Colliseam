@@ -1,4 +1,4 @@
-import Card from "@/app/learn/ui/components/CourseCard";
+import Card from "../components/CourseCard";
 
 export default function Sect1Grid() {
   return (

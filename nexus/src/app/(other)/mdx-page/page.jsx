@@ -9,5 +9,5 @@ const overrideComponents = {
 };
 
 export default function Page() {
-  return <Welcome components={overrideComponents} />;
+  // return <Welcome components={overrideComponents} />;
 }

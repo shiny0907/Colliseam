@@ -1,6 +1,6 @@
-import Section1 from "@/app/learn/ui/learn-sections/Section1";
+import Section1 from "../ui/learn-sections/Section1";
 import Footer from "@/app/ui/components/Footer";
-import SideNav from "@/app/learn/ui/components/sidenav";
+import SideNav from "../ui/components/sidenav";
 
 export default function Learn() {
   return (
