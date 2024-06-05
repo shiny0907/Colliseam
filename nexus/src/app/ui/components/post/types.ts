@@ -1,0 +1,22 @@
+import type { StaticImport } from "next/dist/shared/lib/get-img-props";
+
+export interface headerData {
+  username: string;
+  tags: string[];
+  time: string;
+  profilePicture: string | StaticImport;
+}
+export interface bodyData {
+  title: string;
+  content: string;
+  images: string[] | StaticImport[];
+  isQuestion: boolean;
+}
+export interface footerData {
+  voteStat: string;
+  initialUpvote: boolean;
+  initialDownvote: boolean;
+  initialFavorite: boolean;
+  numberOfComments: string;
+  numberOfViews: string;
+}

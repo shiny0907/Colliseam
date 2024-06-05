@@ -1,7 +1,7 @@
 "use client";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
-import Feed from "./functionality/feed";
+import Feed from "@/app/home/functionality/feed";
 import CreatePost from "@/app/ui/functionality/createpost";
 import CreateCommunity from "@/app/ui/functionality/createcommunity";
 import Trending from "./components/trending";

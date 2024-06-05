@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/client";
-import Post from "../components/post";
+import Post from "@/app/ui/components/post/Post";
 import { useEffect, useState } from "react";
 
 export default function Feed() {
@@ -54,6 +54,31 @@ export default function Feed() {
     id: 0,
   };
 
+  const dummyPost = {
+    headerData: {
+      username: communityName,
+      tags: flairs,
+      time: datePosted,
+      profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityIcon}`,
+    },
+    bodyData: {
+      title: title,
+      content: content,
+      images: images,
+    },
+    footerData: {
+      voteStat: numUpvotes - numDownvotes,
+      numberOfComments: comments.length,
+      numberOfViews: numViews,
+    },
+  };
+
+  const dummyPost2 = { ...dummyPost, bodyData: { ...dummyPost.bodyData, images: images2 } };
+  const dummyPost3 = {
+    ...dummyPost,
+    headerData: { ...dummyPost.headerData, tags: ["Question"] },
+    bodyData: { ...dummyPost.bodyData, isQuestion: true },
+  };
   useEffect(() => {
     const fetchPosts = async () => {
       const user = supabase.auth.getUser();
@@ -80,23 +105,41 @@ export default function Feed() {
           .single();
         if (communityError) console.log("Error fetching community info: ", communityError.message);
 
+        // return {
+        //   datePosted: new Date(postData.created_at).toLocaleDateString(),
+        //   authorID: postData.author_id,
+        //   authorName: authorData.full_name,
+        //   authorUsername: authorData.username,
+        //   title: postData.title,
+        //   communityName: communityData.name,
+        //   communityIcon: communityData.icon_image,
+        //   numUpvotes: postData.num_upvotes,
+        //   numDownvotes: postData.num_downvotes,
+        //   comments: postData.comments,
+        //   numViews: postData.num_views,
+        //   images: postData.images,
+        //   flairs: postData.flairs,
+        //   content: postData.content,
+        //   id: postData.id,
+        //   isAd: postData.ad,
+        // };
         return {
-          datePosted: new Date(postData.created_at).toLocaleDateString(),
-          authorID: postData.author_id,
-          authorName: authorData.full_name,
-          authorUsername: authorData.username,
-          title: postData.title,
-          communityName: communityData.name,
-          communityIcon: communityData.icon_image,
-          numUpvotes: postData.num_upvotes,
-          numDownvotes: postData.num_downvotes,
-          comments: postData.comments,
-          numViews: postData.num_views,
-          images: postData.images,
-          flairs: postData.flairs,
-          content: postData.content,
-          id: postData.id,
-          isAd: postData.ad,
+          headerData: {
+            username: communityData.name,
+            tags: postData.flairs,
+            time: new Date(postData.created_at).toLocaleDateString(),
+            profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityData.icon_image}`,
+          },
+          bodyData: {
+            title: postData.title,
+            content: postData.content,
+            images: postData.images,
+          },
+          footerData: {
+            voteStat: postData.num_upvotes - postData.num_downvotes,
+            numberOfComments: postData.comments.length,
+            numberOfViews: postData.num_views,
+          },
         };
       });
 
@@ -139,50 +182,9 @@ export default function Feed() {
         </button>
       )}
       {posts.length > 0 ? posts.map((post, index) => <Post key={index} {...post} />) : <p>No posts to display</p>}
-      <Post
-        datePosted={datePosted}
-        authorUsername={authorUsername}
-        title={title}
-        communityName={communityName}
-        communityIcon={communityIcon}
-        numUpvotes={numUpvotes}
-        numDownvotes={numDownvotes}
-        comments={comments}
-        numViews={numViews}
-        images={images}
-        flairs={flairs}
-        content={content}
-        id={id}
-      />
-      <Post
-        datePosted={datePosted}
-        authorUsername={authorUsername}
-        title={title}
-        communityName={communityName}
-        communityIcon={communityIcon}
-        numUpvotes={numUpvotes}
-        numDownvotes={numDownvotes}
-        comments={comments}
-        numViews={numViews}
-        images={images2}
-        flairs={[]}
-        content={content}
-        isAd={true}
-      />
-      <Post
-        datePosted={datePosted}
-        authorUsername={authorUsername}
-        title={title}
-        communityName={communityName}
-        communityIcon={communityIcon}
-        numUpvotes={numUpvotes}
-        numDownvotes={numDownvotes}
-        comments={comments}
-        numViews={numViews}
-        images={images3}
-        flairs={[]}
-        content={content}
-      />
+      <Post {...dummyPost} />
+      <Post {...dummyPost2} />
+      <Post {...dummyPost3} />
     </div>
   );
 }
