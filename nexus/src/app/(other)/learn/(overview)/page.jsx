@@ -1,7 +1,4 @@
-import Section1 from "@/app/learn/ui/learn-sections/Section1";
-import Card from "@/app/learn/ui/components/CourseCard";
-import Footer from "@/app/ui/components/Footer";
-import SideNav from "@/app/learn/ui/components/sidenav";
+// import Card from "@/app/learn/ui/components/CourseCard";
 
 export default function CoursesSearch() {
   return (
@@ -24,7 +21,7 @@ export default function CoursesSearch() {
 
       {/* <div className="h-[28rem] overflow-y-auto"> */}
       <div className="pb-12 grid grid-cols-4 gap-4 border-2 border-x-0 border-b-0 border-t-neutral-100 pt-4">
-        <Card name="HTML" enrolled="200" link="/learn/courses/html" />
+        {/* <Card name="HTML" enrolled="200" link="/learn/courses/html" />
         <Card name="CSS" enrolled="200" link="/learn/courses/css" />
         <Card name="JavaScript" enrolled="200" link="/learn/courses/javascript" />
         <Card name="HTML" enrolled="200" link="" />
@@ -45,7 +42,7 @@ export default function CoursesSearch() {
         <Card name="HTML" enrolled="200" link="" />
         <Card name="HTML" enrolled="200" link="" />
         <Card name="HTML" enrolled="200" link="" />
-        <Card name="HTML" enrolled="200" link="" />
+        <Card name="HTML" enrolled="200" link="" /> */}
       </div>
       {/* </div> */}
     </div>

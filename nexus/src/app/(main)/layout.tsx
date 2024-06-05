@@ -1,6 +1,8 @@
 "use server";
 
 import { createClient } from "@/utils/supabase/server";
+
+import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
 import LeftPanel from "./ui/components/leftpanel";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
@@ -40,8 +42,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <div className="h-auto md:flex md:flex-row bg-gray relative top-[var(--header-height)]">
-      <LeftPanel />
-      {children}
+      <VisibilityProvider>
+        <LeftPanel />
+        {children}
+      </VisibilityProvider>
     </div>
   );
 }

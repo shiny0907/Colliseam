@@ -19,7 +19,7 @@ export default function LeftPnlCommunities() {
         />
       </div>
 
-      <CreateCommunity />
+      {/* <CreateCommunity /> */}
 
       <div className="flex flex-col space-y-4 w-full pl-2 pr-2">
         <button className="flex w-full h-full">

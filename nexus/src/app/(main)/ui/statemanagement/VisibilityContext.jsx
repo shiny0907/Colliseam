@@ -5,13 +5,13 @@ import { createContext, useContext, useState } from "react";
 const VisibilityContext = createContext();
 
 export function VisibilityProvider({ children }) {
-  const [visibleModal, setVisibleModal] = useState("");
+  const [isVisible, setIsVisible] = useState(false);
 
   const toggleVisibility = (visibility) => {
-    setVisibleModal(visibility);
+    setIsVisible(visibility);
   };
 
-  return <VisibilityContext.Provider value={{ visibleModal, toggleVisibility }}>{children}</VisibilityContext.Provider>;
+  return <VisibilityContext.Provider value={{ isVisible, toggleVisibility }}>{children}</VisibilityContext.Provider>;
 }
 
 export function useVisibility() {
