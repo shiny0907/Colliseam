@@ -1,8 +1,7 @@
-
 import Trending from "./trending";
 import Jobs from "./jobs";
 import Search from "./search";
-import styles from "@/app/(main)/ui/styles.module.css";
+import styles from "@/app/ui/styles.module.css";
 
 export default function RightPanel() {
   return (

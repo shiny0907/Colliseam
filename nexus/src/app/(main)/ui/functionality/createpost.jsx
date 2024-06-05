@@ -1,7 +1,7 @@
 "use client";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 export default function CreatePost() {
-  const { isVisible, toggleVisibility } = useVisibility();
+  const { changeVisibility } = useVisibility();
 
   return (
     <div className="fixed w-lvw h-lvh flex items-center justify-center bg-[#00000050] z-50 top-0 left-0">
@@ -17,7 +17,6 @@ export default function CreatePost() {
               <input type="text" placeholder="Type Here" className="w-full h-10 bg-gray rounded-full p-2 text-textColor font-normal" />
 
               <div className="p-2 flex flex-col rounded-3xl bg-gray">
-                <div className="p-2">iji1jij</div>
                 <textarea
                   name=""
                   id=""
@@ -33,12 +32,12 @@ export default function CreatePost() {
             <div className="flex w-full ">
               <div className="flex space-x-2 mr-auto ">
                 <button
-                  onClick={() => toggleVisibility(!isVisible)}
+                  onClick={() => changeVisibility("")}
                   className="text-[#1E1E1E] text-sm font-semibold rounded-full py-2 px-4
                                 border border-[#1E1E1E] border-opacity-50"
                 >
                   Cancel
-                </button>{" "}
+                </button>
               </div>
               <div className="flex space-x-2 ml-auto ">
                 <button
@@ -48,7 +47,7 @@ export default function CreatePost() {
                 >
                   Save Draft
                 </button>
-                <button onClick={() => toggleVisibility(!isVisible)} className="bg-primary text-white text-sm font-semibold rounded-full py-2 px-4">
+                <button onClick={() => changeVisibility("")} className="bg-primary text-white text-sm font-semibold rounded-full py-2 px-4">
                   Post
                 </button>
               </div>

@@ -25,7 +25,7 @@ import useEmblaCarousel from "embla-carousel-react";
 
 import { Analytics } from "@vercel/analytics/react";
 
-import "@/app/(main)/ui/Carousel.css";
+import "@/app/ui/Carousel.css";
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP, MotionPathPlugin, CustomEase);
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import styles from "@/app/(main)/ui/styles.module.css";
+import styles from "@/app/ui/styles.module.css";
 
 export default function AchievementsCard({ latest, className }) {
   return (

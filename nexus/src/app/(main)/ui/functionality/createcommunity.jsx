@@ -5,7 +5,7 @@ import { createCommunity } from "./serverSideFunctions";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 
 export default function CreateCommunity() {
-  const { isVisible, toggleVisibility } = useVisibility();
+  const { changeVisibility } = useVisibility();
   const [community, setCommunity] = useState({
     name: "",
     description: "",
@@ -69,7 +69,7 @@ export default function CreateCommunity() {
                   className="text-[#1E1E1E] text-sm font-semibold rounded-full py-2 px-4
                                 border border-[#1E1E1E] border-opacity-50
                             "
-                  onClick={() => toggleVisibility(!isVisible)}
+                  onClick={() => changeVisibility("")}
                 >
                   Cancel
                 </button>{" "}

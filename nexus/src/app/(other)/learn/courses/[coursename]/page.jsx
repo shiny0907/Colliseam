@@ -1,5 +1,5 @@
-import CourseDescr from "@/app/learn/courses/components/CourseDescr";
-import CourseMain from "@/app/learn/courses/components/CourseMain";
+import CourseDescr from "../components/CourseDescr";
+import CourseMain from "../components/CourseMain";
 
 export default function Course({ params }) {
   const cname = params.coursename;

@@ -6,7 +6,6 @@ import ProfileDNE from "./ProfileDNE";
 import CommunitiesIn from "../components/CommunitiesIn";
 import BannerCard from "../components/bannerCard";
 import BioCard from "../components/bioCard";
-import { VisibilityProvider } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function ProfileDetails({ params }) {

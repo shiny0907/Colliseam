@@ -1,5 +1,5 @@
 import TrendItem from "./trend-item";
-import "@/app/(main)/ui/styles.module.css";
+import "@/app/ui/styles.module.css";
 
 export default function Trending() {
   return (
