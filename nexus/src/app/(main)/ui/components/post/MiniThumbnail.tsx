@@ -15,7 +15,7 @@ export default function MiniThumbnail({ image, length }: { image: string | Stati
         <Image fill src={image} alt="..." className="rounded-xl" />
       </div>
       {length > 1 && (
-        <div className="py-1 px-2 bg-[#000000]/80 rounded-xl flex flex-row absolute bottom-1 right-1 text-white">
+        <div className="py-1 px-2 bg-[#1e1e1e]/80 rounded-xl flex flex-row absolute bottom-1 right-1 text-white">
           <p className="mr-1 text-sm">{length}</p>
           <IconContext.Provider value={iconStyle}>
             <MdPhotoLibrary />
