@@ -16,7 +16,7 @@ export default function LeftPnlSect1() {
       <div className="w-full text-lg font-medium self-start space-y-4">
         <div className="flex space-x-2 h-max items-center ml-2 ">
           <Image src={Home} width={27} height={"auto"} className="transition-all duration-150 ease-in-out hover:cursor-pointer" />
-          <Link href="" className="font-bold text-primary">
+          <Link href="/home" className="font-bold text-primary">
             Home
           </Link>
         </div>

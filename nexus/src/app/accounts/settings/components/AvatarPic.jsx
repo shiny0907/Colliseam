@@ -67,7 +67,7 @@ export default function Avatar({ uid, url, size, onUpload }) {
             height={size}
             src={avatarUrl}
             alt="Avatar"
-            className="avatar image rounded-full"
+            className="avatar image rounded-full select-none"
             style={{ height: size, width: size }}
           />
         ) : (
