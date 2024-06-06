@@ -61,7 +61,7 @@ export default function LoginPage() {
   return (
     <>
       <div className="bg-[#12315B] z-[99999px] min-h-screen flex items-center space-x-12 dark:bg-gray-950 md:overflow-y-hidden">
-        <div className=" w-[40%] h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative">
+        <div className=" w-[35%] h-screen rounded-r-3xl text-[#E2E7EB] p-4 relative">
           <h1 className="text-6xl font-bold mb-4">
             Login and Resume <br />
             Your Journey!
@@ -70,7 +70,7 @@ export default function LoginPage() {
             <Image src={MedalTrophy} width={500} height="auto" className="" alt="" />
           </div>
         </div>
-        <div className="h-screen bg-[#e1eaf2] w-[60%] rounded-l-3xl p-12 flex flex-col items-center">
+        <div className="h-screen bg-[#e1eaf2] w-[65%] rounded-l-3xl p-12 flex flex-col items-center">
           <div className="ml-auto">
             <Image src={NexusLogoWebp} width={100} height={"auto"} alt="" />
           </div>
