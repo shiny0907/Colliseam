@@ -111,7 +111,7 @@ export default function SignUpPage() {
           </div>
         </section>
 
-        <section className="h-full bg-white w-[62%] rounded-l-[2.5rem] p-[2vw] flex flex-col">
+        <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
           <nav className="flex items-center justify-between">
             <button className="flex items-center font-bold gap-2">
               <FaChevronLeft /> Back
@@ -178,16 +178,16 @@ export default function SignUpPage() {
               </button>
             </form>
 
-            <div className="w-full relative flex justify-center my-6">
+            <div className="w-full relative flex justify-center my-4">
               <div className="z-10 absolute top-1/2 -translate-y-1/2 border border-borderColor w-full"></div>
-              <h2 className="relative z-20 bg-white px-5">Or</h2>
+              <h2 className="relative z-20 bg-white text-[#00000080] px-5">Or</h2>
             </div>
 
-            <article className="flex justify-between w-full text-lg">
-              <button className="border border-[#00000055] rounded-full px-6 py-2 flex items-center gap-2">
+            <article className="flex justify-between w-full gap-4 text-base font-semibold">
+              <button className="border border-[#00000055] rounded-full px-6 py-3 flex items-center justify-center gap-2 w-1/2">
                 <FaGoogle /> Sign In With Google
               </button>
-              <button className="border border-[#00000055] rounded-full px-6 py-2 flex items-center gap-2">
+              <button className="border border-[#00000055] rounded-full px-6 py-3 flex items-center justify-center gap-2 w-1/2">
                 <FaGithub /> Sign In With Github
               </button>
             </article>
