@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { createCommunity } from "./serverSideFunctions";
+import React, { useState, useRef } from "react";
+// import { createCommunity } from "./serverSideFunctions";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+import { createClient } from "@/utils/supabase/client";
 
 export default function CreateCommunity() {
   const { changeVisibility } = useVisibility();
@@ -11,10 +12,55 @@ export default function CreateCommunity() {
     description: "",
     website: "",
   });
+  const iconRef = useRef(null);
+  const bannerRef = useRef(null);
 
   const handleCreate = async () => {
-    const formData = new FormData(document.getElementById("image-form"));
-    await createCommunity(community, formData);
+    const supabase = createClient();
+    const { data: communityData, error } = await supabase.from("communities").insert([community]).select("*").single();
+    if (error) {
+      console.log("Error creating community");
+      console.error(error);
+    }
+    console.log(communityData);
+
+    if (communityData && communityData.id) {
+      // todo upload icon and banner
+      const icon = iconRef.current.files[0];
+      const banner = bannerRef.current.files[0];
+      if (icon) {
+        const fileExt = icon.name.split(".").pop();
+        const { data: iconData, error: iconError } = await supabase.storage.from("community_icon").upload(`${communityData.id}.${fileExt}`, icon);
+        if (iconError) {
+          console.log("Error uploading icon");
+          console.error(iconError);
+        } else {
+          const { data: updatedCommunity, error: updateError } = await supabase
+            .from("communities")
+            .update({ icon_image: `${communityData.id}.${fileExt}` })
+            .eq("id", communityData.id)
+            .single();
+        }
+        console.log(iconData);
+      }
+      if (banner) {
+        const fileExt = banner.name.split(".").pop();
+        const { data: bannerData, error: bannerError } = await supabase.storage.from("banner").upload(`${communityData.id}.${fileExt}`, banner);
+        if (bannerError) {
+          console.log("Error uploading banner");
+          console.error(bannerError);
+        } else {
+          const { data: updatedCommunity, error: updateError } = await supabase
+            .from("communities")
+            .update({ banner_image: `${communityData.id}.${fileExt}` })
+            .eq("id", communityData.id)
+            .single();
+        }
+        console.log(bannerData);
+      }
+    }
+
+    changeVisibility("");
   };
 
   const handleChange = (e) => {
@@ -47,12 +93,22 @@ export default function CreateCommunity() {
                 className="resize-none w-full h-full rounded-3xl p-2 bg-gray text-textColor font-normal"
               />
               <div className="flex space-x-4 w-full justify-start mb-4 items-center">
-                <form id="image-form">
-                  <h2 className="text-base">Icon</h2>
-                  <input type="file" name="icon" className="w-full h-10 bg-gray rounded-full p-2 text-textColor font-normal leading-none" />
-                  <h2 className="text-base">Banner</h2>
-                  <input type="file" name="banner" className="w-full h-10 bg-gray rounded-full p-2 text-textColor font-normal leading-none" />
-                </form>
+                <h2 className="text-base">Icon</h2>
+                <input
+                  type="file"
+                  ref={iconRef}
+                  name="icon"
+                  accept="image/png, image/jpeg, image/jpg"
+                  className="w-full h-10 bg-gray rounded-full p-2 text-textColor font-normal leading-none"
+                />
+                <h2 className="text-base">Banner</h2>
+                <input
+                  type="file"
+                  name="banner"
+                  ref={bannerRef}
+                  accept="image/png, image/jpeg, image/jpg"
+                  className="w-full h-10 bg-gray rounded-full p-2 text-textColor font-normal leading-none"
+                />
               </div>
               <input
                 type="text"
