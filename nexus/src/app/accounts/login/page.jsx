@@ -4,7 +4,7 @@ import { login } from "@/app/login/action";
 import Link from "next/link";
 import Image from "next/image";
 import MedalTrophy from "../../../../public/images/accounts-medal.webp";
-import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
+import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
 import { accountExists } from "@/utils/supabase/checks/functs";
 
 export default function LoginPage() {

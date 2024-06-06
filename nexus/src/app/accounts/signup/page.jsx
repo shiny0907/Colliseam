@@ -4,7 +4,7 @@ import { signup } from "@/app/login/action"; // Ensure this import is correct
 import Link from "next/link";
 import Image from "next/image";
 import ContractSigning from "../../../../public/images/accounts-signing.webp";
-import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogowebp.webp";
+import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
 import { accountExists } from "@/utils/supabase/checks/functs";
 
 export default function SignUpPage() {
