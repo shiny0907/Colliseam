@@ -7,7 +7,9 @@ import img3 from "./components/images/3img.png";
 import img4 from "./components/images/4img.png";
 import img5 from "./components/images/5img.png";
 
-export default function CommunityPage() {
+import { createClient } from "@/utils/supabase/server";
+
+export default async function CommunityPage({ params }: { params: { community: string } }) {
   const discord =
     "https://media.discordapp.net/attachments/1238446257861693531/1247669479849070653/image.png?ex=6660de40&is=665f8cc0&hm=530374db2a191fb16affc35f63e829ad55f15fde680ab3b54450988bcf7b5e75&=&format=webp&quality=lossless&width=960&height=506";
   const discord2 =
@@ -95,6 +97,41 @@ export default function CommunityPage() {
     images: [discord2],
     isQuestion: true,
   };
+
+  const supabase = createClient();
+  const communityInfo = {
+    id: "",
+    owner: "",
+    name: "",
+    description: "",
+    memberIDs: [],
+    postIDs: [],
+  };
+
+  const { data, error } = await supabase.from("communities").select("*").ilike("name", params.community.replaceAll("-", " ")).single();
+  if (error) {
+    console.log("Error getting community data: " + error.message);
+  } else {
+    communityInfo.id = data?.id;
+    communityInfo.owner = data?.owner;
+    communityInfo.name = data?.name;
+    communityInfo.description = data?.description;
+    communityInfo.memberIDs = data?.list_members;
+    communityInfo.postIDs = data?.list_posts;
+  }
+
+  // const posts = [];
+  // for (const postID of communityInfo.postIDs) {
+  //   const { data, error } = await supabase.from("posts").select("*").eq("id", postID).single();
+  //   if (error) {
+  //     console.log("Error getting post data: " + error.message);
+  //   } else {
+  //     posts.push(data);
+  //   }
+  // }
+
+  console.log("Community info: " + communityInfo);
+
   return (
     <div className="grid grid-cols-12 grid-rows-12">
       {/* Header */}
