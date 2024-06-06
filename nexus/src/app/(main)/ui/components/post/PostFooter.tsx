@@ -47,7 +47,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
           </IconContext.Provider>
         </div>
         {/* COMMENT BUTTON */}
-        <button className="flex flex-row ml-6 items-center hover:bg-[#000000]/15 rounded-full py-1 px-2">
+        <button className="flex flex-row ml-5 items-center hover:bg-[#000000]/15 rounded-full py-1 px-2">
           <IconContext.Provider value={iconStyle}>
             <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -62,7 +62,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
           <data className="ml-1">{numberOfComments}</data>
         </button>
         {/* VIEWS STATS */}
-        <div className="flex flex-row ml-6 items-center">
+        <div className="flex flex-row ml-5 items-center">
           {/* <IconContext.Provider value={iconStyle}>
                         <BiBarChartAlt2/>
                     </IconContext.Provider> */}
