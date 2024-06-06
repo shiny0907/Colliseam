@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import LoggedIn from "@/app/ui/user-session/logged-in";
 import { createClient } from "@/utils/supabase/client";
 
-import NexusLogoWebp from "../../../../public/nexusbrand/nexusLogo.png";
+import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
 import { IoIosMenu } from "react-icons/io";
 
 

@@ -14,7 +14,7 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
             <ol className="flex flox-row  items-center">
               {tags.map((tagName, tagIndex) => {
                 return (
-                  <li key={tagIndex} className="px-2 py-1 ml-3 bg-gray font-medium rounded-xl text-[#1e1e1e] text-xs">
+                  <li key={tagIndex} className="px-2 py-1 ml-3 bg-gray font-medium rounded-full text-[#1e1e1e] text-xs">
                     {tagName}
                   </li>
                 );
