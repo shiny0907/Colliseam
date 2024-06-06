@@ -7,6 +7,10 @@ import ContractSigning from "../../../../public/images/accounts-signing.webp";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
 import { accountExists } from "@/utils/supabase/checks/functs";
 
+import { FaChevronLeft } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa";
+
 export default function SignUpPage() {
   const [error, setError] = useState({
     email: "",
@@ -99,74 +103,97 @@ export default function SignUpPage() {
 
   return (
     <>
-      <div className="bg-[#12315B] min-h-screen flex items-center space-x-12 dark:bg-gray-950 md:overflow-y-hidden">
-        <div className="w-[35%] h-screen rounded-r-3xl text-[#fff] p-4 relative">
-          <h1 className="text-6xl font-bold mb-4">Sign Up and Get Started!</h1>
-          <div className="w-max flex self-end justify-end rounded-xl ml-auto -mr-40 ">
-            <Image src={ContractSigning} width={500} height="auto" className="" alt="" />
+      <main className="bg-primaryLight h-screen flex items-center text-black">
+        <section className="w-[38%] h-full rounded-r-3xl p-[2vw]">
+          <h1 className="text-5xl leading-snug font-bold mb-4 text-primaryDark">Sign Up and Get Started!</h1>
+          <div className="w-[110%] z-50 relative translate-x-12">
+            <Image src={ContractSigning} className="w-full" />
           </div>
-        </div>
-        <div className="h-screen bg-[#fff] w-[65%] rounded-l-3xl p-12 flex flex-col items-center">
-          <div className="ml-auto">
-            <Image src={NexusLogoWebp} width={100} height={"auto"} alt="" />
-          </div>
-          <div className="w-full px-28 text-[#1E1E1E] mb-8">
-            <h1 className="font-bold mb-2 text-5xl">Join Us</h1>
-            <p>
-              Already have an account?{" "}
-              <Link href="/accounts/login" className=" text-primary">
-                Login
-              </Link>
-            </p>
-          </div>
-          <form className="w-full px-28" onSubmit={handleSubmitStep1}>
-            <div className="mb-4">
-              {/* <label htmlFor="name" className="block text-gray-700 text-sm font-bold">
-                Name
-              </label>
-              <input type="text" name="name" placeholder="John Doe"
-                className="appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
-              <label className="block text-red-500 text-sm font-medium ml-4"> {error.name} </label>
+        </section>
 
-              <label htmlFor="username" className="block text-gray-700 text-sm font-bold ">
-                Username
-              </label>
-              <input type="text" name="username" placeholder="johnny_codes"
-                className="mb-2 appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"/>
-              <label className="block text-red-500 text-sm font-medium ml-4"> {error.username} </label>
-               */}
-              <label htmlFor="email" className="block text-gray-700 text-sm font-bold ">
+        <section className="h-full bg-white w-[62%] rounded-l-[2.5rem] p-[2vw] flex flex-col">
+          <nav className="flex items-center justify-between">
+            <button className="flex items-center font-bold gap-2">
+              <FaChevronLeft /> Back
+            </button>
+            <Image src={NexusLogoWebp} width={150} />
+          </nav>
+
+          <div className="w-[60%] mx-auto flex-1 flex items-center justify-center flex-col">
+            <div className="w-full mb-6">
+              <h1 className="font-bold mb-2 text-5xl">Join Us</h1>
+              <p className="font-semibold">
+                Already have an account?{" "}
+                <Link href="/accounts/login" className=" text-primary">
+                  Login
+                </Link>
+              </p>
+            </div>
+            <form className="w-full" onSubmit={handleSubmitStep1}>
+              <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
                 Email
               </label>
               <input
                 type="email"
                 name="email"
-                placeholder="johndoe@example.com"
-                className="mb-2 appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"
+                className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
               />
               <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
 
-              <label htmlFor="password" className="block text-gray-700 text-sm font-bold">
+              {/* <label htmlFor="username" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative ">
+                Username
+              </label>
+              <input
+                type="username"
+                name="username"
+                className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+              />
+              <label className="block text-red-500 text-sm font-medium ml-4"> {error.username} </label> */}
+
+              <label htmlFor="password" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
                 Password
               </label>
               <input
                 type="password"
                 name="password"
-                placeholder="password123"
-                className="appearance-none border rounded-full w-full py-3 px-3 text-gray-700 leading-tight outline-none shadow-outline focus:border-slate-500"
+                className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
               />
               <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
 
-              <button
-                type="submit"
-                className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-primary py-2 px-4 hover:cursor-pointer"
+              {/* <label
+                htmlFor="confirmPassword"
+                className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative"
               >
+                Confirm Password
+              </label>
+              <input
+                type="confirmPassword"
+                name="confirmPassword"
+                className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+              />
+              <label className="block text-red-500 text-sm font-medium ml-4"> {error.confirmPassword} </label>
+              */}
+              <button type="submit" className="text-white font-bold mt-4 justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
                 Sign Up
               </button>
+            </form>
+
+            <div className="w-full relative flex justify-center my-6">
+              <div className="z-10 absolute top-1/2 -translate-y-1/2 border border-borderColor w-full"></div>
+              <h2 className="relative z-20 bg-white px-5">Or</h2>
             </div>
-          </form>
-        </div>
-      </div>
+
+            <article className="flex justify-between w-full text-lg">
+              <button className="border border-[#00000055] rounded-full px-6 py-2 flex items-center gap-2">
+                <FaGoogle /> Sign In With Google
+              </button>
+              <button className="border border-[#00000055] rounded-full px-6 py-2 flex items-center gap-2">
+                <FaGithub /> Sign In With Github
+              </button>
+            </article>
+          </div>
+        </section>
+      </main>
     </>
   );
 }
