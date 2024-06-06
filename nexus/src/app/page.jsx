@@ -189,7 +189,7 @@ export default function Home() {
                   <h1 className={`text-3xl text-primaryDark font-bold mb-6 ${item.heading === "Freelance" ? "-mt-2" : " -mt-8"}`}>{item.heading}</h1>
                   <p className="text-base text-black font-semibold mb-8">{item.desc} </p>
                 </div>
-                <Link href={item.url} className="btn">
+                <Link href={item.url} className="text-sm py-2.5 px-5 bg-primary rounded-full text-white">
                   Learn More
                 </Link>
               </div>
@@ -284,7 +284,7 @@ export default function Home() {
               Nexus offers a wide range of features to not only help you become a better developer, but to also network and find your place in the
               community.
             </p>
-            <Link href={`/accounts/login`} className="btn">
+            <Link href={`/accounts/login`} className="text-sm py-2.5 px-5 bg-primary rounded-full text-white">
               Get Started
             </Link>
           </div>

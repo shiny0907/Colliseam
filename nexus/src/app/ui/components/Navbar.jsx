@@ -175,7 +175,7 @@ export default function Navbar({ uid, user}) {
 
         {userInfo.signedIn !== true && (
           <div className="ml-auto">
-            <Link className="btn m-1" href="/accounts/signup">
+            <Link className="text-sm py-2.5 px-5 bg-primary rounded-full text-white" href="/accounts/signup">
               Get Started
             </Link>
           </div>
