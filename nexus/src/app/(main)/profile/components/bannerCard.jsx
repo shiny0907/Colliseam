@@ -23,13 +23,13 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl })
       }}
       className="w-full rounded-2xl h-72 flex"
     >
-      <div className="bg-componentBackground w-full h-1/5 px-4 py-2 flex items-center self-end rounded-b-2xl">
-        <img src={avatarUrl} alt="Avatar" className="w-24 h-24 rounded-full self-end bottom-0 border-white border-2" />
-        <div className="ml-4">
-          <h1 className="text-textColor font-bold text-xl">{fullname}</h1>
-          <h2 className="font-medium text-sm">@{username}</h2>
+      <div className="bg-componentBackground w-full h-[22.5%] px-4 pt-2 flex items-center self-end rounded-b-2xl">
+        <img src={avatarUrl} alt="Avatar" className="w-32 h-32 rounded-full self-end bottom-0 border-white border-[3px]" />
+        <div className="ml-4 pb-2">
+          <h1 className="text-textColor font-bold text-2xl">{fullname}</h1>
+          <h2 className="text-textColor font-semibold text-sm opacity-50">@{username}</h2>
         </div>
-        <ul className="flex ml-auto">
+        <ul className="flex ml-auto pb-2">
           <li className="text-textColor font-bold text-sm rounded-full px-4 py-2 mr-2 border-black border">View Work Profile</li>
           <li className="text-textColor font-bold text-sm rounded-full px-4 py-2 border-black border">Message</li>
         </ul>

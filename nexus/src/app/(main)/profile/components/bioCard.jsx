@@ -44,7 +44,7 @@ export default function BioCard({
       </div>
       <div>
         <h2 className="font-semibold">Biography</h2>
-        <p className="text-xs font-normal">{bio}</p>
+        <p className="text-xs font-medium">{bio}</p>
       </div>
       <div>
         <p className="font-semibold">Skills</p>
