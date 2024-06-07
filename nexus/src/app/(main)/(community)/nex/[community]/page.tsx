@@ -1,4 +1,5 @@
 import BannerBackground from "./components/bannerBackground";
+import AboutCard from "./components/aboutCard";
 import type { headerData, footerData, bodyData } from "@/app/(main)/ui/components/post/types";
 import pfp from "./components/images/profilePicture.png";
 import img1 from "./components/images/1img.png";
@@ -108,6 +109,10 @@ export default async function CommunityPage({ params }: { params: { community: s
     bannerUrl: "",
     memberIDs: [],
     postIDs: [],
+    website: "",
+    connections: {},
+    dateCreated: "",
+    moderators: Array<{ username: string | null; avatarUrl: string }>(),
   };
 
   const { data, error } = await supabase.from("communities").select("*").ilike("name", params.community.replaceAll("-", " ")).single();
@@ -122,6 +127,23 @@ export default async function CommunityPage({ params }: { params: { community: s
     communityInfo.postIDs = data?.list_posts;
     communityInfo.iconUrl = `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${data?.icon_image}`;
     communityInfo.bannerUrl = data?.banner;
+    communityInfo.website = data?.website;
+    communityInfo.connections = data?.connections;
+    communityInfo.dateCreated = data?.created_at;
+
+    const moderators = data?.list_moderators;
+    for (let i = 0; i < moderators.length; i++) {
+      const moderator = moderators[i];
+      const { data, error } = await supabase.from("profiles").select("username, avatar_url").eq("id", moderator).single();
+      if (error) {
+        console.log("Error getting moderator data: " + error.message);
+      } else {
+        communityInfo.moderators.push({
+          username: data?.username,
+          avatarUrl: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data?.avatar_url}`,
+        });
+      }
+    }
   }
 
   // const posts = [];
@@ -173,7 +195,17 @@ export default async function CommunityPage({ params }: { params: { community: s
       </section>
       <section className="flex gap-4">
         <div className="w-2/3 bg-componentBackground rounded-2xl"></div>
-        <div className="w-1/3 bg-componentBackground rounded-2xl h-screen"></div>
+        <AboutCard
+          avatarUrl={communityInfo.iconUrl}
+          name={communityInfo.name}
+          description={communityInfo.description}
+          numMembers={communityInfo.memberIDs.length}
+          numOnlineMembers={3}
+          website={communityInfo.website}
+          connections={communityInfo.connections}
+          dateCreated={communityInfo.dateCreated}
+          moderators={communityInfo.moderators}
+        />
       </section>
     </div>
   );

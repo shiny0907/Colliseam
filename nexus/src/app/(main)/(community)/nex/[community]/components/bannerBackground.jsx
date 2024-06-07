@@ -12,8 +12,9 @@ export default function BannerBackground({ avatarUrl, bannerUrl, communityName }
     if (!bannerUrl) {
       fac.getColorAsync(avatarUrl).then((color) => {
         setBannerBackground(color.hex);
-        const inverseColor = color.value.map((value) => 255 - value);
-        setInverseBannerColor(`rgb(${inverseColor.join(",")})`);
+        setInverseBannerColor(color.isDark ? "white" : "black");
+        // const inverseColor = color.value.map((value) => 255 - value);
+        // setInverseBannerColor(`rgb(${inverseColor.join(",")})`);
       });
     } else {
       setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banners/${bannerUrl}`);
@@ -23,17 +24,19 @@ export default function BannerBackground({ avatarUrl, bannerUrl, communityName }
   return (
     <div
       style={{
-        background: bannerUrl ? `url(${bannerBackground})` : inverseBannerColor,
+        background: bannerUrl ? `url(${bannerBackground})` : bannerBackground,
       }}
-      className="w-full flex-grow bg-cover bg-center bg-no-repeat rounded-t-2xl items-center justify-center flex p-4 gap-4"
+      className="w-full flex-grow bg-cover bg-center bg-no-repeat rounded-t-2xl items-center justify-center flex flex-col p-4"
     >
       {!bannerUrl && (
         <>
-          <Image src={avatarUrl} alt="avatar" width={100} height={100} className="rounded-full" />
+          <div style={{ background: inverseBannerColor }} className="rounded-full w-24 h-24 relative">
+            <img src={avatarUrl} alt="avatar" className="rounded-full" />
+          </div>
           <h1
-            className="text-6xl font-bold"
+            className="text-2xl font-bold"
             style={{
-              color: bannerBackground,
+              color: inverseBannerColor,
             }}
           >
             {communityName}
