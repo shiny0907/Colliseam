@@ -77,7 +77,7 @@ export default function LoginPage() {
         </div>
       </section>
 
-      <section className="h-full bg-white w-[62%] rounded-l-[2.5rem] p-[2vw] flex flex-col">
+      <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
         <nav className="flex items-center justify-between">
           <button className="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
