@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { createClient } from '@/utils/supabase/server'
 
 import DNavbar from "@/app/ui/components/Navbar";
+// import DNavbar from "@/app/ui/navbar/navbar"
 
 import "./globals.css";
 

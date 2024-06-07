@@ -31,7 +31,7 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
                             <button className='w-full'>Edit your Profile</button>
                         </div>
                     </div>
-                    <hr className='absolute left-0 right-0 border-[#1E1E1E] border-opacity-10' style={{ top: '68.5%', transform: 'translateY(-50%)' }} />
+                    <hr className='absolute left-0 right-0 border-[#1E1E1E] border-opacity-10' style={{ top: '46%', transform: 'translateY(-50%)' }} />
                     <div className='w-full flex flex-col items-center justify-center space-y-2 '>
                         <div className='mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out hover:cursor-pointer hover:bg-[#1E1E1E] hover:bg-opacity-10 rounded-xl px-3 py-1'>
                             <Image src={DarkMode} alt='Edit' width={20} height={20} />
