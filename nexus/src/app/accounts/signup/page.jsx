@@ -136,7 +136,7 @@ export default function SignUpPage() {
             <input
               type="email"
               name="email"
-              className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+              className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
             />
             <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
 
@@ -156,7 +156,7 @@ export default function SignUpPage() {
             <input
               type="password"
               name="password"
-              className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+              className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
             />
             <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
 
@@ -180,16 +180,16 @@ export default function SignUpPage() {
           </form>
 
           <div className="w-full relative flex justify-center my-6">
-            <div className="z-10 absolute top-1/2 -translate-y-1/2 border border-borderColor w-full"></div>
-            <h2 className="relative z-20 bg-white px-5 opacity-50 text-[#00000055] font-semibold">OR</h2>
+            <div className="z-10 absolute top-1/2 -translate-y-1/2 border-[1px] border-b-0 border-[#00000055] w-full"></div>
+            <h2 className="relative z-20 bg-white text-[#00000055] font-semibold px-5">Or</h2>
           </div>
 
-          <article className="flex justify-between w-full text-lg">
-            <button className="border border-[#00000055] rounded-full w-[47%] py-2 flex items-center justify-center gap-2">
-              <Image src={Google} className="w-5" /> Sign In With Google
+          <article className="flex justify-between w-full text-black text-base font-semibold">
+            <button className="border border-[#00000055] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
+              <Image src={Google} className="w-6" /> Sign In With Google
             </button>
-            <button className="border border-[#00000055] rounded-full w-[47%] py-2 flex items-center justify-center gap-2">
-              <Image src={Github} className="w-5" /> Sign In With Github
+            <button className="border border-[#00000055] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
+              <Image src={Github} className="w-6" /> Sign In With Github
             </button>
           </article>
         </div>
