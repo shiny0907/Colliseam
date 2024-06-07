@@ -52,7 +52,7 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
               <p>Settings</p>
             </Link>
             <div className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1E1E1E] hover:cursor-pointer hover:bg-opacity-10 rounded-xl px-3 py-1">
-              <Image src={Edit} alt="Edit" width={20} height={20} />
+              <Image src={Logout} alt="Edit" width={20} height={20} />
               <form action="/auth/signout" method="post">
                 <button className="w-full">Logout</button>
               </form>
