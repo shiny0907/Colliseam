@@ -24,10 +24,11 @@ export default function Carousel({ images }: { images: string[] | StaticImport[]
 
     return (
         <div className="w-full h-full relative pt-2">
-            <div className="flex flex-row w-full h-full overflow-hidden rounded-2xl bg-[#000000] items-center">
+            <div className="flex flex-row w-full h-full relative overflow-hidden rounded-2xl bg-[#000000] items-center">
                 {images.map((image,i) => {
                     return (
                         <Image
+                            
                             key={i}
                             src={image}
                             alt="..."
@@ -35,7 +36,7 @@ export default function Carousel({ images }: { images: string[] | StaticImport[]
                                 width:'100%',
                                 height:'100%',
                                 translate:`${-100*(imageIndex-1)}%`,
-                                transition:"translate 300ms ease-in-out"
+                                transition:"translate 300ms ease-in-out",
                             }}
                         /> 
                     )

@@ -18,8 +18,8 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
   return (
     visibility && (
       <div className="absolute -right-3 mt-2 w-64 bg-white shadow-lg rounded-lg select-none text-black">
-        <div className="flex flex-col items-center justify-center space-y-4 p-6 relative">
-          <div className="flex flex-col items-center justify-center space-y-2 ">
+        <div className="flex flex-col items-center justify-center space-y-4 py-6 relative">
+          <div className="flex flex-col items-center justify-center space-y-2 px-6">
             <AvatarPic
               uid={uuid ?? null}
               url={"/" + avatarUrl ?? "https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"}
@@ -27,12 +27,12 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
             />
             <p className="font-bold text-2xl">{username}</p>
           </div>
-          <div className="flex items-center justify-center w-full px-4 py-2 border-[1px] border-[#1E1E1E]/50 rounded-full">
+          <div className="flex items-center justify-center px-6 py-2 border-[1px] border-[#1E1E1E]/50 rounded-full">
             <Image src={Edit} alt="Edit Icon" width={20} height={"auto"} />
-            <button className="ml-2 font-bold ">Edit your Profile</button>
+            <button className="ml-2 font-bold">Edit your Profile</button>
           </div>
-          <hr className="border-b-[1px] border"></hr>
-          <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium">
+          {/* <hr className="border-b-[1px]"></hr> */}
+          <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium border-t border-[#1E1E1E] border-opacity-10 pt-4 px-6">
             <div className="mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out hover:cursor-pointer hover:bg-[#1E1E1E] hover:bg-opacity-10 rounded-xl px-3 py-1">
               <Image src={DarkMode} alt="Edit" width={20} height={20} />
               <p>Dark Mode</p>

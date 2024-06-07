@@ -10,10 +10,8 @@ import img5 from "./components/images/5img.png";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function CommunityPage({ params }: { params: { community: string } }) {
-  const discord =
-    "https://media.discordapp.net/attachments/1238446257861693531/1247669479849070653/image.png?ex=6660de40&is=665f8cc0&hm=530374db2a191fb16affc35f63e829ad55f15fde680ab3b54450988bcf7b5e75&=&format=webp&quality=lossless&width=960&height=506";
-  const discord2 =
-    "https://cdn.discordapp.com/attachments/747991640542806017/1247704860724564018/IMG_3844.png?ex=6660ff34&is=665fadb4&hm=f59a5857ca8446bf3d4caa9eed381fad4877a5ee074ce9835c9c98ee80d13cfe&";
+  const discord = "https://www.searchenginejournal.com/wp-content/uploads/2022/06/image-search-1600-x-840-px-62c6dc4ff1eee-sej.png"
+  const discord2 = "https://cdn.discordapp.com/attachments/747991640542806017/1247704860724564018/IMG_3844.png?ex=6660ff34&is=665fadb4&hm=f59a5857ca8446bf3d4caa9eed381fad4877a5ee074ce9835c9c98ee80d13cfe&";
   const headerData1: headerData = {
     username: "Life",
     tags: ["Art", "AI", "No jobs"],
@@ -31,7 +29,7 @@ export default async function CommunityPage({ params }: { params: { community: s
   const bodyData1: bodyData = {
     title: "Best AI works I have ever seen",
     content: "",
-    images: [img2, img1, img3],
+    images: [img1,img2,img4,img5,img5],
     isQuestion: false,
   };
 
@@ -133,15 +131,16 @@ export default async function CommunityPage({ params }: { params: { community: s
   console.log("Community info: " + communityInfo);
 
   return (
-    <div className="grid grid-cols-12 grid-rows-12">
+    <div className="grid grid-cols-12 grid-rows-12 w-screen h-screen px-10 pt-7">
       {/* Header */}
-      <div className=""></div>
+      <div className="h-72 col-span-12 bg-white rounded-2xl"></div>
       {/* Posts */}
-      <div className="row-start-3 row-span-12 col-start-3 col-end-8 rounded-xl pt-2 bg-[#FFFF]">
+      <div className="row-start-5 row-span-12 col-start-1 col-end-8 rounded-xl pt-2 mt-5 bg-[#FFFF] overflow-auto">
         <Post headerData={headerData1} bodyData={bodyData1} footerData={footerData1} />
         <Post headerData={headerData2} bodyData={bodyData2} footerData={footerData2} />
         <Post headerData={headerData3} bodyData={bodyData3} footerData={footerData3} />
         <Post headerData={headerData4} bodyData={bodyData4} footerData={footerData4} />
+        
       </div>
       {/* Infobar */}
       <div className=""></div>
