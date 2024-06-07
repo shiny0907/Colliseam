@@ -18,7 +18,7 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
   return (
     visibility && (
       <div className="absolute -right-3 mt-2 w-64 bg-white shadow-lg rounded-lg select-none text-black">
-        <div className="flex flex-col items-center justify-center space-y-4 p-4 relative">
+        <div className="flex flex-col items-center justify-center space-y-4 p-6 relative">
           <div className="flex flex-col items-center justify-center space-y-2 ">
             <AvatarPic
               uid={uuid ?? null}
