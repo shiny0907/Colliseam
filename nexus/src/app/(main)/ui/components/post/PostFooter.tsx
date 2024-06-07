@@ -7,7 +7,6 @@ import { BiBarChartAlt2, BiBookmark, BiComment, BiDownvote, BiUpvote, BiSolidDow
 export default function PostFooter({ voteStat, initialUpvote, initialDownvote, initialFavorite, numberOfComments, numberOfViews }: footerData) {
   const iconStyle = {
     className: "text-xl",
-    
   };
 
   let [upvoteState, setUpvote] = useState(initialUpvote);
@@ -34,11 +33,11 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         <div className="flex flex-row items-center">
           {/* UPVOTE */}
           {/* <IconContext.Provider value={{className:"text-xl", style:{strokeWidth:"0.000001rem"}}}> */}
-            <IconContext.Provider value={iconStyle} >
-              <button onClick={registerUpvote} className="hover:bg-[#000000]/15 rounded-full p-1">
-                  {!upvoteState ? <BiUpvote /> : <BiSolidUpvote />}
-              </button>
-            </IconContext.Provider>
+          <IconContext.Provider value={iconStyle}>
+            <button onClick={registerUpvote} className="hover:bg-[#000000]/15 rounded-full p-1">
+              {!upvoteState ? <BiUpvote /> : <BiSolidUpvote />}
+            </button>
+          </IconContext.Provider>
           {/* </IconContext.Provider> */}
           {/* STATS */}
           <data className="mx-0.5">{voteStat}</data>
@@ -80,25 +79,30 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         </div>
       </div>
       {/* BOOKMARK BUTTON */}
-      
-      <button onClick={registerFavorite} className="hover:bg-[#000000]/15 rounded-full p-1">
-        
-        {!favoriteState ? 
-        
-        <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z" stroke="#1E1E1E" strokeWidth="1.75" stroke-linejoin="round" transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"/>
-        </svg>
-        
-        : 
-        
-        <svg width="20px" height="20px" viewBox="0 0 28 28" fill="black" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z" stroke="#1E1E1E" strokeWidth="1.75" stroke-linejoin="round" transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"/>
-        </svg>
-          
-        }
 
+      <button onClick={registerFavorite} className="hover:bg-[#000000]/15 rounded-full p-1">
+        {!favoriteState ? (
+          <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
+              stroke="#1E1E1E"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
+            />
+          </svg>
+        ) : (
+          <svg width="20px" height="20px" viewBox="0 0 28 28" fill="black" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
+              stroke="#1E1E1E"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
+            />
+          </svg>
+        )}
       </button>
-      
     </div>
   );
 }

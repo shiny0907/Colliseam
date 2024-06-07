@@ -1,4 +1,4 @@
-import Post from "@/app/(main)/ui/components/post/Post";
+import BannerBackground from "./components/bannerBackground";
 import type { headerData, footerData, bodyData } from "@/app/(main)/ui/components/post/types";
 import pfp from "./components/images/profilePicture.png";
 import img1 from "./components/images/1img.png";
@@ -6,12 +6,14 @@ import img2 from "./components/images/2img.png";
 import img3 from "./components/images/3img.png";
 import img4 from "./components/images/4img.png";
 import img5 from "./components/images/5img.png";
+import { BiCaretDown } from "react-icons/bi";
 
 import { createClient } from "@/utils/supabase/server";
 
 export default async function CommunityPage({ params }: { params: { community: string } }) {
-  const discord = "https://www.searchenginejournal.com/wp-content/uploads/2022/06/image-search-1600-x-840-px-62c6dc4ff1eee-sej.png"
-  const discord2 = "https://cdn.discordapp.com/attachments/747991640542806017/1247704860724564018/IMG_3844.png?ex=6660ff34&is=665fadb4&hm=f59a5857ca8446bf3d4caa9eed381fad4877a5ee074ce9835c9c98ee80d13cfe&";
+  const discord = "https://www.searchenginejournal.com/wp-content/uploads/2022/06/image-search-1600-x-840-px-62c6dc4ff1eee-sej.png";
+  const discord2 =
+    "https://cdn.discordapp.com/attachments/747991640542806017/1247704860724564018/IMG_3844.png?ex=6660ff34&is=665fadb4&hm=f59a5857ca8446bf3d4caa9eed381fad4877a5ee074ce9835c9c98ee80d13cfe&";
   const headerData1: headerData = {
     username: "Life",
     tags: ["Art", "AI", "No jobs"],
@@ -29,7 +31,7 @@ export default async function CommunityPage({ params }: { params: { community: s
   const bodyData1: bodyData = {
     title: "Best AI works I have ever seen",
     content: "",
-    images: [img1,img2,img4,img5,img5],
+    images: [img1, img2, img4, img5, img5],
     isQuestion: false,
   };
 
@@ -102,6 +104,8 @@ export default async function CommunityPage({ params }: { params: { community: s
     owner: "",
     name: "",
     description: "",
+    iconUrl: "",
+    bannerUrl: "",
     memberIDs: [],
     postIDs: [],
   };
@@ -116,6 +120,8 @@ export default async function CommunityPage({ params }: { params: { community: s
     communityInfo.description = data?.description;
     communityInfo.memberIDs = data?.list_members;
     communityInfo.postIDs = data?.list_posts;
+    communityInfo.iconUrl = `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${data?.icon_image}`;
+    communityInfo.bannerUrl = data?.banner;
   }
 
   // const posts = [];
@@ -128,22 +134,47 @@ export default async function CommunityPage({ params }: { params: { community: s
   //   }
   // }
 
-  console.log("Community info: " + communityInfo);
-
   return (
-    <div className="grid grid-cols-12 grid-rows-12 w-screen h-screen px-10 pt-7">
-      {/* Header */}
-      <div className="h-72 col-span-12 bg-white rounded-2xl"></div>
-      {/* Posts */}
-      <div className="row-start-5 row-span-12 col-start-1 col-end-8 rounded-xl pt-2 mt-5 bg-[#FFFF] overflow-auto">
-        <Post headerData={headerData1} bodyData={bodyData1} footerData={footerData1} />
-        <Post headerData={headerData2} bodyData={bodyData2} footerData={footerData2} />
-        <Post headerData={headerData3} bodyData={bodyData3} footerData={footerData3} />
-        <Post headerData={headerData4} bodyData={bodyData4} footerData={footerData4} />
-        
-      </div>
-      {/* Infobar */}
-      <div className=""></div>
+    <div className="py-4 px-4 md:px-8 flex flex-col gap-4 w-full mx-auto max-w-[1000px]">
+      <section className="w-full rounded-2xl h-72 flex flex-col">
+        <BannerBackground avatarUrl={communityInfo.iconUrl} bannerUrl={communityInfo.bannerUrl} communityName={communityInfo.name} />
+        <div className="bg-componentBackground w-full h-[22.5%] px-4 py-2 flex items-center rounded-b-2xl">
+          <div className="w-2/3 h-full flex items-center gap-4 pr-4">
+            <details className="dropdown">
+              <summary className="text-textColor font-semibold text-lg m-1 list-none leading-none cursor-pointer">
+                Recent{" "}
+                <svg className="inline" width="15" height="8" viewBox="0 0 15 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L7.50106 6.954L14 1" stroke="#1E1E1E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <ul className="dropdown-menu text-textColor bg-componentBackground rounded-2xl absolute w-full p-2 border border-borderColor">
+                <li className="dropdown-item">Recent</li>
+                <li className="dropdown-item">Top</li>
+                <li className="dropdown-item">New</li>
+              </ul>
+            </details>
+            <input
+              type="text"
+              placeholder="Search"
+              className="flex-grow h-8 bg-gray text-textColor border border-borderColor rounded-full px-4 ml-2"
+            />
+            <button className="text-textColor font-semibold leading-0 text-lg">
+              <svg className="inline mr-1" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.4 5.8H14.2M1 1H16.6M7 10.6H10.6" stroke="#222124" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Filter
+            </button>
+          </div>
+          <div className="flex ml-auto">
+            <button className="text-textColor font-bold text-sm rounded-full px-4 py-2 mr-2 border-black border">Create Post</button>
+            <button className="text-textColor font-bold text-sm rounded-full px-4 py-2 border-black border">Joined</button>
+          </div>
+        </div>
+      </section>
+      <section className="flex gap-4">
+        <div className="w-2/3 bg-componentBackground rounded-2xl"></div>
+        <div className="w-1/3 bg-componentBackground rounded-2xl h-screen"></div>
+      </section>
     </div>
   );
 }
