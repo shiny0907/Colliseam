@@ -181,7 +181,7 @@ export default function SignUpPage() {
 
           <div className="w-full relative flex justify-center my-6">
             <div className="z-10 absolute top-1/2 -translate-y-1/2 border border-borderColor w-full"></div>
-            <h2 className="relative z-20 bg-white px-5 opacity-60 font-black">OR</h2>
+            <h2 className="relative z-20 bg-white px-5 opacity-50 text-[#00000055] font-semibold">OR</h2>
           </div>
 
           <article className="flex justify-between w-full text-lg">

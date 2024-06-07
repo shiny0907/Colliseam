@@ -30,8 +30,8 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl })
           <h2 className="text-textColor font-semibold text-sm opacity-50">@{username}</h2>
         </div>
         <ul className="flex ml-auto pb-2">
-          <li className="text-textColor font-bold text-sm rounded-full px-4 py-2 mr-2 border-black border">View Work Profile</li>
-          <li className="text-textColor font-bold text-sm rounded-full px-4 py-2 border-black border">Message</li>
+          <li className="text-textColor font-bold text-sm rounded-full px-4 py-2 mr-2 border-[#00000055] border">View Work Profile</li>
+          <li className="text-textColor font-bold text-sm rounded-full px-4 py-2 border-[#00000055] border">Message</li>
         </ul>
       </div>
     </section>
