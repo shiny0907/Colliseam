@@ -7,7 +7,7 @@ export default function Jobs() {
       <div className="  w-full h-full flex flex-col space-y-2 rounded-3xl p-4  bg-[#ffffff] ">
         <div className="flex items-center  border-b-[1px] border-b-borderColor pb-4">
           <h1 className={`text-xl font-bold `}>Jobs</h1>
-          <button className="ml-auto text-sm font-semibold text-[#3658C1]">Learn More</button>
+          <button className="ml-auto text-sm font-semibold text-[#1736A6]">Learn More</button>
         </div>
         <div className={` flex flex-col space-y-4 h-full`}>
           <JobsItem title={`Nexus`} description={`Lorem ipsum dolor sit amet consectetur`} image={Default} date={`5/13/24`} />{" "}
