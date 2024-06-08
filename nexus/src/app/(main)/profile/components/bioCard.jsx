@@ -59,12 +59,12 @@ export default function BioCard({
       {hours > 0 && (
         <div>
           <p className="font-semibold">Hire {name}</p>
-          <div className="flex justify-between rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
+          <div className="flex justify-between rounded-2xl border-borderColor border w-full pl-4 pr-2 py-2 text-xs">
             <div className="flex flex-col">
               <p className="font-semibold">Open for {availability}</p>
               <p className="font-semibold text-stone-400">{hours}h/week</p>
             </div>
-            <a href="#" className="bg-gray p-2 rounded-lg font-semibold">
+            <a href="#" className="bg-gray p-2 rounded-xl font-semibold">
               View Work Profile
             </a>
           </div>
