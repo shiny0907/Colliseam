@@ -138,3 +138,13 @@ body::-webkit-scrollbar-thumb:hover {
     transform: translateX(100%);
   }
 }
+
+/* Reset potential styles for autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px white inset;
+  box-shadow: 0 0 0 1000px white inset;
+  -webkit-text-fill-color: #000;
+}

@@ -103,42 +103,42 @@ export default function LoginPage() {
               </label>
             )}
 
-            <div className="relative group">
+            <div className="relative group mb-4 mt-2">
               <label
                 htmlFor="email"
-                className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative group-focus-within:text-black duration-300"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-white text-[#00000055] text-xs font-bold group-focus-within:text-black duration-300"
               >
                 Email
               </label>
               <input
                 type="email"
                 name="email"
-                className="z-[10] relative border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+                className="border border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
               />
             </div>
 
-            <div className="relative group">
+            <div className="relative group mb-4">
               <label
                 htmlFor="password"
-                className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative group-focus-within:text-black duration-300"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 z-50 bg-white text-[#00000055] text-xs font-bold group-focus-within:text-black duration-300"
               >
                 Password
               </label>
               <input
                 type="password"
                 name="password"
-                className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+                className="border border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
               />
             </div>
 
-            <button type="submit" className="text-white font-bold mt-4 justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
+            <button type="submit" className="text-white font-bold justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
               Login
             </button>
           </form>
 
-          <div className="w-full relative flex justify-center my-6">
-            <div className="z-10 absolute top-1/2 -translate-y-1/2 border-[1px] border-b-0 border-[#00000055] w-full"></div>
-            <h2 className="relative z-20 bg-white text-[#00000055] font-semibold px-5">Or</h2>
+          <div className="w-full relative flex justify-center my-3">
+            <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-[#00000033] w-full"></div>
+            <h2 className="z-10 bg-white text-[#00000055] font-semibold px-5 leading-none">OR</h2>
           </div>
 
           <article className="flex justify-between w-full text-black text-base font-semibold">
