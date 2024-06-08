@@ -130,7 +130,7 @@ export default function SignUpPage() {
             </p>
           </div>
           <form className="w-full" onSubmit={handleSubmitStep1}>
-            <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+            <label htmlFor="email" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
               Email
             </label>
             <input
@@ -140,7 +140,7 @@ export default function SignUpPage() {
             />
             <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
 
-            {/* <label htmlFor="username" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative ">
+            {/* <label htmlFor="username" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative ">
                 Username
               </label>
               <input
@@ -150,7 +150,7 @@ export default function SignUpPage() {
               />
               <label className="block text-red-500 text-sm font-medium ml-4"> {error.username} </label> */}
 
-            <label htmlFor="password" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+            <label htmlFor="password" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
               Password
             </label>
             <input

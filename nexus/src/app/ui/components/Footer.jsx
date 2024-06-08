@@ -86,11 +86,11 @@ export default function Footer() {
           </div>
         </article>
 
-        <hr className="opacity-50" />
+        <hr className="border-[#00000055]" />
 
         <article className="flex items-center justify-between w-[92%] mx-auto py-4">
           <p className="font-bold text-sm">All Rights Reserved &copy;, 2024</p>
-          <button className="flex items-center font-bold gap-2 border-2 border-[#000000aa] opacity-90 py-2 px-4 rounded-3xl">
+          <button className="flex items-center font-bold gap-2 border-[1px] border-[#00000055] py-2 px-4 rounded-3xl">
             <FaArrowUp /> Back To Top
           </button>
           <div className="flex gap-4">

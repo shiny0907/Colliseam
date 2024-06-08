@@ -97,7 +97,7 @@ export default function LoginPage() {
           </div>
 
           <form className="w-full" onSubmit={handleSubmit}>
-            <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+            <label htmlFor="email" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
               Email
             </label>
             <input
@@ -107,7 +107,7 @@ export default function LoginPage() {
             />
             <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
 
-            <label htmlFor="password" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+            <label htmlFor="password" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
               Password
             </label>
             <input
