@@ -130,49 +130,64 @@ export default function SignUpPage() {
             </p>
           </div>
           <form className="w-full" onSubmit={handleSubmitStep1}>
-            <label htmlFor="email" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
-              Email
-            </label>
-            <input
-              type="email"
-              name="email"
-              className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
-            />
-            <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
+            {error && (
+              <label className="text-red-500 text-sm font-medium">
+                {error.username} {error.password}
+              </label>
+            )}
 
-            {/* <label htmlFor="username" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative ">
-                Username
+            <div className="relative group">
+              <label
+                htmlFor="email"
+                className="mx-4 px-2 leading-none block text-[#00000055] text-xs bg-white w-fit font-bold translate-y-2 z-[50] relative group-focus-within:text-black duration-300"
+              >
+                Email
               </label>
               <input
+                type="email"
+                name="email"
+                className="border border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+              />
+            </div>
+            {/*
+<div className="relative group">
+
+             <label htmlFor="username" className="mx-4 px-2 leading-none block text-[#00000055]  text-xs bg-white w-fit font-bold translate-y-2 z-[50] relative group-focus-within:text-black duration-300">
+                Username
+                </label>
+                <input
                 type="username"
                 name="username"
                 className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
-              />
-              <label className="block text-red-500 text-sm font-medium ml-4"> {error.username} </label> */}
-
-            <label htmlFor="password" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
-            />
-            <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
-
-            {/* <label
-                htmlFor="confirmPassword"
-                className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative"
+                />
+                </div>
+*/}
+            <div className="relative group">
+              <label
+                htmlFor="password"
+                className="mx-4 px-2 leading-none block text-[#00000055]  text-xs bg-white w-fit font-bold translate-y-2 z-[50] relative group-focus-within:text-black duration-300"
               >
-                Confirm Password
+                Password
               </label>
               <input
-                type="confirmPassword"
-                name="confirmPassword"
-                className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+                type="password"
+                name="password"
+                className="border border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
               />
-              <label className="block text-red-500 text-sm font-medium ml-4"> {error.confirmPassword} </label>
-              */}
+            </div>
+
+            {/*<div className="relative group">
+              <label htmlFor="confirmPassword"
+                  className="mx-4 px-2 leading-none block text-[#00000080]  text-xs bg-white w-fit font-bold translate-y-2 z-[50] relative group-focus-within:text-black duration-300"
+                >
+                  Confirm Password
+                </label>
+                <input
+                  type="confirmPassword"
+                  name="confirmPassword"
+                  className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+                />
+            </div>*/}
 
             <button type="submit" className="text-white font-bold mt-4 justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
               Sign Up
@@ -180,7 +195,7 @@ export default function SignUpPage() {
           </form>
 
           <div className="w-full relative flex justify-center my-6">
-            <div className="z-10 absolute top-1/2 -translate-y-1/2 border-[1px] border-b-0 border-[#00000055] w-full"></div>
+            <div className="z-10 absolute top-1/2 -translate-y-1/2 border border-b-0 border-[#00000055] w-full"></div>
             <h2 className="relative z-20 bg-white text-[#00000055] font-semibold px-5">Or</h2>
           </div>
 

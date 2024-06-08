@@ -97,25 +97,39 @@ export default function LoginPage() {
           </div>
 
           <form className="w-full" onSubmit={handleSubmit}>
-            <label htmlFor="email" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
-              Email
-            </label>
-            <input
-              type="email"
-              name="email"
-              className="z-[10] relative border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
-            />
-            <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
+            {error && (
+              <label className="text-red-500 text-sm font-medium">
+                {error.username} {error.password}
+              </label>
+            )}
 
-            <label htmlFor="password" className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
-            />
-            <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
+            <div className="relative group">
+              <label
+                htmlFor="email"
+                className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative group-focus-within:text-black duration-300"
+              >
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                className="z-[10] relative border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+              />
+            </div>
+
+            <div className="relative group">
+              <label
+                htmlFor="password"
+                className="block text-[#00000055] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative group-focus-within:text-black duration-300"
+              >
+                Password
+              </label>
+              <input
+                type="password"
+                name="password"
+                className="border-[1px] border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+              />
+            </div>
 
             <button type="submit" className="text-white font-bold mt-4 justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
               Login
