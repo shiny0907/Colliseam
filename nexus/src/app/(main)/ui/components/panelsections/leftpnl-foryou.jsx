@@ -14,7 +14,7 @@ export default function LeftPnlForYou() {
           src={Dropdown}
           width={20}
           height={"auto"}
-          className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 hover:cursor-pointer"
+          className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 cursor-pointer"
         />
       </div>
       <div className="flex flex-col space-y-4 w-full pl-2 pr-2">

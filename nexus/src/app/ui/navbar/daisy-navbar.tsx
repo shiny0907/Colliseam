@@ -15,7 +15,7 @@ export default async function Navbar() {
   }
 
   return (
-    <div className="bg-white px-4 z-40 navbar flex fixed top-0 justify-between font-bold h-16 border-b-black border-t-0 border-opacity-10 border-[1px] border-x-0">
+    <div className="bg-white px-4 z-40 navbar flex fixed top-0 justify-between font-bold h-16 border-b-borderColor border-t-0 border-opacity-10 border-[1px] border-x-0">
       <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />
       <div className="flex-0 items-center justify-center md:justify-start">
         <Link

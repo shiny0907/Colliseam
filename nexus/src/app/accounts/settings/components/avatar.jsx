@@ -77,7 +77,7 @@ export default function Avatar({ uid, url, size, onUpload }) {
       )}
       <div style={{ width: size }} className="flex items-center justify-center">
         <label
-          className="ml-8 bg-gray-200 py-2 px-4 hover:cursor-pointer transition-all ease-in-out duration-100 hover:scale-105 rounded-lg"
+          className="ml-8 bg-gray-200 py-2 px-4 cursor-pointer transition-all ease-in-out duration-100 hover:scale-105 rounded-lg"
           htmlFor="single"
         >
           {uploading ? "Uploading ..." : "Upload"}

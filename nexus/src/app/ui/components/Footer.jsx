@@ -38,10 +38,10 @@ const dataObj = [
 ];
 
 const socialIcons = [
-  { component: <FaDiscord className="text-white select-none" />, key: "discord" },
-  { component: <FaInstagram className="text-white select-none" />, key: "instagram" },
-  { component: <BsGlobe className="text-white select-none" />, key: "globe" },
-  { component: <IoMdMail className="text-white select-none" />, key: "mail" },
+  { component: <FaDiscord className="text-white select-none text-xl" />, key: "discord" },
+  { component: <FaInstagram className="text-white select-none text-xl" />, key: "instagram" },
+  { component: <BsGlobe className="text-white select-none text-xl" />, key: "globe" },
+  { component: <IoMdMail className="text-white select-none text-xl" />, key: "mail" },
 ];
 
 export default function Footer() {
@@ -95,7 +95,7 @@ export default function Footer() {
           </button>
           <div className="flex gap-4">
             {socialIcons.map((icon) => (
-              <div key={icon.key} className="cursor-pointer flex items-center justify-center bg-black w-[2.5rem] h-[2.5rem] rounded-full">
+              <div key={icon.key} className="cursor-pointer flex items-center justify-center bg-black p-3 rounded-full">
                 {icon.component}
               </div>
             ))}
