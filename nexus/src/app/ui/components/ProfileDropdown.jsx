@@ -28,7 +28,7 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
             <p className="font-bold text-2xl">{username}</p>
           </div>
           <div className="w-full pb-2 px-4">
-            <div className="flex items-center justify-center py-2 border-[1px] border-[#00000055] rounded-full">
+            <div className="flex items-center justify-center py-2 border-[1px] border-[#1e1e1e50] rounded-full">
               <Image src={Edit} alt="Edit Icon" width={20} height={"auto"} />
               <button className="ml-2 font-bold">Edit your Profile</button>
             </div>
