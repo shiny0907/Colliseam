@@ -25,7 +25,7 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
               url={"/" + avatarUrl ?? "https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"}
               size={90}
             />
-            <p className="font-bold text-2xl">{username}</p>
+            <p className="font-bold text-xl">{username}</p>
           </div>
           <div className="w-full pb-2 px-4">
             <div className="flex items-center justify-center py-2 border-[1px] border-[#1e1e1e50] rounded-full">

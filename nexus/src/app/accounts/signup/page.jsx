@@ -170,7 +170,7 @@ export default function SignUpPage() {
             </button>
           </form>
 
-          <div className="w-full relative flex justify-center my-6">
+          <div className="w-full relative flex justify-center my-4">
             <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-[#1e1e1e75] w-full"></div>
             <h2 className="z-10 bg-white text-[#1e1e1e75] font-semibold px-5 leading-none">OR</h2>
           </div>
