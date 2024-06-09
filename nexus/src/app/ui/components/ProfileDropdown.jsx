@@ -28,31 +28,31 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
             <p className="font-bold text-xl">{username}</p>
           </div>
           <div className="w-full pb-2 px-4">
-            <div className="flex items-center justify-center py-2 border-[1px] border-[#1E1E1E] border-opacity-50 rounded-full">
+            <div className="flex items-center justify-center py-2 border-[1px] border-black border-opacity-50 rounded-full">
               <Image src={Edit} alt="Edit Icon" width={20} height={"auto"} />
               <button className="ml-2 font-bold">Edit your Profile</button>
             </div>
           </div>
-          <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium border-t border-[#1E1E1E] border-opacity-10 pt-4 px-6">
-            <div className="mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out hover:cursor-pointer hover:bg-[#1E1E1E] hover:bg-opacity-10 rounded-xl px-3 py-1">
+          <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium border-t border-black border-opacity-10 pt-4 px-6">
+            <div className="mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out hover:cursor-pointer hover:bg-black hover:bg-opacity-10 rounded-xl px-3 py-1">
               <Image src={DarkMode} alt="Edit" width={20} height={20} />
               <p>Dark Mode</p>
             </div>
             <Link
               href={`/profile/${username}`}
-              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:cursor-pointer hover:bg-[#1E1E1E] hover:bg-opacity-10 rounded-xl px-3 py-1"
+              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:cursor-pointer hover:bg-black hover:bg-opacity-10 rounded-xl px-3 py-1"
             >
               <Image src={Profile} alt="Edit" width={20} height={20} />
               <p>My Profile</p>
             </Link>
             <Link
               href="/accounts/settings"
-              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1E1E1E] hover:cursor-pointer hover:bg-opacity-10 rounded-xl px-3 py-1"
+              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-black hover:cursor-pointer hover:bg-opacity-10 rounded-xl px-3 py-1"
             >
               <Image src={Settings} alt="Edit" width={20} height={20} />
               <p>Settings</p>
             </Link>
-            <div className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1E1E1E] hover:cursor-pointer hover:bg-opacity-10 rounded-xl px-3 py-1">
+            <div className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-black hover:cursor-pointer hover:bg-opacity-10 rounded-xl px-3 py-1">
               <Image src={Logout} alt="Edit" width={20} height={20} />
               <form action="/auth/signout" method="post">
                 <button className="w-full">Logout</button>
@@ -60,7 +60,7 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
             </div>
             {/* <div>
                             <form action="/auth/signout" method="post">
-                                <button className='hover:bg-[#1E1E1E] hover:bg-opacity-10 rounded-xl px-3 py-1'>Sign Out</button>
+                                <button className='hover:bg-black hover:bg-opacity-10 rounded-xl px-3 py-1'>Sign Out</button>
                             </form>
                         </div> */}
           </div>

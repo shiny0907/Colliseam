@@ -22,7 +22,7 @@ export default function SideNav() {
   ];
 
   return (
-    <div className="text-[#1E1E1E]  h-svh overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between">
+    <div className="text-black  h-svh overflow-y-scroll w-72 pb-2 p-4 border-r-gray-400 border-opacity-50 border-2 border-y-0 border-l-0 flex flex-col justify-between">
       {/* <LeftPnlSect1/>
             <LeftPnlCommunities/>
             <LeftPnlRecent/>

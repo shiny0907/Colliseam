@@ -1,6 +1,6 @@
 export default function AboutCard({ avatarUrl, name, numMembers, numOnlineMembers, description, website, connections, dateCreated, moderators }) {
   return (
-    <div className="w-1/3 bg-componentBackground rounded-2xl flex flex-col gap-4 p-4 text-textColor">
+    <div className="w-1/3 bgwhite rounded-2xl flex flex-col gap-4 p-4 text-black">
       <div className="flex flex-col items-center">
         <img src={avatarUrl} alt="avatar" className="rounded-full w-24 h-24" />
         <h1 className="text-2xl font-bold">{name}</h1>

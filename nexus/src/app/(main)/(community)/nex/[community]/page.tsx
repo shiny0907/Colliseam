@@ -160,16 +160,16 @@ export default async function CommunityPage({ params }: { params: { community: s
     <div className="py-4 px-4 md:px-8 flex flex-col gap-4 w-full mx-auto max-w-[1000px]">
       <section className="w-full rounded-2xl h-72 flex flex-col">
         <BannerBackground avatarUrl={communityInfo.iconUrl} bannerUrl={communityInfo.bannerUrl} communityName={communityInfo.name} />
-        <div className="bg-componentBackground w-full h-[22.5%] px-4 py-2 flex items-center rounded-b-2xl">
+        <div className="bgwhite w-full h-[22.5%] px-4 py-2 flex items-center rounded-b-2xl">
           <div className="w-2/3 h-full flex items-center gap-4 pr-4">
             <details className="dropdown">
-              <summary className="text-textColor font-semibold text-lg m-1 list-none leading-none cursor-pointer">
+              <summary className="text-black font-semibold text-lg m-1 list-none leading-none cursor-pointer">
                 Recent{" "}
                 <svg className="inline" width="15" height="8" viewBox="0 0 15 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 1L7.50106 6.954L14 1" stroke="#1E1E1E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </summary>
-              <ul className="dropdown-menu text-textColor bg-componentBackground rounded-2xl absolute w-full p-2 border border-borderColor">
+              <ul className="dropdown-menu text-black bgwhite rounded-2xl absolute w-full p-2 border border-borderColor">
                 <li className="dropdown-item">Recent</li>
                 <li className="dropdown-item">Top</li>
                 <li className="dropdown-item">New</li>
@@ -178,9 +178,9 @@ export default async function CommunityPage({ params }: { params: { community: s
             <input
               type="text"
               placeholder="Search"
-              className="flex-grow h-8 bg-gray text-textColor border border-borderColor rounded-full px-4 ml-2"
+              className="flex-grow h-8 bg-gray text-black border border-borderColor rounded-full px-4 ml-2"
             />
-            <button className="text-textColor font-semibold leading-0 text-lg">
+            <button className="text-black font-semibold leading-0 text-lg">
               <svg className="inline mr-1" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3.4 5.8H14.2M1 1H16.6M7 10.6H10.6" stroke="#222124" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -188,13 +188,13 @@ export default async function CommunityPage({ params }: { params: { community: s
             </button>
           </div>
           <div className="flex ml-auto">
-            <button className="text-textColor font-bold text-sm rounded-full px-4 py-2 mr-2 border-black border">Create Post</button>
-            <button className="text-textColor font-bold text-sm rounded-full px-4 py-2 border-black border">Joined</button>
+            <button className="text-black font-bold text-sm rounded-full px-4 py-2 mr-2 border-black border">Create Post</button>
+            <button className="text-black font-bold text-sm rounded-full px-4 py-2 border-black border">Joined</button>
           </div>
         </div>
       </section>
       <section className="flex gap-4">
-        <div className="w-2/3 bg-componentBackground rounded-2xl"></div>
+        <div className="w-2/3 bgwhite rounded-2xl"></div>
         <AboutCard
           avatarUrl={communityInfo.iconUrl}
           name={communityInfo.name}

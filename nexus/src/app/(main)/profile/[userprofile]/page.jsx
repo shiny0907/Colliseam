@@ -119,7 +119,7 @@ export default async function ProfileDetails({ params }) {
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
             />
-            <div className="w-2/3 bg-componentBackground rounded-2xl"></div>
+            <div className="w-2/3 bgwhite rounded-2xl"></div>
           </section>
         </div>
       ) : (

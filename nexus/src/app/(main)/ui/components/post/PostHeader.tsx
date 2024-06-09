@@ -10,11 +10,11 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
         <Image src={profilePicture} alt="..." width={300} height={300} className="rounded-full size-10 self-center" />
         <div className="flex flex-col ml-3">
           <div className="flex flex-row">
-            <h3 className="text-lg font-bold text-[#1e1e1e]">{username}</h3>
+            <h3 className="text-lg font-bold text-black">{username}</h3>
             <ol className="flex flox-row  items-center">
               {tags.map((tagName, tagIndex) => {
                 return (
-                  <li key={tagIndex} className="px-2 py-1 ml-3 bg-gray font-medium rounded-full text-[#1e1e1e] text-xs">
+                  <li key={tagIndex} className="px-2 py-1 ml-3 bg-gray font-medium rounded-full text-black text-xs">
                     {tagName}
                   </li>
                 );

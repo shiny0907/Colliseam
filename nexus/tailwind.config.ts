@@ -10,9 +10,6 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // use these like so: bg-primary, text-black, border-primary etc
-      // .btn class can be used now to add our button classes
-      // Check Global.css for the variable values
       colors: {
         primary: "var(--primary)",
         primaryLight: "var(--primaryLight)",
@@ -21,9 +18,7 @@ const config: Config = {
         gray: "var(--gray)",
         black: "var(--black)",
 
-        bodyBackground: "var(--bodyBackground)",
-        componentBackground: "var(--componentBackground)",
-        textColor: "var(--textColor)",
+        bodybg: "var(--bodybg)",
         borderColor: "var(--borderColor)",
       },
 
@@ -34,9 +29,7 @@ const config: Config = {
       darkMode: "class",
       plugins: [],
     },
-    daisyUi: {
-      
-    }
+    daisyUi: {},
   },
   plugins: [require("daisyui")],
 };

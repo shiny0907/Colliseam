@@ -114,9 +114,9 @@ export default function SignUpPage() {
 
       <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
         <nav className="flex items-center justify-between">
-          <button className="flex items-center font-bold gap-2">
+          <Link href="/" className="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
-          </button>
+          </Link>
           <Image src={NexusLogoWebp} width={150} />
         </nav>
 

@@ -22,7 +22,7 @@ export default async function Navbar({ position }) {
 
   return (
     <div
-      className={`bg-[#ffffff] px-4 z-40 navbar flex ${position} top-0 justify-between font-bold h-16 border-b-[#1e1e1e] border-t-0 border-opacity-10 border-[1px] border-x-0`}
+      className={`bg-white px-4 z-40 navbar flex ${position} top-0 justify-between font-bold h-16 border-b-black border-t-0 border-opacity-10 border-[1px] border-x-0`}
       suppressHydrationWarning
     >
       <IoIosMenu className="md:hidden text-3xl text-black cursor-pointer" />

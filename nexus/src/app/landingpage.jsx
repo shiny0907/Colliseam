@@ -104,9 +104,9 @@ export default function LandingPage() {
   return (
     <SmoothScroll>
       <Analytics />
-      <main className="bg-gray gridbg font-bold">
+      <main className="font-bold">
         <section className="h-screen flex justify-evenly items-center">
-          <article className="">
+          <article>
             <h1 className={`text-6xl leading-[1.2] text-black`}>
               A home for <br></br>
               <span className="text-primary">developers,</span> market<br></br> for <span className="text-primary">recruiters</span>
