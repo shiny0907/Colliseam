@@ -106,28 +106,28 @@ export default function LoginPage() {
             <div className="relative group mb-6 mt-2">
               <label
                 htmlFor="email"
-                className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-white text-[#1e1e1e75] text-sm font-bold group-focus-within:text-black duration-300"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-white text-[#1e1e1e50] text-sm font-bold group-focus-within:text-black duration-300"
               >
                 Email
               </label>
               <input
                 type="email"
                 name="email"
-                className="border border-[#1e1e1e75] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
+                className="border border-[#1e1e1e50] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
               />
             </div>
 
             <div className="relative group mb-6">
               <label
                 htmlFor="password"
-                className="absolute top-0 left-5 -translate-y-1/2 px-2 z-50 bg-white text-[#1e1e1e75] text-sm font-bold group-focus-within:text-black duration-300"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 z-50 bg-white text-[#1e1e1e50] text-sm font-bold group-focus-within:text-black duration-300"
               >
                 Password
               </label>
               <input
                 type="password"
                 name="password"
-                className="border border-[#1e1e1e75] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
+                className="border border-[#1e1e1e50] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
               />
             </div>
 
@@ -137,15 +137,15 @@ export default function LoginPage() {
           </form>
 
           <div className="w-full relative flex justify-center my-4">
-            <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-[#1e1e1e75] w-full"></div>
-            <h2 className="z-10 bg-white text-[#1e1e1e75] font-semibold px-5 leading-none">OR</h2>
+            <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-[#1e1e1e50] w-full"></div>
+            <h2 className="z-10 bg-white text-[#1e1e1e50] font-semibold px-5 leading-none">OR</h2>
           </div>
 
           <article className="flex justify-between w-full text-black text-base font-semibold">
-            <button className="border border-[#1e1e1e75] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
+            <button className="border border-[#1e1e1e50] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
               <Image src={Google} className="w-6" /> Sign In With Google
             </button>
-            <button className="border border-[#1e1e1e75] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
+            <button className="border border-[#1e1e1e50] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
               <Image src={Github} className="w-6" /> Sign In With Github
             </button>
           </article>
