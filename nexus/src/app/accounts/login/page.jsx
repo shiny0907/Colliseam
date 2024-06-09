@@ -103,31 +103,31 @@ export default function LoginPage() {
               </label>
             )}
 
-            <div className="relative group mb-4 mt-2">
+            <div className="relative group mb-6 mt-2">
               <label
                 htmlFor="email"
-                className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-white text-[#00000055] text-xs font-bold group-focus-within:text-black duration-300"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-white text-[#00000055] text-sm font-bold group-focus-within:text-black duration-300"
               >
                 Email
               </label>
               <input
                 type="email"
                 name="email"
-                className="border border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+                className="border border-[#00000055] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
               />
             </div>
 
-            <div className="relative group mb-4">
+            <div className="relative group mb-6">
               <label
                 htmlFor="password"
-                className="absolute top-0 left-5 -translate-y-1/2 px-2 z-50 bg-white text-[#00000055] text-xs font-bold group-focus-within:text-black duration-300"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 z-50 bg-white text-[#00000055] text-sm font-bold group-focus-within:text-black duration-300"
               >
                 Password
               </label>
               <input
                 type="password"
                 name="password"
-                className="border border-[#00000055] rounded-full w-full p-3 outline-none bg-transparent focus:border-black duration-300"
+                className="border border-[#00000055] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
               />
             </div>
 
@@ -136,7 +136,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="w-full relative flex justify-center my-3">
+          <div className="w-full relative flex justify-center my-6">
             <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-[#00000055] w-full"></div>
             <h2 className="z-10 bg-white text-[#00000055] font-semibold px-5 leading-none">OR</h2>
           </div>
