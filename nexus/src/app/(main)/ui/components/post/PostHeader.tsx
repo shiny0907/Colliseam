@@ -24,7 +24,7 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
           <time className="text-xs font-semibold text-[#1e1e1e]/50">{time}</time>
         </div>
       </div>
-      <button>
+      <button className="self-start">
         <svg
           className="hover:bg-[#000000]/15 rounded-full p-1 size-7"
           width="20px"
