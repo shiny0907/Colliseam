@@ -1,9 +1,9 @@
-'use client'
+"use client";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 
-import ProfileDropdown from '@/app/ui/components/ProfileDropdown'
+import ProfileDropdown from "@/app/ui/components/ProfileDropdown";
 import AvatarPic from "@/app/accounts/settings/components/AvatarPic";
 
 const supabase = createClient();
@@ -25,11 +25,7 @@ export default function LoggedIn({ user, uid }) {
 
   const getUserInfo = async () => {
     try {
-      const { data, error, status } = await supabase
-        .from('profiles')
-        .select('username, avatar_url')
-        .eq('id', user?.id)
-        .single();
+      const { data, error, status } = await supabase.from("profiles").select("username, avatar_url").eq("id", user?.id).single();
 
       if (error && status !== 406) {
         throw error;
@@ -60,8 +56,8 @@ export default function LoggedIn({ user, uid }) {
       ...prevState,
       profiledropdown: true,
     }));
-    console.log("Profile dropdown visibility: " + visibility.profiledropdown)
-  }
+    console.log("Profile dropdown visibility: " + visibility.profiledropdown);
+  };
 
   const handlePRFLVisibilityLeave = () => {
     hideTimeout = setTimeout(() => {
@@ -70,18 +66,11 @@ export default function LoggedIn({ user, uid }) {
         profiledropdown: false,
       }));
     }, 500); // Adjust delay as needed
-  }
+  };
 
   return (
-    <div
-      className=" relative flex items-center justify-center"
-      
-    >
-      <div 
-        className=" relative"
-        onMouseEnter={handlePRFLVisibility}
-        onMouseLeave={handlePRFLVisibilityLeave}
-      >
+    <div className="relative flex items-center justify-center">
+      <div className="relative" onMouseEnter={handlePRFLVisibility} onMouseLeave={handlePRFLVisibilityLeave}>
         <div className="flex items-center">
           <button className="w-12 rounded-full transition-all duration-100 ease-in-out hover:scale-105">
             <AvatarPic
@@ -91,9 +80,7 @@ export default function LoggedIn({ user, uid }) {
             />
           </button>
         </div>
-        {/* <div className="hidden group-hover:block fixed hover:cursor-default -right-0"> */}
-          <ProfileDropdown visibility={visibility.profiledropdown}  avatarUrl={userInfo.avatarUrl} uuid={uid} username={userInfo.username} />
-        {/* </div> */}
+        <ProfileDropdown visibility={visibility.profiledropdown} avatarUrl={userInfo.avatarUrl} uuid={uid} username={userInfo.username} />
       </div>
     </div>
   );
