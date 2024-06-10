@@ -1,9 +1,4 @@
-import AboutUserCard from "../components/Aboutusercard";
-import AchievementsCard from "../components/AchievementsCard";
-import CoursesCard from "../components/Coursescard";
-import LevelCard from "../components/Levelcard"; // Import the correct module for LevelCard component
 import ProfileDNE from "./ProfileDNE";
-import CommunitiesIn from "../components/CommunitiesIn";
 import BannerCard from "../components/bannerCard";
 import BioCard from "../components/bioCard";
 import { createClient } from "@/utils/supabase/server";
@@ -124,7 +119,7 @@ export default async function ProfileDetails({ params }) {
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
             />
-            <div className="w-2/3 bg-componentBackground rounded-2xl"></div>
+            <div className="w-2/3 bgwhite rounded-2xl"></div>
           </section>
         </div>
       ) : (

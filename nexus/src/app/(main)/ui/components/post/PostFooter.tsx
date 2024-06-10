@@ -32,33 +32,91 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         {/* VOTING GROUP */}
         <div className="flex flex-row items-center">
           {/* UPVOTE */}
-          <IconContext.Provider value={iconStyle}>
-            <button onClick={registerUpvote} className="hover:bg-[#000000]/15 rounded-full p-1">
-              {!upvoteState ? <BiUpvote /> : <BiSolidUpvote />}
-            </button>
-          </IconContext.Provider>
+          <button onClick={registerUpvote} className="hover:bg-[#000000]/15 rounded-full p-1">
+            {!upvoteState ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1E1E1E"
+                strokeWidth="1.85"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M9 20v-8h-3.586a1 1 0 0 1 -.707 -1.707l6.586 -6.586a1 1 0 0 1 1.414 0l6.586 6.586a1 1 0 0 1 -.707 1.707h-3.586v8a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="#1E1E1E"
+                stroke="#1E1E1E"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M9 20v-8h-3.586a1 1 0 0 1 -.707 -1.707l6.586 -6.586a1 1 0 0 1 1.414 0l6.586 6.586a1 1 0 0 1 -.707 1.707h-3.586v8a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+              </svg>
+            )}
+          </button>
           {/* STATS */}
           <data className="mx-0.5">{voteStat}</data>
           {/* DOWNVOTE */}
-          <IconContext.Provider value={iconStyle}>
-            <button onClick={registerDownvote} className="hover:bg-[#000000]/15 rounded-full p-1">
-              {!downvoteState ? <BiDownvote /> : <BiSolidDownvote />}
-            </button>
-          </IconContext.Provider>
+          <button onClick={registerDownvote} className="hover:bg-[#000000]/15 text-xl rounded-full p-1">
+            {!downvoteState ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1E1E1E"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="#1E1E1E"
+                stroke="#1E1E1E"
+                strokeWidth="1.85"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z" />
+              </svg>
+            )}
+          </button>
         </div>
         {/* COMMENT BUTTON */}
         <button className="flex flex-row ml-5 items-center hover:bg-[#000000]/15 rounded-full py-1 px-2">
-          <IconContext.Provider value={iconStyle}>
-            <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M7.79135 25.2L13.6348 19.3566H23.2C24.3046 19.3566 25.2 18.4611 25.2 17.3566V4.80005C25.2 3.69548 24.3046 2.80005 23.2 2.80005H4.80005C3.69548 2.80005 2.80005 3.69548 2.80005 4.80005V17.3566C2.80005 18.4611 3.69548 19.3566 4.80005 19.3566H7.79135V25.2Z"
-                stroke="#1E1E1E"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </IconContext.Provider>
+          <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M7.79135 25.2L13.6348 19.3566H23.2C24.3046 19.3566 25.2 18.4611 25.2 17.3566V4.80005C25.2 3.69548 24.3046 2.80005 23.2 2.80005H4.80005C3.69548 2.80005 2.80005 3.69548 2.80005 4.80005V17.3566C2.80005 18.4611 3.69548 19.3566 4.80005 19.3566H7.79135V25.2Z"
+              stroke="#1E1E1E"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <data className="ml-1">{numberOfComments}</data>
         </button>
         {/* VIEWS STATS */}
@@ -79,11 +137,30 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         </div>
       </div>
       {/* BOOKMARK BUTTON */}
-      <IconContext.Provider value={iconStyle}>
-        <button onClick={registerFavorite} className="hover:bg-[#000000]/15 rounded-full p-1">
-          {!favoriteState ? <BiBookmark /> : <BiSolidBookmark />}
-        </button>
-      </IconContext.Provider>
+
+      <button onClick={registerFavorite} className="hover:bg-[#000000]/15 rounded-full p-1">
+        {!favoriteState ? (
+          <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
+              stroke="#1E1E1E"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
+            />
+          </svg>
+        ) : (
+          <svg width="20px" height="20px" viewBox="0 0 28 28" fill="black" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
+              stroke="#1E1E1E"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
+            />
+          </svg>
+        )}
+      </button>
     </div>
   );
 }

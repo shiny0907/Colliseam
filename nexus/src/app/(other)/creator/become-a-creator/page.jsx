@@ -24,7 +24,7 @@ export default function BecomeCreator() {
   return (
     <div className="bg-gray flex flex-col  ">
       <div className="h-svh flex flex-row justify-center mt-48">
-        <div className="flex space-x-4 text-[#1E1E1E]  text-6xl">
+        <div className="flex space-x-4 text-black  text-6xl">
           <h1 className="start font-bold opacity-0 translate-y-10"> So... </h1>
           <h1 className="start font-bold opacity-0 translate-y-10"> you </h1>
           <h1 className="start font-bold opacity-0 translate-y-10"> want </h1>

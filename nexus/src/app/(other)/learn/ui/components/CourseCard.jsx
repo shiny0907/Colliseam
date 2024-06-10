@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Card({ name, enrolled, link, image }) {
   return (
-    <div className="flex flex-col h-48 rounded-lg bg-[#A4BDE2] font-semibold p-4 transition-all duration-150 hover:scale-105 hover:cursor-pointer hover:drop-shadow-courses ">
+    <div className="flex flex-col h-48 rounded-lg bg-[#A4BDE2] font-semibold p-4 transition-all duration-150 hover:scale-105 cursor-pointer hover:drop-shadow-courses ">
       <Link href={link}>
         <div>
           <h1>{name}</h1>

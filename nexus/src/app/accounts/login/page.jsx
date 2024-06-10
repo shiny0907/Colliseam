@@ -1,15 +1,18 @@
 "use client";
 import { useState } from "react";
+
 import { login } from "@/app/login/action";
+import { accountExists } from "@/utils/supabase/checks/functs";
+
 import Link from "next/link";
+
 import Image from "next/image";
 import MedalTrophy from "../../../../public/images/accounts-medal.webp";
 import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
-import { accountExists } from "@/utils/supabase/checks/functs";
 
 import { FaChevronLeft } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
-import { FaGoogle } from "react-icons/fa";
+import Google from "../../../../public/icons/accounts-google.png";
+import Github from "../../../../public/icons/accounts-github.png";
 
 export default function LoginPage() {
   const [error, setError] = useState({
@@ -63,79 +66,81 @@ export default function LoginPage() {
   };
 
   return (
-    <>
-      <main className="bg-primaryLight h-screen flex items-center text-black">
-        <section className="w-[38%] h-full rounded-r-3xl p-[2vw]">
-          <h1 className="text-5xl leading-snug font-bold mb-4 text-primaryDark">
-            Login and Resume <br />
-            Your Journey!
-          </h1>
-          <div className="w-[110%] z-50 relative translate-x-12">
-            <Image src={MedalTrophy} className="w-full" />
-          </div>
-        </section>
+    <main className="bg-primaryLight overflow-hidden h-screen flex items-center text-black">
+      <section className="w-[38%] h-full rounded-r-3xl p-[2vw]">
+        <h1 className="text-5xl leading-snug font-bold mb-4 text-primaryDark">
+          Login and Resume <br />
+          Your Journey!
+        </h1>
+        <div className="w-[110%] z-50 relative translate-x-12">
+          <Image src={MedalTrophy} className="w-full" />
+        </div>
+      </section>
 
         <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
           <nav className="flex items-center justify-between">
-            <button className="flex items-center font-bold gap-2 transition-all duration-150 ease-in-out hover:-translate-x-2 ">
+            <button className="flex items-center font-bold gap-2">
               <FaChevronLeft /> Back
             </button>
             <Image src={NexusLogoWebp} width={150} />
           </nav>
 
-          <div className="w-[60%] mx-auto flex-1 flex items-center justify-center flex-col">
-            <div className="w-full mb-6">
-              <h1 className="font-bold mb-2 text-5xl">Welcome Back</h1>
-              <p className="font-semibold">
-                Don't have an account yet?{" "}
-                <Link href="/accounts/signup" className=" text-primary">
-                  Sign Up
-                </Link>
-              </p>
-            </div>
+        <div className="w-[60%] mx-auto flex-1 flex items-center justify-center flex-col">
+          <div className="w-full mb-6">
+            <h1 className="font-bold mb-2 text-5xl">Welcome</h1>
+            <p className="font-semibold">
+              Don't have an account?{" "}
+              <Link href="/accounts/signup" className=" text-primary">
+                Sign Up
+              </Link>
+            </p>
+          </div>
 
             <form className="w-full" onSubmit={handleSubmit}>
-              <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs rounded-full bg-white w-fit font-bold translate-y-3 z-[50] relative">
+              <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
                 Email
               </label>
               <input
                 type="email"
                 name="email"
-                className="z-[10] relative border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+                className="border border-[#1e1e1e50] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
               />
-              <label className="block text-red-500 text-sm font-medium ml-4"> {error.email} </label>
+            </div>
 
-              <label htmlFor="password" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+            <div className="relative group mb-6">
+              <label
+                htmlFor="password"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 z-50 bg-white text-[#1e1e1e50] text-sm font-bold group-focus-within:text-black duration-300"
+              >
                 Password
               </label>
               <input
                 type="password"
                 name="password"
-                className="border-2 border-borderColor rounded-full w-full p-3 outline-none bg-transparent focus:border-primaryLight duration-300"
+                className="border border-[#1e1e1e50] rounded-full w-full p-3 pl-4 outline-none bg-transparent focus:border-black duration-300"
               />
-              <label className="block text-red-500 text-sm font-medium ml-4"> {error.password} </label>
-
-              <button type="submit" className="text-white font-bold mt-4 justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
-                Login
-              </button>
-            </form>
-
-            <div className="w-full relative flex justify-center my-4">
-              <div className="z-10 absolute top-1/2 -translate-y-1/2 border border-borderColor w-full"></div>
-              <h2 className="relative z-20 bg-white text-[#00000080] px-5">Or</h2>
             </div>
 
-            <article className="flex justify-between w-full gap-4 text-base font-semibold">
-              <button className="border border-[#00000055] rounded-full px-6 py-3 flex items-center justify-center gap-2 w-1/2">
-                <FaGoogle /> Sign In With Google
-              </button>
-              <button className="border border-[#00000055] rounded-full px-6 py-3 flex items-center justify-center gap-2 w-1/2">
-                <FaGithub /> Sign In With Github
-              </button>
-            </article>
+            <button type="submit" className="text-white font-bold justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
+              Login
+            </button>
+          </form>
+
+          <div className="w-full relative flex justify-center my-4">
+            <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-[#1e1e1e50] w-full"></div>
+            <h2 className="z-10 bg-white text-[#1e1e1e50] font-semibold px-5 leading-none">OR</h2>
           </div>
-        </section>
-      </main>
-    </>
+
+          <article className="flex justify-between w-full text-black text-base font-semibold">
+            <button className="border border-[#1e1e1e50] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
+              <Image src={Google} className="w-6" /> Sign In With Google
+            </button>
+            <button className="border border-[#1e1e1e50] rounded-full w-[47%] py-3 flex items-center justify-center gap-2">
+              <Image src={Github} className="w-6" /> Sign In With Github
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
   );
 }

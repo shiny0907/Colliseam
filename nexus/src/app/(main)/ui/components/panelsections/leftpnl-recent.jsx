@@ -18,7 +18,7 @@ export default function LeftPnlRecent() {
           src={Dropdown}
           width={20}
           height={"auto"}
-          className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 hover:cursor-pointer"
+          className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 cursor-pointer"
         />
       </div>
     </div>

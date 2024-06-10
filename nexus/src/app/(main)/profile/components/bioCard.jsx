@@ -15,7 +15,7 @@ export default function BioCard({
   connections,
 }) {
   return (
-    <div className="w-1/3 bg-componentBackground rounded-2xl flex flex-col gap-4 p-4 text-textColor">
+    <div className="w-1/3 bgwhite rounded-2xl flex flex-col gap-4 p-4 text-black">
       <div className="flex flex-col">
         <h1 className="text-2xl font-bold">{title}</h1>
         <p className="text-sm font-semibold text-stone-400">{subtitle}</p>
@@ -59,12 +59,12 @@ export default function BioCard({
       {hours > 0 && (
         <div>
           <p className="font-semibold">Hire {name}</p>
-          <div className="flex justify-between rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
+          <div className="flex justify-between rounded-2xl border-borderColor border w-full pl-4 pr-2 py-2 text-xs">
             <div className="flex flex-col">
               <p className="font-semibold">Open for {availability}</p>
               <p className="font-semibold text-stone-400">{hours}h/week</p>
             </div>
-            <a href="#" className="bg-gray p-2 rounded-lg font-semibold">
+            <a href="#" className="bg-gray p-2 rounded-xl font-semibold">
               View Work Profile
             </a>
           </div>

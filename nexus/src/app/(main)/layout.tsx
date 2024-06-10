@@ -4,6 +4,7 @@ import { createClient } from "@/utils/supabase/server";
 import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
 
 import LeftPanel from "./ui/components/leftpanel";
+import Navbar from "../ui/components/Navbar";
 import CreatePost from "./ui/functionality/createpost";
 import CreateCommunity from "./ui/functionality/createcommunity";
 
@@ -44,7 +45,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <VisibilityProvider>
-      <div className="h-auto md:flex md:flex-row bg-gray relative top-[var(--header-height)]">
+      <Navbar position="fixed" />
+
+      <div className="h-auto md:flex md:flex-row relative top-[var(--header-height)]">
         <LeftPanel />
         {children}
       </div>

@@ -1,4 +1,5 @@
-import Post from "@/app/(main)/ui/components/post/Post";
+import BannerBackground from "./components/bannerBackground";
+import AboutCard from "./components/aboutCard";
 import type { headerData, footerData, bodyData } from "@/app/(main)/ui/components/post/types";
 import pfp from "./components/images/profilePicture.png";
 import img1 from "./components/images/1img.png";
@@ -6,12 +7,12 @@ import img2 from "./components/images/2img.png";
 import img3 from "./components/images/3img.png";
 import img4 from "./components/images/4img.png";
 import img5 from "./components/images/5img.png";
+import { BiCaretDown } from "react-icons/bi";
 
 import { createClient } from "@/utils/supabase/server";
 
 export default async function CommunityPage({ params }: { params: { community: string } }) {
-  const discord =
-    "https://media.discordapp.net/attachments/1238446257861693531/1247669479849070653/image.png?ex=6660de40&is=665f8cc0&hm=530374db2a191fb16affc35f63e829ad55f15fde680ab3b54450988bcf7b5e75&=&format=webp&quality=lossless&width=960&height=506";
+  const discord = "https://www.searchenginejournal.com/wp-content/uploads/2022/06/image-search-1600-x-840-px-62c6dc4ff1eee-sej.png";
   const discord2 =
     "https://cdn.discordapp.com/attachments/747991640542806017/1247704860724564018/IMG_3844.png?ex=6660ff34&is=665fadb4&hm=f59a5857ca8446bf3d4caa9eed381fad4877a5ee074ce9835c9c98ee80d13cfe&";
   const headerData1: headerData = {
@@ -31,7 +32,7 @@ export default async function CommunityPage({ params }: { params: { community: s
   const bodyData1: bodyData = {
     title: "Best AI works I have ever seen",
     content: "",
-    images: [img2, img1, img3],
+    images: [img1, img2, img4, img5, img5],
     isQuestion: false,
   };
 
@@ -104,8 +105,14 @@ export default async function CommunityPage({ params }: { params: { community: s
     owner: "",
     name: "",
     description: "",
+    iconUrl: "",
+    bannerUrl: "",
     memberIDs: [],
     postIDs: [],
+    website: "",
+    connections: {},
+    dateCreated: "",
+    moderators: Array<{ username: string | null; avatarUrl: string }>(),
   };
 
   const { data, error } = await supabase.from("communities").select("*").ilike("name", params.community.replaceAll("-", " ")).single();
@@ -118,6 +125,25 @@ export default async function CommunityPage({ params }: { params: { community: s
     communityInfo.description = data?.description;
     communityInfo.memberIDs = data?.list_members;
     communityInfo.postIDs = data?.list_posts;
+    communityInfo.iconUrl = `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${data?.icon_image}`;
+    communityInfo.bannerUrl = data?.banner;
+    communityInfo.website = data?.website;
+    communityInfo.connections = data?.connections;
+    communityInfo.dateCreated = data?.created_at;
+
+    const moderators = data?.list_moderators;
+    for (let i = 0; i < moderators.length; i++) {
+      const moderator = moderators[i];
+      const { data, error } = await supabase.from("profiles").select("username, avatar_url").eq("id", moderator).single();
+      if (error) {
+        console.log("Error getting moderator data: " + error.message);
+      } else {
+        communityInfo.moderators.push({
+          username: data?.username,
+          avatarUrl: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data?.avatar_url}`,
+        });
+      }
+    }
   }
 
   // const posts = [];
@@ -130,21 +156,57 @@ export default async function CommunityPage({ params }: { params: { community: s
   //   }
   // }
 
-  console.log("Community info: " + communityInfo);
-
   return (
-    <div className="grid grid-cols-12 grid-rows-12">
-      {/* Header */}
-      <div className=""></div>
-      {/* Posts */}
-      <div className="row-start-3 row-span-12 col-start-3 col-end-8 rounded-xl pt-2 bg-[#FFFF]">
-        <Post headerData={headerData1} bodyData={bodyData1} footerData={footerData1} />
-        <Post headerData={headerData2} bodyData={bodyData2} footerData={footerData2} />
-        <Post headerData={headerData3} bodyData={bodyData3} footerData={footerData3} />
-        <Post headerData={headerData4} bodyData={bodyData4} footerData={footerData4} />
-      </div>
-      {/* Infobar */}
-      <div className=""></div>
+    <div className="py-4 px-4 md:px-8 flex flex-col gap-4 w-full mx-auto max-w-[1000px]">
+      <section className="w-full rounded-2xl h-72 flex flex-col">
+        <BannerBackground avatarUrl={communityInfo.iconUrl} bannerUrl={communityInfo.bannerUrl} communityName={communityInfo.name} />
+        <div className="bgwhite w-full h-[22.5%] px-4 py-2 flex items-center rounded-b-2xl">
+          <div className="w-2/3 h-full flex items-center gap-4 pr-4">
+            <details className="dropdown">
+              <summary className="text-black font-semibold text-lg m-1 list-none leading-none cursor-pointer">
+                Recent{" "}
+                <svg className="inline" width="15" height="8" viewBox="0 0 15 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L7.50106 6.954L14 1" stroke="#1E1E1E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <ul className="dropdown-menu text-black bgwhite rounded-2xl absolute w-full p-2 border border-borderColor">
+                <li className="dropdown-item">Recent</li>
+                <li className="dropdown-item">Top</li>
+                <li className="dropdown-item">New</li>
+              </ul>
+            </details>
+            <input
+              type="text"
+              placeholder="Search"
+              className="flex-grow h-8 bg-gray text-black border border-borderColor rounded-full px-4 ml-2"
+            />
+            <button className="text-black font-semibold leading-0 text-lg">
+              <svg className="inline mr-1" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.4 5.8H14.2M1 1H16.6M7 10.6H10.6" stroke="#222124" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Filter
+            </button>
+          </div>
+          <div className="flex ml-auto">
+            <button className="text-black font-bold text-sm rounded-full px-4 py-2 mr-2 border-black border">Create Post</button>
+            <button className="text-black font-bold text-sm rounded-full px-4 py-2 border-black border">Joined</button>
+          </div>
+        </div>
+      </section>
+      <section className="flex gap-4">
+        <div className="w-2/3 bgwhite rounded-2xl"></div>
+        <AboutCard
+          avatarUrl={communityInfo.iconUrl}
+          name={communityInfo.name}
+          description={communityInfo.description}
+          numMembers={communityInfo.memberIDs.length}
+          numOnlineMembers={3}
+          website={communityInfo.website}
+          connections={communityInfo.connections}
+          dateCreated={communityInfo.dateCreated}
+          moderators={communityInfo.moderators}
+        />
+      </section>
     </div>
   );
 }
