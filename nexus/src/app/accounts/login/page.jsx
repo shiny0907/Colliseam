@@ -77,13 +77,13 @@ export default function LoginPage() {
         </div>
       </section>
 
-        <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
-          <nav className="flex items-center justify-between">
-            <button className="flex items-center font-bold gap-2">
-              <FaChevronLeft /> Back
-            </button>
-            <Image src={NexusLogoWebp} width={150} />
-          </nav>
+      <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
+        <nav className="flex items-center justify-between">
+          <button className="flex items-center font-bold gap-2">
+            <FaChevronLeft /> Back
+          </button>
+          <Image src={NexusLogoWebp} width={150} />
+        </nav>
 
         <div className="w-[60%] mx-auto flex-1 flex items-center justify-center flex-col">
           <div className="w-full mb-6">
@@ -96,8 +96,18 @@ export default function LoginPage() {
             </p>
           </div>
 
-            <form className="w-full" onSubmit={handleSubmit}>
-              <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+          <form className="w-full" onSubmit={handleSubmit}>
+            {error && (
+              <label className="text-red-500 text-sm font-medium">
+                {error.username} {error.password}
+              </label>
+            )}
+
+            <div className="relative group mb-6 mt-2">
+              <label
+                htmlFor="email"
+                className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-white text-[#1e1e1e50] text-sm font-bold group-focus-within:text-black duration-300"
+              >
                 Email
               </label>
               <input
