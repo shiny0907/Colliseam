@@ -77,7 +77,7 @@ export default function LoginPage() {
 
         <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
           <nav className="flex items-center justify-between">
-            <button className="flex items-center font-bold gap-2 transition-all duration-150 ease-in-out hover:-translate-x-4 ">
+            <button className="flex items-center font-bold gap-2 transition-all duration-150 ease-in-out hover:-translate-x-2 ">
               <FaChevronLeft /> Back
             </button>
             <Image src={NexusLogoWebp} width={150} />
@@ -95,7 +95,7 @@ export default function LoginPage() {
             </div>
 
             <form className="w-full" onSubmit={handleSubmit}>
-              <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs bg-white w-fit font-bold translate-y-3 z-[50] relative">
+              <label htmlFor="email" className="block text-[#00000080] px-3 mx-3 text-xs rounded-full bg-white w-fit font-bold translate-y-3 z-[50] relative">
                 Email
               </label>
               <input
