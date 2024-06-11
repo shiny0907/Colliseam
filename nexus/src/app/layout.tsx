@@ -20,9 +20,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const { data } = await supabase.auth.getUser();
   return (
     <html lang="en">
-      <head>
+      {/* <head>
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-      </head>
+      </head> */}
       <body className={`${inter.className} `}>
         <main className={`min-h-screen bg-bodybg`}>
           {children}
