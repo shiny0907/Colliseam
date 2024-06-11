@@ -28,12 +28,12 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
             <p className="font-bold text-xl">{username}</p>
           </div>
           <div className="w-full pb-2 px-4">
-            <div className="flex items-center justify-center py-2 border-[1px] border-black border-opacity-50 rounded-full">
+            <div className="flex items-center justify-center py-2 border-[1px] border-[#1e1e1e50] rounded-full">
               <Image src={Edit} alt="Edit Icon" width={20} height={"auto"} />
               <button className="ml-2 font-bold">Edit your Profile</button>
             </div>
           </div>
-          <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium border-t border-black border-opacity-10 pt-4 px-6">
+          <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium border-t border-[#1e1e1e10] pt-4 px-6">
             <div className="mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out cursor-pointer hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1">
               <Image src={DarkMode} alt="Edit" width={20} height={20} />
               <p>Dark Mode</p>
