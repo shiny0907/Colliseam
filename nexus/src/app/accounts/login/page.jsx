@@ -13,6 +13,7 @@ import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
 import { FaChevronLeft } from "react-icons/fa";
 import Google from "../../../../public/icons/accounts-google.png";
 import Github from "../../../../public/icons/accounts-github.png";
+import TransitionLink from "@/app/ui/components/TransitionLink";
 
 export default function LoginPage() {
   const [error, setError] = useState({
@@ -79,9 +80,9 @@ export default function LoginPage() {
 
       <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
         <nav className="flex items-center justify-between">
-          <button className="flex items-center font-bold gap-2">
+          <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
-          </button>
+          </TransitionLink>
           <Image src={NexusLogoWebp} width={150} />
         </nav>
 
@@ -90,9 +91,9 @@ export default function LoginPage() {
             <h1 className="font-bold mb-2 text-5xl">Welcome</h1>
             <p className="font-semibold">
               Don't have an account?{" "}
-              <Link href="/accounts/signup" className=" text-primary">
+              <TransitionLink href="/accounts/signup" customClass="text-primary">
                 Sign Up
-              </Link>
+              </TransitionLink>
             </p>
           </div>
 
