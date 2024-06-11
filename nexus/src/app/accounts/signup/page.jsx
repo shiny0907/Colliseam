@@ -11,6 +11,7 @@ import NexusLogoWebp from "../../../../public/nexusbrand/nexuslogo.svg";
 import { FaChevronLeft } from "react-icons/fa";
 
 import { accountExists } from "@/utils/supabase/checks/functs";
+import TransitionLink from "@/app/ui/components/TransitionLink";
 
 export default function SignUpPage() {
   const [error, setError] = useState({
@@ -114,9 +115,9 @@ export default function SignUpPage() {
 
       <section className="h-full bg-white w-[62%] rounded-l-[2rem] p-[2vw] flex flex-col">
         <nav className="flex items-center justify-between">
-          <Link href="/" className="flex items-center font-bold gap-2">
+          <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
-          </Link>
+          </TransitionLink>
           <Image src={NexusLogoWebp} width={150} />
         </nav>
 
@@ -125,9 +126,9 @@ export default function SignUpPage() {
             <h1 className="font-bold mb-2 text-5xl">Join Us</h1>
             <p className="font-semibold">
               Already have an account?{" "}
-              <Link href="/accounts/login" className=" text-primary">
+              <TransitionLink href="/accounts/login" className=" text-primary">
                 Login
-              </Link>
+              </TransitionLink>
             </p>
           </div>
           <form className="w-full" onSubmit={handleSubmitStep1}>

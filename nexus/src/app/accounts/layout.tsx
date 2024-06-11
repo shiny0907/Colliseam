@@ -7,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <div className="bg-gray">{children}</div>
-    </>
-  );
+  return <div className="bg-bodybg">{children}</div>;
 }
