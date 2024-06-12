@@ -106,6 +106,7 @@ export default function Feed() {
           .single();
         if (communityError) console.log("Error fetching community info: ", communityError.message);
 
+        
         // return {
         //   datePosted: new Date(postData.created_at).toLocaleDateString(),
         //   authorID: postData.author_id,
@@ -134,7 +135,7 @@ export default function Feed() {
           bodyData: {
             title: postData.title,
             content: postData.content,
-            images: postData.images,
+            images: postData.images ?? [],
           },
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,
