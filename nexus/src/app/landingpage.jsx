@@ -216,32 +216,22 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="h-screen flex">
+        <section className="h-screen flex items-center">
           <div className="flex items-center justify-center w-[45%] h-full bg-primaryLight rounded-xl">
             <Image src={ChattingPhone} width={400} height={600} alt="Man programming." />
           </div>
 
-          <div className="flex pt-16 w-[55%] pr-20">
-            <div className="mx-20 bg-primaryLight h-[26rem] p-1 w-2 rounded-full flex flex-col">
-              <div className="bg-primary w-12 h-12 rounded-full" />
-              <div className="bg-primaryLight w-12 h-12 rounded-full" />
-              <div className="bg-primaryLight w-12 h-12 rounded-full" />
-              <div className="bg-primaryLight w-12 h-12 rounded-full" />
-            </div>
-
-            <div>
-              <h1 className={"text-4xl font-bold text-primaryDark mb-4"}>Our Features</h1>
-
-              <div className="flex flex-col gap-8 mt-16 border-l-2">
-                {dataObj3.map(({ heading, desc }) => {
-                  return (
-                    <div key={heading} className="flex flex-col w-full">
-                      <h1 className={`font-bold text-2xl mb-2 ${heading === "Community" ? "text-primary" : "text-black opacity-75"}`}>{heading}</h1>
-                      <p className="font-semibold text-black text-sm">{desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
+          <div className="flex w-[55%] flex-col gap-8 px-20">
+            <h1 className={"text-4xl font-bold text-primaryDark mb-4"}>Our Features</h1>
+            <div className="flex flex-col gap-8">
+              {dataObj3.map(({ heading, desc }) => {
+                return (
+                  <div key={heading} className="flex flex-col w-full">
+                    <h1 className={`font-bold text-2xl mb-2 ${heading === "Community" ? "text-primary" : "text-black opacity-75"}`}>{heading}</h1>
+                    <p className="font-semibold text-black text-sm">{desc}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
