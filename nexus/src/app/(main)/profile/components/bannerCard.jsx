@@ -23,7 +23,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl })
       }}
       className="w-full rounded-2xl h-72 flex"
     >
-      <div className="bgwhite w-full h-[22.5%] px-4 pt-2 flex items-center self-end rounded-b-2xl">
+      <div className="bg-white w-full h-[22.5%] px-4 pt-2 flex items-center self-end rounded-b-2xl">
         <img src={avatarUrl} alt="Avatar" className="w-32 h-32 rounded-full self-end bottom-0 border-white border-[3px]" />
         <div className="ml-4 pb-2">
           <h1 className="text-black font-bold text-2xl">{fullname}</h1>

@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
       </head> */}
       <body className={`${inter.className} `}>
-        <main className={`min-h-screen bg-bodybg`}>
+        <main className={`bg-bodybg`}>
           {children}
           <Analytics />
           <SpeedInsights />

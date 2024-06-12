@@ -15,7 +15,7 @@ export default function BioCard({
   connections,
 }) {
   return (
-    <div className="w-1/3 bgwhite rounded-2xl flex flex-col gap-4 p-4 text-black">
+    <div className="w-1/3 bg-white rounded-2xl flex flex-col gap-4 p-4 text-black">
       <div className="flex flex-col">
         <h1 className="text-2xl font-bold">{title}</h1>
         <p className="text-sm font-semibold text-stone-400">{subtitle}</p>
