@@ -4,7 +4,7 @@ import PostHeader from "./PostHeader";
 import PostFooter from "./PostFooter";
 import PostBody from "./PostBody";
 
-export default function CommunityPost({ headerData, footerData, bodyData }: { headerData: headerData; footerData: footerData; bodyData: bodyData }) {
+export default function Post({ headerData, footerData, bodyData }: { headerData: headerData; footerData: footerData; bodyData: bodyData }) {
   return (
     <div className="flex flex-col bg-white border-b border-[#000000] border-opacity-10 py-3 px-6 ">
       {/* header */}
