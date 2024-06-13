@@ -9,7 +9,7 @@ export interface headerData {
 export interface bodyData {
   title: string;
   content: string;
-  images: string[] | StaticImport[];
+  images: string[];
   isQuestion: boolean;
 }
 export interface footerData {
