@@ -3,7 +3,7 @@
 import { animatePageIn } from "@/utils/animations";
 import { useEffect } from "react";
 import Image from "next/image";
-import NexusLogoWebp from "../../../public/nexusbrand/nexusLogoIcon.svg";
+import NexusLogoWebp from "../../../public/nexusbrand/logoIconTransparentBg.svg";
 
 export default function Template({ children }: { children: React.ReactNode }) {
   useEffect(() => {
