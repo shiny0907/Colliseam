@@ -133,7 +133,7 @@ export default function Feed() {
           headerData: {
             username: communityData.name,
             tags: postData.flairs,
-            time: new Date(postData.created_at).toLocaleDateString(),
+            time: postData.created_at,
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/community_icon/${communityData.icon_image}`,
           },
           bodyData: {

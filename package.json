@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
+    "@types/react-timeago": "^4.1.7",
     "daisyui": "^4.7.3"
   }
 }

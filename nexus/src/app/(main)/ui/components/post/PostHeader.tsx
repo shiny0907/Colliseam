@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import { headerData } from "./types";
+import TimeAgo from 'react-timeago'
+
 // import {BiDotsHorizontalRounded } from "react-icons/bi";
 
 export default function PostHeader({ username, tags, time, profilePicture }: headerData) {
@@ -21,7 +23,9 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
               })}
             </ol>
           </div>
-          <time className="text-xs font-semibold text-[#1e1e1e]/50">{time}</time>
+          <time className="text-xs font-semibold text-[#1e1e1e]/50">
+            <TimeAgo date={time}/>
+          </time>
         </div>
       </div>
       <button className="self-start">
