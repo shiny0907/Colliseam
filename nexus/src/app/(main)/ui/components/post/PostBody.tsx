@@ -21,9 +21,7 @@ export default function PostBody({ title, content, images, displayMode }: bodyDa
             <h2 className="font-bold text-black">{title}</h2>
             <p className="text-sm font-medium text-black">{content}</p>
           </div>
-          <div className="col-start-4 col-end-5">
-            {images.length > 0 && <MiniThumbnail {...miniThumbnailData} />}
-          </div>
+          <div className="col-start-4 col-end-5">{images.length > 0 && <MiniThumbnail {...miniThumbnailData} />}</div>
         </div>
       );
 
