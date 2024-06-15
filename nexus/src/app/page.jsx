@@ -29,18 +29,8 @@ export default function Home() {
 
           <div className="relative text-center flex flex-col items-center w-[60%] mt-24">
             {/* Stars */}
-            {[
-              { top: "0", left: "0" },
-              { top: "0", right: "0" },
-              { bottom: "0", right: "0" },
-              { bottom: "0", left: "0" },
-            ].map((position, index) => (
-              <BsPlusLg
-                key={index}
-                className={`opacity-20 scale-y-125 absolute ${Object.keys(position)[0]}-${Object.values(position)[0]} ${Object.keys(position)[1]}-${
-                  Object.values(position)[1]
-                }`}
-              />
+            {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((position, index) => (
+              <BsPlusLg key={index} className={`opacity-20 scale-y-125 absolute ${position}`} />
             ))}
 
             <h1 className="font-fira font-extrabold text-5xl xl:text-6xl leading-tight whitespace-nowrap">
