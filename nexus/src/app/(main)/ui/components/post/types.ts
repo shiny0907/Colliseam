@@ -9,8 +9,8 @@ export interface headerData {
 export interface bodyData {
   title: string;
   content: string;
-  images: string[] | StaticImport[];
-  isQuestion: boolean;
+  images: string[];
+  displayMode: string;
 }
 export interface footerData {
   voteStat: string;
