@@ -4,15 +4,36 @@ import Loading from "@/app/(main)/ui/components/loading";
 import { useEffect, useState } from "react";
 
 export default function Feed({ postIDs, sortBy, searchQuery }) {
-  console.log(searchQuery);
+  console.log(sortBy);
   const supabase = createClient();
   const [posts, setPosts] = useState([]);
   const [newPostsCount, setNewPostsCount] = useState(0);
 
   useEffect(() => {
     const fetchPosts = async () => {
-      let { data: posts, error } = await supabase.from("posts").select("*").order("created_at", { ascending: false });
+      let orderColumn;
+      let orderOptions;
 
+      switch (sortBy) {
+        case "Newest":
+          orderColumn = "created_at";
+          orderOptions = { ascending: false };
+          break;
+        case "Oldest":
+          orderColumn = "created_at";
+          orderOptions = { ascending: true };
+          break;
+        case "Popular":
+          orderColumn = "num_upvotes";
+          orderOptions = { ascending: true };
+          break;
+        default:
+          orderColumn = "created_at";
+          orderOptions = { ascending: false };
+          break;
+      }
+
+      let { data: posts, error } = await supabase.from("posts").select("*").order(orderColumn, orderOptions).limit(10);
       if (error) {
         console.log("Error fetching posts: ", error.message);
         return;
@@ -22,14 +43,6 @@ export default function Feed({ postIDs, sortBy, searchQuery }) {
         posts = posts.filter((post) => postIDs.includes(post.id));
       } else {
         return;
-      }
-
-      if (sortBy === "Popular") {
-        posts = posts.sort((a, b) => b.num_upvotes - a.num_upvotes);
-      } else if (sortBy === "Newest") {
-        posts = posts.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-      } else if (sortBy === "Oldest") {
-        posts = posts.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
       }
 
       if (searchQuery) {
