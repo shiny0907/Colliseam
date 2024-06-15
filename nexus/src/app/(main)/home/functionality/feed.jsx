@@ -2,11 +2,14 @@
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
 import { useEffect, useState } from "react";
+import { PiCaretDownLight } from "react-icons/pi";
+import { IconContext } from "react-icons";
 
 export default function Feed() {
   const supabase = createClient();
   const [posts, setPosts] = useState([]);
   const [newPostsCount, setNewPostsCount] = useState(0);
+  const [display, changeDisplay] = useState("Big");
 
   // For dummy posts
   const date = new Date();
@@ -66,6 +69,7 @@ export default function Feed() {
       title: title,
       content: content,
       images: images,
+      displayMode: display,
     },
     footerData: {
       voteStat: numUpvotes - numDownvotes,
@@ -106,7 +110,6 @@ export default function Feed() {
           .single();
         if (communityError) console.log("Error fetching community info: ", communityError.message);
 
-        
         // return {
         //   datePosted: new Date(postData.created_at).toLocaleDateString(),
         //   authorID: postData.author_id,
@@ -136,6 +139,7 @@ export default function Feed() {
             title: postData.title,
             content: postData.content,
             images: postData.images ?? [],
+            displayMode: display,
           },
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,
@@ -162,10 +166,31 @@ export default function Feed() {
     return () => {
       supabase.removeChannel(subscription);
     };
-  }, []);
+    // dependencies removed
+  });
 
   return (
     <div className={`w-full bg-red-400 overflow-x-hidden flex flex-col`}>
+      <div className="flex flex-row h-10 bg-white w-full text-black text-sm ">
+        <div className="group relative h-full mx-4">
+          <button className="group-hover:bg-[#1e1e1e]/15 rounded-xl px-2 py-1 my-1 flex flex-row">
+            <IconContext.Provider value={{ className: "text-lg" }}>
+              <PiCaretDownLight />
+            </IconContext.Provider>
+            <p className="ml-1 font-semibold">View</p>
+          </button>
+          <div className="invisible group-hover:visible absolute flex flex-col bg-gray rounded-xl overflow-hidden">
+            <button className="py-2 px-3 hover:bg-[#1e1e1e]/15 border-b border-[#1e1e1e]/10" onClick={() => changeDisplay("Big")}>
+              Big
+            </button>
+            <button className="py-2 px-3 hover:bg-[#1e1e1e]/15" onClick={() => changeDisplay("Compact")}>
+              Compact
+            </button>
+          </div>
+        </div>
+        {/* more options ? */}
+      </div>
+
       {newPostsCount > 0 && (
         <button
           className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#E9E9E9] font-medium"

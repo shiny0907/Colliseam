@@ -3,21 +3,18 @@ import type { bodyData } from "./types";
 import Carousel from "./Carousel";
 import ImageGrid from "./ImageGrid";
 import MiniThumbnail from "./MiniThumbnail";
-import { useState } from "react";
 
-export default function PostBody({ title, content, images, isQuestion }: bodyData) {
+export default function PostBody({ title, content, images, displayMode }: bodyData) {
   const numberOfImages = images.length;
   const firstImage = images[0];
-
-  let [layoutMode, changeLayout] = useState("big");
 
   const miniThumbnailData = {
     image: firstImage,
     length: numberOfImages,
   };
 
-  switch (layoutMode) {
-    case "compact":
+  switch (displayMode) {
+    case "Compact":
       return (
         <div className="grid grid-cols-4">
           <div className="col-start-1 col-end-4 mr-4">
@@ -25,12 +22,12 @@ export default function PostBody({ title, content, images, isQuestion }: bodyDat
             <p className="text-sm font-medium text-black">{content}</p>
           </div>
           <div className="col-start-4 col-end-5">
-            <MiniThumbnail {...miniThumbnailData} />
+            {images.length > 0 && <MiniThumbnail {...miniThumbnailData} />}
           </div>
         </div>
       );
 
-    case "big":
+    case "Big":
       return (
         <div className="flex flex-col">
           <h2 className="font-bold text-black">{title}</h2>

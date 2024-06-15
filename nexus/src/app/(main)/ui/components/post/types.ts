@@ -10,7 +10,7 @@ export interface bodyData {
   title: string;
   content: string;
   images: string[];
-  isQuestion: boolean;
+  displayMode: string;
 }
 export interface footerData {
   voteStat: string;
