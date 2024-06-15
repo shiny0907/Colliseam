@@ -21,8 +21,9 @@
   --bodybg: #111;
 
   --font-inter: "Inter";
-  --font-fira: "Inter";
-  --font-futura: "Inter";
+  --font-fira: "Fira Sans Condensed";
+  --font-futura: "Futura PT";
+  /* Get DemiBold Version of Futura PT */
 
   /* dont remove old ones for nor to not get any errors -- Ayan */
   --primaryDark: #142b56;
@@ -37,6 +38,21 @@
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
   border-radius: 9999px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+}
+
+.bgOnText {
+  background: linear-gradient(to right, #0038ff, #00c2ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 body {
@@ -81,7 +97,6 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 /* Scrollbars */
-
 .scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: lightgray transparent;
