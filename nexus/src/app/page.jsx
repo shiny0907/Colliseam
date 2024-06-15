@@ -23,14 +23,14 @@ export default function Home() {
 
         <header className="relative flex items-center justify-center min-h-[86vh]">
           {/* Grid Lines */}
-          {["left-16", "right-16", "-bottom-12 left-0 w-full h-[1px] top-auto"].map((str) => (
-            <div key={str} className={`w-[1px] h-[110vh] bg-white opacity-5 absolute top-0 ${str}`}></div>
+          {["left-16", "right-16", "-bottom-12 left-0 w-full h-[1px] top-auto"].map((customClass) => (
+            <div key={customClass} className={`w-[1px] h-[110vh] bg-white opacity-5 absolute top-0 ${customClass}`}></div>
           ))}
 
           <div className="relative text-center flex flex-col items-center w-[60%] mt-24">
             {/* Stars */}
-            {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((position, index) => (
-              <BsPlusLg key={index} className={`opacity-20 scale-y-125 absolute ${position}`} />
+            {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((customClass) => (
+              <BsPlusLg key={customClass} className={`opacity-20 scale-y-125 absolute ${customClass}`} />
             ))}
 
             <h1 className="font-fira font-extrabold text-5xl xl:text-6xl leading-tight whitespace-nowrap">

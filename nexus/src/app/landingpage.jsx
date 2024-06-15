@@ -1,3 +1,5 @@
+// OLD LANDING PAGE. NOT USED ANYMORE
+
 "use client";
 import Link from "next/link";
 import Image from "next/image";
