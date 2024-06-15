@@ -1,6 +1,7 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
+import Loading from "../../ui/components/loading";
 import { useEffect, useState } from "react";
 import { PiCaretDownLight } from "react-icons/pi";
 import { IconContext } from "react-icons";
@@ -170,48 +171,54 @@ export default function Feed() {
   });
 
   return (
-    <div className={`w-full bg-red-400 overflow-x-hidden flex flex-col`}>
-      <div className="flex flex-row h-10 bg-white w-full text-black text-sm ">
-        <div className="group relative h-full mx-4">
-          <button className="group-hover:bg-[#1e1e1e]/15 rounded-xl px-2 py-1 my-1 flex flex-row">
-            <IconContext.Provider value={{ className: "text-lg" }}>
-              <PiCaretDownLight />
-            </IconContext.Provider>
-            <p className="ml-1 font-semibold">View</p>
-          </button>
-          <div className="invisible group-hover:visible absolute flex flex-col bg-gray rounded-xl overflow-hidden">
-            <button className="py-2 px-3 hover:bg-[#1e1e1e]/15 border-b border-[#1e1e1e]/10" onClick={() => changeDisplay("Big")}>
-              Big
-            </button>
-            <button className="py-2 px-3 hover:bg-[#1e1e1e]/15" onClick={() => changeDisplay("Compact")}>
-              Compact
-            </button>
+    <>
+      {posts.length === 0 ? (
+        <Loading />
+      ) : (
+        <div className={`w-full overflow-x-hidden flex flex-col`}>
+          <div className="flex flex-row h-10 bg-white w-full text-black text-sm ">
+            <div className="group relative h-full mx-4">
+              <button className="group-hover:bg-[#1e1e1e]/15 rounded-xl px-2 py-1 my-1 flex flex-row">
+                <IconContext.Provider value={{ className: "text-lg" }}>
+                  <PiCaretDownLight />
+                </IconContext.Provider>
+                <p className="ml-1 font-semibold">View</p>
+              </button>
+              <div className="invisible group-hover:visible absolute flex flex-col bg-gray rounded-xl overflow-hidden">
+                <button className="py-2 px-3 hover:bg-[#1e1e1e]/15 border-b border-[#1e1e1e]/10" onClick={() => changeDisplay("Big")}>
+                  Big
+                </button>
+                <button className="py-2 px-3 hover:bg-[#1e1e1e]/15" onClick={() => changeDisplay("Compact")}>
+                  Compact
+                </button>
+              </div>
+            </div>
+            {/* more options ? */}
           </div>
-        </div>
-        {/* more options ? */}
-      </div>
 
-      {newPostsCount > 0 && (
-        <button
-          className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#E9E9E9] font-medium"
-          onClick={() => setNewPostsCount(0)}
-        >
-          <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
-            <path
-              d="M20.2777 6.01736C18.5402 3.01798 15.2928 1 11.5735 1C7.35641 1 3.74608 3.59419 2.25542 7.2717M17.2258 7.2717H22.25V2.25434M2.97234 16.0521C4.70977 19.0515 7.95716 21.0694 11.6765 21.0694C15.8936 21.0694 19.5039 18.4753 20.9946 14.7977M6.02424 14.7977H1V19.8151"
-              stroke="#1736A6"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          View {newPostsCount} New Posts
-        </button>
+          {newPostsCount > 0 && (
+            <button
+              className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#E9E9E9] font-medium"
+              onClick={() => setNewPostsCount(0)}
+            >
+              <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
+                <path
+                  d="M20.2777 6.01736C18.5402 3.01798 15.2928 1 11.5735 1C7.35641 1 3.74608 3.59419 2.25542 7.2717M17.2258 7.2717H22.25V2.25434M2.97234 16.0521C4.70977 19.0515 7.95716 21.0694 11.6765 21.0694C15.8936 21.0694 19.5039 18.4753 20.9946 14.7977M6.02424 14.7977H1V19.8151"
+                  stroke="#1736A6"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              View {newPostsCount} New Posts
+            </button>
+          )}
+          {posts.length > 0 && posts.map((post, index) => <Post key={index} {...post} />)}
+          <Post {...dummyPost} />
+          <Post {...dummyPost2} />
+          <Post {...dummyPost3} />
+        </div>
       )}
-      {posts.length > 0 ? posts.map((post, index) => <Post key={index} {...post} />) : <p>No posts to display</p>}
-      <Post {...dummyPost} />
-      <Post {...dummyPost2} />
-      <Post {...dummyPost3} />
-    </div>
+    </>
   );
 }

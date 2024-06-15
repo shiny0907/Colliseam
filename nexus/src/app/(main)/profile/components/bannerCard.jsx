@@ -1,9 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
 import { FastAverageColor } from "fast-average-color";
+import Loading from "../../ui/components/loading";
 
 export default function BannerCard({ bannerUrl, username, fullname, avatarUrl }) {
-  const [bannerBackground, setBannerBackground] = useState("red");
+  const [bannerBackground, setBannerBackground] = useState(null);
   useEffect(() => {
     const fac = new FastAverageColor();
 
@@ -19,21 +20,25 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl })
   return (
     <section
       style={{
-        background: bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground,
+        background: bannerBackground && bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground,
       }}
       className="w-full rounded-2xl h-72 flex"
     >
-      <div className="bg-white w-full h-[22.5%] px-4 pt-2 flex items-center self-end rounded-b-2xl">
-        <img src={avatarUrl} alt="Avatar" className="w-32 h-32 rounded-full self-end bottom-0 border-white border-[3px]" />
-        <div className="ml-4 pb-2">
-          <h1 className="text-black font-bold text-2xl">{fullname}</h1>
-          <h2 className="text-black font-semibold text-sm opacity-50">@{username}</h2>
+      {!bannerBackground ? (
+        <Loading />
+      ) : (
+        <div className="bg-white w-full h-[22.5%] px-4 pt-2 flex items-center self-end rounded-b-2xl">
+          <img src={avatarUrl} alt="Avatar" className="w-32 h-32 rounded-full self-end bottom-0 border-white border-[3px]" />
+          <div className="ml-4 pb-2">
+            <h1 className="text-black font-bold text-2xl">{fullname}</h1>
+            <h2 className="text-black font-semibold text-sm opacity-50">@{username}</h2>
+          </div>
+          <ul className="flex ml-auto pb-2">
+            <li className="text-black font-bold text-sm rounded-full px-4 py-2 mr-2 border-[#00000055] border">View Work Profile</li>
+            <li className="text-black font-bold text-sm rounded-full px-4 py-2 border-[#00000055] border">Message</li>
+          </ul>
         </div>
-        <ul className="flex ml-auto pb-2">
-          <li className="text-black font-bold text-sm rounded-full px-4 py-2 mr-2 border-[#00000055] border">View Work Profile</li>
-          <li className="text-black font-bold text-sm rounded-full px-4 py-2 border-[#00000055] border">Message</li>
-        </ul>
-      </div>
+      )}
     </section>
   );
 }

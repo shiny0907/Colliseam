@@ -32,7 +32,7 @@ export default function CommmunityClient({
   dateCreated: string;
   moderators: Array<{ username: string | null; avatarUrl: string }>;
 }) {
-  const [sortBy, setSortBy] = useState("Recent");
+  const [sortBy, setSortBy] = useState("Newest");
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [feedKey, setFeedKey] = useState(0);
@@ -60,14 +60,14 @@ export default function CommmunityClient({
                 </svg>
               </summary>
               <ul className="dropdown-menu text-black bg-white rounded-2xl absolute w-full border border-borderColor overflow-hidden">
-                <li className="dropdown-item cursor-pointer hover:bg-gray p-2" onClick={() => sortByClicked("Recent")}>
-                  Recent
+                <li className="dropdown-item cursor-pointer hover:bg-gray p-2" onClick={() => sortByClicked("Newest")}>
+                  Newest
                 </li>
                 <li className="dropdown-item cursor-pointer hover:bg-gray p-2" onClick={() => sortByClicked("Popular")}>
                   Popular
                 </li>
-                <li className="dropdown-item cursor-pointer hover:bg-gray p-2" onClick={() => sortByClicked("Most Viewed")}>
-                  Most Viewed
+                <li className="dropdown-item cursor-pointer hover:bg-gray p-2" onClick={() => sortByClicked("Oldest")}>
+                  Oldest
                 </li>
               </ul>
             </details>
