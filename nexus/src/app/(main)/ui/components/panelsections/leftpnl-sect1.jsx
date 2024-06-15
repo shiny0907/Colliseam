@@ -26,15 +26,7 @@ export default function LeftPnlSect1() {
         </div>
         <div className="flex space-x-2 h-max items-center ml-2">
           <Image src={Box} width={27} height={"auto"} className="transition-all duration-150 ease-in-out cursor-pointer" />
-          <Link href="">Work</Link>
-        </div>
-        <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Inbox} width={27} height={"auto"} className="transition-all duration-150 ease-in-out cursor-pointer" />
-          <Link href="">Messages</Link>
-        </div>
-        <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Bell} width={27} height={"auto"} className="transition-all duration-150 ease-in-out cursor-pointer" />
-          <Link href="">Notifications</Link>
+          <Link href="">Projects</Link>
         </div>
         <div className="w-full flex text-base pb-5">
           <button className="bg-primary w-full text-white rounded-full p-2" onClick={() => changeVisibility("post")}>

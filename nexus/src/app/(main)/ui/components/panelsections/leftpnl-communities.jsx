@@ -13,7 +13,7 @@ export default function LeftPnlCommunities() {
     <div className={` flex flex-col justify-center items-center py-4 space-y-4 border-y-[#e9e9e9] border-x-0 border-[1px]`}>
       <div className="flex w-full items-center pl-2 pr-2">
         <Link href="" className="text-base font-bold">
-          Communities
+          Your Questions
         </Link>
         <Image
           src={Dropdown}

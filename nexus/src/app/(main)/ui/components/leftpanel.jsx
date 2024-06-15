@@ -2,7 +2,7 @@
 
 import LeftPnlSect1 from "./panelsections/leftpnl-sect1";
 import LeftPnlCommunities from "./panelsections/leftpnl-communities";
-import LeftPnlRecent from "./panelsections/leftpnl-recent";
+import LeftPnlRecent from "./panelsections/leftpnl-yourprjct";
 import LeftPnlForYou from "./panelsections/leftpnl-foryou";
 import styles from "@/app/ui/styles.module.css";
 import { useVisibility } from "../statemanagement/VisibilityContext";
@@ -22,7 +22,7 @@ export default function LeftPanel() {
           <LeftPnlSect1 />
           <LeftPnlCommunities />
           <LeftPnlRecent />
-          <LeftPnlForYou />
+          {/* <LeftPnlForYou /> */}
         </div>
       </div>
     </>
