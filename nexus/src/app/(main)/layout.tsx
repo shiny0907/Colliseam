@@ -46,7 +46,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <VisibilityProvider>
       <Navbar position="fixed" />
-      <div className="h-auto md:flex md:flex-row relative bg-bodybg top-[var(--header-height)]">
+      <div className="h-auto md:flex md:flex-row relative bg-[#f2f2f2] top-[var(--header-height)]">
         <LeftPanel />
         {children}
       </div>

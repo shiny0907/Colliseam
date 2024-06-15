@@ -12,14 +12,26 @@ const config: Config = {
     extend: {
       colors: {
         primary: "var(--primary)",
-        primaryLight: "var(--primaryLight)",
-        primaryDark: "var(--primaryDark)",
+        cyan: "var(--cyan)",
+        purple: "var(--purple)",
+
+        black: "var(--black)",
+        blackLight: "var(--blackLight)",
+
         white: "var(--white)",
         gray: "var(--gray)",
-        black: "var(--black)",
+        gray2: "var(--gray2)",
 
         bodybg: "var(--bodybg)",
+
+        inter: "var(--font-inter)",
+        fira: "var(--font-fira)",
+        futura: "var(--font-futura)",
+
+        // Old
         borderColor: "var(--borderColor)",
+        primaryLight: "var(--primaryLight)",
+        primaryDark: "var(--primaryDark)",
       },
 
       dropShadow: {

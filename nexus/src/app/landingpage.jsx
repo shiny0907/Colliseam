@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import Learn from "../.././public/images/landing-canvas.webp";
 import Freelance from "../.././public/images/landing-resume.webp";
 import Tools from "../.././public/images/landing-target.webp";
 import ChattingPhone from "../.././public/images/landing-chatting.webp";
@@ -103,7 +102,6 @@ export default function LandingPage() {
 
   return (
     <SmoothScroll>
-      <Analytics />
       <main className="font-bold">
         <section className="h-screen flex justify-evenly items-center">
           <article>
