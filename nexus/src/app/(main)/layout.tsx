@@ -8,8 +8,7 @@ import LeftPanel from "./ui/components/leftpanel";
 import Navbar from "../ui/components/Navbar";
 import LeftPnlPFP from "./ui/components/panelsections/leftpnl-pfp";
 
-import NexusLogo from '../../../public/nexusbrand/nexuslogo.svg'
-
+import NexusLogo from "../../../public/nexusbrand/nexuslogo.svg";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
@@ -38,6 +37,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
     if (user) {
       console.log("User id is: " + user?.id);
+      console.log("User avatar url is: " + data?.avatar_url);
       userInfo.userId = user?.id;
       userInfo.avatarUrl = data?.avatar_url;
       userInfo.username = data?.username;
@@ -48,15 +48,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <VisibilityProvider>
-      {/* <Navbar position="fixed" /> */}
-      <div className="h-auto md:flex md:flex-row relative bg-[#f2f2f2] ">
-        <div className="flex flex-col h-[var(--screen-height)] sticky top-0">
-          <div className="pb-2 py-4 pl-4 pr-2 bg-[#fff] ">          
-            <Image src={NexusLogo} width={215} height={190} alt="" />
-          </div>
-          <LeftPanel uuid={user?.id} avatar_url={data?.avatar_url} username={data?.username} />
-        </div>
-        
+      <div className="md:flex md:flex-row relative bg-[#f2f2f2] ">
+        <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} />
         {children}
       </div>
     </VisibilityProvider>

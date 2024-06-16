@@ -6,11 +6,10 @@ import ProjectItem from "./projectitem.jsx";
 import Dropdown from "../../../../../../public/icons/home-dropdownBigIcon.svg";
 import { useVisibility } from "../../statemanagement/VisibilityContext";
 
-
 export default function LeftPnlProjects(uid) {
   const { changeVisibility } = useVisibility();
   return (
-    <div className={` flex flex-col justify-center items-center py-4 space-y-2 border-y-[#e9e9e9] border-x-0 border-[1px]`}>
+    <div className="flex flex-col justify-center items-center py-4 space-y-2">
       <div className="flex w-full items-center pl-2 pr-2">
         <Link href="" className="text-base font-bold">
           Your Projects
@@ -23,7 +22,7 @@ export default function LeftPnlProjects(uid) {
         />
       </div>
 
-      <div className="flex flex-col space-y-4 w-full pl-2 pr-2 pb-14 ">
+      <div className="flex flex-col space-y-4 w-full px-2">
         <button className="flex w-full h-full" onClick={() => changeVisibility("community")}>
           <div className="w-full h-full flex flex-row space-x-6 font-medium">
             <div className="flex rounded-full w-[2rem] h-[2rem] shrink-0 -mr-4 items-center justify-center">
