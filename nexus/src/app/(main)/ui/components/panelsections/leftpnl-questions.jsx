@@ -3,7 +3,7 @@ import { FaChevronDown } from "react-icons/fa";
 
 export default function LeftPnlQuestions() {
   return (
-    <div className={`text-base my-3 py-3 border-y-[#222] border-y-[2px]`}>
+    <div className={`text-base mt-2 py-4 border-y-[#222] border-t-[1px]`}>
       <h1 className="flex justify-between items-center font-bold mb-4">
         Your Questions
         <FaChevronDown />
