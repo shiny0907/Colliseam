@@ -27,7 +27,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   if (user) {
     userInfo.email = user?.email || "";
   }
-  const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url`).eq("id", user?.id).single();
+  const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url, full_name`).eq("id", user?.id).single();
 
   try {
     console.log("Username is: " + data?.username);
@@ -49,7 +49,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <VisibilityProvider>
       <div className="md:flex md:flex-row relative bg-[#f2f2f2] ">
-        <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} />
+        <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
         {children}
       </div>
     </VisibilityProvider>
