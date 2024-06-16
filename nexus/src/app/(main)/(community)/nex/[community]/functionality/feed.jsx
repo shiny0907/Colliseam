@@ -1,3 +1,4 @@
+"use client";
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
 import Loading from "@/app/(main)/ui/components/loading";
