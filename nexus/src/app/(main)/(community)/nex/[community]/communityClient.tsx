@@ -39,7 +39,7 @@ export default function CommmunityClient({
 
   useEffect(() => {
     setFeedKey((prevKey) => prevKey + 1);
-  }, [searchQuery]);
+  }, [searchQuery, sortBy]);
 
   const sortByClicked = (sortBy: string) => {
     setSortBy(sortBy);

@@ -93,7 +93,7 @@ export default function Feed() {
         return;
       }
 
-      const { data: postsData, error: postsError } = await supabase.from("posts").select("*");
+      const { data: postsData, error: postsError } = await supabase.from("posts").select("*").order("created_at", { ascending: false });
       if (postsError) console.log("Error fetching posts: ", postsError.message);
 
       const postsPromises = postsData.map(async (postData) => {
