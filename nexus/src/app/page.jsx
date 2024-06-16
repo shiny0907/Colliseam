@@ -2,15 +2,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { useEffect, useCallback } from "react";
-
 import NavbarLanding from "./ui/components/NavbarLanding";
 import SmoothScroll from "@/app/ui/components/SmoothScroll";
-import Footer from "./ui/components/Footer";
-
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 import { BsPlusLg } from "react-icons/bs";
 import { FaPlay } from "react-icons/fa";

@@ -2,14 +2,8 @@
 
 import { createClient } from "@/utils/supabase/server";
 import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
-import Image from "next/image";
 
 import LeftPanel from "./ui/components/leftpanel";
-import Navbar from "../ui/components/Navbar";
-import LeftPnlPFP from "./ui/components/panelsections/leftpnl-pfp";
-
-import NexusLogo from "../../../public/nexusbrand/nexuslogo.svg";
-
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
 
