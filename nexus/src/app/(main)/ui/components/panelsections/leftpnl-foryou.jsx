@@ -17,7 +17,7 @@ export default function LeftPnlForYou() {
           className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 cursor-pointer"
         />
       </div>
-      <div className="flex flex-col space-y-4 w-full pl-2 pr-2">
+      <div className="flex flex-col space-y-5 w-full pl-2 pr-2">
         <ForYouItem title={`Nexus`} /> {/* Fix problem with expanding div with different types of text */}
         <ForYouItem title={`Nexus`} />
         <ForYouItem title={`Nexus`} />

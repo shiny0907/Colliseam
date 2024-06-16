@@ -7,7 +7,7 @@ export default function ForYouItem({ title, description, image, link, source, da
   return (
     <div className="flex w-full h-full">
       <div className="w-full h-full flex flex-row space-x-6 font-medium">
-        <div className="flex rounded-full w-[2rem] h-[2rem] bg-[#D9D9D9] shrink-0 -mr-4">
+        <div className="flex rounded-full w-[2rem] h-[2rem] bg-[#D9D9D9] shrink-0 -mr-5">
           {/* <Image src={image} alt="" width={100} height={'auto'} className="object-cover rounded-full border-none" /> */}
         </div>
         <div className="flex items-center w-full">
