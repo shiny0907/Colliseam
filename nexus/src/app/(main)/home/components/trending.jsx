@@ -4,7 +4,7 @@ import "@/app/ui/styles.module.css";
 export default function Trending() {
   return (
     <div className={` flex w-full rounded-3xl`}>
-      <div className="  h-full flex flex-col space-y-2 rounded-3xl p-4 bg-white ">
+      <div className="  h-full flex flex-col space-y-2 rounded-3xl p-4 ">
         <div className="flex items-center  border-b-[1px] border-b-borderColor pb-4">
           <h1 className={`text-xl font-bold `}>Trending</h1>
           <button className="ml-auto text-sm font-semibold text-[#1736A6]">Learn More</button>
