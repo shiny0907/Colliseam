@@ -1,41 +1,38 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+
 import Home from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
 import Box from "../../../../../../public/icons/home-workIcon.svg";
-import Inbox from "../../../../../../public/icons/home-messagesIcon.svg";
-import Bell from "../../../../../../public/icons/home-notificationIcon.svg";
-import NexusLogo from '../../../../../../public/nexusbrand/nexuslogo.svg'
+
+import { GoHomeFill } from "react-icons/go";
+import { MdOutlineTravelExplore } from "react-icons/md";
+import { RiArchive2Fill } from "react-icons/ri";
 
 export default function LeftPnlSect1() {
   const { changeVisibility } = useVisibility();
 
   return (
-    <div className={`flex flex-col justify-start items-start space-y-4 `}>
-      <div className="w-full text-lg font-medium self-start space-y-4">
-        <div className="flex space-x-2 h-max items-center ml-2 ">
+    <div className={`flex flex-col gap-3 text-xl font-semibold`}>
+      <Link href="/home" className="text-primary w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+        <GoHomeFill className="text-3xl" />
+        <h1>Home</h1>
+      </Link>
 
-          <Image src={Home} width={27} height={"auto"} className="transition-all duration-150 ease-in-out cursor-pointer" />
-          <Link href="/home" className="font-bold text-primary">
-            Home
-          </Link>
-        </div>
-        <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Globe} width={27} height={"auto"} className="transition-all duration-150 ease-in-out cursor-pointer" />
-          <Link href="">Explore</Link>
-        </div>
-        <div className="flex space-x-2 h-max items-center ml-2">
-          <Image src={Box} width={27} height={"auto"} className="transition-all duration-150 ease-in-out cursor-pointer" />
-          <Link href="">Projects</Link>
-        </div>
-        <div className="w-full flex text-base pb-5">
-          <button className="bg-primary w-full text-white rounded-full p-2" onClick={() => changeVisibility("post")}>
-            Create Post
-          </button>
-        </div>
-      </div>
+      <Link href="" className="w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+        <MdOutlineTravelExplore className="text-3xl" />
+        <h1>Explore</h1>
+      </Link>
+
+      <Link href="" className="w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+        <RiArchive2Fill className="text-3xl" />
+        <h1>Projects</h1>
+      </Link>
+
+      <button className="button my-2 text-base rounded-full bg-primary" onClick={() => changeVisibility("post")}>
+        Create Post
+      </button>
     </div>
   );
 }

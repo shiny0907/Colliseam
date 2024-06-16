@@ -42,7 +42,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <VisibilityProvider>
-      <div className="md:flex md:flex-row relative bg-[#f2f2f2] ">
+      <div className="md:flex md:flex-row relative">
         <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
         {children}
       </div>

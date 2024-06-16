@@ -1,42 +1,16 @@
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
 import QuestionsItem from "./questionsitem";
-import Dropdown from "../../../../../../public/icons/home-dropdownBigIcon.svg";
-import { useVisibility } from "../../statemanagement/VisibilityContext";
+import { FaChevronDown } from "react-icons/fa";
 
 export default function LeftPnlQuestions() {
-  const { changeVisibility } = useVisibility();
   return (
-    <div className={` flex flex-col justify-center items-center py-4 space-y-4 border-y-[#e9e9e9] border-x-0 border-[1px]`}>
-      <div className="flex w-full items-center pl-2 pr-2">
-        <Link href="" className="text-base font-bold">
-          Your Questions
-        </Link>
-        <Image
-          src={Dropdown}
-          width={20}
-          height={"auto"}
-          className="ml-auto transition-all duration-150 ease-in-out hover:rotate-180 cursor-pointer"
-        />
-      </div>
+    <div className={`text-base my-3 py-3 border-y-[#222] border-y-[2px]`}>
+      <h1 className="flex justify-between items-center font-bold mb-4">
+        Your Questions
+        <FaChevronDown />
+      </h1>
 
-      <div className="flex flex-col space-y-2 w-full pl-2 pr-2">
-        <button className="flex w-full h-full" onClick={() => changeVisibility("community")}>
-          <div className="w-full h-full flex flex-row space-x-6 font-medium">
-            <div className="flex rounded-full w-[2rem] h-[2rem] shrink-0 -mr-4 items-center justify-center">
-              <svg width="1.5em" height="1.5em" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M13 1L13 25M25 13L1 13" stroke="#1E1E1E" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex items-center w-full">
-              <h1 className={`text-base`}>Create Your Own</h1>
-            </div>
-          </div>
-        </button>
-
-        <QuestionsItem title={`Nexus`} />
+      <div className="flex flex-col gap-3">
+        <QuestionsItem isPinned={true} title={`Node Js`} />
         <QuestionsItem title={`Neuralink`} />
         <QuestionsItem title={`Nexus`} />
       </div>

@@ -1,20 +1,18 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import Pin from "../../../../../../public/icons/Home-pinHoverIcon.svg";
+import { MdPushPin } from "react-icons/md";
 
-export default function ProjectItem({ title, image, link, source }) {
+export default function ProjectItem({ isPinned = false, title, image, link, source }) {
   return (
-    <div className="flex w-full h-full hover:bg-[#E6E6E6] p-2 rounded-full">
-      <div className="w-full h-full flex flex-row space-x-6 font-medium">
-        <div className="flex rounded-full w-[2rem] h-[2rem] bg-[#D9D9D9] shrink-0 -mr-4">
-          {/* <Image src={image} alt="" width={100} height={'auto'} className="object-cover rounded-full border-none" /> */}
-        </div>
-        <div className="flex items-center w-full">
-          <h1 className={`text-base`}>{title}</h1>
-          <Image src={Pin} width={20} height={"auto"} className="ml-auto" />
-        </div>
+    <button className="flex items-center gap-3 hover:bg-blackLight rounded-full duration-300">
+      <div className="flex rounded-full w-10 h-10 bg-[#444]">
+        {/* <Image src={image} alt="" width={100} height={'auto'} className="object-cover rounded-full border-none" /> */}
       </div>
-    </div>
+      <div className="flex items-center justify-between flex-1">
+        <h1>{title}</h1>
+        {isPinned && <MdPushPin className="text-lg mr-2" />}
+      </div>
+    </button>
   );
 }
