@@ -5,7 +5,6 @@ import RightPanel from "./components/rightpanel";
 import CreatePost from "@/app/(main)/ui/functionality/createpost";
 import CreateCommunity from "@/app/(main)/ui/functionality/createcommunity";
 
-
 // export const metadata: Metadata = {
 //   title: "Nexus | Home",
 //   description:
@@ -15,7 +14,7 @@ import CreateCommunity from "@/app/(main)/ui/functionality/createcommunity";
 export default function Home() {
   return (
     <div className="flex flex-grow justify-center">
-      <div className="h-max px-[5%] md:px-4 overflow-x-hidden w-full max-w-[750px] md:w-4/5">
+      <div className="h-max px-[5%] md:px-0 md:border-x border-borderColor overflow-x-hidden w-full max-w-[750px] md:w-4/5">
         <Feed />
       </div>
       <div className="right-0 hidden md:flex flex-shrink max-w-80 justify-center">

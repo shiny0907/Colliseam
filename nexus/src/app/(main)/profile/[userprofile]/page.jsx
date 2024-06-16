@@ -2,6 +2,7 @@ import ProfileDNE from "./ProfileDNE";
 import BannerCard from "../components/bannerCard";
 import BioCard from "../components/bioCard";
 import { createClient } from "@/utils/supabase/server";
+import Feed from "@/app/(main)/(community)/nex/[community]/functionality/feed";
 
 export default async function ProfileDetails({ params }) {
   let profileExists = true;
@@ -119,7 +120,9 @@ export default async function ProfileDetails({ params }) {
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
             />
-            <div className="w-2/3 bgwhite rounded-2xl"></div>
+            <div className="w-2/3 bgwhite rounded-2xl overflow-hidden">
+              <Feed postIDs={userInfo.postIDs} />
+            </div>
           </section>
         </div>
       ) : (
