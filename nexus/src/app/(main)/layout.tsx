@@ -2,11 +2,14 @@
 
 import { createClient } from "@/utils/supabase/server";
 import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
+import Image from "next/image";
 
 import LeftPanel from "./ui/components/leftpanel";
 import Navbar from "../ui/components/Navbar";
-import CreatePost from "./ui/functionality/createpost";
-import CreateCommunity from "./ui/functionality/createcommunity";
+import LeftPnlPFP from "./ui/components/panelsections/leftpnl-pfp";
+
+import NexusLogo from '../../../public/nexusbrand/nexuslogo.svg'
+
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
@@ -20,15 +23,15 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   const {
     data: { user },
-    error,
+    error: userError,
   } = await supabase.auth.getUser();
   if (user) {
     userInfo.email = user?.email || "";
   }
+  const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url`).eq("id", user?.id).single();
 
   try {
-    const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url`).eq("id", user?.id).single();
-    console.log("User ID is: " + user?.id);
+    console.log("Username is: " + data?.username);
     if (error && status !== 406) {
       throw error;
     }
@@ -45,9 +48,15 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <VisibilityProvider>
-      <Navbar position="fixed" />
-      <div className="h-auto md:flex md:flex-row relative bg-[#f2f2f2] top-[var(--header-height)]">
-        <LeftPanel />
+      {/* <Navbar position="fixed" /> */}
+      <div className="h-auto md:flex md:flex-row relative bg-[#f2f2f2] ">
+        <div className="flex flex-col h-[var(--screen-height)] sticky top-0">
+          <div className="pb-2 py-4 pl-4 pr-2 bg-[#fff] ">          
+            <Image src={NexusLogo} width={215} height={190} alt="" />
+          </div>
+          <LeftPanel uuid={user?.id} avatar_url={data?.avatar_url} username={data?.username} />
+        </div>
+        
         {children}
       </div>
     </VisibilityProvider>

@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import CommunityItem from "./communities-item";
+import ProjectItem from "./projectitem.jsx";
 import Dropdown from "../../../../../../public/icons/home-dropdownBigIcon.svg";
-import CreateCommunity from "../../functionality/createcommunity";
 import { useVisibility } from "../../statemanagement/VisibilityContext";
 
-export default function LeftPnlCommunities() {
+
+export default function LeftPnlProjects(uid) {
   const { changeVisibility } = useVisibility();
   return (
-    <div className={` flex flex-col justify-center items-center py-4 space-y-4 border-y-[#e9e9e9] border-x-0 border-[1px]`}>
+    <div className={` flex flex-col justify-center items-center py-4 space-y-2 border-y-[#e9e9e9] border-x-0 border-[1px]`}>
       <div className="flex w-full items-center pl-2 pr-2">
         <Link href="" className="text-base font-bold">
-          Your Questions
+          Your Projects
         </Link>
         <Image
           src={Dropdown}
@@ -23,7 +23,7 @@ export default function LeftPnlCommunities() {
         />
       </div>
 
-      <div className="flex flex-col space-y-4 w-full pl-2 pr-2">
+      <div className="flex flex-col space-y-4 w-full pl-2 pr-2 pb-14 ">
         <button className="flex w-full h-full" onClick={() => changeVisibility("community")}>
           <div className="w-full h-full flex flex-row space-x-6 font-medium">
             <div className="flex rounded-full w-[2rem] h-[2rem] shrink-0 -mr-4 items-center justify-center">
@@ -37,10 +37,9 @@ export default function LeftPnlCommunities() {
           </div>
         </button>
 
-        <CommunityItem title={`Nexus`} />
-        <CommunityItem title={`Neuralink`} />
-        <CommunityItem title={`Nexus`} />
-        <CommunityItem title={`Nexus`} />
+        <ProjectItem title={`Nexus`} />
+        <ProjectItem title={`Neuralink`} />
+        <ProjectItem title={`Nexus`} />
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import Pin from "../../../../../../public/icons/Home-pinHoverIcon.svg";
 
 export default function CommunitiesItem({ title, image, link, source }) {
   return (
-    <div className="flex w-full h-full">
+    <div className="flex w-full h-full hover:bg-[#E6E6E6] p-2 rounded-full">
       <div className="w-full h-full flex flex-row space-x-6 font-medium">
         <div className="flex rounded-full w-[2rem] h-[2rem] bg-[#D9D9D9] shrink-0 -mr-4">
           {/* <Image src={image} alt="" width={100} height={'auto'} className="object-cover rounded-full border-none" /> */}

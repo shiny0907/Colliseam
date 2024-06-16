@@ -6,7 +6,7 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
-    "node_modules/daisyui/dist/**/*.js",
+    // "node_modules/daisyui/dist/**/*.js",
   ],
   theme: {
     extend: {
@@ -43,6 +43,6 @@ const config: Config = {
     },
     daisyUi: {},
   },
-  plugins: [require("daisyui")],
+  plugins: [],
 };
 export default config;

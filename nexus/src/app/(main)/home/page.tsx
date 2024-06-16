@@ -2,6 +2,9 @@
 
 import Feed from "./functionality/feed";
 import RightPanel from "./components/rightpanel";
+import CreatePost from "@/app/(main)/ui/functionality/createpost";
+import CreateCommunity from "@/app/(main)/ui/functionality/createcommunity";
+
 
 // export const metadata: Metadata = {
 //   title: "Nexus | Home",
