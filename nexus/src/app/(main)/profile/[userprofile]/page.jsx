@@ -120,7 +120,7 @@ export default async function ProfileDetails({ params }) {
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
             />
-            <div className="w-2/3 bgwhite rounded-2xl overflow-hidden">
+            <div className="w-2/3 bg-blackLight rounded-2xl overflow-hidden p-4">
               <Feed postIDs={userInfo.postIDs} />
             </div>
           </section>
