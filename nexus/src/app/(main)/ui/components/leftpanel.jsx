@@ -31,7 +31,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
           <LeftPnlProjects uid={uuid} />
         </div>
 
-        <div className="absolute w-full bottom-0">
+        <div className="sticky w-full bottom-0">
           <LeftPnlPFP avatar_urll={avatarUrl} username={username} fullName={fullName} />
         </div>
       </div>
