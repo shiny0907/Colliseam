@@ -15,7 +15,7 @@ export default function LeftPnlSect1() {
 
   return (
     <div className={`flex flex-col gap-5 text-[1.35rem]`}>
-      <Link href="/home" className="text-primary font-bold w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+      <Link href="/home" className="font-bold w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
         <GoHomeFill className="text-4xl" />
         <h1>Home</h1>
       </Link>
