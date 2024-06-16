@@ -4,7 +4,7 @@ import Default from "../../../../../public/images/default-jobs.jpg";
 export default function Jobs() {
   return (
     <>
-      <nav className="flex items-center justify-between border-t-[1px] border-t-[#222] pt-4 mt-4">
+      <nav className="flex items-center justify-between border-t-[1px] border-t-[#222] pt-5">
         <h1 className={`text-xl font-bold`}>Jobs</h1>
         <button className="text-sm opacity-50">View More</button>
       </nav>

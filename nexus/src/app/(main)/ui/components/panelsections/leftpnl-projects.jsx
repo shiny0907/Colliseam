@@ -4,7 +4,7 @@ import { FaChevronDown } from "react-icons/fa";
 export default function LeftPnlProjects({ uuid }) {
   return (
     <div>
-      <h1 className="flex justify-between items-center font-bold border-y-[#222] border-t-[1px] py-4 ">
+      <h1 className="flex justify-between items-center font-bold border-y-[#222] border-t-[1px] py-5 ">
         Your Projects
         <FaChevronDown />
       </h1>

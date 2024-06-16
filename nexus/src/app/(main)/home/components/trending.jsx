@@ -4,7 +4,7 @@ import "@/app/ui/styles.module.css";
 export default function Trending() {
   return (
     <>
-      <nav className="flex items-center justify-between border-t-[1px] border-t-[#222] pt-4">
+      <nav className="flex items-center justify-between border-t-[1px] border-t-[#222] pt-5">
         <h1 className={`text-xl font-bold`}>Trending</h1>
         <button className="text-sm opacity-50">View More</button>
       </nav>

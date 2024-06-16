@@ -5,7 +5,7 @@ import PostBody from "./PostBody";
 
 export default function Post({ headerData, footerData, bodyData }: { headerData: headerData; footerData: footerData; bodyData: bodyData }) {
   return (
-    <div className="flex flex-col gap-3 text-white border-b border-blackLight py-3 px-6">
+    <div className="flex flex-col gap-3 text-white border-b border-blackLight py-3">
       <PostHeader {...headerData} />
       <PostBody {...bodyData} />
       <PostFooter {...footerData} />
