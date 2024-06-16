@@ -175,25 +175,25 @@ export default function Feed() {
       {posts.length === 0 ? (
         <Loading />
       ) : (
-        <div className={`w-full overflow-x-hidden flex flex-col`}>
-          <div className="flex flex-row h-10 bg-white w-full text-black text-sm ">
-            <div className="group relative h-full mx-4">
-              <button className="group-hover:bg-[#1e1e1e]/15 rounded-xl px-2 py-1 my-1 flex flex-row">
+        <div className={`w-full bg-black text-white px-4 mt-2`}>
+          <div className="flex text-sm">
+            <div className="group relative h-full">
+              <button className="group-hover:bg-blackLight rounded-xl px-2 py-1 gap-1 flex duration-200">
                 <IconContext.Provider value={{ className: "text-lg" }}>
                   <PiCaretDownLight />
                 </IconContext.Provider>
-                <p className="ml-1 font-semibold">View</p>
+                <p>View</p>
               </button>
-              <div className="invisible group-hover:visible absolute flex flex-col bg-gray rounded-xl overflow-hidden">
-                <button className="py-2 px-3 hover:bg-[#1e1e1e]/15 border-b border-[#1e1e1e]/10" onClick={() => changeDisplay("Big")}>
+
+              <div className="invisible group-hover:visible absolute flex flex-col bg-blackLight rounded-xl">
+                <button className="py-2 px-3 hover:bg-black border-b border-black rounded-t-xl" onClick={() => changeDisplay("Big")}>
                   Big
                 </button>
-                <button className="py-2 px-3 hover:bg-[#1e1e1e]/15" onClick={() => changeDisplay("Compact")}>
+                <button className="py-2 px-3 hover:bg-black rounded-b-xl" onClick={() => changeDisplay("Compact")}>
                   Compact
                 </button>
               </div>
             </div>
-            {/* more options ? */}
           </div>
 
           {newPostsCount > 0 && (
@@ -213,6 +213,7 @@ export default function Feed() {
               View {newPostsCount} New Posts
             </button>
           )}
+
           {posts.length > 0 && posts.map((post, index) => <Post key={index} {...post} />)}
           <Post {...dummyPost} />
           <Post {...dummyPost2} />

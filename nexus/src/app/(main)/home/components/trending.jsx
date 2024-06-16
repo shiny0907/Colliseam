@@ -3,20 +3,19 @@ import "@/app/ui/styles.module.css";
 
 export default function Trending() {
   return (
-    <div className={` flex w-full rounded-3xl`}>
-      <div className="  h-full flex flex-col space-y-2 rounded-3xl p-4 ">
-        <div className="flex items-center  border-b-[1px] border-b-borderColor pb-4">
-          <h1 className={`text-xl font-bold `}>Trending</h1>
-          <button className="ml-auto text-sm font-semibold text-[#1736A6]">Learn More</button>
-        </div>
-        <div className={` flex flex-col space-y-4 h-full w-full`}>
-          <TrendItem title={`React`} description={`Lorem ipsum dolor sit amet consetur.`} /> {/* can add 3 more characters */}
-          <TrendItem title={`NextJS`} description={`Lorem ipsum dolor sit amet consetur.`} /> {/* can add 3 more characters */}
-          <TrendItem title={`Angular`} description={`Lorem ipsum dolor sit amet consetur.`} />
-          <TrendItem title={`Python`} description={`Lorem ipsum dolor sit amet consetur.`} />
-          <TrendItem title={`Amazon`} description={`Lorem ipsum dolor sit amet consetur.`} />
-        </div>
+    <>
+      <nav className="flex items-center justify-between border-b-2 border-b-blackLight pb-4 mb-4">
+        <h1 className={`text-xl font-bold`}>Trending</h1>
+        <button className="text-sm opacity-50">View More</button>
+      </nav>
+
+      <div className={`flex flex-col gap-4`}>
+        <TrendItem title={`React`} description={`Lorem ipsum dolor sit amet consetur.`} />
+        <TrendItem title={`NextJS`} description={`Lorem ipsum dolor sit amet consetur.`} />
+        <TrendItem title={`Angular`} description={`Lorem ipsum dolor sit amet consetur.`} />
+        <TrendItem title={`Python`} description={`Lorem ipsum dolor sit amet consetur.`} />
+        <TrendItem title={`Amazon`} description={`Lorem ipsum dolor sit amet consetur.`} />
       </div>
-    </div>
+    </>
   );
 }

@@ -3,20 +3,17 @@ import Default from "../../../../../public/images/default-jobs.jpg";
 
 export default function Jobs() {
   return (
-    <div className={` flex w-full rounded-3xl`}>
-      <div className="  w-full h-full flex flex-col space-y-2 rounded-3xl p-4">
-        <div className="flex items-center  border-b-[1px] border-b-borderColor pb-4">
-          <h1 className={`text-xl font-bold `}>Jobs</h1>
-          <button className="ml-auto text-sm font-semibold text-[#1736A6]">Learn More</button>
-        </div>
-        <div className={` flex flex-col space-y-4 h-full`}>
-          <JobsItem title={`Nexus`} description={`Lorem ipsum dolor sit amet consectetur`} image={Default} date={`5/13/24`} />{" "}
-          {/* can add 3 more characters */}
-          <JobsItem title={`Discord`} description={`Lorem ipsum dolor sit amet consetur.`} image={Default} />
-          <JobsItem title={`Microsoft`} description={`Lorem ipsum dolor sit amet consetur.`} image={Default} />
-          <JobsItem title={`Amazon`} description={`Lorem ipsum dolor sit amet consetur.`} image={Default} />
-        </div>
+    <>
+      <nav className="flex items-center justify-between border-b-2 border-b-blackLight pb-4 my-4">
+        <h1 className={`text-xl font-bold`}>Jobs</h1>
+        <button className="text-sm opacity-50">View More</button>
+      </nav>
+      <div className={`flex flex-col gap-4`}>
+        <JobsItem title={`Nexus`} description={`Lorem ipsum dolor sit amet consectetur`} image={Default} date={`5/13/24`} />
+        <JobsItem title={`Discord`} description={`Lorem ipsum dolor sit amet consetur.`} image={Default} />
+        <JobsItem title={`Microsoft`} description={`Lorem ipsum dolor sit amet consetur.`} image={Default} />
+        <JobsItem title={`Amazon`} description={`Lorem ipsum dolor sit amet consetur.`} image={Default} />
       </div>
-    </div>
+    </>
   );
 }

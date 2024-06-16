@@ -21,7 +21,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       {visibleModal === "community" && <CreateCommunity />}
 
       <div className="flex flex-col flex-shrink-0 w-64 sticky top-0 h-screen bg-black text-white border-r-[2px] border-r-blackLight">
-        <div className="px-4 w-full pl-2 py-6">
+        <div className="px-4 w-full pl-2 py-6 pt-4">
           <Image src={NexusLogo} alt="Nexus Logo" />
         </div>
 

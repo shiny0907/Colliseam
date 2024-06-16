@@ -1,14 +1,11 @@
 import Image from "next/image";
-import srch from "../../../../../public/icons/home-search_2x.webp";
+import { IoIosSearch } from "react-icons/io";
 
 export default function Search() {
   return (
-    <div className="flex h-[2.25rem] w-full">
-      <div className="w-full h-full flex flex-row justify-end items-center space-x-4 rounded-full bg-[#D3D7DF] overflow-y-visible">
-        {/* <h1>Search</h1> */}
-        <Image src={srch} alt="" width={20} height={"auto"} className="ml-2 border-none" />
-        <input type="text" className="w-full h-4/5 bg-transparent border-none outline-none focus:outline-none rounded-full" />
-      </div>
+    <div className="flex items-center rounded-full bg-blackLight gap-2">
+      <IoIosSearch className="ml-2 text-2xl" />
+      <input placeholder="Search" type="text" className="border-none outline-none bg-transparent py-2 flex-1" />
     </div>
   );
 }
