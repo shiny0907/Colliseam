@@ -4,7 +4,7 @@ import { IoEllipsisHorizontal } from "react-icons/io5";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   return (
-    <div className="flex items-center gap-3 bg-blackLight px-5 py-3">
+    <div className="flex items-center gap-3 bg-black px-5 py-3 border-t border-t-[#222]">
       <Image className="rounded-full"
         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
         alt="profile picture"
