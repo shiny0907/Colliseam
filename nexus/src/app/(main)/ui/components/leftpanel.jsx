@@ -20,7 +20,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       {visibleModal === "post" && <CreatePost />}
       {visibleModal === "community" && <CreateCommunity />}
 
-      <div className="flex flex-col flex-shrink-0 w-64 sticky top-0 h-screen bg-black text-white border-r-[1px] border-r-blackLight">
+      <div className="flex flex-col flex-shrink-0 w-64 sticky top-0 h-screen bg-black text-white border-r border-r-blackLight">
         <div className={`pl-5 pr-2.5 flex flex-col justify-between flex-shrink pt-5 overflow-y-scroll ${styles.scroll}`}>
           <div className="w-full pb-5">
             <Image src={NexusLogo} alt="Nexus Logo" />
