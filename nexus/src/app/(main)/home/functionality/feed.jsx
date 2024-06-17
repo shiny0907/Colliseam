@@ -175,7 +175,7 @@ export default function Feed() {
       {posts.length === 0 ? (
         <Loading />
       ) : (
-        <div className={`w-full bg-black text-white px-5 mt-2.5`}>
+        <div className={`w-full bg-black text-white px-5 mt-2`}>
           <div className="flex text-sm">
             <div className="group relative h-full">
               <button className="group-hover:bg-blackLight rounded-xl px-2 py-1 gap-1 flex duration-200">

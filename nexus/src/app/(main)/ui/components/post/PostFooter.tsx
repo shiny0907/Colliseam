@@ -138,7 +138,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
       </div>
       {/* BOOKMARK BUTTON */}
 
-      <button onClick={registerFavorite} className="hover:bg-blackLight rounded-full p-1">
+      <button onClick={registerFavorite} className="hover:bg-blackLight rounded-full  py-1 px-2">
         {!favoriteState ? (
           <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path

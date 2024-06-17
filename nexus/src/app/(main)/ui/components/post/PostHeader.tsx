@@ -32,7 +32,7 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
       </div>
 
       <button>
-        <BiDotsHorizontalRounded className="hover:bg-blackLight rounded-full p-2 size-10 duration-300" />
+        <BiDotsHorizontalRounded className="hover:bg-blackLight rounded-full w-[20px] h-[20px] duration-300" />
       </button>
     </header>
   );
