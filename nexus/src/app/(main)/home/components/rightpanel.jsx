@@ -5,10 +5,12 @@ import styles from "@/app/ui/styles.module.css";
 
 export default function RightPanel() {
   return (
-    <div className={`border-r-[1px] border-r-[#222] text-white sticky top-0 h-screen flex flex-col gap-5 pl-5 pr-2.5 py-5 overflow-y-scroll ${styles.scroll}`}>
+    <div className={`border-r border-r-blackLight text-white sticky top-0 h-screen flex flex-col pt-5 gap-5`}>
       <Search />
-      <Trending />
-      <Jobs />
+      <div className={`w-full flex flex-grow flex-col gap-5 overflow-y-scroll ${styles.scroll} pl-5 pr-3 pb-5 border-t border-t-blackLight`}>
+        <Trending />
+        <Jobs />
+      </div>
     </div>
   );
 }

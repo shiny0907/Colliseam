@@ -15,7 +15,7 @@ export default function BioCard({
   connections,
 }) {
   return (
-    <div className="w-1/3 bg-white rounded-2xl flex flex-col gap-4 p-4 text-black">
+    <div className="w-1/3 bg-blackLight rounded-2xl flex flex-col gap-4 p-4 text-white">
       <div className="flex flex-col">
         <h1 className="text-2xl font-bold">{title}</h1>
         <p className="text-sm font-semibold text-stone-400">{subtitle}</p>
@@ -50,7 +50,7 @@ export default function BioCard({
         <p className="font-semibold">Skills</p>
         <div className="flex flex-wrap gap-2">
           {skills.map((skill, index) => (
-            <div key={index} className="bg-gray p-2 rounded-lg text-xs font-semibold">
+            <div key={index} className="bg-black p-2 rounded-lg text-xs font-semibold">
               {skill}
             </div>
           ))}
@@ -64,7 +64,7 @@ export default function BioCard({
               <p className="font-semibold">Open for {availability}</p>
               <p className="font-semibold text-stone-400">{hours}h/week</p>
             </div>
-            <a href="#" className="bg-gray p-2 rounded-xl font-semibold">
+            <a href="#" className="bg-black p-2 rounded-xl font-semibold">
               View Work Profile
             </a>
           </div>
