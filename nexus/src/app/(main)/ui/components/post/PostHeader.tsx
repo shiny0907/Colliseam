@@ -24,7 +24,6 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
               })}
             </ol>
           </div>
-
           <time className="text-xs opacity-75">
             <TimeAgo date={time} />
           </time>
