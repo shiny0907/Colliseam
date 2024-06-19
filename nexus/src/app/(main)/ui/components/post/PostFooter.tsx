@@ -32,7 +32,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         {/* VOTING GROUP */}
         <div className="flex flex-row items-center">
           {/* UPVOTE */}
-          <button onClick={registerUpvote} className="hover:bg-blackLight rounded-full p-1">
+          <button onClick={registerUpvote} className="flex flex-row justify-center items-center hover:bg-blackLight rounded-full h-9 w-9">
             {!upvoteState ? (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -70,7 +70,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
           {/* STATS */}
           <data className="mx-0.5">{voteStat}</data>
           {/* DOWNVOTE */}
-          <button onClick={registerDownvote} className="hover:bg-blackLight text-xl rounded-full p-1">
+          <button onClick={registerDownvote} className="flex flex-row justify-center items-center hover:bg-blackLight text-xl rounded-full h-9 w-9">
             {!downvoteState ? (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -107,7 +107,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
           </button>
         </div>
         {/* COMMENT BUTTON */}
-        <button className="flex flex-row ml-5 items-center hover:bg-blackLight rounded-full py-1 px-2">
+        <button className="flex flex-row ml-5 hover:bg-blackLight rounded-full items-center h-9 px-2">
           <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M7.79135 25.2L13.6348 19.3566H23.2C24.3046 19.3566 25.2 18.4611 25.2 17.3566V4.80005C25.2 3.69548 24.3046 2.80005 23.2 2.80005H4.80005C3.69548 2.80005 2.80005 3.69548 2.80005 4.80005V17.3566C2.80005 18.4611 3.69548 19.3566 4.80005 19.3566H7.79135V25.2Z"
@@ -120,7 +120,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
           <data className="ml-1">{numberOfComments}</data>
         </button>
         {/* VIEWS STATS */}
-        <div className="flex flex-row ml-5 items-center">
+        <div className="flex flex-row ml-5 hover:bg-blackLight rounded-full  items-center h-9 px-2">
           {/* <IconContext.Provider value={iconStyle}>
                         <BiBarChartAlt2/>
                     </IconContext.Provider> */}
@@ -138,7 +138,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
       </div>
       {/* BOOKMARK BUTTON */}
 
-      <button onClick={registerFavorite} className="hover:bg-blackLight rounded-full  py-1 px-2">
+      <button onClick={registerFavorite} className="flex flex-row justify-center items-center hover:bg-blackLight rounded-full h-9 w-9">
         {!favoriteState ? (
           <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
