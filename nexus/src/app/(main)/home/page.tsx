@@ -14,7 +14,7 @@ export default function Home() {
       <div className="px-[5%] md:px-0 md:border-x border-blackLight w-full max-w-[750px] md:w-4/5">
         <Feed />
       </div>
-      <div className="max-w-80">
+      <div className="w-96">
         <RightPanel />
       </div>
     </div>
