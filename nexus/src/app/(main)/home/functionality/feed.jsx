@@ -3,8 +3,8 @@ import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
 import Loading from "../../ui/components/loading";
 import { useEffect, useState } from "react";
-import { PiCaretDownLight } from "react-icons/pi";
-import { IconContext } from "react-icons";
+import { IoFilter } from "react-icons/io5";
+import { PiSquaresFourLight } from "react-icons/pi";
 
 export default function Feed() {
   const supabase = createClient();
@@ -172,54 +172,56 @@ export default function Feed() {
 
   return (
     <>
-      {posts.length === 0 ? (
+      {/* {posts.length === 0 ? (
         <Loading />
-      ) : (
-        <div className={`w-full bg-black text-white px-5 mt-2`}>
-          <div className="flex text-sm">
-            <div className="group relative h-full">
-              <button className="group-hover:bg-blackLight rounded-xl px-2 py-1 gap-1 flex duration-200">
-                <IconContext.Provider value={{ className: "text-lg" }}>
-                  <PiCaretDownLight />
-                </IconContext.Provider>
-                <p>View</p>
-              </button>
+      ) : ( */}
+      <div className={`w-full bg-black text-white px-5 mt-2`}>
+        <div className="flex justify-between text-sm border-b border-blackLight pb-2">
+          <button className="flex items-center hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
+            <IoFilter className="text-lg" />
+            <p>Filter</p>
+          </button>
+          <div className="group relative h-full">
+            <button className="flex items-center group-hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
+              <PiSquaresFourLight className="text-xl" />
+              <p>Card View</p>
+            </button>
 
-              <div className="invisible group-hover:visible absolute flex flex-col bg-blackLight rounded-xl">
-                <button className="py-2 px-3 hover:bg-black border-b border-black rounded-t-xl" onClick={() => changeDisplay("Big")}>
-                  Big
-                </button>
-                <button className="py-2 px-3 hover:bg-black rounded-b-xl" onClick={() => changeDisplay("Compact")}>
-                  Compact
-                </button>
-              </div>
+            <div className="invisible group-hover:visible absolute flex flex-col bg-blackLight rounded-xl z-10">
+              <button className="px-4 py-2 hover:bg-black duration-200 border-b border-black rounded-t-xl" onClick={() => changeDisplay("Big")}>
+                List View
+              </button>
+              <button className="px-4 py-2 hover:bg-black duration-200 rounded-b-xl" onClick={() => changeDisplay("Compact")}>
+                Card View
+              </button>
             </div>
           </div>
-
-          {newPostsCount > 0 && (
-            <button
-              className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#E9E9E9] font-medium"
-              onClick={() => setNewPostsCount(0)}
-            >
-              <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
-                <path
-                  d="M20.2777 6.01736C18.5402 3.01798 15.2928 1 11.5735 1C7.35641 1 3.74608 3.59419 2.25542 7.2717M17.2258 7.2717H22.25V2.25434M2.97234 16.0521C4.70977 19.0515 7.95716 21.0694 11.6765 21.0694C15.8936 21.0694 19.5039 18.4753 20.9946 14.7977M6.02424 14.7977H1V19.8151"
-                  stroke="#1736A6"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              View {newPostsCount} New Posts
-            </button>
-          )}
-
-          {posts.length > 0 && posts.map((post, index) => <Post key={index} {...post} />)}
-          <Post {...dummyPost} />
-          <Post {...dummyPost2} />
-          <Post {...dummyPost3} />
         </div>
-      )}
+
+        {newPostsCount > 0 && (
+          <button
+            className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#222] font-medium"
+            onClick={() => setNewPostsCount(0)}
+          >
+            <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
+              <path
+                d="M20.2777 6.01736C18.5402 3.01798 15.2928 1 11.5735 1C7.35641 1 3.74608 3.59419 2.25542 7.2717M17.2258 7.2717H22.25V2.25434M2.97234 16.0521C4.70977 19.0515 7.95716 21.0694 11.6765 21.0694C15.8936 21.0694 19.5039 18.4753 20.9946 14.7977M6.02424 14.7977H1V19.8151"
+                stroke="#1736A6"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            View {newPostsCount} New Posts
+          </button>
+        )}
+
+        {posts.length > 0 && posts.map((post, index) => <Post key={index} {...post} />)}
+        <Post {...dummyPost} />
+        <Post {...dummyPost2} />
+        <Post {...dummyPost3} />
+      </div>
+      {/* )} */}
     </>
   );
 }

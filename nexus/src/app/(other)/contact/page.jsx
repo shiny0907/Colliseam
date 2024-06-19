@@ -55,11 +55,11 @@ export default function ContactPage() {
             <textarea
               type="text"
               name="message"
-              className=" resize-none w-full h-32 mb-2 appearance-none border rounded-xl py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-slate-500"
+              className="resize-none w-full h-32 mb-2 appearance-none border rounded-xl py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-slate-500"
             ></textarea>
             <button
               type="submit"
-              className="text-white font-bold mt-4 justify-center w-full rounded-full bg-[#1736B6] transition-colors duration-100 ease-in-out hover:bg-primary  py-2 px-4 cursor-pointer"
+              className="text-white font-bold mt-4 justify-center w-full rounded-full bg-primary transition-colors duration-100 ease-in-out hover:bg-primary  py-2 px-4"
             >
               Submit
             </button>
