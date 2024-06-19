@@ -24,15 +24,14 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
               })}
             </ol>
           </div>
-
           <time className="text-xs opacity-75">
             <TimeAgo date={time} />
           </time>
         </div>
       </div>
 
-      <button>
-        <BiDotsHorizontalRounded className="hover:bg-blackLight rounded-full w-[20px] h-[20px] duration-300" />
+      <button className="hover:bg-blackLight rounded-full h-9 w-9 flex flex-row items-center justify-center">
+        <BiDotsHorizontalRounded className="w-[20px] h-[20px]" />
       </button>
     </header>
   );
