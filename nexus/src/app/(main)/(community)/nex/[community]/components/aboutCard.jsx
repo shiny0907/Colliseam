@@ -15,7 +15,7 @@ export default function AboutCard({ avatarUrl, name, numMembers, numOnlineMember
       </div>
       <a
         href={website}
-        className="w-full font-semibold border-2 border-borderColor rounded-full flex justify-center items-center px-2 py-1"
+        className="w-full font-semibold border-2 border-gray rounded-full flex justify-center items-center px-2 py-1"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -28,7 +28,7 @@ export default function AboutCard({ avatarUrl, name, numMembers, numOnlineMember
             <a
               key={index}
               href={connection.url}
-              className="flex items-center gap-2 rounded-2xl border-borderColor border w-full px-4 py-2 text-xs"
+              className="flex items-center gap-2 rounded-2xl border-gray border w-full px-4 py-2 text-xs"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -44,7 +44,7 @@ export default function AboutCard({ avatarUrl, name, numMembers, numOnlineMember
       </div>
       <div className="flex flex-col gap-2">
         <h2 className="font-semibold">Moderators</h2>
-        <div className="border border-borderColor rounded-2xl p-2 flex flex-col gap-2">
+        <div className="border border-gray rounded-2xl p-2 flex flex-col gap-2">
           {moderators.map((moderator, index) => (
             <div key={index} className="flex items-center gap-2">
               <img src={moderator.avatarUrl} alt="avatar" className="rounded-full w-6 h-6" />

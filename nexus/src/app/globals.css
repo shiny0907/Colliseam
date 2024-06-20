@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../../public/fonts/FiraSansCondensed-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Futura PT";
+  src: url("../../public/fonts/futuraptdemi.otf") format("opentype");
+}
+
 :root {
   --primary: #2746e6;
   --cyan: #00c2ff;
@@ -15,24 +25,14 @@
   --gray2: #8d96a0;
 
   --bodybg: #111;
-
-  --font-inter: "Inter";
-  --font-fira: "Fira Sans Condensed";
-  --font-futura: "Futura PT";
-
-  /* dont remove old ones for nor to not get any errors -- Ayan */
-  --primaryDark: #142b56;
-  --primaryLight: #c4d0e7;
-  --borderColor: #e9e9e9;
 }
 
 /* Utility Classes */
-.btn {
-  background-color: var(--primary);
-  color: var(--black);
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  border-radius: 9999px;
+.font-fira {
+  font-family: "Fira Sans Condensed";
+}
+.font-futura {
+  font-family: "Futura PT";
 }
 
 .button {
@@ -49,12 +49,6 @@
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
 }
 
 /* width */
@@ -120,6 +114,15 @@ body::-webkit-scrollbar-thumb:hover {
 
 .scrollbar-hidden:not(:hover)::-webkit-scrollbar-thumb {
   background-color: transparent;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  scrollbar-color: transparent;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Animation Styles */

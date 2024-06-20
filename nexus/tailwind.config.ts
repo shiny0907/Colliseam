@@ -9,6 +9,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        "3xl": "1800px",
+      },
+
       colors: {
         primary: "var(--primary)",
         cyan: "var(--cyan)",
@@ -22,15 +26,6 @@ const config: Config = {
         gray2: "var(--gray2)",
 
         bodybg: "var(--bodybg)",
-
-        inter: "var(--font-inter)",
-        fira: "var(--font-fira)",
-        futura: "var(--font-futura)",
-
-        // Old
-        borderColor: "var(--borderColor)",
-        primaryLight: "var(--primaryLight)",
-        primaryDark: "var(--primaryDark)",
       },
 
       dropShadow: {

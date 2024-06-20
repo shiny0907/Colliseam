@@ -59,7 +59,7 @@ export default function CommmunityClient({
                   <path d="M1 1L7.50106 6.954L14 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </summary>
-              <ul className="dropdown-menu text-white bg-blackLight rounded-2xl absolute w-full border border-borderColor overflow-hidden">
+              <ul className="dropdown-menu text-white bg-blackLight rounded-2xl absolute w-full border border-gray overflow-hidden">
                 <li className="dropdown-item cursor-pointer hover:bg-gray p-2" onClick={() => sortByClicked("Newest")}>
                   Newest
                 </li>
@@ -74,7 +74,7 @@ export default function CommmunityClient({
             <input
               type="text"
               placeholder="Search"
-              className="flex-grow h-8 bg-blackLight text-white border border-borderColor rounded-full px-4 ml-2"
+              className="flex-grow h-8 bg-blackLight text-white border border-gray rounded-full px-4 ml-2"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />

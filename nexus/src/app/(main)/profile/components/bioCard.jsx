@@ -59,7 +59,7 @@ export default function BioCard({
       {hours > 0 && (
         <div>
           <p className="font-semibold">Hire {name}</p>
-          <div className="flex justify-between rounded-2xl border-borderColor border w-full pl-4 pr-2 py-2 text-xs">
+          <div className="flex justify-between rounded-2xl border-gray border w-full pl-4 pr-2 py-2 text-xs">
             <div className="flex flex-col">
               <p className="font-semibold">Open for {availability}</p>
               <p className="font-semibold text-stone-400">{hours}h/week</p>
@@ -74,7 +74,7 @@ export default function BioCard({
         <p className="font-semibold">Top Communities</p>
         <div className="flex flex-col gap-2">
           {topCommunities.map((community, index) => (
-            <div key={index} className="flex items-center gap-2 rounded-2xl border-borderColor border w-full px-4 py-2 text-xs">
+            <div key={index} className="flex items-center gap-2 rounded-2xl border-gray border w-full px-4 py-2 text-xs">
               <img src={community.icon} alt={community.name} className="w-6 rounded-full" />
               <p className="font-semibold">{community.name}</p>
               <p className="font-semibold text-stone-400 ml-auto">{community.numPosts}</p>
@@ -89,7 +89,7 @@ export default function BioCard({
             <a
               key={index}
               href={connection.url}
-              className="flex items-center gap-2 rounded-2xl border-borderColor border w-full px-4 py-2 text-xs"
+              className="flex items-center gap-2 rounded-2xl border-gray border w-full px-4 py-2 text-xs"
               target="_blank"
               rel="noopener noreferrer"
             >
