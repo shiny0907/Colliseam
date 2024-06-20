@@ -10,11 +10,11 @@ export default function Template({ children }: { children: React.ReactNode }) {
     animatePageIn();
   }, []);
   return (
-    <div>
-      <div id="banner-1" className="z-[99999] flex items-center justify-center h-screen bg-primary fixed top-0 left-0 w-full">
-        <Image className="rounded-full shadow-xl" src={NexusLogoWebp} alt="logo" />
+    <>
+      <div id="transitionCover" className="z-[99999] flex items-center justify-center bg-black fixed top-0 left-0 w-full h-screen">
+        <Image className="rounded-full shadow-xl p-4 bg-[#1e1e1e] w-60" src={NexusLogoWebp} alt="logo" />
       </div>
       {children}
-    </div>
+    </>
   );
 }

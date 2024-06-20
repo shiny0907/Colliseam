@@ -150,10 +150,13 @@ body::-webkit-scrollbar-thumb:hover {
 input:-webkit-autofill,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:hover,
-input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px white inset;
-  box-shadow: 0 0 0 1000px white inset;
-  -webkit-text-fill-color: #000;
+input:-webkit-autofill:active,
+input:-internal-autofill-selected {
+  -webkit-box-shadow: 0 0 0 1000px #111 inset;
+  box-shadow: 0 0 0 1000px #111 inset;
+  -webkit-text-fill-color: var(--white);
+  background: var(--black) !important;
+  border: 1px solid var(--gray2);
 }
 
 button {
