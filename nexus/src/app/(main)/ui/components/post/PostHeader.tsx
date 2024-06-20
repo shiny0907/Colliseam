@@ -17,7 +17,7 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
             <ol className="flex items-center">
               {tags.map((tagName, i) => {
                 return (
-                  <li key={i} className="px-2 py-1 ml-3 bg-blackLight rounded-full text-xs border border-black">
+                  <li key={i} className="px-2 py-1 ml-3 bg-blackLight rounded-full text-xs">
                     {tagName}
                   </li>
                 );
@@ -30,8 +30,8 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
         </div>
       </div>
 
-      <button className="hover:bg-blackLight rounded-full h-9 w-9 flex flex-row items-center justify-center">
-        <BiDotsHorizontalRounded className="w-[20px] h-[20px]" />
+      <button className="hover:bg-blackLight rounded-full h-9 w-9 flex items-center justify-center duration-200">
+        <BiDotsHorizontalRounded className="w-[20px] h-[20px] opacity-70" />
       </button>
     </header>
   );
