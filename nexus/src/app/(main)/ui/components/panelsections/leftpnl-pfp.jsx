@@ -9,7 +9,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     const supabase = createClient();
     const { data, error } = await supabase.auth.signOut();
     if (error) console.error("Error logging out:", error);
-    location.reload();
+      window.location.href = "/";
   };
 
   const [expanded, setExpanded] = useState(false);
