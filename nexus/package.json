@@ -33,6 +33,7 @@
     "bcrypt": "^5.1.1",
     "embla-carousel-react": "^8.0.4",
     "fast-average-color": "^9.4.0",
+    "framer-motion": "^11.2.11",
     "gsap": "^3.12.5",
     "html-react-parser": "^5.1.10",
     "next": "^14.2.4",

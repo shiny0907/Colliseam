@@ -48,7 +48,7 @@ export default function Home() {
             <h1 className="z-10 cursor-pointer font-fira gap-6 flex items-center font-extrabold text-7xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
               PLAY <FaPlay className="h-16 w-32 py-5 bg-white text-black rounded-full" /> REEL
             </h1>
-            <video src="/exampleVid.mp4" className="w-full h-full object-cover" autoPlay controls loop preload="none">
+            <video src="/exampleVid.mp4" className="w-full h-full object-cover" autoPlay muted controls loop preload="none">
               Your browser does not support the video tag.
             </video>
           </div>
