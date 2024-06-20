@@ -2,7 +2,8 @@ import gsap from "gsap";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 export const animatePageIn = () => {
-  const bannerOne = document.getElementById("banner-1");
+  const bannerOne = document.getElementById("transitionCover");
+
   if (bannerOne) {
     const tl = gsap.timeline();
 
@@ -16,7 +17,7 @@ export const animatePageIn = () => {
 };
 
 export const animatePageOut = (href: string, router: AppRouterInstance) => {
-  const bannerOne = document.getElementById("banner-1");
+  const bannerOne = document.getElementById("transitionCover");
 
   if (bannerOne) {
     const tl = gsap.timeline();
