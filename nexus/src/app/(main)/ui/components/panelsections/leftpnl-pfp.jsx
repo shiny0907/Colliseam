@@ -17,7 +17,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           height={80}
         />
         <p className="font-bold text-lg">{fullName}</p>
-        <button className="text-sm font-bold rounded-full border border-white py-1 px-4 flex gap-2">
+        <button className="text-sm font-bold rounded-full border border-white py-2 px-4 flex gap-2">
           <svg width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M10.8836 3.95168L14.6234 7.55168M1.53418 16.5517L6.06972 15.672C6.31049 15.6253 6.53158 15.5111 6.70521 15.3439L16.8584 5.56486C17.3452 5.096 17.3449 4.33601 16.8577 3.86755L14.7069 1.79948C14.2199 1.33121 13.4308 1.33153 12.9442 1.80019L2.78988 11.5802C2.61659 11.7471 2.49827 11.9595 2.44971 12.1908L1.53418 16.5517Z"
