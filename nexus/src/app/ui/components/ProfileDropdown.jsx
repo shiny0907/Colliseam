@@ -34,35 +34,35 @@ export default function ProfileDropdown({ visibility, avatarUrl, uuid, username 
             </div>
           </div>
           <div className="w-full flex flex-col items-center justify-center space-y-2 font-medium border-t border-[#1e1e1e10] pt-4 px-6">
-            <div className="mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out cursor-pointer hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1">
+            <button className="mr-auto w-full flex justify-start space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1">
               <Image src={DarkMode} alt="Edit" width={20} height={20} />
               <p>Dark Mode</p>
-            </div>
+            </button>
             <Link
               href={`/profile/${username}`}
-              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out cursor-pointer hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1"
+              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1"
             >
               <Image src={Profile} alt="Edit" width={20} height={20} />
               <p>My Profile</p>
             </Link>
             <Link
               href="/accounts/settings"
-              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out cursor-pointer hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1"
+              className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1"
             >
               <Image src={Settings} alt="Edit" width={20} height={20} />
               <p>Settings</p>
             </Link>
-            <div className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out cursor-pointer hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1">
+            <div className="mr-auto w-full flex space-x-2 transition-all duration-100 ease-in-out hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1">
               <Image src={Logout} alt="Edit" width={20} height={20} />
               <form action="/auth/signout" method="post">
                 <button className="w-full">Logout</button>
               </form>
             </div>
             {/* <div>
-                            <form action="/auth/signout" method="post">
-                                <button className='hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1'>Sign Out</button>
-                            </form>
-                        </div> */}
+                <form action="/auth/signout" method="post">
+                    <button className='hover:bg-[#1e1e1e] hover:bg-opacity-10 rounded-xl px-3 py-1'>Sign Out</button>
+                </form>
+            </div> */}
           </div>
         </div>
       </div>

@@ -95,9 +95,9 @@ export default function Footer() {
           </button>
           <div className="flex gap-4">
             {socialIcons.map((icon) => (
-              <div key={icon.key} className="cursor-pointer flex items-center justify-center bg-black p-3 rounded-full">
+              <button key={icon.key} className="flex items-center justify-center bg-black p-3 rounded-full">
                 {icon.component}
-              </div>
+              </button>
             ))}
           </div>
         </article>
