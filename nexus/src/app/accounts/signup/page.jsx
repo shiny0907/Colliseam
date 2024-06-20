@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { signup } from "@/app/login/action"; // Ensure this import is correct
-import Link from "next/link";
+import { signup } from "@/app/login/action";
 
 import Image from "next/image";
 import ContractSigning from "../../../../public/images/accounts-signing.webp";
