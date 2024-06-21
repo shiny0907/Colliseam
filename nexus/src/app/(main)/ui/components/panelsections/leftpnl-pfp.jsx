@@ -9,13 +9,18 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     const supabase = createClient();
     const { data, error } = await supabase.auth.signOut();
     if (error) console.error("Error logging out:", error);
-      window.location.href = "/";
+    window.location.href = "/";
   };
 
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
     <div className="fixed left-0 w-64 mb-16 bottom-0 bg-black text-white border-y border-r border-blackLight flex flex-col z-10">
+      <button className="absolute top-0 right-0 p-3" onClick={() => setExpanded(false)}>
+        <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
       <div className="flex flex-col border-b border-blackLight gap-2 py-6 px-8 items-center">
         <Image
           className="rounded-full"
