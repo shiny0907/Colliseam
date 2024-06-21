@@ -1,5 +1,5 @@
-import RightPanel from "../../home/components/rightpanel";
-import Feed from "../../(community)/nex/[community]/functionality/feed";
+import RightPanel from "@/app/(main)/home/components/rightpanel";
+import Feed from "@/app/(main)/(community)/nex/[community]/functionality/feed";
 import ReplyField from "./components/reply";
 import { createClient } from "@/utils/supabase/server";
 
@@ -9,7 +9,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
     data: { user },
     error: userError,
   } = await supabase.auth.getUser();
-  const { data, error, status } = await supabase.from("profiles").select(`avatar_url`).eq("id", user?.id).single();
+  const { data, error } = await supabase.from("profiles").select(`avatar_url`).eq("id", user?.id).single();
 
   return (
     <div className="flex flex-grow justify-center text-white">
