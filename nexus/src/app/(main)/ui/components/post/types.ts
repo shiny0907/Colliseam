@@ -19,4 +19,5 @@ export interface footerData {
   initialFavorite: boolean;
   numberOfComments: string;
   numberOfViews: string;
+  postID: number;
 }

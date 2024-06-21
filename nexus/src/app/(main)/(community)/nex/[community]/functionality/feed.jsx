@@ -4,8 +4,7 @@ import Post from "@/app/(main)/ui/components/post/Post";
 import Loading from "@/app/(main)/ui/components/loading";
 import { useEffect, useState } from "react";
 
-export default function Feed({ postIDs, sortBy, searchQuery }) {
-  console.log(sortBy);
+export default function Feed({ postIDs, sortBy = null, searchQuery = null }) {
   const supabase = createClient();
   const [posts, setPosts] = useState([]);
   const [newPostsCount, setNewPostsCount] = useState(0);
@@ -74,6 +73,7 @@ export default function Feed({ postIDs, sortBy, searchQuery }) {
             voteStat: postData.num_upvotes - postData.num_downvotes,
             numberOfComments: postData.comments.length,
             numberOfViews: postData.num_views,
+            postID: postData.id,
           },
         };
       });

@@ -3,7 +3,16 @@ import PostHeader from "./PostHeader";
 import PostFooter from "./PostFooter";
 import PostBody from "./PostBody";
 
-export default function Post({ headerData, footerData, bodyData }: { headerData: headerData; footerData: footerData; bodyData: bodyData }) {
+export default function Post({
+  headerData,
+  footerData,
+  bodyData,
+}: {
+  headerData: headerData;
+  footerData: footerData;
+  bodyData: bodyData;
+  postID: number;
+}) {
   return (
     <div className="flex flex-col gap-3 text-white hover:bg-[#222]/40 px-3 py-3 duration-200 rounded-md">
       <PostHeader {...headerData} />
