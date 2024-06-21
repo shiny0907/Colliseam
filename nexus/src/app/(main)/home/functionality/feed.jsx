@@ -146,6 +146,7 @@ export default function Feed() {
             voteStat: postData.num_upvotes - postData.num_downvotes,
             numberOfComments: postData.comments.length,
             numberOfViews: postData.num_views,
+            postID: postData.id,
           },
         };
       });

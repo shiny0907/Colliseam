@@ -1,13 +1,12 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-export default async function ReplyField({ postID, avatarUrl }) {
+export default function ReplyField({ postID, avatarUrl }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const client = createClient();
     const { data, error } = await client.from("replies").insert([
       {
         post_id: postID,
-        user_id: client.auth.user().id,
         content: e.target[0].value,
       },
     ]);

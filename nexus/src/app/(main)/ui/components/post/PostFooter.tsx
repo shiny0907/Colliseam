@@ -4,7 +4,15 @@ import { useState } from "react";
 
 import { FaRegCommentAlt } from "react-icons/fa";
 
-export default function PostFooter({ voteStat, initialUpvote, initialDownvote, initialFavorite, numberOfComments, numberOfViews }: footerData) {
+export default function PostFooter({
+  voteStat,
+  initialUpvote,
+  initialDownvote,
+  initialFavorite,
+  numberOfComments,
+  numberOfViews,
+  postID,
+}: footerData) {
   let [upvoteState, setUpvote] = useState(initialUpvote);
   let [downvoteState, setDownvote] = useState(initialDownvote);
   let [favoriteState, setFavorite] = useState(initialFavorite);
@@ -104,10 +112,10 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         </div>
 
         {/* COMMENT BUTTON */}
-        <button className="flex items-center ml-5 hover:bg-blackLight rounded-full px-2 gap-1">
+        <a className="flex items-center ml-5 hover:bg-blackLight rounded-full px-2 gap-1" href={`/post/${postID}`}>
           <FaRegCommentAlt className="text-xl" />
           <data className="flex items-center">{numberOfComments}</data>
-        </button>
+        </a>
 
         {/* VIEWS STATS */}
         <div className="flex items-center ml-5 hover:bg-blackLight rounded-full h-9 px-2">
