@@ -21,20 +21,20 @@ export default function CreatePost() {
     <div className="fixed w-lvw h-lvh flex items-center justify-center bg-[#00000050] z-50 top-0 left-0">
       <div className="h-11/12 w-full md:w-7/12">
         <div className="flex flex-col items-center justify-center h-full w-full ">
-          <div className="flex flex-col items-center bg-white w-4/5 h-3/4 p-4 rounded-3xl">
-            <div className="flex justify-start w-full font-bold text-base mb-2">Create Post</div>
+          <div className="flex flex-col items-center bg-blackLight w-4/5 h-3/4 p-4 rounded-3xl">
+            <div className="flex justify-start w-full font-bold text-base text-white mb-2">Create Post</div>
             <div className="flex space-x-4 w-full justify-start mb-4">
-              <button className="bg-gray text-black text-sm font-semibold rounded-full py-2 px-4">Select Community</button>
-              <button className="bg-gray text-black text-sm font-semibold rounded-full py-2 px-4">Type of Post</button>
+              <button className="bg-white text-black text-sm font-semibold rounded-full py-2 px-4">Select Community</button>
+              <button className="bg-white text-black text-sm font-semibold rounded-full py-2 px-4">Type of Post</button>
             </div>
             <div className=" flex flex-col space-y-6 justify-start w-full font-bold text-base mb-4">
-              <input type="text" placeholder="Type Here" className="w-full h-10 bg-gray rounded-full p-2 text-black font-normal" />
+              <input type="text" placeholder="Type Here" className="w-full h-10 bg-[#333] rounded-full p-2 pl-4 text-white font-normal" />
 
-              <div className="p-2 flex flex-col rounded-3xl bg-gray relative">
+              <div className="p-2 flex flex-col rounded-3xl bg-[#333] relative">
                 {/* Tool bar */}
-                <div className="h-7 p-2 w-full flex flex-row items-center">
+                <div className="h-7 p-2 pt-4 w-full flex flex-row items-center">
                   <label className="cursor-pointer group">
-                    <FiPaperclip className="group-hover:text-gray2 text-black text-lg" />
+                    <FiPaperclip className="group-hover:text-white text-gray2 text-lg" />
                     <input type="file" multiple ref={filesEntry} className="hidden" onChange={newFileEntry} />
                   </label>
                 </div>
@@ -45,7 +45,7 @@ export default function CreatePost() {
                   cols="30"
                   rows="10"
                   placeholder="Type Here"
-                  className="resize-none w-full h-full rounded-3xl p-2 bg-gray text-black font-normal
+                  className="resize-none w-full h-full rounded-3xl p-2 bg-[#333] text-white font-normal
                     focus:outline-none focus:border-none focus:ring-primary focus:ring-opacity-50                  
                   "
                 />
@@ -69,17 +69,14 @@ export default function CreatePost() {
               <div className="flex space-x-2 mr-auto ">
                 <button
                   onClick={() => changeVisibility("")}
-                  className="text-black text-sm font-semibold rounded-full py-2 px-4
-                                border border-black border-opacity-50"
+                  className="text-black text-sm font-semibold rounded-full bg-white py-2 px-4"
                 >
                   Cancel
                 </button>
               </div>
               <div className="flex space-x-2 ml-auto ">
                 <button
-                  className="text-black text-sm font-semibold rounded-full py-2 px-4
-                                border border-black border-opacity-50
-                            "
+                  className="text-white opacity-50 text-sm font-semibold bg-[#333] rounded-full py-2 px-4"
                 >
                   Save Draft
                 </button>

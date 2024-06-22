@@ -173,7 +173,7 @@ export default function Feed() {
 
   return (
     <>
-      <div className={`w-full bg-black text-white px-5 mt-2`}>
+      <div className={`w-full bg-black text-white mt-2`}>
         <div className="flex justify-between text-sm border-b border-blackLight pb-2">
           <button className="flex items-center hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
             <IoFilter className="text-lg" />

@@ -14,7 +14,7 @@ export default function Post({
   postID: number;
 }) {
   return (
-    <div className="flex flex-col gap-3 text-white border-b border-blackLight py-3">
+    <div className="flex flex-col gap-3 border-b border-blackLight text-white hover:bg-[#222]/40 px-5 py-3 duration-200">
       <PostHeader {...headerData} />
       <PostBody {...bodyData} />
       <PostFooter {...footerData} />

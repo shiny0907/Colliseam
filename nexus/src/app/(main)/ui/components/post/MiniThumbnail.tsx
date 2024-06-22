@@ -10,7 +10,7 @@ export default function MiniThumbnail({ image, length }: { image: string | Stati
   };
   return (
     <div className="relative">
-      <div className="relative h-28 w-full">
+      <div className="relative h-[5.5rem] w-full">
         <Image fill src={image} alt="..." className="rounded-xl object-cover" />
       </div>
       {length > 1 && (
