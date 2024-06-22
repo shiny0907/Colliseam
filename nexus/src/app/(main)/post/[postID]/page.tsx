@@ -1,3 +1,4 @@
+import React from "react";
 import RightPanel from "@/app/(main)/home/components/rightpanel";
 import Feed from "@/app/(main)/(community)/nex/[community]/functionality/feed";
 import ReplyField from "./components/reply";

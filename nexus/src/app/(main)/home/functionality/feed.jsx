@@ -1,7 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
-import Loading from "../../ui/components/loading";
 import { useEffect, useState } from "react";
 import { IoFilter } from "react-icons/io5";
 import { PiSquaresFourLight } from "react-icons/pi";
@@ -217,7 +216,6 @@ export default function Feed() {
         {posts.length > 0 && posts.map((post, index) => <Post key={index} {...post} />)}
         <Post {...dummyPost} />
       </div>
-      {/* )} */}
     </>
   );
 }
