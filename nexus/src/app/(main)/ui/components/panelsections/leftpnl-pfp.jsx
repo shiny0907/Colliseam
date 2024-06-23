@@ -15,7 +15,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="fixed left-0 w-64 mb-16 bottom-0 bg-black text-white border-y border-r border-blackLight flex flex-col z-10">
+    <div className="leftPanelProfile fixed left-0 w-64 mb-16 bottom-0 bg-black text-white border-y border-r border-blackLight flex flex-col z-10">
       <button className="absolute top-0 right-0 p-3" onClick={() => setExpanded(false)}>
         <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -106,11 +106,22 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     </div>
   );
 
+  // Click anywhere else also closes the expanded nav
+  useEffect(() => {
+    const closeNav = (e) => {
+      if (expanded && !e.target.closest(".leftPanelProfile")) {
+        setExpanded(false);
+      }
+    };
+    document.addEventListener("click", closeNav);
+    return () => document.removeEventListener("click", closeNav);
+  }, [expanded]);
+
   return (
     <>
       {expanded && expandedNav}
       <div
-        className="flex items-center gap-3 bg-black px-5 py-3 border-t border-t-blackLight cursor-pointer hover:bg-blackLight"
+        className="leftPanelProfile flex items-center gap-3 bg-black px-5 py-3 border-t border-t-blackLight cursor-pointer hover:bg-blackLight"
         onClick={() => setExpanded(!expanded)}
       >
         <Image
