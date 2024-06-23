@@ -4,7 +4,7 @@ import Post from "@/app/(main)/ui/components/post/Post";
 import Loading from "@/app/(main)/ui/components/loading";
 import { useEffect, useState } from "react";
 
-export default function Feed({ postIDs, sortBy = null, searchQuery = null }) {
+export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
   const supabase = createClient();
   const [posts, setPosts] = useState([]);
   const [newPostsCount, setNewPostsCount] = useState(0);
