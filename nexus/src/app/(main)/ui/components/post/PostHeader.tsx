@@ -14,7 +14,6 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
 
         <div className="flex flex-col ml-3">
           <div className="flex">
-            {* link here *}
             <Link href="/" className="text-lg font-bold leading-tight">
               {username}
             </Link>

@@ -11,7 +11,7 @@ export default function ProjectItem({ isPinned = false, title, image, link, sour
       </div>
       <div className="flex items-center justify-between flex-1">
         <h1>{title}</h1>
-        {isPinned && <MdPushPin className="text-lg mr-2" />}
+        {isPinned && <MdPushPin className="text-lg" />}
       </div>
     </button>
   );

@@ -5,7 +5,7 @@ export default function Jobs() {
   return (
     <>
       <nav className="flex items-center justify-between border-t-[1px] border-t-[#222] pt-5">
-        <h1 className={`text-xl font-bold`}>Jobs</h1>
+        <h1 className={`text-xl font-bold`}>Projects for You</h1>
         <button className="text-sm opacity-50">View More</button>
       </nav>
       <div className={`flex flex-col gap-4`}>
