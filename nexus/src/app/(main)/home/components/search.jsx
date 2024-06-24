@@ -1,6 +1,8 @@
+import Image from "next/image";
+
 import { IoIosSearch } from "react-icons/io";
-import { RiInbox2Line } from "react-icons/ri";
-import { IoNotificationsOutline } from "react-icons/io5";
+import notification from "../../../../../public/icons/home-bell.svg";
+import inbox from "../../../../../public/icons/home-inbox.svg";
 
 export default function Search() {
   return (
@@ -14,10 +16,10 @@ export default function Search() {
 
       <div className="flex text-[1.8rem] gap-3">
         <button>
-          <RiInbox2Line />
+          <Image className="size-7" src={inbox} />
         </button>
         <button>
-          <IoNotificationsOutline />
+          <Image className="size-7" src={notification} />
         </button>
       </div>
     </nav>

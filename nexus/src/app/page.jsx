@@ -74,7 +74,7 @@ export default function Home() {
           <div className="relative pt-16 pb-44">
             {/* Line */}
             <span className="absolute h-full top-0 left-0 -translate-x-1/2">
-              <Image src={lineFirstSection} className="h-full scale-x-[1.3] origin-top" />
+              <Image src={lineFirstSection} className="h-full w-auto scale-x-[1.3] origin-top" />
             </span>
             <div className="relative">
               {/* Line Stop */}
