@@ -9,14 +9,19 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     const supabase = createClient();
     const { data, error } = await supabase.auth.signOut();
     if (error) console.error("Error logging out:", error);
-    location.reload();
+    window.location.href = "/";
   };
 
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="fixed left-0 w-64 mb-16 bottom-0 bg-black text-white border-y border-r border-blackLight flex flex-col z-10">
-      <div className="flex flex-col border-b border-blackLight gap-2 py-6 items-center">
+    <div className="leftPanelProfile fixed left-0 w-64 mb-16 bottom-0 bg-black text-white border-y border-r border-blackLight flex flex-col z-10">
+      <button className="absolute top-0 right-0 p-3" onClick={() => setExpanded(false)}>
+        <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <div className="flex flex-col border-b border-blackLight gap-2 py-6 px-8 items-center">
         <Image
           className="rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
@@ -25,7 +30,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           height={80}
         />
         <p className="font-bold text-lg">{fullName}</p>
-        <button className="text-sm font-bold rounded-full justify-center mx-8 border border-white py-2 px-4 flex gap-2">
+        <button className="text-sm font-bold rounded-full justify-center w-full mx-8 border border-white py-2 px-4 flex gap-2">
           <svg width="18" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M10.8836 3.95168L14.6234 7.55168M1.53418 16.5517L6.06972 15.672C6.31049 15.6253 6.53158 15.5111 6.70521 15.3439L16.8584 5.56486C17.3452 5.096 17.3449 4.33601 16.8577 3.86755L14.7069 1.79948C14.2199 1.33121 13.4308 1.33153 12.9442 1.80019L2.78988 11.5802C2.61659 11.7471 2.49827 11.9595 2.44971 12.1908L1.53418 16.5517Z"
@@ -101,11 +106,21 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     </div>
   );
 
+  useEffect(() => {
+    const closeNav = (e) => {
+      if (expanded && !e.target.closest(".leftPanelProfile")) {
+        setExpanded(false);
+      }
+    };
+    document.addEventListener("click", closeNav);
+    return () => document.removeEventListener("click", closeNav);
+  }, [expanded]);
+
   return (
     <>
       {expanded && expandedNav}
       <div
-        className="flex items-center gap-3 bg-black px-5 py-3 border-t border-t-blackLight cursor-pointer hover:bg-blackLight"
+        className="leftPanelProfile flex items-center gap-3 bg-black px-5 py-3 border-t border-t-blackLight cursor-pointer hover:bg-blackLight"
         onClick={() => setExpanded(!expanded)}
       >
         <Image

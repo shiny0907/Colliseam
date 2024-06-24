@@ -4,7 +4,15 @@ import { useState } from "react";
 
 import { FaRegCommentAlt } from "react-icons/fa";
 
-export default function PostFooter({ voteStat, initialUpvote, initialDownvote, initialFavorite, numberOfComments, numberOfViews }: footerData) {
+export default function PostFooter({
+  voteStat,
+  initialUpvote,
+  initialDownvote,
+  initialFavorite,
+  numberOfComments,
+  numberOfViews,
+  postID,
+}: footerData) {
   let [upvoteState, setUpvote] = useState(initialUpvote);
   let [downvoteState, setDownvote] = useState(initialDownvote);
   let [favoriteState, setFavorite] = useState(initialFavorite);
@@ -53,7 +61,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
                 viewBox="0 0 24 24"
                 fill="#fff"
                 stroke="#fff"
-                strokeWidth="1.75"
+                strokeWidth="1.85"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
@@ -75,7 +83,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="1.75"
+                strokeWidth="1.85"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down"
@@ -104,18 +112,18 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
         </div>
 
         {/* COMMENT BUTTON */}
-        <button className="flex items-center ml-5 hover:bg-blackLight rounded-full px-2 gap-1">
+        <a className="flex items-center ml-4 hover:bg-blackLight rounded-full px-3 gap-1" href={`/post/${postID}`}>
           <FaRegCommentAlt className="text-xl" />
           <data className="flex items-center">{numberOfComments}</data>
-        </button>
+        </a>
 
         {/* VIEWS STATS */}
-        <div className="flex items-center ml-5 hover:bg-blackLight rounded-full h-9 px-2">
+        <div className="flex items-center ml-4 hover:bg-blackLight rounded-full h-9 px-3">
           <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="">
             <path
               d="M17.4341 24.6026V4.39722C17.4341 3.84493 16.9864 3.39722 16.4341 3.39722H11.3662C10.8139 3.39722 10.3662 3.84493 10.3662 4.39722V24.6026M17.4341 24.6026L17.4322 12.396C17.4321 11.8437 17.8799 11.3959 18.4322 11.3959H23.5C24.0523 11.3959 24.5 11.8436 24.5 12.3959V23.6026C24.5 24.1548 24.0523 24.6026 23.5 24.6026H17.4341ZM17.4341 24.6026H10.3662M10.3662 24.6026V18.6026C10.3662 18.0503 9.91845 17.6026 9.36616 17.6026H4.5C3.94772 17.6026 3.5 18.0503 3.5 18.6026V23.6026C3.5 24.1548 3.94771 24.6026 4.5 24.6026H10.3662Z"
               stroke="#fff"
-              strokeWidth="2"
+              strokeWidth="1.85"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -131,7 +139,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
             <path
               d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
               stroke="#fff"
-              strokeWidth="1.75"
+              strokeWidth="1.85"
               strokeLinejoin="round"
               transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
             />
@@ -141,7 +149,7 @@ export default function PostFooter({ voteStat, initialUpvote, initialDownvote, i
             <path
               d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
               stroke="#fff"
-              strokeWidth="1.75"
+              strokeWidth="1.85"
               strokeLinejoin="round"
               transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
             />

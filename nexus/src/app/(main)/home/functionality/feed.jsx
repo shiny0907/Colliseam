@@ -1,7 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
-import Loading from "../../ui/components/loading";
 import { useEffect, useState } from "react";
 import { IoFilter } from "react-icons/io5";
 import { PiSquaresFourLight } from "react-icons/pi";
@@ -146,6 +145,7 @@ export default function Feed() {
             voteStat: postData.num_upvotes - postData.num_downvotes,
             numberOfComments: postData.comments.length,
             numberOfViews: postData.num_views,
+            postID: postData.id,
           },
         };
       });
@@ -172,10 +172,7 @@ export default function Feed() {
 
   return (
     <>
-      {/* {posts.length === 0 ? (
-        <Loading />
-      ) : ( */}
-      <div className={`w-full bg-black text-white px-5 mt-2`}>
+      <div className={`w-full bg-black text-white mt-2`}>
         <div className="flex justify-between text-sm border-b border-blackLight pb-2">
           <button className="flex items-center hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
             <IoFilter className="text-lg" />
@@ -218,10 +215,7 @@ export default function Feed() {
 
         {posts.length > 0 && posts.map((post, index) => <Post key={index} {...post} />)}
         <Post {...dummyPost} />
-        <Post {...dummyPost2} />
-        <Post {...dummyPost3} />
       </div>
-      {/* )} */}
     </>
   );
 }

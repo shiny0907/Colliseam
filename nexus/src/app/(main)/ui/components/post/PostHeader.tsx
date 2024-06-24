@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 
@@ -13,7 +14,9 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
 
         <div className="flex flex-col ml-3">
           <div className="flex">
-            <h3 className="text-lg font-bold leading-tight">{username}</h3>
+            <Link href="/" className="text-lg font-bold leading-tight">
+              {username}
+            </Link>
             <ol className="flex items-center">
               {tags.map((tagName, i) => {
                 return (
@@ -30,7 +33,7 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
         </div>
       </div>
 
-      <button className="hover:bg-blackLight rounded-full h-9 w-9 flex items-center justify-center duration-200">
+      <button className="hover:bg-blackLight rounded-full h-9 w-9 flex self-start items-center justify-center duration-200 -translate-y-2">
         <BiDotsHorizontalRounded className="w-[20px] h-[20px] opacity-70" />
       </button>
     </header>
