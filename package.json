@@ -3,14 +3,12 @@
     "@vercel/postgres": "^0.7.2",
     "eslint-config-next": "^14.2.3",
     "express": "^4.19.2",
-    "image-size": "^1.1.1",
     "next": "^14.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
-    "@types/react-timeago": "^4.1.7",
-    "daisyui": "^4.7.3"
+    "@types/react-timeago": "^4.1.7"
   }
 }

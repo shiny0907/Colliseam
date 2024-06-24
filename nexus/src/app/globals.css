@@ -44,8 +44,15 @@
   border-radius: 9999px;
 }
 
-.bgOnText {
+.gra-blueToCyan {
   background: linear-gradient(to right, #0038ff, #00c2ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gra-blueToPurple {
+  background: linear-gradient(to right, #0038ff, #8f5aff);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
