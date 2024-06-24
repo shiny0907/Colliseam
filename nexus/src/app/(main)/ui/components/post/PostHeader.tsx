@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 
@@ -13,7 +14,10 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
 
         <div className="flex flex-col ml-3">
           <div className="flex">
-            <h3 className="text-lg font-bold leading-tight">{username}</h3>
+            {* link here *}
+            <Link href="/">
+              <h3 className="text-lg font-bold leading-tight">{username}</h3>
+            </Link>
             <ol className="flex items-center">
               {tags.map((tagName, i) => {
                 return (
