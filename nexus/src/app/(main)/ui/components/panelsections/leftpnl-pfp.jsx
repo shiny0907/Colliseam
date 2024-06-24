@@ -106,7 +106,6 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     </div>
   );
 
-  // Click anywhere else also closes the expanded nav
   useEffect(() => {
     const closeNav = (e) => {
       if (expanded && !e.target.closest(".leftPanelProfile")) {
