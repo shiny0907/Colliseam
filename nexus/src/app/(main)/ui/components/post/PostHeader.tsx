@@ -15,8 +15,8 @@ export default function PostHeader({ username, tags, time, profilePicture }: hea
         <div className="flex flex-col ml-3">
           <div className="flex">
             {* link here *}
-            <Link href="/">
-              <h3 className="text-lg font-bold leading-tight">{username}</h3>
+            <Link href="/" className="text-lg font-bold leading-tight">
+              {username}
             </Link>
             <ol className="flex items-center">
               {tags.map((tagName, i) => {
