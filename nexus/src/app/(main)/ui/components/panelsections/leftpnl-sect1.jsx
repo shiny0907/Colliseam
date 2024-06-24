@@ -15,17 +15,17 @@ export default function LeftPnlSect1() {
 
   return (
     <div className={`flex flex-col gap-6 text-[1.25rem]`}>
-      <Link href="/home" className="font-bold w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+      <Link href="/home" className="font-bold px-2 w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
         <GoHomeFill className="text-3xl" />
         <h1>Home</h1>
       </Link>
 
-      <Link href="" className="w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+      <Link href="" className="w-min px-2 flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
         <MdOutlineTravelExplore className="text-3xl" />
         <h1>Explore</h1>
       </Link>
 
-      <Link href="" className="w-min flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+      <Link href="" className="w-min px-2 flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
         <RiArchive2Fill className="text-3xl" />
         <h1>Projects</h1>
       </Link>
