@@ -3,6 +3,7 @@ import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.share
 
 export const animatePageIn = () => {
   const bannerOne = document.getElementById("transitionCover");
+  const logo = document.querySelector("#transitionCover img");
 
   if (bannerOne) {
     const tl = gsap.timeline();

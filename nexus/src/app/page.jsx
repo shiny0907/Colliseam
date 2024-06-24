@@ -1,23 +1,39 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 import NavbarLanding from "./ui/components/NavbarLanding";
 import SmoothScroll from "@/app/ui/components/SmoothScroll";
 
+import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";
 import lineIcon1 from "../../public/icons/landing-idea.png";
 import lineIcon2 from "../../public/icons/landing-people.png";
-
 import lineFirstSection from "../../public/images/lineFirstSection.svg";
 import lineStopFirstSection from "../../public/images/lineStopFirstSection.svg";
 
 import { BsPlusLg } from "react-icons/bs";
 import { FaPlay } from "react-icons/fa";
 
+import { animatePageIn } from "@/utils/animations";
+
 export default function Home() {
+  useEffect(() => {
+    setTimeout(() => {
+      animatePageIn();
+    }, 100);
+  }, []);
+
   return (
     <SmoothScroll>
+      <div id="transitionCover" className="z-[1000] overflow-hidden bg-black fixed top-0 left-0 w-full h-screen">
+        <Image
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-xl p-4 bg-[#1e1e1e] w-36 duration-400"
+          src={NexusLogoIcon}
+          alt="logo"
+        />
+      </div>
       <main className="relative bg-bodybg font-futura text-white pb-[100rem]">
         <NavbarLanding />
 

@@ -156,7 +156,7 @@ export default function SignUpPage() {
               <input
                 type="email"
                 name="email"
-                className="border border-blackLight rounded-full w-full py-4 px-5 outline-none bg-transparent focus:border-gray2 duration-300"
+                className="border-2 border-[#333] rounded-full w-full py-4 px-5 outline-none bg-transparent focus:border-[#444] duration-300"
               />
             </div>
 
@@ -165,7 +165,7 @@ export default function SignUpPage() {
               <input
                 type="password"
                 name="password"
-                className="border border-blackLight rounded-full w-full py-4 px-5 outline-none bg-transparent focus:border-gray2 duration-300"
+                className="border-2 border-[#333] rounded-full w-full py-4 px-5 outline-none bg-transparent focus:border-[#444] duration-300"
               />
             </div>
 

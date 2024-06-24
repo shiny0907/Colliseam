@@ -173,7 +173,7 @@ export default function Feed() {
   return (
     <>
       <div className={`w-full bg-black text-white mt-2`}>
-        <div className="flex justify-between text-sm border-b border-blackLight pb-2">
+        <nav className="flex justify-between px-4 text-sm border-b border-blackLight pb-2">
           <button className="flex items-center hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
             <IoFilter className="text-lg" />
             <p>Filter</p>
@@ -185,15 +185,15 @@ export default function Feed() {
             </button>
 
             <div className="invisible group-hover:visible absolute flex flex-col bg-blackLight rounded-xl z-10">
-              <button className="px-4 py-2 hover:bg-black duration-200 border-b border-black rounded-t-xl" onClick={() => changeDisplay("Big")}>
+              <button className="px-4 py-2 hover:bg-black duration-200 border-b border-black rounded-t-xl" onClick={() => changeDisplay("Compact")}>
                 List View
               </button>
-              <button className="px-4 py-2 hover:bg-black duration-200 rounded-b-xl" onClick={() => changeDisplay("Compact")}>
+              <button className="px-4 py-2 hover:bg-black duration-200 rounded-b-xl" onClick={() => changeDisplay("Big")}>
                 Card View
               </button>
             </div>
           </div>
-        </div>
+        </nav>
 
         {newPostsCount > 0 && (
           <button

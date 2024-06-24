@@ -60,6 +60,7 @@
 
 /* width */
 body::-webkit-scrollbar {
+  display: none;
   width: 10px;
   margin-right: 1px;
 }
@@ -144,9 +145,10 @@ body::-webkit-scrollbar-thumb:hover {
   left: -50%;
   width: 200%;
   height: 100%;
-  background: linear-gradient(to right, transparent 0%, #f0f0f0 50%, transparent 100%);
+  background: linear-gradient(to right, transparent 0%, #4d4d4d 50%, transparent 100%);
   animation: shimmerAnimation 1.5s infinite;
 }
+
 @keyframes shimmerAnimation {
   0% {
     transform: translateX(-100%);
@@ -166,7 +168,7 @@ input:-internal-autofill-selected {
   box-shadow: 0 0 0 1000px #111 inset;
   -webkit-text-fill-color: var(--white);
   background: var(--black) !important;
-  border: 1px solid var(--gray2);
+  border: 2px solid #444;
 }
 
 button {
