@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { FaRegCommentAlt } from "react-icons/fa";
 import { FaRegEye } from "react-icons/fa6";
+import { IoChatboxOutline } from "react-icons/io5";
 
 export default function PostFooter({
   voteStat,
@@ -46,7 +47,7 @@ export default function PostFooter({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="1.85"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
@@ -62,7 +63,7 @@ export default function PostFooter({
                 viewBox="0 0 24 24"
                 fill="#fff"
                 stroke="#fff"
-                strokeWidth="1.85"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
@@ -84,7 +85,7 @@ export default function PostFooter({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="1.85"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down"
@@ -100,7 +101,7 @@ export default function PostFooter({
                 viewBox="0 0 24 24"
                 fill="#fff"
                 stroke="#fff"
-                strokeWidth="1.85"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down "
@@ -114,13 +115,26 @@ export default function PostFooter({
 
         {/* COMMENT BUTTON */}
         <a className="flex items-center ml-4 hover:bg-blackLight rounded-full px-3 gap-1" href={`/post/${postID}`}>
-          <FaRegCommentAlt className="size-5" />
+          <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M7.79111 25.2L13.6346 19.3566H23.1998C24.3044 19.3566 25.1998 18.4611 25.1998 17.3566V4.80005C25.1998 3.69548 24.3044 2.80005 23.1998 2.80005H4.7998C3.69524 2.80005 2.7998 3.69548 2.7998 4.80005V17.3566C2.7998 18.4611 3.69524 19.3566 4.79981 19.3566H7.79111V25.2Z"
+              stroke="#fff"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              transform="matrix(1, 0, 0, 1, -1.7763568394002505e-15, 1.7763568394002505e-15)"
+            />
+          </svg>
           <data className="flex items-center">{numberOfComments}</data>
         </a>
 
         {/* VIEWS STATS */}
         <div className="flex items-center ml-4 hover:bg-blackLight rounded-full px-3 gap-[0.1rem]">
-          <FaRegEye className="size-5" />
+          <FaRegEye
+            className="size-5"
+            // color="#df3"
+            // stroke-Width="4"
+          />
 
           <data className="ml-1">{numberOfViews}</data>
         </div>
@@ -133,7 +147,7 @@ export default function PostFooter({
             <path
               d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
               stroke="#fff"
-              strokeWidth="1.85"
+              strokeWidth="2"
               strokeLinejoin="round"
               transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
             />
@@ -143,7 +157,8 @@ export default function PostFooter({
             <path
               d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
               stroke="#fff"
-              strokeWidth="1.85"
+              fill="#fff"
+              strokeWidth="2"
               strokeLinejoin="round"
               transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
             />
