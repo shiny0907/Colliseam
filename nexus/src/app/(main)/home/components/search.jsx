@@ -16,10 +16,10 @@ export default function Search() {
 
       <div className="flex text-[1.8rem] gap-3">
         <button>
-          <Image className="size-7" src={inbox} />
+          <Image className="size-8" src={inbox} />
         </button>
         <button>
-          <Image className="size-7" src={notification} />
+          <Image className="size-8" src={notification} />
         </button>
       </div>
     </nav>

@@ -5,7 +5,7 @@ export default function LeftPnlQuestions() {
   return (
     <div className={`text-base mt-2 pt-5 border-y-[#222] border-t-[1px]`}>
       <h1 className="flex justify-between items-center font-bold px-2 mb-5">
-        Your Questions
+        Followed Tags
         <FaChevronDown />
       </h1>
 
