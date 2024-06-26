@@ -126,7 +126,7 @@ export default function PostFooter({
         </div>
 
         {/* COMMENT BUTTON */}
-        <a className="flex items-center ml-4 hover:bg-blackLight rounded-full px-3 gap-1" href={`/post/${postID}`}>
+        <a className="flex items-center ml-3 hover:bg-blackLight rounded-full px-3 gap-1" href={`/post/${postID}`}>
           <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M7.79111 25.2L13.6346 19.3566H23.1998C24.3044 19.3566 25.1998 18.4611 25.1998 17.3566V4.80005C25.1998 3.69548 24.3044 2.80005 23.1998 2.80005H4.7998C3.69524 2.80005 2.7998 3.69548 2.7998 4.80005V17.3566C2.7998 18.4611 3.69524 19.3566 4.79981 19.3566H7.79111V25.2Z"
@@ -141,7 +141,7 @@ export default function PostFooter({
         </a>
 
         {/* VIEWS STATS */}
-        <div className="flex items-center ml-4 hover:bg-blackLight rounded-full px-3 gap-[0.1rem]">
+        <div className="flex items-center ml-3 hover:bg-blackLight rounded-full px-3 gap-[0.1rem]">
           <svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M17.4341 24.6026V4.39722C17.4341 3.84493 16.9864 3.39722 16.4341 3.39722H11.3662C10.8139 3.39722 10.3662 3.84493 10.3662 4.39722V24.6026M17.4341 24.6026L17.4322 12.396C17.4321 11.8437 17.8799 11.3959 18.4322 11.3959H23.5C24.0523 11.3959 24.5 11.8436 24.5 12.3959V23.6026C24.5 24.1548 24.0523 24.6026 23.5 24.6026H17.4341ZM17.4341 24.6026H10.3662M10.3662 24.6026V18.6026C10.3662 18.0503 9.91845 17.6026 9.36616 17.6026H4.5C3.94772 17.6026 3.5 18.0503 3.5 18.6026V23.6026C3.5 24.1548 3.94771 24.6026 4.5 24.6026H10.3662Z"
