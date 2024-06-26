@@ -9,27 +9,27 @@ import { BiDotsHorizontalRounded } from "react-icons/bi";
 export default function PostHeader({ username, tags, time, profilePicture }: headerData) {
   return (
     <header className="flex justify-between">
-      <div className="flex">
-        <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="rounded-full size-10" />
+      <div className="flex items-center">
+        <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="rounded-full size-12" />
 
         <div className="flex flex-col ml-3">
-          <div className="flex">
-            <Link href="/" className="text-lg font-bold leading-tight">
+          <div className="flex items-center ">
+            <Link href="/" className="text-base font-bold leading-tight">
               {username}
             </Link>
-            <ol className="flex items-center">
-              {tags.map((tagName, i) => {
-                return (
-                  <li key={i} className="px-2 py-1 ml-3 bg-blackLight rounded-full text-xs">
-                    {tagName}
-                  </li>
-                );
-              })}
-            </ol>
+            <time className="text-xs opacity-75 ml-2">
+              <TimeAgo date={time} />
+            </time>
           </div>
-          <time className="text-xs opacity-75">
-            <TimeAgo date={time} />
-          </time>
+          <ol className="flex items-center gap-1">
+            {tags.map((tagName, i) => {
+              return (
+                <li key={i} className="px-2 py-1 mt-1 bg-blackLight rounded-full text-xs">
+                  {tagName}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
 

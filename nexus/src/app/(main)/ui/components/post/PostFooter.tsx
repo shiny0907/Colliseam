@@ -44,32 +44,38 @@ export default function PostFooter({
                 xmlns="http://www.w3.org/2000/svg"
                 width="20px"
                 height="20px"
-                viewBox="0 0 24 24"
+                viewBox="0 0 28 28"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="1.75"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
               >
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M9 20v-8h-3.586a1 1 0 0 1 -.707 -1.707l6.586 -6.586a1 1 0 0 1 1.414 0l6.586 6.586a1 1 0 0 1 -.707 1.707h-3.586v8a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                <path
+                  d="M9 20v-8h-3.586a1 1 0 0 1 -.707 -1.707l6.586 -6.586a1 1 0 0 1 1.414 0l6.586 6.586a1 1 0 0 1 -.707 1.707h-3.586v8a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"
+                  className="scale-[130%] -translate-x-[0.11rem] -translate-y-[0.13rem]"
+                />
               </svg>
             ) : (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20px"
                 height="20px"
-                viewBox="0 0 24 24"
+                viewBox="0 0 28 28"
                 fill="#fff"
                 stroke="#fff"
-                strokeWidth="1.75"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up"
               >
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M9 20v-8h-3.586a1 1 0 0 1 -.707 -1.707l6.586 -6.586a1 1 0 0 1 1.414 0l6.586 6.586a1 1 0 0 1 -.707 1.707h-3.586v8a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+                <path
+                  d="M9 20v-8h-3.586a1 1 0 0 1 -.707 -1.707l6.586 -6.586a1 1 0 0 1 1.414 0l6.586 6.586a1 1 0 0 1 -.707 1.707h-3.586v8a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"
+                  className="scale-[130%] -translate-x-[0.11rem] -translate-y-[0.13rem]"
+                />
               </svg>
             )}
           </button>
@@ -82,32 +88,38 @@ export default function PostFooter({
                 xmlns="http://www.w3.org/2000/svg"
                 width="20px"
                 height="20px"
-                viewBox="0 0 24 24"
+                viewBox="0 0 28 28"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="1.75"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down"
               >
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z" />
+                <path
+                  d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z"
+                  className="scale-[130%] -translate-x-[0.11rem] -translate-y-[0.13rem]"
+                />
               </svg>
             ) : (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20px"
                 height="20px"
-                viewBox="0 0 24 24"
+                viewBox="0 0 28 28"
                 fill="#fff"
                 stroke="#fff"
-                strokeWidth="1.75"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down "
               >
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z" />
+                <path
+                  d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z"
+                  className="scale-[130%] -translate-x-[0.11rem] -translate-y-[0.13rem]"
+                />
               </svg>
             )}
           </button>
