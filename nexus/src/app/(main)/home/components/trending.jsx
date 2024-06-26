@@ -5,7 +5,7 @@ export default function Trending() {
   return (
     <>
       <nav className="flex items-center justify-between pt-5">
-        <h1 className={`text-xl font-bold`}>Trending</h1>
+        <h1 className={`text-xl font-bold`}>Trending Posts</h1>
         <button className="text-sm opacity-50">View More</button>
       </nav>
 
