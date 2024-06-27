@@ -82,7 +82,7 @@ export default function LoginPage() {
           Your Journey!
         </h1>
         <div className="w-[110%] z-50 relative translate-x-12">
-          <Image src={MedalTrophy} className="w-full" />
+          <Image src={MedalTrophy} className="w-full" alt="Medal_Trophy" />
         </div>
       </section>
 
@@ -91,7 +91,7 @@ export default function LoginPage() {
           <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
           </TransitionLink>
-          <Image src={NexusLogoWebp} width={150} />
+          <Image src={NexusLogoWebp} width={150} alt="Nexus Logo" />
         </nav>
 
         <div className="w-[60%] mx-auto">
@@ -142,7 +142,7 @@ export default function LoginPage() {
 
           <article className="flex justify-evenly w-full text-base font-semibold">
             <button className="border border-blackLight rounded-full py-3 px-5 flex items-center justify-center gap-3">
-              <Image src={Google} className="size-6" /> Sign In With Google
+              <Image src={Google} className="size-6" alt="Sign in With Google" /> Sign In With Google
             </button>
             <button className="border border-blackLight rounded-full py-3 px-5 flex items-center justify-center gap-3">
               <FaGithub className="size-6" /> Sign In With Github
