@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation'
+
 import ProfileDNE from "./ProfileDNE";
 import BannerCard from "../components/bannerCard";
 import BioCard from "../components/bioCard";
@@ -91,6 +93,10 @@ export default async function ProfileDetails({ params }) {
     }
   } catch (error) {
     console.log("Error loading user data! " + error.message);
+  }
+
+  if (params.userprofile === 'undefinied') {
+    redirect('/accounts/login')
   }
 
   return (

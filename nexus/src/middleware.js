@@ -79,6 +79,12 @@ export async function middleware(request) {
     return NextResponse.redirect(url);
   }
 
+  if(request.nextUrl.pathname === "/projects"){
+    return NextResponse.redirect(new URL("/projects/explore", request.url));
+
+  }
+  
+
   if (request.nextUrl.pathname.startsWith("/api") && request.method === "GET") {
     const url = request.nextUrl.clone();
     url.pathname = "/home";

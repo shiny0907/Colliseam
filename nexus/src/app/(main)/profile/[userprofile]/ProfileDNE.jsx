@@ -1,8 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+
 
 export default function ProfileDNE({ user }) {
+
+  if(user === 'undefined') { redirect('/accounts/login')}
+
+
+  console.log('ProfileDNE ' + user)
   return (
-    <div className="flex flex-col justify-center items-center h-screen">
+    <div className="flex flex-col justify-center items-center h-screen text-white">
       <h1 className="text-4xl font-bold">Your Profile does not exist.</h1>
       {user ? (
         <>
