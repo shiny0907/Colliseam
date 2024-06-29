@@ -35,6 +35,14 @@
   font-family: "Futura PT";
 }
 
+.customEase {
+  transition-timing-function: ease-in;
+}
+.fullscreen {
+  width: 100vw !important;
+  height: 100vh;
+}
+
 .button {
   display: flex;
   align-items: center;

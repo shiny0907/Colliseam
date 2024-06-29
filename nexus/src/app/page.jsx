@@ -1,46 +1,72 @@
 "use client";
 
-import { useEffect } from "react";
+// Next/React
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+// Components/Functions
 import NavbarLanding from "./ui/components/NavbarLanding";
 import SmoothScroll from "@/app/ui/components/SmoothScroll";
+import { animatePageIn } from "@/utils/animations";
 
+// Images/Icons
 import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";
 import lineIcon1 from "../../public/icons/landing-idea.png";
 import lineIcon2 from "../../public/icons/landing-people.png";
 import lineFirstSection from "../../public/images/lineFirstSection.svg";
 import lineStopFirstSection from "../../public/images/lineStopFirstSection.svg";
-
 import { BsPlusLg } from "react-icons/bs";
 import { FaPlay } from "react-icons/fa";
-
-import { motion } from "framer-motion";
-import { twMerge } from "tailwind-merge";
 import { FiArrowRight, FiMail, FiMapPin } from "react-icons/fi";
 import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 
-import { animatePageIn } from "@/utils/animations";
+// Animations/Libraries
+import { twMerge } from "tailwind-merge";
+import { useLenis } from "@studio-freight/react-lenis";
+import { motion, useInView } from "framer-motion";
 
 export default function Home() {
+  const lenis = useLenis();
+  const [hideNav, setHideNav] = useState(false);
+
   useEffect(() => {
     setTimeout(() => {
       animatePageIn();
     }, 100);
   }, []);
 
+  const videoContainerRef = useRef(null);
+
+  const fullscreenAndPlay = () => {
+    setHideNav(true);
+    videoContainerRef.current.style.height = "100%";
+    videoContainerRef.current.classList.add("fullscreen");
+    videoContainerRef.current.style.borderRadius = "0";
+    setTimeout(() => {
+      lenis.scrollTo("#video", {
+        lock: true,
+        onComplete: () => lenis.stop(),
+      });
+    }, 200);
+  };
+
+  const scrollToVideo = () => {
+    lenis.scrollTo("#video", {
+      lock: true,
+      offset: -120,
+      onComplete: fullscreenAndPlay,
+    });
+  };
+
   return (
     <SmoothScroll>
-      <div id="transitionCover" className="fixed left-0 top-0 z-[1000] h-screen w-full overflow-hidden bg-black">
-        <Image
-          className="duration-400 absolute left-1/2 top-1/2 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1e1e1e] p-4 shadow-xl"
-          src={NexusLogoIcon}
-          alt="logo"
-        />
+      <div id="transitionCover" className="fixed left-0 top-0 z-[1000] flex h-screen w-full items-center justify-center bg-black">
+        <Image className="w-36 rounded-full shadow-xl" src={NexusLogoIcon} alt="logo" />
       </div>
+
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
-        <NavbarLanding />
+        <NavbarLanding hideNav={hideNav} />
 
         <header className="relative flex min-h-[86vh] items-center justify-center">
           {/* Grid Lines */}
@@ -64,7 +90,7 @@ export default function Home() {
               <Link href="/accounts/login" className="button bg-white text-black">
                 Sign In
               </Link>
-              <button className="button gap-2 bg-blackLight">
+              <button onClick={scrollToVideo} className="button gap-2 bg-blackLight">
                 <FaPlay />
                 Play Reel
               </button>
@@ -72,22 +98,31 @@ export default function Home() {
           </div>
         </header>
 
-        <section>
-          <div className="relative mx-auto h-[80vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight">
-            <h1 className="font-fira absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-6 text-7xl font-extrabold">
+        <section id="video" className="min-h-screen">
+          <motion.div
+            ref={videoContainerRef}
+            whileInView={{ width: "90%" }}
+            viewport={{ amount: 0.6 }}
+            className="relative mx-auto h-[80vh] w-[60%] overflow-hidden rounded-3xl bg-blackLight duration-500"
+          >
+            <h1
+              onClick={() => fullscreenAndPlay()}
+              style={hideNav ? { opacity: 0 } : { opacity: 1 }}
+              className="font-fira absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-6 text-7xl font-extrabold"
+            >
               PLAY <FaPlay className="h-16 w-32 rounded-full bg-white py-5 text-black" /> REEL
             </h1>
             <video src="/exampleVid.mp4" className="h-full w-full object-cover" autoPlay muted loop preload="none">
               Your browser does not support the video tag.
             </video>
-          </div>
+          </motion.div>
         </section>
 
         <section className="relative mx-16 mt-24">
           <div className="relative mb-12">
             {/* Line Icon */}
             <span className="absolute top-1/2 w-fit -translate-x-1/2 -translate-y-1/2 rounded-xl bg-primary p-2">
-              <Image src={lineIcon1} className="size-8" />
+              <Image src={lineIcon1} alt="line Icon" className="size-8" />
             </span>
             <h1 className="font-fira ml-10 text-4xl">Discover Collaborative Projects</h1>
           </div>
@@ -95,12 +130,12 @@ export default function Home() {
           <div className="relative pb-44 pt-16">
             {/* Line */}
             <span className="absolute left-0 top-0 h-full -translate-x-1/2">
-              <Image src={lineFirstSection} className="h-full w-auto origin-top scale-x-[1.3]" />
+              <Image src={lineFirstSection} alt="line" className="h-full w-auto origin-top scale-x-[1.3]" />
             </span>
             <div className="relative">
               {/* Line Stop */}
               <span className="absolute -left-[2px] top-1/2 h-full w-auto -translate-y-[20%]">
-                <Image src={lineStopFirstSection} className="size-8" />
+                <Image src={lineStopFirstSection} alt="lineStop" className="size-8" />
               </span>
               <h1 className="bgOnText gra-blueToPurple font-fira bgOnText ml-20 w-fit text-5xl">Transform Ideas Into Reality</h1>
             </div>
@@ -119,7 +154,7 @@ export default function Home() {
           transition={{
             staggerChildren: 0.05,
           }}
-          className="mx-14 grid grid-flow-dense grid-cols-12 gap-4"
+          className="ml-12 grid w-full max-w-screen-xl grid-flow-dense grid-cols-12 gap-4"
         >
           <HeaderBlock />
           <SocialsBlock />
