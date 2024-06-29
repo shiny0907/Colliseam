@@ -126,7 +126,7 @@ export default function PostFooter({
         </div>
 
         {/* COMMENT BUTTON */}
-        <a className="flex items-center ml-3 hover:bg-blackLight rounded-full px-3 gap-1" href={`/post/${postID}`}>
+        <div className="flex items-center ml-3 hover:bg-blackLight rounded-full px-3 gap-1">
           <svg width="20px" height="20px" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M7.79111 25.2L13.6346 19.3566H23.1998C24.3044 19.3566 25.1998 18.4611 25.1998 17.3566V4.80005C25.1998 3.69548 24.3044 2.80005 23.1998 2.80005H4.7998C3.69524 2.80005 2.7998 3.69548 2.7998 4.80005V17.3566C2.7998 18.4611 3.69524 19.3566 4.79981 19.3566H7.79111V25.2Z"
@@ -138,7 +138,7 @@ export default function PostFooter({
             />
           </svg>
           <data className="flex items-center">{numberOfComments}</data>
-        </a>
+        </div>
 
         {/* VIEWS STATS */}
         <div className="flex items-center ml-3 hover:bg-blackLight rounded-full px-3 gap-[0.1rem]">
