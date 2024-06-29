@@ -10,11 +10,11 @@ export default function Trending() {
       </nav>
 
       <div className={`flex flex-col gap-4`}>
-        <TrendItem title={`React`} description={`Lorem ipsum dolor sit amet consetur.`} />
-        <TrendItem title={`NextJS`} description={`Lorem ipsum dolor sit amet consetur.`} />
-        <TrendItem title={`Angular`} description={`Lorem ipsum dolor sit amet consetur.`} />
-        <TrendItem title={`Python`} description={`Lorem ipsum dolor sit amet consetur.`} />
-        <TrendItem title={`Amazon`} description={`Lorem ipsum dolor sit amet consetur.`} />
+        <TrendItem title={`React`} description={`Lorem ipsum dolor sit amet consetur.`} image="" />
+        <TrendItem title={`NextJS`} description={`Lorem ipsum dolor sit amet consetur.`} image="" />
+        <TrendItem title={`Angular`} description={`Lorem ipsum dolor sit amet consetur.`} image="" />
+        <TrendItem title={`Python`} description={`Lorem ipsum dolor sit amet consetur.`} image="" />
+        <TrendItem title={`Amazon`} description={`Lorem ipsum dolor sit amet consetur.`} image="" />
       </div>
     </>
   );

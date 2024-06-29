@@ -60,6 +60,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
         return {
           headerData: {
             username: authorData.full_name,
+            href: `/profile/${authorData.username}`,
             tags: postData.flairs,
             time: new Date(postData.created_at).toLocaleDateString(),
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,

@@ -8,7 +8,7 @@ export default function TrendItem({ title, description, image, link, source, dat
         <p className={`font-medium text-xs opacity-80`}>{description}</p>
       </div>
       <div className="shimmer flex rounded-xl w-[4.75rem] h-[3.5rem] bg-blackLight">
-        <Image src={image} alt="" width={100} className="object-contain" />
+        {image && <Image src={image} alt="" width={100} className="object-contain" />}
       </div>
     </div>
   );

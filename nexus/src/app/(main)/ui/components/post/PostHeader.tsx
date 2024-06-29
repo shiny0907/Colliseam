@@ -6,15 +6,14 @@ import TimeAgo from "react-timeago";
 
 import { BiDotsHorizontalRounded } from "react-icons/bi";
 
-export default function PostHeader({ username, tags, time, profilePicture }: headerData) {
+export default function PostHeader({ username, href = "", tags, time, profilePicture }: headerData) {
   return (
     <header className="flex justify-between">
       <div className="flex items-center">
         <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="rounded-full size-12" />
-
         <div className="flex flex-col ml-3">
           <div className="flex items-center ">
-            <Link href="/" className="text-base font-bold leading-tight">
+            <Link href={href} className="text-base font-bold leading-tight">
               {username}
             </Link>
             <time className="text-xs opacity-75 ml-2">

@@ -2,6 +2,7 @@ import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 
 export interface headerData {
   username: string;
+  href: string;
   tags: string[];
   time: string;
   profilePicture: string | StaticImport;
