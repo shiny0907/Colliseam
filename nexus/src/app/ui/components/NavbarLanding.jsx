@@ -3,10 +3,10 @@ import Link from "next/link";
 import Logo from "../../../../public/nexusbrand/newLogo.png";
 import TransitionLink from "./TransitionLink";
 
-const NavbarLanding = ({ hideNav }) => {
+const NavbarLanding = ({ isFullScreen }) => {
   return (
     <div
-      style={hideNav ? { top: 0, transform: "translate(-50% ,-100%)" } : {}}
+      style={isFullScreen ? { top: 0, transform: "translate(-50% ,-100%)" } : {}}
       className="fixed left-1/2 top-3 z-[200] -translate-x-1/2 duration-300"
     >
       <div className="absolute left-1/2 top-1/2 h-[1px] w-screen -translate-x-1/2 -translate-y-1/2 bg-white opacity-5"></div>

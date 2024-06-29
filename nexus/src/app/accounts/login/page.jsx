@@ -75,7 +75,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex h-screen bg-blackLight text-white">
+    <main className="flex h-screen overflow-hidden bg-blackLight text-white">
       <section className="h-full w-[38%] p-[2vw]">
         <h1 className="font-fira font-extraBold mb-4 text-5xl leading-snug">
           Login and Resume <br />

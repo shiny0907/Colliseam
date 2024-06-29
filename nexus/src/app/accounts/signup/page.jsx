@@ -17,7 +17,7 @@ const Label = ({ htmlFor, children }) => {
   return (
     <label
       htmlFor={htmlFor}
-      className="absolute top-0 left-5 -translate-y-1/2 px-2 bg-black text-sm font-bold group-focus-within:text-white text-[#ffffffbb] duration-300"
+      className="absolute left-5 top-0 -translate-y-1/2 bg-black px-2 text-sm font-bold text-[#ffffffbb] duration-300 group-focus-within:text-white"
     >
       {children}
     </label>
@@ -115,27 +115,27 @@ export default function SignUpPage() {
   };
 
   return (
-    <main className="bg-blackLight h-screen flex text-white">
-      <section className="w-[38%] h-full p-[2vw]">
-        <h1 className="font-fira font-extraBold text-5xl leading-snug mb-4">
+    <main className="flex h-screen overflow-hidden bg-blackLight text-white">
+      <section className="h-full w-[38%] p-[2vw]">
+        <h1 className="font-fira font-extraBold mb-4 text-5xl leading-snug">
           Sign Up and <br /> Get Started!
         </h1>
-        <div className="w-[110%] z-50 relative translate-x-12">
+        <div className="relative z-50 w-[110%] translate-x-12">
           <Image src={ContractSigning} className="w-full" />
         </div>
       </section>
 
-      <section className="h-full bg-black w-[62%] rounded-l-3xl relative flex items-center justify-center">
-        <nav className="flex items-center justify-between absolute top-0 left-0 w-full p-[2vw]">
+      <section className="relative flex h-full w-[62%] items-center justify-center rounded-l-3xl bg-black">
+        <nav className="absolute left-0 top-0 flex w-full items-center justify-between p-[2vw]">
           <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
           </TransitionLink>
           <Image src={NexusLogoWebp} width={150} />
         </nav>
 
-        <div className="w-[60%] mx-auto">
-          <div className="w-full mb-10 font-semibold">
-            <h1 className="font-bold mb-2 text-5xl font-fira">Join Us</h1>
+        <div className="mx-auto w-[60%]">
+          <div className="mb-10 w-full font-semibold">
+            <h1 className="font-fira mb-2 text-5xl font-bold">Join Us</h1>
             <p className="opacity-90">
               Already have an account?{" "}
               <TransitionLink href="/accounts/login" customClass="text-primary">
@@ -146,44 +146,44 @@ export default function SignUpPage() {
 
           <form className="w-full" onSubmit={handleSubmitStep1}>
             {error && (
-              <label className="text-red-500 text-sm font-medium">
+              <label className="text-sm font-medium text-red-500">
                 {error.username} {error.password}
               </label>
             )}
 
-            <div className="relative group mb-6 mt-2">
+            <div className="group relative mb-6 mt-2">
               <Label htmlFor="email">Email</Label>
               <input
                 type="email"
                 name="email"
-                className="border-2 border-[#333] rounded-full w-full py-4 px-5 outline-none bg-transparent focus:border-[#444] duration-300"
+                className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
               />
             </div>
 
-            <div className="relative group mb-6">
+            <div className="group relative mb-6">
               <Label htmlFor="password">Password</Label>
               <input
                 type="password"
                 name="password"
-                className="border-2 border-[#333] rounded-full w-full py-4 px-5 outline-none bg-transparent focus:border-[#444] duration-300"
+                className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
               />
             </div>
 
-            <button type="submit" className="font-bold justify-center w-full rounded-full bg-primary py-3 cursor-pointer">
+            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-3 font-bold">
               Sign Up
             </button>
           </form>
 
-          <div className="w-full relative flex justify-center my-6">
-            <div className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-blackLight w-full"></div>
-            <h2 className="font-fira z-10 bg-black text-[#ffffffaa] font-semibold px-5 leading-none">OR</h2>
+          <div className="relative my-6 flex w-full justify-center">
+            <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-blackLight"></div>
+            <h2 className="font-fira z-10 bg-black px-5 font-semibold leading-none text-[#ffffffaa]">OR</h2>
           </div>
 
-          <article className="flex justify-evenly w-full text-base font-semibold">
-            <button className="border border-blackLight rounded-full py-3 px-5 flex items-center justify-center gap-3">
+          <article className="flex w-full justify-evenly text-base font-semibold">
+            <button className="flex items-center justify-center gap-3 rounded-full border border-blackLight px-5 py-3">
               <Image src={Google} className="size-6" /> Sign In With Google
             </button>
-            <button className="border border-blackLight rounded-full py-3 px-5 flex items-center justify-center gap-3">
+            <button className="flex items-center justify-center gap-3 rounded-full border border-blackLight px-5 py-3">
               <FaGithub className="size-6" /> Sign In With Github
             </button>
           </article>

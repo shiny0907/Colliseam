@@ -24,11 +24,11 @@ import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 // Animations/Libraries
 import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
-import { motion, useInView } from "framer-motion";
+import { easeOut, motion, useInView } from "framer-motion";
 
 export default function Home() {
   const lenis = useLenis();
-  const [hideNav, setHideNav] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false);
 
   useEffect(() => {
     setTimeout(() => {
@@ -39,10 +39,12 @@ export default function Home() {
   const videoContainerRef = useRef(null);
 
   const fullscreenAndPlay = () => {
-    setHideNav(true);
+    setIsFullScreen(true);
     videoContainerRef.current.style.height = "100%";
     videoContainerRef.current.classList.add("fullscreen");
     videoContainerRef.current.style.borderRadius = "0";
+    videoContainerRef.current.currentTime = 0;
+
     setTimeout(() => {
       lenis.scrollTo("#video", {
         lock: true,
@@ -53,6 +55,10 @@ export default function Home() {
 
   const scrollToVideo = () => {
     lenis.scrollTo("#video", {
+      duration: 0.5,
+      easing: function easeInCubic(t) {
+        return t * t * t;
+      },
       lock: true,
       offset: -120,
       onComplete: fullscreenAndPlay,
@@ -66,7 +72,7 @@ export default function Home() {
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
-        <NavbarLanding hideNav={hideNav} />
+        <NavbarLanding isFullScreen={isFullScreen} />
 
         <header className="relative flex min-h-[86vh] items-center justify-center">
           {/* Grid Lines */}
@@ -103,15 +109,24 @@ export default function Home() {
             ref={videoContainerRef}
             whileInView={{ width: "90%" }}
             viewport={{ amount: 0.6 }}
-            className="relative mx-auto h-[80vh] w-[60%] overflow-hidden rounded-3xl bg-blackLight duration-500"
+            className="relative mx-auto h-[80vh] w-[50%] overflow-hidden rounded-3xl bg-blackLight duration-500"
           >
             <h1
               onClick={() => fullscreenAndPlay()}
-              style={hideNav ? { opacity: 0 } : { opacity: 1 }}
-              className="font-fira absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-6 text-7xl font-extrabold"
+              style={isFullScreen ? { opacity: 0, pointerEvents: "none" } : { opacity: 1, pointerEvents: "unset" }}
+              className="font-fira absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-6 text-7xl font-extrabold duration-500"
             >
               PLAY <FaPlay className="h-16 w-32 rounded-full bg-white py-5 text-black" /> REEL
             </h1>
+
+            {/* Controls */}
+            <div
+              className="absolute inset-0 duration-500"
+              style={!isFullScreen ? { opacity: 0, pointerEvents: "none" } : { opacity: 1, pointerEvents: "unset" }}
+            >
+              <h1>CONTROLS HERE</h1>
+            </div>
+
             <video src="/exampleVid.mp4" className="h-full w-full object-cover" autoPlay muted loop preload="none">
               Your browser does not support the video tag.
             </video>
