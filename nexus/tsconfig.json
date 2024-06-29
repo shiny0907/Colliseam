@@ -48,6 +48,6 @@
     "src/utils/supabase/checks/functs.ts",
     "src/app/ui/components/Navbar.jsx",
     "src/app/ui/components/TransitionLink.jsx"
-  ],
+, "src/app/(main)/projects/components/ProjectsGrid.jsx"  ],
   "exclude": ["node_modules"]
 }
