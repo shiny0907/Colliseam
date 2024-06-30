@@ -15,10 +15,14 @@ export default function BioCard({
   connections,
 }) {
   return (
-    <div className="w-1/3 bg-blackLight rounded-2xl flex flex-col gap-4 p-4 text-white">
+    <div className="w-1/3 bg-black border border-blackLight rounded-2xl flex flex-col gap-4 p-4 text-white">
       <div className="flex flex-col">
         <h1 className="text-2xl font-bold">{title}</h1>
-        <p className="text-sm font-semibold text-stone-400">{subtitle}</p>
+        <p className="text-sm font-semibold opacity-75">{subtitle}</p>
+      </div>
+      <div>
+        <h2 className="font-semibold">Biography</h2>
+        <p className="text-xs opacity-75 font-medium">{bio}</p>
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex justify-between">
@@ -43,14 +47,10 @@ export default function BioCard({
         </div>
       </div>
       <div>
-        <h2 className="font-semibold">Biography</h2>
-        <p className="text-xs font-medium">{bio}</p>
-      </div>
-      <div>
         <p className="font-semibold">Skills</p>
         <div className="flex flex-wrap gap-2">
           {skills.map((skill, index) => (
-            <div key={index} className="bg-black p-2 rounded-lg text-xs font-semibold">
+            <div key={index} className="bg-blackLight p-2 rounded-lg text-xs font-semibold">
               {skill}
             </div>
           ))}
@@ -59,18 +59,18 @@ export default function BioCard({
       {hours > 0 && (
         <div>
           <p className="font-semibold">Hire {name}</p>
-          <div className="flex justify-between rounded-2xl border-gray border w-full pl-4 pr-2 py-2 text-xs">
+          <div className="flex justify-between rounded-2xl border-[#ffffff50] border w-full pl-4 pr-2 py-2 text-xs">
             <div className="flex flex-col">
               <p className="font-semibold">Open for {availability}</p>
-              <p className="font-semibold text-stone-400">{hours}h/week</p>
+              <p className="font-semibold opacity-75">{hours}h/week</p>
             </div>
-            <a href="#" className="bg-black p-2 rounded-xl font-semibold">
-              View Work Profile
+            <a href="#" className="bg-blackLight p-2 rounded-xl font-semibold">
+              View Portfolio
             </a>
           </div>
         </div>
       )}
-      <div>
+      {/* <div>
         <p className="font-semibold">Top Communities</p>
         <div className="flex flex-col gap-2">
           {topCommunities.map((community, index) => (
@@ -81,7 +81,7 @@ export default function BioCard({
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
       <div>
         <p className="font-semibold">Connections</p>
         <div className="flex flex-col gap-2">
@@ -89,7 +89,7 @@ export default function BioCard({
             <a
               key={index}
               href={connection.url}
-              className="flex items-center gap-2 rounded-2xl border-gray border w-full px-4 py-2 text-xs"
+              className="flex items-center gap-2 rounded-2xl border-[#ffffff50] border w-full px-4 py-2 text-xs"
               target="_blank"
               rel="noopener noreferrer"
             >
