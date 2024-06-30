@@ -9,7 +9,7 @@ export default function JobsItem({ title, description, image, link, source, date
 
       <div className="flex flex-col">
         <h1 className={`text-lg font-semibold leading-tight`}>{title}</h1>
-        <p className={`text-xs font-medium opacity-80`}>
+        <p className={`text-xs font-medium opacity-75`}>
           {description}
           <br />
           {date}
