@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+const {nextui} = require("@nextui-org/react");
 
 const config: Config = {
   content: [
@@ -33,7 +34,7 @@ const config: Config = {
         glow: "0px 0px 10px rgba(255, 255, 255, 0.30)",
       },
       darkMode: "class",
-      plugins: [],
+      plugins: [nextui()],
     },
   },
   plugins: [],

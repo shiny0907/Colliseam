@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { FastAverageColor } from "fast-average-color";
 import Loading from "../../ui/components/loading";
+import Image from 'next/image'
 
 export default function BannerCard({ bannerUrl, username, fullname, avatarUrl }) {
   const [bannerBackground, setBannerBackground] = useState(null);
