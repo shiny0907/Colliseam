@@ -1,9 +1,14 @@
-export default function Tag(backgroundColor, textColor, name) {
+import Link from 'next/link'
+
+export default function Tag({backgroundColor, textColor, name, link}) {
   return (
-    <div className="w-max px-2 py-1">
-      <p className={`${backgroundColor ? `bg-${backgroundColor}` : `bg-gray`} ${textColor ? `text-${textColor} ` : `text-white`} rounded-full p-1`}>
+    <Link href={`${link === '' ? '' : link}`} 
+    className={`w-max text-sm px-2 py-1 ${backgroundColor ? `bg-${backgroundColor}` : `bg-gray`} ${textColor ? `text-${textColor} ` : `text-white`} rounded-full p-1 `}>
+      <p className={``}>
         {name}
       </p>
-    </div>
+    </Link>
   );
 }
+
+

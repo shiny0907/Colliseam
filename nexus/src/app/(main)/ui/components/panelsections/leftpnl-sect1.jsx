@@ -18,13 +18,13 @@ export default function LeftPnlSect1() {
         <h1>Home</h1>
       </Link>
 
-      <Link href="" className="w-min px-2 flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+      <Link href="/projects/explore" className="w-min px-2 flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
         <Image className="size-8" src={Globe} alt="Navigation Link" />
         {/* <MdOutlineTravelExplore className="text-3xl" /> */}
         <h1>Explore</h1>
       </Link>
 
-      <Link href="/projects/explore" className="w-min px-2 flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
+      <Link href="/projects" className="w-min px-2 flex gap-3 items-center duration-200 ease-in-out cursor-pointer">
         <Image className="size-8" src={Task} alt="Navigation Link" />
         {/* <RiArchive2Fill className="text-3xl" /> */}
         <h1>Projects</h1>

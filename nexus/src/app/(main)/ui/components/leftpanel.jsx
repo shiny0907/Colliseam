@@ -12,6 +12,7 @@ import { useVisibility } from "../statemanagement/VisibilityContext";
 
 import NexusLogo from "../../../../../public/nexusbrand/newLogo.png";
 import Image from "next/image";
+import Link from 'next/link'
 import { useEffect } from "react";
 
 export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
@@ -28,7 +29,9 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       <div className="flex flex-col flex-shrink-0 w-64 sticky top-0 h-screen bg-black text-white border-r border-r-blackLight">
         <div className={`pl-5 pr-3 flex flex-col flex-grow flex-shrink pt-5 overflow-y-scroll ${styles.scroll}`}>
           <div className="w-full pb-5 px-2">
-            <Image src={NexusLogo} alt="Nexus Logo" />
+            <Link href="/home">
+              <Image src={NexusLogo} alt="Nexus Logo" />
+            </Link>
           </div>
           <LeftPnlSect1 />
           <LeftPnlQuestions />
