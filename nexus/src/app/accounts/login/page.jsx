@@ -6,7 +6,6 @@ import { accountExists } from "@/utils/supabase/checks/functs";
 import TransitionLink from "@/app/ui/components/TransitionLink";
 
 import Image from "next/image";
-import MedalTrophy from "../../../../public/images/accounts-medal.webp";
 import NexusLogoWebp from "../../../../public/nexusbrand/newLogo.png";
 
 import Google from "../../../../public/icons/accounts-google.png";
