@@ -65,24 +65,27 @@
 
 /* width */
 body::-webkit-scrollbar {
-  display: none;
   width: 10px;
   margin-right: 1px;
 }
 
 /* Track */
 body::-webkit-scrollbar-track {
-  background: rgb(217, 217, 217); /* Set scrollbar track background to transparent */
+  background: var(--black);
 }
 
 /* Handle */
 body::-webkit-scrollbar-thumb {
-  background: darkgray;
+  background: grey;
 }
 
 /* Handle on hover */
 body::-webkit-scrollbar-thumb:hover {
   background: grey;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Styles for mobile devices */

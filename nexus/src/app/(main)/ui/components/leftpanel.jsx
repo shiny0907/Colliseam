@@ -12,8 +12,13 @@ import { useVisibility } from "../statemanagement/VisibilityContext";
 
 import NexusLogo from "../../../../../public/nexusbrand/newLogo.png";
 import Image from "next/image";
+import { useEffect } from "react";
 
 export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
+  useEffect(() => {
+    document.body.classList.remove("no-scrollbar");
+  }, []);
+
   const { visibleModal } = useVisibility();
   return (
     <>
