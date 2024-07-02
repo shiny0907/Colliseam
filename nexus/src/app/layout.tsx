@@ -21,9 +21,6 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      {/* <head>
-        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-      </head> */}
       <body className={`${inter.className}`}>
         <main className={`bg-bodybg`}>
         <NextUIProvider>

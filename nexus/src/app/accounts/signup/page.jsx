@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import { signup } from "@/app/login/action";
 import { accountExists } from "@/utils/supabase/checks/functs";
@@ -114,18 +114,67 @@ export default function SignUpPage() {
     }
   };
 
+  // Gradient Stuff
+  const interBubbleRef = useRef(null);
+
+  useEffect(() => {
+    const interBubble = interBubbleRef.current;
+    if (!interBubble) return;
+
+    let curX = 0;
+    let curY = 0;
+    let tgX = 0;
+    let tgY = 0;
+
+    function move() {
+      curX += (tgX - curX) / 20;
+      curY += (tgY - curY) / 20;
+      if (interBubble) interBubble.style.transform = `translate(${Math.round(curX)}px, ${Math.round(curY)}px)`;
+      requestAnimationFrame(move);
+    }
+
+    const handleMouseMove = (event) => {
+      tgX = event.clientX;
+      tgY = event.clientY;
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    move();
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, []);
+
   return (
-    <main className="flex h-screen overflow-hidden bg-blackLight text-white">
-      <section className="h-full w-[38%] p-[2vw]">
-        <h1 className="font-fira font-extraBold mb-4 text-5xl leading-snug">
-          Sign Up and <br /> Get Started!
-        </h1>
-        <div className="relative z-50 w-[110%] translate-x-12">
-          <Image src={ContractSigning} className="w-full" />
-        </div>
+    <main className="flex h-screen overflow-hidden text-white">
+      <section className="h-full w-[42%] p-[1vw]">
+        <article className="gradient-bg h-full overflow-hidden rounded-3xl p-[2vw]">
+          <h1 className="font-fira font-extraBold mb-4 text-5xl leading-snug">
+            Sign Up and <br /> Get Started!
+          </h1>
+          <svg xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+                <feBlend in="SourceGraphic" in2="goo" />
+              </filter>
+            </defs>
+          </svg>
+          <div className="gradients-container">
+            <div className="g1"></div>
+            <div className="g2"></div>
+            <div className="g3"></div>
+            <div className="g4"></div>
+            <div className="g5"></div>
+            <div className="interactive" ref={interBubbleRef}></div>
+          </div>
+        </article>
       </section>
 
-      <section className="relative flex h-full w-[62%] items-center justify-center rounded-l-3xl bg-black">
+      <section className="relative flex h-full flex-1 items-center justify-center bg-black">
         <nav className="absolute left-0 top-0 flex w-full items-center justify-between p-[2vw]">
           <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
             <FaChevronLeft /> Back
@@ -169,7 +218,7 @@ export default function SignUpPage() {
               />
             </div>
 
-            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-3 font-bold">
+            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-4 font-bold">
               Sign Up
             </button>
           </form>
@@ -179,11 +228,11 @@ export default function SignUpPage() {
             <h2 className="font-fira z-10 bg-black px-5 font-semibold leading-none text-[#ffffffaa]">OR</h2>
           </div>
 
-          <article className="flex w-full justify-evenly text-base font-semibold">
-            <button className="flex items-center justify-center gap-3 rounded-full border border-blackLight px-5 py-3">
+          <article className="flex w-full justify-between text-base font-semibold">
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-3">
               <Image src={Google} className="size-6" /> Sign In With Google
             </button>
-            <button className="flex items-center justify-center gap-3 rounded-full border border-blackLight px-5 py-3">
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-3">
               <FaGithub className="size-6" /> Sign In With Github
             </button>
           </article>
