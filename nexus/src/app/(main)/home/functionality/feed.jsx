@@ -13,11 +13,19 @@ export default function Feed() {
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const user = supabase.auth.getUser();
-      if (!user) {
+      const { data } = await supabase.auth.getUser();
+      if (!data) {
         console.log("Error fetching user info");
         return;
       }
+
+      const user = data.user;
+
+      const { data: profileData, error: profileError } = await supabase
+        .from("profiles")
+        .select("posts_upvoted, posts_downvoted, posts_saved")
+        .eq("id", user.id)
+        .single();
 
       const { data: postsData, error: postsError } = await supabase.from("posts").select("*").order("created_at", { ascending: false });
       if (postsError) console.log("Error fetching posts: ", postsError.message);
@@ -45,6 +53,9 @@ export default function Feed() {
           },
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,
+            initialUpvote: profileData.posts_upvoted.includes(postData.id),
+            initialDownvote: profileData.posts_downvoted.includes(postData.id),
+            initialFavorite: profileData.posts_saved.includes(postData.id),
             numberOfComments: postData.comments.length,
             numberOfViews: postData.num_views,
             postID: postData.id,
@@ -57,39 +68,27 @@ export default function Feed() {
     };
 
     fetchPosts();
-
-    // const subscription = supabase
-    //   .channel("posts")
-    //   .on("INSERT", async (payload) => {
-    //     setNewPostsCount((count) => count + 1);
-    //     await fetchPosts();
-    //   })
-    //   .subscribe();
-
-    // return () => {
-    //   supabase.removeChannel(subscription);
-    // };
   });
 
   return (
     <>
-      <div className={`w-full bg-black text-white mt-2`}>
-        <nav className="flex justify-between px-4 text-sm border-b border-blackLight pb-2">
-          <button className="flex items-center hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
+      <div className={`mt-2 w-full bg-black text-white`}>
+        <nav className="flex justify-between border-b border-blackLight px-4 pb-2 text-sm">
+          <button className="flex items-center gap-1 rounded-xl px-2 py-1 duration-200 hover:bg-blackLight">
             <IoFilter className="text-lg" />
             <p>Filter</p>
           </button>
           <div className="group relative h-full">
-            <button className="flex items-center group-hover:bg-blackLight rounded-xl px-2 py-1 gap-1 duration-200">
+            <button className="flex items-center gap-1 rounded-xl px-2 py-1 duration-200 group-hover:bg-blackLight">
               <PiSquaresFourLight className="text-xl" />
               <p>Card View</p>
             </button>
 
-            <div className="invisible group-hover:visible absolute flex flex-col bg-blackLight rounded-xl z-10">
-              <button className="px-4 py-2 hover:bg-black duration-200 border-b border-black rounded-t-xl" onClick={() => changeDisplay("Compact")}>
+            <div className="invisible absolute z-10 flex flex-col rounded-xl bg-blackLight group-hover:visible">
+              <button className="rounded-t-xl border-b border-black px-4 py-2 duration-200 hover:bg-black" onClick={() => changeDisplay("Compact")}>
                 List View
               </button>
-              <button className="px-4 py-2 hover:bg-black duration-200 rounded-b-xl" onClick={() => changeDisplay("Big")}>
+              <button className="rounded-b-xl px-4 py-2 duration-200 hover:bg-black" onClick={() => changeDisplay("Big")}>
                 Card View
               </button>
             </div>
@@ -98,7 +97,7 @@ export default function Feed() {
 
         {newPostsCount > 0 && (
           <button
-            className="bg-black p-4 w-full text-white flex items-center justify-center border-b border-[#222] font-medium"
+            className="flex w-full items-center justify-center border-b border-[#222] bg-black p-4 font-medium text-white"
             onClick={() => setNewPostsCount(0)}
           >
             <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1.5">

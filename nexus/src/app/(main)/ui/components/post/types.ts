@@ -14,7 +14,7 @@ export interface bodyData {
   displayMode: string;
 }
 export interface footerData {
-  voteStat: string;
+  voteStat: number;
   initialUpvote: boolean;
   initialDownvote: boolean;
   initialFavorite: boolean;

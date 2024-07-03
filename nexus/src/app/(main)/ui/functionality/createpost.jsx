@@ -24,8 +24,8 @@ export default function CreatePost() {
           <div className="flex flex-col items-center bg-blackLight w-4/5 h-3/4 p-4 rounded-3xl">
             <div className="flex justify-start w-full font-bold text-base text-white mb-2">Create Post</div>
             <div className="flex space-x-4 w-full justify-start mb-4">
-              <button className="bg-white text-black text-sm font-semibold rounded-full py-2 px-4">Select Community</button>
-              <button className="bg-white text-black text-sm font-semibold rounded-full py-2 px-4">Type of Post</button>
+              <button className="text-white bg-blackLighter text-sm font-semibold rounded-full py-2 px-4">Select Community</button>
+              <button className="text-white bg-blackLighter text-sm font-semibold rounded-full py-2 px-4">Type of Post</button>
             </div>
             <div className=" flex flex-col space-y-6 justify-start w-full font-bold text-base mb-4">
               <input type="text" placeholder="Type Here" className="w-full h-10 bg-[#333] rounded-full p-2 pl-4 text-white font-normal" />
@@ -46,8 +46,7 @@ export default function CreatePost() {
                   rows="10"
                   placeholder="Type Here"
                   className="resize-none w-full h-full rounded-3xl p-2 bg-[#333] text-white font-normal
-                    focus:outline-none focus:border-none focus:ring-primary focus:ring-opacity-50                  
-                  "
+                    focus:outline-none focus:border-none focus:ring-primary focus:ring-opacity-50 scrollbar-none"
                 />
                 {/* Current files uploaded */}
 
@@ -66,10 +65,10 @@ export default function CreatePost() {
               </div>
             </div>
             <div className="flex w-full ">
-              <div className="flex space-x-2 mr-auto ">
+              <div className="flex space-x-2 mr-auto">
                 <button
                   onClick={() => changeVisibility("")}
-                  className="text-black text-sm font-semibold rounded-full bg-white py-2 px-4"
+                  className="text-sm font-semibold rounded-full bg-blackLighter text-white py-2 px-4"
                 >
                   Cancel
                 </button>

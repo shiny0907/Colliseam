@@ -1,8 +1,8 @@
 import RightPanel from "@/app/(main)/home/components/rightpanel";
-import Feed from "@/app/(main)/(community)/nex/[community]/functionality/feed";
 import ReplyField from "./components/reply";
 import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
+import Post from "@/app/(main)/ui/components/post/Post";
 
 export default async function PostPage({ params }: { params: { postID: string } }) {
   const supabase = createClient();
@@ -10,18 +10,77 @@ export default async function PostPage({ params }: { params: { postID: string } 
     data: { user },
     error: userError,
   } = await supabase.auth.getUser();
+  if (userError || !user) {
+    console.log("Error fetching user");
+    return;
+  }
+
   const { data, error } = await supabase.from("profiles").select(`avatar_url`).eq("id", user?.id).single();
+  const { data: postData, error: postError } = await supabase.from("posts").select("*").eq("id", parseInt(params.postID)).single();
+  const { data: authorData, error: authorError } = await supabase
+    .from("profiles")
+    .select("full_name, username, avatar_url, posts_upvoted, posts_downvoted, posts_saved")
+    .eq("id", postData.author)
+    .single();
+  if (authorError) {
+    console.log("Error fetching author info: ", authorError.message);
+  }
+  if (!authorData) {
+    console.log("No author data found");
+    return;
+  }
+
+  const { data: profileData, error: profileError } = await supabase
+    .from("profiles")
+    .select("posts_upvoted, posts_downvoted, posts_saved")
+    .eq("id", user.id)
+    .single();
+
+  if (profileError) {
+    console.log("Error fetching profile data: ", profileError.message);
+    return null;
+  }
+
+  const post = {
+    headerData: {
+      username: authorData.full_name,
+      href: `/profile/${authorData.username}`,
+      tags: postData.flairs,
+      time: postData.created_at,
+      profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
+    },
+    bodyData: {
+      title: postData.title,
+      content: postData.content,
+      images: postData.images ?? [],
+      displayMode: "Big",
+    },
+    footerData: {
+      voteStat: postData.num_upvotes - postData.num_downvotes,
+      initialUpvote: profileData.posts_upvoted.includes(postData.id),
+      initialDownvote: profileData.posts_downvoted.includes(postData.id),
+      initialFavorite: profileData.posts_saved.includes(postData.id),
+      numberOfComments: postData.comments.length,
+      numberOfViews: postData.num_views,
+      postID: postData.id,
+    },
+  };
 
   return (
     <div className="flex flex-grow justify-center text-white">
-      <div className="px-[5%] md:px-8 py-4 md:border-x border-blackLight w-full max-w-[750px] md:w-4/5">
-        <Link className="flex py-4 items-center" href="/home">
+      <div className="w-full max-w-[750px] border-blackLight px-[5%] py-4 md:w-4/5 md:border-x md:px-8">
+        <Link className="flex items-center py-4" href="/home">
           <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <p className="inline-block text-lg font-bold ml-2">Back to feed</p>
+          <p className="ml-2 inline-block text-lg font-bold">Back to feed</p>
         </Link>
-        <Feed postIDs={[parseInt(params.postID)]} />
+        <Post
+          headerData={post.headerData}
+          bodyData={post.bodyData}
+          footerData={post.footerData}
+          styleOverrides="cursor-default border-none hover:bg-black"
+        />
         <ReplyField postID={parseInt(params.postID)} avatarUrl={data?.avatar_url} />
       </div>
       <div className="w-96">

@@ -2,15 +2,29 @@
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
 import Loading from "@/app/(main)/ui/components/loading";
+import { getPostData } from "@/app/(main)/utils/postManagement";
 import { useEffect, useState } from "react";
 
 export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
   const supabase = createClient();
   const [posts, setPosts] = useState([]);
-  const [newPostsCount, setNewPostsCount] = useState(0);
 
   useEffect(() => {
     const fetchPosts = async () => {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+      if (userError) {
+        console.log("Error fetching user: ", userError.message);
+        return;
+      }
+
+      const {
+        data: { posts_upvoted: postsUpvoted, posts_downvoted: postsDownvoted, posts_saved: postsSaved },
+        error: postsVotedError,
+      } = await supabase.from("profiles").select("posts_upvoted, posts_downvoted, posts_saved").eq("id", user.id).single();
+
       let orderColumn;
       let orderOptions;
 
@@ -25,7 +39,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
           break;
         case "Popular":
           orderColumn = "num_upvotes";
-          orderOptions = { ascending: true };
+          orderOptions = { ascending: false };
           break;
         default:
           orderColumn = "created_at";
@@ -72,6 +86,9 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
           },
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,
+            initialUpvote: postsUpvoted.includes(postData.id),
+            initialDownvote: postsDownvoted.includes(postData.id),
+            initialFavorite: postsSaved.includes(postData.id),
             numberOfComments: postData.comments.length,
             numberOfViews: postData.num_views,
             postID: postData.id,
@@ -84,41 +101,12 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
     };
 
     fetchPosts();
-
-    const subscription = supabase
-      .channel("posts")
-      .on("INSERT", async (payload) => {
-        setNewPostsCount((count) => count + 1);
-        await fetchPosts();
-      })
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(subscription);
-    };
   }, []);
 
   return (
     <>
       {posts.length > 0 ? (
-        <div className="w-full overflow-x-hidden flex flex-col">
-          {newPostsCount > 0 && (
-            <button
-              className="bg-white p-4 w-full text-primary flex items-center justify-center border-b border-[#E9E9E9] font-medium"
-              onClick={() => setNewPostsCount(0)}
-            >
-              <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
-                <path
-                  d="M20.2777 6.01736C18.5402 3.01798 15.2928 1 11.5735 1C7.35641 1 3.74608 3.59419 2.25542 7.2717M17.2258 7.2717H22.25V2.25434M2.97234 16.0521C4.70977 19.0515 7.95716 21.0694 11.6765 21.0694C15.8936 21.0694 19.5039 18.4753 20.9946 14.7977M6.02424 14.7977H1V19.8151"
-                  stroke="#1736A6"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              View {newPostsCount} New Posts
-            </button>
-          )}
+        <div className="flex w-full flex-col overflow-x-hidden">
           {posts.map((post, index) => (
             <Post key={index} {...post} />
           ))}

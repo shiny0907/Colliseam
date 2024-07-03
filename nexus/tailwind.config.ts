@@ -21,6 +21,7 @@ const config: Config = {
 
         black: "var(--black)",
         blackLight: "var(--blackLight)",
+        blackLighter: "var(--blackLighter)",
 
         white: "var(--white)",
         gray: "var(--gray)",
