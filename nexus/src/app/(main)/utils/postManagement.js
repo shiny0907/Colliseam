@@ -10,10 +10,6 @@ export async function editPost(postID, postData) {}
 
 export async function deletePost(postID) {}
 
-export async function togglePostVote(userData, postID, isUpvote) {
-  // NO LONGER NEEDED, REPLACED WITH SQL FUNCTION
-}
-
 export async function toggleSave(userID, postID) {
   const { data, error } = await supabase.from("profiles").select("posts_saved").eq("id", userID).single();
   if (error) {

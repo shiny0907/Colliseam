@@ -3,6 +3,7 @@ import ReplyField from "./components/reply";
 import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import Post from "@/app/(main)/ui/components/post/Post";
+import CommentSection from "./components/commentSection";
 
 export default async function PostPage({ params }: { params: { postID: string } }) {
   const supabase = createClient();
@@ -82,6 +83,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
           styleOverrides="cursor-default border-none hover:bg-black"
         />
         <ReplyField postID={parseInt(params.postID)} avatarUrl={data?.avatar_url} />
+        <CommentSection postID={parseInt(params.postID)} />
       </div>
       <div className="w-96">
         <RightPanel />

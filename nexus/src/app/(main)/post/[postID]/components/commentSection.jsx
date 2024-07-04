@@ -1,0 +1,59 @@
+import { createClient } from "@/utils/supabase/server";
+import Comment from "./comment";
+
+export default async function CommentSection({ postID }) {
+  const supabase = createClient();
+
+  let comments = [];
+
+  const { data: userData } = await supabase.auth.getUser();
+
+  const { data: commentData, error } = await supabase.from("comments").select("*").eq("post_id", postID);
+  if (error) {
+    console.log("Error fetching comments: ", error.message);
+    return;
+  }
+
+  const userID = userData.user.id;
+
+  if (commentData) {
+    for (let comment of commentData) {
+      const { data: authorData, error: authorError } = await supabase
+        .from("profiles")
+        .select("username, full_name, avatar_url")
+        .eq("id", comment.author)
+        .single();
+
+      if (authorError) {
+        console.log("Error fetching author data: ", authorError.message);
+        return;
+      }
+
+      const { data: userData, error: userError } = await supabase
+        .from("profiles")
+        .select("comments_upvoted, comments_downvoted")
+        .eq("id", userID)
+        .single();
+
+      comments.push({
+        id: comment.id,
+        content: comment.content,
+        authorName: authorData.username,
+        authorFullName: authorData.full_name,
+        authorAvatar: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
+        voteStat: comment.num_upvotes - comment.num_downvotes,
+        userVote: userData.comments_upvoted.includes(comment.id) ? "up" : userData.comments_downvoted.includes(comment.id) ? "down" : null,
+        childrenIDs: comment.children,
+        depth: comment.node_depth,
+      });
+    }
+  }
+
+  return (
+    <div className="flex flex-col py-4">
+      {comments.map((comment) => (
+        <Comment key={comment.id} comment={comment} />
+      ))}
+    </div>
+  );
+}
