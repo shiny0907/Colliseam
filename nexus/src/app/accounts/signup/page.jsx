@@ -150,7 +150,7 @@ export default function SignUpPage() {
     <main className="flex h-screen overflow-hidden text-white">
       <section className="h-full w-[42%] p-[1vw]">
         <article className="gradient-bg h-full overflow-hidden rounded-3xl p-[2vw]">
-          <h1 className="font-fira font-extraBold mb-4 text-5xl leading-snug">
+          <h1 className="font-fira font-extraBold mb-4 text-6xl text-black leading-snug">
             Sign Up and <br /> Get Started!
           </h1>
           <svg xmlns="http://www.w3.org/2000/svg">

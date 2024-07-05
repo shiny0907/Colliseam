@@ -87,7 +87,7 @@ export default function Home() {
             ))}
 
             <h1 className="font-fira whitespace-nowrap text-6xl font-extrabold leading-tight 2xl:text-7xl 3xl:text-8xl">
-              Nexus: Where <span className="gra-blueToCyan">Developers</span> <br /> and <span className="gra-blueToCyan">Designers</span> Unite
+              A Place Where <span className="gra-blueToCyan">Developers</span> <br /> and <span className="gra-blueToCyan">Designers</span> Unite
             </h1>
             <p className="my-10 text-xl font-semibold text-gray xl:text-2xl">
               Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
