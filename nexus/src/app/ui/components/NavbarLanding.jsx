@@ -15,8 +15,8 @@ const NavbarLanding = ({ isFullScreen }) => {
         <Image className="h-[35px] w-auto" src={Logo} alt="logo" />
         <ul className="flex gap-8 text-lg">
           <a href="#">Features</a>
-          <a href="#about">About</a>
-          <a href="#contact">How it works</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact Us</a>
         </ul>
         <TransitionLink href="/accounts/login" customClass="button bg-white text-black">
           Get Started
