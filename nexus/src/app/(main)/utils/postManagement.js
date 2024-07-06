@@ -27,8 +27,6 @@ export async function toggleSave(userID, postID) {
   }
 }
 
-export async function writeComment(postID, commentData) {}
-
 export async function editComment(commentID, commentData) {}
 
 export async function deleteComment(commentID) {}

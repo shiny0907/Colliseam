@@ -57,6 +57,16 @@ export default function CreatePost() {
       }
     }
 
+    const { error } = await supabase.rpc("toggle_post_vote", {
+      post_id: createPostData.id,
+      is_upvote: true,
+    });
+
+    if (error) {
+      console.error("Error upvoting post: ", error.message);
+      return;
+    }
+
     changeVisibility("");
   }
 
