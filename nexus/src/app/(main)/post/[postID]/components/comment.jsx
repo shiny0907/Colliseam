@@ -2,16 +2,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { createClient } from "@/utils/supabase/client";
 import { Upvote, Downvote, Stats, Bookmark } from "@/app/(main)/ui/components/postIcons";
 import TimeAgo from "react-timeago";
 
 export default function Comment({ comment }) {
+  const supabase = createClient();
   const [replying, setReplying] = useState(false);
   const [voteState, setVoteState] = useState(comment.userVote);
   const [bookmarkState, setBookmarkState] = useState(comment.bookmarkState);
   const [voteStat, setVoteStat] = useState(comment.voteStat);
 
   async function registerVote(vote) {
+    const { error } = await supabase.rpc("toggle_comment_vote", {
+      comment_id: comment.id,
+      is_upvote: vote === "up",
+    });
+
+    if (error) {
+      console.log("Error toggling vote: ", error.message);
+      return;
+    }
+
     if (vote === "up" && voteState === "up") {
       setVoteState(null);
       setVoteStat(voteStat - 1);
@@ -36,18 +48,23 @@ export default function Comment({ comment }) {
       setVoteState("down");
       setVoteStat(voteStat - 1);
     }
-
-    // Server side logic to register vote
   }
 
   async function registerBookmark() {
+    const { error } = await supabase.rpc("toggle_comment_save", {
+      comment_id: comment.id,
+    });
+
+    if (error) {
+      console.log("Error toggling bookmark: ", error.message);
+      return;
+    }
+
     if (bookmarkState) {
       setBookmarkState(false);
     } else {
       setBookmarkState(true);
     }
-
-    // Server side logic to register bookmark
   }
 
   return (

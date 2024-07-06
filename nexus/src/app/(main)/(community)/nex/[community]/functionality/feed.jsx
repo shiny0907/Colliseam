@@ -2,7 +2,6 @@
 import { createClient } from "@/utils/supabase/client";
 import Post from "@/app/(main)/ui/components/post/Post";
 import Loading from "@/app/(main)/ui/components/loading";
-import { getPostData } from "@/app/(main)/utils/postManagement";
 import { useEffect, useState } from "react";
 
 export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {

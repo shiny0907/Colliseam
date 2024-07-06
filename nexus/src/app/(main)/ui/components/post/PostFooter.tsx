@@ -5,7 +5,6 @@ import { useState } from "react";
 import { FaRegCommentAlt } from "react-icons/fa";
 import { IoChatboxOutline } from "react-icons/io5";
 import { FaRegEye } from "react-icons/fa";
-import { toggleSave } from "@/app/(main)/utils/postManagement";
 import { createClient } from "@/utils/supabase/client";
 import { Upvote, Downvote, Comment, Stats, Bookmark } from "@/app/(main)/ui/components/postIcons";
 
@@ -73,13 +72,15 @@ export default function PostFooter({
   }
 
   async function registerBookmark() {
-    const { data: userData, error: userError } = (await supabase.auth.getUser()) || {};
-    if (userError) {
-      console.error("error getting user: " + userError);
+    const { error } = await supabase.rpc("toggle_post_save", {
+      post_id: postID,
+    });
+
+    if (error) {
+      console.error("error toggling save: " + error.message);
       return;
     }
 
-    await toggleSave(userData.user.id, postID);
     setBookmark(!bookmarkState);
   }
 
