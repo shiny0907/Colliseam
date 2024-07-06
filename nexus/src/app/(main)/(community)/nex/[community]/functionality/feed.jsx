@@ -89,7 +89,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
             initialUpvote: postsUpvoted.includes(postData.id),
             initialDownvote: postsDownvoted.includes(postData.id),
             initialFavorite: postsSaved.includes(postData.id),
-            numberOfComments: postData.comments.length,
+            numberOfComments: postData.num_comments,
             numberOfViews: postData.num_views,
             postID: postData.id,
           },

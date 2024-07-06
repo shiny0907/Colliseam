@@ -61,7 +61,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       initialUpvote: profileData.posts_upvoted.includes(postData.id),
       initialDownvote: profileData.posts_downvoted.includes(postData.id),
       initialFavorite: profileData.posts_saved.includes(postData.id),
-      numberOfComments: postData.comments.length,
+      numberOfComments: postData.num_comments,
       numberOfViews: postData.num_views,
       postID: postData.id,
     },
