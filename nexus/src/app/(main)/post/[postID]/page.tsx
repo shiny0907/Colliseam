@@ -80,7 +80,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
           headerData={post.headerData}
           bodyData={post.bodyData}
           footerData={post.footerData}
-          styleOverrides="cursor-default border-none hover:bg-black"
+          styleOverrides="cursor-default border-none hover:bg-black px-0"
         />
         <ReplyField postID={parseInt(params.postID)} avatarUrl={data?.avatar_url} />
         <CommentSection postID={parseInt(params.postID)} />
