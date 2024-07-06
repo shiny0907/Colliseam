@@ -25,7 +25,6 @@ import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion } from "framer-motion";
-import { Tooltip } from "@nextui-org/react";
 
 export default function Home() {
   const lenis = useLenis();
@@ -88,20 +87,7 @@ export default function Home() {
             ))}
 
             <h1 className="font-fira whitespace-nowrap text-6xl font-extrabold leading-tight 2xl:text-7xl 3xl:text-8xl">
-              A Place Where
-              <Tooltip
-                delay={300}
-                placement="top-end"
-                offset={15}
-                content={
-                  <div className="rounded-xl bg-blackLight px-4 py-2 text-white">
-                    <h1 className="text-md font-bold">Custom Content</h1>
-                    <h2 className="text-sm">This is a custom tooltip content</h2>
-                  </div>
-                }
-              >
-                <span className="gra-blueToCyan"> Developers</span>
-              </Tooltip>
+              A Place Where<span className="gra-blueToCyan"> Developers</span>
               <br /> and <span className="gra-blueToCyan">Designers</span> Unite
             </h1>
             <p className="my-10 text-xl font-semibold text-gray xl:text-2xl">
