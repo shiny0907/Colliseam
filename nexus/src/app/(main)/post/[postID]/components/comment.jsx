@@ -11,6 +11,45 @@ export default function Comment({ comment }) {
   const [bookmarkState, setBookmarkState] = useState(comment.bookmarkState);
   const [voteStat, setVoteStat] = useState(comment.voteStat);
 
+  async function registerVote(vote) {
+    if (vote === "up" && voteState === "up") {
+      setVoteState(null);
+      setVoteStat(voteStat - 1);
+    }
+    if (vote === "up" && voteState === "down") {
+      setVoteState("up");
+      setVoteStat(voteStat + 2);
+    }
+    if (vote === "up" && voteState === null) {
+      setVoteState("up");
+      setVoteStat(voteStat + 1);
+    }
+    if (vote === "down" && voteState === "down") {
+      setVoteState(null);
+      setVoteStat(voteStat + 1);
+    }
+    if (vote === "down" && voteState === "up") {
+      setVoteState("down");
+      setVoteStat(voteStat - 2);
+    }
+    if (vote === "down" && voteState === null) {
+      setVoteState("down");
+      setVoteStat(voteStat - 1);
+    }
+
+    // Server side logic to register vote
+  }
+
+  async function registerBookmark() {
+    if (bookmarkState) {
+      setBookmarkState(false);
+    } else {
+      setBookmarkState(true);
+    }
+
+    // Server side logic to register bookmark
+  }
+
   return (
     <div className="flex w-full gap-4 py-4">
       <div className="relative h-12 w-12">
@@ -27,11 +66,11 @@ export default function Comment({ comment }) {
         </div>
         <p>{comment.content}</p>
         <div className="flex items-center">
-          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight">
+          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("up")}>
             <Upvote upvoteState={voteState === "up"} />
           </button>
           <data value={comment.voteStat}>{voteStat}</data>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight">
+          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("down")}>
             <Downvote downvoteState={voteState === "down"} />
           </button>
           <div className="flex h-9 items-center justify-center rounded-full px-3 hover:bg-blackLight">
@@ -41,7 +80,7 @@ export default function Comment({ comment }) {
           {/* <button onClick={() => setReplying(!replying)} className="ml-2 text-gray2">
             Reply
           </button> */}
-          <button className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight">
+          <button className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={registerBookmark}>
             <Bookmark bookmarkState={bookmarkState} />
           </button>
         </div>
