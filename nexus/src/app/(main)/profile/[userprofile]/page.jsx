@@ -16,6 +16,7 @@ export default async function ProfileDetails({ params }) {
     website: "",
     avatarUrl: "",
     bannerUrl: "",
+    points: 0,
     connections: [],
     top3Communities: [],
     postIDs: [],
@@ -40,7 +41,7 @@ export default async function ProfileDetails({ params }) {
     const { data, error, status } = await supabase
       .from("profiles")
       .select(
-        `full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following`,
+        `full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points`,
       )
       .eq("username", params.userprofile)
       .single();
@@ -65,6 +66,7 @@ export default async function ProfileDetails({ params }) {
       userInfo.skills = data.skills;
       userInfo.usersFollowing = data.users_following;
       userInfo.followedBy = data.followed_by;
+      userInfo.points = data.points;
 
       if (data.availability) {
         userInfo.availability = data.availability.role;
@@ -124,7 +126,7 @@ export default async function ProfileDetails({ params }) {
               bio={userInfo.aboutme.bio}
               numFollowers={userInfo.followedBy.length}
               numFollowing={userInfo.usersFollowing.length}
-              nexPoints="0"
+              nexPoints={userInfo.points}
               views="0"
               reached="0"
               answers="0"
