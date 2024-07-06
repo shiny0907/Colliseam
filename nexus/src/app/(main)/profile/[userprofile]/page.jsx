@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation";
 
 import ProfileDNE from "./ProfileDNE";
 import BannerCard from "../components/bannerCard";
@@ -21,6 +21,8 @@ export default async function ProfileDetails({ params }) {
     postIDs: [],
     skills: [],
     availability: "",
+    usersFollowing: [],
+    followedBy: [],
     hours: 0,
     // optimizedUrl: ''
   };
@@ -32,13 +34,14 @@ export default async function ProfileDetails({ params }) {
     error,
   } = await supabase.auth.getUser();
 
-  // const getProfile = useCallback(async () => {
   try {
     // setLoading(true)
 
     const { data, error, status } = await supabase
       .from("profiles")
-      .select(`full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability`)
+      .select(
+        `full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following`,
+      )
       .eq("username", params.userprofile)
       .single();
 
@@ -60,6 +63,8 @@ export default async function ProfileDetails({ params }) {
       userInfo.connections = data.connections;
       userInfo.postIDs = data.list_posts;
       userInfo.skills = data.skills;
+      userInfo.usersFollowing = data.users_following;
+      userInfo.followedBy = data.followed_by;
 
       if (data.availability) {
         userInfo.availability = data.availability.role;
@@ -85,7 +90,6 @@ export default async function ProfileDetails({ params }) {
         }
       }
 
-      // userInfo.optimizedUrl = supabaseLoader({ src: "bucket/" + data.avatar_url, width: 100, quality: 75 })
       console.log("User data loaded successfully!");
       for (let key in userInfo) {
         console.log(`${key}: ${userInfo[key]}`);
@@ -95,19 +99,22 @@ export default async function ProfileDetails({ params }) {
     console.log("Error loading user data! " + error.message);
   }
 
-  if (params.userprofile === 'undefinied') {
-    redirect('/accounts/login')
+  if (params.userprofile === "undefinied") {
+    redirect("/accounts/login");
   }
 
   return (
     <>
       {profileExists ? (
-        <div className="py-4 px-4 md:px-8 flex flex-col gap-4 w-full mx-auto max-w-[1000px]">
+        <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-4 px-4 py-4 md:px-8">
           <BannerCard
             bannerUrl={userInfo.bannerUrl}
             username={userInfo.username}
             fullname={userInfo.fullname}
             avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
+            initialFollowing={userInfo.followedBy.includes(user.id)}
+            isFollowedBy={userInfo.usersFollowing.includes(user.id)}
+            isSelf={userInfo.username === user.username}
           />
           <section className="flex gap-4">
             <BioCard
@@ -115,6 +122,8 @@ export default async function ProfileDetails({ params }) {
               title={userInfo.aboutme.title}
               subtitle={userInfo.aboutme.subtitle}
               bio={userInfo.aboutme.bio}
+              numFollowers={userInfo.followedBy.length}
+              numFollowing={userInfo.usersFollowing.length}
               nexPoints="0"
               views="0"
               reached="0"
@@ -126,13 +135,13 @@ export default async function ProfileDetails({ params }) {
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
             />
-            <div className="w-2/3 bg-black border border-blackLight rounded-2xl overflow-hidden">
+            <div className="w-2/3 overflow-hidden rounded-2xl border border-blackLight bg-black">
               <Feed postIDs={userInfo.postIDs} />
             </div>
           </section>
         </div>
       ) : (
-        <div className="flex w-full h-full justify-center items-center">
+        <div className="flex h-full w-full items-center justify-center">
           <ProfileDNE />
         </div>
       )}

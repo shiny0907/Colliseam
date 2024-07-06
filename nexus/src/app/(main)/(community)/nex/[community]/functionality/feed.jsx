@@ -65,14 +65,22 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
       const postsPromises = posts.map(async (postData) => {
         const { data: authorData, error: authorError } = await supabase
           .from("profiles")
-          .select("full_name, username, avatar_url")
+          .select("full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme")
           .eq("id", postData.author)
           .single();
         if (authorError) console.log("Error fetching author info: ", authorError.message);
 
         return {
           headerData: {
-            username: authorData.full_name,
+            username: authorData.username,
+            displayName: authorData.full_name,
+            userTitle: authorData.aboutme.title,
+            userSubtitle: authorData.aboutme.subtitle,
+            userBio: authorData.aboutme.bio,
+            userFollowers: authorData.followed_by.length,
+            userFollowing: authorData.users_following.length,
+            userSkills: authorData.skills,
+            userPoints: authorData.points,
             href: `/profile/${authorData.username}`,
             tags: postData.flairs,
             time: new Date(postData.created_at).toLocaleDateString(),

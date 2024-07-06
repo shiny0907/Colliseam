@@ -1,14 +1,20 @@
 "use client";
 import { useState, useEffect } from "react";
+import { createClient } from "@/utils/supabase/client";
 import { FastAverageColor } from "fast-average-color";
 import Loading from "../../ui/components/loading";
-import Image from 'next/image'
+import { Follow, Portfolio, Message } from "../../ui/components/profileIcons";
+import { FaCheck } from "react-icons/fa6";
+import Image from "next/image";
 
-export default function BannerCard({ bannerUrl, username, fullname, avatarUrl }) {
+export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, initialFollowing, isFollowedBy, isSelf }) {
+  const supabase = createClient();
+  const fac = new FastAverageColor();
+
   const [bannerBackground, setBannerBackground] = useState(null);
-  useEffect(() => {
-    const fac = new FastAverageColor();
+  const [isFollowing, setIsFollowing] = useState(initialFollowing);
 
+  useEffect(() => {
     if (!bannerUrl) {
       fac.getColorAsync(avatarUrl).then((color) => {
         setBannerBackground(color.hex);
@@ -18,26 +24,77 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl })
     }
   }, [bannerUrl, avatarUrl]);
 
+  async function toggleFollow() {
+    const { data, error } = await supabase.rpc("toggle_follow", {
+      target_username: username,
+    });
+    if (error) {
+      console.log("Error toggling follow: ", error.message);
+      return;
+    }
+
+    setIsFollowing(data);
+  }
+
   return (
     <section
       style={{
         background: bannerBackground && bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground,
       }}
-      className="w-full rounded-2xl h-72 flex"
+      className="flex h-72 w-full rounded-2xl"
     >
       {!bannerBackground ? (
         <Loading />
       ) : (
-        <div className="bg-black border border-blackLight w-full h-[22.5%] px-4 pt-2 flex items-center self-end rounded-b-2xl">
-          <img src={avatarUrl} alt="Avatar" className="w-32 h-32 rounded-full self-end bottom-0 border-black border-[3px]" />
+        <div className="flex h-[22.5%] w-full items-center self-end rounded-b-2xl border border-blackLight bg-black px-4 pt-2">
+          <img src={avatarUrl} alt="Avatar" className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black" />
           <div className="ml-4 pb-2">
-            <h1 className="text-white font-bold text-2xl">{fullname}</h1>
-            <h2 className="text-white font-semibold text-sm opacity-50">@{username}</h2>
+            <h1 className="text-2xl font-bold text-white">{fullname}</h1>
+            <h2 className="text-sm font-semibold text-white opacity-50">@{username}</h2>
           </div>
-          <ul className="flex ml-auto pb-2">
-            <li className="text-white font-bold text-sm rounded-full px-4 py-2 mr-2 border-[#ffffff50] border">View Work Profile</li>
-            <li className="text-white font-bold text-sm rounded-full px-4 py-2 border-[#ffffff50] border">Message</li>
-          </ul>
+          <div className="ml-auto flex pb-2">
+            <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white">
+              <Portfolio size="1.5em" className="mr-1" />
+              View Portfolio
+            </button>
+            {isSelf ? (
+              <button className="rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white">Edit Profile</button>
+            ) : (
+              <>
+                {isFollowing ? (
+                  <>
+                    <button
+                      className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white"
+                      onClick={toggleFollow}
+                    >
+                      <FaCheck className="mr-1" size="1.5em" />
+                      Following
+                    </button>
+                    <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white">
+                      <Message size="1.5em" />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {isFollowedBy ? (
+                      <button className="mr-2 rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white" onClick={toggleFollow}>
+                        <Follow />
+                        Follow Back
+                      </button>
+                    ) : (
+                      <button
+                        className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white"
+                        onClick={toggleFollow}
+                      >
+                        <Follow size="1.5em" className="mr-1" />
+                        Follow
+                      </button>
+                    )}
+                  </>
+                )}
+              </>
+            )}
+          </div>
         </div>
       )}
     </section>

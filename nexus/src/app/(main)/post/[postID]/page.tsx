@@ -20,7 +20,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
   const { data: postData, error: postError } = await supabase.from("posts").select("*").eq("id", parseInt(params.postID)).single();
   const { data: authorData, error: authorError } = await supabase
     .from("profiles")
-    .select("full_name, username, avatar_url, posts_upvoted, posts_downvoted, posts_saved")
+    .select("full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme")
     .eq("id", postData.author)
     .single();
   if (authorError) {
@@ -44,7 +44,15 @@ export default async function PostPage({ params }: { params: { postID: string } 
 
   const post = {
     headerData: {
-      username: authorData.full_name,
+      username: authorData.username,
+      displayName: authorData.full_name,
+      userTitle: authorData.aboutme.title,
+      userSubtitle: authorData.aboutme.subtitle,
+      userBio: authorData.aboutme.bio,
+      userFollowers: authorData.followed_by.length,
+      userFollowing: authorData.users_following.length,
+      userSkills: authorData.skills,
+      userPoints: authorData.points,
       href: `/profile/${authorData.username}`,
       tags: postData.flairs,
       time: postData.created_at,

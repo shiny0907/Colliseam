@@ -3,6 +3,8 @@ export default function BioCard({
   title,
   subtitle,
   bio,
+  numFollowers,
+  numFollowing,
   nexPoints,
   views,
   reached,
@@ -15,14 +17,22 @@ export default function BioCard({
   connections,
 }) {
   return (
-    <div className="w-1/3 bg-black border border-blackLight rounded-2xl flex flex-col gap-4 p-4 text-white">
+    <div className="flex w-1/3 flex-col gap-4 rounded-2xl border border-blackLight bg-black p-4 text-white">
       <div className="flex flex-col">
         <h1 className="text-2xl font-bold">{title}</h1>
         <p className="text-sm font-semibold opacity-75">{subtitle}</p>
       </div>
+      <div className="flex gap-4">
+        <p className="text-sm font-medium text-gray2">
+          <span className="font-semibold text-white">{numFollowers}</span> Followers
+        </p>
+        <p className="text-sm font-medium text-gray2">
+          <span className="font-semibold text-white">{numFollowing}</span> Following
+        </p>
+      </div>
       <div>
         <h2 className="font-semibold">Biography</h2>
-        <p className="text-xs opacity-75 font-medium">{bio}</p>
+        <p className="text-xs font-medium opacity-75">{bio}</p>
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex justify-between">
@@ -50,7 +60,7 @@ export default function BioCard({
         <p className="font-semibold">Skills</p>
         <div className="flex flex-wrap gap-2">
           {skills.map((skill, index) => (
-            <div key={index} className="bg-blackLight p-2 rounded-lg text-xs font-semibold">
+            <div key={index} className="rounded-lg bg-blackLight p-2 text-xs font-semibold">
               {skill}
             </div>
           ))}
@@ -59,12 +69,12 @@ export default function BioCard({
       {hours > 0 && (
         <div>
           <p className="font-semibold">Hire {name}</p>
-          <div className="flex justify-between rounded-2xl border-[#ffffff50] border w-full pl-4 pr-2 py-2 text-xs">
+          <div className="flex w-full justify-between rounded-2xl border border-[#ffffff50] py-2 pl-4 pr-2 text-xs">
             <div className="flex flex-col">
               <p className="font-semibold">Open for {availability}</p>
               <p className="font-semibold opacity-75">{hours}h/week</p>
             </div>
-            <a href="#" className="bg-blackLight p-2 rounded-xl font-semibold">
+            <a href="#" className="rounded-xl bg-blackLight p-2 font-semibold">
               View Portfolio
             </a>
           </div>
@@ -89,7 +99,7 @@ export default function BioCard({
             <a
               key={index}
               href={connection.url}
-              className="flex items-center gap-2 rounded-2xl border-[#ffffff50] border w-full px-4 py-2 text-xs"
+              className="flex w-full items-center gap-2 rounded-2xl border border-[#ffffff50] px-4 py-2 text-xs"
               target="_blank"
               rel="noopener noreferrer"
             >
