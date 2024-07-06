@@ -187,12 +187,12 @@ input:-internal-autofill-selected {
 
 /* Gradient Stuff */
 :root {
-  --color-bg1: #8F5AFF;
-  --color-bg2: #0038FF;
+  --color-bg1: #8f5aff;
+  --color-bg2: #0038ff;
   --color1: 114, 83, 255;
   --color2: 114, 111, 255;
   --color3: 56, 69, 255;
-  --color4: 56, 153, 255;
+  --color4: 255, 255, 255;
   --color5: 27, 174, 255;
   --color-interactive: 0, 194, 255;
   --circle-size: 100%;

@@ -110,7 +110,7 @@ export default function LoginPage() {
     <main className="flex h-screen overflow-hidden text-white">
       <section className="h-full w-[42%] p-[1vw]">
         <article className="gradient-bg h-full overflow-hidden rounded-3xl p-[2vw]">
-          <h1 className="font-fira font-extraBold mb-4 text-6xl text-black leading-snug">
+          <h1 className="font-fira font-extraBold relative z-10 mb-4 text-6xl leading-snug text-black">
             Login and Resume <br />
             Your Journey!
           </h1>
