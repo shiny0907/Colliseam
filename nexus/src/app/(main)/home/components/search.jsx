@@ -6,20 +6,20 @@ import inbox from "../../../../../public/icons/home-inbox.svg";
 
 export default function Search() {
   return (
-    <nav className="flex items-center justify-between mx-5 gap-5">
-      <div className="flex items-center rounded-full bg-blackLight gap-1.5 flex-1">
+    <nav className="mx-5 flex items-center justify-between gap-5">
+      <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
         <label className="cursor-pointer" htmlFor="searchInput">
           <IoIosSearch className="ml-2 text-2xl opacity-70" />
         </label>
-        <input id="searchInput" placeholder="Search" type="text" className="border-none outline-none bg-transparent py-2 flex-1" />
+        <input id="searchInput" placeholder="Search" type="text" className="flex-1 border-none bg-transparent py-2 outline-none" />
       </div>
 
-      <div className="flex text-[1.8rem] gap-3">
+      <div className="flex gap-3 text-[1.8rem]">
         <button>
-          <Image className="size-8" src={inbox} />
+          <Image className="size-8" src={inbox} alt="" />
         </button>
         <button>
-          <Image className="size-8" src={notification} />
+          <Image className="size-8" src={notification} alt="" />
         </button>
       </div>
     </nav>
