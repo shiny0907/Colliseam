@@ -13,13 +13,21 @@ export default function PostBody({ title, content, images, displayMode = "Big" }
     length: numberOfImages,
   };
 
+  const formattedContent =
+    content &&
+    content.split("\n").map((line, index) => (
+      <p key={index} className="mt-1 text-sm font-light opacity-75">
+        {line}
+      </p>
+    ));
+
   switch (displayMode) {
     case "Compact":
       return (
         <div className="grid grid-cols-4">
           <div className="col-start-1 col-end-4 mr-4">
             <h2 className="font-semibold">{title}</h2>
-            <p className="text-sm font-medium opacity-75">{content}</p>
+            {formattedContent}
           </div>
           <div className="col-start-4 col-end-5">{images.length > 0 && <MiniThumbnail {...miniThumbnailData} />}</div>
         </div>
@@ -29,7 +37,7 @@ export default function PostBody({ title, content, images, displayMode = "Big" }
       return (
         <div className="flex flex-col">
           <h2 className="font-semibold">{title}</h2>
-          <p className="text-sm font-medium opacity-75">{content}</p>
+          {formattedContent}
           {images.length > 4 ? <Carousel images={images} /> : <ImageGrid images={images} />}
         </div>
       );

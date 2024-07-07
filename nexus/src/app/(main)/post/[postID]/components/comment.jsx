@@ -77,8 +77,8 @@ export default function Comment({ comment }) {
           <Link href={`/profile/${comment.authorName}`} className="text-lg font-bold leading-none">
             {comment.authorFullName}
           </Link>
-          <time className="ml-2 text-xs leading-none opacity-75">
-            <TimeAgo date={comment.createdAt} />
+          <time className="ml-2 text-xs leading-none opacity-75" suppressHydrationWarning>
+            <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
         </div>
         <p>{comment.content}</p>
