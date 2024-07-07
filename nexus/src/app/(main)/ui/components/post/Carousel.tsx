@@ -21,13 +21,13 @@ export default function Carousel({ images }: { images: string[] }) {
   }
 
   return (
-    <div className="w-full h-full relative pt-2">
-      <div className="flex flex-row w-full max-h-96 overflow-hidden rounded-2xl bg-[#000000] items-center">
+    <div className="relative h-full w-full pt-2">
+      <div className="flex max-h-96 w-full flex-row items-center overflow-hidden rounded-2xl bg-[#000000]">
         {images.map((image, i) => {
           return (
             <img
               key={i}
-              src={image}
+              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + image}
               alt="..."
               width="100%"
               style={{
@@ -41,17 +41,17 @@ export default function Carousel({ images }: { images: string[] }) {
           );
         })}
       </div>
-      <button className="absolute top-[50%] left-2 bg-[#000000]/50 hover:bg-[#000000]/75 rounded-full p-1" onClick={() => carretClicked(-1)}>
+      <button className="absolute left-2 top-[50%] rounded-full bg-[#000000]/50 p-1 hover:bg-[#000000]/75" onClick={() => carretClicked(-1)}>
         <IconContext.Provider value={carretStyleLeft}>
           <PiCaretLeftBold />
         </IconContext.Provider>
       </button>
-      <button className="absolute top-[50%] right-2 bg-[#000000]/50 hover:bg-[#000000]/75 rounded-full p-1" onClick={() => carretClicked(+1)}>
+      <button className="absolute right-2 top-[50%] rounded-full bg-[#000000]/50 p-1 hover:bg-[#000000]/75" onClick={() => carretClicked(+1)}>
         <IconContext.Provider value={carretStyleLeft}>
           <PiCaretRightBold />
         </IconContext.Provider>
       </button>
-      <p className="absolute bottom-2 right-2 bg-[#000000]/50 hover:bg-[#000000]/75 text-white text-sm rounded-xl py-1 px-2">
+      <p className="absolute bottom-2 right-2 rounded-xl bg-[#000000]/50 px-2 py-1 text-sm text-white hover:bg-[#000000]/75">
         {imageIndex}/{images.length}
       </p>
     </div>

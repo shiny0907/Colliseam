@@ -31,15 +31,10 @@ export default function CreatePost() {
     const postTitle = document.querySelector("input").value;
     const postFiles = files;
 
-    const { data: createPostData, error: createPostError } = await supabase
-      .from("posts")
-      .insert([
-        {
-          title: postTitle,
-          content: postContent,
-        },
-      ])
-      .select();
+    const { data: newPostID, error: createPostError } = await supabase.rpc("write_new_post", {
+      title: postTitle,
+      content: postContent,
+    });
 
     if (createPostError) {
       console.error("Error creating post: ", createPostError.message);
@@ -48,23 +43,13 @@ export default function CreatePost() {
 
     if (postFiles.length > 0) {
       for (let file of postFiles) {
-        const { data: fileData, error: fileError } = await supabase.storage.from("posts").upload(`${createPostData.id}/${file.name}`, file);
+        const { error: fileError } = await supabase.storage.from("posts").upload(`${newPostID}/${file.name}`, file);
 
         if (fileError) {
           console.error("Error uploading file: ", fileError.message);
           return;
         }
       }
-    }
-
-    const { error } = await supabase.rpc("toggle_post_vote", {
-      post_id: createPostData.id,
-      is_upvote: true,
-    });
-
-    if (error) {
-      console.error("Error upvoting post: ", error.message);
-      return;
     }
 
     changeVisibility("");
