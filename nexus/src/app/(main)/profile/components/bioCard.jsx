@@ -23,16 +23,16 @@ export default function BioCard({
         <p className="text-sm font-semibold opacity-75">{subtitle}</p>
       </div>
       <div className="flex gap-4">
-        <p className="text-sm font-medium text-gray2">
-          <span className="font-semibold text-white">{numFollowers}</span> Followers
+      <p className="font-semibold text-white">
+         {numFollowers} <span className="font-medium opacity-75">Followers</span>  
         </p>
-        <p className="text-sm font-medium text-gray2">
-          <span className="font-semibold text-white">{numFollowing}</span> Following
+        <p className="font-semibold text-white">
+         {numFollowing} <span className="font-medium opacity-75">Following</span>  
         </p>
       </div>
       <div>
         <h2 className="font-semibold">Biography</h2>
-        <p className="text-xs font-medium opacity-75">{bio}</p>
+        <p className="text-sm font-medium opacity-75">{bio}</p>
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex justify-between">

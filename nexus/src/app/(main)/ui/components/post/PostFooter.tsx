@@ -85,7 +85,7 @@ export default function PostFooter({
   }
 
   return (
-    <div className="flex w-full items-center justify-between opacity-70">
+    <div className="flex w-full items-center justify-between opacity-75">
       <div className="flex">
         {/* VOTING GROUP */}
         <div className="flex items-center">

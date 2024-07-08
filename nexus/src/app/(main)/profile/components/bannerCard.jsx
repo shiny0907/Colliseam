@@ -50,7 +50,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
           <img src={avatarUrl} alt="Avatar" className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black" />
           <div className="ml-4 pb-2">
             <h1 className="text-2xl font-bold text-white">{fullname}</h1>
-            <h2 className="text-sm font-semibold text-white opacity-50">@{username}</h2>
+            <h2 className="text-sm text-white opacity-50">@{username}</h2>
           </div>
           <div className="ml-auto flex pb-2">
             <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white">

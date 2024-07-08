@@ -62,7 +62,7 @@ export default function CreatePost() {
           <div className="flex h-3/4 w-4/5 flex-col items-center rounded-3xl bg-blackLight p-4">
             <div className="mb-2 flex w-full justify-start text-base font-bold text-white">Create Post</div>
             <div className="mb-4 flex w-full justify-start space-x-4">
-              <button className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">Select Community</button>
+              {/* <button className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">Select Community</button> */}
               <button className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">Type of Post</button>
             </div>
             <div className="mb-4 flex w-full flex-col justify-start space-y-6 text-base font-bold">

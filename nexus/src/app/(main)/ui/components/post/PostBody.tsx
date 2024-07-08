@@ -16,7 +16,7 @@ export default function PostBody({ title, content, images, displayMode = "Big" }
   const formattedContent =
     content &&
     content.split("\n").map((line, index) => (
-      <p key={index} className="mt-1 text-sm font-light opacity-75">
+      <p key={index} className="mt-1 text-base font-normal opacity-100">
         {line}
       </p>
     ));

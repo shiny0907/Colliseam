@@ -68,12 +68,12 @@ export default function Comment({ comment }) {
   }
 
   return (
-    <div className="flex w-full gap-4 py-4">
+    <div className="flex w-full gap-2 py-3">
       <div className="relative h-12 w-12">
         <Image src={comment.authorAvatar} layout="fill" className="rounded-full" />
       </div>
       <div className="flex flex-grow flex-col">
-        <div className="mb-1.5 flex items-center gap-1">
+        <div className="mb-1.5 flex items-center">
           <Link href={`/profile/${comment.authorName}`} className="text-lg font-bold leading-none">
             {comment.authorFullName}
           </Link>
@@ -81,8 +81,8 @@ export default function Comment({ comment }) {
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
         </div>
-        <p>{comment.content}</p>
-        <div className="flex items-center">
+        <p className="text-sm font-light" >{comment.content}</p>
+        <div className="flex items-center opacity-75 py-1">
           <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("up")}>
             <Upvote upvoteState={voteState === "up"} />
           </button>

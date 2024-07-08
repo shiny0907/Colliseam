@@ -25,7 +25,7 @@ export default function PostHeader({
     <header className="flex justify-between">
       <div className="flex items-center">
         <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
-        <div className="ml-3 flex flex-col">
+        <div className="ml-2 flex flex-col">
           <div className="flex items-center">
             <Tooltip
               delay={800}
@@ -33,7 +33,7 @@ export default function PostHeader({
               placement="bottom-start"
               content={
                 // Mini Profile Popup
-                <main className="w-96 rounded-xl border-2 border-blackLight bg-black px-4 py-3 text-white shadow-2xl">
+                <main className="w-96 rounded-xl border-2 border-blackLight bg-black px-5 py-3 text-white shadow-2xl">
                   <nav className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
@@ -41,7 +41,7 @@ export default function PostHeader({
                         <Link href={href} className="text-base font-bold leading-tight">
                           {displayName}
                         </Link>
-                        <Link href={href} className="text-sm leading-tight opacity-60">
+                        <Link href={href} className="text-sm leading-tight opacity-50">
                           @{username}
                         </Link>
                       </div>
@@ -53,11 +53,11 @@ export default function PostHeader({
                     </div>
                   </nav>
 
-                  <div className="mt-4">
-                    <h1 className="font-bold leading-snug">{userTitle}</h1>
-                    <h2 className="text-sm font-normal leading-none opacity-60">{userSubtitle}</h2>
+                  <div className="mt-3">
+                    <h1 className="font-bold leading-snug textbase">{userTitle}</h1>
+                    <h2 className="text-sm font-semibold opacity-75">{userSubtitle}</h2>
 
-                    <p className="mt-3 text-sm opacity-80">{userBio}</p>
+                    <p className="mt-3 text-sm font-medium">{userBio}</p>
 
                     <ol className="mt-3 flex flex-wrap items-center gap-2">
                       {userSkills.map((tagName, i) => {
@@ -69,14 +69,14 @@ export default function PostHeader({
                       })}
                     </ol>
 
-                    <div className="mt-2 flex items-center gap-2">
-                      <p className="text-xs">
+                    <div className="mt-3 flex items-center gap-2">
+                      <p className="text-sm">
                         <strong>{userFollowers}</strong> Followers
                       </p>
-                      <p className="text-xs">
+                      <p className="text-sm">
                         <strong>{userFollowing}</strong> Following
                       </p>
-                      <p className="ml-auto text-xs">
+                      <p className="ml-auto text-sm">
                         <strong>{userPoints}</strong> points
                       </p>
                     </div>
