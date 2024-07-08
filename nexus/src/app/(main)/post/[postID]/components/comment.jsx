@@ -74,14 +74,14 @@ export default function Comment({ comment }) {
       </div>
       <div className="flex flex-grow flex-col">
         <div className="mb-1.5 flex items-center">
-          <Link href={`/profile/${comment.authorName}`} className="text-lg font-bold leading-none">
+          <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
             {comment.authorFullName}
           </Link>
           <time className="ml-2 text-xs leading-none opacity-75" suppressHydrationWarning>
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
         </div>
-        <p className="text-sm font-light" >{comment.content}</p>
+        <p className="text-sm font-normal" >{comment.content}</p>
         <div className="flex items-center opacity-75 py-1">
           <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("up")}>
             <Upvote upvoteState={voteState === "up"} />
