@@ -52,7 +52,7 @@ export default async function CommentSection({ postID }) {
   }
 
   return (
-    <div className="flex flex-col py-4">
+    <div className="flex flex-col px-5 py-4">
       {comments.map((comment) => (
         <Comment key={comment.id} comment={comment} />
       ))}

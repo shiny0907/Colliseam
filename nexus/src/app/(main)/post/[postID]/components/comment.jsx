@@ -68,12 +68,12 @@ export default function Comment({ comment }) {
   }
 
   return (
-    <div className="flex w-full gap-2 py-3">
-      <div className="relative h-12 w-12">
+    <div className="flex w-full gap-2.5 py-3">
+      <div className="relative h-10 w-10">
         <Image src={comment.authorAvatar} layout="fill" className="rounded-full" />
       </div>
-      <div className="flex flex-grow flex-col">
-        <div className="mb-1.5 flex items-center">
+      <div className="h-flex flex-grow flex-col">
+        <div className="mb-1 flex items-center">
           <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
             {comment.authorFullName}
           </Link>
@@ -81,23 +81,23 @@ export default function Comment({ comment }) {
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
         </div>
-        <p className="text-sm font-normal" >{comment.content}</p>
-        <div className="flex items-center opacity-75 py-1">
-          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("up")}>
+        <p className="text-sm font-normal">{comment.content}</p>
+        <div className="flex items-center gap-1 py-1 opacity-75">
+          <button className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("up")}>
             <Upvote upvoteState={voteState === "up"} />
           </button>
           <data value={comment.voteStat}>{voteStat}</data>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("down")}>
+          <button className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("down")}>
             <Downvote downvoteState={voteState === "down"} />
           </button>
-          <div className="flex h-9 items-center justify-center rounded-full px-3 hover:bg-blackLight">
+          <div className="flex h-7 items-center justify-center rounded-full px-3 hover:bg-blackLight">
             <Stats />
             <span className="ml-1">{comment.childrenIDs.length}</span>
           </div>
           {/* <button onClick={() => setReplying(!replying)} className="ml-2 text-gray2">
             Reply
           </button> */}
-          <button className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-blackLight" onClick={registerBookmark}>
+          <button className="ml-auto flex h-7 w-7 items-center justify-center rounded-full hover:bg-blackLight" onClick={registerBookmark}>
             <Bookmark bookmarkState={bookmarkState} />
           </button>
         </div>

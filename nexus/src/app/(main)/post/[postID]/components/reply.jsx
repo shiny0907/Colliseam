@@ -22,7 +22,7 @@ export default function ReplyField({ postID, avatarUrl }) {
     e.target.reset();
   };
   return (
-    <form className="flex h-[72px] w-full items-center gap-2 border-b border-blackLight py-4 text-sm" onSubmit={handleSubmit}>
+    <form className="flex h-[72px] w-full items-center gap-2 border-b border-blackLight px-5 py-4 text-sm" onSubmit={handleSubmit}>
       <img src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`} className="h-full rounded-full" />
       <input
         type="text"

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
+import LinesEllipsis from "react-lines-ellipsis";
 import { Tooltip } from "@nextui-org/react";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
 
@@ -54,10 +55,12 @@ export default function PostHeader({
                   </nav>
 
                   <div className="mt-3">
-                    <h1 className="font-bold leading-snug textbase">{userTitle}</h1>
+                    <h1 className="textbase font-bold leading-snug">{userTitle}</h1>
                     <h2 className="text-sm font-semibold opacity-75">{userSubtitle}</h2>
 
-                    <p className="mt-3 text-sm font-medium">{userBio}</p>
+                    <p className="mt-3 text-sm font-medium">
+                      <LinesEllipsis text={userBio} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
+                    </p>
 
                     <ol className="mt-3 flex flex-wrap items-center gap-2">
                       {userSkills.map((tagName, i) => {
