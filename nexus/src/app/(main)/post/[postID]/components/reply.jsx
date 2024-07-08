@@ -28,7 +28,7 @@ export default function ReplyField({ postID, avatarUrl }) {
         type="text"
         name="content"
         placeholder="Write a Reply"
-        className="w-full flex-grow rounded-full border border-gray2 bg-black px-4 py-2"
+        className="w-full flex-grow rounded-full border border-[#ffffff50] bg-black px-4 py-2"
       />
     </form>
   );
