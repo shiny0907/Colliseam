@@ -4,7 +4,7 @@ import { useState } from "react";
 import { PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
 import { IconContext } from "react-icons";
 
-export default function Carousel({ images }: { images: string[] }) {
+export default function Carousel({ images, postID }: { images: string[]; postID: number }) {
   const carretStyleLeft = {
     className: "text-xl text-white",
   };
@@ -27,7 +27,7 @@ export default function Carousel({ images }: { images: string[] }) {
           return (
             <img
               key={i}
-              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + image}
+              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + image}
               alt="..."
               width="100%"
               style={{

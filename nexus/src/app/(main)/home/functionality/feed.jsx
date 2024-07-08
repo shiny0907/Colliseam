@@ -58,6 +58,7 @@ export default function Feed() {
             content: postData.content,
             images: postData.images ?? [],
             displayMode: display,
+            postID: postData.id,
           },
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,

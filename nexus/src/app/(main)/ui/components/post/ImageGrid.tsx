@@ -1,14 +1,14 @@
 import { truncate } from "fs";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
-export default function ImageGrid({ images }: { images: string[] | StaticImport[] }) {
+export default function ImageGrid({ images, postID }: { images: string[] | StaticImport[]; postID: number }) {
   return (
     <>
       {images.length === 1 && (
         <div className="relative mt-4 h-96 w-full">
           <Image
             fill
-            src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + images[0]}
+            src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + images[0]}
             alt="Post Image"
             className="rounded-2xl object-cover"
           />
@@ -19,7 +19,7 @@ export default function ImageGrid({ images }: { images: string[] | StaticImport[
           <div className="relative h-full w-full">
             <Image
               fill
-              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + images[0]}
+              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + images[0]}
               alt="Post Image"
               className="object-cover"
             />
@@ -27,7 +27,7 @@ export default function ImageGrid({ images }: { images: string[] | StaticImport[
           <div className="relative h-full w-full">
             <Image
               fill
-              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + images[1]}
+              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + images[1]}
               alt="Post Image"
               className="object-cover"
             />
@@ -39,7 +39,7 @@ export default function ImageGrid({ images }: { images: string[] | StaticImport[
           <div className="relative h-96 w-full">
             <Image
               fill
-              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + images[0]}
+              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + images[0]}
               alt="Post Image"
               className="object-cover"
             />
@@ -48,7 +48,7 @@ export default function ImageGrid({ images }: { images: string[] | StaticImport[
             <div className="relative h-full w-full">
               <Image
                 fill
-                src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + images[1]}
+                src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + images[1]}
                 alt="Post Image"
                 className="object-cover"
               />
@@ -56,7 +56,7 @@ export default function ImageGrid({ images }: { images: string[] | StaticImport[
             <div className="relative h-full w-full">
               <Image
                 fill
-                src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + images[2]}
+                src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + images[2]}
                 alt="Post Image"
                 className="object-cover"
               />
@@ -72,7 +72,7 @@ export default function ImageGrid({ images }: { images: string[] | StaticImport[
                 <Image
                   fill
                   key={index}
-                  src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + image}
+                  src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + image}
                   alt="Post Image"
                   className="object-cover"
                 />

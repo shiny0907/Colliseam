@@ -63,6 +63,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       content: postData.content,
       images: postData.images ?? [],
       displayMode: "Big",
+      postID: postData.id,
     },
     footerData: {
       voteStat: postData.num_upvotes - postData.num_downvotes,

@@ -4,9 +4,9 @@ import Carousel from "./Carousel";
 import ImageGrid from "./ImageGrid";
 import MiniThumbnail from "./MiniThumbnail";
 
-export default function PostBody({ title, content, images, displayMode = "Big" }: bodyData) {
+export default function PostBody({ title, content, images, displayMode = "Big", postID }: bodyData & { postID: number }) {
   const numberOfImages = images.length;
-  const firstImage = images[0];
+  const firstImage = postID + "/" + images[0];
 
   const miniThumbnailData = {
     image: firstImage,
@@ -38,7 +38,7 @@ export default function PostBody({ title, content, images, displayMode = "Big" }
         <div className="flex flex-col">
           <h2 className="font-semibold">{title}</h2>
           {formattedContent}
-          {images.length > 4 ? <Carousel images={images} /> : <ImageGrid images={images} />}
+          {images.length > 4 ? <Carousel images={images} postID={postID} /> : <ImageGrid images={images} postID={postID} />}
         </div>
       );
   }

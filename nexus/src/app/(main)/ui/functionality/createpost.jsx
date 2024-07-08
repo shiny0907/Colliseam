@@ -30,10 +30,12 @@ export default function CreatePost() {
     const postContent = document.querySelector("textarea").value;
     const postTitle = document.querySelector("input").value;
     const postFiles = files;
+    const imageNames = postFiles.map((file) => file.name);
 
     const { data: newPostID, error: createPostError } = await supabase.rpc("write_new_post", {
       title: postTitle,
       content: postContent,
+      images: imageNames,
     });
 
     if (createPostError) {

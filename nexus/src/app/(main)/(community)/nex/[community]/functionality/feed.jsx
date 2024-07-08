@@ -90,6 +90,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
             title: postData.title,
             content: postData.content,
             images: postData.images ?? [],
+            postID: postData.id,
           },
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,
