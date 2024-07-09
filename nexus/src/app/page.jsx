@@ -67,8 +67,9 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <div id="transitionCover" className="fixed left-0 top-0 z-[1000] flex h-screen w-full items-center justify-center bg-black">
-        <Image className="w-36 rounded-full shadow-xl" src={NexusLogoIcon} alt="logo" />
+      {/* Transition */}
+      <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
+        <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
