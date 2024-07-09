@@ -9,14 +9,14 @@ import Image from "next/image";
 import NexusLogoWebp from "../../../../public/nexusbrand/newLogo.png";
 
 import Google from "../../../../public/icons/accounts-google.png";
-import { FaGithub } from "react-icons/fa";
-import { FaChevronLeft } from "react-icons/fa";
+import { FaGithub, FaChevronLeft } from "react-icons/fa";
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
 const Label = ({ htmlFor, children }) => {
   return (
     <label
       htmlFor={htmlFor}
-      className="absolute left-5 top-0 -translate-y-1/2 bg-black px-2 text-sm font-bold text-[#ffffffbb] duration-300 group-focus-within:text-white"
+      className="absolute left-5 top-0 z-10 -translate-y-1/2 bg-black px-2 text-sm font-bold text-[#ffffffbb] duration-300 group-focus-within:text-white"
     >
       {children}
     </label>
@@ -28,6 +28,8 @@ export default function LoginPage() {
     email: "",
     password: "",
   });
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -171,11 +173,21 @@ export default function LoginPage() {
 
             <div className="group relative mb-6">
               <Label htmlFor="password">Password</Label>
-              <input
-                type="password"
-                name="password"
-                className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
-              />
+              <div className="relative">
+                <IoEyeOutline
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className={`${showPassword ? "" : "pointer-events-none opacity-0"} absolute right-4 top-1/2 size-8 -translate-y-1/2 cursor-pointer p-[.3rem] duration-300`}
+                />
+                <IoEyeOffOutline
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className={`${showPassword ? "pointer-events-none opacity-0" : ""} absolute right-4 top-1/2 size-8 -translate-y-1/2 cursor-pointer p-[.3rem] duration-300`}
+                />
+                <input
+                  type={`${showPassword ? "text" : "password"}`}
+                  name="password"
+                  className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
+                />
+              </div>
             </div>
 
             <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-4 font-bold">
