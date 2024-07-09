@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { MdPushPin } from "react-icons/md";
 
-export default function CommunitiesItem({ isPinned = false, title, image, link, source }) {
+export default function QuestionsItem({ isPinned = false, title, image, link, source }) {
   return (
-    <button className="flex items-center gap-3 hover:bg-blackLight rounded-full duration-300">
+    <button className="flex items-center gap-3 hover:bg-blackLight px-3 py-2 rounded-full duration-300">
       <div className="flex rounded-full w-10 h-10 bg-blackLight shimmer">
         {/* <Image src={image} alt="" width={100} height={'auto'} className="object-cover rounded-full border-none" /> */}
       </div>
@@ -14,3 +14,4 @@ export default function CommunitiesItem({ isPinned = false, title, image, link, 
     </button>
   );
 }
+ 

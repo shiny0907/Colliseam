@@ -39,7 +39,7 @@ export default function LeftPnlProjects() {
         <FaChevronDown />
       </h1>
 
-      <div className="flex flex-col px-2 gap-3">
+      <div className="flex flex-col px-2 gap-2">
         <ProjectItem isPinned={true} title={`Epic Legion`} />
         <ProjectItem title={`Neuralink`} />
         <ProjectItem title={`NorthStar`} />

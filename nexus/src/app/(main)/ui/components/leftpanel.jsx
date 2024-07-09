@@ -1,8 +1,8 @@
 "use client";
 
 import LeftPnlSect1 from "./panelsections/leftpnl-sect1";
+import LeftPnlTags from "./panelsections/leftpnl-tags";
 import LeftPnlProjects from "./panelsections/leftpnl-projects";
-import LeftPnlQuestions from "./panelsections/leftpnl-questions";
 import LeftPnlPFP from "./panelsections/leftpnl-pfp";
 import CreatePost from "../functionality/createpost";
 import CreateCommunity from "../functionality/createcommunity";
@@ -34,7 +34,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
             </Link>
           </div>
           <LeftPnlSect1 />
-          <LeftPnlQuestions />
+          <LeftPnlTags />
           <LeftPnlProjects uid={uuid} />
         </div>
 

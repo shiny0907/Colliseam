@@ -1,22 +1,30 @@
 import { createClient } from "@/utils/supabase/server";
 import ProjectsGrid from "@/app/(main)/projects/components/ProjectsGrid";
-import Tailwind from '../../../../public/images/tailwindcssv3.3.jpg'
 
-export default function Projects() {
+export default async function Projects() {
+  const supabase = createClient();
+  let projects = [];
   try {
+    const { data: projectsData, error: projectsError } = await supabase.from("projects").select("*");
+    if (projectsError) throw projectsError;
+
+    projects = projectsData;
+
+
   } catch (error) {
     console.error(error);
   }
 
-  const projects = [
+  const projectss = [
     {
         name: "Nexus",
         owner: "dricc",
         description: "Lorem ipsum dolor sit amet consectetur. Amet blandit ultrices dapibus dignissim accumsan id.",
         numMembers: 100,
-        userMembers: ["dricc", "shiny0907", "shxydx", "blackpanther"],
-        tags: ["JavaScript", "React", "Open Source"],
+        userMembers: ["dricc", "shiny0907", "shxydx", "blackpantherxz"],
+        tags: ["JavaScript", "React", "Open Source", "NextJS", "Nexus"],
         image: "https://tailwindcss.com/_next/static/media/card.bd99fd56.jpg",
+        budget: "250",
         hot: true,
         forYou: false,
         frontend: false,
@@ -31,7 +39,8 @@ export default function Projects() {
         userMembers: ["dricc", "shiny0907", "shxydx"],
         tags: ["Python", "Data Science", "Machine Learning"],
         image: "https://tailwindcss.com/_next/static/media/card.bd99fd56.jpg",
-        hot: false,
+        budget: "200",
+        hot: true,
         forYou: true,
         frontend: false,
         backend: false,
@@ -45,7 +54,8 @@ export default function Projects() {
         userMembers: ["dricc", "shiny0907", "shxydx"],
         tags: ["HTML", "CSS", "JavaScript"],
         image: "https://tailwindcss.com/_next/static/media/card.bd99fd56.jpg",
-        hot: false,
+        budget: "150",
+        hot: true,
         forYou: false,
         frontend: true,
         backend: false,
@@ -59,7 +69,8 @@ export default function Projects() {
         userMembers: ["dricc", "shiny0907", "shxydx"],
         tags: ["Node.js", "Express", "API"],
         image: "https://tailwindcss.com/_next/static/media/card.bd99fd56.jpg",
-        hot: false,
+        budget: "100",
+        hot: true,
         forYou: false,
         frontend: false,
         backend: true,
@@ -73,7 +84,8 @@ export default function Projects() {
         userMembers: ["dricc", "shiny0907", "shxydx"],
         tags: ["JavaScript", "React", "Node.js"],
         image: "https://tailwindcss.com/_next/static/media/card.bd99fd56.jpg",
-        hot: false,
+        budget: "50",
+        hot: true,
         forYou: false,
         frontend: false,
         backend: false,
@@ -85,8 +97,8 @@ export default function Projects() {
 
 
   return (
-    <div className={`h-full `}>
-      <ProjectsGrid projects={projects} />
+    <div className={`h-full overflow-x-hidden `}>
+      <ProjectsGrid projects={projectss} />
     </div>
   );
 }
