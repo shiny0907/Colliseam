@@ -152,8 +152,7 @@ export default function PostHeader({
                         <strong>{userFollowing}</strong> Following
                       </p>
                       <p className="ml-auto flex items-center gap-1 rounded-full bg-[linear-gradient(97deg,_#2746E6_0%,_#9E00FF_99.79%)] px-3 py-1 text-sm">
-                        <Image src={logo} className="size-5" alt="nexus logo" />
-                        <CgBee className="size-5" /> <strong>{userPoints}</strong>
+                        <Image src={logo} className="size-5" alt="nexus logo" /> <strong>{userPoints}</strong>
                       </p>
                     </div>
                   </div>
