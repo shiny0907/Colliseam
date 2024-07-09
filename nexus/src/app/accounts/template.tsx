@@ -12,7 +12,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div id="transitionCover" className="fixed left-0 top-0 z-[100] flex h-screen w-full items-center justify-center bg-black">
-        <Image className="w-36 rounded-full shadow-xl" src={NexusLogoIcon} alt="logo" />
+        <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
       </div>
       {children}
     </>
