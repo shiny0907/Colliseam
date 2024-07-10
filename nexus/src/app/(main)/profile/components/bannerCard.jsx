@@ -77,8 +77,11 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 ) : (
                   <>
                     {isFollowedBy ? (
-                      <button className="mr-2 rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white" onClick={toggleFollow}>
-                        <Follow />
+                      <button
+                        className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white"
+                        onClick={toggleFollow}
+                      >
+                        <Follow size="1.5em" className="mr-1" />
                         Follow Back
                       </button>
                     ) : (
@@ -94,9 +97,6 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 )}
               </>
             )}
-            <button className="mr-2 flex rounded-full border border-[#ffffff50] p-2 text-sm font-bold text-white" onClick={toggleFollow}>
-              <Message size="1.5em" />
-            </button>
             <button className="mr-2 flex rounded-full border border-[#ffffff50] p-2 text-sm font-bold text-white" onClick={toggleFollow}>
               <IoEllipsisHorizontal size="1.5em" />
             </button>
