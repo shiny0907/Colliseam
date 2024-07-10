@@ -4,7 +4,7 @@ import Carousel from "./Carousel";
 import ImageGrid from "./ImageGrid";
 import MiniThumbnail from "./MiniThumbnail";
 
-export default function PostBody({ title, content, images, displayMode = "Big", postID }: bodyData & { postID: number }) {
+export default function PostBody({ title, content, images, displayMode = "Big", postID }: bodyData & { postID: any }) {
   const numberOfImages = images.length;
   const firstImage = postID + "/" + images[0];
 
