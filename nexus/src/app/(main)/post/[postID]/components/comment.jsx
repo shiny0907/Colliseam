@@ -6,6 +6,8 @@ import { createClient } from "@/utils/supabase/client";
 import { Upvote, Downvote, Stats, Bookmark } from "@/app/(main)/ui/components/postIcons";
 import TimeAgo from "react-timeago";
 
+import CustomTooltip from "@/app/(main)/ui/components/CustomTooltip";
+
 export default function Comment({ comment }) {
   const supabase = createClient();
   const [replying, setReplying] = useState(false);
@@ -70,10 +72,36 @@ export default function Comment({ comment }) {
   return (
     <div className="flex w-full gap-2.5 py-3">
       <div className="relative h-10 w-10">
+        {/* <CustomTooltip
+          profilePicture={headerData.profilePicture}
+          displayName={headerData.displayName}
+          href={headerData.href}
+          username={headerData.username}
+          userTitle={headerData.userTitle}
+          userSubtitle={headerData.userSubtitle}
+          userBio={headerData.userBio}
+          userFollowers={headerData.userFollowers}
+          userFollowing={headerData.userFollowing}
+          userPoints={headerData.userPoints}
+          userSkills={headerData.userSkills}
+        ></CustomTooltip> */}
         <Image src={comment.authorAvatar} layout="fill" className="rounded-full" />
       </div>
       <div className="h-flex flex-grow flex-col">
         <div className="mb-1 flex items-center">
+          {/* <CustomTooltip
+          profilePicture={headerData.profilePicture}
+          displayName={headerData.displayName}
+          href={headerData.href}
+          username={headerData.username}
+          userTitle={headerData.userTitle}
+          userSubtitle={headerData.userSubtitle}
+          userBio={headerData.userBio}
+          userFollowers={headerData.userFollowers}
+          userFollowing={headerData.userFollowing}
+          userPoints={headerData.userPoints}
+          userSkills={headerData.userSkills}
+        ></CustomTooltip> */}
           <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
             {comment.authorFullName}
           </Link>
