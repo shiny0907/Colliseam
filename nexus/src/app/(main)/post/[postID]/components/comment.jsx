@@ -103,7 +103,7 @@ export default function Comment({ comment }) {
         </div>
         {replying && (
           <div className="flex gap-2">
-            <input type="text" placeholder="Write a reply..." className="border-gray-300 rounded-full border bg-black px-2 py-1 text-sm" />
+            <input type="text" placeholder="Write a reply..." className="rounded-full border bg-black px-2 py-1 text-sm" />
             <button className="rounded-full bg-blackLight px-2 py-1 text-white">Submit</button>
           </div>
         )}
