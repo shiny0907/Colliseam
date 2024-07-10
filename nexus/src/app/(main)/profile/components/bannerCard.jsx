@@ -5,7 +5,7 @@ import { FastAverageColor } from "fast-average-color";
 import Loading from "../../ui/components/loading";
 import { Follow, Portfolio, Message } from "../../ui/components/profileIcons";
 import { FaCheck } from "react-icons/fa6";
-import Image from "next/image";
+import { IoEllipsisHorizontal } from "react-icons/io5";
 
 export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, initialFollowing, isFollowedBy, isSelf }) {
   const supabase = createClient();
@@ -94,6 +94,12 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 )}
               </>
             )}
+            <button className="mr-2 flex rounded-full border border-[#ffffff50] p-2 text-sm font-bold text-white" onClick={toggleFollow}>
+              <Message size="1.5em" />
+            </button>
+            <button className="mr-2 flex rounded-full border border-[#ffffff50] p-2 text-sm font-bold text-white" onClick={toggleFollow}>
+              <IoEllipsisHorizontal size="1.5em" />
+            </button>
           </div>
         </div>
       )}
