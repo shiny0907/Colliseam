@@ -36,7 +36,7 @@ export default function PostHeader({
           placement="bottom-start"
           content={
             // Mini Profile Popup
-            <main className="w-96 -translate-x-3 rounded-xl border-2 border-blackLight bg-black p-4 text-white shadow-2xl">
+            <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
               <nav className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
@@ -50,10 +50,10 @@ export default function PostHeader({
                   </div>
                 </div>
                 <div className="flex gap-1">
-                  <div className="flex size-10 items-center justify-center rounded-full border border-blackLight p-[.6rem]">
+                  <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
                     <Message />
                   </div>
-                  <div className="flex size-10 items-center justify-center rounded-full border border-blackLight p-[.6rem]">
+                  <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
                     <Follow />
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export default function PostHeader({
               placement="bottom-start"
               content={
                 // Mini Profile Popup
-                <main className="w-96 -translate-x-3 rounded-xl border-2 border-blackLight bg-black p-4 text-white shadow-2xl">
+                <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
                   <nav className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
@@ -117,10 +117,10 @@ export default function PostHeader({
                       </div>
                     </div>
                     <div className="flex gap-1">
-                      <div className="flex size-10 items-center justify-center rounded-full border border-blackLight p-[.6rem]">
+                      <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
                         <Message />
                       </div>
-                      <div className="flex size-10 items-center justify-center rounded-full border border-blackLight p-[.6rem]">
+                      <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
                         <Follow />
                       </div>
                     </div>

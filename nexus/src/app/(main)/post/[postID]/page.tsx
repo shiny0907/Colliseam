@@ -78,12 +78,12 @@ export default async function PostPage({ params }: { params: { postID: string } 
 
   return (
     <div className="flex flex-grow justify-center text-white">
-      <div className="w-full max-w-[750px] border-blackLight py-3 md:w-4/5 md:border-x">
-        <Link className="sticky top-0 z-10 flex w-full items-center bg-black px-5 py-4" href="/home">
+      <div className="w-full max-w-[750px] border-blackLight pb-3 md:w-4/5 md:border-x ">
+        <Link className="sticky top-0 z-10 flex w-full items-center bg-black px-5 py-4 border-b border-blackLight" href="/home">
           <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <p className="ml-2 inline-block text-lg font-bold">Back to feed</p>
+          <p className="ml-2  inline-block text-lg font-bold">Back to feed</p>
         </Link>
         <Post
           headerData={post.headerData}
