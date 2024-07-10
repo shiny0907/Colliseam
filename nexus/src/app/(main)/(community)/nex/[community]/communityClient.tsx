@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import AboutCard from "./components/aboutCard";
 import BannerBackground from "./components/bannerBackground";
-import Feed from "./functionality/feed";
+import Feed from "../../../profile/functionality/feed";
 
 export default function CommmunityClient({
   id,

@@ -3,15 +3,16 @@ import { redirect } from "next/navigation";
 import ProfileDNE from "./ProfileDNE";
 import BannerCard from "../components/bannerCard";
 import BioCard from "../components/bioCard";
+import ProfileActivity from "../components/profileActivity";
 import { createClient } from "@/utils/supabase/server";
-import Feed from "@/app/(main)/(community)/nex/[community]/functionality/feed";
 
 export default async function ProfileDetails({ params }) {
   let profileExists = true;
 
   let userInfo = {
+    username: params.userprofile,
     fullname: "",
-    username: "",
+    id: "",
     aboutme: "",
     website: "",
     avatarUrl: "",
@@ -20,12 +21,14 @@ export default async function ProfileDetails({ params }) {
     connections: [],
     top3Communities: [],
     postIDs: [],
+    postsUpvoted: [],
+    postsDownvoted: [],
+    postsSaved: [],
     skills: [],
     availability: "",
     usersFollowing: [],
     followedBy: [],
     hours: 0,
-    // optimizedUrl: ''
   };
 
   const supabase = createClient();
@@ -41,7 +44,7 @@ export default async function ProfileDetails({ params }) {
     const { data, error, status } = await supabase
       .from("profiles")
       .select(
-        `full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points`,
+        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, posts_upvoted, posts_downvoted, posts_saved`,
       )
       .eq("username", params.userprofile)
       .single();
@@ -56,7 +59,7 @@ export default async function ProfileDetails({ params }) {
 
     if (data) {
       userInfo.fullname = data.full_name;
-      userInfo.username = params.userprofile;
+      userInfo.id = data.id;
       userInfo.aboutme = data.aboutme;
       userInfo.website = data.website;
       userInfo.avatarUrl = data.avatar_url;
@@ -67,6 +70,9 @@ export default async function ProfileDetails({ params }) {
       userInfo.usersFollowing = data.users_following;
       userInfo.followedBy = data.followed_by;
       userInfo.points = data.points;
+      userInfo.postsUpvoted = data.posts_upvoted;
+      userInfo.postsDownvoted = data.posts_downvoted;
+      userInfo.postsSaved = data.posts_saved;
 
       if (data.availability) {
         userInfo.availability = data.availability.role;
@@ -93,9 +99,6 @@ export default async function ProfileDetails({ params }) {
       }
 
       console.log("User data loaded successfully!");
-      for (let key in userInfo) {
-        console.log(`${key}: ${userInfo[key]}`);
-      }
     }
   } catch (error) {
     console.log("Error loading user data! " + error.message);
@@ -116,7 +119,7 @@ export default async function ProfileDetails({ params }) {
             avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
             initialFollowing={userInfo.followedBy.includes(user.id)}
             isFollowedBy={userInfo.usersFollowing.includes(user.id)}
-            isSelf={userInfo.username === user.username}
+            isSelf={userInfo.id === user.id}
           />
           <section className="flex gap-4">
             <BioCard
@@ -137,9 +140,7 @@ export default async function ProfileDetails({ params }) {
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
             />
-            <div className="w-2/3 overflow-hidden rounded-2xl border border-blackLight bg-black">
-              <Feed postIDs={userInfo.postIDs} />
-            </div>
+            <ProfileActivity userInfo={userInfo} />
           </section>
         </div>
       ) : (

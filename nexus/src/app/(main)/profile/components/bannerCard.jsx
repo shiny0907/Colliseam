@@ -58,7 +58,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
               View Portfolio
             </button>
             {isSelf ? (
-              <button className="flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+              <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
                 <Edit size="1.5em" className="mr-1" />
                 Edit Profile
               </button>

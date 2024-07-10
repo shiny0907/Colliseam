@@ -55,7 +55,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
       if (postIDs && postIDs.length > 0) {
         posts = posts.filter((post) => postIDs.includes(post.id));
       } else {
-        return;
+        posts = [];
       }
 
       if (searchQuery) {
@@ -108,8 +108,8 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
       setPosts(postsData);
     };
 
-    fetchPosts();
-  }, []);
+    postIDs && fetchPosts();
+  }, [postIDs]);
 
   return (
     <>
