@@ -54,9 +54,9 @@ const CustomTooltip = ({
             <h1 className="textbase font-bold leading-snug">{userTitle}</h1>
             <h2 className="text-sm font-semibold opacity-75">{userSubtitle}</h2>
 
-            <p className="mt-3 text-sm font-medium">
+            <div className="mt-3 text-sm font-medium">
               <LinesEllipsis text={userBio} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
-            </p>
+            </div>
 
             <ol className="mt-3 flex flex-wrap items-center gap-2">
               {userSkills.map((tagName, i) => (

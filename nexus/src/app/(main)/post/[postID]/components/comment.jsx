@@ -72,39 +72,41 @@ export default function Comment({ comment }) {
   return (
     <div className="flex w-full gap-2.5 py-3">
       <div className="relative h-10 w-10">
-        {/* <CustomTooltip
-          profilePicture={headerData.profilePicture}
-          displayName={headerData.displayName}
-          href={headerData.href}
-          username={headerData.username}
-          userTitle={headerData.userTitle}
-          userSubtitle={headerData.userSubtitle}
-          userBio={headerData.userBio}
-          userFollowers={headerData.userFollowers}
-          userFollowing={headerData.userFollowing}
-          userPoints={headerData.userPoints}
-          userSkills={headerData.userSkills}
-        ></CustomTooltip> */}
-        <Image src={comment.authorAvatar} layout="fill" className="rounded-full" />
+        <CustomTooltip
+          profilePicture={comment.authorAvatar}
+          displayName={comment.authorFullName}
+          href={`/profile/${comment.authorName}`}
+          username={comment.authorName}
+          userTitle={comment.authorTitle}
+          userSubtitle={comment.authorSubtitle}
+          userBio={comment.authorBio}
+          userFollowers={comment.userFollowers}
+          userFollowing={comment.userFollowing}
+          userPoints={comment.authorPoints}
+          userSkills={comment.authorSkills}
+        >
+          <Image src={comment.authorAvatar} layout="fill" className="rounded-full" alt="" />
+        </CustomTooltip>
       </div>
       <div className="h-flex flex-grow flex-col">
         <div className="mb-1 flex items-center">
-          {/* <CustomTooltip
-          profilePicture={headerData.profilePicture}
-          displayName={headerData.displayName}
-          href={headerData.href}
-          username={headerData.username}
-          userTitle={headerData.userTitle}
-          userSubtitle={headerData.userSubtitle}
-          userBio={headerData.userBio}
-          userFollowers={headerData.userFollowers}
-          userFollowing={headerData.userFollowing}
-          userPoints={headerData.userPoints}
-          userSkills={headerData.userSkills}
-        ></CustomTooltip> */}
-          <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
-            {comment.authorFullName}
-          </Link>
+          <CustomTooltip
+            profilePicture={comment.authorAvatar}
+            displayName={comment.authorFullName}
+            href={`/profile/${comment.authorName}`}
+            username={comment.authorName}
+            userTitle={comment.authorTitle}
+            userSubtitle={comment.authorSubtitle}
+            userBio={comment.authorBio}
+            userFollowers={comment.userFollowers}
+            userFollowing={comment.userFollowing}
+            userPoints={comment.authorPoints}
+            userSkills={comment.authorSkills}
+          >
+            <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
+              {comment.authorFullName}
+            </Link>
+          </CustomTooltip>
           <time className="ml-2 text-xs leading-none opacity-75" suppressHydrationWarning>
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
