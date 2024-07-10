@@ -20,6 +20,7 @@ export interface bodyData {
   content: string;
   images: string[];
   displayMode: string;
+  postID: number;
 }
 export interface footerData {
   voteStat: number;
