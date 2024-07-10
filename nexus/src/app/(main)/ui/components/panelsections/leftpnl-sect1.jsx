@@ -11,7 +11,7 @@ export default function LeftPnlSect1() {
   const { changeVisibility } = useVisibility();
 
   return (
-    <div className={`flex flex-col space-y-2 text-xl`}>
+    <div className={`flex flex-col gap-2 text-xl`}>
       <Link href="/home" className="font-bold w-auto flex gap-3 items-center duration-200 ease-in-out cursor-pointer hover:bg-blackLight px-3 py-2 rounded-full">
         <Image className="size-8" src={Home} alt="Navigation Link" />
         {/* <GoHomeFill className="text-3xl" /> */}
@@ -30,7 +30,7 @@ export default function LeftPnlSect1() {
         <h1>Projects</h1>
       </Link>
 
-      <button className="py-2.5 dx-4 mb-5 text-base rounded-full bg-primary font-bold" onClick={() => changeVisibility("post")}>
+      <button className="py-2.5 mb-5 mt-2 text-base rounded-full bg-primary font-bold" onClick={() => changeVisibility("post")}>
         Create Post
       </button>
     </div>
