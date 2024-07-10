@@ -6,6 +6,8 @@ import { createClient } from "@/utils/supabase/client";
 import { Upvote, Downvote, Stats, Bookmark } from "@/app/(main)/ui/components/postIcons";
 import TimeAgo from "react-timeago";
 
+import CustomTooltip from "@/app/(main)/ui/components/CustomTooltip";
+
 export default function Comment({ comment }) {
   const supabase = createClient();
   const [replying, setReplying] = useState(false);
@@ -70,13 +72,41 @@ export default function Comment({ comment }) {
   return (
     <div className="flex w-full gap-2.5 py-3">
       <div className="relative h-10 w-10">
-        <Image src={comment.authorAvatar} layout="fill" className="rounded-full" />
+        <CustomTooltip
+          profilePicture={comment.authorAvatar}
+          displayName={comment.authorFullName}
+          href={`/profile/${comment.authorName}`}
+          username={comment.authorName}
+          userTitle={comment.authorTitle}
+          userSubtitle={comment.authorSubtitle}
+          userBio={comment.authorBio}
+          userFollowers={comment.userFollowers}
+          userFollowing={comment.userFollowing}
+          userPoints={comment.authorPoints}
+          userSkills={comment.authorSkills}
+        >
+          <Image src={comment.authorAvatar} layout="fill" className="rounded-full" alt="" />
+        </CustomTooltip>
       </div>
       <div className="h-flex flex-grow flex-col">
         <div className="mb-1 flex items-center">
-          <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
-            {comment.authorFullName}
-          </Link>
+          <CustomTooltip
+            profilePicture={comment.authorAvatar}
+            displayName={comment.authorFullName}
+            href={`/profile/${comment.authorName}`}
+            username={comment.authorName}
+            userTitle={comment.authorTitle}
+            userSubtitle={comment.authorSubtitle}
+            userBio={comment.authorBio}
+            userFollowers={comment.userFollowers}
+            userFollowing={comment.userFollowing}
+            userPoints={comment.authorPoints}
+            userSkills={comment.authorSkills}
+          >
+            <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
+              {comment.authorFullName}
+            </Link>
+          </CustomTooltip>
           <time className="ml-2 text-xs leading-none opacity-75" suppressHydrationWarning>
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
@@ -103,7 +133,7 @@ export default function Comment({ comment }) {
         </div>
         {replying && (
           <div className="flex gap-2">
-            <input type="text" placeholder="Write a reply..." className="border-gray-300 rounded-full border bg-black px-2 py-1 text-sm" />
+            <input type="text" placeholder="Write a reply..." className="rounded-full border bg-black px-2 py-1 text-sm" />
             <button className="rounded-full bg-blackLight px-2 py-1 text-white">Submit</button>
           </div>
         )}

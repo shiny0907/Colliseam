@@ -20,7 +20,7 @@ export default async function CommentSection({ postID }) {
     for (let comment of commentData) {
       const { data: authorData, error: authorError } = await supabase
         .from("profiles")
-        .select("username, full_name, avatar_url")
+        .select("username, full_name, avatar_url, skills, users_following, followed_by, points, aboutme")
         .eq("id", comment.author)
         .single();
 
@@ -41,6 +41,13 @@ export default async function CommentSection({ postID }) {
         authorName: authorData.username,
         authorFullName: authorData.full_name,
         authorAvatar: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
+        authorTitle: authorData.aboutme.title,
+        authorSubtitle: authorData.aboutme.subtitle,
+        authorBio: authorData.aboutme.bio,
+        authorSkills: authorData.skills,
+        authorPoints: authorData.points,
+        userFollowing: authorData.users_following.length,
+        userFollowers: authorData.followed_by.length,
         voteStat: comment.num_upvotes - comment.num_downvotes,
         bookmarkState: userData.comments_saved.includes(comment.id),
         userVote: userData.comments_upvoted.includes(comment.id) ? "up" : userData.comments_downvoted.includes(comment.id) ? "down" : null,

@@ -61,7 +61,7 @@ export default function ProjectsGrid({ projects }) {
           </div>
         </div>
         
-        <div className={`flex space-x-2 overflow-x-auto ${styles.scroll}`} ref={scrollRefs.hotProjects}>
+        <div className={`flex space-x-3 overflow-x-auto ${styles.scroll}`} ref={scrollRefs.hotProjects}>
           {hotProjects.map((project, index) => (
             <ProjectCard
               key={index}

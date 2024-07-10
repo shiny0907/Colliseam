@@ -28,7 +28,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
 
       <div className="flex flex-col flex-shrink-0 w-64 sticky top-0 h-screen bg-black text-white border-r border-r-blackLight">
         <div className={`pl-5 pr-3 flex flex-col flex-grow flex-shrink pt-5 overflow-y-scroll ${styles.scroll}`}>
-          <div className="w-full pb-5 px-2">
+          <div className="w-full pb-3 px-2">
             <Link href="/home">
               <Image src={NexusLogo} alt="Nexus Logo" />
             </Link>

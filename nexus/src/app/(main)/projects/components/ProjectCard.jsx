@@ -7,7 +7,7 @@ export default function ProjectCard({ name, owner, description, numMembers, user
   if(numMembers.length >= 3)
     memberUsernames.slice(0, 3)
   return (
-    <div className="flex flex-col space-y-1 text-white rounded-3xl w-72 border-blackLight border-2 shrink-0">
+    <div className="flex flex-col text-white rounded-3xl w-80 border-blackLight border-2 shrink-0">
       <div className='w-full max-w-full'>
         {image && (
           <Image 
@@ -22,20 +22,20 @@ export default function ProjectCard({ name, owner, description, numMembers, user
         )}
       </div>
 
-      <div className='p-2 flex flex-col max-w-full flex-grow'>
+      <div className='p-5 flex flex-col max-w-full flex-grow'>
         <div className='flex flex-col'>
           <h1 className='text-xl font-bold text-white'>{name}</h1>
-          <p className='text-base text-gray2 font-medium'>{owner}</p>
+          <p className='text-base text-white opacity-75 font-medium'>{owner}</p>
         </div>
-        <div className='flex flex-col space-y-1 text-sm flex-grow'>
-          <p className='text-gray2'>{description}</p>
-          <div className='flex flex-wrap space-x-2 gap-2'>
+        <div className='flex flex-col text-sm flex-grow'>
+          <p className='text-white opacity-75 pt-3'>{description}</p>
+          <div className='flex flex-wrap pt-3 gap-2'>
               {tags?.map((tag, index) => (
               <Tag key={index} backgroundColor='blackLight' textColor='white' name={tag} />
               ))}
           </div>
         </div>
-        <div className='flex w-full items-center mt-auto pt-2'>
+        <div className='flex w-full items-center mt-auto pt-3'>
             <div className='flex'>
               <ProjectMembers memberUsernames={userMembers} />
             </div>
