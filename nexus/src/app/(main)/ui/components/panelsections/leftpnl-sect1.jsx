@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+import { usePathname } from "next/navigation";
 import Home from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
 import Task from "../../../../../../public/icons/home-workIcon.svg";
@@ -11,12 +12,13 @@ import Notifications from "../../../../../../public/icons/home-bell.svg";
 
 export default function LeftPnlSect1() {
   const { changeVisibility } = useVisibility();
+  const pathname = usePathname();
 
   return (
     <div className={`flex flex-col gap-2 text-xl`}>
       {[
         { url: "/home", name: "Home", image: Home },
-        { url: "/projects/explore", name: "Explore", image: Globe },
+        { url: "/explore", name: "Explore", image: Globe },
         { url: "/projects", name: "Projects", image: Task },
         { url: "/messages", name: "Messages", image: Inbox },
         { url: "/notifications", name: "Notifications", image: Notifications },
@@ -24,10 +26,10 @@ export default function LeftPnlSect1() {
         <Link
           key={linkData.url}
           href={linkData.url}
-          className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-bold duration-200 ease-in-out hover:bg-blackLight"
+          className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-normal duration-200 ease-in-out hover:bg-blackLight"
         >
           <Image className="size-8" src={linkData.image} alt={`Navigation Link ${linkData.name}`} />
-          <h1>{linkData.name}</h1>
+          <h1 className={pathname.includes(linkData.url) ? "font-bold" : ""}>{linkData.name}</h1>
         </Link>
       ))}
 

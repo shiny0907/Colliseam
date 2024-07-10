@@ -5,8 +5,9 @@ import { IoEllipsisHorizontal } from "react-icons/io5";
 import { createClient } from "@/utils/supabase/client";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
+  const supabase = createClient();
+
   const logout = async () => {
-    const supabase = createClient();
     const { data, error } = await supabase.auth.signOut();
     if (error) console.error("Error logging out:", error);
     window.location.href = "/";
