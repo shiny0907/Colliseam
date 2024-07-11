@@ -73,9 +73,17 @@ export default function Home() {
     });
   };
 
-  const { scrollYProgress } = useScroll({ target: videoContainerRef, offset: ["start end", "end end"] });
+  const heroContentRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({ target: videoContainerRef, offset: ["start 80%", "end end"] });
   const width = useTransform(scrollYProgress, [0, 1], ["40%", "90%"]);
-  const translateY = useTransform(scrollYProgress, [0, 1], ["-0%", "-30%"]);
+  const translateY = useTransform(scrollYProgress, [0, 1], ["-0%", "-90%"]);
+
+  useMotionValueEvent(scrollYProgress, "change", () => {
+    heroContentRef.current.style.transform = `translateY(${translateY.current})`;
+    console.log(translateY.current);
+    console.log(heroContentRef.current);
+  });
 
   return (
     <SmoothScroll>
@@ -92,7 +100,7 @@ export default function Home() {
             <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}></div>
           ))}
 
-          <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
+          <div ref={heroContentRef} className="relative mt-24 flex w-[60%] flex-col items-center text-center">
             {/* Stars */}
             {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((customClass) => (
               <BsPlusLg key={customClass} className={`absolute scale-y-125 opacity-20 ${customClass}`} />
@@ -121,7 +129,7 @@ export default function Home() {
           <motion.div
             onClick={turnOffFullscreen}
             ref={videoContainerRef}
-            style={{ width: width, translateY: translateY }}
+            style={{ width: width }}
             className="relative mx-auto h-[80vh] w-[50%] overflow-hidden rounded-3xl bg-blackLight"
           >
             <h1
