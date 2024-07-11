@@ -53,12 +53,12 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
             <h2 className="text-sm text-white opacity-50">@{username}</h2>
           </div>
           <div className="ml-auto flex pb-2">
-            <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+            <button className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
               <Portfolio size="1.5em" className="mr-1" />
               View Portfolio
             </button>
             {isSelf ? (
-              <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+              <button className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
                 <Edit size="1.5em" className="mr-1" />
                 Edit Profile
               </button>
@@ -73,7 +73,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                       <Follow size="1.5em" className="mr-1" followed />
                       Followed
                     </button>
-                    <button className="textsm mr-2 flex rounded-full border border-[#ffffff50] py-2 font-bold text-white hover:bg-white hover:text-black">
+                    <button className="mr-2 flex items-center justify-center rounded-full border border-[#ffffff50] p-2 font-bold text-white hover:bg-white hover:text-black">
                       <Message size="1.5em" />
                     </button>
                   </>
@@ -100,7 +100,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 )}
               </>
             )}
-            <button className="mr-2 flex rounded-full border border-[#ffffff50] p-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+            <button className="mr-2 flex items-center justify-center rounded-full border border-[#ffffff50] p-2 font-bold text-white hover:bg-white hover:text-black">
               <IoEllipsisHorizontal size="1.5em" />
             </button>
           </div>
