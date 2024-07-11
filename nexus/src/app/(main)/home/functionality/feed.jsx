@@ -27,16 +27,19 @@ export default function Feed() {
         .eq("id", user.id)
         .single();
 
-      const { data: postsData, error: postsError } = await supabase.from("posts").select("*").order("created_at", { ascending: false });
+      const { data: postsData, error: postsError } = await supabase
+        .from("posts")
+        .select(
+          `
+        *,
+        profiles (full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
+      `,
+        )
+        .order("created_at", { ascending: false });
       if (postsError) console.log("Error fetching posts: ", postsError.message);
 
       const postsPromises = postsData.map(async (postData) => {
-        const { data: authorData, error: authorError } = await supabase
-          .from("profiles")
-          .select("full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme")
-          .eq("id", postData.author)
-          .single();
-        if (authorError) console.log("Error fetching author info: ", authorError.message);
+        const authorData = postData.profiles;
         return {
           headerData: {
             username: authorData.username,

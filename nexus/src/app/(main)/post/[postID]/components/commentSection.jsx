@@ -8,7 +8,15 @@ export default async function CommentSection({ postID }) {
 
   const { data: userData } = await supabase.auth.getUser();
 
-  const { data: commentData, error } = await supabase.from("comments").select("*").eq("post_id", postID);
+  const { data: commentData, error } = await supabase
+    .from("comments")
+    .select(
+      `
+  *,
+  profiles (username, full_name, avatar_url, skills, users_following, followed_by, points, aboutme)
+`,
+    )
+    .eq("post_id", postID);
   if (error) {
     console.log("Error fetching comments: ", error.message);
     return;
@@ -18,16 +26,7 @@ export default async function CommentSection({ postID }) {
 
   if (commentData) {
     for (let comment of commentData) {
-      const { data: authorData, error: authorError } = await supabase
-        .from("profiles")
-        .select("username, full_name, avatar_url, skills, users_following, followed_by, points, aboutme")
-        .eq("id", comment.author)
-        .single();
-
-      if (authorError) {
-        console.log("Error fetching author data: ", authorError.message);
-        return;
-      }
+      const authorData = comment.profiles;
 
       const { data: userData, error: userError } = await supabase
         .from("profiles")

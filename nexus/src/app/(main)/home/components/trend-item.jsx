@@ -1,14 +1,24 @@
+"use client";
 import Image from "next/image";
+import TimeAgo from "react-timeago";
 
-export default function TrendItem({ title, description, image, link, source, date }) {
+export default function TrendItem({ title, description, image, link, source, date, upvotes, comments }) {
   return (
     <div className="flex items-center justify-between">
-      <div className="flex flex-col pr-1">
-        <h1 className={`text-lg font-semibold`}>{title}</h1>
-        <p className={`font-medium text-xs opacity-75`}>{description}</p>
+      <div className="flex w-10/12 flex-col pr-4">
+        <div className="flex w-full items-center gap-4">
+          <p className={`text-sm font-medium opacity-75`}>{title}</p>
+          <TimeAgo date={date} className="text-xs opacity-75" />
+        </div>
+        <h1 className={`text-lg font-semibold`}>{description}</h1>
+        <div className="flex gap-2 text-xs">
+          <p className="opacity-75">{upvotes} Upvotes</p>
+          <p className="opacity-75"> • </p>
+          <p className="opacity-75">{comments} Comments</p>
+        </div>
       </div>
-      <div className="shimmer flex rounded-xl w-[4.75rem] h-[3.5rem] bg-blackLight">
-        {image && <Image src={image} alt="" width={100} className="object-contain" />}
+      <div className="shimmer flex h-[3.5rem] w-[4.75rem] rounded-xl bg-blackLight">
+        {image && <Image src={image} alt="" fill className="object-cover" />}
       </div>
     </div>
   );
