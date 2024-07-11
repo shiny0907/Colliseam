@@ -15,19 +15,20 @@ export default function BioCard({
   hours,
   topCommunities,
   connections,
+  dateCreated,
 }) {
   return (
-    <div className="flex w-1/3 flex-col gap-4 rounded-2xl border border-blackLight bg-black p-4 text-white">
+    <div className="flex h-min w-1/3 flex-col gap-4 rounded-2xl border border-blackLight bg-black p-4 text-white">
       <div className="flex flex-col">
         <h1 className="text-2xl font-bold">{title}</h1>
         <p className="text-sm font-semibold opacity-75">{subtitle}</p>
       </div>
       <div className="flex gap-4">
-      <p className="font-semibold text-white">
-         {numFollowers} <span className="font-medium opacity-75">Followers</span>  
+        <p className="font-semibold text-white">
+          {numFollowers} <span className="font-medium opacity-75">Followers</span>
         </p>
         <p className="font-semibold text-white">
-         {numFollowing} <span className="font-medium opacity-75">Following</span>  
+          {numFollowing} <span className="font-medium opacity-75">Following</span>
         </p>
       </div>
       <div>
@@ -113,6 +114,14 @@ export default function BioCard({
           ))}
         </div>
       </div>
+      <time className="mx-auto text-center text-xs font-semibold opacity-75">
+        {"Joined " +
+          new Date(dateCreated).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+      </time>
     </div>
   );
 }

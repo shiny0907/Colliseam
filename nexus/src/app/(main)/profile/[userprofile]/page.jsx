@@ -29,6 +29,7 @@ export default async function ProfileDetails({ params }) {
     usersFollowing: [],
     followedBy: [],
     hours: 0,
+    dateCreated: "",
   };
 
   const supabase = createClient();
@@ -44,7 +45,7 @@ export default async function ProfileDetails({ params }) {
     const { data, error, status } = await supabase
       .from("profiles")
       .select(
-        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, posts_upvoted, posts_downvoted, posts_saved`,
+        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, posts_upvoted, posts_downvoted, posts_saved, created_at`,
       )
       .eq("username", params.userprofile)
       .single();
@@ -73,6 +74,7 @@ export default async function ProfileDetails({ params }) {
       userInfo.postsUpvoted = data.posts_upvoted;
       userInfo.postsDownvoted = data.posts_downvoted;
       userInfo.postsSaved = data.posts_saved;
+      userInfo.dateCreated = data.created_at;
 
       if (data.availability) {
         userInfo.availability = data.availability.role;
@@ -139,6 +141,7 @@ export default async function ProfileDetails({ params }) {
               hours={userInfo.hours}
               topCommunities={userInfo.top3Communities}
               connections={userInfo.connections}
+              dateCreated={userInfo.dateCreated}
             />
             <ProfileActivity userInfo={userInfo} />
           </section>
