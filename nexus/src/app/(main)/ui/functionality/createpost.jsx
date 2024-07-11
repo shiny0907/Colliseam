@@ -61,7 +61,9 @@ export default function CreatePost() {
   return (
     <main className="fixed left-0 top-0 z-50 flex h-screen w-full items-center justify-center bg-[#000000a0]">
       <div className="w-1/2 rounded-3xl bg-[#161616] p-8 text-white">
-        <h1 className="text-lg font-bold xl:text-xl 2xl:text-2xl">Create Post</h1>
+        <h1 className="flex justify-between text-lg font-bold xl:text-xl 2xl:text-2xl">
+          Create Post <span className="text-sm opacity-70">Drafts</span>
+        </h1>
         <h2 className="my-4 w-fit rounded-full bg-primary px-3 py-1 text-sm font-semibold 2xl:px-6 2xl:py-2 2xl:text-lg">Type Of Post</h2>
 
         <div>
