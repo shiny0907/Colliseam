@@ -4,6 +4,7 @@ import { createClient } from "@/utils/supabase/client";
 import { FiPaperclip } from "react-icons/fi";
 import { BiX } from "react-icons/bi";
 import { useEffect, useRef, useState } from "react";
+
 export default function CreatePost() {
   const { changeVisibility } = useVisibility();
   const filesEntry = useRef(null);
@@ -58,67 +59,138 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-lvh w-lvw items-center justify-center bg-[#00000050]">
-      <div className="h-11/12 w-full md:w-7/12">
-        <div className="flex h-full w-full flex-col items-center justify-center">
-          <div className="flex h-3/4 w-4/5 flex-col items-center rounded-3xl bg-blackLight p-4">
-            <div className="mb-2 flex w-full justify-start text-base font-bold text-white">Create Post</div>
-            <div className="mb-4 flex w-full justify-start space-x-4">
-              {/* <button className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">Select Community</button> */}
-              <button className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">Type of Post</button>
-            </div>
-            <div className="mb-4 flex w-full flex-col justify-start space-y-6 text-base font-bold">
-              <input type="text" placeholder="Type Here" className="h-10 w-full rounded-full bg-[#333] p-2 pl-4 font-normal text-white" />
+    <main className="fixed left-0 top-0 z-50 flex h-screen w-full items-center justify-center bg-[#000000a0]">
+      <div className="w-1/2 rounded-3xl bg-[#161616] p-8 text-white">
+        <h1 className="flex justify-between text-lg font-bold xl:text-xl 2xl:text-2xl">
+          Create Post <span className="text-sm opacity-75">Drafts</span>
+        </h1>
+        <h2 className="my-4 w-fit rounded-full bg-primary px-4 py-2 font-bold text-sm">Type Of Post</h2>
 
-              <div className="relative flex flex-col rounded-3xl bg-[#333] p-2">
-                {/* Tool bar */}
-                <div className="flex h-7 w-full flex-row items-center p-2 pt-4">
-                  <label className="group cursor-pointer">
-                    <FiPaperclip className="text-lg text-gray2 group-hover:text-white" />
-                    <input type="file" multiple ref={filesEntry} className="hidden" onChange={newFileEntry} />
-                  </label>
-                </div>
-                {/* Text area */}
-                <textarea
-                  name=""
-                  id=""
-                  cols="30"
-                  rows="10"
-                  placeholder="Type Here"
-                  className="scrollbar-none h-full w-full resize-none rounded-3xl bg-[#333] p-2 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
-                />
-                {/* Current files uploaded */}
+        <div>
+          <label className="mb-1 text-xs xl:text-sm font-bold 2xl:text-base" htmlFor="tagInput">
+            Add Tags <span className="text-xs font-semibold opacity-75">Minimum 2, Maximum 10</span>
+          </label>
+          <input
+            type="text"
+            placeholder="Type Here"
+            id="tagInput"
+            className="h-10 w-full rounded-full bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77]"
+          />
+        </div>
 
-                <ul className="flex w-full flex-row flex-wrap gap-1">
-                  {files.map((file, fileIndex) => {
-                    return (
-                      <li key={fileIndex} className="flex flex-row rounded-full bg-gray2 px-2 py-1">
-                        <p className="text-sm font-medium">{file.name}</p>
-                        <button onClick={() => deleteFile(file.name)}>
-                          <BiX className="ml-1 text-lg text-black" />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
-            <div className="flex w-full">
-              <div className="mr-auto flex space-x-2">
-                <button onClick={() => changeVisibility("")} className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">
-                  Cancel
-                </button>
-              </div>
-              <div className="ml-auto flex space-x-2">
-                <button className="rounded-full bg-[#333] px-4 py-2 text-sm font-semibold text-white opacity-50">Save Draft</button>
-                <button onClick={() => post()} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                  Post
-                </button>
-              </div>
-            </div>
+        <div className="my-3">
+          <label className="mb-1 text-xs xl:text-sm font-bold 2xl:text-base" htmlFor="titleInput">
+            Title
+          </label>
+          <input
+            type="text"
+            placeholder="Type Here"
+            id="titleInput"
+            className="h-10 w-full rounded-full bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77]"
+          />
+        </div>
+
+        <div className="my-3">
+          <label className="mb-1 flex justify-between text-xs xl:text-sm font-bold 2xl:text-base" htmlFor="bodyInput">
+            Body <span className="font-medium opacity-50">0/200</span>
+          </label>
+
+          <article className="rounded-3xl bg-blackLight p-3 px-4">
+            {/* ToolBar */}
+            <nav className="mb-2 flex h-7 items-center gap-3 text-xl text-[#ffffff77]">
+              <label className="group cursor-pointer">
+                <FiPaperclip className="duration-200 hover:scale-110 group-hover:text-white" />
+                <input type="file" multiple ref={filesEntry} className="hidden" onChange={newFileEntry} />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              {/* Divider */}
+              <span className="h-full w-[1.5px] bg-[#ffffff77]"></span>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              {/* Divider */}
+              <span className="h-full w-[1.5px] bg-[#ffffff77]"></span>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+              <label>
+                <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              </label>
+            </nav>
+
+            {/* Current files uploaded */}
+            <ul className="flex w-full flex-row flex-wrap gap-1">
+              {files.map((file, fileIndex) => {
+                return (
+                  <li key={fileIndex} className="flex flex-row rounded-full bg-black px-2 py-1">
+                    <p className="text-sm font-medium">{file.name}</p>
+                    <button onClick={() => deleteFile(file.name)}>
+                      <BiX className="ml-1 text-lg text-white" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <textarea
+              id="bodyInput"
+              cols="30"
+              rows="10"
+              placeholder="Type Here"
+              className="scrollbar-none h-full w-full resize-none bg-blackLight font-normal placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
+            />
+          </article>
+        </div>
+
+        <div className="flex w-full">
+          <div className="mr-auto flex space-x-2">
+            <button onClick={() => changeVisibility("")} className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">
+              Cancel
+            </button>
+          </div>
+          <div className="ml-auto flex space-x-2">
+            <button className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold text-white opacity-50">Save Draft</button>
+            <button onClick={() => post()} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
+              Post
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

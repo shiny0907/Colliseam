@@ -43,7 +43,7 @@ export default function LeftPnlProjects() {
         <ProjectItem isPinned={true} title={`Epic Legion`} />
         <ProjectItem title={`Neuralink`} />
         <ProjectItem title={`NorthStar`} />
-        <Link href={signedIn ? '/projects/create' : '/accounts/login'} className="flex items-center border-[#ffffff50] border-[1px] hover:bg-blackLight rounded-full duration-300 py-2">
+        <Link href={signedIn ? '/projects/create' : '/accounts/login'} className="flex items-center border-[#ffffff50] border-[1px] hover:bg-blackLight rounded-full duration-300 py-2.5">
           {/*  */}
           <div className="flex justify-center items-center flex-1">
             <h1 className="font-bold ">Create Project</h1>

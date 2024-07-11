@@ -5,12 +5,12 @@ import Feed from "@/app/(main)/profile/functionality/feed";
 
 export default function ProfileActivity({ userInfo }) {
   const [viewingPosts, setViewingPosts] = useState(true);
-  const [whichPosts, setWhichPosts] = useState("Created");
+  const [whichPosts, setWhichPosts] = useState("Posted");
   const [postIDs, setPostIDs] = useState(userInfo.postIDs);
 
   useEffect(() => {
     switch (whichPosts) {
-      case "Created":
+      case "Posted":
         setPostIDs(userInfo.postIDs);
         break;
       case "Upvoted":
@@ -28,15 +28,21 @@ export default function ProfileActivity({ userInfo }) {
     }
   }, [whichPosts, userInfo]);
 
-  const postTypes = ["Created", "Upvoted", "Downvoted", "Saved"];
+  const postTypes = ["Posted", "Upvoted", "Downvoted", "Saved"];
 
   return (
     <div className="flex w-2/3 flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
       <nav className="flex items-center justify-evenly border-b border-blackLight py-4">
-        <button className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-gray2"}`} onClick={() => setViewingPosts(true)}>
+        <button
+          className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-[#ffffff50]"}`}
+          onClick={() => setViewingPosts(true)}
+        >
           Feed
         </button>
-        <button className={`h-full w-1/2 text-2xl font-bold ${!viewingPosts ? "text-white" : "text-gray2"}`} onClick={() => setViewingPosts(false)}>
+        <button
+          className={`h-full w-1/2 text-2xl font-bold ${!viewingPosts ? "text-white" : "text-[#ffffff50]"}`}
+          onClick={() => setViewingPosts(false)}
+        >
           Projects
         </button>
       </nav>
@@ -46,7 +52,7 @@ export default function ProfileActivity({ userInfo }) {
             {postTypes.map((type) => (
               <button
                 key={type}
-                className={`h-full items-center py-2 font-semibold ${whichPosts === type ? "border-b text-primary" : "text-gray2"}`}
+                className={`h-full items-center py-2 font-semibold ${whichPosts === type ? "border-b text-primary" : "text-[#ffffff50]"}`}
                 onClick={() => setWhichPosts(type)}
               >
                 {type}

@@ -85,7 +85,7 @@ export default function Comment({ comment }) {
           userPoints={comment.authorPoints}
           userSkills={comment.authorSkills}
         >
-          <Image src={comment.authorAvatar} layout="fill" className="rounded-full" alt="" />
+          <Image src={comment.authorAvatar} layout="fill" className="rounded-full" alt="userAvatar" />
         </CustomTooltip>
       </div>
       <div className="h-flex flex-grow flex-col">

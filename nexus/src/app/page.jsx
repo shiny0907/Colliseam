@@ -24,7 +24,7 @@ import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 // Animations/Libraries
 import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
-import { motion } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 
 export default function Home() {
   const lenis = useLenis();
@@ -39,10 +39,9 @@ export default function Home() {
   const videoContainerRef = useRef(null);
 
   const fullscreenAndPlay = () => {
+    if (isFullScreen) return;
     setIsFullScreen(true);
-    videoContainerRef.current.style.height = "100%";
     videoContainerRef.current.classList.add("fullscreen");
-    videoContainerRef.current.style.borderRadius = "0";
     videoContainerRef.current.currentTime = 0;
 
     setTimeout(() => {
@@ -51,6 +50,15 @@ export default function Home() {
         onComplete: () => lenis.stop(),
       });
     }, 200);
+  };
+
+  const turnOffFullscreen = () => {
+    if (!isFullScreen) return;
+    setIsFullScreen(false);
+    videoContainerRef.current.classList.remove("fullscreen");
+    setTimeout(() => {
+      lenis.start();
+    }, 300);
   };
 
   const scrollToVideo = () => {
@@ -65,9 +73,20 @@ export default function Home() {
     });
   };
 
+  const heroContentRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({ target: videoContainerRef, offset: ["start 80%", "end end"] });
+  const width = useTransform(scrollYProgress, [0, 1], ["40%", "90%"]);
+  const translateY = useTransform(scrollYProgress, [0, 1], ["-0%", "-90%"]);
+
+  useMotionValueEvent(scrollYProgress, "change", () => {
+    heroContentRef.current.style.transform = `translateY(${translateY.current})`;
+    console.log(translateY.current);
+    console.log(heroContentRef.current);
+  });
+
   return (
     <SmoothScroll>
-      {/* Transition */}
       <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
         <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
       </div>
@@ -81,7 +100,7 @@ export default function Home() {
             <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}></div>
           ))}
 
-          <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
+          <div ref={heroContentRef} className="relative mt-24 flex w-[60%] flex-col items-center text-center">
             {/* Stars */}
             {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((customClass) => (
               <BsPlusLg key={customClass} className={`absolute scale-y-125 opacity-20 ${customClass}`} />
@@ -108,14 +127,14 @@ export default function Home() {
 
         <section id="video" className="min-h-screen">
           <motion.div
+            onClick={turnOffFullscreen}
             ref={videoContainerRef}
-            whileInView={{ width: "90%" }}
-            viewport={{ amount: 0.6 }}
-            className="relative mx-auto h-[80vh] w-[50%] overflow-hidden rounded-3xl bg-blackLight duration-500"
+            style={{ width: width }}
+            className="relative mx-auto h-[80vh] w-[50%] overflow-hidden rounded-3xl bg-blackLight"
           >
             <h1
-              onClick={() => fullscreenAndPlay()}
-              style={isFullScreen ? { opacity: 0, pointerEvents: "none" } : { opacity: 1, pointerEvents: "unset" }}
+              onClick={fullscreenAndPlay}
+              style={isFullScreen ? { opacity: 0, pointerEvents: "none" } : { opacity: 1, pointerEvents: "all" }}
               className="font-fira absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-6 text-7xl font-extrabold duration-500"
             >
               PLAY <FaPlay className="h-16 w-32 rounded-full bg-white py-5 text-black" /> REEL
@@ -123,10 +142,11 @@ export default function Home() {
 
             {/* Controls */}
             <div
-              className="absolute inset-0 duration-500"
-              style={!isFullScreen ? { opacity: 0, pointerEvents: "none" } : { opacity: 1, pointerEvents: "unset" }}
+              className="absolute inset-0 cursor-pointer duration-500"
+              style={isFullScreen ? { opacity: 1, pointerEvents: "all" } : { opacity: 0, pointerEvents: "none" }}
             >
-              <h1>CONTROLS HERE</h1>
+              <h1>For now Click On video to stop/close fullscreen</h1>
+              <h2>CONTROLS HERE</h2>
             </div>
 
             <video src="/exampleVid.mp4" className="h-full w-full object-cover" autoPlay muted loop preload="none">
@@ -171,7 +191,7 @@ export default function Home() {
           transition={{
             staggerChildren: 0.05,
           }}
-          className="ml-12 grid w-full max-w-screen-xl grid-flow-dense grid-cols-12 gap-4"
+          className="max-w ml-12 grid w-[92%] max-w-[1280px] grid-flow-dense grid-cols-12 gap-4"
         >
           <HeaderBlock />
           <SocialsBlock />
