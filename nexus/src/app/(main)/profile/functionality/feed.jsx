@@ -46,29 +46,24 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
           break;
       }
 
-      let { data: posts, error } = await supabase.from("posts").select("*").order(orderColumn, orderOptions).limit(10);
-      if (error) {
-        console.log("Error fetching posts: ", error.message);
-        return;
-      }
-
-      if (postIDs && postIDs.length > 0) {
-        posts = posts.filter((post) => postIDs.includes(post.id));
-      } else {
-        posts = [];
-      }
+      let { data: posts, error } = await supabase
+        .from("posts")
+        .select(
+          `
+        *,
+        profiles (full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
+      `,
+        )
+        .in("id", postIDs)
+        .order(orderColumn, orderOptions)
+        .limit(10);
 
       if (searchQuery) {
         posts = posts.filter((post) => post.title.toLowerCase().includes(searchQuery.toLowerCase()));
       }
 
       const postsPromises = posts.map(async (postData) => {
-        const { data: authorData, error: authorError } = await supabase
-          .from("profiles")
-          .select("full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme")
-          .eq("id", postData.author)
-          .single();
-        if (authorError) console.log("Error fetching author info: ", authorError.message);
+        const authorData = postData.profiles;
 
         return {
           headerData: {

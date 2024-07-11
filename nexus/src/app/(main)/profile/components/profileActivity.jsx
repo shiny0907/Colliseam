@@ -32,7 +32,7 @@ export default function ProfileActivity({ userInfo }) {
 
   return (
     <div className="flex w-2/3 flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
-      <nav className="flex h-16 items-center justify-evenly border-b border-blackLight">
+      <nav className="flex items-center justify-evenly border-b border-blackLight py-4">
         <button className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-gray2"}`} onClick={() => setViewingPosts(true)}>
           Feed
         </button>
@@ -42,18 +42,18 @@ export default function ProfileActivity({ userInfo }) {
       </nav>
       {viewingPosts ? (
         <>
-          <nav className="flex h-12 items-center gap-4 border-b border-blackLight px-4">
+          <nav className="flex items-center gap-4 border-b border-blackLight px-4">
             {postTypes.map((type) => (
               <button
                 key={type}
-                className={`h-full items-center font-semibold ${whichPosts === type ? "border-b text-primary" : "text-gray2"}`}
+                className={`h-full items-center py-2 font-semibold ${whichPosts === type ? "border-b text-primary" : "text-gray2"}`}
                 onClick={() => setWhichPosts(type)}
               >
                 {type}
               </button>
             ))}
           </nav>
-          <Feed postIDs={postIDs} key={whichPosts} />
+          {postIDs.length > 0 && <Feed postIDs={postIDs} />}
         </>
       ) : (
         <></>
