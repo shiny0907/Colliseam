@@ -67,13 +67,13 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 {isFollowing ? (
                   <>
                     <button
-                      className="mr-2 flex rounded-full bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
+                      className="mr-2 flex items-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
                       onClick={toggleFollow}
                     >
                       <Follow size="1.5em" className="mr-1" followed />
                       Followed
                     </button>
-                    <button className="mr-2 flex rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+                    <button className="textsm mr-2 flex rounded-full border border-[#ffffff50] py-2 font-bold text-white hover:bg-white hover:text-black">
                       <Message size="1.5em" />
                     </button>
                   </>
