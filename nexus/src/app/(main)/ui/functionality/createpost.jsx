@@ -60,14 +60,14 @@ export default function CreatePost() {
 
   return (
     <main className="fixed left-0 top-0 z-50 flex h-screen w-full items-center justify-center bg-[#000000a0]">
-      <div className="w-1/2 rounded-3xl bg-[#161616] p-8 text-white">
+      <div className="overflow-y-autoscroll no-scrollbar max-h-[97vh] w-1/2 overflow-x-hidden rounded-3xl bg-[#161616] p-6 text-white">
         <h1 className="flex justify-between text-lg font-bold xl:text-xl 2xl:text-2xl">
           Create Post <span className="text-sm opacity-75">Drafts</span>
         </h1>
-        <h2 className="my-4 w-fit rounded-full bg-primary px-4 py-2 font-bold text-sm">Type Of Post</h2>
+        <h2 className="my-4 w-fit rounded-full bg-primary px-4 py-2 text-sm font-bold">Type Of Post</h2>
 
         <div>
-          <label className="mb-1 text-xs xl:text-sm font-bold 2xl:text-base" htmlFor="tagInput">
+          <label className="mb-1 text-xs font-bold xl:text-sm 2xl:text-base" htmlFor="tagInput">
             Add Tags <span className="text-xs font-semibold opacity-75">Minimum 2, Maximum 10</span>
           </label>
           <input
@@ -79,7 +79,7 @@ export default function CreatePost() {
         </div>
 
         <div className="my-3">
-          <label className="mb-1 text-xs xl:text-sm font-bold 2xl:text-base" htmlFor="titleInput">
+          <label className="mb-1 text-xs font-bold xl:text-sm 2xl:text-base" htmlFor="titleInput">
             Title
           </label>
           <input
@@ -91,7 +91,7 @@ export default function CreatePost() {
         </div>
 
         <div className="my-3">
-          <label className="mb-1 flex justify-between text-xs xl:text-sm font-bold 2xl:text-base" htmlFor="bodyInput">
+          <label className="mb-1 flex justify-between text-xs font-bold xl:text-sm 2xl:text-base" htmlFor="bodyInput">
             Body <span className="font-medium opacity-50">0/200</span>
           </label>
 
@@ -170,9 +170,9 @@ export default function CreatePost() {
             <textarea
               id="bodyInput"
               cols="30"
-              rows="10"
+              rows="6"
               placeholder="Type Here"
-              className="scrollbar-none h-full w-full resize-none bg-blackLight font-normal placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-primary opacity-50"
+              className="scrollbar-none h-full w-full resize-none bg-blackLight text-white placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-primary"
             />
           </article>
         </div>
