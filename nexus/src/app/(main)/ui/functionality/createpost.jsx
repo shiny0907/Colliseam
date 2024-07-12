@@ -58,6 +58,8 @@ export default function CreatePost() {
     changeVisibility("");
   }
 
+  const [isFocused, setIsFocused] = useState(false);
+
   return (
     <main className="fixed left-0 top-0 z-50 flex h-screen w-full items-center justify-center bg-[#000000a0]">
       <div className="overflow-y-autoscroll no-scrollbar max-h-[97vh] w-1/2 overflow-x-hidden rounded-3xl bg-[#161616] p-6 text-white">
@@ -74,7 +76,7 @@ export default function CreatePost() {
             type="text"
             placeholder="Type Here"
             id="tagInput"
-            className="h-10 w-full rounded-full bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77]"
+            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff22] focus:outline-none"
           />
         </div>
 
@@ -86,7 +88,7 @@ export default function CreatePost() {
             type="text"
             placeholder="Type Here"
             id="titleInput"
-            className="h-10 w-full rounded-full bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77]"
+            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff22] focus:outline-none"
           />
         </div>
 
@@ -95,7 +97,7 @@ export default function CreatePost() {
             Body <span className="font-medium opacity-50">0/200</span>
           </label>
 
-          <article className="rounded-3xl bg-blackLight p-3 px-4">
+          <article style={isFocused ? { borderColor: "#ffffff22" } : {}} className="rounded-3xl border border-transparent bg-blackLight p-3 px-4">
             {/* ToolBar */}
             <nav className="mb-2 flex h-7 items-center gap-3 text-xl text-[#ffffff77]">
               <label className="group cursor-pointer">
@@ -172,7 +174,9 @@ export default function CreatePost() {
               cols="30"
               rows="6"
               placeholder="Type Here"
-              className="scrollbar-none h-full w-full resize-none bg-blackLight text-white placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-[#ffffff50]"
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              className="scrollbar-none h-full w-full resize-none border border-transparent bg-blackLight text-white placeholder-[#ffffff77] focus:outline-none"
             />
           </article>
         </div>
