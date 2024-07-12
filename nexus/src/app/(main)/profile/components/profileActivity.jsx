@@ -52,7 +52,7 @@ export default function ProfileActivity({ userInfo }) {
             {postTypes.map((type) => (
               <button
                 key={type}
-                className={`h-full items-center py-2 font-semibold ${whichPosts === type ? "border-b text-primary" : "text-[#ffffff50]"}`}
+                className={`h-full items-center py-3 font-semibold ${whichPosts === type ? "border-b-[3px] text-white" : "text-[#ffffff50]"}`}
                 onClick={() => setWhichPosts(type)}
               >
                 {type}

@@ -172,20 +172,20 @@ export default function CreatePost() {
               cols="30"
               rows="10"
               placeholder="Type Here"
-              className="scrollbar-none h-full w-full resize-none bg-blackLight font-normal placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
+              className="scrollbar-none h-full w-full resize-none bg-blackLight font-normal placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-primary opacity-50"
             />
           </article>
         </div>
 
         <div className="flex w-full">
           <div className="mr-auto flex space-x-2">
-            <button onClick={() => changeVisibility("")} className="rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white">
+            <button onClick={() => changeVisibility("")} className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold text-white">
               Cancel
             </button>
           </div>
           <div className="ml-auto flex space-x-2">
-            <button className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold text-white opacity-50">Save Draft</button>
-            <button onClick={() => post()} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
+            <button className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold text-white opacity-75">Save Draft</button>
+            <button onClick={() => post()} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold opacity-75">
               Post
             </button>
           </div>
