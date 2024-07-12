@@ -76,7 +76,7 @@ export default function CreatePost() {
             type="text"
             placeholder="Type Here"
             id="tagInput"
-            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff22] focus:outline-none"
+            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff50] focus:outline-none"
           />
         </div>
 
@@ -88,7 +88,7 @@ export default function CreatePost() {
             type="text"
             placeholder="Type Here"
             id="titleInput"
-            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff22] focus:outline-none"
+            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff50] focus:outline-none"
           />
         </div>
 
@@ -97,7 +97,7 @@ export default function CreatePost() {
             Body <span className="font-medium opacity-50">0/200</span>
           </label>
 
-          <article style={isFocused ? { borderColor: "#ffffff22" } : {}} className="rounded-3xl border border-transparent bg-blackLight p-3 px-4">
+          <article style={isFocused ? { borderColor: "#ffffff50" } : {}} className="rounded-3xl border border-transparent bg-blackLight p-3 px-4">
             {/* ToolBar */}
             <nav className="mb-2 flex h-7 items-center gap-3 text-xl text-[#ffffff77]">
               <label className="group cursor-pointer">
