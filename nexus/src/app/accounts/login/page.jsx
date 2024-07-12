@@ -197,7 +197,7 @@ export default function LoginPage() {
 
           <div className="relative my-6 flex w-full justify-center">
             <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-[#333]"></div>
-            <h1 className="font-fira z-10 bg-black px-5 text-2xl font-semibold leading-none text-[#ffffff22]">OR</h1>
+            <h1 className="font-fira z-10 bg-black px-5 text-base font-semibold leading-none text-[#ffffff50]">OR</h1>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">
