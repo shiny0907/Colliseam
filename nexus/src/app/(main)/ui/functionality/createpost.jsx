@@ -172,7 +172,7 @@ export default function CreatePost() {
               cols="30"
               rows="6"
               placeholder="Type Here"
-              className="scrollbar-none h-full w-full resize-none bg-blackLight text-white placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-primary"
+              className="scrollbar-none h-full w-full resize-none bg-blackLight text-white placeholder-[#ffffff77] focus:border-none focus:outline-none focus:ring-[#ffffff50]"
             />
           </article>
         </div>
