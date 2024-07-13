@@ -48,14 +48,14 @@ export default function BioCard({
           <p className="text-sm font-semibold">Reached</p>
           <p className="text-sm font-semibold">{reached}</p>
         </div>
-        <div className="flex justify-between">
+        {/* <div className="flex justify-between">
           <p className="text-sm font-semibold">Answers</p>
           <p className="text-sm font-semibold">{answers}</p>
         </div>
         <div className="flex justify-between">
           <p className="text-sm font-semibold">Questions</p>
           <p className="text-sm font-semibold">{questions}</p>
-        </div>
+        </div> */}
       </div>
       <div>
         <p className="font-semibold">Skills</p>

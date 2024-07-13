@@ -44,7 +44,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           Edit Your Profile
         </button>
       </div>
-      <div className="flex flex-col gap-2 px-8 py-6 font-medium">
+      <div className="flex flex-col gap-1.5 px-8 py-6 font-bold">
         <div className="flex cursor-pointer items-center rounded-full px-3 py-2 text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path

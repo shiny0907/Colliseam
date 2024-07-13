@@ -236,7 +236,7 @@ export default function SignUpPage() {
 
           <div className="relative my-6 flex w-full justify-center">
             <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-blackLight"></div>
-            <h2 className="font-fira z-10 bg-black px-5 font-semibold leading-none text-[#ffffffaa]">OR</h2>
+            <h2 className="font-fira z-10 bg-black px-5 font-semibold text-base leading-none text-[#ffffff50]">OR</h2>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">
