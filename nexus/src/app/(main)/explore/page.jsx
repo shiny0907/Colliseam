@@ -1,6 +1,7 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
+import SearchBar from "./components/searchBar";
 import Feed from "../home/functionality/feed";
 
 export default function ProjectExplore() {
@@ -18,11 +19,15 @@ export default function ProjectExplore() {
     else setTags(data);
   }
 
+  function handleSearch(value) {
+    console.log(value);
+  }
+
   return (
-    <div className="flex flex-grow justify-center text-white">
-      <section className="flex w-[750px] flex-col border-x border-blackLight">
+    <div className="flex flex-grow justify-center overflow-x-hidden text-white">
+      <section className="flex w-[750px] flex-shrink-0 flex-col border-x border-blackLight">
         <div className="border-b border-blackLight p-6">
-          <input className="w-full rounded-full bg-blackLighter px-4 py-2" type="text" placeholder="Search" />
+          <SearchBar onSearch={handleSearch} />
         </div>
         <div className="border-b border-blackLight p-6">
           <h1 className="mb-4 text-2xl font-bold">Popular Tags</h1>
@@ -43,7 +48,9 @@ export default function ProjectExplore() {
           <Feed />
         </div>
       </section>
-      <section className="flex w-[300px] flex-col border-x border-blackLight">projects</section>
+      <section className="hidden max-w-[300px] flex-shrink flex-col border-x border-blackLight md:flex">
+        projects projects projectsprojects projects projects{" "}
+      </section>
     </div>
   );
 }
