@@ -9,6 +9,7 @@ export default function CreatePost() {
   const { changeVisibility } = useVisibility();
   const filesEntry = useRef(null);
   const [files, changeFiles] = useState([]);
+  const [chosenTags, changeTags] = useState([]);
 
   const supabase = createClient();
 
@@ -33,10 +34,16 @@ export default function CreatePost() {
     const postFiles = files;
     const imageNames = postFiles.map((file) => file.name);
 
+    if (chosenTags.length < 2 || chosenTags.length > 10) {
+      console.error("Error: Tags must be between 2 and 10");
+      return;
+    }
+
     const { data: newPostID, error: createPostError } = await supabase.rpc("write_new_post", {
       title: postTitle,
       content: postContent,
       images: imageNames,
+      tags: chosenTags,
     });
 
     if (createPostError) {
@@ -72,12 +79,43 @@ export default function CreatePost() {
           <label className="mb-1 text-xs font-bold xl:text-sm 2xl:text-base" htmlFor="tagInput">
             Add Tags <span className="text-xs font-semibold opacity-75">Minimum 2, Maximum 10</span>
           </label>
-          <input
-            type="text"
-            placeholder="Type Here"
-            id="tagInput"
-            className="h-10 w-full rounded-full border border-transparent bg-blackLight p-2 pl-4 font-normal text-white placeholder-[#ffffff77] focus:border-[#ffffff50] focus:outline-none"
-          />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const newTag = document.getElementById("tagInput").value;
+              if (newTag.trim() === "") return;
+              if (chosenTags.length >= 10) return;
+              changeTags([...chosenTags, newTag]);
+              document.getElementById("tagInput").value = "";
+            }}
+            className="flex h-10 w-full items-center overflow-hidden rounded-full border border-transparent bg-blackLight p-2 pl-4 focus-within:border-[#ffffff50] focus-within:outline-none"
+          >
+            <input
+              type="text"
+              placeholder="Type Here"
+              id="tagInput"
+              className="flex-grow bg-blackLight font-normal text-white placeholder-[#ffffff77] outline-none"
+            />
+            <button type="submit" className="h-full rounded-full bg-blackLighter px-4 text-sm font-semibold text-white">
+              Add
+            </button>
+          </form>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {chosenTags.length === 0 ? (
+              <p className="text-xs font-semibold opacity-75">No tags added yet</p>
+            ) : (
+              chosenTags.map((tag, tagIndex) => {
+                return (
+                  <li key={tagIndex} className="flex flex-row rounded-full bg-black px-2 py-1">
+                    <p className="text-sm font-medium">{tag}</p>
+                    <button onClick={() => changeTags(chosenTags.filter((chosenTag) => chosenTag !== tag))}>
+                      <BiX className="ml-1 text-lg text-white" />
+                    </button>
+                  </li>
+                );
+              })
+            )}
+          </ul>
         </div>
 
         <div className="my-3">
