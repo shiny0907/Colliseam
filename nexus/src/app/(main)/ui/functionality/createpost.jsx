@@ -28,8 +28,8 @@ export default function CreatePost() {
   }, []);
 
   async function post() {
-    const postContent = document.querySelector("textarea").value;
-    const postTitle = document.querySelector("input").value;
+    const postContent = document.getElementById("bodyInput").value;
+    const postTitle = document.getElementById("titleInput").value;
     const postFiles = files;
     const imageNames = postFiles.map((file) => file.name);
 
