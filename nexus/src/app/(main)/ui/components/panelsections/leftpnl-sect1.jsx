@@ -2,16 +2,17 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 import { usePathname } from "next/navigation";
+import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import Home from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
 import Task from "../../../../../../public/icons/home-workIcon.svg";
 import Inbox from "../../../../../../public/icons/home-inbox.svg";
 import Notifications from "../../../../../../public/icons/home-bell.svg";
+import CreatePost from "../../functionality/createpost";
 
 export default function LeftPnlSect1() {
-  const { changeVisibility } = useVisibility();
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const pathname = usePathname();
 
   return (
@@ -33,9 +34,12 @@ export default function LeftPnlSect1() {
         </Link>
       ))}
 
-      <button className="mb-5 mt-2 rounded-full bg-primary py-2.5 text-base font-bold hover:bg-[#1736A6]" onClick={() => changeVisibility("post")}>
+      <button className="mb-5 mt-2 rounded-full bg-primary py-2.5 text-base font-bold hover:bg-[#1736A6]" onClick={onOpen}>
         Create Post
       </button>
+      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
+        <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
+      </Modal>
     </div>
   );
 }

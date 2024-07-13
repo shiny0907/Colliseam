@@ -23,9 +23,6 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
   const { visibleModal } = useVisibility();
   return (
     <>
-      {visibleModal === "post" && <CreatePost />}
-      {visibleModal === "community" && <CreateCommunity />}
-
       <div className="sticky top-0 flex h-screen w-64 flex-shrink-0 flex-col border-r border-r-blackLight bg-black text-white">
         <div className={`flex flex-shrink flex-grow flex-col overflow-y-scroll pl-5 pr-3 pt-5 ${styles.scroll}`}>
           <div className="w-full px-2 pb-3">
