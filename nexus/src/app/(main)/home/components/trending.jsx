@@ -17,12 +17,12 @@ export default async function Trending() {
 
   return (
     <>
-      <nav className="flex items-center justify-between pt-5">
+      <nav className="flex items-center justify-between pl-5 pr-3 pt-5">
         <h1 className={`text-xl font-bold`}>Trending Posts</h1>
         <button className="text-sm opacity-50">View More</button>
       </nav>
 
-      <div className={`flex flex-col gap-4`}>
+      <div className={`flex flex-col`}>
         {topPostsData.map((postData) => {
           const authorData = postData.profiles;
           const thumbnail =
@@ -38,6 +38,7 @@ export default async function Trending() {
               upvotes={postData.num_upvotes}
               comments={postData.num_comments}
               date={postData.created_at}
+              link={`/post/${postData.id}`}
             />
           );
         })}

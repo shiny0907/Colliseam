@@ -1,15 +1,15 @@
 import Trending from "./trending";
-import Jobs from "./jobs";
+import Projects from "./projects";
 import Search from "./search";
 import styles from "@/app/ui/styles.module.css";
 
 export default function RightPanel() {
   return (
-    <aside className={`border-r border-r-blackLight text-white sticky top-0 h-screen flex flex-col pt-5 gap-5`}>
+    <aside className={`sticky top-0 flex h-screen flex-col gap-5 border-r border-r-blackLight pt-5 text-white`}>
       <Search />
-      <div className={`w-full flex flex-grow flex-col gap-5 overflow-y-scroll ${styles.scroll} pl-5 pr-3 pb-5 border-t border-t-blackLight`}>
+      <div className={`flex w-full flex-grow flex-col gap-5 overflow-y-scroll ${styles.scroll} border-t border-t-blackLight pb-5`}>
         <Trending />
-        <Jobs />
+        <Projects />
       </div>
     </aside>
   );

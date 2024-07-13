@@ -46,18 +46,16 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
           break;
       }
 
-      let { data: posts, error } = await supabase
-        .from("posts")
-        .select(
-          `
+      let query = supabase.from("posts").select(`
         *,
         profiles (full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
-      `,
-        )
-        .in("id", postIDs)
-        .order(orderColumn, orderOptions)
-        .limit(10);
+      `);
 
+      if (postIDs) {
+        query = query.in("id", postIDs);
+      }
+
+      let { data: posts, error } = await query.order(orderColumn, orderOptions).limit(10);
       if (searchQuery) {
         posts = posts.filter((post) => post.title.toLowerCase().includes(searchQuery.toLowerCase()));
       }
