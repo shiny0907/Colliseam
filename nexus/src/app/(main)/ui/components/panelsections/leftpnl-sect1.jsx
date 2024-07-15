@@ -34,7 +34,7 @@ export default function LeftPnlSect1() {
         </Link>
       ))}
 
-      <button className="mb-5 mt-2 rounded-full bg-primary py-2.5 text-base font-bold hover:bg-[#1736A6]" onClick={onOpen}>
+      <button className="mb-5 mt-2 rounded-full bg-primary py-2.5 text-base font-bold hover:bg-[#2D4FFF]" onClick={onOpen}>
         Create Post
       </button>
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
