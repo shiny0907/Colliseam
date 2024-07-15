@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { Upvote, Downvote, Stats, Bookmark } from "@/app/(main)/ui/components/postIcons";
+import { Upvote, Downvote, Stats, Bookmark, Reply } from "@/app/(main)/ui/components/postIcons";
 import TimeAgo from "react-timeago";
+import ReplyField from "./reply";
 
 import CustomTooltip from "@/app/(main)/ui/components/CustomTooltip";
 
-export default function Comment({ comment }) {
+export default function Comment({ comment, userAvatar }) {
   const supabase = createClient();
   const [replying, setReplying] = useState(false);
   const [voteState, setVoteState] = useState(comment.userVote);
@@ -113,29 +114,29 @@ export default function Comment({ comment }) {
         </div>
         <p className="text-sm font-normal">{comment.content}</p>
         <div className="flex items-center gap-1 py-1 opacity-75">
-          <button className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("up")}>
+          <button className="flex h-7 w-7 items-center justify-center rounded-full" onClick={() => registerVote("up")}>
             <Upvote upvoteState={voteState === "up"} />
           </button>
           <data value={comment.voteStat}>{voteStat}</data>
-          <button className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-blackLight" onClick={() => registerVote("down")}>
+          <button className="flex h-7 w-7 items-center justify-center rounded-full" onClick={() => registerVote("down")}>
             <Downvote downvoteState={voteState === "down"} />
           </button>
-          <div className="flex h-7 items-center justify-center rounded-full px-3 hover:bg-blackLight">
+          <div className="flex h-7 items-center justify-center rounded-full px-3">
             <Stats />
             <span className="ml-1">{comment.childrenIDs.length}</span>
           </div>
-          {/* <button onClick={() => setReplying(!replying)} className="ml-2 text-gray2">
-            Reply
-          </button> */}
-          <button className="ml-auto flex h-7 w-7 items-center justify-center rounded-full hover:bg-blackLight" onClick={registerBookmark}>
+          {!replying && (
+            <button onClick={() => setReplying(!replying)} className="ml-2 flex h-7 items-center justify-center rounded-full">
+              <Reply />
+              <span className="ml-1">Reply</span>
+            </button>
+          )}
+          <button className="ml-auto flex h-7 w-7 items-center justify-center rounded-full" onClick={registerBookmark}>
             <Bookmark bookmarkState={bookmarkState} />
           </button>
         </div>
         {replying && (
-          <div className="flex gap-2">
-            <input type="text" placeholder="Write a reply..." className="rounded-full border bg-black px-2 py-1 text-sm" />
-            <button className="rounded-full bg-blackLight px-2 py-1 text-white">Submit</button>
-          </div>
+          <ReplyField postID={comment.postID} avatarUrl={userAvatar} parentID={comment.id} className="mt-2" onCancel={() => setReplying(false)} />
         )}
       </div>
     </div>

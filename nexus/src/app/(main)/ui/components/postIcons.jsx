@@ -147,3 +147,17 @@ export function Bookmark({ bookmarkState, size = "20px", color = "#fff" }) {
     </>
   );
 }
+
+export function Reply({ size = "20", color = "#fff" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+      <path
+        d="M10.3999 4.9001L4.2002 11.0998M4.2002 11.0998L10.3999 17.2995M4.2002 11.0998L19.8002 11.0998C22.0093 11.0998 23.8002 12.8906 23.8002 15.0998L23.8002 23.1001"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
