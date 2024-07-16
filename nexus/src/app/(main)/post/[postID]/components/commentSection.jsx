@@ -31,29 +31,36 @@ export default async function CommentSection({ postID }) {
 
   if (commentData) {
     for (let comment of commentData) {
-      const authorData = comment.profiles;
-
-      comments.push({
-        id: comment.id,
-        content: comment.content,
-        authorName: authorData.username,
-        authorFullName: authorData.full_name,
-        authorAvatar: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
-        authorTitle: authorData.aboutme.title,
-        authorSubtitle: authorData.aboutme.subtitle,
-        authorBio: authorData.aboutme.bio,
-        authorSkills: authorData.skills,
-        authorPoints: authorData.points,
-        userFollowing: authorData.users_following.length,
-        userFollowers: authorData.followed_by.length,
-        voteStat: comment.num_upvotes - comment.num_downvotes,
-        bookmarkState: profileData.comments_saved.includes(comment.id),
-        userVote: profileData.comments_upvoted.includes(comment.id) ? "up" : profileData.comments_downvoted.includes(comment.id) ? "down" : null,
-        childrenIDs: comment.children,
-        depth: comment.node_depth,
-        createdAt: comment.created_at,
-      });
+      if (comment.parent_id === null) {
+        comments.push(getCommentData(comment));
+      }
     }
+  }
+
+  function getCommentData(commentRow) {
+    const authorData = commentRow.profiles;
+
+    return {
+      id: commentRow.id,
+      postID: commentRow.post_id,
+      content: commentRow.content,
+      authorName: authorData.username,
+      authorFullName: authorData.full_name,
+      authorAvatar: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
+      authorTitle: authorData.aboutme.title,
+      authorSubtitle: authorData.aboutme.subtitle,
+      authorBio: authorData.aboutme.bio,
+      authorSkills: authorData.skills,
+      authorPoints: authorData.points,
+      userFollowing: authorData.users_following.length,
+      userFollowers: authorData.followed_by.length,
+      voteStat: commentRow.num_upvotes - commentRow.num_downvotes,
+      bookmarkState: profileData.comments_saved.includes(commentRow.id),
+      userVote: profileData.comments_upvoted.includes(commentRow.id) ? "up" : profileData.comments_downvoted.includes(commentRow.id) ? "down" : null,
+      children: commentData.filter((comment) => commentRow.children.includes(comment.id)).map((comment) => getCommentData(comment)),
+      depth: commentRow.node_depth,
+      createdAt: commentRow.created_at,
+    };
   }
 
   return (

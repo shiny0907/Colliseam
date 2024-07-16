@@ -72,7 +72,7 @@ export default function Comment({ comment, userAvatar }) {
 
   return (
     <div className="flex w-full gap-2.5 py-3">
-      <div className="relative h-10 w-10">
+      <div className="relative h-10 w-10 flex-shrink-0">
         <CustomTooltip
           profilePicture={comment.authorAvatar}
           displayName={comment.authorFullName}
@@ -112,7 +112,7 @@ export default function Comment({ comment, userAvatar }) {
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>
         </div>
-        <p className="text-sm font-normal">{comment.content}</p>
+        <p className="break-words break-all text-sm font-normal">{comment.content}</p>
         <div className="flex items-center gap-1 py-1 opacity-75">
           <button className="flex h-7 w-7 items-center justify-center rounded-full" onClick={() => registerVote("up")}>
             <Upvote upvoteState={voteState === "up"} />
@@ -123,12 +123,12 @@ export default function Comment({ comment, userAvatar }) {
           </button>
           <div className="flex h-7 items-center justify-center rounded-full px-3">
             <Stats />
-            <span className="ml-1">{comment.childrenIDs.length}</span>
+            <span className="ml-1">{comment.children.length}</span>
           </div>
           {!replying && (
             <button onClick={() => setReplying(!replying)} className="ml-2 flex h-7 items-center justify-center rounded-full">
               <Reply />
-              <span className="ml-1">Reply</span>
+              <span className="ml-1 text-sm">Reply</span>
             </button>
           )}
           <button className="ml-auto flex h-7 w-7 items-center justify-center rounded-full" onClick={registerBookmark}>
@@ -138,6 +138,9 @@ export default function Comment({ comment, userAvatar }) {
         {replying && (
           <ReplyField postID={comment.postID} avatarUrl={userAvatar} parentID={comment.id} className="mt-2" onCancel={() => setReplying(false)} />
         )}
+        {comment.children.map((child) => (
+          <Comment key={child.id} comment={child} userAvatar={userAvatar} />
+        ))}
       </div>
     </div>
   );
