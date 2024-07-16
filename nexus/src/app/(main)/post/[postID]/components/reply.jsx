@@ -38,7 +38,7 @@ export default function ReplyField({ postID, avatarUrl, parentID = null, classNa
         <Textarea
           name="content"
           placeholder="Write a reply..."
-          className="w-full flex-grow self-center rounded-3xl bg-blackLight"
+          className="w-full flex-grow self-center rounded-3xl bg-blackLight border border-transparent focus-within:border-[#ffffff50] focus-within:outline-none"
           minRows={1}
           classNames={{
             input: "no-scrollbar",
