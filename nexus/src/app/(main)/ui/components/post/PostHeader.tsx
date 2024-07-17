@@ -5,8 +5,11 @@ import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
 import CustomTooltip from "../CustomTooltip";
+import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
+import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 
 export default function PostHeader({
+  isSelf,
   username,
   displayName,
   userTitle,
@@ -81,9 +84,53 @@ export default function PostHeader({
         </div>
       </div>
 
-      <button className="flex h-9 w-9 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
-        <BiDotsHorizontalRounded className="h-[20px] w-[20px] opacity-70" />
-      </button>
+      <Dropdown>
+        <DropdownTrigger>
+          <button className="flex h-9 w-9 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
+            <BiDotsHorizontalRounded className="h-[20px] w-[20px] opacity-70" />
+          </button>
+        </DropdownTrigger>
+        <DropdownMenu
+          itemClasses={{
+            base: "rounded-xl hover:bg-blackLight text-white",
+            title: "text-sm font-semibold flex gap-1.5 items-center",
+          }}
+          classNames={{
+            list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
+          }}
+        >
+          <DropdownItem>
+            <Share />
+            Share
+          </DropdownItem>
+          {isSelf ? (
+            <DropdownItem>
+              <Edit />
+              Edit
+            </DropdownItem>
+          ) : (
+            <DropdownItem>
+              <Unhappy />
+              See Less of This
+            </DropdownItem>
+          )}
+          <DropdownItem>
+            <Copy />
+            Copy Link
+          </DropdownItem>
+          {isSelf ? (
+            <DropdownItem className="text-red-700">
+              <Delete />
+              Delete
+            </DropdownItem>
+          ) : (
+            <DropdownItem className="text-red-700">
+              <Report />
+              Report
+            </DropdownItem>
+          )}
+        </DropdownMenu>
+      </Dropdown>
     </header>
   );
 }

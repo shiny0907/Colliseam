@@ -121,10 +121,6 @@ export default function Comment({ comment, userAvatar }) {
           <button className="flex h-7 w-7 items-center justify-center rounded-full" onClick={() => registerVote("down")}>
             <Downvote downvoteState={voteState === "down"} />
           </button>
-          <div className="flex h-7 items-center justify-center rounded-full px-3">
-            <Stats />
-            <span className="ml-1">{comment.children.length}</span>
-          </div>
           {!replying && (
             <button onClick={() => setReplying(!replying)} className="ml-2 flex h-7 items-center justify-center rounded-full">
               <Reply />

@@ -1,6 +1,7 @@
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 
 export interface headerData {
+  isSelf: boolean;
   username: string;
   displayName: string;
   userTitle: string;
