@@ -1,43 +1,73 @@
-import { createClient } from "@/utils/supabase/server";
+"use client";
+import { useState, useEffect, useMemo } from "react";
+import { createClient } from "@/utils/supabase/client";
+import { Dropdown, DropdownTrigger, DropdownItem, DropdownMenu } from "@nextui-org/react";
+import { SortBy } from "@/app/(main)/ui/components/miscIcons";
 import Comment from "./comment";
 
-export default async function CommentSection({ postID }) {
-  const supabase = createClient();
+export default function CommentSection({ postID, profileData }) {
+  const [comments, setComments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedKeys, setSelectedKeys] = useState(new Set(["Top"]));
+  const sortBy = useMemo(() => Array.from(selectedKeys)[0], [selectedKeys]);
 
-  let comments = [];
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      const supabase = createClient();
+      try {
+        let orderColumn = "created_at";
+        let ascending = false;
 
-  const { data: userData } = await supabase.auth.getUser();
+        switch (sortBy) {
+          case "Newest":
+            orderColumn = "created_at";
+            ascending = false;
+            break;
+          case "Oldest":
+            orderColumn = "created_at";
+            ascending = true;
+            break;
+          case "Top":
+            orderColumn = "num_upvotes";
+            ascending = false;
+            break;
+        }
 
-  const { data: commentData, error } = await supabase
-    .from("comments")
-    .select(
-      `
-  *,
-  profiles (username, full_name, avatar_url, skills, users_following, followed_by, points, aboutme)
-`,
-    )
-    .eq("post_id", postID);
-  if (error) {
-    console.log("Error fetching comments: ", error.message);
-    return;
-  }
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        if (userError) throw userError;
 
-  const userID = userData.user.id;
-  const { data: profileData, error: userError } = await supabase
-    .from("profiles")
-    .select("comments_upvoted, comments_downvoted, comments_saved, avatar_url")
-    .eq("id", userID)
-    .single();
+        const { data: commentData, error: commentError } = await supabase
+          .from("comments")
+          .select(
+            `
+            *,
+            profiles (username, full_name, avatar_url, skills, users_following, followed_by, points, aboutme)
+          `,
+          )
+          .eq("post_id", postID)
+          .order(orderColumn, { ascending });
 
-  if (commentData) {
-    for (let comment of commentData) {
-      if (comment.parent_id === null) {
-        comments.push(getCommentData(comment));
+        if (commentError) throw commentError;
+
+        const commentsWithDetails = commentData
+          .filter((comment) => comment.parent_id === null)
+          .map((comment) => getCommentData(comment, commentData));
+        setComments(commentsWithDetails);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
       }
-    }
-  }
+    };
 
-  function getCommentData(commentRow) {
+    fetchData();
+  }, [postID, sortBy]);
+
+  if (error) return <div>Error loading comments: {error}</div>;
+
+  function getCommentData(commentRow, commentData) {
     const authorData = commentRow.profiles;
 
     return {
@@ -57,7 +87,7 @@ export default async function CommentSection({ postID }) {
       voteStat: commentRow.num_upvotes - commentRow.num_downvotes,
       bookmarkState: profileData.comments_saved.includes(commentRow.id),
       userVote: profileData.comments_upvoted.includes(commentRow.id) ? "up" : profileData.comments_downvoted.includes(commentRow.id) ? "down" : null,
-      children: commentData.filter((comment) => commentRow.children.includes(comment.id)).map((comment) => getCommentData(comment)),
+      children: commentData.filter((comment) => commentRow.children.includes(comment.id)).map((comment) => getCommentData(comment, commentData)),
       depth: commentRow.node_depth,
       createdAt: commentRow.created_at,
     };
@@ -65,9 +95,38 @@ export default async function CommentSection({ postID }) {
 
   return (
     <div className="flex flex-col px-5 py-4">
-      {comments.map((comment) => (
-        <Comment key={comment.id} comment={comment} userAvatar={profileData.avatar_url} />
-      ))}
+      <div className="flex w-full justify-between py-2">
+        <h2 className="text-xl font-bold">{comments.length} Comments</h2>
+        <Dropdown>
+          <DropdownTrigger>
+            <button className="flex items-center gap-1.5 font-semibold">
+              <SortBy />
+              <span>{sortBy}</span>
+            </button>
+          </DropdownTrigger>
+          <DropdownMenu
+            aria-label="Sort Comments"
+            classNames={{
+              list: "bg-black border border-blackLight rounded-2xl overflow-hidden p-2",
+            }}
+            itemClasses={{
+              base: "text-white hover:bg-blackLight py-1 px-3 rounded-xl",
+            }}
+            selectionMode="single"
+            selectedKeys={selectedKeys}
+            onSelectionChange={setSelectedKeys}
+          >
+            <DropdownItem key="Top">Top</DropdownItem>
+            <DropdownItem key="Newest">Newest</DropdownItem>
+            <DropdownItem key="Oldest">Oldest</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </div>
+      <div className="flex flex-col">
+        {comments.map((comment) => (
+          <Comment key={comment.id} comment={comment} userAvatar={profileData.avatar_url} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -11,3 +11,17 @@ export function SearchIcon({ size = "35" }) {
     </svg>
   );
 }
+
+export function SortBy() {
+  return (
+    <svg width="26" height="16" viewBox="0 0 26 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+      <path
+        d="M14.6814 1.73187H24.6663M14.6814 7.34911H21.8135M14.6814 12.9664H18.9607M5.77292 1V15M5.77292 15L1.33301 10.7203M5.77292 15L10.3824 10.7203"
+        stroke="white"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

@@ -76,7 +76,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
             userPoints: authorData.points,
             href: `/profile/${authorData.username}`,
             tags: postData.flairs,
-            time: new Date(postData.created_at).toLocaleDateString(),
+            time: postData.created_at,
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
           },
           bodyData: {
