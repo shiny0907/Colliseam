@@ -64,6 +64,13 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
             className='rounded-t-3xl' 
           />
         )}
+        {!thumbnail_url && (
+          <div className='w-full h-40 bg-blackLight rounded-t-3xl shimmer'>
+            <p className='text-white text-center p-5'>No Thumbnail</p>
+          </div>
+        )
+
+        }
       </div>
 
       <div className='p-5 flex flex-col max-w-full flex-grow'>

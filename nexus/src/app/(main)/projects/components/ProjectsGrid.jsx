@@ -53,7 +53,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
 
   const filteredProjectsByTag = availableTags.reduce((acc, tag) => {
     const filteredProjects = projects.filter((project) => project.tags.includes(tag));
-    if (filteredProjects.length > 0) {
+    if (filteredProjects.length >= 3) {
       acc[tag] = filteredProjects;
     }
     return acc;
@@ -78,7 +78,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
           </div>
 
           <div 
-            className={`flex space-x-2 overflow-x-auto ${styles.scroll}`} 
+            className={`flex space-x-2 overflow-x-hidden ${styles.projectsGrid}`} 
             ref={(el) => (scrollRefs.current[tag] = el)}
             onMouseDown={(e) => handleMouseDown(e, tag)}
             onMouseLeave={handleMouseLeave}

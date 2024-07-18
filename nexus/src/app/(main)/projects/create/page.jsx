@@ -180,7 +180,7 @@ export default function CreateProject() {
             }
                 // createFolder(projectName)
                 
-                let filePath = projectName + `${projectName}/thumbnail.png`
+                let filePath = `${projectName}/thumbnail.png`
 
                 const { data, error } = await supabase.storage.from('project_thumbnails').upload(filePath, files)
                 
