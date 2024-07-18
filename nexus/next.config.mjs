@@ -32,6 +32,10 @@ const nextConfig = {
         hostname: "*",
         pathname: "/**/*.jpg",
       },
+      {
+        protocol: "https",
+        hostname: "encrypted-tbn0.gstatic.com",
+      }
     ],
     // loader: "custom",
     // loaderFile: "./supabase-image-loader.js",

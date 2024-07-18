@@ -1,25 +1,26 @@
 'use client'
 
+import { createClient } from '@/utils/supabase/client'
+
+import Image from 'next/image'
 import { useState, useEffect, useRef } from "react";
-import { redirect } from "next/navigation";
 import { useRouter } from 'next/navigation'
 
 import { HiPlusSmall } from "react-icons/hi2";
 import { FaXmark } from "react-icons/fa6";
 import { RadioGroup, Radio } from "@nextui-org/react";
-import {Spinner} from "@nextui-org/react";
-
 
 import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";
+import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
 export default function CreateProject() {
-    const router = useRouter()
-
+    const router = useRouter();
+    const supabase = createClient();
 
     const filesEntry = useRef(null);
-    const [files, setFiles] = useState([]);
-    const [chosenTags, setChosenTags] = useState(['HTML', 'CSS', 'JavaScript']);
+    const [files, setFiles] = useState(null);
+    const [chosenTags, setChosenTags] = useState(['Github']);
     const [availableTags, setAvailableTags] = useState([]);
     const [maxTagError, setMaxTagError] = useState('');
     const [budgetOrNone, setBudgetOrNone] = useState("none");
@@ -31,24 +32,37 @@ export default function CreateProject() {
 
     const [creatingProject, setCreatingProject] = useState(false);
 
-    let errors = {
+    // const [projectsInfo, setProjectsInfo] = useState('')
+
+    const [error, setError] = useState({
         projectName: '',
         about: '',
         lookingFor: '',
         budget: '',
-        clear: false
-    }
+        coverPage: '',
+        tags: ''
+    });
+
+    let validationErrors = {
+        projectName: '',
+        about: '',
+        lookingFor: '',
+        budget: '',
+        coverPage: '',
+        tags: ''
+    };
 
     useEffect(() => {
         setAvailableTags(availableTagsJson.tags);
         return () => {
-            setFiles([]);
+            setFiles(null);
         };
     }, []);
 
     function newFileEntry() {
-        const newFilesList = [...files, ...filesEntry.current.files];
-        setFiles(newFilesList);
+        const selectedFile = filesEntry.current.files[0];
+        setFiles(selectedFile);
+        console.log(files);
     }
 
     function toggleTag(tag) {
@@ -68,52 +82,116 @@ export default function CreateProject() {
     };
 
     const createProject = async () => {
-        setCreatingProject(true)
-        const { data: { user }, error: userError } = await supabase.auth.user();
-
         const formData = new FormData();
-        formData.append('thumbnail', files[0]);
+        formData.append('thumbnail', files);
         formData.append('project_name', projectName);
         formData.append('about', about);
         formData.append('looking_for', lookingFor);
         formData.append('tags', JSON.stringify(chosenTags));
         formData.append('budget', budgetOrNone === 'budget' ? budget : '');
 
-        formData.forEach( (e) => {
-            console.log(e)
+        const { data: projectsData, error } = await supabase
+            .from('projects')
+            .select('*')
+        
+        projectsData.map((project) => {
+            if(project.name === projectName){
+                validationErrors.projectName = 'Another project has this name. Please choose another name.'
+            }
         })
+        
 
-        if(errors.projectName === '' && errors.about === '' && errors.budget === '' && errors.lookingFor === '') {
-            
-            try{
-                const { data: createProjectData, error: createProjectError } = await supabase
+        if (chosenTags.length < 3) {
+            validationErrors.tags = 'Please select at least 3 tags';
+        }
+
+        if (projectName === '') {
+            validationErrors.projectName = 'Please fill in this field';
+        } else if(projectName === projectsData.name){
+            validationErrors.projectName = 'Another project has this name. Please choose another name.'
+        }
+
+        if (about === '') {
+            validationErrors.about = 'Please fill in this field';
+        } else if (about.length < 100) {
+            validationErrors.about = 'Please enter at least 100 characters';
+        }
+
+        if (lookingFor === '') {
+            validationErrors.lookingFor = 'Please fill in this field';
+        } else if(lookingFor.length < 100){
+            validationErrors.lookingFor = 'Please enter at least 100 characters';
+        }
+
+        if (budgetOrNone === 'budget' && budget === '') {
+            validationErrors.budget = 'Please fill in this field';
+        } else if (budgetOrNone === 'budget' && (budget < 5 || budget > 5000)) {
+            validationErrors.budget = 'Please enter a valid budget between $5 and $5000';
+        }
+
+        if (files === null) {
+            validationErrors.coverPage = 'Please upload a cover page';
+        }
+
+        setError(validationErrors);
+
+        if (budgetOrNone === 'none') {
+            setBudget('0')
+        }
+
+        if (Object.values(validationErrors).every(error => error === '')) {
+            createProjectFinal();
+        }
+    };
+
+    const createProjectFinal = async () => {
+        setCreatingProject(true);
+
+        async function createFolder(prjName) {
+
+            const { data, error } = await supabase.storage.from('project_thumbnails').createFolder(prjName)
+          
+            if (error) console.log('Error creating folder:', error)
+          
+            else console.log('Folder created:', data)
+          
+        } 
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        try {
+            const { data: createProjectData, error: createProjectError } = await supabase
                 .from('projects')
-                .insert([{ 
-                    name: formData.get('project_name'), 
-                    description: formData.get('about'),
-                    tags: formData.get('tags'),
-                    looking_for: formData.get('looking_for'),
-                    budget: formData.get('budget'),
-                    thumbnail: formData.get('thumbnail'),
+                .insert([{
+                    name: projectName,
+                    description: about,
+                    tags: chosenTags,
+                    looking_for: lookingFor,
+                    budget: budgetOrNone === 'budget' ? budget : '0',
+                    thumbnail_url: 'thumbnail.png',
                     owner: user?.id,
                     list_members: [user?.id],
                     created_at: new Date(),
-                },
-                ])
-                .select()
-    
-                if(createProjectError) {
-                    console.error(createProjectError);
-                    throw(createProjectError)
-                }
-    
-            } catch (error) {
-                console.error(error);
+                }])
+                .select();
+            
+            if(createProjectError){
+                console.log(createProjectError)
+                setCreatingProject(false)
+                throw createProjectError
             }
+                // createFolder(projectName)
+                
+                let filePath = projectName + `${projectName}/thumbnail.png`
 
+                const { data, error } = await supabase.storage.from('project_thumbnails').upload(filePath, files)
+                
+                if(error){
+                    setCreatingProject(false)
+                    throw error
+                }
+        } catch (error) {
+            console.error(error);
         }
-        
-        router.push(`/projects/${formData.get('project_name')}`)
+        router.push(`/project/${projectName}`);
     }
 
     return (
@@ -123,59 +201,125 @@ export default function CreateProject() {
 
                 {/* File upload section */}
                 <div className="flex flex-col space-y-4 text-white mt-32">
-                    <div className="flex flex-col space-y-4">
-                        <h1 className="text-xl font-bold">Add Cover Page</h1>
-                        <div className="flex w-[26rem] h-[16rem] justify-center items-center p-2 rounded-3xl border-2 border-blackLight">
-                            <label className="group cursor-pointer">
-                                <div className="p-1 rounded-full flex items-center justify-center bg-primary">
-                                    <HiPlusSmall className="text-white text-3xl" />
-                                </div>
-                                <input name="thumbnail" type="file" multiple ref={filesEntry} className="hidden" onChange={newFileEntry} />
-                            </label>
+                    
+                <div className="flex flex-col space-y-4">
+                    <h1 className="text-xl font-bold">Add Cover Page</h1>
+                    <div className="relative w-[26rem] h-[16rem]">
+                    {/* Plus sign and file input */}
+                    <label className="group cursor-pointer absolute inset-0 flex justify-center items-center p-2 rounded-3xl border-2 border-blackLight">
+                        <div className="p-1 rounded-full flex items-center justify-center bg-primary z-50 hover:bg-gray2 transition-colors duration-300 ease-in-out">
+                            <HiPlusSmall className="text-white text-3xl" />
                         </div>
-                    </div>
+                        <input
+                            name="thumbnail"
+                            type="file"
+                            ref={filesEntry}
+                            className="hidden"
+                            onChange={newFileEntry}
+                        />
+                    </label>
+
+                    {/* Uploaded image */}
+                    {files && typeof files === 'object' && (
+                        <img
+                            src={URL.createObjectURL(files)}
+                            alt="Uploaded Cover Page"
+                            className="absolute inset-0 w-full h-full object-cover rounded-3xl z-10 blur-[2px] hover:blur-none transition-all duration-150 ease-in-out"
+                            onLoad={() => URL.revokeObjectURL(URL.createObjectURL(files))}
+                        />
+                    )}
+                </div>
+                
+                {error.coverPage && (
+                    <label className="ml-2 text-sm font-medium text-red-500">
+                        {error.coverPage}
+                    </label>
+                )}
+            </div>
 
                     {/* Project details section */}
                     <div className="flex flex-col space-y-4">
                         <div className="flex flex-col space-y-1">
                             <label className="text-xl font-bold">Project Name</label>
-                            <input name="project_name" type="text" placeholder="Type Here" required className="w-[30rem] h-10 rounded-3xl bg-blackLight p-4 focus:outline-none" onChange={(e) => setProjectName(e.target.value)} />
+                            <CharacterCounter value={projectName} maxLength={20} />
+                            <input
+                                name="project_name"
+                                type="text"
+                                placeholder="Type Here"
+                                required
+                                className="w-[30rem] h-10 rounded-3xl bg-blackLight p-4 focus:outline-none"
+                                onChange={(e) => {
+                                    setProjectName(e.target.value);
+                                    setError({ ...error, projectName: '' });
+                                }}
+                                maxLength={100}
+                            />
+                            {error.projectName && (
+                                <label className="ml-2 text-sm font-medium text-red-500">
+                                    {error.projectName}
+                                </label>
+                            )}
                         </div>
                         <div className="flex flex-col space-y-1">
                             <label className="text-xl font-bold">About</label>
+                            <CharacterCounter value={about} maxLength={500} />
                             <textarea
                                 name="about"
                                 cols="30"
                                 rows="5"
                                 placeholder="Type Here"
                                 className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
-                                onChange={(e) => setAbout(e.target.value)}
+                                onChange={(e) => {
+                                    setAbout(e.target.value)
+                                    setError({ ...error, about: '' })
+                                }}
+                                maxLength={500}
                             />
+                            {error.about && (
+                                <label className="ml-2 text-sm font-medium text-red-500">
+                                    {error.about}
+                                </label>
+                            )}
                         </div>
                         <div>
                             <h1 className="text-xl font-bold">Roles/Things That You Are Looking For</h1>
                         </div>
                         <div className="flex flex-col space-y-1">
+                            <CharacterCounter value={lookingFor} maxLength={500} />
                             <textarea
                                 name="looking_for"
                                 cols="30"
                                 rows="10"
                                 placeholder="Type Here"
                                 className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
-                                onChange={(e) => setLookingFor(e.target.value)}
+                                onChange={(e) => {
+                                    setLookingFor(e.target.value)
+                                    setError({ ...error, lookingFor: '' })
+
+                                }}
+                                maxLength={500}
                             />
+                            {error.lookingFor && (
+                            <label className="ml-2 text-sm font-medium text-red-500">
+                                {error.lookingFor}
+                            </label>
+                        )}
                         </div>
                     </div>
 
                     {/* Tag selection section */}
                     <div className="mt-4 space-y-4">
-                        <button onClick={displayTags} className="rounded-full p-2 px-4 flex items-center space-x-2 border-gray2 border ">
-                            <HiPlusSmall className="text-white text-2xl font-bold" />
+                        <button onClick={displayTags} className="rounded-full p-2 px-4 flex items-center space-x-2 border-gray2 border">
+                            <HiPlusSmall className="text-white text-2xl font-bold" /> 
                             <h1 className="text-lg font-bold">Add Tags</h1>
                         </button>
-                        <div className="grid grid-cols-5 grid-flow-row gap-2">
+                        <div className="flex flex-col">
+                            <p className="text-gray">3 minimum</p>
+                            <p className="text-gray">{chosenTags.length}/10 tags selected</p>
+                        </div>
+                        <div className="grid grid-cols-5 grid-flow-row space-x-2">
                             {chosenTags.map((tag, tagIndex) => (
-                                <div key={tagIndex} className="w-max gap-2 flex flex-row rounded-full bg-blackLight bg-opacity-80 border-blackLighter px-2 py-1">
+                                <div key={tagIndex} className="w-max space-x-2 flex flex-row rounded-full bg-blackLight bg-opacity-80 border-blackLighter px-2 py-1">
                                     <p className="text-sm font-medium">{tag}</p>
                                     <button onClick={() => toggleTag(tag)} className="ml-auto">
                                         <FaXmark className="text-lg text-white hover:text-gray2" />
@@ -183,13 +327,15 @@ export default function CreateProject() {
                                 </div>
                             ))}
                         </div>
+                        {error.tags && (
+                            <label className="ml-2 text-sm font-medium text-red-500">
+                                {error.tags}
+                            </label>
+                        )}
                     </div>
 
                     {/* Tags selection modal */}
-                    <div className={`${tagsVisibility ? 'opacity-100 backdrop-blur-sm ' : 'opacity-0 backdrop-blur-none pointer-events-none'
-                        } rounded-xl transition-all duration-700 fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-[#00000050]
-                            
-                        `}>
+                    <div className={`${tagsVisibility ? 'opacity-100 backdrop-blur-sm ' : 'opacity-0 backdrop-blur-none pointer-events-none'} rounded-xl transition-all duration-700 fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-[#00000050]`}>
                         <div className={`bg-blackLight w-1/2 h-3/4 p-6 rounded-3xl overflow-y-scroll ${styles.scroll}`}>
                             <div className="fixed flex items-center w-[48%] bg-blackLighter/80 rounded-full px-4 py-2 backdrop-blur-lg shadow-lg">
                                 <div className="w-full flex items-center">
@@ -204,7 +350,7 @@ export default function CreateProject() {
                                     </div>
                                 </div>
                             </div>
-                            <div className=" mt-[5.1rem] grid grid-cols-4 grid-flow-row gap-4">
+                            <div className="mt-[5.1rem] grid grid-cols-4 grid-flow-row gap-4">
                                 {availableTags.map((tag, tagIndex) => (
                                     <button
                                         key={tagIndex}
@@ -221,31 +367,41 @@ export default function CreateProject() {
                     {/* Budget section */}
                     <div className="mt-4">
                         <h1 className="text-xl font-bold">Budget</h1>
-                        <div className="flex items-center">
-                            <div className="translate-x-4 absolute">$</div>
-                            <input
-                                type="number"
-                                min={5}
-                                max={500}
-                                name="budget"
-                                placeholder="0"
-                                disabled={budgetOrNone !== 'budget'}
-                                className="w-1/3 h-10 rounded-3xl bg-blackLight pl-8 p-3 focus:outline-none"
-                                required
-                                value={budgetOrNone === 'budget' ? budget : ''}
-                                onChange={(e) => setBudget(e.target.value)}
-                            />
-                            <RadioGroup
-                                className="ml-4 w-1/3 h-full bg-blackLight pl-4 p-3 rounded-3xl flex items-center"
-                                color="primary"
-                                orientation="horizontal"
-                                required
-                                value={budgetOrNone}
-                                onValueChange={setBudgetOrNone}
-                            >
-                                <Radio name="none" value="none">None</Radio>
-                                <Radio name="budget" value="budget">Budget</Radio>
-                            </RadioGroup>
+                        <div className="flex flex-col -translate-x-4">
+                            <div className="flex items-center space-x-4">
+                                <div className="translate-x-8 absolute">$</div>
+                                <input
+                                    type="number"
+                                    min={5}
+                                    max={5000}
+                                    name="budget"
+                                    placeholder="0"
+                                    disabled={budgetOrNone !== 'budget'}
+                                    className="w-1/3 h-10 rounded-3xl bg-blackLight pl-8 p-3 focus:outline-none"
+                                    required
+                                    value={budgetOrNone === 'budget' ? budget : ''}
+                                    onChange={(e) => {
+                                        setBudget(e.target.value)
+                                        setError({ ...error, budget: ''})    
+                                    }}
+                                />
+                                <RadioGroup
+                                    className="ml-4 w-max h-full bg-blackLight px-4 p-3 rounded-3xl flex "
+                                    color="primary"
+                                    orientation="horizontal"
+                                    required
+                                    value={budgetOrNone}
+                                    onValueChange={setBudgetOrNone}
+                                >
+                                    <Radio name="none" value="none">None</Radio>
+                                    <Radio name="budget" value="budget">Budget</Radio>
+                                </RadioGroup>
+                            </div>
+                            {error.budget && (
+                            <label className="ml-2 text-sm font-medium text-red-500">
+                                {error.budget}
+                            </label>
+                            )}
                         </div>
                     </div>
 
@@ -255,14 +411,11 @@ export default function CreateProject() {
                     </div>
                 </div>
 
-                <div className={`${!creatingProject ? 'opacity-100 backdrop-blur-sm ' : 'opacity-0 backdrop-blur-none pointer-events-none'
-                        } rounded-xl transition-all duration-700 fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-[#00000050]
-                `}>
+                <div className={`${creatingProject ? 'opacity-100 backdrop-blur-sm ' : 'opacity-0 backdrop-blur-none pointer-events-none'} rounded-xl transition-all duration-700 fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-[#00000050]`}>
                     <div className="w-full flex items-center justify-center">
-                        <h1 className="text-5xl font-bold text-white ">{projectName} is being created!</h1>
+                        <h1 className="text-5xl font-bold text-white">{projectName} is being created!</h1>
                     </div>
                 </div>
-
             </div>
         </div>
     );

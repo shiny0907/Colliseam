@@ -2,9 +2,8 @@
 import { useState, useEffect } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import {Avatar, AvatarGroup} from "@nextui-org/react";
-import Image from 'next/image';
 
-export default function ProjectMembers({ memberUsernames, numMembers }) {
+export default function ProjectMembers({ memberUsernames }) { 
     const supabase = createClient();
     const [avatarUrls, setAvatarUrls] = useState([]);
 
@@ -16,7 +15,7 @@ export default function ProjectMembers({ memberUsernames, numMembers }) {
                     const { data, error } = await supabase
                         .from('profiles')
                         .select('avatar_url')
-                        .eq('username', username)
+                        .eq('id', username)
                         .single();
 
                     if (error) throw error;
