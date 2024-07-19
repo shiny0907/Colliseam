@@ -68,10 +68,10 @@ export default function ProjectsGrid({ projects, availableTags }) {
           <div className="flex w-full items-center">
             <h1 className="text-2xl font-bold w-full capitalize">{tag} Projects</h1>
             <div className="w-full flex space-x-6 items-center">
-              <div className="w-max ml-auto rounded-full p-2 border-white border-2 cursor-pointer" onClick={() => scrollProjectsLeft(tag)}>
+              <div className="w-max ml-auto rounded-full p-2 border-[#ffffff50] border cursor-pointer" onClick={() => scrollProjectsLeft(tag)}>
                 <FaArrowLeft className="text-xl" />
               </div>
-              <div className="w-max rounded-full p-2 border-white border-2 cursor-pointer" onClick={() => scrollProjectsRight(tag)}>
+              <div className="w-max rounded-full p-2 border-[#ffffff50] border cursor-pointer" onClick={() => scrollProjectsRight(tag)}>
                 <FaArrowRight className="text-xl" />
               </div>
             </div>
