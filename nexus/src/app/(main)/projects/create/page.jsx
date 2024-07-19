@@ -201,7 +201,7 @@ export default function CreateProject() {
         {/* File upload section */}
         <div className="mt-32 flex flex-col space-y-4 text-white">
           <div className="flex flex-col space-y-4">
-            <h1 className="text-xl font-bold">Add Thumbnail</h1>
+            <h1 className="text-xl font-bold">Add Thumbnail/Banner</h1>
             <div className="relative h-[16rem] w-[26rem]">
               {/* Plus sign and file input */}
               <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-3xl border-2 border-blackLight p-2">
@@ -228,16 +228,18 @@ export default function CreateProject() {
           {/* Project details section */}
           <div className="flex flex-col space-y-4">
             <div className="flex flex-col space-y-1">
-              <div className="flex flex-row justify-between items-center">
+              <div className="flex items-center justify-between">
                 <label className="text-xl font-bold">Project Name</label>
-                <CharacterCounter value={projectName} maxLength={20} />
+                <label className="text-white opacity-75">
+                  <CharacterCounter value={projectName} maxLength={20} />
+                </label>
               </div>
               <input
                 name="project_name"
                 type="text"
                 placeholder="Type Here"
                 required
-                className="h-10 w-[35rem] rounded-3xl bg-blackLight p-4 focus:outline-none"
+                className="h-10 w-[40rem] rounded-3xl bg-blackLight p-4 border border-transparent focus:border-[#ffffff50] focus:outline-none"
                 onChange={(e) => {
                   setProjectName(e.target.value);
                   setError({ ...error, projectName: "" });
@@ -247,14 +249,18 @@ export default function CreateProject() {
               {error.projectName && <label className="ml-2 text-sm font-medium text-red-500">{error.projectName}</label>}
             </div>
             <div className="flex flex-col space-y-1">
-              <label className="text-xl font-bold">About</label>
-              <CharacterCounter value={about} maxLength={500} />
+            <div className="flex items-center justify-between">
+                <label className="text-xl font-bold">About</label>
+                <label className="text-white opacity-75">
+                  <CharacterCounter value={about} maxLength={500} />
+                </label>
+              </div>
               <textarea
                 name="about"
                 cols="30"
                 rows="5"
                 placeholder="Type Here"
-                className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
+                className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white border border-transparent focus:border-[#ffffff50] focus:outline-none"
                 onChange={(e) => {
                   setAbout(e.target.value);
                   setError({ ...error, about: "" });
