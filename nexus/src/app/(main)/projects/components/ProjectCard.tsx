@@ -2,6 +2,7 @@
 
 import { createClient } from '@/utils/supabase/client'
 
+import Link from 'next/link'
 import { useState, useEffect } from 'react';
 
 import Image from 'next/image';
@@ -51,18 +52,20 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
   
   
   return (
-    <div className="flex flex-col text-white rounded-3xl w-80 border-blackLight border-2 shrink-0 select-none">
+    <div className="flex flex-col text-white rounded-3xl max-w-[20rem] max-h-[30.2rem] border-blackLight border-2 shrink-0 select-none">
       <div className='w-full max-w-full'>
         {thumbnail_url && (
-          <Image 
-            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/project_thumbnails/${name}/${thumbnail_url}`}
-            alt={name} 
-            width={400} 
-            height={400} 
-            layout="responsive" 
-            objectFit="contain" 
-            className='rounded-t-3xl' 
-          />
+          <Link href={`/project/${name}`} className='hover:cursor-pointer'>
+            <Image 
+              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/${thumbnail_url}`}
+              alt={name} 
+              width={400} 
+              height={400} 
+              layout="responsive" 
+              objectFit="contain" 
+              className='rounded-t-3xl' 
+            />
+          </Link>
         )}
         {!thumbnail_url && (
           <div className='w-full h-40 bg-blackLight rounded-t-3xl shimmer'>
@@ -82,7 +85,7 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
           <p className='text-white opacity-75 pt-3'>{description}</p>
           <div className='flex flex-wrap pt-3 gap-2'>
               {tags?.map((tag, index) => (
-              <Tag key={index} backgroundColor='blackLight' textColor='white' name={tag} link={'/'} />
+              <Tag key={index} backgroundColor='blackLight' textColor='white' name={tag} link={'/'} className={''} />
               ))}
           </div>
         </div>

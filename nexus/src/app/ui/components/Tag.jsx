@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
-export default function Tag({backgroundColor, textColor, name, link}) {
+export default function Tag({backgroundColor, textColor, name, link, className}) {
   return (
     <Link href={`${link === '' ? '' : link}`} 
     className={`w-max text-sm px-2 py-1 ${backgroundColor ? `bg-${backgroundColor}` : `bg-gray`} ${textColor ? `text-${textColor} ` : `text-white`} rounded-full p-1 `}>
-      <p className={``}>
+      <p className={`${className}`}>
         {name}
       </p>
     </Link>

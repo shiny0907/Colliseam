@@ -19,7 +19,9 @@ export default function CreateProject() {
     const supabase = createClient();
 
     const filesEntry = useRef(null);
+    const avatarEntry = useRef(null);
     const [files, setFiles] = useState(null);
+    const [avatar, setAvatar] = useState(null);
     const [chosenTags, setChosenTags] = useState(['Github']);
     const [availableTags, setAvailableTags] = useState([]);
     const [maxTagError, setMaxTagError] = useState('');
@@ -52,10 +54,16 @@ export default function CreateProject() {
         tags: ''
     };
 
+    const [roles, setRoles] = useState([
+        { title: 'Back-End Developer', description: '' },
+        { title: 'UI/UX Designer', description: '' }
+    ]);
+
     useEffect(() => {
         setAvailableTags(availableTagsJson.tags);
         return () => {
             setFiles(null);
+            setAvatar(null);
         };
     }, []);
 
@@ -63,6 +71,12 @@ export default function CreateProject() {
         const selectedFile = filesEntry.current.files[0];
         setFiles(selectedFile);
         console.log(files);
+    }
+
+    function newAvatarEntry() {
+        const selecteddFile = avatarEntry.current.files[0];
+        setAvatar(selecteddFile);
+        console.log(avatar);
     }
 
     function toggleTag(tag) {
@@ -81,12 +95,23 @@ export default function CreateProject() {
         setTagsVisibility(!tagsVisibility);
     };
 
+    const addRole = () => {
+        setRoles([...roles, { title: '', description: '' }]);
+    };
+
+    const handleRoleChange = (index, field, value) => {
+        const newRoles = [...roles];
+        newRoles[index][field] = value;
+        setRoles(newRoles);
+    };
+
     const createProject = async () => {
         const formData = new FormData();
+        formData.append('avatar', avatar);
         formData.append('thumbnail', files);
         formData.append('project_name', projectName);
         formData.append('about', about);
-        formData.append('looking_for', lookingFor);
+        formData.append('looking_for', JSON.stringify(roles));
         formData.append('tags', JSON.stringify(chosenTags));
         formData.append('budget', budgetOrNone === 'budget' ? budget : '');
 
@@ -147,15 +172,7 @@ export default function CreateProject() {
     const createProjectFinal = async () => {
         setCreatingProject(true);
 
-        async function createFolder(prjName) {
-
-            const { data, error } = await supabase.storage.from('project_thumbnails').createFolder(prjName)
-          
-            if (error) console.log('Error creating folder:', error)
-          
-            else console.log('Folder created:', data)
-          
-        } 
+        
         const { data: { user }, error: userError } = await supabase.auth.getUser();
         try {
             const { data: createProjectData, error: createProjectError } = await supabase
@@ -164,7 +181,7 @@ export default function CreateProject() {
                     name: projectName,
                     description: about,
                     tags: chosenTags,
-                    looking_for: lookingFor,
+                    looking_for: roles,
                     budget: budgetOrNone === 'budget' ? budget : '0',
                     thumbnail_url: 'thumbnail.png',
                     owner: user?.id,
@@ -182,7 +199,7 @@ export default function CreateProject() {
                 
                 let filePath = `${projectName}/thumbnail.png`
 
-                const { data, error } = await supabase.storage.from('project_thumbnails').upload(filePath, files)
+                const { data, error } = await supabase.storage.from('projects').upload(filePath, files)
                 
                 if(error){
                     setCreatingProject(false)
@@ -201,41 +218,76 @@ export default function CreateProject() {
 
                 {/* File upload section */}
                 <div className="flex flex-col space-y-4 text-white mt-32">
-                    
-                <div className="flex flex-col space-y-4">
-                    <h1 className="text-xl font-bold">Add Cover Page</h1>
-                    <div className="relative w-[26rem] h-[16rem]">
-                    {/* Plus sign and file input */}
-                    <label className="group cursor-pointer absolute inset-0 flex justify-center items-center p-2 rounded-3xl border-2 border-blackLight">
-                        <div className="p-1 rounded-full flex items-center justify-center bg-primary z-50 hover:bg-gray2 transition-colors duration-300 ease-in-out">
-                            <HiPlusSmall className="text-white text-3xl" />
-                        </div>
-                        <input
-                            name="thumbnail"
-                            type="file"
-                            ref={filesEntry}
-                            className="hidden"
-                            onChange={newFileEntry}
-                        />
-                    </label>
 
-                    {/* Uploaded image */}
-                    {files && typeof files === 'object' && (
-                        <img
-                            src={URL.createObjectURL(files)}
-                            alt="Uploaded Cover Page"
-                            className="absolute inset-0 w-full h-full object-cover rounded-3xl z-10 blur-[2px] hover:blur-none transition-all duration-150 ease-in-out"
-                            onLoad={() => URL.revokeObjectURL(URL.createObjectURL(files))}
-                        />
-                    )}
-                </div>
+                <div className="flex flex-col space-y-4">
+                        <h1 className="text-xl font-bold">Add Project Avatar</h1>
+                        <div className="relative p-1 w-24 h-24">
+                            {/* Plus sign and avatar input */}
+                            <label className="group cursor-pointer absolute inset-0 flex justify-center items-center p-2 rounded-full border-2 border-blackLight">
+                                <div className="p-1 rounded-full flex items-center justify-center bg-primary z-50 hover:bg-gray2 transition-colors duration-300 ease-in-out">
+                                    <HiPlusSmall className="text-white text-3xl" />
+                                </div>
+                                <input
+                                    name="avatar"
+                                    type="file"
+                                    ref={avatarEntry}
+                                    className="hidden"
+                                    onChange={newAvatarEntry}
+                                />
+                            </label>
+
+                            {/* Uploaded image */}
+                            {avatar && typeof avatar === 'object' && (
+                                <img
+                                    src={URL.createObjectURL(avatar)}
+                                    alt="Uploaded Cover Page"
+                                    className="absolute inset-0 w-full h-full object-cover rounded-full z-10 blur-[2px] hover:blur-none transition-all duration-150 ease-in-out"
+                                    onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
+                                />
+                            )}
+                        </div>
                 
-                {error.coverPage && (
-                    <label className="ml-2 text-sm font-medium text-red-500">
-                        {error.coverPage}
-                    </label>
-                )}
-            </div>
+                        {error.coverPage && (
+                            <label className="ml-2 text-sm font-medium text-red-500">
+                                {error.coverPage}
+                            </label>
+                        )}
+                    </div>
+                    
+                    <div className="flex flex-col space-y-4">
+                        <h1 className="text-xl font-bold">Add Thumbnail/Banner</h1>
+                        <div className="relative w-[26rem] h-[16rem]">
+                            {/* Plus sign and file input */}
+                            <label className="group cursor-pointer absolute inset-0 flex justify-center items-center p-2 rounded-3xl border-2 border-blackLight">
+                                <div className="p-1 rounded-full flex items-center justify-center bg-primary z-50 hover:bg-gray2 transition-colors duration-300 ease-in-out">
+                                    <HiPlusSmall className="text-white text-3xl" />
+                                </div>
+                                <input
+                                    name="thumbnail"
+                                    type="file"
+                                    ref={filesEntry}
+                                    className="hidden"
+                                    onChange={newFileEntry}
+                                />
+                            </label>
+
+                            {/* Uploaded image */}
+                            {files && typeof files === 'object' && (
+                                <img
+                                    src={URL.createObjectURL(files)}
+                                    alt="Uploaded Cover Page"
+                                    className="absolute inset-0 w-full h-full object-cover rounded-3xl z-10 blur-[2px] hover:blur-none transition-all duration-150 ease-in-out"
+                                    onLoad={() => URL.revokeObjectURL(URL.createObjectURL(files))}
+                                />
+                            )}
+                        </div>
+                
+                        {error.coverPage && (
+                            <label className="ml-2 text-sm font-medium text-red-500">
+                                {error.coverPage}
+                            </label>
+                        )}
+                    </div>
 
                     {/* Project details section */}
                     <div className="flex flex-col space-y-4">
@@ -281,29 +333,40 @@ export default function CreateProject() {
                                 </label>
                             )}
                         </div>
-                        <div>
-                            <h1 className="text-xl font-bold">Roles/Things That You Are Looking For</h1>
-                        </div>
-                        <div className="flex flex-col space-y-1">
-                            <CharacterCounter value={lookingFor} maxLength={500} />
-                            <textarea
-                                name="looking_for"
-                                cols="30"
-                                rows="10"
-                                placeholder="Type Here"
-                                className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
-                                onChange={(e) => {
-                                    setLookingFor(e.target.value)
-                                    setError({ ...error, lookingFor: '' })
+                        <div className="flex flex-col space-y-4">
+                            <h1 className="text-xl font-bold">Roles That You Are Looking For</h1>
 
-                                }}
-                                maxLength={500}
-                            />
+                            {roles.map((role, index) => (
+                                <div key={index} className="flex flex-col space-y-2">
+                                    <input
+                                        type="text"
+                                        placeholder={`Role ${index + 1} Title`}
+                                        value={role.title}
+                                        onChange={(e) => handleRoleChange(index, 'title', e.target.value)}
+                                        className="w-[30rem] h-10 rounded-3xl bg-transparent p-4 focus:outline-none font-bold text-base -ml-2"
+                                    />
+                                    <textarea
+                                        placeholder={`${role.title === 'Back-End Developer' ? 'Eg. we are looking for someone proficient in backend, like superbase and SQL' : ''} ${role.title === 'UI/UX Designer' ? 'Eg. we are looking for someone proficient in Designing and organizing' : ''}
+                                        `}
+                                        value={role.description}
+                                        onChange={(e) => handleRoleChange(index, 'description', e.target.value)}
+                                        className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
+                                    />
+                                </div>
+                            ))}
+                            <button onClick={addRole}
+                                className="w-max rounded-full p-2 px-4 flex items-center space-x-2 border-gray2 border"
+                            >
+                                <HiPlusSmall className="text-2xl" />
+                                <h1 className="text-lg font-bold">Add Another Role</h1>
+                            </button>
+
+
                             {error.lookingFor && (
-                            <label className="ml-2 text-sm font-medium text-red-500">
-                                {error.lookingFor}
-                            </label>
-                        )}
+                                <label className="ml-2 text-sm font-medium text-red-500">
+                                    {error.lookingFor}
+                                </label>
+                            )}
                         </div>
                     </div>
 

@@ -1,10 +1,8 @@
 'use client'
 
-import { useState } from 'react';
-
-const CharacterCounter = ({ value, maxLength }) => {
+const CharacterCounter = ({ value, maxLength, size }) => {
     return (
-        <div className="text-right text-gray-400">
+        <div className={`${size && `text-${size}` } text-right text-gray-400`}>
             {value.length}/{maxLength}
         </div>
     );
