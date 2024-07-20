@@ -43,8 +43,8 @@ export default function ProjectExplore() {
             ))}
           </div>
         </div>
-        <div className="p-6">
-          <h1 className="mb-4 text-2xl font-bold">You Might Like</h1>
+        <div className="py-5">
+          <h1 className="mb-4 text-2xl pl-5 font-bold">You Might Like</h1>
           <Feed />
         </div>
       </section>

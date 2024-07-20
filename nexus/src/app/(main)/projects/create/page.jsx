@@ -1,10 +1,10 @@
-'use client'
+"use client";
 
-import { createClient } from '@/utils/supabase/client'
+import { createClient } from "@/utils/supabase/client";
 
-import Image from 'next/image'
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import { useRouter } from 'next/navigation'
+import { useRouter } from "next/navigation";
 
 import { HiPlusSmall } from "react-icons/hi2";
 import { FaXmark } from "react-icons/fa6";
@@ -15,8 +15,8 @@ import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
 export default function CreateProject() {
-    const router = useRouter();
-    const supabase = createClient();
+  const router = useRouter();
+  const supabase = createClient();
 
     const filesEntry = useRef(null);
     const avatarEntry = useRef(null);
@@ -27,23 +27,23 @@ export default function CreateProject() {
     const [maxTagError, setMaxTagError] = useState('');
     const [budgetOrNone, setBudgetOrNone] = useState("none");
 
-    const [projectName, setProjectName] = useState('');
-    const [about, setAbout] = useState('');
-    const [lookingFor, setLookingFor] = useState('');
-    const [budget, setBudget] = useState('');
+  const [projectName, setProjectName] = useState("");
+  const [about, setAbout] = useState("");
+  const [lookingFor, setLookingFor] = useState("");
+  const [budget, setBudget] = useState("");
 
-    const [creatingProject, setCreatingProject] = useState(false);
+  const [creatingProject, setCreatingProject] = useState(false);
 
-    // const [projectsInfo, setProjectsInfo] = useState('')
+  // const [projectsInfo, setProjectsInfo] = useState('')
 
-    const [error, setError] = useState({
-        projectName: '',
-        about: '',
-        lookingFor: '',
-        budget: '',
-        coverPage: '',
-        tags: ''
-    });
+  const [error, setError] = useState({
+    projectName: "",
+    about: "",
+    lookingFor: "",
+    budget: "",
+    coverPage: "",
+    tags: "",
+  });
 
     let validationErrors = {
         projectName: '',
@@ -79,16 +79,16 @@ export default function CreateProject() {
         console.log(avatar);
     }
 
-    function toggleTag(tag) {
-        if (chosenTags.includes(tag)) {
-            setChosenTags(chosenTags.filter(t => t !== tag));
-        } else if (chosenTags.length < 10) {
-            setChosenTags([...chosenTags, tag]);
-            setMaxTagError('');
-        } else {
-            setMaxTagError('Max tags reached');
-        }
+  function toggleTag(tag) {
+    if (chosenTags.includes(tag)) {
+      setChosenTags(chosenTags.filter((t) => t !== tag));
+    } else if (chosenTags.length < 10) {
+      setChosenTags([...chosenTags, tag]);
+      setMaxTagError("");
+    } else {
+      setMaxTagError("Max tags reached");
     }
+  }
 
     const [tagsVisibility, setTagsVisibility] = useState(false);
     const displayTags = () => {
@@ -115,62 +115,59 @@ export default function CreateProject() {
         formData.append('tags', JSON.stringify(chosenTags));
         formData.append('budget', budgetOrNone === 'budget' ? budget : '');
 
-        const { data: projectsData, error } = await supabase
-            .from('projects')
-            .select('*')
-        
-        projectsData.map((project) => {
-            if(project.name === projectName){
-                validationErrors.projectName = 'Another project has this name. Please choose another name.'
-            }
-        })
-        
+    const { data: projectsData, error } = await supabase.from("projects").select("*");
 
-        if (chosenTags.length < 3) {
-            validationErrors.tags = 'Please select at least 3 tags';
-        }
+    projectsData.map((project) => {
+      if (project.name === projectName) {
+        validationErrors.projectName = "Another project has this name. Please choose another name.";
+      }
+    });
 
-        if (projectName === '') {
-            validationErrors.projectName = 'Please fill in this field';
-        } else if(projectName === projectsData.name){
-            validationErrors.projectName = 'Another project has this name. Please choose another name.'
-        }
+    if (chosenTags.length < 3) {
+      validationErrors.tags = "Please select at least 3 tags";
+    }
 
-        if (about === '') {
-            validationErrors.about = 'Please fill in this field';
-        } else if (about.length < 100) {
-            validationErrors.about = 'Please enter at least 100 characters';
-        }
+    if (projectName === "") {
+      validationErrors.projectName = "Please fill in this field";
+    } else if (projectName === projectsData.name) {
+      validationErrors.projectName = "Another project has this name. Please choose another name.";
+    }
 
-        if (lookingFor === '') {
-            validationErrors.lookingFor = 'Please fill in this field';
-        } else if(lookingFor.length < 100){
-            validationErrors.lookingFor = 'Please enter at least 100 characters';
-        }
+    if (about === "") {
+      validationErrors.about = "Please fill in this field";
+    } else if (about.length < 100) {
+      validationErrors.about = "Please enter at least 100 characters";
+    }
 
-        if (budgetOrNone === 'budget' && budget === '') {
-            validationErrors.budget = 'Please fill in this field';
-        } else if (budgetOrNone === 'budget' && (budget < 5 || budget > 5000)) {
-            validationErrors.budget = 'Please enter a valid budget between $5 and $5000';
-        }
+    if (lookingFor === "") {
+      validationErrors.lookingFor = "Please fill in this field";
+    } else if (lookingFor.length < 100) {
+      validationErrors.lookingFor = "Please enter at least 100 characters";
+    }
 
-        if (files === null) {
-            validationErrors.coverPage = 'Please upload a cover page';
-        }
+    if (budgetOrNone === "budget" && budget === "") {
+      validationErrors.budget = "Please fill in this field";
+    } else if (budgetOrNone === "budget" && (budget < 5 || budget > 5000)) {
+      validationErrors.budget = "Please enter a valid budget between $5 and $5000";
+    }
 
-        setError(validationErrors);
+    if (files === null) {
+      validationErrors.coverPage = "Please upload a cover page";
+    }
 
-        if (budgetOrNone === 'none') {
-            setBudget('0')
-        }
+    setError(validationErrors);
 
-        if (Object.values(validationErrors).every(error => error === '')) {
-            createProjectFinal();
-        }
-    };
+    if (budgetOrNone === "none") {
+      setBudget("0");
+    }
 
-    const createProjectFinal = async () => {
-        setCreatingProject(true);
+    if (Object.values(validationErrors).every((error) => error === "")) {
+      createProjectFinal();
+    }
+  };
+
+  const createProjectFinal = async () => {
+    setCreatingProject(true);
 
         
         const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -211,10 +208,10 @@ export default function CreateProject() {
         router.push(`/project/${projectName}`);
     }
 
-    return (
-        <div className="w-full p-8">
-            <div className="w-full flex flex-col justify-center items-center">
-                <h1 className="text-white font-bold text-2xl">Create Your Project</h1>
+  return (
+    <div className="w-full p-8">
+      <div className="flex w-full flex-col items-center justify-center">
+        <h1 className="text-2xl font-bold text-white">Create Your Project</h1>
 
                 {/* File upload section */}
                 <div className="flex flex-col space-y-4 text-white mt-32">
@@ -370,116 +367,121 @@ export default function CreateProject() {
                         </div>
                     </div>
 
-                    {/* Tag selection section */}
-                    <div className="mt-4 space-y-4">
-                        <button onClick={displayTags} className="rounded-full p-2 px-4 flex items-center space-x-2 border-gray2 border">
-                            <HiPlusSmall className="text-white text-2xl font-bold" /> 
-                            <h1 className="text-lg font-bold">Add Tags</h1>
-                        </button>
-                        <div className="flex flex-col">
-                            <p className="text-gray">3 minimum</p>
-                            <p className="text-gray">{chosenTags.length}/10 tags selected</p>
-                        </div>
-                        <div className="grid grid-cols-5 grid-flow-row space-x-2">
-                            {chosenTags.map((tag, tagIndex) => (
-                                <div key={tagIndex} className="w-max space-x-2 flex flex-row rounded-full bg-blackLight bg-opacity-80 border-blackLighter px-2 py-1">
-                                    <p className="text-sm font-medium">{tag}</p>
-                                    <button onClick={() => toggleTag(tag)} className="ml-auto">
-                                        <FaXmark className="text-lg text-white hover:text-gray2" />
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                        {error.tags && (
-                            <label className="ml-2 text-sm font-medium text-red-500">
-                                {error.tags}
-                            </label>
-                        )}
-                    </div>
-
-                    {/* Tags selection modal */}
-                    <div className={`${tagsVisibility ? 'opacity-100 backdrop-blur-sm ' : 'opacity-0 backdrop-blur-none pointer-events-none'} rounded-xl transition-all duration-700 fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-[#00000050]`}>
-                        <div className={`bg-blackLight w-1/2 h-3/4 p-6 rounded-3xl overflow-y-scroll ${styles.scroll}`}>
-                            <div className="fixed flex items-center w-[48%] bg-blackLighter/80 rounded-full px-4 py-2 backdrop-blur-lg shadow-lg">
-                                <div className="w-full flex items-center">
-                                    <div className="">
-                                        <h1 className="text-2xl font-bold">Choose Tags</h1>
-                                    </div>
-                                    <div className="">
-                                        <h1 className="text-xl text-red-500 font-bold ml-20">{maxTagError}</h1>
-                                    </div>
-                                    <div className="p-2 rounded-full ml-auto">
-                                        <FaXmark onClick={displayTags} className="text-3xl hover:cursor-pointer hover:text-gray2" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="mt-[5.1rem] grid grid-cols-4 grid-flow-row gap-4">
-                                {availableTags.map((tag, tagIndex) => (
-                                    <button
-                                        key={tagIndex}
-                                        onClick={() => toggleTag(tag)}
-                                        className={`rounded-full px-4 py-2 text-sm ${chosenTags.includes(tag) ? 'bg-primary text-white' : 'bg-gray2 text-black'}`}
-                                    >
-                                        {tag}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Budget section */}
-                    <div className="mt-4">
-                        <h1 className="text-xl font-bold">Budget</h1>
-                        <div className="flex flex-col -translate-x-4">
-                            <div className="flex items-center space-x-4">
-                                <div className="translate-x-8 absolute">$</div>
-                                <input
-                                    type="number"
-                                    min={5}
-                                    max={5000}
-                                    name="budget"
-                                    placeholder="0"
-                                    disabled={budgetOrNone !== 'budget'}
-                                    className="w-1/3 h-10 rounded-3xl bg-blackLight pl-8 p-3 focus:outline-none"
-                                    required
-                                    value={budgetOrNone === 'budget' ? budget : ''}
-                                    onChange={(e) => {
-                                        setBudget(e.target.value)
-                                        setError({ ...error, budget: ''})    
-                                    }}
-                                />
-                                <RadioGroup
-                                    className="ml-4 w-max h-full bg-blackLight px-4 p-3 rounded-3xl flex "
-                                    color="primary"
-                                    orientation="horizontal"
-                                    required
-                                    value={budgetOrNone}
-                                    onValueChange={setBudgetOrNone}
-                                >
-                                    <Radio name="none" value="none">None</Radio>
-                                    <Radio name="budget" value="budget">Budget</Radio>
-                                </RadioGroup>
-                            </div>
-                            {error.budget && (
-                            <label className="ml-2 text-sm font-medium text-red-500">
-                                {error.budget}
-                            </label>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Submit button */}
-                    <div className="flex justify-center w-full mt-16">
-                        <button onClick={createProject} className="h-10 button bg-primary hover:bg-[#314bca] transition-all duration-100 ease-in-out font-bold text-white text-lg w-1/2">Submit</button>
-                    </div>
-                </div>
-
-                <div className={`${creatingProject ? 'opacity-100 backdrop-blur-sm ' : 'opacity-0 backdrop-blur-none pointer-events-none'} rounded-xl transition-all duration-700 fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-[#00000050]`}>
-                    <div className="w-full flex items-center justify-center">
-                        <h1 className="text-5xl font-bold text-white">{projectName} is being created!</h1>
-                    </div>
-                </div>
+          {/* Tag selection section */}
+          <div className="mt-4 space-y-4">
+            <button onClick={displayTags} className="flex items-center space-x-2 rounded-full border border-gray2 p-2 px-4">
+              <HiPlusSmall className="text-2xl font-bold text-white" />
+              <h1 className="text-lg font-bold">Add Tags</h1>
+            </button>
+            <div className="flex flex-col">
+              <p className="text-gray">3 minimum</p>
+              <p className="text-gray">{chosenTags.length}/10 tags selected</p>
             </div>
+            <div className="grid grid-flow-row grid-cols-5 space-x-2">
+              {chosenTags.map((tag, tagIndex) => (
+                <div key={tagIndex} className="flex w-max flex-row space-x-2 rounded-full border-blackLighter bg-blackLight bg-opacity-80 px-2 py-1">
+                  <p className="text-sm font-medium">{tag}</p>
+                  <button onClick={() => toggleTag(tag)} className="ml-auto">
+                    <FaXmark className="text-lg text-white hover:text-gray2" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            {error.tags && <label className="ml-2 text-sm font-medium text-red-500">{error.tags}</label>}
+          </div>
+
+          {/* Tags selection modal */}
+          <div
+            className={`${tagsVisibility ? "opacity-100 backdrop-blur-sm" : "pointer-events-none opacity-0 backdrop-blur-none"} fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center rounded-xl bg-[#00000050] transition-all duration-700`}
+          >
+            <div className={`h-3/4 w-1/2 overflow-y-scroll rounded-3xl bg-blackLight p-6 ${styles.scroll}`}>
+              <div className="bg-blackLighter/80 fixed flex w-[48%] items-center rounded-full px-4 py-2 shadow-lg backdrop-blur-lg">
+                <div className="flex w-full items-center">
+                  <div className="">
+                    <h1 className="text-2xl font-bold">Choose Tags</h1>
+                  </div>
+                  <div className="">
+                    <h1 className="ml-20 text-xl font-bold text-red-500">{maxTagError}</h1>
+                  </div>
+                  <div className="ml-auto rounded-full p-2">
+                    <FaXmark onClick={displayTags} className="text-3xl hover:cursor-pointer hover:text-gray2" />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-[5.1rem] grid grid-flow-row grid-cols-4 gap-4">
+                {availableTags.map((tag, tagIndex) => (
+                  <button
+                    key={tagIndex}
+                    onClick={() => toggleTag(tag)}
+                    className={`rounded-full px-4 py-2 text-sm ${chosenTags.includes(tag) ? "bg-primary text-white" : "bg-gray2 text-black"}`}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Budget section */}
+          <div className="mt-4">
+            <h1 className="text-xl font-bold">Budget</h1>
+            <div className="flex -translate-x-4 flex-col">
+              <div className="flex items-center space-x-4">
+                <div className="absolute translate-x-8">$</div>
+                <input
+                  type="number"
+                  min={5}
+                  max={5000}
+                  name="budget"
+                  placeholder="0"
+                  disabled={budgetOrNone !== "budget"}
+                  className="h-10 w-1/3 rounded-3xl bg-blackLight p-3 pl-8 focus:outline-none"
+                  required
+                  value={budgetOrNone === "budget" ? budget : ""}
+                  onChange={(e) => {
+                    setBudget(e.target.value);
+                    setError({ ...error, budget: "" });
+                  }}
+                />
+                <RadioGroup
+                  className="ml-4 flex h-full w-max rounded-3xl bg-blackLight p-3 px-4"
+                  color="primary"
+                  orientation="horizontal"
+                  required
+                  value={budgetOrNone}
+                  onValueChange={setBudgetOrNone}
+                >
+                  <Radio name="none" value="none">
+                    None
+                  </Radio>
+                  <Radio name="budget" value="budget">
+                    Budget
+                  </Radio>
+                </RadioGroup>
+              </div>
+              {error.budget && <label className="ml-2 text-sm font-medium text-red-500">{error.budget}</label>}
+            </div>
+          </div>
+
+          {/* Submit button */}
+          <div className="mt-16 flex w-full justify-center">
+            <button
+              onClick={createProject}
+              className="button h-10 w-1/2 bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"
+            >
+              Submit
+            </button>
+          </div>
         </div>
-    );
+
+        <div
+          className={`${creatingProject ? "opacity-100 backdrop-blur-sm" : "pointer-events-none opacity-0 backdrop-blur-none"} fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center rounded-xl bg-[#00000050] transition-all duration-700`}
+        >
+          <div className="flex w-full items-center justify-center">
+            <h1 className="text-5xl font-bold text-white">{projectName} is being created!</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
