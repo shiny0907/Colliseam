@@ -57,7 +57,7 @@ export default function SearchBar({ onSearch }) {
   return (
     <Autocomplete
       aria-label="Search"
-      placeholder="Search for projects"
+      placeholder="Explore"
       value={search}
       onChange={setSearch}
       loading={isLoading}

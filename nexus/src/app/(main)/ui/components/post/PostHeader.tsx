@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
-import { BiDotsHorizontalRounded } from "react-icons/bi";
 import CustomTooltip from "../CustomTooltip";
+import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 
@@ -84,7 +84,7 @@ export default function PostHeader({
         </div>
       </div>
 
-      <Dropdown>
+      <Dropdown placement="bottom-end" shouldBlockScroll={false}>
         <DropdownTrigger>
           <button className="flex h-9 w-9 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
             <BiDotsHorizontalRounded className="h-[20px] w-[20px] opacity-70" />

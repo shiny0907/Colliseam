@@ -71,7 +71,7 @@ export default function Comment({ comment, userAvatar }) {
   }
 
   return (
-    <div className="flex w-full gap-2.5 py-3">
+    <div className="flex w-full gap-2.5 pt-3">
       <div className="relative h-10 w-10 flex-shrink-0">
         <CustomTooltip
           profilePicture={comment.authorAvatar}
