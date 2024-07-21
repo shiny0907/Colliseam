@@ -7,6 +7,7 @@ import {Avatar, AvatarGroup} from "@nextui-org/react";
 
 import styles from "@/app/ui/styles.module.css";
 import Default from '../../../../../public/images/default-jobs.jpg';
+import Cursor from '../../../../../public/icons/project-cursor.svg'
 
 export default async function Panel1({ prjName }) {
     const supabase = createClient();
@@ -21,7 +22,7 @@ export default async function Panel1({ prjName }) {
         looking_for: '',
         budget: 0,
         tags: [],
-        avatar: 'avatar.png'
+        avatar_url: 'avatar.png'
     };
     let avatarUrls = [];
 
@@ -73,7 +74,11 @@ export default async function Panel1({ prjName }) {
                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.thumbnail_url}`}
                     />
                     <div className='flex'>
-                        <Image src={Default} width={`100`} height={`100`} className='rounded-full border-black border-4 ml-6 -mt-14' />
+                        <Image
+                            width={`100`} 
+                            height={`100`} className='rounded-full border-black border-4 ml-6 -mt-14' 
+                            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
+                        />
                         <h1 className='text-xl text-white font-bold mt-2 ml-2'>{project.name}</h1>
                     </div>
                 </div>
@@ -92,7 +97,9 @@ export default async function Panel1({ prjName }) {
                         ))}
                     </div>
                     <div className='flex space-x-3 items-center'>
-                        <button className='w-5/6 text-white font-semibold border border-gray2 px-4 py-2 rounded-full transition-colors duration-300 ease-in-out hover:bg-gray2'>Request to Join</button>
+                        <button className='w-5/6 text-white font-semibold border border-gray2 px-4 py-2 rounded-full transition-colors duration-300 ease-in-out hover:bg-gray2'>
+                            <Image href={Cursor} width={40} height={40}/>Request to Join
+                        </button>
                         <button className="w-1/12 text-white font-semibold border border-gray2 flex items-center justify-center py-2 px-5 rounded-full transition-colors duration-300 ease-in-out hover:bg-gray2">...</button>
                     </div>
                 </div>

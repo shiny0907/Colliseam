@@ -95,7 +95,6 @@ export default function ProjectsGrid({ projects, availableTags }) {
                 numMembers={project.list_members.length}
                 userMembers={project.list_members}
                 tags={project.tags}
-                // image={project.image}
                 budget={project.budget || '0.00'}
                 createdAt={project.created_at}
                 thumbnail_url={project.thumbnail_url}

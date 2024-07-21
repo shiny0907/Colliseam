@@ -115,56 +115,70 @@ export default function CreateProject() {
         formData.append('tags', JSON.stringify(chosenTags));
         formData.append('budget', budgetOrNone === 'budget' ? budget : '');
 
-    const { data: projectsData, error } = await supabase.from("projects").select("*");
+        const { data: projectsData, error } = await supabase.from("projects").select("*");
+        // console.log('Logging projects data  ' + projectsData)
+        projectsData.map((project) => {
+          if (project.name === projectName) {
+            validationErrors.projectName = "Another project has this name. Please choose another name.";
+          }
+        });
 
-    projectsData.map((project) => {
-      if (project.name === projectName) {
-        validationErrors.projectName = "Another project has this name. Please choose another name.";
-      }
-    });
+        if (chosenTags.length < 3) {
+          validationErrors.tags = "Please select at least 3 tags";
+        }
 
-    if (chosenTags.length < 3) {
-      validationErrors.tags = "Please select at least 3 tags";
-    }
+        if (projectName === "") {
+          validationErrors.projectName = "Please fill in this field";
+        } else if (projectName === projectsData.name) {
+          validationErrors.projectName = "Another project has this name. Please choose another name.";
+        }
 
-    if (projectName === "") {
-      validationErrors.projectName = "Please fill in this field";
-    } else if (projectName === projectsData.name) {
-      validationErrors.projectName = "Another project has this name. Please choose another name.";
-    }
+        if (about === "") {
+          validationErrors.about = "Please fill in this field";
+        } else if (about.length < 100) {
+          validationErrors.about = "Please enter at least 100 characters";
+        }
 
-    if (about === "") {
-      validationErrors.about = "Please fill in this field";
-    } else if (about.length < 100) {
-      validationErrors.about = "Please enter at least 100 characters";
-    }
+        // if (lookingFor === "") {
+        //   validationErrors.lookingFor = "Please fill in this field";
+        // } else if (lookingFor.length < 100) {
+        //   validationErrors.lookingFor = "Please enter at least 100 characters";
+        // }
 
-    if (lookingFor === "") {
-      validationErrors.lookingFor = "Please fill in this field";
-    } else if (lookingFor.length < 100) {
-      validationErrors.lookingFor = "Please enter at least 100 characters";
-    }
+        roles.map((role, index) => {
+          if (role.title === "") {
+            validationErrors.lookingFor = "Please fill in this field";
+          } else if (role.title.length < 5) {
+            validationErrors.lookingFor = "Please enter at least 5 characters";
+          }
 
-    if (budgetOrNone === "budget" && budget === "") {
-      validationErrors.budget = "Please fill in this field";
-    } else if (budgetOrNone === "budget" && (budget < 5 || budget > 5000)) {
-      validationErrors.budget = "Please enter a valid budget between $5 and $5000";
-    }
+          if (role.description === "") {
+            validationErrors.lookingFor = "Please fill in this field";
+          } else if (role.description.length < 20) {
+            validationErrors.lookingFor = "Please enter at least 20 characters";
+          }
+        });
 
-    if (files === null) {
-      validationErrors.coverPage = "Please upload a cover page";
-    }
+        if (budgetOrNone === "budget" && budget === "") {
+          validationErrors.budget = "Please fill in this field";
+        } else if (budgetOrNone === "budget" && (budget < 5 || budget > 5000)) {
+          validationErrors.budget = "Please enter a valid budget between $5 and $5000";
+        }
 
-    setError(validationErrors);
+        if (files === null) {
+          validationErrors.coverPage = "Please upload a cover page";
+        }
 
-    if (budgetOrNone === "none") {
-      setBudget("0");
-    }
+        setError(validationErrors);
 
-    if (Object.values(validationErrors).every((error) => error === "")) {
-      createProjectFinal();
-    }
-  };
+        if (budgetOrNone === "none") {
+          setBudget("0");
+        }
+
+        if (Object.values(validationErrors).every((error) => error === "")) {
+          createProjectFinal();
+        }
+      };
 
   const createProjectFinal = async () => {
     setCreatingProject(true);
@@ -181,6 +195,7 @@ export default function CreateProject() {
                     looking_for: roles,
                     budget: budgetOrNone === 'budget' ? budget : '0',
                     thumbnail_url: 'thumbnail.png',
+                    avatar_url: 'avatar.png',
                     owner: user?.id,
                     list_members: [user?.id],
                     created_at: new Date(),
@@ -195,12 +210,19 @@ export default function CreateProject() {
                 // createFolder(projectName)
                 
                 let filePath = `${projectName}/thumbnail.png`
+                let filePath2 = `${projectName}/avatar.png`
 
                 const { data, error } = await supabase.storage.from('projects').upload(filePath, files)
+                const { data: data2, error: error2 } = await supabase.storage.from('projects').upload(filePath2, avatar)
                 
                 if(error){
                     setCreatingProject(false)
                     throw error
+                }
+
+                if(error2){
+                    setCreatingProject(false)
+                    throw error2
                 }
         } catch (error) {
             console.error(error);
@@ -311,18 +333,16 @@ export default function CreateProject() {
                         </div>
                         <div className="flex flex-col space-y-1">
                             <label className="text-xl font-bold">About</label>
-                            <CharacterCounter value={about} maxLength={500} />
-                            <textarea
+                            <CharacterCounter value={about} maxLength={150} />
+                            <input
                                 name="about"
-                                cols="30"
-                                rows="5"
                                 placeholder="Type Here"
-                                className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
+                                className="w-[30rem] h-10 rounded-3xl bg-blackLight p-4 focus:outline-none"
                                 onChange={(e) => {
                                     setAbout(e.target.value)
                                     setError({ ...error, about: '' })
                                 }}
-                                maxLength={500}
+                                maxLength={150}
                             />
                             {error.about && (
                                 <label className="ml-2 text-sm font-medium text-red-500">

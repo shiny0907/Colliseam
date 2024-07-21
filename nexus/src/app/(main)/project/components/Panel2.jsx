@@ -23,7 +23,7 @@ export default async function Panel2({ prjName }) {
         looking_for: '',
         budget: 0,
         tags: [],
-        avatar: 'avatar.png'
+        avatar_url: 'avatar.png'
     };
     let avatarUrls = [];
 
