@@ -12,11 +12,11 @@ export default function ProjectItem({ title, description, image, link, source, d
       </div>
 
       <div className="flex flex-col">
-        <h1 className={`text-lg font-semibold leading-tight`}>{title}</h1>
-        <p className={`text-xs font-medium opacity-75`} suppressHydrationWarning>
+        <h1 className={`text-base font-semibold leading-tight`}>{title}</h1>
+        <p className={`text-xs opacity-75`} suppressHydrationWarning>
           {description}
           <br />
-          <TimeAgo date={date} />
+          <TimeAgo className={`text-xs`} date={date} />
           {}
         </p>
       </div>
