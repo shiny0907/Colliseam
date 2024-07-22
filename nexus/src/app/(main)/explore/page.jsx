@@ -48,7 +48,7 @@ export default function ProjectExplore() {
           <Feed />
         </div>
       </section>
-      <section className="hidden max-w-[300px] flex-shrink flex-col border-x border-blackLight md:flex">
+      <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
         projects projects projectsprojects projects projects{" "}
       </section>
     </div>
