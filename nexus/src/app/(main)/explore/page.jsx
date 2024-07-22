@@ -26,10 +26,10 @@ export default function ProjectExplore() {
   return (
     <div className="flex flex-grow justify-center overflow-x-hidden text-white">
       <section className="flex w-[750px] flex-shrink-0 flex-col border-x border-blackLight">
-        <div className="border-b border-blackLight p-6">
+        <div className="border-b border-blackLight p-5">
           <SearchBar onSearch={handleSearch} />
         </div>
-        <div className="border-b border-blackLight p-6">
+        <div className="border-b border-blackLight p-5">
           <h1 className="mb-4 text-2xl font-bold">Popular Tags</h1>
           <div className="grid grid-cols-4 grid-rows-3 gap-2">
             {tags.map((tag) => (
