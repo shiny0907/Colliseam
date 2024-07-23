@@ -4,8 +4,10 @@ import Image from "next/image";
 
 import { usePathname } from "next/navigation";
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
-import Home from "../../../../../../public/icons/home-homeFilled.svg";
+import Home from "../../../../../../public/icons/home-home.svg";
+import HomeFilled from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
+import GlobeFilled from "../../../../../../public/icons/home-exploreFilled.svg";
 import Task from "../../../../../../public/icons/home-workIcon.svg";
 import Inbox from "../../../../../../public/icons/home-inbox.svg";
 import Notifications from "../../../../../../public/icons/home-bell.svg";
@@ -18,18 +20,22 @@ export default function LeftPnlSect1() {
   return (
     <div className={`flex flex-col gap-2 text-xl`}>
       {[
-        { url: "/home", name: "Home", image: Home },
-        { url: "/explore", name: "Explore", image: Globe },
-        { url: "/projects", name: "Projects", image: Task },
-        { url: "/messages", name: "Messages", image: Inbox },
-        { url: "/notifications", name: "Notifications", image: Notifications },
+        { url: "/home", name: "Home", image: Home, filledImage: HomeFilled },
+        { url: "/explore", name: "Explore", image: Globe, filledImage: GlobeFilled },
+        { url: "/projects", name: "Projects", image: Task, filledImage: Task },
+        { url: "/messages", name: "Messages", image: Inbox, filledImage: Inbox },
+        { url: "/notifications", name: "Notifications", image: Notifications, filledImage: Notifications },
       ].map((linkData) => (
         <Link
           key={linkData.url}
           href={linkData.url}
           className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-normal duration-200 ease-in-out hover:bg-blackLight"
         >
-          <Image className="size-8" src={linkData.image} alt={`Navigation Link ${linkData.name}`} />
+          <Image
+            className="size-8"
+            src={pathname.includes(linkData.url) ? linkData.filledImage : linkData.image}
+            alt={`Navigation Link ${linkData.name}`}
+          />
           <h1 className={pathname.includes(linkData.url) ? "font-bold" : ""}>{linkData.name}</h1>
         </Link>
       ))}

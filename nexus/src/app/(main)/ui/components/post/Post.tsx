@@ -5,7 +5,6 @@ import PostFooter from "./PostFooter";
 import PostBody from "./PostBody";
 import { useRouter } from "next/navigation";
 import { twMerge } from "tailwind-merge";
-import { createClient } from "@/utils/supabase/client";
 
 export default function Post({
   headerData,

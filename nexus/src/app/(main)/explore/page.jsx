@@ -14,7 +14,12 @@ export default function ProjectExplore() {
   }, []);
 
   async function fetchTags() {
-    const { data, error } = await supabase.from("tags").select("*").limit(12).order("list_posts", { ascending: false });
+    const { data, error } = await supabase
+      .from("tags")
+      .select("*")
+      .limit(12)
+      .order("num_projects", { ascending: false })
+      .order("num_posts", { ascending: false });
     if (error) console.error(error);
     else setTags(data);
   }
@@ -38,13 +43,15 @@ export default function ProjectExplore() {
                 className="flex flex-col items-center rounded-lg border-[1px] border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-[#ffffff50]"
               >
                 <p>{tag.name}</p>
-                <p className="text-xs text-gray2">{tag.list_posts.length} posts</p>
+                <p className="text-xs text-gray2">
+                  {tag.num_projects * 5 > tag.num_posts ? `${tag.num_projects} Projects` : `${tag.num_posts} Posts`}
+                </p>
               </button>
             ))}
           </div>
         </div>
         <div className="py-5">
-          <h1 className="mb-4 text-2xl pl-5 font-bold">You Might Like</h1>
+          <h1 className="mb-4 pl-5 text-2xl font-bold">You Might Like</h1>
           <Feed />
         </div>
       </section>

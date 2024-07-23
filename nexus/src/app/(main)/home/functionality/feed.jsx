@@ -110,7 +110,7 @@ export default function Feed() {
 
         {newPostsCount > 0 && (
           <button
-            className="flex w-full items-center justify-center border-b border-[#222] bg-black p-4 font-medium text-white"
+            className="flex w-full items-center justify-center border-b border-[#222] bg-black p-4 font-medium text-white duration-200 hover:bg-[#222]/40"
             onClick={() => setNewPostsCount(0)}
           >
             <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1.5">

@@ -68,8 +68,19 @@ export default function SearchBar({ onSearch }) {
           list: "grid grid-cols-2 gap-4",
         },
       }}
+      popoverProps={{
+        classNames: {
+          content: "p-0",
+        },
+      }}
       className="rounded-full bg-blackLight"
       classNames={{ listboxWrapper: "max-h-full" }}
+      selectorButtonProps={{
+        className: "hidden",
+      }}
+      clearButtonProps={{
+        className: "hidden",
+      }}
       startContent={<SearchIcon size="28" />}
       allowsCustomValue
       onClick={(e) => e.target.focus()}

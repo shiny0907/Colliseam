@@ -7,6 +7,7 @@ import Comment from "./comment";
 
 export default function CommentSection({ postID, profileData }) {
   const [comments, setComments] = useState([]);
+  const [numComments, setNumComments] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedKeys, setSelectedKeys] = useState(new Set(["Top"]));
@@ -50,6 +51,8 @@ export default function CommentSection({ postID, profileData }) {
           .order(orderColumn, { ascending });
 
         if (commentError) throw commentError;
+
+        setNumComments(commentData.length);
 
         const commentsWithDetails = commentData
           .filter((comment) => comment.parent_id === null)
@@ -96,7 +99,7 @@ export default function CommentSection({ postID, profileData }) {
   return (
     <div className="flex flex-col px-5 py-4">
       <div className="flex w-full justify-between py-2">
-        <h2 className="text-xl font-bold">{comments.length} Comments</h2>
+        <h2 className="text-xl font-bold">{numComments} Comments</h2>
         <Dropdown>
           <DropdownTrigger>
             <button className="flex items-center gap-1.5 font-semibold">
