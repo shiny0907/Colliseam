@@ -10,6 +10,7 @@ export default function LeftPnlProjects() {
   const supabase = createClient();
 
   const [signedIn, setSignedIn] = useState(false);
+  const [projects, setProjects] = useState([]);
 
   const checkSignedIn = async () => {
     try{
@@ -28,9 +29,37 @@ export default function LeftPnlProjects() {
     }
   }
 
+  const getProjects = async () => {
+    try{
+      const { data, error } = await supabase.auth.getUser()
+      const { data: projectData, error: projectError } = await supabase
+        .from('projects')
+        .select('name, avatar_url, id')
+        .eq('owner', data?.user.id )
+
+      if(projectData){
+        setProjects(projectData || []);
+        console.log(projectData);
+      }
+
+      if(error){
+        throw error;
+      }
+      if(projectError){
+        throw projectError;
+      }
+
+    } catch(error){
+      console.error(error);
+  }
+}
+
   useEffect(() => {
     checkSignedIn();
-  })
+    if(signedIn === true){
+      getProjects();
+    }
+  }, [signedIn]);
 
   return (
     <div className="py-3">
@@ -40,9 +69,10 @@ export default function LeftPnlProjects() {
       </h1>
 
       <div className="flex flex-col gap-2">
-        <ProjectItem isPinned={true} title={`Epic Legion`} />
-        <ProjectItem title={`Neuralink`} />
-        <ProjectItem title={`NorthStar`} />
+        {projects.slice(0, 3).map((prj) => (
+          <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
+        ))}
+        {projects.length === 0 && <h1 className="text-center text-base pb-4">No projects to show</h1>}
         <Link href={signedIn ? '/projects/create' : '/accounts/login'} className="flex items-center border-[#ffffff50] border-[1px] hover:bg-blackLight rounded-full duration-300 py-2.5">
           {/*  */}
           <div className="flex justify-center items-center flex-1">

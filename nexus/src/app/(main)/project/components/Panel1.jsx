@@ -97,8 +97,9 @@ export default async function Panel1({ prjName }) {
                         ))}
                     </div>
                     <div className='flex space-x-3 items-center'>
-                        <button className='w-5/6 text-white font-semibold border border-gray2 px-4 py-2 rounded-full transition-colors duration-300 ease-in-out hover:bg-gray2'>
-                            <Image href={Cursor} width={40} height={40}/>Request to Join
+                        <button className='w-5/6  border border-gray2 px-4 py-2 rounded-full transition-colors duration-300 ease-in-out hover:bg-gray2'>
+                            {/* <Image href={Cursor} width={40} height={40} alt='cursor' /> */}
+                            <h1 className='text-white font-semibold'>Request to Join</h1>
                         </button>
                         <button className="w-1/12 text-white font-semibold border border-gray2 flex items-center justify-center py-2 px-5 rounded-full transition-colors duration-300 ease-in-out hover:bg-gray2">...</button>
                     </div>
