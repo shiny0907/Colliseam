@@ -5,8 +5,25 @@ import { useAsyncList } from "@react-stately/data";
 import { SearchIcon } from "@/app/(main)/ui/components/miscIcons";
 import Image from "next/image";
 
+function useDebounce(value, delay) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+}
+
 export default function SearchBar({ onSearch }) {
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 500);
   const supabase = createClient();
 
   let list = useAsyncList({
@@ -21,6 +38,10 @@ export default function SearchBar({ onSearch }) {
     },
   });
 
+  useEffect(() => {
+    list.setFilterText(debouncedSearch);
+  }, [debouncedSearch]);
+
   return (
     <Autocomplete
       aria-label="Search"
@@ -28,8 +49,8 @@ export default function SearchBar({ onSearch }) {
       value={search}
       onChange={setSearch}
       onSelectionChange={(value) => onSearch(value)}
-      onInputChange={list.setFilterText}
-      inputValue={list.filterText}
+      onInputChange={(value) => setSearch(value)}
+      inputValue={search}
       isLoading={list.isLoading}
       items={list.items}
       listboxProps={{
