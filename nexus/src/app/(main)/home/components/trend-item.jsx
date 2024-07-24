@@ -18,9 +18,11 @@ export default function TrendItem({ title, description, image, link, source, dat
           <p className="opacity-75">{comments} Comments</p>
         </div>
       </div>
-      <div className="shimmer flex h-[3.5rem] w-[4.75rem] rounded-xl bg-blackLight">
-        {image && <Image src={image} alt="" fill className="object-cover" />}
-      </div>
+      {image && 
+        <div className="shimmer flex h-[3.5rem] w-[4.75rem] rounded-xl bg-blackLight">
+          {image && <Image src={image} alt="" fill className="object-cover" />}
+        </div>
+      }
     </Link>
   );
 }

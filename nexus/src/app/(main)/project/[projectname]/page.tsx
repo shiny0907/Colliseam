@@ -10,7 +10,7 @@ export default async function ProjectPage({ params }: {params: any}) {
     return (
         <>
             {params !== undefined && 
-                <div className={`flex mx-24 gap-0`}>
+                <div className={`w-full flex items-center justify-center`}>
                     <Panel1 prjName={params.projectname} />
                     <Panel2 prjName={params.projectname}/>
                 </div>

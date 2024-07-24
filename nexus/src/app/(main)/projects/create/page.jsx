@@ -14,18 +14,20 @@ import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
+import { replaceSpaces, replaceUnderscores } from '@/utils/importantfunctions2'
+
 export default function CreateProject() {
   const router = useRouter();
   const supabase = createClient();
 
-    const filesEntry = useRef(null);
-    const avatarEntry = useRef(null);
-    const [files, setFiles] = useState(null);
-    const [avatar, setAvatar] = useState(null);
-    const [chosenTags, setChosenTags] = useState(['Github']);
-    const [availableTags, setAvailableTags] = useState([]);
-    const [maxTagError, setMaxTagError] = useState('');
-    const [budgetOrNone, setBudgetOrNone] = useState("none");
+  const filesEntry = useRef(null);
+  const avatarEntry = useRef(null);
+  const [files, setFiles] = useState(null);
+  const [avatar, setAvatar] = useState(null);
+  const [chosenTags, setChosenTags] = useState(['Github']);
+  const [availableTags, setAvailableTags] = useState([]);
+  const [maxTagError, setMaxTagError] = useState('');
+  const [budgetOrNone, setBudgetOrNone] = useState("none");
 
   const [projectName, setProjectName] = useState("");
   const [about, setAbout] = useState("");
@@ -183,13 +185,14 @@ export default function CreateProject() {
   const createProjectFinal = async () => {
     setCreatingProject(true);
 
+
         
         const { data: { user }, error: userError } = await supabase.auth.getUser();
         try {
             const { data: createProjectData, error: createProjectError } = await supabase
                 .from('projects')
                 .insert([{
-                    name: projectName,
+                    name: replaceSpaces(projectName),
                     description: about,
                     tags: chosenTags,
                     looking_for: roles,
