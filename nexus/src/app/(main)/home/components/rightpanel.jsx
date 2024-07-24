@@ -5,7 +5,7 @@ import styles from "@/app/ui/styles.module.css";
 
 export default function RightPanel() {
   return (
-    <aside className={`sticky top-0 flex h-screen flex-col gap-5 border-r border-r-blackLight pt-5 text-white`}>
+    <aside className={`fixed top-0 flex h-screen flex-col gap-5 border-r border-r-blackLight pt-5 text-white`}>
       <Search />
       <div className={`flex w-full flex-grow flex-col gap-5 overflow-y-scroll ${styles.scroll} border-t border-t-blackLight pb-5`}>
         <Trending />
