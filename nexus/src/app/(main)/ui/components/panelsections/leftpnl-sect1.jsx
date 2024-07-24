@@ -29,10 +29,10 @@ export default function LeftPnlSect1() {
         <Link
           key={linkData.url}
           href={linkData.url}
-          className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-normal duration-200 ease-in-out hover:bg-blackLight"
+          className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-normal text-white duration-200 ease-in-out hover:bg-blackLight"
         >
           <Image
-            className="size-8"
+            className="size-8 text-white"
             src={pathname.includes(linkData.url) ? linkData.filledImage : linkData.image}
             alt={`Navigation Link ${linkData.name}`}
           />
