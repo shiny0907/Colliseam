@@ -31,7 +31,6 @@ export default function SearchBar({ onSearch }) {
       const { data, error } = await supabase.rpc("search_data", { filter_text: filterText });
       if (error) console.error(error);
 
-      console.log(data);
       return {
         items: data,
       };
@@ -48,11 +47,13 @@ export default function SearchBar({ onSearch }) {
       placeholder="Explore"
       value={search}
       onChange={setSearch}
-      onSelectionChange={(value) => onSearch(value)}
       onInputChange={(value) => setSearch(value)}
       inputValue={search}
       isLoading={list.isLoading}
       items={list.items}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") onSearch(search);
+      }}
       listboxProps={{
         className: "w-full bg-black text-white rounded-2xl p-6 border border-blackLight",
         classNames: {
@@ -72,7 +73,11 @@ export default function SearchBar({ onSearch }) {
       clearButtonProps={{
         className: "hidden",
       }}
-      startContent={<SearchIcon size="28" />}
+      startContent={
+        <button onClick={() => onSearch(search)}>
+          <SearchIcon size="28" />
+        </button>
+      }
       allowsCustomValue
       onClick={(e) => e.target.focus()}
     >

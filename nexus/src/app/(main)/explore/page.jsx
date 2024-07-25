@@ -2,10 +2,11 @@
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
 import SearchBar from "./components/searchBar";
-import Feed from "../home/functionality/feed";
+import PersonalizedFeed from "./components/personalizedFeed";
 
 export default function ProjectExplore() {
   const [tags, setTags] = useState([]);
+  const [searchQuery, setSearchQuery] = useState(""); // TODO: Add state as a URL parameter
   const supabase = createClient();
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function ProjectExplore() {
   }
 
   function handleSearch(value) {
-    console.log(value);
+    setSearchQuery(value);
   }
 
   return (
@@ -43,8 +44,8 @@ export default function ProjectExplore() {
           </div>
         </div>
         <div className="py-5">
-          <h1 className="mb-4 pl-5 text-2xl font-bold">You Might Like</h1>
-          <Feed />
+          <h1 className="mb-4 pl-5 text-2xl font-bold">{searchQuery ? `Search Results for "${searchQuery}"` : "You Might Like"}</h1>
+          <PersonalizedFeed searchQuery={searchQuery} />
         </div>
       </section>
       <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
