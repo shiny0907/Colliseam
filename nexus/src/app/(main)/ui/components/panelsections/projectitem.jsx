@@ -8,7 +8,7 @@ export default function ProjectItem({ isPinned = false, name, title, image, link
     title = title.slice(0, 10) + '...'
   }
   return (
-    <Link href={`/projects/${name}`} className="flex items-center gap-3 hover:bg-blackLight px-3 py-2 rounded-full duration-300">
+    <Link href={`/project/${name}`} className="flex items-center gap-3 hover:bg-blackLight px-3 py-2 rounded-full duration-300">
       <div className="flex rounded-full w-10 h-10 bg-blackLight shimmer">
         {image !== `'''default.jpg''::text'::text` &&
             <Image 

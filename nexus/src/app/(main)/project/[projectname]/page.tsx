@@ -16,7 +16,7 @@ export default async function ProjectPage({ params }: {params: any}) {
                 </div>
             }
 
-            {params === undefined &&
+            {params === 'undefined' &&
 
                 <div>
                     <h1>The Project you were looking for was not found.</h1>

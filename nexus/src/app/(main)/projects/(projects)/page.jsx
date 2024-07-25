@@ -10,6 +10,7 @@ export default async function Projects() {
     if (projectsError) throw projectsError;
 
     projects = projectsData;
+    // console.log(projects);
 
     // console.log(projects);
   } catch (error) {

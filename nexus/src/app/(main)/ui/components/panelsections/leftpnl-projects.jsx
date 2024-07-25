@@ -39,7 +39,7 @@ export default function LeftPnlProjects() {
 
       if(projectData){
         setProjects(projectData || []);
-        console.log(projectData);
+        // console.log(projectData);
       }
 
       if(error){

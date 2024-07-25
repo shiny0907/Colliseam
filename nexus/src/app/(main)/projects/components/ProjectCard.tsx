@@ -20,6 +20,14 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
     thumbnail_url: string, 
     budget: number 
   }) {
+
+    if(description.length >= 130) {
+      description = description.slice(0, 130) + '...'
+    }
+
+    console.log( 'Logs ' + name, owner, description, userMembers, tags, thumbnail_url, budget)
+
+
   const supabase = createClient()
   let [ownerUsername, setOwnerUsername] = useState('...')
   // let memberUsernames = []
