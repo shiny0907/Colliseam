@@ -84,10 +84,17 @@ export default function PostHeader({
         </div>
       </div>
 
-      <Dropdown placement="bottom-end" shouldBlockScroll={false}>
+      <Dropdown
+        placement="bottom-end"
+        shouldBlockScroll={false}
+        classNames={{
+          content: "p-0",
+        }}
+        offset={-5}
+      >
         <DropdownTrigger>
           <button className="flex h-9 w-9 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
-            <BiDotsHorizontalRounded className="h-[20px] w-[20px] opacity-70" />
+            <BiDotsHorizontalRounded className="h-5 w-5 opacity-70" />
           </button>
         </DropdownTrigger>
         <DropdownMenu
@@ -96,35 +103,36 @@ export default function PostHeader({
             title: "text-sm font-semibold flex gap-1.5 items-center",
           }}
           classNames={{
+            base: "p-0",
             list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
           }}
         >
-          <DropdownItem>
+          <DropdownItem textValue="Share">
             <Share />
             Share
           </DropdownItem>
           {isSelf ? (
-            <DropdownItem>
+            <DropdownItem textValue="Edit">
               <Edit />
               Edit
             </DropdownItem>
           ) : (
-            <DropdownItem>
+            <DropdownItem textValue="See Less of This">
               <Unhappy />
               See Less of This
             </DropdownItem>
           )}
-          <DropdownItem>
+          <DropdownItem textValue="Copy Link">
             <Copy />
             Copy Link
           </DropdownItem>
           {isSelf ? (
-            <DropdownItem className="text-red-700">
+            <DropdownItem className="text-red-700" textValue="Delete">
               <Delete />
               Delete
             </DropdownItem>
           ) : (
-            <DropdownItem className="text-red-700">
+            <DropdownItem className="text-red-700" textValue="Report">
               <Report />
               Report
             </DropdownItem>
