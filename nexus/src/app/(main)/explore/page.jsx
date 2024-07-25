@@ -3,11 +3,16 @@ import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
 import SearchBar from "./components/searchBar";
 import PersonalizedFeed from "./components/personalizedFeed";
+import { Tabs, Tab } from "@nextui-org/react";
+import { useSearchParams, usePathname, useRouter } from "next/navigation";
 
 export default function ProjectExplore() {
   const [tags, setTags] = useState([]);
-  const [searchQuery, setSearchQuery] = useState(""); // TODO: Add state as a URL parameter
+  const [searchQuery, setSearchQuery] = useState("");
   const supabase = createClient();
+  const searchParams = useSearchParams();
+  const { replace } = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     fetchTags();
@@ -21,6 +26,11 @@ export default function ProjectExplore() {
 
   function handleSearch(value) {
     setSearchQuery(value);
+    const params = new URLSearchParams(searchParams);
+    if (value) params.set("search", value);
+    else params.delete("search");
+
+    replace(`${pathname}?${params.toString()}`);
   }
 
   return (
@@ -29,22 +39,52 @@ export default function ProjectExplore() {
         <div className="border-b border-blackLight p-5">
           <SearchBar onSearch={handleSearch} />
         </div>
-        <div className="border-b border-blackLight p-5">
-          <h1 className="mb-4 text-2xl font-bold">Popular Tags</h1>
-          <div className="grid grid-cols-4 grid-rows-3 gap-2">
-            {tags.map((tag) => (
-              <button
-                key={tag.name}
-                className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-[#ffffff50]"
+        {searchQuery ? (
+          <div className="border-b border-blackLight">
+            <div className="flex w-full flex-col">
+              <Tabs
+                aria-label="Explore"
+                variant="underlined"
+                classNames={{
+                  base: "border-b border-blackLight w-full",
+                  tabList: "overflow-x-hidden py-0 px-5",
+                  tab: "py-2 h-12",
+                }}
+                color="white"
               >
-                <p>{tag.name}</p>
-                <p className="text-xs text-gray2">{tag.num_posts} Posts</p>
-              </button>
-            ))}
+                <Tab key="tags" title="Tags">
+                  <div className="flex flex-col">tags</div>
+                </Tab>
+                <Tab key="projects" title="Projects">
+                  {" "}
+                  <div className="flex flex-col">projects</div>
+                </Tab>
+
+                <Tab key="users" title="Users">
+                  {" "}
+                  <div className="flex flex-col">users</div>
+                </Tab>
+              </Tabs>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="border-b border-blackLight p-5">
+            <h1 className="mb-4 text-2xl font-bold">Popular Tags</h1>
+            <div className="grid grid-cols-4 grid-rows-3 gap-2">
+              {tags.map((tag) => (
+                <button
+                  key={tag.name}
+                  className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-[#ffffff50]"
+                >
+                  <p>{tag.name}</p>
+                  <p className="text-xs text-gray2">{tag.num_posts} Posts</p>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="py-5">
-          <h1 className="mb-4 pl-5 text-2xl font-bold">{searchQuery ? `Search Results for "${searchQuery}"` : "You Might Like"}</h1>
+          <h1 className="mb-4 pl-5 text-2xl font-bold">{searchQuery ? `Posts with "${searchQuery}"` : "You Might Like"}</h1>
           <PersonalizedFeed searchQuery={searchQuery} />
         </div>
       </section>

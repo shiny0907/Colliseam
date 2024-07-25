@@ -8,12 +8,14 @@ export default function PersonalizedFeed({
   sortBy = "created_at",
   includesAllTags = [],
   includesAnyTags = [],
-  project,
+  project = null,
   viewMode = "Big",
+  initialLimit = 10,
+  styleOverrides = "",
 }) {
   const [feed, setFeed] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(initialLimit);
 
   const supabase = createClient();
 
@@ -35,8 +37,9 @@ export default function PersonalizedFeed({
       const { data, error } = await supabase.rpc("get_posts", {
         search_query: searchQuery,
         sort_by: sortBy,
-        includes_all_tags: includesAllTags,
-        includes_any_tags: includesAnyTags,
+        includes_all_tags: null,
+        includes_any_tags: null,
+        project_id: project,
         result_limit: limit,
       });
       if (error) {
@@ -44,6 +47,7 @@ export default function PersonalizedFeed({
         setLoading(false);
         return;
       }
+      console.log(data);
       setFeed(translateData(data, userData));
       setLoading(false);
     };
@@ -95,7 +99,13 @@ export default function PersonalizedFeed({
   return (
     <div className="flex w-full flex-col">
       {feed.map((post) => (
-        <Post key={post.bodyData.postID} headerData={post.headerData} bodyData={post.bodyData} footerData={post.footerData} />
+        <Post
+          key={post.bodyData.postID}
+          headerData={post.headerData}
+          bodyData={post.bodyData}
+          footerData={post.footerData}
+          styleOverrides={styleOverrides}
+        />
       ))}
     </div>
   );
