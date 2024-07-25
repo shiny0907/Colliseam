@@ -34,8 +34,7 @@ export default function Panel2Client({project = [], userID}) {
                 }
             </div>
             <div className='w-full border-t border-t-blackLight py-4'/>
-            <div className='h-full px-4 flex flex-col space-y-4 mt-4 w-full bg-red-500 text-white'>
-                wwwww
+            <div className='h-full px-4 flex flex-col space-y-4 mt-4 w-full text-white'>
                 <PersonalizedFeed project={project.id} initialLimit={5}/> 
             </div>
             <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
