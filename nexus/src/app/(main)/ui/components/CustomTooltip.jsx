@@ -41,10 +41,10 @@ const CustomTooltip = ({
               </div>
             </div>
             <div className="flex gap-1">
-              <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
+              <div className="flex size-10 items-center justify-center rounded-full border border-white/50 p-[.6rem]">
                 <Message />
               </div>
-              <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
+              <div className="flex size-10 items-center justify-center rounded-full border border-white/50 p-[.6rem]">
                 <Follow />
               </div>
             </div>

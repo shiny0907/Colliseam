@@ -102,7 +102,7 @@ export default function PostHeader({
         classNames={{
           content: "p-0",
         }}
-        offset={-5}
+        offset={0}
       >
         <DropdownTrigger>
           <button className="flex h-9 w-9 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
