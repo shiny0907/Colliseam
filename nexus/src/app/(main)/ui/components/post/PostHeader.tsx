@@ -156,20 +156,30 @@ export default function PostHeader({
         onOpenChange={deleteModal.onOpenChange}
         aria-label="Delete Post"
         classNames={{
-          backdrop: "bg-black/60 bg-opacity-60",
+          backdrop: "bg-white/10 backdrop-opacity-10",
         }}
         hideCloseButton
+        size="sm"
       >
         <ModalContent>
           {(onClose) => (
-            <div className="rounded-xl border border-blackLight bg-black p-4 text-white">
-              <h1 className="text-lg font-bold">Delete Post</h1>
-              <p className="mt-2 text-sm">Are you sure you want to delete this post?</p>
-              <div className="mt-4 flex justify-end">
-                <button className="text-sm" onClick={onClose}>
+            <div className="flex flex-col items-center gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
+              <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M30.5 30.5V16.8125M30.5 40.6453V40.7656M57.875 30.5C57.875 45.6188 45.6188 57.875 30.5 57.875C15.3812 57.875 3.125 45.6188 3.125 30.5C3.125 15.3812 15.3812 3.125 30.5 3.125C45.6188 3.125 57.875 15.3812 57.875 30.5Z"
+                  stroke="#D6382D"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <h2 className="text-xl font-bold">Are you sure?</h2>
+              <p className="w-2/3 text-center text-sm text-gray">This post will delete immediately. This action cannot be undone.</p>
+              <div className="flex gap-2 font-semibold">
+                <button className="flex items-center justify-center gap-1.5 rounded-full bg-blackLight px-10 py-2.5" onClick={onClose}>
                   Cancel
                 </button>
-                <button className="ml-2 text-sm text-red-700" onClick={deletePost}>
+                <button className="flex items-center justify-center gap-1.5 rounded-full bg-red-700 px-10 py-2.5" onClick={deletePost}>
                   Delete
                 </button>
               </div>
