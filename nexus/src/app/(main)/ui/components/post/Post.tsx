@@ -21,7 +21,14 @@ export default function Post({
   const router = useRouter();
   const handlePostClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
-    if ((e.target as Element).closest("button") || (e.target as Element).closest("a")) {
+    const targetElement = e.target as Element;
+
+    if (targetElement.closest("button") || targetElement.closest("a")) {
+      return;
+    }
+
+    const zIndex = window.getComputedStyle(targetElement).zIndex;
+    if (zIndex && parseInt(zIndex, 10) > 5) {
       return;
     }
 
