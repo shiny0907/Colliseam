@@ -73,6 +73,7 @@ export default function PersonalizedFeed({
           tags: item.tags,
           time: item.date_created,
           profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${item.profile_picture}`,
+          postID: item.post_id,
         },
 
         bodyData: {

@@ -1,5 +1,5 @@
 import type { Config } from "tailwindcss";
-const {nextui} = require("@nextui-org/react");
+const { nextui } = require("@nextui-org/react");
 
 const config: Config = {
   content: [
@@ -15,19 +15,19 @@ const config: Config = {
       },
 
       colors: {
-        primary: "var(--primary)",
-        cyan: "var(--cyan)",
-        purple: "var(--purple)",
+        primary: "rgb(var(--primary) / <alpha-value>)",
+        cyan: "rgb(var(--cyan) / <alpha-value>)",
+        purple: "rgb(var(--purple) / <alpha-value>)",
 
-        black: "var(--black)",
-        blackLight: "var(--blackLight)",
-        blackLighter: "var(--blackLighter)",
+        black: "rgb(var(--black) / <alpha-value>)",
+        blackLight: "rgb(var(--blackLight) / <alpha-value>)",
+        blackLighter: "rgb(var(--blackLighter) / <alpha-value>)",
 
-        white: "var(--white)",
-        gray: "var(--gray)",
-        gray2: "var(--gray2)",
+        white: "rgb(var(--white) / <alpha-value>)",
+        gray: "rgb(var(--gray) / <alpha-value>)",
+        gray2: "rgb(var(--gray2) / <alpha-value>)",
 
-        bodybg: "var(--bodybg)",
+        bodybg: "rgb(var(--bodybg) / <alpha-value>)",
       },
 
       dropShadow: {

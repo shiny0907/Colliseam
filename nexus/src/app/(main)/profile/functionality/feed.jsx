@@ -79,6 +79,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
             tags: postData.flairs,
             time: postData.created_at,
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
+            postID: postData.id,
           },
           bodyData: {
             title: postData.title,

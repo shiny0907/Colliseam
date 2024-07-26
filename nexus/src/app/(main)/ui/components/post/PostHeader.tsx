@@ -5,8 +5,9 @@ import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 import CustomTooltip from "../CustomTooltip";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
-import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
+import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
+import { createClient } from "@/utils/supabase/client";
 
 export default function PostHeader({
   isSelf,
@@ -23,7 +24,18 @@ export default function PostHeader({
   tags,
   time,
   profilePicture,
+  postID,
 }: headerData) {
+  const deleteModal = useDisclosure();
+  const supabase = createClient();
+  const deletePost = async () => {
+    const { error } = await supabase.from("posts").delete().eq("id", postID);
+    if (error) {
+      console.log("Error deleting post: ", error.message);
+    }
+    deleteModal.onClose();
+  };
+
   return (
     <header className="flex justify-between">
       <div className="flex items-center">
@@ -122,12 +134,12 @@ export default function PostHeader({
               See Less of This
             </DropdownItem>
           )}
-          <DropdownItem textValue="Copy Link">
+          <DropdownItem textValue="Copy Link" onPress={() => navigator.clipboard.writeText(`${window.location.origin}/post/${postID}`)}>
             <Copy />
             Copy Link
           </DropdownItem>
           {isSelf ? (
-            <DropdownItem className="text-red-700" textValue="Delete">
+            <DropdownItem className="text-red-700" textValue="Delete" onPress={deleteModal.onOpen}>
               <Delete />
               Delete
             </DropdownItem>
@@ -139,6 +151,32 @@ export default function PostHeader({
           )}
         </DropdownMenu>
       </Dropdown>
+      <Modal
+        isOpen={deleteModal.isOpen}
+        onOpenChange={deleteModal.onOpenChange}
+        aria-label="Delete Post"
+        classNames={{
+          backdrop: "bg-black/60 bg-opacity-60",
+        }}
+        hideCloseButton
+      >
+        <ModalContent>
+          {(onClose) => (
+            <div className="rounded-xl border border-blackLight bg-black p-4 text-white">
+              <h1 className="text-lg font-bold">Delete Post</h1>
+              <p className="mt-2 text-sm">Are you sure you want to delete this post?</p>
+              <div className="mt-4 flex justify-end">
+                <button className="text-sm" onClick={onClose}>
+                  Cancel
+                </button>
+                <button className="ml-2 text-sm text-red-700" onClick={deletePost}>
+                  Delete
+                </button>
+              </div>
+            </div>
+          )}
+        </ModalContent>
+      </Modal>
     </header>
   );
 }

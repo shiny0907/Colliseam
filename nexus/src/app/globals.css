@@ -13,20 +13,19 @@
 }
 
 :root {
-  --primary: #2746e6;
-  --cyan: #00c2ff;
-  --cyan: rgb(0, 194, 255);
-  --purple: #8f5aff;
+  --primary: 39 70 230;
+  --cyan: 0 194 255;
+  --purple: 143 90 255;
 
-  --black: #111;
-  --blackLight: #222;
-  --blackLighter: #333;
+  --black: 17 17 17;
+  --blackLight: 34 34 34;
+  --blackLighter: 51 51 51;
 
-  --white: #fff;
-  --gray: #c8d3df;
-  --gray2: #8d96a0;
+  --white: 255 255 255;
+  --gray: 200 211 223;
+  --gray2: 141 150 160;
 
-  --bodybg: #111;
+  --bodybg: 17 17 17;
 }
 
 /* Utility Classes */
