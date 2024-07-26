@@ -57,14 +57,14 @@ button {
 }
 
 .gra-blueToCyan {
-  background: linear-gradient(to right, var(--primary), var(--cyan));
+  background: linear-gradient(to right, rgb(var(--primary)), rgb(var(--cyan)));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gra-blueToPurple {
-  background: linear-gradient(to right, var(--primary), var(--purple));
+  background: linear-gradient(to right, rgb(var(--primary)), rgb(var(--purple)));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -78,7 +78,7 @@ body::-webkit-scrollbar {
 
 /* Track */
 body::-webkit-scrollbar-track {
-  background: var(--black);
+  background: rgb(var(--black));
 }
 
 /* Handle */
