@@ -15,7 +15,7 @@ export interface headerData {
   tags: string[];
   time: string;
   profilePicture: string | StaticImport;
-  admin: boolean;
+  postID: number;
 }
 export interface bodyData {
   title: string;

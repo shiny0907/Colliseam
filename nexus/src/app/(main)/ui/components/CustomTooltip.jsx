@@ -41,12 +41,9 @@ const CustomTooltip = ({
               </div>
             </div>
             <div className="flex gap-1">
-              <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
-                <Message />
-              </div>
-              <div className="flex size-10 items-center justify-center rounded-full border border-[#ffffff50] p-[.6rem]">
-                <Follow />
-              </div>
+              <button className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
+                Follow
+              </button>
             </div>
           </nav>
 
@@ -73,7 +70,7 @@ const CustomTooltip = ({
               <p className="text-sm">
                 <strong>{userFollowing}</strong> Following
               </p>
-              <p className="ml-auto flex items-center gap-1 rounded-full bg-[linear-gradient(97deg,_#2746E6_0%,_#9E00FF_99.79%)] px-3 py-1 text-sm">
+              <p className="ml-auto flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-sm">
                 <Image src={logo} className="size-5" alt="nexus logo" /> <strong>{userPoints}</strong>
               </p>
             </div>

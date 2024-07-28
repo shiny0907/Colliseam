@@ -43,7 +43,16 @@ export default function LeftPnlSect1() {
       <button className="mb-5 mt-2 rounded-full bg-primary py-2.5 text-base font-bold hover:bg-[#2D4FFF]" onClick={onOpen}>
         Create Post
       </button>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
+      <Modal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        size="2xl"
+        hideCloseButton
+        scrollBehavior="inside"
+        classNames={{
+          backdrop: "bg-black/60",
+        }}
+      >
         <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
       </Modal>
     </div>

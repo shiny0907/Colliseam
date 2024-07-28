@@ -74,17 +74,17 @@ export default function ProjectExplore() {
               {tags.map((tag) => (
                 <button
                   key={tag.name}
-                  className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-[#ffffff50]"
+                  className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-white/50"
                 >
                   <p>{tag.name}</p>
-                  <p className="text-xs text-gray2">{tag.num_posts} Posts</p>
+                  <p className="text-xs text-white/50">{tag.num_posts} Posts</p>
                 </button>
               ))}
             </div>
           </div>
         )}
         <div className="py-5">
-          <h1 className="mb-4 pl-5 text-2xl font-bold">{searchQuery ? `Posts with "${searchQuery}"` : "You Might Like"}</h1>
+          <h1 className="pb-5 pl-5 text-2xl font-bold">{searchQuery ? `Posts with "${searchQuery}"` : "You Might Like"}</h1>
           <PersonalizedFeed searchQuery={searchQuery} />
         </div>
       </section>

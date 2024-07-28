@@ -56,7 +56,7 @@ export default function Feed() {
             tags: postData.flairs,
             time: postData.created_at,
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
-            admin: authorData.admin,
+            postID: postData.id,
           },
           bodyData: {
             title: postData.title,
