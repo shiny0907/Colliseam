@@ -32,7 +32,7 @@ export default function Feed() {
         .select(
           `
         *,
-        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
+        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
       `,
         )
         .order("created_at", { ascending: false });
@@ -56,6 +56,7 @@ export default function Feed() {
             tags: postData.flairs,
             time: postData.created_at,
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
+            admin: authorData.admin,
           },
           bodyData: {
             title: postData.title,
