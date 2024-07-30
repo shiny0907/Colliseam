@@ -86,8 +86,8 @@ export default function Feed() {
 
   return (
     <>
-      <div className={`w-full bg-black text-white`}>
-        <nav className="flex justify-between border-b border-blackLight font-medium text-white">
+      <div className={`relative w-full bg-black text-white`}>
+        <nav className="sticky top-0 z-50 flex justify-between border-b border-blackLight bg-black font-medium text-white">
           <button className="text-bold flex w-1/2 items-center justify-center py-4 duration-200 hover:text-white/75">For you</button>
           <button className="flex w-1/2 items-center justify-center py-4 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
