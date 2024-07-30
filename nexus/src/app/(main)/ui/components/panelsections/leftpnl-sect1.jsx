@@ -93,10 +93,10 @@ export default function LeftPnlSect1() {
           ],
           content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
         }}
-        content={"Create Project"}
+        content={"Create Post"}
       >
         <button className="mt-2 rounded-full bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
-          <Image className="size-8 text-white" src={Plus} alt={`Create Project Icon`} />
+          <Image className="size-8 text-white" src={Plus} alt={`Create Post Icon`} />
         </button>
       </Tooltip>
 

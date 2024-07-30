@@ -1,7 +1,6 @@
 "use client";
 
 import LeftPnlSect1 from "./panelsections/leftpnl-sect1";
-import LeftPnlTags from "./panelsections/leftpnl-tags";
 import LeftPnlProjects from "./panelsections/leftpnl-projects";
 import LeftPnlPFP from "./panelsections/leftpnl-pfp";
 
@@ -20,7 +19,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
   return (
     <>
       <div className="sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
-        <div className={`flex flex-grow flex-col items-center overflow-y-scroll ${styles.scroll}`}>
+        <div className={`flex flex-grow flex-col items-center overflow-y-scroll pb-8 pl-[6px] ${styles.scroll}`}>
           <Link href="/home" className="my-5 px-2.5">
             <Image className="size-12" src={NexusIcon} alt="Nexus Logo" />
           </Link>
