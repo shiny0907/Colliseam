@@ -346,3 +346,9 @@ input:-internal-autofill-selected {
 
   opacity: 1;
 }
+
+.Tooltip[role="tooltip"]::before {
+  clip-path: polygon(0 7%, 0% 100%, 93% 100%);
+  left: -4px !important;
+  border-radius: 0 0 0 2px;
+}

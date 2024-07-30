@@ -86,27 +86,10 @@ export default function Feed() {
 
   return (
     <>
-      <div className={`mt-2 w-full bg-black text-white`}>
-        <nav className="flex justify-between border-b border-blackLight px-4 pb-2 text-sm">
-          <button className="flex items-center gap-1 rounded-xl px-2 py-1 duration-200 hover:bg-blackLight">
-            <IoFilter className="text-lg" />
-            <p>Filter</p>
-          </button>
-          <div className="group relative h-full">
-            <button className="flex items-center gap-1 rounded-xl px-2 py-1 duration-200 group-hover:bg-blackLight">
-              <PiSquaresFourLight className="text-xl" />
-              <p>Card View</p>
-            </button>
-
-            <div className="invisible absolute z-10 flex flex-col rounded-xl bg-blackLight group-hover:visible">
-              <button className="rounded-t-xl border-b border-black px-4 py-2 duration-200 hover:bg-black" onClick={() => changeDisplay("Compact")}>
-                List View
-              </button>
-              <button className="rounded-b-xl px-4 py-2 duration-200 hover:bg-black" onClick={() => changeDisplay("Big")}>
-                Card View
-              </button>
-            </div>
-          </div>
+      <div className={`w-full bg-black text-white`}>
+        <nav className="flex justify-between border-b border-blackLight font-medium text-white">
+          <button className="text-bold flex w-1/2 items-center justify-center py-4 duration-200 hover:text-white/75">For you</button>
+          <button className="flex w-1/2 items-center justify-center py-4 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
 
         {newPostsCount > 0 && (

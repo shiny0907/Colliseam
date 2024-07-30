@@ -8,7 +8,8 @@ import Home from "../../../../../../public/icons/home-home.svg";
 import HomeFilled from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
 import GlobeFilled from "../../../../../../public/icons/home-exploreFilled.svg";
-import Task from "../../../../../../public/icons/home-workIcon.svg";
+import Project from "../../../../../../public/icons/home-Project.svg";
+import ProjectFilled from "../../../../../../public/icons/home-ProjectFilled.svg";
 import Messages from "../../../../../../public/icons/home-messages.svg";
 import Bell from "../../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
@@ -39,8 +40,8 @@ export default function LeftPnlSect1() {
         {
           url: "/projects",
           name: "Projects",
-          image: Task,
-          filledImage: Task,
+          image: Project,
+          filledImage: ProjectFilled,
         },
         {
           url: "/messages",
@@ -66,8 +67,8 @@ export default function LeftPnlSect1() {
             showArrow={true}
             classNames={{
               base: [
-                // arrow color
-                "before:border before:scale-150 before:border-blackLight",
+                // arrow styles
+                "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
               ],
               content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
             }}
@@ -87,8 +88,8 @@ export default function LeftPnlSect1() {
         showArrow={true}
         classNames={{
           base: [
-            // arrow color
-            "before:bg-blackLight",
+            // arrow styles
+            "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
           ],
           content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
         }}
