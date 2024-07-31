@@ -163,15 +163,22 @@ export default function PostHeader({
       >
         <ModalContent>
           {(onClose) => (
-            <div className="flex flex-col gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
+            <div className="mt-12 flex w-80 flex-col gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
               <div className="flex flex-col items-center gap-5">
-                <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  className="rounded-full bg-[#D6382D] bg-opacity-15 p-2.5"
+                  width="46"
+                  height="46"
+                  viewBox="0 0 35 39"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <path
-                    d="M30.5 30.5V16.8125M30.5 40.6453V40.7656M57.875 30.5C57.875 45.6188 45.6188 57.875 30.5 57.875C15.3812 57.875 3.125 45.6188 3.125 30.5C3.125 15.3812 15.3812 3.125 30.5 3.125C45.6188 3.125 57.875 15.3812 57.875 30.5Z"
+                    d="M2.5 8.58088H32.5M13.75 28.4338V16.5221M21.25 28.4338V16.5221M25 36.375H10C7.92893 36.375 6.25 34.5973 6.25 32.4044V10.5662C6.25 9.46973 7.08947 8.58088 8.125 8.58088H26.875C27.9105 8.58088 28.75 9.46973 28.75 10.5662V32.4044C28.75 34.5973 27.0711 36.375 25 36.375ZM13.75 8.58088H21.25C22.2855 8.58088 23.125 7.69204 23.125 6.59559V4.61029C23.125 3.51385 22.2855 2.625 21.25 2.625H13.75C12.7145 2.625 11.875 3.51385 11.875 4.61029V6.59559C11.875 7.69204 12.7145 8.58088 13.75 8.58088Z"
                     stroke="#D6382D"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
                   />
                 </svg>
 
