@@ -163,12 +163,12 @@ export default function PostHeader({
       >
         <ModalContent>
           {(onClose) => (
-            <div className="mt-12 flex w-80 flex-col gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
+            <div className="mt-12 flex w-96 flex-col gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
               <div className="flex flex-col items-center gap-5">
                 <svg
                   className="rounded-full bg-[#D6382D] bg-opacity-15 p-2.5"
-                  width="46"
-                  height="46"
+                  width="55"
+                  height="55"
                   viewBox="0 0 35 39"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
