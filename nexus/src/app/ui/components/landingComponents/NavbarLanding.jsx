@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Logo from "../../../../public/nexusbrand/newLogo.png";
-import TransitionLink from "./TransitionLink";
+import Logo from "../../../../../public/nexusbrand/newLogo.png";
+import TransitionLink from "../TransitionLink";
 
 const NavbarLanding = ({ isFullScreen }) => {
   return (
