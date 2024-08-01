@@ -71,7 +71,7 @@ export default function LeftPnlProjects() {
         }}
         content={"Create Project"}
       >
-        <button className="group my-2 rounded-full border border-blackLight p-2.5 text-white hover:bg-white hover:stroke-black">
+        <button className="group my-2 rounded-full border border-white/50 p-2.5 text-white hover:bg-white hover:stroke-black">
           <svg
             className="stroke-white group-hover:stroke-black"
             ref={svgRef}
@@ -81,7 +81,7 @@ export default function LeftPnlProjects() {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
         </button>
       </Tooltip>
