@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
-import CustomTooltip from "../CustomTooltip";
+import { ProfileTooltip, TagTooltip } from "../CustomTooltip";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
@@ -39,7 +39,7 @@ export default function PostHeader({
   return (
     <header className="flex justify-between">
       <div className="flex items-center">
-        <CustomTooltip
+        <ProfileTooltip
           profilePicture={profilePicture}
           displayName={displayName}
           href={href}
@@ -53,11 +53,11 @@ export default function PostHeader({
           userSkills={userSkills}
         >
           <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
-        </CustomTooltip>
+        </ProfileTooltip>
 
         <div className="ml-2 flex flex-col">
           <div className="flex items-center">
-            <CustomTooltip
+            <ProfileTooltip
               profilePicture={profilePicture}
               displayName={displayName}
               href={href}
@@ -73,7 +73,7 @@ export default function PostHeader({
               <Link href={href} className="text-base font-bold leading-tight">
                 {displayName}
               </Link>
-            </CustomTooltip>
+            </ProfileTooltip>
 
             <time className="pointer-events-none ml-2 text-xs opacity-75">
               <TimeAgo date={time} />
@@ -83,9 +83,11 @@ export default function PostHeader({
             {tags &&
               tags.map((tagName, i) => {
                 return (
-                  <li key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">
-                    {tagName}
-                  </li>
+                  <TagTooltip key={i} tagName={tagName}>
+                    <li key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                      {tagName}
+                    </li>
+                  </TagTooltip>
                 );
               })}
             {
