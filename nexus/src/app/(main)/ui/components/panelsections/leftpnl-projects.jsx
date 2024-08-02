@@ -71,7 +71,7 @@ export default function LeftPnlProjects() {
         }}
         content={"Create Project"}
       >
-        <button className="group my-2 rounded-full border border-blackLight p-2.5 text-white hover:bg-white hover:stroke-black">
+        <button className="group my-2 rounded-full border border-white/50 p-2.5 text-white hover:bg-white hover:stroke-black">
           <svg
             className="stroke-white group-hover:stroke-black"
             ref={svgRef}
