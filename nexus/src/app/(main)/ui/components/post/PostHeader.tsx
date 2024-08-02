@@ -188,7 +188,7 @@ export default function PostHeader({
                 <button className="flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={onClose}>
                   Cancel
                 </button>
-                <button className="flex w-full justify-center gap-1.5 rounded-full bg-[#D6382D] py-2" onClick={deletePost}>
+                <button className="bg-danger flex w-full justify-center gap-1.5 rounded-full py-2" onClick={deletePost}>
                   Delete
                 </button>
               </div>
