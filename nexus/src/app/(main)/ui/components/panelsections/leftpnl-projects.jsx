@@ -1,8 +1,10 @@
 import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@nextui-org/react";
+import Link from 'next/link';
 
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
+
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -71,7 +73,7 @@ export default function LeftPnlProjects() {
         }}
         content={"Create Project"}
       >
-        <button className="group my-2 rounded-full border border-white/50 p-2.5 text-white hover:bg-white hover:stroke-black">
+        <Link href="/projects/create" className="group my-2 rounded-full border border-white/50 p-2.5 text-white hover:bg-white hover:stroke-black">
           <svg
             className="stroke-white group-hover:stroke-black"
             ref={svgRef}
@@ -83,7 +85,7 @@ export default function LeftPnlProjects() {
           >
             <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
-        </button>
+        </Link>
       </Tooltip>
 
       {projects.slice(0, 3).map((prj) => (

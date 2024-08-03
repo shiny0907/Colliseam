@@ -5,11 +5,7 @@ import Image from "next/image";
 import Tag from "@/app/ui/components/Tag";
 import { Avatar, AvatarGroup } from "@nextui-org/react";
 
-import styles from "@/app/ui/styles.module.css";
-import Default from "../../../../../public/images/default-jobs.jpg";
-import Cursor from "../../../../../public/icons/project-cursor.svg";
-
-import { replaceSpaces, replaceUnderscores } from "@/utils/importantfunctions2";
+import { replaceUnderscores } from "@/utils/importantfunctions2";
 
 export default async function Panel1({ prjName }) {
   const supabase = createClient();
