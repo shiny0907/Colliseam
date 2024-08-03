@@ -21,7 +21,7 @@ export default async function Tags() {
         {followedTags.map((tagData) => {
           return <TagItem key={tagData.slug} name={tagData.name} slug={tagData.slug} numPosts={tagData.num_posts} />;
         })}
-        <button className="mt-1.5 text-sm opacity-50">View More</button>
+        <button className="mt-1.5 ml-3 text-sm opacity-50">View More</button>
       </div>
     </>
   );

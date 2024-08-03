@@ -66,12 +66,12 @@ export function ProfileTooltip({
                 ))}
               </ol>
 
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-3 flex items-center text-sm gap-2">
                 <p>
-                  <strong>{userFollowers}</strong> <span className="opacity-70">Followers</span>
+                  <strong>{userFollowers}</strong> <span className="opacity-75">Followers</span>
                 </p>
                 <p>
-                  <strong>{userFollowing}</strong> <span className="opacity-70">Following</span>
+                  <strong>{userFollowing}</strong> <span className="opacity-75">Following</span>
                 </p>
 
                 <p className="ml-auto flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-sm">
@@ -119,14 +119,14 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
             <LinesEllipsis text={tag.description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
             <div className="mt-3 flex items-center gap-2 text-sm">
               <p>
-                <strong>{tag.num_followers}</strong> <span className="opacity-70">Followers</span>
+                <strong>{tag.num_followers}</strong> <span className="opacity-75">Followers</span>
               </p>
               <p>
-                <strong>{tag.num_posts}</strong> <span className="opacity-70">Posts</span>
+                <strong>{tag.num_posts}</strong> <span className="opacity-75">Posts</span>
               </p>
-              <p className="ml-auto opacity-70">Improve Tag Info</p>
+              <p className="ml-auto opacity-75">Improve Tag Info</p>
             </div>
-            <button className="mt-3 w-full rounded-full bg-white py-2 text-center text-base font-bold text-black hover:bg-primary hover:text-white">
+            <button className="mt-3 w-full rounded-full bg-white py-2 text-center text-sm font-bold text-black hover:bg-primary hover:text-white">
               Follow
             </button>
           </div>
