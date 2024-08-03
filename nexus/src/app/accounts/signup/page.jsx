@@ -206,7 +206,7 @@ export default function SignUpPage() {
               <input
                 type="email"
                 name="email"
-                className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
+                className="w-full rounded-full border border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
               />
             </div>
 
@@ -224,7 +224,7 @@ export default function SignUpPage() {
                 <input
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
+                  className="w-full rounded-full border border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
                 />
               </div>
             </div>
@@ -236,14 +236,14 @@ export default function SignUpPage() {
 
           <div className="relative my-6 flex w-full justify-center">
             <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-blackLight"></div>
-            <h2 className="font-fira z-10 bg-black px-5 font-semibold text-base leading-none text-[#ffffff50]">OR</h2>
+            <h2 className="font-fira z-10 bg-black px-5 font-semibold text-base leading-none text-white/50">OR</h2>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-3">
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-4">
               <Image src={Google} className="size-6" /> Sign In With Google
             </button>
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-3">
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-4">
               <FaGithub className="size-6" /> Sign In With Github
             </button>
           </article>
