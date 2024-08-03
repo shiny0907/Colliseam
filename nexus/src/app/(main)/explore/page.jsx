@@ -77,7 +77,7 @@ export default function ProjectExplore() {
                   className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-white/50"
                 >
                   <p>{tag.name}</p>
-                  <p className="text-xs text-white/50">{tag.num_posts} Posts</p>
+                  <p className="text-xs font-medium text-white/75">{tag.num_posts} Posts</p>
                 </button>
               ))}
             </div>
