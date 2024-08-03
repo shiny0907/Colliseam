@@ -60,7 +60,7 @@ export function ProfileTooltip({
 
               <ol className="mt-3 flex flex-wrap items-center gap-2">
                 {userSkills.map((tagName, i) => (
-                  <li key={i} className="rounded-full bg-blackLight px-2 py-1 text-sm">
+                  <li key={i} className="rounded-full bg-blackLight px-2 py-1 text-xs">
                     {tagName}
                   </li>
                 ))}
