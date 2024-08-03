@@ -2,6 +2,8 @@
 import createMDX from "@next/mdx";
 
 const nextConfig = {
+  transpilePackages: ["three"],
+
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   experimental: {
     // serverActions: false
@@ -35,10 +37,8 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "encrypted-tbn0.gstatic.com",
-      }
+      },
     ],
-    // loader: "custom",
-    // loaderFile: "./supabase-image-loader.js",
   },
 };
 

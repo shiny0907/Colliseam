@@ -25,6 +25,8 @@
   --gray: 200 211 223;
   --gray2: 141 150 160;
 
+  --danger: 214 56 45;
+
   --bodybg: 17 17 17;
 }
 
@@ -345,4 +347,11 @@ input:-internal-autofill-selected {
   left: calc(50% - var(--circle-size));
 
   opacity: 1;
+}
+
+.Tooltip[role="tooltip"]::before {
+  border-width: 0 0 1px 1px;
+  left: 0px !important;
+  transform: translateX(-50%) translateY(-50%) rotate(45deg) scale(1) !important;
+  border-radius: 0 0 0 2px;
 }

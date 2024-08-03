@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
-import CustomTooltip from "../CustomTooltip";
+import { ProfileTooltip, TagTooltip } from "../CustomTooltip";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
@@ -39,7 +39,7 @@ export default function PostHeader({
   return (
     <header className="flex justify-between">
       <div className="flex items-center">
-        <CustomTooltip
+        <ProfileTooltip
           profilePicture={profilePicture}
           displayName={displayName}
           href={href}
@@ -53,11 +53,11 @@ export default function PostHeader({
           userSkills={userSkills}
         >
           <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
-        </CustomTooltip>
+        </ProfileTooltip>
 
         <div className="ml-2 flex flex-col">
           <div className="flex items-center">
-            <CustomTooltip
+            <ProfileTooltip
               profilePicture={profilePicture}
               displayName={displayName}
               href={href}
@@ -73,7 +73,7 @@ export default function PostHeader({
               <Link href={href} className="text-base font-bold leading-tight">
                 {displayName}
               </Link>
-            </CustomTooltip>
+            </ProfileTooltip>
 
             <time className="pointer-events-none ml-2 text-xs opacity-75">
               <TimeAgo date={time} />
@@ -83,9 +83,11 @@ export default function PostHeader({
             {tags &&
               tags.map((tagName, i) => {
                 return (
-                  <li key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">
-                    {tagName}
-                  </li>
+                  <TagTooltip key={i} tagName={tagName}>
+                    <li key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                      {tagName}
+                    </li>
+                  </TagTooltip>
                 );
               })}
             {
@@ -163,23 +165,30 @@ export default function PostHeader({
       >
         <ModalContent>
           {(onClose) => (
-            <div className="flex flex-col items-center gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
-              <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M30.5 30.5V16.8125M30.5 40.6453V40.7656M57.875 30.5C57.875 45.6188 45.6188 57.875 30.5 57.875C15.3812 57.875 3.125 45.6188 3.125 30.5C3.125 15.3812 15.3812 3.125 30.5 3.125C45.6188 3.125 57.875 15.3812 57.875 30.5Z"
-                  stroke="#D6382D"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <h2 className="text-xl font-bold">Are you sure?</h2>
-              <p className="w-2/3 text-center text-sm text-gray">This post will delete immediately. This action cannot be undone.</p>
-              <div className="flex gap-2 font-semibold">
-                <button className="flex items-center justify-center gap-1.5 rounded-full bg-blackLight px-10 py-2.5" onClick={onClose}>
+            <div className="mt-12 flex w-96 flex-col gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
+              <div className="flex flex-col items-center gap-5">
+                <div className="flex size-16 items-center justify-center rounded-full bg-[#D6382D] bg-opacity-15">
+                  <svg width="35" height="48" viewBox="0 0 35 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M2.5 8.58088H32.5M13.75 28.4338V16.5221M21.25 28.4338V16.5221M25 36.375H10C7.92893 36.375 6.25 34.5973 6.25 32.4044V10.5662C6.25 9.46973 7.08947 8.58088 8.125 8.58088H26.875C27.9105 8.58088 28.75 9.46973 28.75 10.5662V32.4044C28.75 34.5973 27.0711 36.375 25 36.375ZM13.75 8.58088H21.25C22.2855 8.58088 23.125 7.69204 23.125 6.59559V4.61029C23.125 3.51385 22.2855 2.625 21.25 2.625H13.75C12.7145 2.625 11.875 3.51385 11.875 4.61029V6.59559C11.875 7.69204 12.7145 8.58088 13.75 8.58088Z"
+                      stroke="#D6382D"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <h2 className="text-xl font-bold">Are you sure?</h2>
+                <p className="w-2/3 text-center text-sm font-semibold text-white/75">
+                  This post will delete immediately. This action cannot be undone.
+                </p>
+              </div>
+              <div className="flex gap-2.5 font-semibold">
+                <button className="flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={onClose}>
                   Cancel
                 </button>
-                <button className="flex items-center justify-center gap-1.5 rounded-full bg-red-700 px-10 py-2.5" onClick={deletePost}>
+                <button className="bg-danger flex w-full justify-center gap-1.5 rounded-full py-2" onClick={deletePost}>
                   Delete
                 </button>
               </div>

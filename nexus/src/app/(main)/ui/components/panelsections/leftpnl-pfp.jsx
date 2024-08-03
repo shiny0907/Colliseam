@@ -16,7 +16,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="leftPanelProfile fixed bottom-0 left-0 z-10 mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
+    <div className="leftPanelProfile fixed bottom-0 left-0 mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
       <button className="absolute right-0 top-0 p-3" onClick={() => setExpanded(false)}>
         <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -121,23 +121,16 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     <>
       {expanded && expandedNav}
       <div
-        className="leftPanelProfile flex cursor-pointer items-center gap-3 border-t border-t-blackLight bg-black px-5 py-3 hover:bg-blackLight"
+        className="leftPanelProfile flex cursor-pointer items-center justify-center gap-3 border-t border-t-blackLight bg-black p-2.5"
         onClick={() => setExpanded(!expanded)}
       >
         <Image
           className="rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
           alt="profile picture"
-          width={40}
-          height={40}
+          width={45}
+          height={45}
         />
-        <div>
-          <p className="font-bold leading-5">{fullName}</p>
-          <p className="text-xs opacity-60">@{username}</p>
-        </div>
-        <div className="ml-auto">
-          <IoEllipsisHorizontal />
-        </div>
       </div>
     </>
   );

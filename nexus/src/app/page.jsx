@@ -6,8 +6,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 // Components/Functions
-import NavbarLanding from "./ui/components/NavbarLanding";
-import SmoothScroll from "@/app/ui/components/SmoothScroll";
+import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
+import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
+
+import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 import { animatePageIn } from "@/utils/animations";
 
 // Images/Icons
@@ -81,8 +83,6 @@ export default function Home() {
 
   useMotionValueEvent(scrollYProgress, "change", () => {
     heroContentRef.current.style.transform = `translateY(${translateY.current})`;
-    console.log(translateY.current);
-    console.log(heroContentRef.current);
   });
 
   return (
@@ -92,6 +92,7 @@ export default function Home() {
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
+        <FloatingShapes />
         <NavbarLanding isFullScreen={isFullScreen} />
 
         <header className="relative flex min-h-[86vh] items-center justify-center">
