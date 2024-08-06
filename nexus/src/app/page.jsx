@@ -111,7 +111,7 @@ export default function Home() {
               A Place Where<span className="gra-blueToCyan"> Developers</span>
               <br /> and <span className="gra-blueToCyan">Designers</span> Unite
             </h1>
-            <p className="my-10 text-xl font-semibold text-gray xl:text-2xl">
+            <p className="my-10 text-xl font-semibold text-white/75 xl:text-2xl">
               Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
             </p>
             <div className="flex justify-center gap-4 font-semibold">
