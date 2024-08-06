@@ -162,17 +162,16 @@ export default function LoginPage() {
               </label>
             )}
 
-            <div className="group relative mb-6 ">
-      
+            <div className="group relative mb-6">
               <input
+                placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 focus:border-white/50"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/30"
               />
             </div>
 
             <div className="group relative mb-6">
-             
               <div className="relative">
                 <IoEyeOutline
                   onClick={() => setShowPassword((prev) => !prev)}
@@ -183,9 +182,10 @@ export default function LoginPage() {
                   className={`${showPassword ? "pointer-events-none opacity-0" : ""} absolute right-4 top-1/2 size-8 -translate-y-1/2 cursor-pointer p-[.3rem] duration-300`}
                 />
                 <input
+                  placeholder="Password"
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 focus:border-white/50"
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/30"
                 />
               </div>
             </div>

@@ -1,10 +1,9 @@
 import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@nextui-org/react";
-import Link from 'next/link';
+import Link from "next/link";
 
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -77,8 +76,8 @@ export default function LeftPnlProjects() {
           <svg
             className="stroke-white group-hover:stroke-black"
             ref={svgRef}
-            width="35"
-            height="35"
+            width="29"
+            height="29"
             viewBox="0 0 35 35"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
