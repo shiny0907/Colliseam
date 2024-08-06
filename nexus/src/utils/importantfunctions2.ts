@@ -8,9 +8,17 @@ export function replaceSpaces(inputString: string) {
     return replacedString;
   }
   
+// Replace underscores with spaces
+export function replaceUnderscores(inputString: string) {
   // Replace underscores with spaces
-  export function replaceUnderscores(inputString: string) {
-    // Replace underscores with spaces
-    let replacedString = inputString.replace(/_/g, ' ');
-    return replacedString;
+  let replacedString = inputString.replace(/_/g, ' ');
+  return replacedString;
+}
+
+export function openNotifications( open: boolean) {
+  if(open) {
+    let openNotifications = open;
+    return openNotifications
   }
+  return false;
+}

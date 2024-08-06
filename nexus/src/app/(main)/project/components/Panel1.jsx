@@ -24,6 +24,14 @@ export default async function Panel1({ prjName }) {
   };
   let avatarUrls = [];
 
+  let isMember = false;
+
+  project.list_members.forEach((member) => {
+    if (member === userID) {
+      isMember = true;
+    }
+  });
+
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
 
@@ -82,7 +90,7 @@ export default async function Panel1({ prjName }) {
           <div className="flex items-center space-x-3">
             <button className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
               {/* <Image href={Cursor} width={40} height={40} alt='cursor' /> */}
-              <h1 className="font-semibold text-white">Request to Join</h1>
+              <h1 className="font-semibold text-white">{isMember ? 'Go to Chat' : 'Request to Join' }</h1>
             </button>
             <button className="flex w-1/12 items-center justify-center rounded-full border border-gray2 px-5 py-2 font-semibold text-white transition-colors duration-300 ease-in-out hover:bg-gray2">
               ...
