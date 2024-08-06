@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from 'react'
 
 import { usePathname } from "next/navigation";
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
@@ -16,13 +17,23 @@ import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
 import Plus from "../../../../../../public/icons/home-plus.svg";
 import CreatePost from "../../functionality/createpost";
 
+import { openNotifications } from "@/utils/importantfunctions2";
+
 import { Tooltip } from "@nextui-org/tooltip";
 
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const pathname = usePathname();
 
+  const [open, setOpen] = useState(openNotifications());
+
+  const openNotif = () => {
+    openNotifications(!open)
+    console.log('Notifications are ' + open)
+  }
+  
   return (
+    <>
     <div className={`flex flex-col items-center gap-2 px-2.5 text-xl`}>
       {[
         {
@@ -49,12 +60,12 @@ export default function LeftPnlSect1() {
           image: Messages,
           filledImage: Messages,
         },
-        {
-          url: "/notifications",
-          name: "Notifications",
-          image: Bell,
-          filledImage: BellFilled,
-        },
+        // {
+        //   url: "/notifications",
+        //   name: "Notifications",
+        //   image: Bell,
+        //   filledImage: BellFilled,
+        // },
       ].map((linkData) => (
         <Link
           key={linkData.url}
@@ -82,6 +93,29 @@ export default function LeftPnlSect1() {
           </Tooltip>
         </Link>
       ))}
+
+
+      <Tooltip
+        offset={25}
+        placement="right"
+        showArrow={true}
+        classNames={{
+          base: [
+            // arrow styles
+            "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+          ],
+          content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+        }}
+        content={"Notifications"}
+      >
+        <button className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out hover:bg-blackLight`}
+          onClick={openNotif}  
+        >
+          <Image className="size-8 text-white" src={Bell} alt={`Notifications Icon`} />
+        </button>
+      </Tooltip>
+
+
       <Tooltip
         offset={25}
         placement="right"
@@ -113,5 +147,7 @@ export default function LeftPnlSect1() {
         <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
+    
+    </>
   );
 }
