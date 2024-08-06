@@ -5,6 +5,8 @@ import { useState } from 'react'
 
 import { usePathname } from "next/navigation";
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import Notifications from '@/app/(main)/ui/components/Notifications/Notifications'
+
 import Home from "../../../../../../public/icons/home-home.svg";
 import HomeFilled from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
@@ -16,24 +18,18 @@ import Bell from "../../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
 import CreatePost from "../../functionality/createpost";
 
-import { openNotifications } from "@/utils/importantfunctions2";
-
 import { Tooltip } from "@nextui-org/tooltip";
 
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  
   const pathname = usePathname();
 
-  const [open, setOpen] = useState(openNotifications());
-
-  const openNotif = () => {
-    openNotifications(!open)
-    console.log('Notifications are ' + open)
-  }
+  const [isOpened, setIsOpened] = useState(false);
   
   return (
     <>
-    <div className={`flex flex-col items-center gap-2 px-2.5 text-xl`}>
+    <div className={`z-[800] flex flex-col items-center gap-2 px-2.5 text-xl `}>
       {[
         {
           url: "/home",
@@ -108,7 +104,7 @@ export default function LeftPnlSect1() {
         content={"Notifications"}
       >
         <button className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out hover:bg-blackLight`}
-          onClick={openNotif}  
+          onClick={() => setIsOpened(!isOpened)}  
         >
           <Image className="size-8 text-white" src={Bell} alt={`Notifications Icon`} />
         </button>
@@ -148,6 +144,7 @@ export default function LeftPnlSect1() {
         <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
+    <Notifications isOpen={isOpened} setIsOpen={setIsOpened}/>
     
     </>
   );
