@@ -67,7 +67,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 {isFollowing ? (
                   <>
                     <button
-                      className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-[#D6382D] hover:border-[#D6382D] hover:text-white"
+                      className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-danger hover:border-danger hover:text-white"
                       onClick={toggleFollow}
                     >
                       {/* <Follow size="1.5em" className="mr-1" followed /> */}

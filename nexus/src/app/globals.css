@@ -182,10 +182,13 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:active,
 input:-internal-autofill-selected {
   -webkit-box-shadow: 0 0 0 1000px #111 inset;
-  box-shadow: 0 0 0 1000px #111 inset;
   -webkit-text-fill-color: var(--white);
-  background: var(--black) !important;
+
+  box-shadow: 0 0 0 1000px #111 inset;
   border: 2px solid #444;
+
+  background: var(--black) !important;
+  color: var(--white) !important;
 }
 
 /* Gradient Stuff */

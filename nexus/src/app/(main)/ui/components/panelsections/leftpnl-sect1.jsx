@@ -14,7 +14,6 @@ import ProjectFilled from "../../../../../../public/icons/home-ProjectFilled.svg
 import Messages from "../../../../../../public/icons/home-messages.svg";
 import Bell from "../../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
-import Plus from "../../../../../../public/icons/home-plus.svg";
 import CreatePost from "../../functionality/createpost";
 
 import { openNotifications } from "@/utils/importantfunctions2";
@@ -129,8 +128,10 @@ export default function LeftPnlSect1() {
         }}
         content={"Create Post"}
       >
-        <button className="mt-2 rounded-full bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
-          <Image className="size-8 text-white" src={Plus} alt={`Create Post Icon`} />
+        <button className="mt-2 rounded-full border border-transparent bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
+          <svg className="stroke-white" width="29" height="29" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
         </button>
       </Tooltip>
 

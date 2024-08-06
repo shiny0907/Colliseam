@@ -12,7 +12,7 @@ export default function TrendItem({ title, description, image, link, source, dat
           {/* <TimeAgo date={date} className="text-xs opacity-75" /> */}
         </div>
         <h1 className={`text-base font-semibold`}>{description}</h1>
-        <div className="flex gap-2 text-xs">
+        <div className="flex gap-2 font-medium text-xs">
           <p className="opacity-75">{upvotes} Upvotes</p>
           <p className="opacity-75"> • </p>
           <p className="opacity-75">{comments} Comments</p>

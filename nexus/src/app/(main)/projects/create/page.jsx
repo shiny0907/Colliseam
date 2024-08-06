@@ -296,7 +296,7 @@ export default function CreateProject() {
           {/* Project details section */}
           <div className="flex flex-col space-y-5">
             <div className="flex flex-col space-y-1">
-               <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between">
                 <label className="text-xl font-bold">Project Name</label>
                 <label className="text-white opacity-75">
                   <CharacterCounter value={projectName} maxLength={20} />
@@ -345,7 +345,7 @@ export default function CreateProject() {
                     placeholder={`Role ${index + 1} Title`}
                     value={role.title}
                     onChange={(e) => handleRoleChange(index, "title", e.target.value)}
-                    className=" h-10 w-[30rem] rounded-3xl bg-transparent text-base font-bold focus:outline-none"
+                    className="h-10 w-[30rem] rounded-3xl bg-transparent text-base font-bold focus:outline-none"
                   />
                   <textarea
                     placeholder={`${role.title === "Back-End Developer" ? "Eg. we are looking for someone proficient in backend, like superbase and SQL" : ""} ${role.title === "UI/UX Designer" ? "Eg. we are looking for someone proficient in Designing and organizing" : ""}
@@ -465,7 +465,7 @@ export default function CreateProject() {
           <div className="mt-16 flex w-full justify-center">
             <button
               onClick={createProject}
-              className="button h-10 w-1/2 w-full bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"
+              className="button h-10 w-full bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"
             >
               Submit
             </button>
