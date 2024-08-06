@@ -190,7 +190,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold">
+            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]">
               Login
             </button>
           </form>
@@ -201,11 +201,11 @@ export default function LoginPage() {
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 px-2 py-2.5">
-              <Image src={Google} className="size-5" /> Sign In With Google
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5">
+              <Image src={Google} className="size-6" /> Sign In With Google
             </button>
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 px-4 py-2.5">
-              <FaGithub className="size-5" /> Sign In With Github
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5">
+              <FaGithub className="size-6" /> Sign In With Github
             </button>
           </article>
         </div>
