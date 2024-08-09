@@ -1,7 +1,8 @@
 'use client'
-
 import { createClient } from '@/utils/supabase/client';
 import { useState, useEffect } from 'react';
+
+import NotificationFollow from './/notification-follow';
 
 import { HiXMark } from "react-icons/hi2";
 
@@ -17,10 +18,28 @@ export default function Notifications({isOpen, setIsOpen}) {
 
   const fetchNotifications = async () => {
     // Follow Notifications
-    const {data: followData, error: followError} = await supabase
-      .from('follow_notifications')
+    const {data: notificationsData, error: notificationsError} = await supabase
+      .from('notifications')
       .select('*')
       .eq('receiver_id', supabase.auth.user().id);
+    
+    if (notificationsError) {
+      console.log('Error fetching notifications:', notificationsError);
+    }
+
+    notificationsData.forEach(notification=> {
+      if(notification.follow === true) {
+        setFollowNotification(prevState => [...prevState, notification]);
+      } else if(notification.like === true) {
+        setLikeNotification(prevState => [...prevState, notification]);
+      } else if(notification.reply === true) {
+        setReplyNotification(prevState => [...prevState, notification]);
+      } else if(notification.mention === true) {
+        setMentionNotification(prevState => [...prevState, notification]);
+      } else if(notification.prj_join_request === true) {
+        setProjectRequestNotification(prevState => [...prevState, notification]);
+      }
+    })
 
     // Like Notifications
 
@@ -44,6 +63,9 @@ export default function Notifications({isOpen, setIsOpen}) {
         </button>
       </div>
       <div className="flex flex-col gap-2">
+        {followNotification.map((notification, index) => (
+          <NotificationFollow key={index} follower={notification.creator_id} />
+        ))}
 
       </div>
     </div>
