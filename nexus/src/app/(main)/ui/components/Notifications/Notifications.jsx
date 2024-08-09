@@ -13,7 +13,7 @@ export default function Notifications({isOpen, setIsOpen}) {
   const [replyNotification, setReplyNotification] = useState([]);
   const [likeNotification, setLikeNotification] = useState([]);
   const [followNotification, setFollowNotification] = useState([]);
-  const [mentionNotification, setMentionNotification] = useState([]);
+  const [mentionNotification, setMentionNotification] = useState([]); // Ignore for now
   const [projectRequestNotification, setProjectRequestNotification] = useState([]);
 
   const fetchNotifications = async () => {
@@ -40,14 +40,6 @@ export default function Notifications({isOpen, setIsOpen}) {
         setProjectRequestNotification(prevState => [...prevState, notification]);
       }
     })
-
-    // Like Notifications
-
-    // Reply Notifications
-
-    // Mention Notifications
-
-    // Project Request Notifications
   }
 
 
