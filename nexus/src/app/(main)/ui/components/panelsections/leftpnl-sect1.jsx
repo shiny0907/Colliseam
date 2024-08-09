@@ -25,7 +25,7 @@ export default function LeftPnlSect1() {
   
   const pathname = usePathname();
 
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useState(true);
   
   return (
     <>
