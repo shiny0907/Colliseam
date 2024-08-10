@@ -31,21 +31,23 @@ export function getUsername(userId: string){
       const supabase = createClient();
       const {data, error} = await supabase.from('profiles')
       .select('username')
-      .eq('user_id', userId)
+      .eq('id', userId)
       if (error) {
         console.error("Error getting username:", error);
-        return false;
+        // return error;
+        throw error;
       }
       if (data) {
-        username = data[0].username;
+        return data[0].username;
       }
     } catch (error) {
       console.error("Error getting username:", error);
-      return false;
+      return error
+      // return false;
     }
   }
-  getUsername({userId});
-  return username;
+  return getUsername({userId});
+  // return username;
 }
 
 export function getAvatarUrl(userId: string) {

@@ -1,14 +1,16 @@
 import { createClient } from "@/utils/supabase/server";
-
+import Panel1Client from './Panel1Client';
 import Image from "next/image";
 
 import Tag from "@/app/ui/components/Tag";
 import { Avatar, AvatarGroup } from "@nextui-org/react";
+import { HiDotsHorizontal } from "react-icons/hi";
 
-import { replaceUnderscores } from "@/utils/importantfunctions2";
+// import { replaceUnderscores } from "@/utils/importantfunctions2";
 
 export default async function Panel1({ prjName }) {
   const supabase = createClient();
+  const {data: user, error: userError} = await supabase.auth.getUser();
   let project = {
     id: "",
     created_at: "",
@@ -26,11 +28,11 @@ export default async function Panel1({ prjName }) {
 
   let isMember = false;
 
-  project.list_members.forEach((member) => {
-    if (member === userID) {
-      isMember = true;
-    }
-  });
+  if (project.list_members?.includes(user?.user.id)) {
+    isMember = true;
+  }
+
+  console.log('User is a member of the Project:', isMember);
 
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
@@ -38,13 +40,17 @@ export default async function Panel1({ prjName }) {
     if (projectError) throw projectError;
 
     project = projectData[0];
-    project.name = replaceUnderscores(project.name);
+    project.name = (project.name);
 
     const fetchAvatarUrls = async (list_members) => {
       const urls = [];
       for (const userID of list_members) {
         try {
-          const { data, error } = await supabase.from("profiles").select("avatar_url").eq("id", userID).single();
+          const { data, error } = await 
+          supabase.from("profiles")
+          .select("avatar_url")
+          .eq("id", userID)
+          .single();
 
           if (error) throw error;
 
@@ -59,6 +65,7 @@ export default async function Panel1({ prjName }) {
     };
 
     avatarUrls = await fetchAvatarUrls(project.list_members);
+    // console.log('Avatar URLs:', avatarUrls);
   } catch (error) {
     console.error(error);
   }
@@ -87,17 +94,14 @@ export default async function Panel1({ prjName }) {
               <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-medium`} />
             ))}
           </div>
-          <div className="flex items-center space-x-3">
-            <button className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
-              {/* <Image href={Cursor} width={40} height={40} alt='cursor' /> */}
-              <h1 className="font-semibold text-white">{isMember ? 'Go to Chat' : 'Request to Join' }</h1>
-            </button>
-            <button className="flex w-1/12 items-center justify-center rounded-full border border-gray2 px-5 py-2 font-semibold text-white transition-colors duration-300 ease-in-out hover:bg-gray2">
-              ...
-            </button>
-          </div>
+          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags}/>
         </div>
 
+        
+      </div>
+      {/* </div> */}
+      <div className="w-full border-t border-t-blackLight" />
+      <div className="w-full flex flex-col px-4 pt-4">
         <div className="flex flex-col space-y-2">
           <h1 className="text-lg font-semibold text-white">
             Members <span className="text-gray2">{project.list_members.length}</span>{" "}
@@ -111,10 +115,8 @@ export default async function Panel1({ prjName }) {
           </div>
         </div>
 
-        <p className="text-lg text-white">${project.budget}</p>
+        {/* <p className="text-lg text-white">Budget - ${project.budget}</p> */}
       </div>
-      {/* </div> */}
-      <div className="w-full border-t border-t-blackLight py-4" />
     </div>
   );
 }

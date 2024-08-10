@@ -1,13 +1,15 @@
-import ProjectItem from "./projectitem.jsx";
-import { Tooltip } from "@nextui-org/react";
-import Link from "next/link";
+'use client'
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 
+import ProjectItem from "./projectitem.jsx";
+import { Tooltip } from "@nextui-org/react";
+
+
 export default function LeftPnlProjects() {
   const supabase = createClient();
-
   const [signedIn, setSignedIn] = useState(false);
   const [projects, setProjects] = useState([]);
 
@@ -17,6 +19,7 @@ export default function LeftPnlProjects() {
 
       if (data?.user) {
         setSignedIn(true);
+        getProjects(data.user.id);
       } else {
         setSignedIn(false);
       }
@@ -27,21 +30,20 @@ export default function LeftPnlProjects() {
     }
   };
 
-  const getProjects = async () => {
+  const getProjects = async (userId) => {
     try {
-      const { data, error } = await supabase.auth.getUser();
-      const { data: projectData, error: projectError } = await supabase.from("projects").select("name, avatar_url, id").eq("owner", data?.user.id);
+      const { data: projectData, error: projectError } = await supabase
+        .from("projects")
+        .select("name, avatar_url, id")
+        .eq("owner", userId);
+
+      if (projectError) {
+        console.log("Error fetching projects: ", projectError.message);
+      }
 
       if (projectData) {
         setProjects(projectData || []);
-        // console.log(projectData);
-      }
-
-      if (error) {
-        throw error;
-      }
-      if (projectError) {
-        throw projectError;
+        console.log(projectData);
       }
     } catch (error) {
       console.error(error);
@@ -50,15 +52,20 @@ export default function LeftPnlProjects() {
 
   useEffect(() => {
     checkSignedIn();
-    if (signedIn === true) {
-      getProjects();
-    }
-  }, [signedIn]);
+  }, []);
+
+  useEffect(() => {
+    console.log('Projects:', projects);
+  }, [projects]);
 
   const svgRef = useRef(null);
 
   return (
     <div className="mt-4 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-4">
+      {projects.map((prj) => (
+        <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
+      ))}
+      {projects.length === 0 && <h1 className="w-min text-sm">No projects to show</h1>}
       <Tooltip
         offset={25}
         placement="right"
@@ -86,11 +93,6 @@ export default function LeftPnlProjects() {
           </svg>
         </Link>
       </Tooltip>
-
-      {projects.slice(0, 3).map((prj) => (
-        <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
-      ))}
-      {projects.length === 0 && <h1 className="w-min text-sm">No projects to show</h1>}
     </div>
   );
 }

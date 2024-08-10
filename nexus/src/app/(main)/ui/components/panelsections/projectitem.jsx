@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function ProjectItem({ isPinned = false, name, title, image, link, source }) {
+export default function ProjectItem({ isPinned = false, name, title, image }) {
   if (title.length > 10) {
     title = title.slice(0, 10) + "...";
   }
