@@ -69,18 +69,19 @@ export default function RequestPanel({ prjName, prjOwner, tags, onClose }) {
                     </div>
                     <div className='flex flex-col h-full'>
                         <div className='p-4'>
-                            <h1 className='text-gray2 font-bold text-base'>
+                            <h1 className='text-gray2 font-bold text-base pb-4'>
                                 Question {questionNumber} of 3
                             </h1>
+                            <div className="w-full border-t border-t-blackLight pb-4" />
                             <p className="text-white mb-4">{questions[questionNumber - 1].question}</p>
                             <textarea
                                 value={answers[questionNumber - 1]}
                                 onChange={handleAnswerChange}
-                                className='w-full p-2 border rounded bg-blackLight text-white'
+                                className='no-scrollbar w-full h-full p-4 border-0 rounded-xl bg-blackLight text-white outline-none resize-none'
                                 rows={5}
                             />
                         </div>
-                        <div className="w-full border-t border-t-blackLight pb-4" />
+                        
                         <div className='flex mt-auto p-4'>
                             <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
                                 Back

@@ -27,12 +27,10 @@ export default async function Panel1({ prjName }) {
   let avatarUrls = [];
 
   let isMember = false;
+  
+  
 
-  if (project.list_members?.includes(user?.user.id)) {
-    isMember = true;
-  }
-
-  console.log('User is a member of the Project:', isMember);
+  
 
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
@@ -41,6 +39,14 @@ export default async function Panel1({ prjName }) {
 
     project = projectData[0];
     project.name = (project.name);
+
+    // console.log("Project members:", project.list_members);
+    // console.log("User ID:", user?.user.id);
+
+    if (project.list_members?.includes(user?.user.id)) {
+      isMember = true;
+    }
+    console.log('User is a member of the Project:', isMember);
 
     const fetchAvatarUrls = async (list_members) => {
       const urls = [];

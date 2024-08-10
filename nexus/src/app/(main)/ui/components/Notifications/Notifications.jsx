@@ -44,9 +44,9 @@ export default function Notifications({isOpen, setIsOpen}) {
 
 
   return (
-    <div className={`${ isOpen === true ? `-translate-x-full` : `translate-x-42` } -z-[1000] flex flex-col flex-shrink-0 
+    <div className={`${ isOpen === true ? `-translate-x-[20rem]` : `translate-x-42` } -z-[10000] flex flex-col flex-shrink-0 
       transition-all ease-in-out duration-200 
-      fixed top-0 ml-[25.3rem] w-[18rem] h-screen text-white bg-black p-5
+      fixed top-0 ml-[22rem] w-[18rem] h-screen text-white bg-black p-5
     `}>
       <div className="w-full flex space-x-2">
         <h1 className="text-xl font-bold">Notifications</h1>
