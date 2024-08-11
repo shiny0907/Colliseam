@@ -110,7 +110,7 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
       closeDelay={closeDelay}
       placement="bottom-start"
       content={
-        <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
+        <main className="w-96 -translate-x-3 rounded-xl border border-blackLight bg-black p-5 text-white shadow-2xl">
           <Link href={`/tag/${tag.slug}`} className="flex items-center justify-between text-2xl font-bold">
             <h1>{tagName}</h1>
           </Link>
@@ -141,13 +141,13 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
       closeDelay={closeDelay}
       placement="bottom-start"
       content={
-        <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
+        <main className="w-96 -translate-x-3 rounded-xl border border-blackLight bg-black p-5 text-white shadow-2xl">
           <nav className="flex items-center justify-between text-2xl font-bold">
             <h1>{tagName}</h1>
           </nav>
 
           <div className="mt-3 text-sm font-medium">
-            <p className="opacity-70">Loading...</p>
+            <p className="opacity-75">Loading...</p>
           </div>
         </main>
       }

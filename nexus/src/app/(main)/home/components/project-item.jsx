@@ -6,7 +6,7 @@ import TimeAgo from "react-timeago";
 
 export default function ProjectItem({ title, description, image, link, source, date }) {
   return (
-    <Link className="mr-1.5 flex items-center gap-4 rounded-2xl px-3 py-4 hover:bg-blackLight" href={link}>
+    <Link className="mr-1.5 flex items-center gap-4 rounded-xl px-3 py-4 hover:bg-blackLight" href={link}>
       <div className="flex h-[4rem] w-[4rem] shrink-0 rounded-full bg-blackLight">
         <Image src={image || Default} alt="" width={100} height={"auto"} className="rounded-full border-none object-cover" />
       </div>
