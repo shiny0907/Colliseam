@@ -230,6 +230,18 @@ export default function CreateProject() {
         setCreatingProject(false);
         throw error2;
       }
+
+      const { data: createProjectQuestionaireData, error: createProjectQuestionaireError } = await supabase
+        .from(("project_questionaire"))
+        .insert([
+          {
+            project_id: createProjectData[0].id,
+            questions: ["", "", ""],
+            question_titles: ["", "", ""],
+            answers: ["", "", ""],
+            created_at: new Date(),
+          },
+        ])
     } catch (error) {
       console.error(error);
     }

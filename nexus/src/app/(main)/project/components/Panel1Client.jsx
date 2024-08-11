@@ -8,12 +8,12 @@ import RequestPanel from '@/app/(main)/project/components/RequestPanel'
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Share, Edit, Unhappy, Copy, Delete, Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
-// import { , Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 
 export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isOwner, setIsOwner] = useState(false)
     const [projectOwner, setProjectOwner] = useState('')
+
     const getProjectOwner = async () => {
         const supabase = createClient();
         const {data, error} = await supabase
@@ -25,6 +25,8 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
         const {data : {user}, error: userError} = await supabase.auth.getUser();
         setIsOwner(owner.toString() === user?.id)
     }
+
+    
 
     useEffect(() => {
         getProjectOwner()
@@ -69,19 +71,18 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
                         }}
                     >
                         {isOwner &&
+                            <DropdownItem className='text-white' textValue="Contact Owner">
+                                <Link href={`/message/${projectOwner}`} className='flex items-center space-x-2 w-full'>
+                                    <p className='mr-4'>Contact Owner</p>
+                                </Link>
+                            </DropdownItem>
+                        }
+                        {isOwner &&
                             <DropdownItem className='text-white' textValue="Settings">
                                 <Link href={`/project/${prjName}/settings`} className='flex items-center space-x-2 w-full'>
                                     <Settings/>
                                     <p className='mr-4'>Settings</p>
                                 </Link>
-                            </DropdownItem>
-                        }
-                        {isOwner && 
-                            <DropdownItem className='text-red-700' textValue="Delete project">
-                                <button className='flex items-center space-x-2 w-full'>
-                                    <Report />
-                                    <p className='mr-4'>Delete Project</p>
-                                </button>
                             </DropdownItem>
                         }
                         {!isMember &&
@@ -96,6 +97,7 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
             <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
                 <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} tags={tags} onClose={onClose} />}</ModalContent>
             </Modal>
+            
         </>
     )
 }

@@ -1,19 +1,68 @@
 'use client'
 import { createClient } from '@/utils/supabase/client'
-
-import {useState, useEffect} from 'react'
+import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
-export default async function Questionaire() {
+export default function Questionaire() {
     const supabase = createClient()
     let pathname = usePathname()
     let path = pathname.split('/')
     pathname = path[2]
     
 
-    let projectId = ''
-    let project = []
-    let questions = []
+    const [projectId, setProjectId] = useState('')
+    const [project, setProject] = useState([])
+    const [questions, setQuestions] = useState([])
+    const [questionTitles, setQuestionTitles] = useState([])
+    const [messageFromOwner, setMessageFromOwner] = useState('')
+    const [error, setError] = useState({
+        messageFromOwner: '',
+        questions: ['', '', ''],
+        questionTitles: ['', '', '']
+    })
+
+    let validationErrors = {
+        messageFromOwner: '',
+        questions: ['', '', ''],
+        questionTitles: ['', '', '']
+    }
+
+    const handleAnswerChange = (e) => {
+        const newQuestions = [...questions]
+        newQuestions[questionNumber - 1] = e.target.value
+        setQuestions(newQuestions)
+    }
+
+    const validate = () => {
+        let isValid = true
+
+        if(messageFromOwner === ''){
+            validationErrors.messageFromOwner = 'Message from owner is required'
+            isValid = false
+        } else if(messageFromOwner.length < 10){
+
+        }
+
+        for(let i = 0; i < questions.length; i++){
+            if(questions[i] === ''){
+                validationErrors.questions[i] = 'Question is required'
+                isValid = false
+            } else if(questions[i].length < 10){
+                validationErrors.questions[i] = 'Question must be at least 10 characters'
+                isValid = false
+            }
+        }
+
+        for(let i = 0; i < questionTitles.length; i++){
+            if(questionTitles[i] === ''){
+                validationErrors.questionTitles[i] = 'Question title is required'
+                isValid = false
+            }
+        }
+        setError(validationErrors)
+
+        return isValid
+    }
 
     const getProject = async () => {
         try{
@@ -21,10 +70,12 @@ export default async function Questionaire() {
             .from('projects')
             .select('*')
             .eq('name', pathname)
-            project = projectData
-            projectId = projectData.id
 
             if(projectError) throw projectError
+            setProject(projectData)
+            setProjectId(projectData[0].id)
+
+            
         } catch (projectError){
             console.log(projectError)
         }
@@ -32,16 +83,57 @@ export default async function Questionaire() {
 
     const getQuestions = async () => {
         try {
-            const { data, error: questionsError } = await supabase
+            const { data: questionData, error: questionsError } = await supabase
                 .from('project_questionaire')
                 .select('*')
                 .eq('project_id', projectId)
-            
-            questions = data
-
             if(questionsError) throw questionsError
+            
+            if(questionData.length > 0){
+                setQuestions(['', '', ''])
+            } else {
+                setQuestions(
+                    ...questionData[0].questions,
+                    ...questionData[1].questions,
+                    ...questionData[2].questions
+                )
+                setQuestionTitles(
+                    ...data[0].question_titles,
+                    ...data[1].question_titles,
+                    ...data[2].question_titles
+                )
+            }
+
         } catch (questionsError) {
             console.log(questionsError)
+        }
+    }
+
+    const submitQuestionaire = async () => {
+        if(!validate()) {
+            console.log('Validation failed')
+            return
+        }
+        createQuestionaire()
+
+        const createQuestionaire = async () => {
+            try{
+                const { data, error: questionaireError } = await supabase
+                    .from('project_questionaire')
+                    .update([
+                        {
+                            created_at: new Date(),
+                            project_id: projectId,
+                            questions: questions,
+                            question_titles: questionTitles,
+                            msg_from_owner: messageFromOwner
+                        }
+                    ])
+                
+                if(questionaireError) throw questionaireError
+            } catch (questionaireError) {
+                console.log(questionaireError)
+            }
         }
     }
 
@@ -53,35 +145,40 @@ export default async function Questionaire() {
 
 
     return(
-        <div className='h-full w-full '>
+        <div className='h-full w-full justify-center '>
             <div className='w-full text-white p-5 flex flex-col items-center justify-center'>
                 <div className='w-full flex items-center justify-center'>
                     <h1 className='text-2xl font-bold'>Questionaire</h1>
                 </div>
                 <div>
                     <h1 className='text-lg'>Question 1:</h1>
+                    <input type='text' placeholder='Question 1 Title' className='w-full h-5/6 p-4 border-0 rounded-3xl bg-blackLight text-white outline-none mb-2' />
                     <textarea
                         // value={answers[questionNumber - 1]}
-                        // onChange={handleAnswerChange}
+                        onChange={handleAnswerChange}
                         className='no-scrollbar w-full h-full p-4 border-0 rounded-xl bg-blackLight text-white outline-none resize-none'
                         rows={5}
                     />
 
                     <h1 className='text-lg'>Question 2: </h1>
+                    <input type='text' placeholder='Question 2 Title' className='w-full h-5/6 p-4 border-0 rounded-3xl bg-blackLight text-white outline-none mb-2' />
                     <textarea
                         // value={answers[questionNumber - 1]}
-                        // onChange={handleAnswerChange}
+                        onChange={handleAnswerChange}
                         className='no-scrollbar w-full h-full p-4 border-0 rounded-xl bg-blackLight text-white outline-none resize-none'
                         rows={5}
                     />
 
-                    <h1 className='text-lg'>Question 3</h1>
+                    <h1 className='text-lg'>Question 3:</h1>
+                    <input type='text' placeholder='Question 3 Title' className='w-full h-5/6 p-4 border-0 rounded-3xl bg-blackLight text-white outline-none mb-2' />
                     <textarea
                         // value={answers[questionNumber - 1]}
-                        // onChange={handleAnswerChange}
+                        onChange={handleAnswerChange}
                         className='no-scrollbar w-full h-full p-4 border-0 rounded-xl bg-blackLight text-white outline-none resize-none'
                         rows={5}
                     />
+                    <p className='text-red-500'>{error.questions[2]} www</p>
+                    <button onClick={submitQuestionaire} className='bg-blackLighter px-3 py-2 rounded-full w-max font-semibold hover:bg-blackLight'>Create/Update</button>
                 </div>
             </div>
 

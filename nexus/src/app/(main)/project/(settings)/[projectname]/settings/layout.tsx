@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className=" min-h-screen overflow-x-hidden flex">
-        <div className="flex items-center ml-12">
+      <div className=" flex w-full">
+        <div className="flex items-center fixed">
           <SideNav/>
         </div>
         {children}
