@@ -1,18 +1,26 @@
-import { createClient } from '@/utils/supabase/server'
+'use client'
+import { createClient } from '@/utils/supabase/client'
 
-export default async function Questionaire({prjName}) {
+import {useState, useEffect} from 'react'
+import { usePathname } from 'next/navigation'
+
+export default async function Questionaire() {
     const supabase = createClient()
+    let pathname = usePathname()
+    let path = pathname.split('/')
+    pathname = path[2]
+    
 
     let projectId = ''
     let project = []
     let questions = []
 
-    // const getProject = async () => {
+    const getProject = async () => {
         try{
             const { data: projectData, error: projectError } = await supabase
             .from('projects')
             .select('*')
-            .eq('name', prjName)
+            .eq('name', pathname)
             project = projectData
             projectId = projectData.id
 
@@ -20,9 +28,9 @@ export default async function Questionaire({prjName}) {
         } catch (projectError){
             console.log(projectError)
         }
-    // }
+    }
 
-    // const getQuestions = async () => {
+    const getQuestions = async () => {
         try {
             const { data, error: questionsError } = await supabase
                 .from('project_questionaire')
@@ -35,7 +43,12 @@ export default async function Questionaire({prjName}) {
         } catch (questionsError) {
             console.log(questionsError)
         }
-    // }
+    }
+
+    useEffect(() => {
+        getProject()
+        getQuestions()
+    })
 
 
 
