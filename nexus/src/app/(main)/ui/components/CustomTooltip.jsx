@@ -38,7 +38,7 @@ export function ProfileTooltip({
                   <Link href={href} className="text-base font-bold leading-tight">
                     {displayName}
                   </Link>
-                  <Link href={href} className="text-sm leading-tight opacity-50">
+                  <Link href={href} className="text-sm leading-tight font-medium opacity-75">
                     @{username}
                   </Link>
                 </div>

@@ -34,13 +34,13 @@ export default function ProfileActivity({ userInfo }) {
     <div className="flex w-2/3 flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
       <nav className="flex items-center justify-evenly border-b border-blackLight py-4">
         <button
-          className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-[#ffffff50]"}`}
+          className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-white/50"}`}
           onClick={() => setViewingPosts(true)}
         >
           Feed
         </button>
         <button
-          className={`h-full w-1/2 text-2xl font-bold ${!viewingPosts ? "text-white" : "text-[#ffffff50]"}`}
+          className={`h-full w-1/2 text-2xl font-bold ${!viewingPosts ? "text-white" : "text-white/50"}`}
           onClick={() => setViewingPosts(false)}
         >
           Projects
@@ -52,7 +52,7 @@ export default function ProfileActivity({ userInfo }) {
             {postTypes.map((type) => (
               <button
                 key={type}
-                className={`h-full items-center py-3 font-semibold ${whichPosts === type ? "border-b-[3px] text-white" : "text-[#ffffff50]"}`}
+                className={`h-full items-center py-3 font-semibold ${whichPosts === type ? "border-b-[3px] text-white" : "text-white/50"}`}
                 onClick={() => setWhichPosts(type)}
               >
                 {type}
