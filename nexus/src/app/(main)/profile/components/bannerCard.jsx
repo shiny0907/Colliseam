@@ -50,15 +50,15 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
           <img src={avatarUrl} alt="Avatar" className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black" />
           <div className="ml-4 pb-2">
             <h1 className="text-2xl font-bold text-white">{fullname}</h1>
-            <h2 className="text-sm text-white opacity-50">@{username}</h2>
+            <h2 className="text-sm text-white font-medium opacity-75">@{username}</h2>
           </div>
           <div className="ml-auto flex pb-2">
-            <button className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+            <button className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
               {/* <Portfolio size="1.5em" className="mr-1" /> */}
               View Portfolio
             </button>
             {isSelf ? (
-              <button className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+              <button className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
                 {/* <Edit size="1.5em" className="mr-1" /> */}
                 Edit Profile
               </button>
@@ -67,13 +67,13 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 {isFollowing ? (
                   <>
                     <button
-                      className="mr-2 flex items-center rounded-full border border-[#ffffff50] px-4 py-2 text-sm font-bold text-white hover:bg-danger hover:border-danger hover:text-white"
+                      className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-danger hover:border-danger hover:text-white"
                       onClick={toggleFollow}
                     >
                       {/* <Follow size="1.5em" className="mr-1" followed /> */}
                       Followed
                     </button>
-                    <button className="mr-2 flex items-center justify-center rounded-full border border-[#ffffff50] p-2 font-bold text-white hover:bg-white hover:text-black">
+                    <button className="mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black">
                       <Message size="1.25em" />
                     </button>
                   </>
@@ -100,7 +100,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 )}
               </>
             )}
-            <button className="mr-2 flex items-center justify-center rounded-full border border-[#ffffff50] p-2 font-bold text-white hover:bg-white hover:text-black">
+            <button className="mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black">
               <IoEllipsisHorizontal size="1.25em" />
             </button>
           </div>

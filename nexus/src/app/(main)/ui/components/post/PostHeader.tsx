@@ -75,7 +75,7 @@ export default function PostHeader({
               </Link>
             </ProfileTooltip>
 
-            <time className="pointer-events-none ml-2 text-xs opacity-75">
+            <time className="pointer-events-none ml-2 font-medium text-xs opacity-75">
               <TimeAgo date={time} />
             </time>
           </div>
