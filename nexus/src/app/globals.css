@@ -181,14 +181,11 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:active,
 input:-internal-autofill-selected {
-  -webkit-box-shadow: 0 0 0 1000px #111 inset;
-  -webkit-text-fill-color: var(--white);
+  /* -webkit-box-shadow: 0 0 0 1000px #111 inset; */
+  /* -webkit-text-fill-color: var(--white); */
 
-  box-shadow: 0 0 0 1000px #111 inset;
-  border: 2px solid #444;
-
-  background: var(--black) !important;
-  color: var(--white) !important;
+  box-shadow: 0 0 0 1000px #ddd inset;
+  filter: invert(1);
 }
 
 /* Gradient Stuff */
