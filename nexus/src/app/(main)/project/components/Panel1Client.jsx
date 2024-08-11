@@ -76,6 +76,14 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
                                 </Link>
                             </DropdownItem>
                         }
+                        {isOwner && 
+                            <DropdownItem className='text-red-700' textValue="Delete project">
+                                <button className='flex items-center space-x-2 w-full'>
+                                    <Report />
+                                    <p className='mr-4'>Delete Project</p>
+                                </button>
+                            </DropdownItem>
+                        }
                         {!isMember &&
                             <DropdownItem className="text-red-700" textValue="Report">
                                 <Report />
