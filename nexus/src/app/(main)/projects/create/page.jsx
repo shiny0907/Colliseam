@@ -14,7 +14,7 @@ import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
-import { replaceSpaces, replaceUnderscores } from "@/utils/importantfunctions2";
+import { replaceSpaces } from "@/utils/importantfunctions2";
 
 export default function CreateProject() {
   const router = useRouter();
