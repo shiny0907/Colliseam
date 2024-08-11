@@ -1,4 +1,5 @@
-
+'use client'
+import { createClient } from "./supabase/client";
 // Replace spaces with underscores
 export function replaceSpaces(inputString: string) {
     // Strip white space from the left and right
@@ -21,4 +22,78 @@ export function openNotifications( open: boolean) {
     return openNotifications
   }
   return false;
+}
+
+export function getUsername(userId: string){
+  let username = '';
+  const getUsername = async ({userId}: {userId: string}) => {
+    try{
+      const supabase = createClient();
+      const {data, error} = await supabase.from('profiles')
+      .select('username')
+      .eq('id', userId)
+      if (error) {
+        console.error("Error getting username:", error);
+        // return error;
+        throw error;
+      }
+      if (data) {
+        return data[0].username;
+      }
+    } catch (error) {
+      console.error("Error getting username:", error);
+      return error
+      // return false;
+    }
+  }
+  return getUsername({userId});
+  // return username;
+}
+
+export function getAvatarUrl(userId: string) {
+  let avatarurl = '';
+  const getUrl = async ({userId}: {userId: string}) => {
+    try{
+      const supabase = createClient();
+      const {data, error} = await supabase.from('profiles')
+      .select('avatar_url')
+      .eq('user_id', userId)
+      if (error) {
+        console.error("Error getting avatar:", error);
+        return false;
+      }
+      if (data) {
+        avatarurl = data[0].avatar_url;
+      }
+    } catch (error) {
+      console.error("Error getting avatar:", error);
+      return false;
+    }
+  }
+  getUrl({userId});
+  return avatarurl;
+}
+
+export function getPostByID(postID: string) {
+  let post = {};
+  const getPost = async ({postID}: {postID: string}) => {
+    try{
+      const supabase = createClient();
+      const {data, error} = await supabase.from('posts')
+      .select('*')
+      .eq('id', parseInt(postID))
+      if (error) {
+        console.error("Error getting post:", error);
+        return false;
+      }
+      if (data) {
+        post = data[0];
+      }
+    } catch (error) {
+      console.error("Error getting post:", error);
+      return false;
+    }
+  }
+  getPost({postID});
+  return post;
 }
