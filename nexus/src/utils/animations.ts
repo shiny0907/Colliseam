@@ -1,6 +1,8 @@
 import gsap from "gsap";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
-  gsap.registerPlugin(ScrollTrigger);
+import { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
+
 
 export const animatePageIn = () => {
   const bannerOne = document.getElementById("transitionCover");
@@ -47,4 +49,4 @@ export const FillingText = () => {
       scrub: true,
     },
   });
-}
+};
