@@ -14,7 +14,7 @@ import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 import { animatePageIn } from "@/utils/animations";
-import { FillingText } from "@/utils/animations";
+import { FillingText } from "@/utils/gsapanim.js";
 
 // Images/Icons
 import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";

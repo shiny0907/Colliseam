@@ -37,16 +37,3 @@ export const animatePageOut = (href: string, router: AppRouterInstance) => {
     });
   }
 };
-
-export const FillingText = () => {
-  gsap.to( '.fillHeading', {
-    backgroundSize: '100%',
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.FillHeading',
-      start: 'center 80%',
-      end: 'center 20%',
-      scrub: true,
-    },
-  });
-};
