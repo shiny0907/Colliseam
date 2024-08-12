@@ -14,7 +14,7 @@ import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
-import { replaceSpaces, replaceUnderscores } from "@/utils/importantfunctions2";
+import { replaceSpaces } from "@/utils/importantfunctions2";
 
 export default function CreateProject() {
   const router = useRouter();
@@ -230,6 +230,18 @@ export default function CreateProject() {
         setCreatingProject(false);
         throw error2;
       }
+
+      const { data: createProjectQuestionaireData, error: createProjectQuestionaireError } = await supabase
+        .from(("project_questionaire"))
+        .insert([
+          {
+            project_id: createProjectData[0].id,
+            questions: ["", "", ""],
+            question_titles: ["", "", ""],
+            answers: ["", "", ""],
+            created_at: new Date(),
+          },
+        ])
     } catch (error) {
       console.error(error);
     }

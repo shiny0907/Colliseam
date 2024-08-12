@@ -1,9 +1,10 @@
 "use server";
-
 import { createClient } from "@/utils/supabase/server";
 import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
+
+
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
 

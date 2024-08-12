@@ -31,6 +31,7 @@ import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { Canvas } from "@react-three/fiber";
 
 export default function Home() {
   const lenis = useLenis();
@@ -109,7 +110,12 @@ export default function Home() {
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
-        <FloatingShapes />
+        <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
+          <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
+            <FloatingShapes />
+          </Canvas>
+        </div>
+
         <NavbarLanding isFullScreen={isFullScreen} />
 
         <header className="relative flex min-h-[86vh] items-center justify-center">
