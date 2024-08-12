@@ -19,6 +19,6 @@ gsap.to(text, {
     scrub: true,
   },
 });
-});// no issues witht the text here
+});// no issues with the text here
 
 }

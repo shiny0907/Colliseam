@@ -29,6 +29,7 @@ export default function CreateProject() {
   const [maxTagError, setMaxTagError] = useState("");
   const [budgetOrNone, setBudgetOrNone] = useState("none");
 
+  const [projectIDD, setProjectIDD] = useState("")
   const [projectName, setProjectName] = useState("");
   const [about, setAbout] = useState("");
   const [lookingFor, setLookingFor] = useState("");
@@ -207,6 +208,9 @@ export default function CreateProject() {
           },
         ])
         .select();
+      
+      // setProjectIDD(createProjectData.id)
+      // console.log('' + createProjectData[0].id)
 
       if (createProjectError) {
         console.log(createProjectError);
@@ -230,23 +234,40 @@ export default function CreateProject() {
         setCreatingProject(false);
         throw error2;
       }
-
-      const { data: createProjectQuestionaireData, error: createProjectQuestionaireError } = await supabase
-        .from(("project_questionaire"))
-        .insert([
-          {
-            project_id: createProjectData[0].id,
-            questions: ["", "", ""],
-            question_titles: ["", "", ""],
-            answers: ["", "", ""],
-            created_at: new Date(),
-          },
-        ])
     } catch (error) {
       console.error(error);
     }
     router.push(`/project/${projectName}`);
+    createQuestionaire()
   };
+
+  const createQuestionaire = async () => {
+    try{
+      const { data: questionaireData, error: createProjectQuestionaireError } = await supabase
+        .from('project_questionaire')
+        .insert([
+          {
+            project_name: projectName,
+            requestor: '',
+            questions: ["", "", ""],
+            answers: ["", "", ""],
+            msg_from_owner: '',
+            question_titles: ["", "", ""],
+            created_at: new Date(),
+          }
+        ])
+        .select()
+
+      if(createProjectQuestionaireError){
+        setCreatingProject(false)
+        throw createProjectQuestionaireError
+      }
+
+      console.log('Project Questionaire outline created.')
+    } catch (error){
+      console.error(error)
+    }
+  }
 
   return (
     <div className="w-full p-8">
