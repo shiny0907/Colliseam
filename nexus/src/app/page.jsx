@@ -1,7 +1,7 @@
 "use client";
 
-// GlobalCss
-import 'src\app\globals.css'
+// CSS FILES
+import 'src\app\Anims.css'
 
 // Next/React
 import { useEffect, useRef, useState } from "react";
