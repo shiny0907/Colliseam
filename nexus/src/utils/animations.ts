@@ -1,5 +1,8 @@
 import gsap from "gsap";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
+
 
 export const animatePageIn = () => {
   const bannerOne = document.getElementById("transitionCover");
@@ -41,8 +44,8 @@ export const FillingText = () => {
 
 const textElements = gsap.utils.toArray('.FillHeading');
 
-textElements.forEach( text => {
-gsap.to( text, {
+textElements.forEach(text => {
+gsap.to(text, {
   backgroundSize: '100%',
   ease: 'none',
   scrollTrigger: {
