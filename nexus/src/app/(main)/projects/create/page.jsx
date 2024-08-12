@@ -73,13 +73,13 @@ export default function CreateProject() {
   function newFileEntry() {
     const selectedFile = filesEntry.current.files[0];
     setFiles(selectedFile);
-    console.log(files);
+    // console.log(files);
   }
 
   function newAvatarEntry() {
     const selecteddFile = avatarEntry.current.files[0];
     setAvatar(selecteddFile);
-    console.log(avatar);
+    // console.log(avatar);
   }
 
   function toggleTag(tag) {
@@ -217,6 +217,8 @@ export default function CreateProject() {
         setCreatingProject(false);
         throw createProjectError;
       }
+      console.log('Create Questionaire reached')
+      await createQuestionaire()
       // createFolder(projectName)
 
       let filePath = `${projectName}/thumbnail.png`;
@@ -237,35 +239,40 @@ export default function CreateProject() {
     } catch (error) {
       console.error(error);
     }
+    
     router.push(`/project/${projectName}`);
-    createQuestionaire()
+    
   };
 
   const createQuestionaire = async () => {
+    console.log('Create Questionaire Function called.')
     try{
       const { data: questionaireData, error: createProjectQuestionaireError } = await supabase
         .from('project_questionaire')
         .insert([
           {
-            project_name: projectName,
-            requestor: '',
+            created_at: new Date(),
+            // requestor: 0,
             questions: ["", "", ""],
             answers: ["", "", ""],
             msg_from_owner: '',
             question_titles: ["", "", ""],
-            created_at: new Date(),
+            project_name: projectName,
           }
         ])
         .select()
 
       if(createProjectQuestionaireError){
+        console.log('Project Questionaire not created.')
         setCreatingProject(false)
+        console.log('Error in createProjectQuestionaire:', createProjectQuestionaireError.message)
         throw createProjectQuestionaireError
+      } else {
+        console.log('Project Questionaire created.')
       }
-
       console.log('Project Questionaire outline created.')
     } catch (error){
-      console.error(error)
+      console.error('Error in createQuestionaire:', error);
     }
   }
 

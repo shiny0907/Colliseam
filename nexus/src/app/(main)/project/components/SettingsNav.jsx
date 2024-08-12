@@ -34,6 +34,18 @@ export default function SettingsNav() {
             console.log('Project deleted')
         }
 
+        const { error: error3 } = await supabase
+        .from('projects')
+        .delete()
+        .eq('project_name', pathname)
+        if (error3) {
+            console.log(error3)
+        } else {
+            console.log('Project Questionaire Deleted')
+        }
+
+        if(error3) throw error3
+
         const { data, error: error2 } = await supabase
             .storage
             .from('projects')

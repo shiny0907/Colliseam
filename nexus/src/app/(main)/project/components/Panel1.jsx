@@ -39,10 +39,7 @@ export default async function Panel1({ prjName }) {
 
     project = projectData[0];
     project.name = (project.name);
-
-    // console.log("Project members:", project.list_members);
-    // console.log("User ID:", user?.user.id);
-
+    
     if (project.list_members?.includes(user?.user.id)) {
       isMember = true;
     }
@@ -71,7 +68,6 @@ export default async function Panel1({ prjName }) {
     };
 
     avatarUrls = await fetchAvatarUrls(project.list_members);
-    // console.log('Avatar URLs:', avatarUrls);
   } catch (error) {
     console.error(error);
   }
