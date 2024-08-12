@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import SideNav from "@/app/(main)/project/components/SettingsNav";
+import SettingsNav from "@/app/(main)/project/components/SettingsNav";
 
 export const metadata: Metadata = {
   title: "Nexus | Project Settings",
@@ -12,7 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <div className=" flex w-full">
         <div className="flex items-center fixed">
-          <SideNav/>
+          <SettingsNav/>
         </div>
         {children}
       </div>
