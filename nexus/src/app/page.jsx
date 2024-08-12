@@ -1,7 +1,7 @@
 "use client";
 
 // CSS FILES
-import 'src\app\Anims.css'
+import '@/app/ui/Anims.css';
 
 // Next/React
 import { useEffect, useRef, useState } from "react";
