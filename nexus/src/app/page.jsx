@@ -14,6 +14,7 @@ import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 import { animatePageIn } from "@/utils/animations";
+import { FillingText } from "@/utils/animations";
 
 // Images/Icons
 import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";
@@ -40,6 +41,13 @@ export default function Home() {
       animatePageIn();
     }, 100);
   }, []);
+
+  useEffect(() => {
+    setTimeout(() => {
+      FillingText();
+    }, 0);
+  }, []);
+
 
   const videoContainerRef = useRef(null);
 
@@ -90,6 +98,12 @@ export default function Home() {
 
   return (
     <SmoothScroll>
+
+      <div className='SectionOneFillText'>
+
+      <h1 class="FillHeading"> welcome to the home </h1>
+
+      </div>
       <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
         <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
       </div>
