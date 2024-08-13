@@ -47,3 +47,24 @@ export function checkUserProject(projectId: string, userId: string) {
   };
   return checkProject(projectId, userId);
 }
+
+export async function getAvatarUrl(userId: string) {
+  let avatarurl = '';
+  try{
+    const supabase = createClient();
+    const {data, error} = await supabase.from('profiles')
+    .select('avatar_url')
+    .eq('user_id', userId)
+    if (error) {
+      console.error("Error getting avatar:", error);
+      return false;
+    }
+    if (data) {
+      avatarurl = data[0].avatar_url;
+    }
+  } catch (error) {
+    console.error("Error getting avatar:", error);
+    return false;
+  }
+  return avatarurl;
+}

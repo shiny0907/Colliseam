@@ -181,11 +181,11 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:active,
 input:-internal-autofill-selected {
-  -webkit-box-shadow: 0 0 0 1000px #111 inset;
-  box-shadow: 0 0 0 1000px #111 inset;
-  -webkit-text-fill-color: var(--white);
-  background: var(--black) !important;
-  border: 2px solid #444;
+  /* -webkit-box-shadow: 0 0 0 1000px #111 inset; */
+  /* -webkit-text-fill-color: var(--white); */
+
+  box-shadow: 0 0 0 1000px #ddd inset;
+  filter: invert(1);
 }
 
 /* Gradient Stuff */
@@ -355,3 +355,4 @@ input:-internal-autofill-selected {
   transform: translateX(-50%) translateY(-50%) rotate(45deg) scale(1) !important;
   border-radius: 0 0 0 2px;
 }
+

@@ -1,9 +1,12 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from 'react'
 
 import { usePathname } from "next/navigation";
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import Notifications from '@/app/(main)/ui/components/Notifications/Notifications'
+
 import Home from "../../../../../../public/icons/home-home.svg";
 import HomeFilled from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
@@ -13,17 +16,20 @@ import ProjectFilled from "../../../../../../public/icons/home-ProjectFilled.svg
 import Messages from "../../../../../../public/icons/home-messages.svg";
 import Bell from "../../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
-import Plus from "../../../../../../public/icons/home-plus.svg";
 import CreatePost from "../../functionality/createpost";
 
 import { Tooltip } from "@nextui-org/tooltip";
 
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  
   const pathname = usePathname();
 
+  const [isOpened, setIsOpened] = useState(true);
+  
   return (
-    <div className={`flex flex-col items-center gap-2 px-2.5 text-xl`}>
+    <>
+    <div className={`z-[800] flex flex-col items-center gap-2 px-2.5 text-xl `}>
       {[
         {
           url: "/home",
@@ -49,12 +55,12 @@ export default function LeftPnlSect1() {
           image: Messages,
           filledImage: Messages,
         },
-        {
-          url: "/notifications",
-          name: "Notifications",
-          image: Bell,
-          filledImage: BellFilled,
-        },
+        // {
+        //   url: "/notifications",
+        //   name: "Notifications",
+        //   image: Bell,
+        //   filledImage: BellFilled,
+        // },
       ].map((linkData) => (
         <Link
           key={linkData.url}
@@ -82,6 +88,29 @@ export default function LeftPnlSect1() {
           </Tooltip>
         </Link>
       ))}
+
+
+      <Tooltip
+        offset={25}
+        placement="right"
+        showArrow={true}
+        classNames={{
+          base: [
+            // arrow styles
+            "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+          ],
+          content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+        }}
+        content={"Notifications"}
+      >
+        <button className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out hover:bg-blackLight`}
+          onClick={() => setIsOpened(!isOpened)}  
+        >
+          <Image className="size-8 text-white" src={Bell} alt={`Notifications Icon`} />
+        </button>
+      </Tooltip>
+
+
       <Tooltip
         offset={25}
         placement="right"
@@ -95,8 +124,10 @@ export default function LeftPnlSect1() {
         }}
         content={"Create Post"}
       >
-        <button className="mt-2 rounded-full bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
-          <Image className="size-8 text-white" src={Plus} alt={`Create Post Icon`} />
+        <button className="mt-2 rounded-full border border-transparent bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
+          <svg className="stroke-white" width="29" height="29" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
         </button>
       </Tooltip>
 
@@ -113,5 +144,8 @@ export default function LeftPnlSect1() {
         <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
+    <Notifications isOpen={isOpened} setIsOpen={setIsOpened}/>
+    
+    </>
   );
 }

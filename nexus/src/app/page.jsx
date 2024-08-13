@@ -1,9 +1,19 @@
 "use client";
 
+// CSS FILES
+import "@/app/ui/Anims.css";
+
 // Next/React
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
+// GSAP
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 
 // Components/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
@@ -27,6 +37,7 @@ import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { Canvas } from "@react-three/fiber";
 
 export default function Home() {
   const lenis = useLenis();
@@ -85,6 +96,27 @@ export default function Home() {
     heroContentRef.current.style.transform = `translateY(${translateY.current})`;
   });
 
+  // Fill Text Animation GSAP
+
+  const FillHeading = useRef();
+
+  useGSAP(() => {
+    const textElements = gsap.utils.toArray(".FillHeading");
+
+    textElements.forEach((text) => {
+      gsap.to(text, {
+        backgroundSize: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: text,
+          start: "-60% center",
+          end: "center center",
+          scrub: true,
+        },
+      });
+    });
+  });
+
   return (
     <SmoothScroll>
       <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
@@ -92,13 +124,20 @@ export default function Home() {
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
-        <FloatingShapes />
+        <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
+          {/* <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
+          <FloatingShapes />
+          </Canvas> */}
+        </div>
+
         <NavbarLanding isFullScreen={isFullScreen} />
 
         <header className="relative flex min-h-[86vh] items-center justify-center">
           {/* Grid Lines */}
           {["left-16", "right-16", "-bottom-12 left-0 w-full h-[1px] top-auto"].map((customClass) => (
-            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}></div>
+            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}>
+              {" "}
+            </div>
           ))}
 
           <div ref={heroContentRef} className="relative mt-24 flex w-[60%] flex-col items-center text-center">
@@ -111,7 +150,7 @@ export default function Home() {
               A Place Where<span className="gra-blueToCyan"> Developers</span>
               <br /> and <span className="gra-blueToCyan">Designers</span> Unite
             </h1>
-            <p className="my-10 text-xl font-semibold text-gray xl:text-2xl">
+            <p className="my-10 text-2xl font-semibold text-white/75 xl:text-3xl">
               Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
             </p>
             <div className="flex justify-center gap-4 font-semibold">
@@ -156,50 +195,20 @@ export default function Home() {
           </motion.div>
         </section>
 
-        <section className="relative mx-16 mt-24">
-          <div className="relative mb-12">
-            {/* Line Icon */}
-            <span className="absolute top-1/2 w-fit -translate-x-1/2 -translate-y-1/2 rounded-xl bg-primary p-2">
-              <Image src={lineIcon1} alt="line Icon" className="size-8" />
-            </span>
-            <h1 className="font-fira ml-10 text-4xl">Discover Collaborative Projects</h1>
-          </div>
-
-          <div className="relative pb-44 pt-16">
-            {/* Line */}
-            <span className="absolute left-0 top-0 h-full -translate-x-1/2">
-              <Image src={lineFirstSection} alt="line" className="h-full w-auto origin-top scale-x-[1.3]" />
-            </span>
-            <div className="relative">
-              {/* Line Stop */}
-              <span className="absolute -left-[2px] top-1/2 h-full w-auto -translate-y-[20%]">
-                <Image src={lineStopFirstSection} alt="lineStop" className="size-8" />
-              </span>
-              <h1 className="bgOnText gra-blueToPurple font-fira bgOnText ml-20 w-fit text-5xl">Transform Ideas Into Reality</h1>
-            </div>
-
-            <p className="ml-20 mt-4 w-2/5 text-white opacity-70">
-              At Nexus, we provide a platform for developers and designers to come together and work on exciting projects. Our focus is on learning
-              and growth, offering both small and large projects, some paid and some for the experience.
-            </p>
+        <section className="min-h-screen">
+          <div className="mx-auto my-auto flex min-h-screen w-full flex-col place-content-center items-center p-3">
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold " ref={FillHeading}>
+              Imagine a place where creativity meets technology, where finding the perfect project partner is just a few{" "}
+            </h2>
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
+              clicks away. Nexus is that place-a platform built for designers and developers who are passionate about
+            </h2>
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
+              bringning ideas to life.
+            </h2>
           </div>
         </section>
-
-        {/* Bento Grid */}
-        <motion.div
-          initial="initial"
-          whileInView="animate"
-          transition={{
-            staggerChildren: 0.05,
-          }}
-          className="max-w ml-12 grid w-[92%] max-w-[1280px] grid-flow-dense grid-cols-12 gap-4"
-        >
-          <HeaderBlock />
-          <SocialsBlock />
-          <AboutBlock />
-          <LocationBlock />
-          <EmailListBlock />
-        </motion.div>
+     
       </main>
     </SmoothScroll>
   );

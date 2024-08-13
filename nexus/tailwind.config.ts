@@ -40,6 +40,6 @@ const config: Config = {
       plugins: [nextui()],
     },
   },
-  plugins: [],
+  plugins: [require("autoprefixer")],
 };
 export default config;

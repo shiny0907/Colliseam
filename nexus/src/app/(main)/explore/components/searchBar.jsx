@@ -92,7 +92,7 @@ export default function SearchBar({ onSearch }) {
             >
               <div className="p-1">
                 <p className="text-sm">{data.name}</p>
-                <p className="text-xs font-semibold text-gray2">{data.list_posts.length} posts</p>
+                <p className="opacity-75 font-medium text-xs">{data.list_posts.length} posts</p>
               </div>
             </AutocompleteItem>
           ))}
@@ -116,7 +116,7 @@ export default function SearchBar({ onSearch }) {
                 />
                 <div className="ml-2 flex flex-col text-sm">
                   <p className="leading-none">{data.full_name}</p>
-                  <p className="text-gray2">@{data.username}</p>
+                  <p className="opacity-75 font-medium text-xs">@{data.username}</p>
                 </div>
               </div>
             </AutocompleteItem>
@@ -133,8 +133,8 @@ export default function SearchBar({ onSearch }) {
             >
               <div className="p-1 text-sm">
                 <p>{data.name}</p>
-                <p className="mb-4 text-xs text-gray2">{data.full_name}</p>
-                <p className="text-xs text-white">${data.budget}</p>
+                <p className="mb-4 opacity-75 font-medium text-xs">{data.full_name}</p>
+                <p className="text-xs">${data.budget}</p>
                 <div className="flex items-center">
                   <ul className="flex gap-1"></ul>
                 </div>

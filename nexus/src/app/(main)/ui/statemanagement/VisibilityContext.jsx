@@ -1,19 +1,22 @@
-"use client";
+// app/home/statemanagement/VisibilityContext.js
+'use client';
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState } from 'react';
 
 const VisibilityContext = createContext();
 
 export function VisibilityProvider({ children }) {
-  const [visibleModal, setVisibleModal] = useState("");
-
-  const changeVisibility = (modal) => {
-    setVisibleModal(modal);
-  };
-
-  return <VisibilityContext.Provider value={{ visibleModal, changeVisibility }}>{children}</VisibilityContext.Provider>;
+    const [isVisible, setIsVisible] = useState(false);
+    const toggleVisibility = (visibility) => {
+        setIsVisible(visibility);
+    };
+    return (
+        <VisibilityContext.Provider value={{ isVisible, toggleVisibility }}>
+            {children}
+        </VisibilityContext.Provider>
+    );
 }
 
 export function useVisibility() {
-  return useContext(VisibilityContext);
+    return useContext(VisibilityContext);
 }

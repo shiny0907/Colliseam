@@ -16,7 +16,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="leftPanelProfile fixed bottom-0 left-0 mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
+    <div className="leftPanelProfile z-[800] fixed bottom-0 left-0 mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
       <button className="absolute right-0 top-0 p-3" onClick={() => setExpanded(false)}>
         <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -32,20 +32,11 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
         />
         <p className="text-lg font-bold">{fullName}</p>
         <button className="mx-8 flex w-full justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold hover:bg-white hover:text-black">
-          {/* <svg width="18" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M10.8836 3.95168L14.6234 7.55168M1.53418 16.5517L6.06972 15.672C6.31049 15.6253 6.53158 15.5111 6.70521 15.3439L16.8584 5.56486C17.3452 5.096 17.3449 4.33601 16.8577 3.86755L14.7069 1.79948C14.2199 1.33121 13.4308 1.33153 12.9442 1.80019L2.78988 11.5802C2.61659 11.7471 2.49827 11.9595 2.44971 12.1908L1.53418 16.5517Z"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg> */}
           Edit Your Profile
         </button>
       </div>
       <div className="flex flex-col gap-1.5 px-8 py-6 font-bold">
-        <div className="flex cursor-pointer items-center rounded-full px-3 py-2 text-sm duration-300 hover:bg-blackLight">
+        <div className="flex cursor-pointer items-center rounded-xl px-4 py-2 text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               d="M21.6135 13.6396C20.6762 13.9132 19.6817 14.0603 18.6516 14.0603C13.0232 14.0603 8.46043 9.66818 8.46043 4.25018C8.46043 3.25896 8.61314 2.30208 8.89716 1.40015C4.71332 2.62153 1.66797 6.36319 1.66797 10.7895C1.66797 16.2075 6.2307 20.5997 11.8591 20.5997C16.4578 20.5997 20.3451 17.6676 21.6135 13.6396Z"
@@ -55,11 +46,11 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
             />
           </svg>
           Dark Mode
-          <button className="ml-auto flex h-4 w-8 items-center rounded-full bg-white outline outline-2 outline-white">
+          <button className="ml-auto flex h-4 w-8 items-center rounded-xl bg-white outline outline-2 outline-white">
             <div className="h-4 w-4 rounded-full bg-black"></div>
           </button>
         </div>
-        <a href={`/profile/${username}`} className="flex rounded-full px-3 py-2 text-sm duration-300 hover:bg-blackLight">
+        <a href={`/profile/${username}`} className="flex rounded-xl px-4 py-2 text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               d="M1.66797 19.5123C1.66797 15.7368 4.94475 12.6761 11.6408 12.6761C18.3368 12.6761 21.6136 15.7368 21.6136 19.5123C21.6136 20.113 21.1583 20.5999 20.5968 20.5999H2.6848C2.12322 20.5999 1.66797 20.113 1.66797 19.5123Z"
@@ -74,7 +65,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           </svg>
           My Profile
         </a>
-        <a href="/settings" className="flex rounded-full px-3 py-2 text-left text-sm duration-300 hover:bg-blackLight">
+        <a href="/settings" className="flex rounded-xl px-4 py-2 text-left text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               fillRule="evenodd"
@@ -91,7 +82,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           </svg>
           Settings
         </a>
-        <button className="flex rounded-full px-3 py-2 text-left text-sm duration-300 hover:bg-blackLight" onClick={logout}>
+        <button className="flex rounded-xl px-4 py-2 text-left text-sm duration-300 hover:bg-blackLight" onClick={logout}>
           <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               d="M13.3909 5.8001V3.7001C13.3909 3.14314 13.1591 2.609 12.7465 2.21517C12.334 1.82135 11.7744 1.6001 11.191 1.6001H3.49139C2.90794 1.6001 2.34839 1.82135 1.93584 2.21517C1.52328 2.609 1.2915 3.14314 1.2915 3.7001V16.3001C1.2915 16.8571 1.52328 17.3912 1.93584 17.785C2.34839 18.1788 2.90794 18.4001 3.49139 18.4001H11.191C11.7744 18.4001 12.334 18.1788 12.7465 17.785C13.1591 17.3912 13.3909 16.8571 13.3909 16.3001V14.2001M6.79122 10.0001H19.9905M19.9905 10.0001L16.6907 6.8501M19.9905 10.0001L16.6907 13.1501"

@@ -57,7 +57,7 @@ export default function Feed() {
         .select(
           `
         *,
-        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
+        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
       `,
         )
         .order("created_at", { ascending: false });
@@ -113,13 +113,13 @@ export default function Feed() {
     <>
       <div className={`relative w-full bg-black text-white`}>
         <nav className="sticky top-0 z-50 flex justify-between border-b border-blackLight bg-black font-medium text-white">
-          <button className="text-bold flex w-1/2 items-center justify-center py-4 duration-200 hover:text-white/75">For you</button>
-          <button className="flex w-1/2 items-center justify-center py-4 text-white/50 duration-200 hover:text-white/75">Following</button>
+          <button className="text-bold flex w-1/2 items-center justify-center py-5 duration-200 hover:text-white/75">For you</button>
+          <button className="flex w-1/2 items-center justify-center py-5 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
 
         {newPostsCount > 0 && (
           <button
-            className="flex w-full items-center justify-center border-b border-[#222] bg-black p-4 font-medium text-white duration-200 hover:bg-[#222]/40"
+            className="flex w-full items-center justify-center border-b border-blackLight bg-black p-5 font-medium text-white duration-200 hover:bg-[#222]/40"
             onClick={() => setNewPostsCount(0)}
           >
             <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1.5">

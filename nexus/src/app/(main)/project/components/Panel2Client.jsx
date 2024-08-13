@@ -22,7 +22,7 @@ export default function Panel2Client({ project = [], userID }) {
 
   return (
     <>
-      <div className="flex space-x-6 py-6">
+      <div className="flex space-x-6 py-6 no-scrollbar">
         <Search />
         {isMember && (
           <button

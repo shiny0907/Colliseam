@@ -38,7 +38,7 @@ export function ProfileTooltip({
                   <Link href={href} className="text-base font-bold leading-tight">
                     {displayName}
                   </Link>
-                  <Link href={href} className="text-sm leading-tight opacity-50">
+                  <Link href={href} className="text-sm leading-tight font-medium opacity-75">
                     @{username}
                   </Link>
                 </div>
@@ -60,18 +60,18 @@ export function ProfileTooltip({
 
               <ol className="mt-3 flex flex-wrap items-center gap-2">
                 {userSkills.map((tagName, i) => (
-                  <li key={i} className="rounded-full bg-blackLight px-2 py-1 text-sm">
+                  <li key={i} className="rounded-full bg-blackLight px-2 py-1 text-xs">
                     {tagName}
                   </li>
                 ))}
               </ol>
 
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-3 flex items-center text-sm gap-2">
                 <p>
-                  <strong>{userFollowers}</strong> <span className="opacity-70">Followers</span>
+                  <strong>{userFollowers}</strong> <span className="opacity-75">Followers</span>
                 </p>
                 <p>
-                  <strong>{userFollowing}</strong> <span className="opacity-70">Following</span>
+                  <strong>{userFollowing}</strong> <span className="opacity-75">Following</span>
                 </p>
 
                 <p className="ml-auto flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-sm">
@@ -110,7 +110,7 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
       closeDelay={closeDelay}
       placement="bottom-start"
       content={
-        <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
+        <main className="w-96 -translate-x-3 rounded-xl border border-blackLight bg-black p-5 text-white shadow-2xl">
           <Link href={`/tag/${tag.slug}`} className="flex items-center justify-between text-2xl font-bold">
             <h1>{tagName}</h1>
           </Link>
@@ -119,14 +119,14 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
             <LinesEllipsis text={tag.description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
             <div className="mt-3 flex items-center gap-2 text-sm">
               <p>
-                <strong>{tag.num_followers}</strong> <span className="opacity-70">Followers</span>
+                <strong>{tag.num_followers}</strong> <span className="opacity-75">Followers</span>
               </p>
               <p>
-                <strong>{tag.num_posts}</strong> <span className="opacity-70">Posts</span>
+                <strong>{tag.num_posts}</strong> <span className="opacity-75">Posts</span>
               </p>
-              <p className="ml-auto opacity-70">Improve Tag Info</p>
+              <p className="ml-auto opacity-75">Improve Tag Info</p>
             </div>
-            <button className="mt-3 w-full rounded-full bg-white py-2 text-center text-base font-bold text-black hover:bg-primary hover:text-white">
+            <button className="mt-3 w-full rounded-full bg-white py-2 text-center text-sm font-bold text-black hover:bg-primary hover:text-white">
               Follow
             </button>
           </div>
@@ -141,13 +141,13 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
       closeDelay={closeDelay}
       placement="bottom-start"
       content={
-        <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
+        <main className="w-96 -translate-x-3 rounded-xl border border-blackLight bg-black p-5 text-white shadow-2xl">
           <nav className="flex items-center justify-between text-2xl font-bold">
             <h1>{tagName}</h1>
           </nav>
 
           <div className="mt-3 text-sm font-medium">
-            <p className="opacity-70">Loading...</p>
+            <p className="opacity-75">Loading...</p>
           </div>
         </main>
       }
