@@ -5,7 +5,7 @@ import BannerCard from "../components/bannerCard";
 import BioCard from "../components/bioCard";
 import ProfileActivity from "../components/profileActivity";
 import { createClient } from "@/utils/supabase/server";
-import { Metadata } from "next";
+// import { Metadata } from "next";
 
 export default async function ProfileDetails({ params }) {
   let profileExists = true;

@@ -65,7 +65,7 @@ export default function LeftPnlProjects() {
       {projects.map((prj) => (
         <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
       ))}
-      {projects.length === 0 && <h1 className="w-min text-sm">No projects to show</h1>}
+      {/* {projects.length === 0 && <h1 className="w-min text-sm">No projects to show</h1>} */}
       <Tooltip
         offset={25}
         placement="right"

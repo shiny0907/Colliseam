@@ -61,8 +61,8 @@ export default async function Panel2({ prjName }) {
   }
 
   return (
-    <div className="top-0 flex h-screen w-[35rem] flex-shrink-0 flex-col overflow-y-scroll border border-blackLight">
-      <div className={`flex w-full flex-shrink flex-grow flex-col overflow-y-scroll ${styles.scroll}`}>
+    <div className="top-0 flex h-screen w-[35rem] flex-shrink-0 flex-col border border-blackLight no-scrollbar">
+      <div className={`flex w-full flex-shrink flex-grow flex-col ${styles.scroll}`}>
         <Panel2Client project={project} userID={userid} />
       </div>
     </div>
