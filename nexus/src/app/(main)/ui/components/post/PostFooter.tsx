@@ -26,13 +26,15 @@ export default function PostFooter({
   const supabase = createClient();
 
   async function registerUpvote() {
-    const { error } = await supabase.rpc("toggle_post_vote", {
-      post_id: postID,
+    const { data, error } = await supabase.rpc("toggle_post_votee", {
+      target_post: postID,
       is_upvote: true,
     });
 
+    console.log(data);
+
     if (error) {
-      console.error("error toggling vote: " + error);
+      console.error(error);
       return;
     }
 
@@ -49,13 +51,15 @@ export default function PostFooter({
   }
 
   async function registerDownvote() {
-    const { error } = await supabase.rpc("toggle_post_vote", {
-      post_id: postID,
+    const { data, error } = await supabase.rpc("toggle_post_votee", {
+      target_post: postID,
       is_upvote: false,
     });
 
+    console.log(data);
+
     if (error) {
-      console.error("error toggling vote: " + error);
+      console.error(error);
       return;
     }
 

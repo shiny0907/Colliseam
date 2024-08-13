@@ -21,11 +21,36 @@ export default function Feed() {
 
       const user = data.user;
 
-      const { data: profileData, error: profileError } = await supabase
-        .from("profiles")
-        .select("posts_upvoted, posts_downvoted, posts_saved")
-        .eq("id", user.id)
-        .single();
+      const { data: postsSavedData, error: postsSavedError } = await supabase.from("profiles").select("posts_saved").eq("id", user.id).single();
+      if (postsSavedError) {
+        console.error(postsSavedError);
+        setLoading(false);
+        return;
+      }
+
+      const { data: postsUpvotedData, error: postsUpvotedError } = await supabase.rpc("get_upvoted_post_ids", {
+        target_user: user.id,
+        result_limit: 1000,
+      });
+      if (postsUpvotedError) {
+        console.error(postsUpvotedError);
+        return;
+      }
+
+      const { data: postsDownvotedData, error: postsDownvotedError } = await supabase.rpc("get_downvoted_post_ids", {
+        target_user: user.id,
+        result_limit: 1000,
+      });
+      if (postsDownvotedError) {
+        console.error(postsDownvotedError);
+        return;
+      }
+
+      const profileData = {
+        posts_saved: postsSavedData.posts_saved,
+        posts_upvoted: postsUpvotedData,
+        posts_downvoted: postsDownvotedData,
+      };
 
       const { data: postsData, error: postsError } = await supabase
         .from("posts")

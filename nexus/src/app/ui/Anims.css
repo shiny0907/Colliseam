@@ -8,10 +8,4 @@
     transition: background-size cubic-bezier(.1,.5,.5,1) 0.5s;
     position: relative;
   } 
-  .SectionOneFillText
-  {
-    width: 100%;
-    height: 200vh;
-    background: #111;
-  }
   

@@ -46,7 +46,7 @@ export default async function ProfileDetails({ params }) {
     const { data, error, status } = await supabase
       .from("profiles")
       .select(
-        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, posts_upvoted, posts_downvoted, posts_saved, created_at`,
+        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, posts_saved, created_at`,
       )
       .eq("username", params.userprofile)
       .single();
@@ -57,6 +57,31 @@ export default async function ProfileDetails({ params }) {
     }
     if (error && status !== 406) {
       throw error;
+    }
+
+    const { data: postsSavedData, error: postsSavedError } = await supabase.from("profiles").select("posts_saved").eq("id", user.id).single();
+    if (postsSavedError) {
+      console.error(postsSavedError);
+      setLoading(false);
+      return;
+    }
+
+    const { data: postsUpvotedData, error: postsUpvotedError } = await supabase.rpc("get_upvoted_post_ids", {
+      target_user: user.id,
+      result_limit: 1000,
+    });
+    if (postsUpvotedError) {
+      console.error(postsUpvotedError);
+      return;
+    }
+
+    const { data: postsDownvotedData, error: postsDownvotedError } = await supabase.rpc("get_downvoted_post_ids", {
+      target_user: user.id,
+      result_limit: 1000,
+    });
+    if (postsDownvotedError) {
+      console.error(postsDownvotedError);
+      return;
     }
 
     if (data) {
@@ -72,8 +97,8 @@ export default async function ProfileDetails({ params }) {
       userInfo.usersFollowing = data.users_following;
       userInfo.followedBy = data.followed_by;
       userInfo.points = data.points;
-      userInfo.postsUpvoted = data.posts_upvoted;
-      userInfo.postsDownvoted = data.posts_downvoted;
+      userInfo.postsUpvoted = postsUpvotedData;
+      userInfo.postsDownvoted = postsDownvotedData;
       userInfo.postsSaved = data.posts_saved;
       userInfo.dateCreated = data.created_at;
 

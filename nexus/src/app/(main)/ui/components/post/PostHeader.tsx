@@ -29,7 +29,7 @@ export default function PostHeader({
   const deleteModal = useDisclosure();
   const supabase = createClient();
   const deletePost = async () => {
-    const { error } = await supabase.from("posts").delete().eq("id", postID);
+    const { error } = await supabase.rpc("delete_post", { target_post: postID });
     if (error) {
       console.log("Error deleting post: ", error.message);
     }
@@ -188,7 +188,7 @@ export default function PostHeader({
                 <button className="flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={onClose}>
                   Cancel
                 </button>
-                <button className="bg-danger flex w-full justify-center gap-1.5 rounded-full py-2" onClick={deletePost}>
+                <button className="flex w-full justify-center gap-1.5 rounded-full bg-danger py-2" onClick={deletePost}>
                   Delete
                 </button>
               </div>
