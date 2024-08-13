@@ -1,7 +1,7 @@
 "use client";
 
 // CSS FILES
-import '@/app/ui/Anims.css';
+import "@/app/ui/Anims.css";
 
 // Next/React
 import { useEffect, useState } from "react";
@@ -9,9 +9,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 // GSAP
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,7 +39,6 @@ import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 
-
 export default function Home() {
   const lenis = useLenis();
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -49,7 +48,6 @@ export default function Home() {
       animatePageIn();
     }, 100);
   }, []);
-
 
   const videoContainerRef = useRef(null);
 
@@ -102,37 +100,32 @@ export default function Home() {
 
   const FillHeading = useRef();
 
-   useGSAP(
-      () => {
+  useGSAP(() => {
+    const textElements = gsap.utils.toArray(".FillHeading");
 
-         const textElements = gsap.utils.toArray('.FillHeading');
-
-textElements.forEach(text => {
-  gsap.to(text, {
-    backgroundSize: '100%',
-    ease: 'none',
-    scrollTrigger: {
-      trigger: text,
-      start: '-60% center',
-      end: 'center center',
-      scrub: true,
-    },
+    textElements.forEach((text) => {
+      gsap.to(text, {
+        backgroundSize: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: text,
+          start: "-60% center",
+          end: "center center",
+          scrub: true,
+        },
+      });
+    });
   });
-});
-          
-      }
-  );
 
   return (
     <SmoothScroll>
-
       <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
         <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
         <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
-        {/* <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
+          {/* <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
           <FloatingShapes />
           </Canvas> */}
         </div>
@@ -142,7 +135,9 @@ textElements.forEach(text => {
         <header className="relative flex min-h-[86vh] items-center justify-center">
           {/* Grid Lines */}
           {["left-16", "right-16", "-bottom-12 left-0 w-full h-[1px] top-auto"].map((customClass) => (
-            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}> </div>
+            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}>
+              {" "}
+            </div>
           ))}
 
           <div ref={heroContentRef} className="relative mt-24 flex w-[60%] flex-col items-center text-center">
@@ -200,34 +195,20 @@ textElements.forEach(text => {
           </motion.div>
         </section>
 
-        <section className='min-h-screen'>
-
-        <div className='min-h-screen w-full flex flex-col p-3 bg-gray-950 mx-auto my-auto place-content-center items-center'>
-
-        <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">Imagine a place where creativity meets technology, where finding the perfect project partner is just a few </h2>
-        <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">clicks away. Nexus is that place-a platform built for designers and developers who are passionate about</h2>
-        <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">bringning ideas to life.</h2>
-        
-        
-        </div>
-
+        <section className="min-h-screen">
+          <div className="bg-gray-950 mx-auto my-auto flex min-h-screen w-full flex-col place-content-center items-center p-3">
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
+              Imagine a place where creativity meets technology, where finding the perfect project partner is just a few{" "}
+            </h2>
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
+              clicks away. Nexus is that place-a platform built for designers and developers who are passionate about
+            </h2>
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
+              bringning ideas to life.
+            </h2>
+          </div>
         </section>
-
-        {/* Bento Grid */}
-        <motion.div
-          initial="initial"
-          whileInView="animate"
-          transition={{
-            staggerChildren: 0.05,
-          }}
-          className="max-w ml-12 grid w-[92%] max-w-[1280px] grid-flow-dense grid-cols-12 gap-4"
-        >
-          <HeaderBlock />
-          <SocialsBlock />
-          <AboutBlock />
-          <LocationBlock />
-          <EmailListBlock />
-        </motion.div>
+     
       </main>
     </SmoothScroll>
   );
