@@ -4,9 +4,16 @@
 import '@/app/ui/Anims.css';
 
 // Next/React
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
+// GSAP
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 
 // Components/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
@@ -14,7 +21,6 @@ import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 import { animatePageIn } from "@/utils/animations";
-import { FillingText } from "@/utils/gsapanim.js";
 
 // Images/Icons
 import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";
@@ -32,6 +38,7 @@ import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
+
 
 export default function Home() {
   const lenis = useLenis();
@@ -97,22 +104,43 @@ export default function Home() {
     heroContentRef.current.style.transform = `translateY(${translateY.current})`;
   });
 
+  // Fill Text Animation GSAP
+  const FillHeading = useRef();
+
+  
+useGSAP(
+    () => {
+        
+      
+      const textElements = gsap.utils.toArray('.FillHeading');
+
+      textElements.forEach(text => {
+        gsap.to(text, {
+          backgroundSize: '100%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: text,
+            start: 'center 80%',
+            end: 'center 20%',
+            scrub: true,
+          },
+        });
+      });
+
+    }
+);
+
   return (
     <SmoothScroll>
 
-      <div className='SectionOneFillText'>
-
-      <h1 class="FillHeading"> welcome to the home </h1>
-
-      </div>
       <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
         <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
       </div>
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
         <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
-          <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
-            <FloatingShapes />
+        <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
+          <FloatingShapes />
           </Canvas>
         </div>
 
@@ -121,7 +149,7 @@ export default function Home() {
         <header className="relative flex min-h-[86vh] items-center justify-center">
           {/* Grid Lines */}
           {["left-16", "right-16", "-bottom-12 left-0 w-full h-[1px] top-auto"].map((customClass) => (
-            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}></div>
+            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}> </div>
           ))}
 
           <div ref={heroContentRef} className="relative mt-24 flex w-[60%] flex-col items-center text-center">
@@ -179,33 +207,15 @@ export default function Home() {
           </motion.div>
         </section>
 
-        <section className="relative mx-16 mt-24">
-          <div className="relative mb-12">
-            {/* Line Icon */}
-            <span className="absolute top-1/2 w-fit -translate-x-1/2 -translate-y-1/2 rounded-xl bg-primary p-2">
-              <Image src={lineIcon1} alt="line Icon" className="size-8" />
-            </span>
-            <h1 className="font-fira ml-10 text-4xl">Discover Collaborative Projects</h1>
-          </div>
+        <section className='min-h-screen'>
 
-          <div className="relative pb-44 pt-16">
-            {/* Line */}
-            <span className="absolute left-0 top-0 h-full -translate-x-1/2">
-              <Image src={lineFirstSection} alt="line" className="h-full w-auto origin-top scale-x-[1.3]" />
-            </span>
-            <div className="relative">
-              {/* Line Stop */}
-              <span className="absolute -left-[2px] top-1/2 h-full w-auto -translate-y-[20%]">
-                <Image src={lineStopFirstSection} alt="lineStop" className="size-8" />
-              </span>
-              <h1 className="bgOnText gra-blueToPurple font-fira bgOnText ml-20 w-fit text-5xl">Transform Ideas Into Reality</h1>
-            </div>
+        <div className="min-h-screen place-content-center bg-gray-950 p-3">
+           <div className="flex mx-auto my-auto justify-self-center text-white place-content-center">
+              <h2 className=" text-pretty text-center text-2xl font-semibold font-sans FillHeading w-9/12"
+               ref={FillHeading}>Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.</h2>
+           </div>
+        </div>
 
-            <p className="ml-20 mt-4 w-2/5 text-white opacity-70">
-              At Nexus, we provide a platform for developers and designers to come together and work on exciting projects. Our focus is on learning
-              and growth, offering both small and large projects, some paid and some for the experience.
-            </p>
-          </div>
         </section>
 
         {/* Bento Grid */}
