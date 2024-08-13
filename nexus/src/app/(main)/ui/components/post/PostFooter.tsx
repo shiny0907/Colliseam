@@ -26,7 +26,7 @@ export default function PostFooter({
   const supabase = createClient();
 
   async function registerUpvote() {
-    const { data, error } = await supabase.rpc("toggle_post_votee", {
+    const { data, error } = await supabase.rpc("toggle_post_vote", {
       target_post: postID,
       is_upvote: true,
     });
@@ -51,7 +51,7 @@ export default function PostFooter({
   }
 
   async function registerDownvote() {
-    const { data, error } = await supabase.rpc("toggle_post_votee", {
+    const { data, error } = await supabase.rpc("toggle_post_vote", {
       target_post: postID,
       is_upvote: false,
     });
