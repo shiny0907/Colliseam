@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react';
 
 import RequestPanel from '@/app/(main)/project/components/RequestPanel'
+import QuestionaireDNE from '@/app/(main)/project/components/QuestionaireDNE'
 
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Share, Edit, Unhappy, Copy, Delete, Report, Settings } from "@/app/(main)/ui/components/postIcons";
@@ -13,6 +14,13 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isOwner, setIsOwner] = useState(false)
     const [projectOwner, setProjectOwner] = useState('')
+    const [questionaireExists, setQuestionaireExists] = useState(false)
+
+    const [isOpen2, setOpen2] = useState();
+
+    const changeVisibility = () => {
+        setOpen2(!isOpen2);
+    }
 
     const getProjectOwner = async () => {
         const supabase = createClient();
@@ -26,10 +34,29 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
         setIsOwner(owner.toString() === user?.id)
     }
 
+    const checkQuestionaire = async () => {
+        const supabase = createClient();
+        try{
+            const {data, error} = await supabase
+            .from('project_questionaire')
+            .select('*')
+            .eq('project_name', prjName)
+            if(error) throw error
+            if (data.questions[0] !== "") {
+                setQuestionaireExists(true)
+            }
+        } catch(error){
+            console.log(error)
+        }
+    }
+
+
+
     
 
     useEffect(() => {
         getProjectOwner()
+        checkQuestionaire()
     })
     
 
@@ -94,9 +121,16 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
                     </DropdownMenu>
                 </Dropdown>
             </div>
-            <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-                <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} tags={tags} onClose={onClose} />}</ModalContent>
-            </Modal>
+            {checkQuestionaire &&
+                <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
+                    <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} tags={tags} onClose={onClose} />}</ModalContent>
+                </Modal>
+            }
+            {!checkQuestionaire &&
+                <Modal isOpen={isOpen2} onOpenChange={changeVisibility} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
+                    <ModalContent>{(onClose) => <QuestionaireDNE onClose={changeVisibility} />}</ModalContent>
+                </Modal>
+            }
             
         </>
     )

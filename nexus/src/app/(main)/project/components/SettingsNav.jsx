@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 
 import { IoMdArrowRoundBack } from "react-icons/io";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 
 
 export default function SettingsNav() {
@@ -58,7 +58,7 @@ export default function SettingsNav() {
     }
 
     return(<>
-        <div className="z-[60] p-5 w-60 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
+        <div className=" z-0 p-5 w-60 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
             <div className='flex flex-col space-y-2 text-white w-full'>
                 {/* <div className='h-max'> */}
                     <Link href={`/project/${pathname}`} className='flex items-center space-x-1'>

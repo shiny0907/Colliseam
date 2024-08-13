@@ -9,13 +9,9 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <div className=" flex w-full">
-        <div className="flex items-center fixed">
-          <SettingsNav/>
-        </div>
-        {children}
-      </div>
-    </>
+    <div className="flex w-full h-full">
+      <SettingsNav />
+      <div className="flex-grow">{children}</div>
+    </div>
   );
 }

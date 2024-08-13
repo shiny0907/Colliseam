@@ -1,6 +1,7 @@
 "use server";
 import { createClient } from "@/utils/supabase/server";
 import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
+import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
 
@@ -43,10 +44,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <VisibilityProvider>
-      <div className="relative md:flex md:flex-row">
-        <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
-        {children}
-      </div>
+      <GlobalStateProvider>
+        <div className="relative md:flex md:flex-row">
+          <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
+          {children}
+        </div>
+      </GlobalStateProvider>
     </VisibilityProvider>
   );
 }
