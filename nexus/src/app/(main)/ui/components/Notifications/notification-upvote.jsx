@@ -1,15 +1,20 @@
+'use client'
+import { createClient } from '@/utils/supabase/client';
 
-import {getAvatarUrl} from '@/app/utils/importantfunctions2.ts'
-import {getUsername} from '@/app/utils/importantfunctions2.ts'
-import {getPostByID} from '@/app/utils/importantfunctions2.ts'
+import { useState, useEffect } from 'react';
 import Image from 'next/image'
 import Link from 'next/link'
 
 export default function NotificationUpvote({post_id, creator_id}) {
-    let avatarurl = getAvatarUrl(creator_id)
-    let username = getUsername(creator_id)
-    let post = getPostByID(post_id)
-    let postName = (post.title).substring(0,1).toUpperCase() + (post.title).substring(1);
+    
+    const [notificationInfo, setNotificationInfo] = useState({
+        username: '',
+        avatarurl: '',
+        postName: '',
+        postID: post_id,
+        creator_id: creator_id
+    })
+    
     return (
         <div className="flex flex-col hover:bg-white/20">
             <div className="flex items-center space-x-2">

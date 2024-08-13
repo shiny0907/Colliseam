@@ -29,6 +29,26 @@ export default function RequestPanel({ prjName, prjOwner, tags, onClose }) {
         setQuestionNumber(questionNumber - 1);
     };
 
+    const getQuestions = async () => {
+        const {data: questionData, error: questionError} = await supabase
+            .from("project_questionaire")
+            .select("*")
+            .eq("project_name", prjName)
+        if (questionError) {
+            throw questionError
+        }
+        setQuestions(questionData)
+        
+        let counter = 0;
+
+        for (let i = 0; i < questionData.length; i++) {
+            if (questionData[i].question !== "") {
+                counter++;
+            }
+        }
+        setQuestionNumber(counter)
+    }
+
     return (
         <>
             <div className={`no-scrollbar w-full h-full top-0 overflow-hidden`}>
@@ -73,23 +93,34 @@ export default function RequestPanel({ prjName, prjOwner, tags, onClose }) {
                                 Question {questionNumber} of 3
                             </h1>
                             <div className="w-full border-t border-t-blackLight pb-4" />
-                            <p className="text-white mb-4">{questions[questionNumber - 1].question}</p>
+                            <p className="text-white mb-4">{questions[questionNumber - 1]}</p>
                             <textarea
                                 value={answers[questionNumber - 1]}
                                 onChange={handleAnswerChange}
-                                className='no-scrollbar w-full h-full p-4 border-0 rounded-xl bg-blackLight text-white outline-none resize-none'
+                                className='no-scrollbar w-full p-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
                                 rows={5}
                             />
                         </div>
                         
                         <div className='flex mt-auto p-4'>
-                            <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                                Back
-                            </button>
-                            <button onClick={incrementQuestions} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
-                                transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
-                                {questionNumber < 3 ? 'Next' : 'Submit'}
-                            </button>
+                            {questionNumber > 1 && (
+                                <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                    Back
+                                </button>
+                            )}
+                            {
+                                questionNumber < 3 && (
+                                    <button onClick={incrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                        Next
+                                    </button>
+                                )
+                            }
+                            {questionNumber === 3 && (
+                                <button onClick={incrementQuestions} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
+                                    transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
+                                    Submit
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>

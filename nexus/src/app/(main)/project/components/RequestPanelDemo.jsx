@@ -4,14 +4,11 @@ import Link from 'next/link'
 import Tag from "@/app/ui/components/Tag";
 import { useState } from 'react';
 
-export default function RequestPanel({ prjName, prjOwner, tags, onClose }) {
+export default function RequestPanelDemo({ prjName, prjOwner, tags, msgFromOwner, questions, onClose }) {
     const [questionNumber, setQuestionNumber] = useState(1);
-    const [questions, setQuestions] = useState([
-        { id: 1, question: 'Describe the capital of France.' },
-        { id: 2, question: 'Explain how you calculate 2 + 2.' },
-        { id: 3, question: 'What is the process to find the square root of a number?' }
-    ]);
+    const [questionsDemo, setQuestionsDemo] = useState(questions);
     const [answers, setAnswers] = useState(['', '', '']);
+    // console.log('Questions: ', questionsDemo);
 
     const handleAnswerChange = (e) => {
         const newAnswers = [...answers];
@@ -49,7 +46,7 @@ export default function RequestPanel({ prjName, prjOwner, tags, onClose }) {
                         <div className="flex flex-col w-full h-full text-white mt-4 space-y-2">
                             <div className="flex flex-col w-full h-full space-y-1">
                                 <h1 className="text-sm font-semibold text-white">Message from Owner</h1>
-                                <p className='text-sm font-medium text-gray2'>Lorem ipsum dolor sit amet consectetur. Cras nullam elit at viverra semper nisi sed amet eget. Mauris sit ut morbi praesent feugiat.</p>
+                                <p className='text-sm font-medium text-gray2'>{msgFromOwner}</p>
                             </div>
                             <div className='flex flex-col'>
                                 <h1 className='text-sm font-semibold mb-2'>Tags</h1>
@@ -69,22 +66,25 @@ export default function RequestPanel({ prjName, prjOwner, tags, onClose }) {
                     </div>
                     <div className='flex flex-col h-full'>
                         <div className='p-4'>
-                            <h1 className='text-gray2 font-bold text-base'>
+                            <h1 className='text-gray2 font-bold text-base pb-4'>
                                 Question {questionNumber} of 3
                             </h1>
-                            <p className="text-white mb-4">{questions[questionNumber - 1].question}</p>
+                            <div className="w-full border-t border-t-blackLight pb-4" />
+                            <p className="text-white mb-4">{questionsDemo[questionNumber - 1]}</p>
                             <textarea
                                 value={answers[questionNumber - 1]}
                                 onChange={handleAnswerChange}
-                                className='w-full p-2 border rounded bg-blackLight text-white'
+                                className='w-full p-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
                                 rows={5}
                             />
                         </div>
                         <div className="w-full border-t border-t-blackLight pb-4" />
                         <div className='flex mt-auto p-4'>
-                            <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                                Back
-                            </button>
+                            {questionNumber > 1 && (
+                                <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                    Back
+                                </button>
+                            )}
                             <button onClick={incrementQuestions} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
                                 transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
                                 {questionNumber < 3 ? 'Next' : 'Submit'}
