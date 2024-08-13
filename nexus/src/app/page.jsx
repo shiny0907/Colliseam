@@ -196,8 +196,8 @@ export default function Home() {
         </section>
 
         <section className="min-h-screen">
-          <div className="bg-gray-950 mx-auto my-auto flex min-h-screen w-full flex-col place-content-center items-center p-3">
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
+          <div className=" mx-auto my-auto flex min-h-screen w-full flex-col place-content-center items-center p-3">
+            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold text-black">
               Imagine a place where creativity meets technology, where finding the perfect project partner is just a few{" "}
             </h2>
             <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
