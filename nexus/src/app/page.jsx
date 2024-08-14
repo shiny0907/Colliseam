@@ -128,9 +128,9 @@ textElements.forEach(text => {
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
         <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
-          {/* <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
+          <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
             <FloatingShapes />
-          </Canvas> */}
+          </Canvas>
         </div>
 
         <NavbarLanding isFullScreen={isFullScreen} />
