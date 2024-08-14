@@ -21,47 +21,24 @@ export default function Feed() {
 
       const user = data.user;
 
-      const { data: postsSavedData, error: postsSavedError } = await supabase.from("profiles").select("posts_saved").eq("id", user.id).single();
-      if (postsSavedError) {
-        console.error(postsSavedError);
-        setLoading(false);
-        return;
-      }
-
-      const { data: postsUpvotedData, error: postsUpvotedError } = await supabase.rpc("get_upvoted_post_ids", {
+      const {
+        data: [profileData],
+        error: profileError,
+      } = await supabase.rpc("get_personal_post_ids", {
         target_user: user.id,
         result_limit: 1000,
       });
-      if (postsUpvotedError) {
-        console.error(postsUpvotedError);
-        return;
-      }
-
-      const { data: postsDownvotedData, error: postsDownvotedError } = await supabase.rpc("get_downvoted_post_ids", {
-        target_user: user.id,
-        result_limit: 1000,
-      });
-      if (postsDownvotedError) {
-        console.error(postsDownvotedError);
-        return;
-      }
-
-      const profileData = {
-        posts_saved: postsSavedData.posts_saved,
-        posts_upvoted: postsUpvotedData,
-        posts_downvoted: postsDownvotedData,
-      };
 
       const { data: postsData, error: postsError } = await supabase
         .from("posts")
         .select(
           `
         *,
-        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
+        profiles!posts_author_fkey (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
       `,
         )
         .order("created_at", { ascending: false });
-      if (postsError) console.log("Error fetching posts: ", postsError.message);
+      if (postsError) console.log(postsError);
 
       const postsPromises = postsData.map(async (postData) => {
         const authorData = postData.profiles;
