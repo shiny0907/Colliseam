@@ -111,8 +111,9 @@ textElements.forEach(text => {
    scrollTrigger: {
      trigger: text,
      start: '-60% center',
-     end: 'center center',
+     end: '100% center',
      scrub: true,
+     markers:true,
    },
  });
 });
