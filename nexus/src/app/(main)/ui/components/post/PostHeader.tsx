@@ -5,7 +5,7 @@ import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 import { ProfileTooltip, TagTooltip } from "../CustomTooltip";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
-import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
 
@@ -37,8 +37,8 @@ export default function PostHeader({
   };
 
   return (
-    <header className="flex justify-between">
-      <div className="flex items-center">
+    <header className="flex w-full justify-between">
+      <div className="flex flex-grow items-center overflow-hidden">
         <ProfileTooltip
           profilePicture={profilePicture}
           displayName={displayName}
@@ -55,7 +55,7 @@ export default function PostHeader({
           <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
         </ProfileTooltip>
 
-        <div className="ml-2 flex flex-col">
+        <div className="ml-2 flex w-3/4 flex-grow flex-col">
           <div className="flex items-center">
             <ProfileTooltip
               profilePicture={profilePicture}
@@ -75,18 +75,18 @@ export default function PostHeader({
               </Link>
             </ProfileTooltip>
 
-            <time className="pointer-events-none ml-2 font-medium text-xs opacity-75">
+            <time className="pointer-events-none ml-2 text-xs font-medium opacity-75">
               <TimeAgo date={time} />
             </time>
           </div>
-          <ol className="flex items-center gap-1">
+          <ScrollShadow orientation="horizontal" className="no-scrollbar flex w-full items-center gap-1">
             {tags &&
               tags.map((tagName, i) => {
                 return (
                   <TagTooltip key={i} tagName={tagName}>
-                    <li key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                    <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
                       {tagName}
-                    </li>
+                    </Link>
                   </TagTooltip>
                 );
               })}
@@ -94,7 +94,7 @@ export default function PostHeader({
               /* in case there are no tags */
               tags.length === 0 && <li className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</li>
             }
-          </ol>
+          </ScrollShadow>
         </div>
       </div>
 
@@ -107,7 +107,7 @@ export default function PostHeader({
         offset={0}
       >
         <DropdownTrigger>
-          <button className="flex h-9 w-9 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
+          <button className="flex h-9 w-9 flex-shrink-0 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
             <BiDotsHorizontalRounded className="h-5 w-5 opacity-75" />
           </button>
         </DropdownTrigger>
