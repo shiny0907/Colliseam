@@ -299,7 +299,7 @@ export default function CreateProject() {
                 <img
                   src={URL.createObjectURL(avatar)}
                   alt="Uploaded Cover Page"
-                  className="absolute inset-0 z-10 h-full w-full rounded-full object-cover blur-[2px] transition-all duration-150 ease-in-out hover:blur-none"
+                  className="absolute inset-0 z-10 h-full w-full rounded-full object-cover transition-all duration-150 ease-in-out"
                   onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
                 />
               )}
@@ -324,7 +324,7 @@ export default function CreateProject() {
                 <img
                   src={URL.createObjectURL(files)}
                   alt="Uploaded Cover Page"
-                  className="absolute inset-0 z-10 h-full w-full rounded-3xl object-cover blur-[2px] transition-all duration-150 ease-in-out hover:blur-none"
+                  className="absolute inset-0 z-10 h-full w-full rounded-3xl object-cover transition-all duration-150 ease-in-out"
                   onLoad={() => URL.revokeObjectURL(URL.createObjectURL(files))}
                 />
               )}
@@ -396,12 +396,12 @@ export default function CreateProject() {
                   />
                 </div>
               ))}
+              {error.lookingFor && <label className="ml-2 text-sm font-medium text-red-500">{error.lookingFor}</label>}
               <button onClick={addRole} className="flex w-max items-center space-x-2 rounded-full border border-gray2 p-2 px-4">
                 <HiPlusSmall className="text-2xl" />
                 <h1 className="text-lg font-bold">Add Another Role</h1>
               </button>
 
-              {error.lookingFor && <label className="ml-2 text-sm font-medium text-red-500">{error.lookingFor}</label>}
             </div>
           </div>
 
