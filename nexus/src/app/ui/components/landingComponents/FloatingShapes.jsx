@@ -1,15 +1,23 @@
-import { Environment, useGLTF, TransformControls } from "@react-three/drei";
+import { Environment, useGLTF, PivotControls } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useControls } from "leva";
 import { Color } from "three";
 
 import { easing } from "maath";
 import { useRef } from "react";
 
+// Debug
+import { useControls } from "leva";
+import { Perf } from "r3f-perf";
+
 // FloatingShapes Component
 const FloatingShapes = () => {
+  const { perfVisible } = useControls({
+    perfVisible: true,
+  });
   return (
     <>
+      {perfVisible && <Perf position="top-left" showGraph={false} />}
+
       <ambientLight intensity={0.5} />
       <CameraRig>
         <SpringMesh position={[23.5, 0, 0]} scale={1.8} rotation={[0, 0, -1.3]} />
@@ -36,10 +44,6 @@ function CameraRig({ children }) {
 function SpringMesh(props) {
   const { nodes, materials } = useGLTF("/3D/model1.glb");
 
-  // Darkening the material's color
-  const darkenedColor = new Color(materials["Material.008"].color).multiplyScalar(0.4); // Darken by 50%
-  materials["Material.008"].color = darkenedColor;
-
   return (
     <group {...props} dispose={null}>
       <mesh castShadow receiveShadow geometry={nodes.Plane054.geometry} material={materials["Material.008"]} />
@@ -49,10 +53,6 @@ function SpringMesh(props) {
 
 function CylinderMesh(props) {
   const { nodes, materials } = useGLTF("/3D/model2.glb");
-
-  // Darkening the material's color
-  const darkenedColor = new Color(materials["Material.008"].color).multiplyScalar(0.3); // Darken by 50%
-  materials["Material.008"].color = darkenedColor;
 
   return (
     <group {...props} dispose={null}>
@@ -66,7 +66,9 @@ export function RingMesh(props) {
 
   return (
     <group {...props} dispose={null}>
-      <mesh castShadow receiveShadow geometry={nodes.BezierCircle.geometry} material={materials["Material.008"]} />
+      <PivotControls anchor={[0, 0, 0]} depthTest={false} scale={3}>
+        <mesh castShadow receiveShadow geometry={nodes.BezierCircle.geometry} material={materials["Material.008"]} />
+      </PivotControls>
     </group>
   );
 }
@@ -75,7 +77,9 @@ export function MomoMesh(props) {
   const { nodes, materials } = useGLTF("/3D/model4.glb");
   return (
     <group {...props} dispose={null}>
-      <mesh castShadow receiveShadow geometry={nodes.Sphere026.geometry} material={materials["Material.008"]} />
+      <PivotControls anchor={[0, 0, 0]} depthTest={false} scale={3}>
+        <mesh castShadow receiveShadow geometry={nodes.Sphere026.geometry} material={materials["Material.008"]} />
+      </PivotControls>
     </group>
   );
 }
