@@ -3,6 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import { Autocomplete, AutocompleteItem, AutocompleteSection } from "@nextui-org/react";
 import { useAsyncList } from "@react-stately/data";
 import { SearchIcon } from "@/app/(main)/ui/components/miscIcons";
+import { BiX } from "react-icons/bi";
 import Image from "next/image";
 
 function useDebounce(value, delay) {
@@ -25,6 +26,7 @@ export default function SearchBar({ onSearch }) {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 500);
   const supabase = createClient();
+  const [selectedTags, setSelectedTags] = useState([]);
 
   let list = useAsyncList({
     async load({ signal, filterText }) {
@@ -41,6 +43,21 @@ export default function SearchBar({ onSearch }) {
     list.setFilterText(debouncedSearch);
   }, [debouncedSearch]);
 
+  const onSelectionChange = (key) => {
+    supabase
+      .from("tags")
+      .select("*")
+      .eq("name", key)
+      .single()
+      .then(({ data, error }) => {
+        console.log(data);
+        if (!error) {
+          setSelectedTags([...selectedTags, data]);
+          setSearch("");
+        }
+      });
+  };
+
   return (
     <Autocomplete
       aria-label="Search"
@@ -48,6 +65,7 @@ export default function SearchBar({ onSearch }) {
       value={search}
       onChange={setSearch}
       onInputChange={(value) => setSearch(value)}
+      onSelectionChange={onSelectionChange}
       inputValue={search}
       isLoading={list.isLoading}
       items={list.items}
@@ -74,9 +92,21 @@ export default function SearchBar({ onSearch }) {
         className: "hidden",
       }}
       startContent={
-        <button onClick={() => onSearch(search)}>
-          <SearchIcon size="28" />
-        </button>
+        <div className="flex items-center justify-center gap-1 py-2">
+          <button onClick={() => onSearch(search)}>
+            <SearchIcon size="28" />
+          </button>
+          {selectedTags.map((tag) => (
+            <button
+              key={tag.slug}
+              onClick={() => setSelectedTags(selectedTags.filter((t) => t.slug !== tag.slug))}
+              className="flex items-center justify-center rounded-full bg-blackLighter px-2 py-1 text-sm text-white"
+            >
+              {tag.name}
+              <BiX className="ml-1" />
+            </button>
+          ))}
+        </div>
       }
       allowsCustomValue
       onClick={(e) => e.target.focus()}
@@ -92,7 +122,7 @@ export default function SearchBar({ onSearch }) {
             >
               <div className="p-1">
                 <p className="text-sm">{data.name}</p>
-                <p className="opacity-75 font-medium text-xs">{data.list_posts.length} posts</p>
+                <p className="text-xs font-medium opacity-75">{data.num_posts} posts</p>
               </div>
             </AutocompleteItem>
           ))}
@@ -116,7 +146,7 @@ export default function SearchBar({ onSearch }) {
                 />
                 <div className="ml-2 flex flex-col text-sm">
                   <p className="leading-none">{data.full_name}</p>
-                  <p className="opacity-75 font-medium text-xs">@{data.username}</p>
+                  <p className="text-xs font-medium opacity-75">@{data.username}</p>
                 </div>
               </div>
             </AutocompleteItem>
@@ -133,7 +163,7 @@ export default function SearchBar({ onSearch }) {
             >
               <div className="p-1 text-sm">
                 <p>{data.name}</p>
-                <p className="mb-4 opacity-75 font-medium text-xs">{data.full_name}</p>
+                <p className="mb-4 text-xs font-medium opacity-75">{data.full_name}</p>
                 <p className="text-xs">${data.budget}</p>
                 <div className="flex items-center">
                   <ul className="flex gap-1"></ul>

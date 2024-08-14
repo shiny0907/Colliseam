@@ -5,7 +5,7 @@ import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
 
 import Tag from "@/app/ui/components/Tag";
 import Search from "@/app/(main)/home/components/search";
-import PersonalizedFeed from "@/app/(main)/explore/components/personalizedFeed";
+import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 
@@ -22,7 +22,7 @@ export default function Panel2Client({ project = [], userID }) {
 
   return (
     <>
-      <div className="flex space-x-6 py-6 no-scrollbar">
+      <div className="no-scrollbar flex space-x-6 py-6">
         <Search />
         {isMember && (
           <button
