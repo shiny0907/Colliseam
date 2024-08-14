@@ -98,19 +98,24 @@ export default function Home() {
   useGSAP(() => {
     const textElements = gsap.utils.toArray(".FillHeading");
 
-    textElements.forEach((text) => {
-      gsap.to(text, {
-        backgroundSize: "100%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: text,
-          start: "top 90%",
-          end: "center center",
-          scrub: true,
-        },
-      });
-    });
-  });
+        const textElements = gsap.utils.toArray('.FillHeading');
+
+textElements.forEach(text => {
+ gsap.to(text, {
+   backgroundSize: '100%',
+   ease: 'none',
+   scrollTrigger: {
+     trigger: text,
+     start: '-60% center',
+     end: '100% center',
+     scrub: true,
+     markers:true,
+   },
+ });
+});
+         
+     }
+ );
 
   return (
     <SmoothScroll>
