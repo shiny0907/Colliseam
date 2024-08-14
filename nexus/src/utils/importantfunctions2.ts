@@ -97,3 +97,26 @@ export function getPostByID(postID: string) {
   getPost({postID});
   return post;
 }
+
+export function createNotification(notification: object) {
+  const createNotification = async ({notification}: {notification: object}) => {
+    try{
+      const supabase = createClient();
+      const {data, error} = await supabase.from('notifications')
+      .insert([
+        notification
+      ]);
+      if (error) {
+        console.error("Error creating notification:", error);
+        return false;
+      }
+      if (data) {
+        return data[0];
+      }
+    } catch (error) {
+      console.error("Error creating notification:", error);
+      return false;
+    }
+  }
+  return createNotification({notification});
+}

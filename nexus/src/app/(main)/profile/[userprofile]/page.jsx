@@ -46,7 +46,7 @@ export default async function ProfileDetails({ params }) {
     const { data, error, status } = await supabase
       .from("profiles")
       .select(
-        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, posts_upvoted, posts_downvoted, posts_saved, created_at`,
+        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, created_at`,
       )
       .eq("username", params.userprofile)
       .single();
@@ -58,6 +58,13 @@ export default async function ProfileDetails({ params }) {
     if (error && status !== 406) {
       throw error;
     }
+
+    const {
+      data: [personalPostData],
+    } = await supabase.rpc("get_personal_post_ids", {
+      target_user: data.id,
+      result_limit: 1000,
+    });
 
     if (data) {
       userInfo.fullname = data.full_name;
@@ -72,9 +79,9 @@ export default async function ProfileDetails({ params }) {
       userInfo.usersFollowing = data.users_following;
       userInfo.followedBy = data.followed_by;
       userInfo.points = data.points;
-      userInfo.postsUpvoted = data.posts_upvoted;
-      userInfo.postsDownvoted = data.posts_downvoted;
-      userInfo.postsSaved = data.posts_saved;
+      userInfo.postsUpvoted = personalPostData.posts_upvoted;
+      userInfo.postsDownvoted = personalPostData.posts_downvoted;
+      userInfo.postsSaved = personalPostData.posts_saved;
       userInfo.dateCreated = data.created_at;
 
       if (data.availability) {

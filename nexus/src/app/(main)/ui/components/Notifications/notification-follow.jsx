@@ -1,10 +1,17 @@
-import Link from 'next/link'
+'use client'
+import { createClient } from '@/utils/supabase/client';
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image'
+import Link from 'next/link'
 
 
 export default function NotificationFollow({follower}) {
-    let avatarurl = getAvatarUrl(follower)
-    let username = getUsername(follower)
+    
+    const [notificationInfo, setNotificationInfo] = useState({
+        username: '',
+        avatarurl: '',
+    })
 
     return (
         <div className="grid grid-cols-3 gap-x-3 hover:bg-white/20">

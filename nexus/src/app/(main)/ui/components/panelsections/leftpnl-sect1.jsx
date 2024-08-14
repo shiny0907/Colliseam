@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 
 import { usePathname } from "next/navigation";
+import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
+
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import Notifications from '@/app/(main)/ui/components/Notifications/Notifications'
 
@@ -20,12 +22,20 @@ import CreatePost from "../../functionality/createpost";
 
 import { Tooltip } from "@nextui-org/tooltip";
 
+
+
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const { isToggled, toggleState } = useContext(GlobalStateContext);
   
   const pathname = usePathname();
 
   const [isOpened, setIsOpened] = useState(true);
+
+  const toggleDrawer = () => {
+    setIsOpened((prevState) => !prevState)
+}
+
   
   return (
     <>
@@ -104,7 +114,8 @@ export default function LeftPnlSect1() {
         content={"Notifications"}
       >
         <button className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out hover:bg-blackLight`}
-          onClick={() => setIsOpened(!isOpened)}  
+          onClick={toggleState}
+          // () => setIsOpened(!isOpened)
         >
           <Image className="size-8 text-white" src={Bell} alt={`Notifications Icon`} />
         </button>
@@ -144,7 +155,6 @@ export default function LeftPnlSect1() {
         <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
-    <Notifications isOpen={isOpened} setIsOpen={setIsOpened}/>
     
     </>
   );

@@ -256,7 +256,7 @@ export default function CreateProject() {
             questions: ["", "", ""],
             answers: ["", "", ""],
             msg_from_owner: '',
-            question_titles: ["", "", ""],
+            // question_titles: ["", "", ""],
             project_name: projectName,
           }
         ])

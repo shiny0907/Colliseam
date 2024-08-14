@@ -21,22 +21,24 @@ export default function Feed() {
 
       const user = data.user;
 
-      const { data: profileData, error: profileError } = await supabase
-        .from("profiles")
-        .select("posts_upvoted, posts_downvoted, posts_saved")
-        .eq("id", user.id)
-        .single();
+      const {
+        data: [profileData],
+        error: profileError,
+      } = await supabase.rpc("get_personal_post_ids", {
+        target_user: user.id,
+        result_limit: 1000,
+      });
 
       const { data: postsData, error: postsError } = await supabase
         .from("posts")
         .select(
           `
         *,
-        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
+        profiles!posts_author_fkey (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
       `,
         )
         .order("created_at", { ascending: false });
-      if (postsError) console.log("Error fetching posts: ", postsError.message);
+      if (postsError) console.log(postsError);
 
       const postsPromises = postsData.map(async (postData) => {
         const authorData = postData.profiles;

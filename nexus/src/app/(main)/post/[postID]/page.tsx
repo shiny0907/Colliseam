@@ -31,9 +31,9 @@ export default async function PostPage({ params }: { params: { postID: string } 
     return;
   }
 
-  const { data: profileData, error: profileError } = await supabase
+  let { data: initialProfileData, error: profileError } = await supabase
     .from("profiles")
-    .select("posts_upvoted, posts_downvoted, posts_saved, comments_upvoted, comments_downvoted, comments_saved, avatar_url")
+    .select("comments_upvoted, comments_downvoted, comments_saved, avatar_url")
     .eq("id", user.id)
     .single();
 
@@ -41,6 +41,23 @@ export default async function PostPage({ params }: { params: { postID: string } 
     console.log("Error fetching profile data: ", profileError.message);
     return null;
   }
+
+  const {
+    data: [personalPostData],
+  } = await supabase.rpc("get_personal_post_ids", {
+    target_user: user.id,
+    result_limit: 1000,
+  });
+  console.log("Personal post data: ", personalPostData);
+
+  const profileData = {
+    ...initialProfileData,
+    posts_upvoted: personalPostData.posts_upvoted,
+    posts_downvoted: personalPostData.posts_downvoted,
+    posts_saved: personalPostData.posts_saved,
+  };
+
+  console.log("Profile data: ", profileData);
 
   const post = {
     headerData: {
