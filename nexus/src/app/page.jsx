@@ -114,7 +114,6 @@ textElements.forEach(text => {
      start: '-60% center',
      end: '100% center',
      scrub: true,
-     markers:true,
    },
  });
 });
@@ -230,7 +229,7 @@ textElements.forEach(text => {
                 <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
               </div>
               <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
-                <img src="src\utils\Images\3D_Static_Mockup_Device_Laptop_On_Podium_Platform_Minimalism.jpg" className="max-h-96 w-3/4" />
+                <img src="..\..\public\images\3DStaticMockup.jpg" className="max-h-96 w-3/4" />
               </div>
             </div>
           </div>
