@@ -4,7 +4,7 @@
 import "@/app/ui/Anims.css";
 
 // Next/React
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -23,6 +23,8 @@ import { FaPlay } from "react-icons/fa";
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
+import { Leva } from "leva";
+import { Loader } from "@react-three/drei";
 
 export default function Home() {
   const lenis = useLenis();
@@ -71,10 +73,14 @@ export default function Home() {
   return (
     <SmoothScroll>
       <main className="font-futura relative bg-bodybg text-white">
-        <div className="absolute left-0 top-0 z-[100] h-screen w-full border border-white/50">
+        <Leva collapsed={true} />
+        <div className="absolute left-0 top-0 z-[100] h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
-            <FloatingShapes />
+            <Suspense fallback={null}>
+              <FloatingShapes />
+            </Suspense>
           </Canvas>
+          <Loader containerStyles={{ position: "fixed", top: 0, left: 0, background: "#111", zIndex: 300, scale: 2, height: "100vh" }} />
         </div>
 
         <NavbarLanding isFullScreen={isFullScreen} />
@@ -134,7 +140,7 @@ export default function Home() {
               <h2>CONTROLS HERE</h2>
             </div>
 
-            <video src="/exampleVid.mp4" className="h-full w-full object-cover" autoPlay muted loop preload="none">
+            <video src="/exampleVid.mp4" className="h-full w-full object-cover" muted loop preload="auto">
               Your browser does not support the video tag.
             </video>
           </motion.div>
