@@ -49,10 +49,6 @@ export async function middleware(request) {
     return NextResponse.next();
   }
 
-  if(!userLoggedIn && request.nextUrl.pathname === "/accounts/setup") {
-    return NextResponse.redirect(new URL("/accounts/login", request.url));
-  }
-
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/signup") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
@@ -60,7 +56,6 @@ export async function middleware(request) {
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/logout") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
-
 
   if (request.nextUrl.pathname.startsWith("/api") && request.method === "GET") {
     return NextResponse.redirect(new URL("/home", request.url));

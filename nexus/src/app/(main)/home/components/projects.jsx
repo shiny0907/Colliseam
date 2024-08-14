@@ -3,10 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 
 export default async function Projects() {
   const supabase = createClient();
-  const { data: projectsData, error } = await supabase
-    .from("projects").select("*")
-    .limit(4)
-    .order("list_members", { ascending: false });
+  const { data: projectsData, error } = await supabase.from("projects").select("*").limit(4).order("list_members", { ascending: false });
   if (error) {
     console.error(error);
     return;
@@ -25,8 +22,8 @@ export default async function Projects() {
               key={project.id}
               title={project.name}
               description={project.description}
-              // image={project.image}
-              link={`/project/${project.name}`}
+              image={project.image}
+              link={`/project/${project.id}`}
               source={project.owner}
               date={project.created_at}
             />
