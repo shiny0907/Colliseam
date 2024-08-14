@@ -1,4 +1,4 @@
-import { Environment, useGLTF } from "@react-three/drei";
+import { Environment, useGLTF, TransformControls } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useControls } from "leva";
 import { Color } from "three";
@@ -8,31 +8,14 @@ import { useRef } from "react";
 
 // FloatingShapes Component
 const FloatingShapes = () => {
-  const { lightIntensity, rotation, position, scale } = useControls({
-    lightIntensity: {
-      value: 0.5,
-      min: 0,
-      max: 1,
-      step: 0.1,
-    },
-    position: [19.5, 4, 0.3],
-    rotation: [0.01, -0.26, 1.7],
-
-    scale: {
-      value: 1.8,
-      min: 0.4,
-      max: 3,
-      step: 0.2,
-    },
-  });
   return (
     <>
-      <ambientLight intensity={lightIntensity} />
+      <ambientLight intensity={0.5} />
       <CameraRig>
         <SpringMesh position={[23.5, 0, 0]} scale={1.8} rotation={[0, 0, -1.3]} />
         <CylinderMesh position={[-15, 3, 0]} scale={0.6} rotation={[-0.3, -0.2, 0]} />
         <RingMesh position={[-24, 5, 0]} scale={1} rotation={[1, 0.95, 0]} />
-        <MomoMesh position={[-20, -2, 0]} scale={3.2} rotation={rotation} />
+        <MomoMesh position={[-20, -2, 0]} scale={3.2} rotation={[0.01, -0.26, 1.7]} />
         <WaveMesh position={[19.5, 4, 0.3]} scale={0.8} rotation={[0.01, -0.26, 1.7]} />
       </CameraRig>
       <Environment preset="city" />
@@ -107,3 +90,10 @@ export function WaveMesh(props) {
 }
 
 export default FloatingShapes;
+
+useGLTF.preload("/3D/model1.glb");
+useGLTF.preload("/3D/model2.glb");
+useGLTF.preload("/3D/model3.glb");
+useGLTF.preload("/3D/model4.glb");
+useGLTF.preload("/3D/model5.glb");
+useGLTF.preload("/3D/model6.glb");
