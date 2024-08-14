@@ -10,7 +10,6 @@
     "email": "email dev --dir src/emails"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.1",
     "@mdx-js/loader": "^3.0.1",
     "@mdx-js/react": "^3.0.1",
     "@next/mdx": "^14.2.3",
@@ -39,7 +38,6 @@
     "fast-average-color": "^9.4.0",
     "framer-motion": "^11.2.11",
     "framer-motion-3d": "^11.3.21",
-    "gsap": "^3.12.5",
     "html-react-parser": "^5.1.10",
     "leva": "^0.9.35",
     "maath": "^0.10.8",

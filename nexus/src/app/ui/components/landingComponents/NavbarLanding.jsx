@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Logo from "../../../../../public/nexusbrand/newLogo.png";
-import TransitionLink from "../TransitionLink";
+import Link from "next/link";
 
 const NavbarLanding = ({ isFullScreen }) => {
   return (
@@ -17,9 +17,9 @@ const NavbarLanding = ({ isFullScreen }) => {
           <a href="#about">About Us</a>
           <a href="#contact">Contact Us</a>
         </ul>
-        <TransitionLink href="/accounts/login" customClass="button bg-white text-black">
+        <Link href="/accounts/login" className="button bg-white text-black">
           Get Started
-        </TransitionLink>
+        </Link>
       </nav>
     </div>
   );
