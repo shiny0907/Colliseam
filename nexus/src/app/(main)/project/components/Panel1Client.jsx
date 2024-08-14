@@ -15,6 +15,7 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
     const [isOwner, setIsOwner] = useState(false)
     const [projectOwner, setProjectOwner] = useState('')
     const [questionaireExists, setQuestionaireExists] = useState(false)
+    const [submitted, setSubmitted] = useState(false)
 
     const [isOpen2, setOpen2] = useState();
 
@@ -45,6 +46,9 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
             if (data.questions[0] !== "") {
                 setQuestionaireExists(true)
             }
+            if(data.requestor_id !== null) {
+                setSubmitted(true)
+            }
         } catch(error){
             console.log(error)
         }
@@ -64,10 +68,30 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
     return(
         <>
             <div className="flex items-center space-x-3">
-                {isMember === false &&
-                    <button onClick={onOpen} className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
-                        <h1 className="font-semibold text-white">Request to Join</h1>
-                    </button>
+                {submitted === false && 
+                    <>
+                        {questionaireExists &&
+                            <>
+                                {isMember === false &&
+                                    <button onClick={onOpen} className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
+                                        <h1 className="font-semibold text-white">Request to Join</h1>
+                                    </button>
+                                }
+                            </>
+                        }
+                        {questionaireExists === false &&
+
+                            <button onClick={changeVisibility} className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
+                                <h1 className="font-semibold text-white">Requests Unavailable</h1>
+                            </button>                
+                        }
+                    </>
+                }
+                {submitted === true &&
+
+                    <button onClick={changeVisibility} className="disabled w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
+                        <h1 className="font-semibold text-white">Application Submitted</h1>
+                    </button>  
                 }
                 {isMember === true &&
                     <Link href={`/messages/projects/${prjName}`} className="flex items-center justify-center w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
@@ -97,7 +121,7 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
                             list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
                         }}
                     >
-                        {isOwner &&
+                        {!isOwner &&
                             <DropdownItem className='text-white' textValue="Contact Owner">
                                 <Link href={`/message/${projectOwner}`} className='flex items-center space-x-2 w-full'>
                                     <p className='mr-4'>Contact Owner</p>
@@ -121,12 +145,12 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
                     </DropdownMenu>
                 </Dropdown>
             </div>
-            {checkQuestionaire &&
+            {questionaireExists &&
                 <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
                     <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} tags={tags} onClose={onClose} />}</ModalContent>
                 </Modal>
             }
-            {!checkQuestionaire &&
+            {!questionaireExists &&
                 <Modal isOpen={isOpen2} onOpenChange={changeVisibility} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
                     <ModalContent>{(onClose) => <QuestionaireDNE onClose={changeVisibility} />}</ModalContent>
                 </Modal>
