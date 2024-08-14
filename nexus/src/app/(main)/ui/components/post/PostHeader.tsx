@@ -92,7 +92,7 @@ export default function PostHeader({
               })}
             {
               /* in case there are no tags */
-              tags.length === 0 && <li className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</li>
+              tags.length === 0 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</div>
             }
           </ScrollShadow>
         </div>
