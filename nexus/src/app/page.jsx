@@ -28,6 +28,7 @@ import lineIcon1 from "../../public/icons/landing-idea.png";
 import lineIcon2 from "../../public/icons/landing-people.png";
 import lineFirstSection from "../../public/images/lineFirstSection.svg";
 import lineStopFirstSection from "../../public/images/lineStopFirstSection.svg";
+import StaticMockup from '../../public/images/3DStaticMockup.jpg'
 import { BsPlusLg } from "react-icons/bs";
 import { FaPlay } from "react-icons/fa";
 import { FiArrowRight, FiMail, FiMapPin } from "react-icons/fi";
@@ -111,7 +112,7 @@ textElements.forEach(text => {
    scrollTrigger: {
      trigger: text,
      start: '-60% center',
-     end: 'center center',
+     end: '100% center',
      scrub: true,
    },
  });
@@ -228,7 +229,7 @@ textElements.forEach(text => {
                 <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
               </div>
               <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
-                <img src="src\utils\Images\3D_Static_Mockup_Device_Laptop_On_Podium_Platform_Minimalism.jpg" className="max-h-96 w-3/4" />
+                <img src="..\..\public\images\3DStaticMockup.jpg" className="max-h-96 w-3/4" />
               </div>
             </div>
           </div>
@@ -264,101 +265,3 @@ const Block = ({ className, ...rest }) => {
     />
   );
 };
-
-const HeaderBlock = () => (
-  <Block className="col-span-12 row-span-2 md:col-span-6">
-    <img src="https://api.dicebear.com/8.x/lorelei-neutral/svg?seed=John" alt="avatar" className="mb-4 size-14 rounded-full" />
-    <h1 className="mb-12 text-4xl font-medium leading-tight">
-      Welcome to Nexus <span className="text-zinc-400">Make make collabration between developers and designers a seemless experience</span>
-    </h1>
-    <a href="#" className="flex items-center gap-1 hover:underline">
-      Contact me <FiArrowRight />
-    </a>
-  </Block>
-);
-
-const SocialsBlock = () => (
-  <>
-    <Block
-      whileHover={{
-        rotate: "2.5deg",
-        scale: 1.1,
-      }}
-      className="col-span-6 bg-red-500 md:col-span-3"
-    >
-      <a href="#" className="grid h-full place-content-center text-3xl text-white">
-        <SiYoutube />
-      </a>
-    </Block>
-    <Block
-      whileHover={{
-        rotate: "-2.5deg",
-        scale: 1.1,
-      }}
-      className="col-span-6 bg-blackLight md:col-span-3"
-    >
-      <a href="#" className="grid h-full place-content-center text-3xl text-white">
-        <SiGithub />
-      </a>
-    </Block>
-    <Block
-      whileHover={{
-        rotate: "-2.5deg",
-        scale: 1.1,
-      }}
-      className="col-span-6 bg-zinc-50 md:col-span-3"
-    >
-      <a href="#" className="grid h-full place-content-center text-3xl text-black">
-        <SiTiktok />
-      </a>
-    </Block>
-    <Block
-      whileHover={{
-        rotate: "2.5deg",
-        scale: 1.1,
-      }}
-      className="col-span-6 bg-blue-500 md:col-span-3"
-    >
-      <a href="#" className="grid h-full place-content-center text-3xl text-white">
-        <SiTwitter />
-      </a>
-    </Block>
-  </>
-);
-
-const AboutBlock = () => (
-  <Block className="col-span-12 text-3xl leading-snug">
-    <p>
-      Are you a developer looking to bring a designer’s vision to life?{" "}
-      <span className="text-zinc-400">
-        Or a designer searching for a developer to execute your creative ideas? At Nexus, we make collaboration effortless.
-      </span>
-    </p>
-  </Block>
-);
-
-const LocationBlock = () => (
-  <Block className="col-span-12 flex flex-col items-center gap-4 md:col-span-3">
-    <FiMapPin className="text-3xl" />
-    <p className="text-center text-lg text-zinc-400">Location</p>
-  </Block>
-);
-
-const EmailListBlock = () => (
-  <Block className="col-span-12 md:col-span-9">
-    <p className="mb-3 text-lg">Join our mailing list</p>
-    <form onSubmit={(e) => e.preventDefault()} className="flex items-center gap-2">
-      <input
-        type="email"
-        placeholder="Enter your email"
-        className="w-full rounded border border-zinc-700 bg-zinc-800 px-3 py-1.5 transition-colors focus:border-red-300 focus:outline-0"
-      />
-      <button
-        type="submit"
-        className="flex items-center gap-2 whitespace-nowrap rounded bg-zinc-50 px-3 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-300"
-      >
-        <FiMail /> Join the list
-      </button>
-    </form>
-  </Block>
-);
