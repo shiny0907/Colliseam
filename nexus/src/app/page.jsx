@@ -9,9 +9,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 // GSAP
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,28 +97,29 @@ export default function Home() {
     heroContentRef.current.style.transform = `translateY(${translateY.current})`;
   });
 
-  // Fill Text Animation GSAP
-
+  // FillHeading Animation GSAP
   const FillHeading = useRef();
 
-  useGSAP(() => {
-    const textElements = gsap.utils.toArray(".FillHeading");
+  useGSAP(
+     () => {
 
-    textElements.forEach((text) => {
-      gsap.to(text, {
-        backgroundSize: "100%",
-        color: "rgba(255,255,255,0.5)",
-        ease: "none",
-        scrollTrigger: {
-          trigger: text,
-          start: "-60% center",
-          end: "center center",
-          scrub: true,
-          markers: true,
-        },
-      });
-    });
-  });
+        const textElements = gsap.utils.toArray('.FillHeading');
+
+textElements.forEach(text => {
+ gsap.to(text, {
+   backgroundSize: '100%',
+   ease: 'none',
+   scrollTrigger: {
+     trigger: text,
+     start: '-60% center',
+     end: 'center center',
+     scrub: true,
+   },
+ });
+});
+         
+     }
+ );
 
   return (
     <SmoothScroll>
@@ -129,7 +130,7 @@ export default function Home() {
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
         <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
-          <FloatingShapes />
+            <FloatingShapes />
           </Canvas>
         </div>
 
@@ -156,11 +157,11 @@ export default function Home() {
             <p className="my-10 text-2xl font-semibold text-white/75 xl:text-3xl">
               Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
             </p>
-            <div className="flex justify-center gap-4 font-semibold">
-              <Link href="/accounts/login" className="button bg-white text-black">
+            <div className="flex justify-center gap-4 font-bold">
+              <Link href="/accounts/login" className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-lg text-black">
                 Sign In
               </Link>
-              <button onClick={scrollToVideo} className="button gap-2 bg-blackLight">
+              <button onClick={scrollToVideo} className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-lg">
                 <FaPlay />
                 Play Reel
               </button>
@@ -198,54 +199,41 @@ export default function Home() {
           </motion.div>
         </section>
 
-        <section className=" min-h-fit py-28" >
-          <div className="mx-auto my-auto flex min-h-fit w-full flex-col place-content-center items-center p-3">
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold " ref={FillHeading}>
-              Imagine a place where creativity meets technology, where finding the perfect project partner is just a few{" "}
-            </h2>
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
-              clicks away. Nexus is that place-a platform built for designers and developers who are passionate about
-            </h2>
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
-              bringning ideas to life.
-            </h2>
-          </div>
+        <section className="min-h-fit py-28">
+          
+        <div className='has-[]:height:40vh w-full flex flex-col p-3 bg-black mx-auto my-auto place-content-center items-center'>
+
+            <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">Imagine a place where creativity meets technology, where finding the perfect project partner is just a few </h2>
+            <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">clicks away. Nexus is that place-a platform built for designers and developers who are passionate about</h2>
+            <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">bringning ideas to life.</h2>
+
+
+       </div>  
+
         </section>
         <section>
+          <div className="bg-gray-950 flex min-h-screen flex-col place-content-center items-center">
+            <div className="h-auto">
+              <h3 className="text-center text-2xl font-medium text-primary"> Community </h3>
+              <h2 className="font-fira text-center text-5xl font-bold text-white"> Engage with the Community </h2>
+              <h3 className="text-center text-3xl font-semibold text-white/75"> Share, Learn & Grow </h3>
+            </div>
+            <div className="flex h-1/2 w-full flex-row gap-3">
+              <div className="mt-14 flex h-80 w-1/2 flex-col justify-center px-12 gap-4">
+                <h3 className="font-fira pb-8 text-3xl font-semibold text-white"> Join the Conversation </h3>
+                <h3 className="font-futura text-2xl  text-white/75">
+                  Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
+                  you're seeking advice or sharing knowledge, Nexus makes it easy.
+                </h3>
 
-        <div className='min-h-screen bg-gray-950 flex flex-col place-content-center items-center'>
-
-<div className='h-auto'>
-
-  <h3 className=' text-lg text-center text-blue-700 font-medium'> Community </h3>
-  <h2 className=' text-4xl text-center text-white font-bold'> Engage with the Community </h2>
-  <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Share, Learn & Grow </h3>
-
-</div>
-<div className='h-1/2 flex flex-row w-full gap-3'> 
-  
-  <div className='w-1/2 h-80 flex flex-col mt-14 px-12 justify-center'> 
-  
-  <h3 className=' text-2xl  text-white font-semibold pb-8'> Join the Conversation </h3>
-  <h3 className=' text-xl  text-slate-400 font-normal'>
-     Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather you're seeking advice or sharing knowledge, Nexus makes it easy. 
-  </h3>
-
-  <button className='text-white text-lg bg-blue-700 font-medium px-4 py-2 mt-8 rounded-full w-fit'> Start Posting </button>
-  
-   </div>
-  <div className='w-1/2 h-80 flex flex-col mt-14 items-end'>
-  
-    <img src={StaticMockup} className='max-h-96 w-3/4' />
-
-  </div>
-
- </div>
-
-</div>
-
+                <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
+              </div>
+              <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
+                <img src="src\utils\Images\3D_Static_Mockup_Device_Laptop_On_Podium_Platform_Minimalism.jpg" className="max-h-96 w-3/4" />
+              </div>
+            </div>
+          </div>
         </section>
-     
       </main>
     </SmoothScroll>
   );

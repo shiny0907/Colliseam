@@ -1,8 +1,8 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
-import SearchBar from "./components/searchBar";
-import PersonalizedFeed from "./components/personalizedFeed";
+import SearchBar from "../components/searchBar";
+import PersonalizedFeed from "../components/personalizedFeed";
 import { Tabs, Tab } from "@nextui-org/react";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 
@@ -74,9 +74,9 @@ export default function ProjectExplore() {
               {tags.map((tag) => (
                 <button
                   key={tag.name}
-                  className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-8 py-12 font-semibold hover:border-white/50"
+                  className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-4 py-12 font-semibold hover:border-white/50"
                 >
-                  <p>{tag.name}</p>
+                  <p className="w-28 overflow-hidden text-ellipsis whitespace-nowrap text-nowrap">{tag.name}</p>
                   <p className="text-xs font-medium text-white/75">{tag.num_posts} Posts</p>
                 </button>
               ))}
