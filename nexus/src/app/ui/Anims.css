@@ -1,11 +1,9 @@
-
 .FillHeading{
-    color: rgba(242, 229, 229, 0.897);
-    background: linear-gradient(to right, #b6b6b6, #b6b6b6) no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    background-size: 0%;
-    transition: background-size cubic-bezier(.1,.5,.5,1) 0.5s;
-    position: relative;
-  } 
-  
+  color: rgb(182, 182, 182, 0.2);
+  background: linear-gradient(to right, #b6b6b6, #b6b6b6) no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 0%;
+  transition: background-size cubic-bezier(.1,.5,.5,1) 0.5s;
+  position: relative;
+} 

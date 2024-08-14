@@ -9,9 +9,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 // GSAP
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,26 +96,29 @@ export default function Home() {
     heroContentRef.current.style.transform = `translateY(${translateY.current})`;
   });
 
-  // Fill Text Animation GSAP
-
+  // FillHeading Animation GSAP
   const FillHeading = useRef();
 
-  useGSAP(() => {
-    const textElements = gsap.utils.toArray(".FillHeading");
+  useGSAP(
+     () => {
 
-    textElements.forEach((text) => {
-      gsap.to(text, {
-        backgroundSize: "100%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: text,
-          start: "-60% center",
-          end: "center center",
-          scrub: true,
-        },
-      });
-    });
-  });
+        const textElements = gsap.utils.toArray('.FillHeading');
+
+textElements.forEach(text => {
+ gsap.to(text, {
+   backgroundSize: '100%',
+   ease: 'none',
+   scrollTrigger: {
+     trigger: text,
+     start: '-60% center',
+     end: 'center center',
+     scrub: true,
+   },
+ });
+});
+         
+     }
+ );
 
   return (
     <SmoothScroll>
@@ -125,9 +128,9 @@ export default function Home() {
 
       <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
         <div className="absolute left-0 top-0 z-[300] h-screen w-full border border-red-500">
-          <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
+          {/* <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
             <FloatingShapes />
-          </Canvas>
+          </Canvas> */}
         </div>
 
         <NavbarLanding isFullScreen={isFullScreen} />
@@ -196,17 +199,16 @@ export default function Home() {
         </section>
 
         <section className="min-h-fit py-28">
-          <div className="mx-auto my-auto flex min-h-fit w-full flex-col place-content-center items-center p-3">
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
-              Imagine a place where creativity meets technology, where finding the perfect project partner is just a few{" "}
-            </h2>
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
-              clicks away. Nexus is that place-a platform built for designers and developers who are passionate about
-            </h2>
-            <h2 className="FillHeading text-pretty text-center font-sans text-xl font-semibold" ref={FillHeading}>
-              bringning ideas to life.
-            </h2>
-          </div>
+          
+        <div className='has-[]:height:40vh w-full flex flex-col p-3 bg-black mx-auto my-auto place-content-center items-center'>
+
+            <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">Imagine a place where creativity meets technology, where finding the perfect project partner is just a few </h2>
+            <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">clicks away. Nexus is that place-a platform built for designers and developers who are passionate about</h2>
+            <h2 className="text-pretty text-center text-xl font-semibold font-sans FillHeading">bringning ideas to life.</h2>
+
+
+       </div>  
+
         </section>
         <section>
           <div className="bg-gray-950 flex min-h-screen flex-col place-content-center items-center">
