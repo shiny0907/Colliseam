@@ -23,38 +23,14 @@ export default function PersonalizedFeed({
     const fetchData = async () => {
       setLoading(true);
       const uid = (await supabase.auth.getUser()).data.user.id;
-      const { data: postsSavedData, error: postsSavedError } = await supabase.from("profiles").select("posts_saved").eq("id", uid).single();
-      if (postsSavedError) {
-        console.error(postsSavedError);
-        setLoading(false);
-        return;
-      }
 
-      const { data: postsUpvotedData, error: postsUpvotedError } = await supabase.rpc("get_upvoted_post_ids", {
+      const {
+        data: [userData],
+        error: userDataError,
+      } = await supabase.rpc("get_personal_post_ids", {
         target_user: uid,
         result_limit: 1000,
       });
-      if (postsUpvotedError) {
-        console.error(postsUpvotedError);
-        setLoading(false);
-        return;
-      }
-
-      const { data: postsDownvotedData, error: postsDownvotedError } = await supabase.rpc("get_downvoted_post_ids", {
-        target_user: uid,
-        result_limit: 1000,
-      });
-      if (postsDownvotedError) {
-        console.error(postsDownvotedError);
-        setLoading(false);
-        return;
-      }
-
-      const userData = {
-        posts_saved: postsSavedData.posts_saved,
-        posts_upvoted: postsUpvotedData,
-        posts_downvoted: postsDownvotedData,
-      };
 
       const { data, error } = await supabase.rpc("get_posts", {
         search_query: searchQuery,

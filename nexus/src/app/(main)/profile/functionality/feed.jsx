@@ -20,26 +20,16 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
       }
 
       const {
-        data: { posts_saved: postsSaved },
-      } = await supabase.from("profiles").select("posts_saved").eq("id", user.id).single();
-
-      const { data: postsUpvoted, error: postsUpvotedError } = await supabase.rpc("get_upvoted_post_ids", {
+        data: [personalPostData],
+        error: userDataError,
+      } = await supabase.rpc("get_personal_post_ids", {
         target_user: user.id,
         result_limit: 1000,
       });
-      if (postsUpvotedError) {
-        console.error(postsUpvotedError);
-        return;
-      }
 
-      const { data: postsDownvoted, error: postsDownvotedError } = await supabase.rpc("get_downvoted_post_ids", {
-        target_user: user.id,
-        result_limit: 1000,
-      });
-      if (postsDownvotedError) {
-        console.error(postsDownvotedError);
-        return;
-      }
+      const postsUpvoted = personalPostData.posts_upvoted;
+      const postsDownvoted = personalPostData.posts_downvoted;
+      const postsSaved = personalPostData.posts_saved;
 
       let orderColumn;
       let orderOptions;
