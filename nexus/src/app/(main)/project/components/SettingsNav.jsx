@@ -72,8 +72,10 @@ export default function SettingsNav() {
                         {link.name}
                     </Link>
                 ))}
-                <button onClick={deleteModal.onOpen} href={`/project/${pathname}/settings/delete`} className='flex text-red-600 text-sm font-bold hover:bg-blackLight rounded-2xl px-5 py-3'>
-                    Delete Project
+                <button onClick={deleteModal.onOpen} className='flex text-red-600 text-sm font-bold hover:bg-blackLight rounded-2xl px-5 py-3'>
+                    <Link href="/projects">
+                        Delete Project
+                    </Link>
                 </button>
             </div>
 
