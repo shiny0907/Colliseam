@@ -153,11 +153,11 @@ export default function Home() {
             <p className="my-10 text-2xl font-semibold text-white/75 xl:text-3xl">
               Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
             </p>
-            <div className="flex justify-center gap-4 font-semibold">
-              <Link href="/accounts/login" className="button bg-white text-black">
+            <div className="flex justify-center gap-4 font-bold">
+              <Link href="/accounts/login" className="rounded-full flex items-center px-4 py-2 gap-2 text-lg bg-white text-black">
                 Sign In
               </Link>
-              <button onClick={scrollToVideo} className="button gap-2 bg-blackLight">
+              <button onClick={scrollToVideo} className="rounded-full flex items-center px-4 py-2 gap-2 text-lg bg-blackLight">
                 <FaPlay />
                 Play Reel
               </button>
@@ -214,21 +214,21 @@ export default function Home() {
 
 <div className='h-auto'>
 
-  <h3 className=' text-lg text-center text-blue-700 font-medium'> Community </h3>
+  <h3 className=' text-xl text-center text-primary font-medium'> Community </h3>
   <h2 className=' text-4xl text-center text-white font-bold'> Engage with the Community </h2>
-  <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Share, Learn & Grow </h3>
+  <h3 className=' text-2xl text-center text-white/75 font-semibold'> Share, Learn & Grow </h3>
 
 </div>
 <div className='h-1/2 flex flex-row w-full gap-3'> 
   
   <div className='w-1/2 h-80 flex flex-col mt-14 px-12 justify-center'> 
   
-  <h3 className=' text-2xl  text-white font-semibold pb-8'> Join the Conversation </h3>
-  <h3 className=' text-xl  text-slate-400 font-normal'>
+  <h3 className=' text-2xl text-white font-semibold pb-8'> Join the Conversation </h3>
+  <h3 className=' text-xl text-white/75 font-normal'>
      Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather you're seeking advice or sharing knowledge, Nexus makes it easy. 
   </h3>
 
-  <button className='text-white text-lg bg-blue-700 font-medium px-4 py-2 mt-8 rounded-full w-fit'> Start Posting </button>
+  <button className='text-white text-lg bg-primary font-bold px-4 py-2 mt-8 rounded-full w-fit'> Start Posting </button>
   
    </div>
   <div className='w-1/2 h-80 flex flex-col mt-14 items-end'>
