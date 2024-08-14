@@ -81,9 +81,13 @@ export default function Panel1Client({isMember, prjName, owner, tags={tags}}) {
                         }
                         {questionaireExists === false &&
 
-                            <button onClick={changeVisibility} className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
-                                <h1 className="font-semibold text-white">Requests Unavailable</h1>
-                            </button>                
+                            <>
+                                {!isOwner &&
+                                    <button onClick={changeVisibility} className="w-5/6 rounded-full border border-gray2 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2">
+                                        <h1 className="font-semibold text-white">Requests Unavailable</h1>
+                                    </button>  
+                                }  
+                            </>            
                         }
                     </>
                 }
