@@ -92,7 +92,7 @@ export default function BioCard({
             <a
               key={index}
               href={connection.url}
-              className="flex w-full items-center gap-2 rounded-xl border border-white/50 px-4 py-2 text-xs"
+              className="flex w-full items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-xs"
               target="_blank"
               rel="noopener noreferrer"
             >

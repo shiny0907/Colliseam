@@ -73,24 +73,24 @@ export default async function Panel1({ prjName }) {
   }
 
   return (
-    <div className="top-0 flex h-screen w-[25rem] flex-shrink-0 flex-col border border-blackLight">
-      <div className="flex items-center px-4 pt-4">
+    <div className="top-0 flex h-screen w-[25rem] flex-shrink-0 flex-col border text-white border-blackLight">
+      <div className="flex items-center px-5 pt-5">
         <Image
           width={`80`}
           height={`80`}
           className="rounded-full border-4 border-black"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
         />
-        <h1 className="ml-2 mt-2 text-xl font-bold text-white">{project.name}</h1>
+        <h1 className="ml-2 text-2xl font-bold text-white">{project.name}</h1>
       </div>
-      <div className="flex max-w-[25rem] flex-col space-y-4 p-4">
+      <div className="flex max-w-[25rem] flex-col gap-5 p-5">
         <div className="flex flex-col">
-          <h1 className="text-lg font-semibold text-white">About</h1>
-          <p className="text-base font-medium leading-tight text-gray2">{project.description}</p>
+          <h2 className="font-semibold mb-2">About</h2>
+          <p className="text-sm font-medium leading-tight text-white/75">{project.description}</p>
         </div>
 
         <div className="flex flex-col space-y-2">
-          <h1 className="text-lg font-semibold text-white">Tags</h1>
+          <h1 className="font-semibold mb-2">Tags</h1>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag, index) => (
               <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-medium`} />
@@ -103,10 +103,10 @@ export default async function Panel1({ prjName }) {
       </div>
       {/* </div> */}
       <div className="w-full border-t border-t-blackLight" />
-      <div className="w-full flex flex-col px-4 pt-4">
+      <div className="w-full flex flex-col px-5 pt-5">
         <div className="flex flex-col space-y-2">
           <h1 className="text-lg font-semibold text-white">
-            Members <span className="text-gray2">{project.list_members.length}</span>{" "}
+            Members <span className="text-white/75">{project.list_members.length}</span>{" "}
           </h1>
           <div className="flex flex-wrap gap-2">
             <AvatarGroup max={50} isGrid>
