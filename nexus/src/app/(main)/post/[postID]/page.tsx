@@ -76,6 +76,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       time: postData.created_at,
       profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
       postID: postData.id,
+      showAllTags: true,
     },
     bodyData: {
       title: postData.title,
