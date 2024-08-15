@@ -208,13 +208,13 @@ export default function Home() {
   <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Find Your Next Big Project </h3>
 
 </div>
-<div className='h-1/2 flex flex-row w-full place-content-center p-14 gap-12 justify-between'> 
+<div className='h-1/2 flex flex-row w-full gap-3 place-content-center p-14 gap-10'> 
   
-  <div className='min-h-fit w-auto bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-12 px-10 gap-6'> 
+  <div className='min-h-fit w-64 bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-7 px-5 gap-6'> 
     
     <div className='min-h-16 w-16 bg-blue-300 rounded-full flex flex-col place-content-center items-center'>
 
-        <img src="public\images\Project Management.png" className='min-h-11 w-11' />
+        <img src="src\assets\Project Management.png" className='min-h-11 w-11' />
 
     </div>
 
@@ -223,11 +223,11 @@ export default function Home() {
     <p className=' text-center text-white text-sm font-semibold'> Nexus curates projects that align with your interests, ensuring you always find something that excites you. </p>
     
      </div>
-  <div className='min-h-fit w-auto bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-12 px-10 gap-6'> 
+  <div className='min-h-fit w-64 bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-7 px-5 gap-6'> 
     
     <div className='min-h-16 w-16 bg-blue-300 rounded-full flex flex-col place-content-center items-center'>
 
-        <img src="public\images\Goal.png" className='min-h-11 w-11' />
+        <img src="src\assets\Goal.png" className='min-h-11 w-11' />
 
     </div>
 
@@ -236,11 +236,11 @@ export default function Home() {
     <p className=' text-center text-white text-sm font-semibold'> From small, passion-driven endeavors to large-scale collaborations, Nexus offers projects that suit your needs. </p>
     
      </div>
-  <div className='min-h-fit w-auto bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-12 px-10 gap-6'> 
+  <div className='min-h-fit w-64 bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-7 px-5 gap-6'> 
     
     <div className='min-h-16 w-16 bg-blue-300 rounded-full flex flex-col place-content-center items-center'>
 
-        <img src="public\images\Clock.png" className='min-h-11 w-11' />
+        <img src="src\assets\Clock.png" className='min-h-11 w-11' />
 
     </div>
 
