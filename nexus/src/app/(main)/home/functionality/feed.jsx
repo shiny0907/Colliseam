@@ -13,6 +13,7 @@ export default function Feed() {
 
   useEffect(() => {
     const fetchPosts = async () => {
+      console.log("Fetching posts");
       const { data } = await supabase.auth.getUser();
       if (!data) {
         console.log("Error fetching user info");
@@ -84,7 +85,7 @@ export default function Feed() {
     };
 
     fetchPosts();
-  });
+  }, []);
 
   return (
     <>
