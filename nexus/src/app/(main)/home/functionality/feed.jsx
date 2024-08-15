@@ -21,22 +21,24 @@ export default function Feed() {
 
       const user = data.user;
 
-      const { data: profileData, error: profileError } = await supabase
-        .from("profiles")
-        .select("posts_upvoted, posts_downvoted, posts_saved")
-        .eq("id", user.id)
-        .single();
+      const {
+        data: [profileData],
+        error: profileError,
+      } = await supabase.rpc("get_personal_post_ids", {
+        target_user: user.id,
+        result_limit: 1000,
+      });
 
       const { data: postsData, error: postsError } = await supabase
         .from("posts")
         .select(
           `
         *,
-        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
+        profiles!posts_author_fkey (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme, admin)
       `,
         )
         .order("created_at", { ascending: false });
-      if (postsError) console.log("Error fetching posts: ", postsError.message);
+      if (postsError) console.log(postsError);
 
       const postsPromises = postsData.map(async (postData) => {
         const authorData = postData.profiles;
@@ -86,32 +88,15 @@ export default function Feed() {
 
   return (
     <>
-      <div className={`mt-2 w-full bg-black text-white`}>
-        <nav className="flex justify-between border-b border-blackLight px-4 pb-2 text-sm">
-          <button className="flex items-center gap-1 rounded-xl px-2 py-1 duration-200 hover:bg-blackLight">
-            <IoFilter className="text-lg" />
-            <p>Filter</p>
-          </button>
-          <div className="group relative h-full">
-            <button className="flex items-center gap-1 rounded-xl px-2 py-1 duration-200 group-hover:bg-blackLight">
-              <PiSquaresFourLight className="text-xl" />
-              <p>Card View</p>
-            </button>
-
-            <div className="invisible absolute z-10 flex flex-col rounded-xl bg-blackLight group-hover:visible">
-              <button className="rounded-t-xl border-b border-black px-4 py-2 duration-200 hover:bg-black" onClick={() => changeDisplay("Compact")}>
-                List View
-              </button>
-              <button className="rounded-b-xl px-4 py-2 duration-200 hover:bg-black" onClick={() => changeDisplay("Big")}>
-                Card View
-              </button>
-            </div>
-          </div>
+      <div className={`relative w-full bg-black text-white`}>
+        <nav className="sticky top-0 z-50 flex justify-between border-b border-blackLight bg-black font-medium text-white">
+          <button className="text-bold flex w-1/2 items-center justify-center py-5 duration-200 hover:text-white/75">For you</button>
+          <button className="flex w-1/2 items-center justify-center py-5 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
 
         {newPostsCount > 0 && (
           <button
-            className="flex w-full items-center justify-center border-b border-[#222] bg-black p-4 font-medium text-white duration-200 hover:bg-[#222]/40"
+            className="flex w-full items-center justify-center border-b border-blackLight bg-black p-5 font-medium text-white duration-200 hover:bg-[#222]/40"
             onClick={() => setNewPostsCount(0)}
           >
             <svg width="1em" height="1em" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1.5">

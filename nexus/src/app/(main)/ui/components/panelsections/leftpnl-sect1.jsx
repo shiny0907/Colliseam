@@ -1,48 +1,147 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { useState, useContext } from 'react'
 
 import { usePathname } from "next/navigation";
+import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
+
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import Notifications from '@/app/(main)/ui/components/Notifications/Notifications'
+
 import Home from "../../../../../../public/icons/home-home.svg";
 import HomeFilled from "../../../../../../public/icons/home-homeFilled.svg";
 import Globe from "../../../../../../public/icons/home-explore.svg";
 import GlobeFilled from "../../../../../../public/icons/home-exploreFilled.svg";
-import Task from "../../../../../../public/icons/home-workIcon.svg";
-import Inbox from "../../../../../../public/icons/home-inbox.svg";
-import Notifications from "../../../../../../public/icons/home-bell.svg";
-import CreatePost2 from "../createpost/createpost";
+import Project from "../../../../../../public/icons/home-Project.svg";
+import ProjectFilled from "../../../../../../public/icons/home-ProjectFilled.svg";
+import Messages from "../../../../../../public/icons/home-messages.svg";
+import Bell from "../../../../../../public/icons/home-bell.svg";
+import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
+import CreatePost from "../../functionality/createpost";
+
+import { Tooltip } from "@nextui-org/tooltip";
+
+
 
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const { isToggled, toggleState } = useContext(GlobalStateContext);
+  
   const pathname = usePathname();
 
+  const [isOpened, setIsOpened] = useState(true);
+
+  const toggleDrawer = () => {
+    setIsOpened((prevState) => !prevState)
+}
+
+  
   return (
-    <div className={`flex flex-col gap-2 text-xl`}>
+    <>
+    <div className={`z-[800] flex flex-col items-center gap-2 px-2.5 text-xl `}>
       {[
-        { url: "/home", name: "Home", image: Home, filledImage: HomeFilled },
-        { url: "/explore", name: "Explore", image: Globe, filledImage: GlobeFilled },
-        { url: "/projects", name: "Projects", image: Task, filledImage: Task },
-        { url: "/messages", name: "Messages", image: Inbox, filledImage: Inbox },
-        { url: "/notifications", name: "Notifications", image: Notifications, filledImage: Notifications },
+        {
+          url: "/home",
+          name: "Home",
+          image: Home,
+          filledImage: HomeFilled,
+        },
+        {
+          url: "/explore",
+          name: "Explore",
+          image: Globe,
+          filledImage: GlobeFilled,
+        },
+        {
+          url: "/projects",
+          name: "Projects",
+          image: Project,
+          filledImage: ProjectFilled,
+        },
+        {
+          url: "/messages",
+          name: "Messages",
+          image: Messages,
+          filledImage: Messages,
+        },
+        // {
+        //   url: "/notifications",
+        //   name: "Notifications",
+        //   image: Bell,
+        //   filledImage: BellFilled,
+        // },
       ].map((linkData) => (
         <Link
           key={linkData.url}
           href={linkData.url}
-          className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-normal text-white duration-200 ease-in-out hover:bg-blackLight"
+          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${pathname.includes(linkData.url) ? "bg-blackLight hover:bg-blackLight" : "hover:bg-blackLight/50"}`}
         >
-          <Image
-            className="size-8 text-white"
-            src={pathname.includes(linkData.url) ? linkData.filledImage : linkData.image}
-            alt={`Navigation Link ${linkData.name}`}
-          />
-          <h1 className={pathname.includes(linkData.url) ? "font-bold" : ""}>{linkData.name}</h1>
+          <Tooltip
+            offset={35}
+            placement="right"
+            showArrow={true}
+            classNames={{
+              base: [
+                // arrow styles
+                "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+              ],
+              content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+            }}
+            content={linkData.name}
+          >
+            <Image
+              className="size-8 text-white"
+              src={pathname.includes(linkData.url) ? linkData.filledImage : linkData.image}
+              alt={`Navigation Icon for ${linkData.url}`}
+            />
+          </Tooltip>
         </Link>
       ))}
 
-      <button className="mb-5 mt-2 rounded-full bg-primary py-2.5 text-base font-bold hover:bg-[#2D4FFF]" onClick={onOpen}>
-        Create Post
-      </button>
+
+      <Tooltip
+        offset={25}
+        placement="right"
+        showArrow={true}
+        classNames={{
+          base: [
+            // arrow styles
+            "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+          ],
+          content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+        }}
+        content={"Notifications"}
+      >
+        <button className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out hover:bg-blackLight`}
+          onClick={toggleState}
+          // () => setIsOpened(!isOpened)
+        >
+          <Image className="size-8 text-white" src={Bell} alt={`Notifications Icon`} />
+        </button>
+      </Tooltip>
+
+
+      <Tooltip
+        offset={25}
+        placement="right"
+        showArrow={true}
+        classNames={{
+          base: [
+            // arrow styles
+            "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+          ],
+          content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+        }}
+        content={"Create Post"}
+      >
+        <button className="mt-2 rounded-full border border-transparent bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
+          <svg className="stroke-white" width="29" height="29" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+        </button>
+      </Tooltip>
+
       <Modal
         isOpen={isOpen}
         onOpenChange={onOpenChange}
@@ -56,31 +155,7 @@ export default function LeftPnlSect1() {
         <ModalContent>{(onClose) => <CreatePost2 onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
+    
+    </>
   );
-}
-
-{
-  /* <Link
-      href="/home"
-      className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 font-bold duration-200 ease-in-out hover:bg-blackLight"
-    >
-      <Image className="size-8" src={Home} alt="Navigation Link" />
-      <h1>Home</h1>
-    </Link>
-
-    <Link
-      href="/projects/explore"
-      className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 duration-200 ease-in-out hover:bg-blackLight"
-    >
-      <Image className="size-8" src={Globe} alt="Navigation Link" />
-      <h1>Explore</h1>
-    </Link>
-
-    <Link
-      href="/projects"
-      className="flex w-auto cursor-pointer items-center gap-3 rounded-full px-3 py-2 duration-200 ease-in-out hover:bg-blackLight"
-    >
-      <Image className="size-8" src={Task} alt="Navigation Link" />
-      <h1>Projects</h1>
-    </Link> */
 }

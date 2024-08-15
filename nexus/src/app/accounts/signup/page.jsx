@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from "react";
 
 import { signup } from "@/app/login/action";
 import { accountExists } from "@/utils/supabase/checks/functs";
-import TransitionLink from "@/app/ui/components/TransitionLink";
+import Link from "next/link";
 
 import Image from "next/image";
 import NexusLogoWebp from "../../../../public/nexusbrand/newLogo.png";
@@ -177,9 +177,9 @@ export default function SignUpPage() {
 
       <section className="relative flex h-full flex-1 items-center justify-center bg-black">
         <nav className="absolute left-0 top-0 flex w-full items-center justify-between p-[2vw]">
-          <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
+          <Link href="/" className="flex items-center gap-2 font-bold">
             <FaChevronLeft /> Back
-          </TransitionLink>
+          </Link>
           <Image src={NexusLogoWebp} width={150} />
         </nav>
 
@@ -188,9 +188,9 @@ export default function SignUpPage() {
             <h1 className="font-fira mb-2 text-5xl font-bold">Join Us</h1>
             <p className="opacity-90">
               Already have an account?{" "}
-              <TransitionLink href="/accounts/login" customClass="text-primary">
+              <Link href="/accounts/login" className="text-primary">
                 Login
-              </TransitionLink>
+              </Link>
             </p>
           </div>
 
@@ -202,16 +202,15 @@ export default function SignUpPage() {
             )}
 
             <div className="group relative mb-6 mt-2">
-              <Label htmlFor="email">Email</Label>
               <input
+                placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/30"
               />
             </div>
 
             <div className="group relative mb-6">
-              <Label htmlFor="password">Password</Label>
               <div className="relative">
                 <IoEyeOutline
                   onClick={() => setShowPassword((prev) => !prev)}
@@ -222,28 +221,29 @@ export default function SignUpPage() {
                   className={`${showPassword ? "pointer-events-none opacity-0" : ""} absolute right-4 top-1/2 size-8 -translate-y-1/2 cursor-pointer p-[.3rem] duration-300`}
                 />
                 <input
+                  placeholder="Password"
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border-2 border-[#333] bg-transparent px-5 py-4 outline-none duration-300 focus:border-[#444]"
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/30"
                 />
               </div>
             </div>
 
-            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-4 font-bold">
+            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]">
               Sign Up
             </button>
           </form>
 
           <div className="relative my-6 flex w-full justify-center">
-            <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-blackLight"></div>
-            <h2 className="font-fira z-10 bg-black px-5 font-semibold text-base leading-none text-[#ffffff50]">OR</h2>
+            <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-white/25"></div>
+            <h2 className="font-fira z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h2>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-3">
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 px-2 py-2.5">
               <Image src={Google} className="size-6" /> Sign In With Google
             </button>
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-blackLight px-2 py-3">
+            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 px-4 py-2.5">
               <FaGithub className="size-6" /> Sign In With Github
             </button>
           </article>

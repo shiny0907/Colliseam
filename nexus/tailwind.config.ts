@@ -27,6 +27,8 @@ const config: Config = {
         gray: "rgb(var(--gray) / <alpha-value>)",
         gray2: "rgb(var(--gray2) / <alpha-value>)",
 
+        danger: "rgb(var(--danger) / <alpha-value>)",
+
         bodybg: "rgb(var(--bodybg) / <alpha-value>)",
       },
 
@@ -38,6 +40,6 @@ const config: Config = {
       plugins: [nextui()],
     },
   },
-  plugins: [],
+  plugins: [require("autoprefixer")],
 };
 export default config;

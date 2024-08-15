@@ -14,7 +14,7 @@ import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
-import { replaceSpaces, replaceUnderscores } from "@/utils/importantfunctions2";
+import { replaceSpaces } from "@/utils/importantfunctions2";
 
 export default function CreateProject() {
   const router = useRouter();
@@ -29,6 +29,7 @@ export default function CreateProject() {
   const [maxTagError, setMaxTagError] = useState("");
   const [budgetOrNone, setBudgetOrNone] = useState("none");
 
+  const [projectIDD, setProjectIDD] = useState("")
   const [projectName, setProjectName] = useState("");
   const [about, setAbout] = useState("");
   const [lookingFor, setLookingFor] = useState("");
@@ -72,13 +73,13 @@ export default function CreateProject() {
   function newFileEntry() {
     const selectedFile = filesEntry.current.files[0];
     setFiles(selectedFile);
-    console.log(files);
+    // console.log(files);
   }
 
   function newAvatarEntry() {
     const selecteddFile = avatarEntry.current.files[0];
     setAvatar(selecteddFile);
-    console.log(avatar);
+    // console.log(avatar);
   }
 
   function toggleTag(tag) {
@@ -207,12 +208,17 @@ export default function CreateProject() {
           },
         ])
         .select();
+      
+      // setProjectIDD(createProjectData.id)
+      // console.log('' + createProjectData[0].id)
 
       if (createProjectError) {
         console.log(createProjectError);
         setCreatingProject(false);
         throw createProjectError;
       }
+      console.log('Create Questionaire reached')
+      await createQuestionaire()
       // createFolder(projectName)
 
       let filePath = `${projectName}/thumbnail.png`;
@@ -233,8 +239,42 @@ export default function CreateProject() {
     } catch (error) {
       console.error(error);
     }
+    
     router.push(`/project/${projectName}`);
+    
   };
+
+  const createQuestionaire = async () => {
+    console.log('Create Questionaire Function called.')
+    try{
+      const { data: questionaireData, error: createProjectQuestionaireError } = await supabase
+        .from('project_questionaire')
+        .insert([
+          {
+            created_at: new Date(),
+            // requestor: 0,
+            questions: ["", "", ""],
+            answers: ["", "", ""],
+            msg_from_owner: '',
+            // question_titles: ["", "", ""],
+            project_name: projectName,
+          }
+        ])
+        .select()
+
+      if(createProjectQuestionaireError){
+        console.log('Project Questionaire not created.')
+        setCreatingProject(false)
+        console.log('Error in createProjectQuestionaire:', createProjectQuestionaireError.message)
+        throw createProjectQuestionaireError
+      } else {
+        console.log('Project Questionaire created.')
+      }
+      console.log('Project Questionaire outline created.')
+    } catch (error){
+      console.error('Error in createQuestionaire:', error);
+    }
+  }
 
   return (
     <div className="w-full p-8">
@@ -296,7 +336,7 @@ export default function CreateProject() {
           {/* Project details section */}
           <div className="flex flex-col space-y-5">
             <div className="flex flex-col space-y-1">
-               <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between">
                 <label className="text-xl font-bold">Project Name</label>
                 <label className="text-white opacity-75">
                   <CharacterCounter value={projectName} maxLength={20} />
@@ -345,7 +385,7 @@ export default function CreateProject() {
                     placeholder={`Role ${index + 1} Title`}
                     value={role.title}
                     onChange={(e) => handleRoleChange(index, "title", e.target.value)}
-                    className=" h-10 w-[30rem] rounded-3xl bg-transparent text-base font-bold focus:outline-none"
+                    className="h-10 w-[30rem] rounded-3xl bg-transparent text-base font-bold focus:outline-none"
                   />
                   <textarea
                     placeholder={`${role.title === "Back-End Developer" ? "Eg. we are looking for someone proficient in backend, like superbase and SQL" : ""} ${role.title === "UI/UX Designer" ? "Eg. we are looking for someone proficient in Designing and organizing" : ""}
@@ -465,7 +505,7 @@ export default function CreateProject() {
           <div className="mt-16 flex w-full justify-center">
             <button
               onClick={createProject}
-              className="button h-10 w-1/2 w-full bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"
+              className="button h-10 w-full bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"
             >
               Submit
             </button>

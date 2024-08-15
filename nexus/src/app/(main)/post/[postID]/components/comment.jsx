@@ -7,7 +7,7 @@ import { Upvote, Downvote, Stats, Bookmark, Reply } from "@/app/(main)/ui/compon
 import TimeAgo from "react-timeago";
 import ReplyField from "./reply";
 
-import CustomTooltip from "@/app/(main)/ui/components/CustomTooltip";
+import { ProfileTooltip } from "@/app/(main)/ui/components/CustomTooltip";
 
 export default function Comment({ comment, userAvatar }) {
   const supabase = createClient();
@@ -73,7 +73,7 @@ export default function Comment({ comment, userAvatar }) {
   return (
     <div className="flex w-full gap-2.5 pt-3">
       <div className="relative h-10 w-10 flex-shrink-0">
-        <CustomTooltip
+        <ProfileTooltip
           profilePicture={comment.authorAvatar}
           displayName={comment.authorFullName}
           href={`/profile/${comment.authorName}`}
@@ -87,11 +87,11 @@ export default function Comment({ comment, userAvatar }) {
           userSkills={comment.authorSkills}
         >
           <Image src={comment.authorAvatar} layout="fill" className="rounded-full" alt="userAvatar" />
-        </CustomTooltip>
+        </ProfileTooltip>
       </div>
       <div className="h-flex flex-grow flex-col">
         <div className="mb-1 flex items-center">
-          <CustomTooltip
+          <ProfileTooltip
             profilePicture={comment.authorAvatar}
             displayName={comment.authorFullName}
             href={`/profile/${comment.authorName}`}
@@ -107,7 +107,7 @@ export default function Comment({ comment, userAvatar }) {
             <Link href={`/profile/${comment.authorName}`} className="text-base font-bold leading-none">
               {comment.authorFullName}
             </Link>
-          </CustomTooltip>
+          </ProfileTooltip>
           <time className="ml-2 text-xs leading-none opacity-75" suppressHydrationWarning>
             <TimeAgo date={comment.createdAt} minPeriod={5} />
           </time>

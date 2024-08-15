@@ -25,6 +25,8 @@
   --gray: 200 211 223;
   --gray2: 141 150 160;
 
+  --danger: 214 56 45;
+
   --bodybg: 17 17 17;
 }
 
@@ -179,11 +181,9 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:active,
 input:-internal-autofill-selected {
-  -webkit-box-shadow: 0 0 0 1000px #111 inset;
-  box-shadow: 0 0 0 1000px #111 inset;
-  -webkit-text-fill-color: var(--white);
-  background: var(--black) !important;
-  border: 2px solid #444;
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--blackLight)) inset;
+  -webkit-text-fill-color: rgb(var(--white));
+  caret-color: rgb(var(--white));
 }
 
 /* Gradient Stuff */
@@ -345,4 +345,11 @@ input:-internal-autofill-selected {
   left: calc(50% - var(--circle-size));
 
   opacity: 1;
+}
+
+.Tooltip[role="tooltip"]::before {
+  border-width: 0 0 1px 1px;
+  left: 0px !important;
+  transform: translateX(-50%) translateY(-50%) rotate(45deg) scale(1) !important;
+  border-radius: 0 0 0 2px;
 }
