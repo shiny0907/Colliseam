@@ -501,6 +501,10 @@ export default function CreateProject() {
             </div>
           </div>
 
+          <div className="mt-4">
+            
+          </div>
+
           {/* Submit button */}
           <div className="mt-16 flex w-full justify-center">
             <button
