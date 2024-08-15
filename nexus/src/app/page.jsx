@@ -22,7 +22,6 @@ import { FaPlay } from "react-icons/fa";
 // Animations/Libraries
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { Leva } from "leva";
 import { Loader } from "@react-three/drei";
