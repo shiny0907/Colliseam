@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image'
 import Link from 'next/link'
 
-export default function NotificationProjectRequest({requestor, receiver, projectid }) {
+export default function NotificationProjectRequest({ receiver }) {
 
     const [notificationInfo, setNotificationInfo] = useState([])
 
