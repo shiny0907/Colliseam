@@ -73,7 +73,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
                 )}
               </>
             )}
-            {questionaireExists === false && (
+            {isOwner === false && (
               <>
                 {questionaireExists === false && (
                   <button
