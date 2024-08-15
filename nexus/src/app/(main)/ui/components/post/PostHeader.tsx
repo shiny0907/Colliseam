@@ -5,7 +5,7 @@ import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 import { ProfileTooltip, TagTooltip } from "../CustomTooltip";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
-import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@nextui-org/react";
+import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
 
@@ -79,22 +79,19 @@ export default function PostHeader({
               <TimeAgo date={time} />
             </time>
           </div>
-          <ScrollShadow orientation="horizontal" className="no-scrollbar flex w-full items-center gap-1">
+          <div className="no-scrollbar flex w-full items-center gap-1">
             {tags &&
-              tags.map((tagName, i) => {
-                return (
-                  <TagTooltip key={i} tagName={tagName}>
-                    <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
-                      {tagName}
-                    </Link>
-                  </TagTooltip>
-                );
-              })}
-            {
-              /* in case there are no tags */
-              tags.length === 0 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</div>
-            }
-          </ScrollShadow>
+              tags.slice(0, 4).map((tagName, i) => (
+                <TagTooltip key={i} tagName={tagName}>
+                  <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                    {tagName}
+                  </Link>
+                </TagTooltip>
+              ))}
+            {tags && tags.length > 4 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">+{tags.length - 4}</div>}
+            {/* in case there are no tags */}
+            {tags && tags.length === 0 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</div>}
+          </div>{" "}
         </div>
       </div>
 
