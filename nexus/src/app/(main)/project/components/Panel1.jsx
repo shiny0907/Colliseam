@@ -96,7 +96,7 @@ export default async function Panel1({ prjName }) {
               <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-medium`} />
             ))}
           </div>
-          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags}/>
+          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectData={project}/>
         </div>
 
         

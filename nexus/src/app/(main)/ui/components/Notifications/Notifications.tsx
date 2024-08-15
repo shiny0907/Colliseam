@@ -95,7 +95,7 @@ export default function Notifications({}) {
           <NotificationReply key={index} post_id={notification.post_id} post_reply={notification.post_reply} creator_id={notification.creator_id} />
         ))}
         {projectRequestNotification.map((notification, index) => (
-          <NotificationProjectRequest key={index} requestor={notification.creator_id} projectid={notification.project_id} />
+          <NotificationProjectRequest key={index} requestor={notification.creator_id} receiver={notification.receiver_id} projectid={notification.project_id} />
         ))}
 
 

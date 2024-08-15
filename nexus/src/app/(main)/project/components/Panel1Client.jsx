@@ -37,13 +37,15 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
 
   const checkQuestionaire = async () => {
     const supabase = createClient();
+    console.log('Project name: ', prjName);
     try {
       const { data, error } = await supabase.from("project_questionaire").select("*").eq("project_name", prjName);
+      console.log('Data:', data);
       if (error) throw error;
-      if (data.questions[0] !== "") {
+      if (data[0].questions[0] !== "") {
         setQuestionaireExists(true);
       }
-      if (data.requestor_id !== null) {
+      if (data[0].requestor_id !== null) {
         setSubmitted(true);
       }
     } catch (error) {
@@ -79,10 +81,11 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
         )}
         {(submitted && !isMember) && (
           <button
-            onClick={changeVisibility}
-            className="disabled w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+            // onClick={changeVisibility}
+            className="disabled w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:cursor-default"
+            title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
-            <h1 className="font-semibold text-white">Application Submitted</h1>
+            <h1 className="font-semibold text-white/50">Application Submitted</h1>
           </button>
         )}
         {isMember && (
@@ -142,7 +145,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
       </div>
       {questionaireExists && (
         <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-          <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} tags={tags} onClose={onClose} />}</ModalContent>
+          <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} ownerID={owner} tags={tags} onClose={onClose} />}</ModalContent>
         </Modal>
       )}
       {!questionaireExists && (
