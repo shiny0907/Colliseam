@@ -18,7 +18,7 @@ export default function ProjectItem({ title, description, link, source, date }) 
         <p className={`text-xs opacity-75`} suppressHydrationWarning>
           {/* {description} */}
           <LinesEllipsis text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
-          <br />
+          {/* <br /> */}
           <TimeAgo className={`text-xs`} date={date} />
           {}
         </p>
