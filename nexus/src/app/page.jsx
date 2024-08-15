@@ -93,7 +93,7 @@ export default function Home() {
             // <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}></div>
           ))}
 
-          <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
+          {/* <div className="relative mt-24 flex w-[60%] flex-col items-center text-center"> */}
           <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
             {/* Stars */}
             {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((customClass) => (
@@ -173,25 +173,26 @@ export default function Home() {
 
         <section>
           <div className="bg-gray-950 flex min-h-screen flex-col place-content-center items-center">
-            <div className="h-auto">
-              <h3 className="text-center text-2xl font-medium text-primary"> Community </h3>
-              <h2 className="font-fira text-center text-5xl font-bold text-white"> Engage with the Community </h2>
-              <h3 className="text-center text-3xl font-semibold text-white/75"> Share, Learn & Grow </h3>
-            </div>
-            <div className="flex h-1/2 w-full flex-row gap-3">
-              <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
-              <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
-                <h3 className="font-fira pb-8 text-3xl font-semibold text-white"> Join the Conversation </h3>
-                <h3 className="font-futura text-2xl text-white/75">
-                <h3 className="font-futura text-2xl text-white/75">
-                  Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
-                  you're seeking advice or sharing knowledge, Nexus makes it easy.
-                </h3>
-
-                <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
+              <div className="h-auto">
+                <h3 className="text-center text-2xl font-medium text-primary"> Community </h3>
+                <h2 className="font-fira text-center text-5xl font-bold text-white"> Engage with the Community </h2>
+                <h3 className="text-center text-3xl font-semibold text-white/75"> Share, Learn & Grow </h3>
               </div>
-              <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
-                <img src="..\..\public\images\3DStaticMockup.jpg" className="max-h-96 w-3/4" />
+              <div className="flex h-1/2 w-full flex-row gap-3">
+                <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
+                <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
+                  <h3 className="font-fira pb-8 text-3xl font-semibold text-white"> Join the Conversation </h3>
+                  {/* <h3 className="font-futura text-2xl text-white/75"> */}
+                  <h3 className="font-futura text-2xl text-white/75">
+                    Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
+                    you're seeking advice or sharing knowledge, Nexus makes it easy.
+                  </h3>
+
+                  <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
+                </div>
+                <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
+                  <img src="..\..\public\images\3DStaticMockup.jpg" className="max-h-96 w-3/4" />
+                </div>
               </div>
             </div>
           </div>
