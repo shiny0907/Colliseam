@@ -4,7 +4,6 @@ import Image from "next/image";
 
 import Tag from "@/app/ui/components/Tag";
 import { Avatar, AvatarGroup } from "@nextui-org/react";
-import { HiDotsHorizontal } from "react-icons/hi";
 
 // import { replaceUnderscores } from "@/utils/importantfunctions2";
 
@@ -39,6 +38,7 @@ export default async function Panel1({ prjName }) {
 
     project = projectData[0];
     project.name = (project.name);
+    console.log('Project ID:', project.id);
     
     if (project.list_members?.includes(user?.user.id)) {
       isMember = true;
@@ -96,7 +96,7 @@ export default async function Panel1({ prjName }) {
               <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-medium`} />
             ))}
           </div>
-          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectData={project}/>
+          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectID={project.id}/>
         </div>
 
         

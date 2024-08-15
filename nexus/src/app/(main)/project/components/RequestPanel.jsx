@@ -8,7 +8,7 @@ import { createClient } from '@/utils/supabase/client';
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
 
 
-export default function RequestPanel({ prjName, prjOwner, ownerID, projectData, tags, onClose }) {
+export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, onClose }) {
     const router = useRouter();
     const [creatorInfo, setCreatorInfo] = useState({
         username: '',
@@ -16,6 +16,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectData, 
         avatar_url: ''
     });
     const [questionNumber, setQuestionNumber] = useState(1);
+    const [numQuestions, setNumQuestions] = useState(1);
     const [questions, setQuestions] = useState(["", "", ""]);
     const [answers, setAnswers] = useState(['', '', '']);
     const [messageFrmOwner, setMessageFrmOwner] = useState('');
@@ -55,7 +56,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectData, 
             validationErrors.question[2] = 'Answer is too short';
             isValid = false;
         }
-        if (questionNumber === 3 && isValid === false) {
+        if (questionNumber === numQuestions && isValid === false) {
             validationErrors.question[2] = 'Please answer this question, or go back to previous questions';
         }
     
@@ -128,7 +129,8 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectData, 
                 counter++;
             }
         }
-        setQuestionNumber(counter)
+        setNumQuestions(counter)
+        console.log('Number of questions:', counter)
     }
 
     const createNotification = async () => {
@@ -152,12 +154,13 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectData, 
                     read: false,
                     // post_id
                     // post_reply
-                    project_id: projectData.id   
+                    project_id: projectID   
                 }
             ])
             if (notificationError) {
                 throw notificationError
             }
+            console.log('Notification created')
         } catch(error){
             console.log(error)
         }
@@ -182,12 +185,12 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectData, 
             if (questionError) {
                 throw questionError
             }
-            await createNotification() 
+            createNotification() 
         } catch (error) {
             console.log(error)
         }
         router.refresh()
-        location.reload()
+        // location.reload()
     }
 
     useEffect(() => {
