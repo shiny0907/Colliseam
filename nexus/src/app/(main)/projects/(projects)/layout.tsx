@@ -2,7 +2,7 @@
 import React from "react";
 
 import ProjectRightPanel from '@/app/(main)/projects/components/ProjectRightPanel'
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
   
   return (
       <div className="flex w-full h-full">
