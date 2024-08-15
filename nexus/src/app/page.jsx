@@ -7,6 +7,7 @@ import "@/app/ui/Anims.css";
 import Clock from "../../public/images/Clock.png";
 import Goal from "../../public/images/Goal.png";
 import ProjectManagement from "../../public/images/Project-Management.png";
+import CommunitySectionPic from "../../public/images/Community-Section-Pic.jpg";
 
 // Next/React
 import { useEffect, useState, useRef, Suspense } from "react";
@@ -195,7 +196,7 @@ export default function Home() {
                   <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
                 </div>
                 <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
-                  <img src="..\..\public\images\3DStaticMockup.jpg" className="max-h-96 w-3/4" />
+                  <Image src={CommunitySectionPic} width={"75%"} height={384} />
                 </div>
               </div>
             </div>
