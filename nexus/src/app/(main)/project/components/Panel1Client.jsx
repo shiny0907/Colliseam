@@ -145,7 +145,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
       </div>
       {questionaireExists && (
         <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-          <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} ownerID={owner} tags={tags} onClose={onClose} />}</ModalContent>
+          <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} ownerID={owner} tags={tags} submited={submitted} onClose={onClose} />}</ModalContent>
         </Modal>
       )}
       {!questionaireExists && (

@@ -9,7 +9,6 @@ export default function NotificationProjectRequest({ receiver }) {
 
     const [notificationInfo, setNotificationInfo] = useState([])
 
-
     const getNotificationData = async () => {
         const supabase = createClient()
         const { data: notificationData, error: notificationError } = await supabase
