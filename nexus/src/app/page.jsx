@@ -178,7 +178,7 @@ export default function Home() {
                 <h3 className="text-center text-3xl font-semibold text-white/75"> Share, Learn & Grow </h3>
               </div>
               <div className="flex h-1/2 w-full flex-row gap-3">
-                <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
+                <div className="mt-14 flex flex-row h-80 w-full flex-col justify-center gap-4 px-12">
                 <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
                   <h3 className="font-fira pb-8 text-3xl font-semibold text-white"> Join the Conversation </h3>
                   {/* <h3 className="font-futura text-2xl text-white/75"> */}
@@ -208,7 +208,7 @@ export default function Home() {
   <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Find Your Next Big Project </h3>
 
 </div>
-<div className='h-1/2 flex flex-row w-full gap-3 place-content-center p-14 gap-10'> 
+<div className='h-1/2 flex flex-row w-full place-content-center p-14 gap-10'> 
   
   <div className='min-h-fit w-64 bg-black rounded-xl border border-zinc-800 flex flex-col place-items-center py-7 px-5 gap-6'> 
     
