@@ -80,8 +80,8 @@ export default function Home() {
               <FloatingShapes />
             </Suspense>
           </Canvas>
-          <Loader containerStyles={{ position: "fixed", top: 0, left: 0, background: "#111", zIndex: 300, scale: 2, height: "100vh" }} />
         </div>
+        <Loader containerStyles={{ position: "fixed", top: 0, left: 0, background: "#111", scale: 2, height: "100vh" }} />
 
         <NavbarLanding isFullScreen={isFullScreen} />
 
@@ -140,7 +140,7 @@ export default function Home() {
               <h2>CONTROLS HERE</h2>
             </div>
 
-            <video src="/exampleVid.mp4" className="h-full w-full object-cover" muted loop preload="auto">
+            <video src="/exampleVid.mp4" className="h-full w-full object-cover" autoPlay muted loop preload="auto">
               Your browser does not support the video tag.
             </video>
           </motion.div>
