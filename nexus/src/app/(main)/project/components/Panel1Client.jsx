@@ -14,7 +14,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOwner, setIsOwner] = useState(false);
   const [projectOwner, setProjectOwner] = useState("");
-  const [questionaireExists, setQuestionaireExists] = useState(false);
+  const [questionaireExists, setQuestionaireExists] = useState(true);
   const [submitted, setSubmitted] = useState(false);
 
   const [isOpen2, setOpen2] = useState();
@@ -59,35 +59,25 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   return (
     <>
       <div className="flex items-center space-x-3">
-        {submitted === false && (
+        {(!isMember && !submitted && questionaireExists) && (
           <>
-            {questionaireExists && (
-              <>
-                {isMember === false && (
-                  <button
-                    onClick={onOpen}
-                    className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
-                  >
-                    <h1 className="font-semibold text-white">Request to Join</h1>
-                  </button>
-                )}
-              </>
-            )}
-            {isOwner === false && (
-              <>
-                {questionaireExists === false && (
-                  <button
-                    onClick={changeVisibility}
-                    className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
-                  >
-                    <h1 className="font-semibold text-white">Requests Unavailable</h1>
-                  </button>
-                )}
-              </>
-            )}
+              <button
+                onClick={onOpen}
+                className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+              >
+                <h1 className="font-semibold text-white">Request to Join</h1>
+              </button>
           </>
         )}
-        {submitted === true && (
+        {(!submitted && !questionaireExists && !isMember && !isOwner) && (
+              <button
+                onClick={changeVisibility}
+                className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+              >
+                <h1 className="font-semibold text-white">Requests Unavailable</h1>
+              </button>
+        )}
+        {(submitted && !isMember) && (
           <button
             onClick={changeVisibility}
             className="disabled w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
@@ -95,7 +85,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
             <h1 className="font-semibold text-white">Application Submitted</h1>
           </button>
         )}
-        {isMember === true && (
+        {isMember && (
           <Link
             href={`/messages/projects/${prjName}`}
             className="flex w-5/6 items-center justify-center rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
