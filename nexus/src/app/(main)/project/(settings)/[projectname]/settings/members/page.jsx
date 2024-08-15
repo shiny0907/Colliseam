@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { useRouter, usePathname } from "next/navigation";
 import {Avatar, AvatarGroup} from "@nextui-org/react";
 import MemberActionsCard from './MemberActionsCard'
-
+ 
 
 export default function MembersSettingsPage() {
     const router = useRouter();

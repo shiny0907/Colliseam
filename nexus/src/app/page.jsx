@@ -4,46 +4,29 @@
 import "@/app/ui/Anims.css";
 
 // Next/React
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
-// GSAP
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
 
 // Components/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
 import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
-import { animatePageIn } from "@/utils/animations";
 
 // Images/Icons
 import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";
 import { BsPlusLg } from "react-icons/bs";
 import { FaPlay } from "react-icons/fa";
-import { FiArrowRight, FiMail, FiMapPin } from "react-icons/fi";
-import { SiGithub, SiTiktok, SiTwitter, SiYoutube } from "react-icons/si";
 
 // Animations/Libraries
-import { twMerge } from "tailwind-merge";
 import { useLenis } from "@studio-freight/react-lenis";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 
 export default function Home() {
   const lenis = useLenis();
   const [isFullScreen, setIsFullScreen] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => {
-      animatePageIn();
-    }, 100);
-  }, []);
 
   const videoContainerRef = useRef(null);
 
@@ -82,48 +65,13 @@ export default function Home() {
     });
   };
 
-  const heroContentRef = useRef(null);
-
   const { scrollYProgress } = useScroll({ target: videoContainerRef, offset: ["start 80%", "end end"] });
   const width = useTransform(scrollYProgress, [0, 1], ["40%", "90%"]);
-  const translateY = useTransform(scrollYProgress, [0, 1], ["-0%", "-90%"]);
-
-  useMotionValueEvent(scrollYProgress, "change", () => {
-    heroContentRef.current.style.transform = `translateY(${translateY.current})`;
-  });
-
-  // FillHeading Animation GSAP
-  const FillHeading = useRef();
-
-  useGSAP(() => {
-    const textElements = gsap.utils.toArray(".FillHeading");
-
-        const textElements = gsap.utils.toArray('.FillHeading');
-
-textElements.forEach(text => {
- gsap.to(text, {
-   backgroundSize: '100%',
-   ease: 'none',
-   scrollTrigger: {
-     trigger: text,
-     start: '-60% center',
-     end: '100% center',
-     scrub: true,
-   },
- });
-});
-         
-     }
- );
 
   return (
     <SmoothScroll>
-      <div id="transitionCover" className="fixed left-0 top-0 z-[400] flex h-screen w-full items-center justify-center bg-black">
-        <Image className="w-36 rounded-full" src={NexusLogoIcon} alt="logo" />
-      </div>
-
-      <main className="font-futura relative bg-bodybg pb-[100rem] text-white">
-        <div className="absolute left-0 top-0 z-[300] h-screen w-full">
+      <main className="font-futura relative bg-bodybg text-white">
+        <div className="absolute left-0 top-0 z-[100] h-screen w-full border border-white/50">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
             <FloatingShapes />
           </Canvas>
@@ -134,12 +82,10 @@ textElements.forEach(text => {
         <header className="relative flex min-h-[86vh] items-center justify-center">
           {/* Grid Lines */}
           {["left-16", "right-16", "-bottom-12 left-0 w-full h-[1px] top-auto"].map((customClass) => (
-            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}>
-              {" "}
-            </div>
+            <div key={customClass} className={`absolute top-0 h-[110vh] w-[1px] bg-white opacity-5 ${customClass}`}></div>
           ))}
 
-          <div ref={heroContentRef} className="relative mt-24 flex w-[60%] flex-col items-center text-center">
+          <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
             {/* Stars */}
             {["-top-3 -left-3", "-top-3 -right-3", "bottom-0 -right-3", "bottom-0 -left-3"].map((customClass) => (
               <BsPlusLg key={customClass} className={`absolute scale-y-125 opacity-20 ${customClass}`} />
@@ -233,30 +179,3 @@ textElements.forEach(text => {
     </SmoothScroll>
   );
 }
-
-const Block = ({ className, ...rest }) => {
-  return (
-    <motion.div
-      variants={{
-        initial: {
-          scale: 0.5,
-          y: 50,
-          opacity: 0,
-        },
-        animate: {
-          scale: 1,
-          y: 0,
-          opacity: 1,
-        },
-      }}
-      transition={{
-        type: "spring",
-        mass: 3,
-        stiffness: 400,
-        damping: 50,
-      }}
-      className={twMerge("col-span-4 rounded-lg border border-zinc-700 bg-blackLight p-10", className)}
-      {...rest}
-    />
-  );
-};

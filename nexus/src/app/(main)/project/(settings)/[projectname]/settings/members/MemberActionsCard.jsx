@@ -28,7 +28,7 @@ export default function MemberActionsCard({user}){
         getUser()
     })
 
-    return (
+    return ( 
         <div className="bg-white rounded-lg shadow-lg p-4">
             <div className="flex justify-between items-center">
                 <div className="flex items-center">

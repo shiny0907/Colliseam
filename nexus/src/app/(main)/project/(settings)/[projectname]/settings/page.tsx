@@ -1,7 +1,6 @@
-import { createClient } from '@/utils/supabase/server'
+import { createClient } from "@/utils/supabase/client"
 
 export default function ProjectSettings({ params }: { params: any }) {
-    
 
     return(
         <div className="">

@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from "react";
 
 import { login } from "@/app/login/action";
 import { accountExists } from "@/utils/supabase/checks/functs";
-import TransitionLink from "@/app/ui/components/TransitionLink";
+import Link from "next/link";
 
 import Image from "next/image";
 import NexusLogoWebp from "../../../../public/nexusbrand/newLogo.png";
@@ -138,9 +138,9 @@ export default function LoginPage() {
 
       <section className="relative flex h-full flex-1 items-center justify-center bg-black">
         <nav className="absolute left-0 top-0 flex w-full items-center justify-between p-[2vw]">
-          <TransitionLink href="/" customClass="flex items-center font-bold gap-2">
+          <Link href="/" className="flex items-center gap-2 font-bold">
             <FaChevronLeft /> Back
-          </TransitionLink>
+          </Link>
           <Image src={NexusLogoWebp} width={150} alt="Nexus Logo" />
         </nav>
 
@@ -149,9 +149,9 @@ export default function LoginPage() {
             <h1 className="font-fira mb-2 text-5xl font-bold">Welcome</h1>
             <p className="opacity-90">
               Don't have an account?{" "}
-              <TransitionLink href="/accounts/signup" customClass="text-primary">
+              <Link href="/accounts/signup" className="text-primary">
                 Sign Up
-              </TransitionLink>
+              </Link>
             </p>
           </div>
 
