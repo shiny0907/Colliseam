@@ -3,6 +3,11 @@
 // CSS FILES
 import "@/app/ui/Anims.css";
 
+//Images
+import Clock from "../../public/images/Clock.png";
+import Goal from "../../public/images/Goal.png";
+import ProjectManagement from "../../public/images/Project-Management.png";
+
 // Next/React
 import { useEffect, useState, useRef, Suspense } from "react";
 import Link from "next/link";
@@ -214,7 +219,7 @@ export default function Home() {
     
     <div className='min-h-16 w-16 bg-blue-300 rounded-full flex flex-col place-content-center items-center'>
 
-        <img src="src\assets\Project Management.png" className='min-h-11 w-11' />
+    <Image src={ProjectManagement} width={44} height={44} />
 
     </div>
 
@@ -227,7 +232,7 @@ export default function Home() {
     
     <div className='min-h-16 w-16 bg-blue-300 rounded-full flex flex-col place-content-center items-center'>
 
-        <img src="src\assets\Goal.png" className='min-h-11 w-11' />
+    <Image src={Goal} width={44} height={44} />
 
     </div>
 
@@ -240,7 +245,7 @@ export default function Home() {
     
     <div className='min-h-16 w-16 bg-blue-300 rounded-full flex flex-col place-content-center items-center'>
 
-        <img src="src\assets\Clock.png" className='min-h-11 w-11' />
+    <Image src={Clock} width={44} height={44} />
 
     </div>
 
