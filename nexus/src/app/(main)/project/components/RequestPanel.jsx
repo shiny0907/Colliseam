@@ -8,7 +8,7 @@ import { createClient } from '@/utils/supabase/client';
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
 
 
-export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, onClose }) {
+export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited, onClose }) {
     const router = useRouter();
     const [creatorInfo, setCreatorInfo] = useState({
         username: '',
@@ -190,7 +190,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
             console.log(error)
         }
         router.refresh()
-        // location.reload()
+        location.reload()
     }
 
     useEffect(() => {
