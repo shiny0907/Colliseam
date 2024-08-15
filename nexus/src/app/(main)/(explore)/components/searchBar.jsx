@@ -22,7 +22,7 @@ function useDebounce(value, delay) {
   return debouncedValue;
 }
 
-export default function SearchBar({ onSearch }) {
+export default function SearchBar({ onSearch, onTagSelectionChange }) {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 500);
   const supabase = createClient();
@@ -44,24 +44,33 @@ export default function SearchBar({ onSearch }) {
   }, [debouncedSearch]);
 
   const onSelectionChange = (key) => {
-    supabase
-      .from("tags")
-      .select("*")
-      .eq("name", key)
-      .single()
-      .then(({ data, error }) => {
-        console.log(data);
-        if (!error) {
-          setSelectedTags([...selectedTags, data]);
-          setSearch("");
-        }
-      });
+    if (!key) return;
+
+    if (selectedTags.find((tag) => tag.name === key)) {
+      setSelectedTags(selectedTags.filter((tag) => tag.name !== key));
+      setSearch("");
+      onTagSelectionChange(selectedTags.filter((tag) => tag.name !== key).map((tag) => tag.slug));
+    } else {
+      supabase
+        .from("tags")
+        .select("*")
+        .eq("name", key)
+        .single()
+        .then(({ data, error }) => {
+          console.log(data);
+          if (!error) {
+            setSelectedTags([...selectedTags, data]);
+            setSearch("");
+            onTagSelectionChange([...selectedTags, data].map((tag) => tag.slug));
+          }
+        });
+    }
   };
 
   return (
     <Autocomplete
       aria-label="Search"
-      placeholder="Explore"
+      placeholder={selectedTags.length ? "" : "Explore"}
       value={search}
       onChange={setSearch}
       onInputChange={(value) => setSearch(value)}
@@ -69,6 +78,7 @@ export default function SearchBar({ onSearch }) {
       inputValue={search}
       isLoading={list.isLoading}
       items={list.items}
+      disabledKeys={selectedTags.map((tag) => tag.name)}
       onKeyDown={(e) => {
         if (e.key === "Enter") onSearch(search);
       }}
@@ -76,6 +86,11 @@ export default function SearchBar({ onSearch }) {
         className: "w-full bg-black text-white rounded-2xl p-6 border border-blackLight",
         classNames: {
           list: "grid grid-cols-2 gap-4",
+        },
+      }}
+      inputProps={{
+        classNames: {
+          inputWrapper: "rounded-full",
         },
       }}
       popoverProps={{
@@ -99,7 +114,7 @@ export default function SearchBar({ onSearch }) {
           {selectedTags.map((tag) => (
             <button
               key={tag.slug}
-              onClick={() => setSelectedTags(selectedTags.filter((t) => t.slug !== tag.slug))}
+              onClick={() => onSelectionChange(tag.name)}
               className="flex items-center justify-center rounded-full bg-blackLighter px-2 py-1 text-sm text-white"
             >
               {tag.name}
@@ -111,7 +126,7 @@ export default function SearchBar({ onSearch }) {
       allowsCustomValue
       onClick={(e) => e.target.focus()}
     >
-      <AutocompleteSection title="In Tags:" className="font-bold" classNames={{ group: "grid grid-cols-2 gap-4" }}>
+      <AutocompleteSection title="In Tags:" className="font-bold" classNames={{ group: "grid grid-cols-2 gap-4" }} hideSelectedIcon>
         {list.items
           .filter((item) => item.table === "tags")
           .map(({ data }) => (
@@ -127,14 +142,15 @@ export default function SearchBar({ onSearch }) {
             </AutocompleteItem>
           ))}
       </AutocompleteSection>
-      <AutocompleteSection title="In Users:" className="font-bold" classNames={{ group: "grid grid-cols-2 gap-4" }}>
+      <AutocompleteSection title="In Users:" className="font-bold" classNames={{ group: "grid grid-cols-2 gap-4" }} hideSelectedIcon>
         {list.items
           .filter((item) => item.table === "profiles")
           .map(({ data }) => (
             <AutocompleteItem
-              key={data.username}
+              key={`_${data.username}`}
               className="rounded-lg border border-blackLight text-white hover:bg-white hover:text-black"
               textValue={data.username}
+              href={`/profile/${data.username}`}
             >
               <div className="flex items-center p-1">
                 <Image
@@ -152,14 +168,15 @@ export default function SearchBar({ onSearch }) {
             </AutocompleteItem>
           ))}
       </AutocompleteSection>
-      <AutocompleteSection title="In Projects:" className="col-span-2 font-bold" classNames={{ group: "grid grid-cols-4 gap-4" }}>
+      <AutocompleteSection title="In Projects:" className="col-span-2 font-bold" classNames={{ group: "grid grid-cols-4 gap-4" }} hideSelectedIcon>
         {list.items
           .filter((item) => item.table === "projects")
           .map(({ data }) => (
             <AutocompleteItem
-              key={data.name}
+              key={`_${data.name}`}
               className="rounded-lg border border-blackLight text-white hover:bg-white hover:text-black"
               textValue={data.name}
+              href={`/project/${data.name}`}
             >
               <div className="p-1 text-sm">
                 <p>{data.name}</p>
