@@ -42,6 +42,7 @@ export default function PostHeader({
       <div className="flex flex-grow items-center overflow-hidden">
         <ProfileTooltip
           profilePicture={profilePicture}
+          isSelf={isSelf}
           displayName={displayName}
           href={href}
           username={username}
@@ -60,6 +61,7 @@ export default function PostHeader({
           <div className="flex items-center">
             <ProfileTooltip
               profilePicture={profilePicture}
+              isSelf={isSelf}
               displayName={displayName}
               href={href}
               username={username}

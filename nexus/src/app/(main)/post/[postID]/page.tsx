@@ -62,6 +62,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
   const post = {
     headerData: {
       isSelf: user.id === authorData.id,
+      userID: authorData.id,
       username: authorData.username,
       displayName: authorData.full_name,
       userTitle: authorData.aboutme.title,
