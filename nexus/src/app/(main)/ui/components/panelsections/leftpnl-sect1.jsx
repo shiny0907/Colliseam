@@ -11,7 +11,7 @@ import GlobeFilled from "../../../../../../public/icons/home-exploreFilled.svg";
 import Task from "../../../../../../public/icons/home-workIcon.svg";
 import Inbox from "../../../../../../public/icons/home-inbox.svg";
 import Notifications from "../../../../../../public/icons/home-bell.svg";
-import CreatePost from "../../functionality/createpost";
+import CreatePost2 from "../createpost/createpost";
 
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -53,7 +53,7 @@ export default function LeftPnlSect1() {
           backdrop: "bg-black/60",
         }}
       >
-        <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
+        <ModalContent>{(onClose) => <CreatePost2 onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
   );
