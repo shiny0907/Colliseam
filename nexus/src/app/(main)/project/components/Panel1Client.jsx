@@ -60,40 +60,40 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
 
   return (
     <>
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center gap-2">
         {(!isMember && !submitted && questionaireExists) && (
           <>
               <button
                 onClick={onOpen}
-                className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+                className="w-full rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
               >
-                <h1 className="font-semibold text-white">Request to Join</h1>
+                <h1 className="font-bold text-sm">Request to Join</h1>
               </button>
           </>
         )}
         {(!submitted && !questionaireExists && !isMember && !isOwner) && (
               <button
                 onClick={changeVisibility}
-                className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+                className="w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
               >
-                <h1 className="font-semibold text-white">Requests Unavailable</h1>
+                <h1 className="font-bold text-sm">Requests Unavailable</h1>
               </button>
         )}
         {(submitted && !isMember) && (
           <button
             // onClick={changeVisibility}
-            className="disabled w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:cursor-default"
+            className="disabled w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-blackhover:bg-white hover:text-black hover:cursor-default"
             title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
-            <h1 className="font-semibold text-white/50">Application Submitted</h1>
+            <h1 className="font-bold text-sm">Application Submitted</h1>
           </button>
         )}
         {isMember && (
           <Link
             href={`/messages/projects/${prjName}`}
-            className="flex w-5/6 items-center justify-center rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+            className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
           >
-            <h1 className="font-semibold text-white">Go to Chat</h1>
+            <h1 className="font-bold text-sm">Go to Chat</h1>
           </Link>
         )}
         <Dropdown
@@ -105,13 +105,13 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
           offset={0}
         >
           <DropdownTrigger>
-            <button className="flex items-center justify-center rounded-full border border-white/50 p-2 font-semibold text-white transition-colors duration-300 ease-in-out hover:bg-gray2">
-              <HiDotsHorizontal className="text-2xl text-white" />
+            <button className="flex items-center justify-center rounded-full border border-white/50 p-2 font-semibold text-white hover:bg-white hover:text-black">
+              <HiDotsHorizontal className="text-2xl hover:text-black " />
             </button>
           </DropdownTrigger>
           <DropdownMenu
             itemClasses={{
-              base: "rounded-xl hover:bg-blackLight text-white",
+              base: "rounded-lg hover:bg-blackLight text-white",
               title: "text-sm font-semibold flex gap-1.5 items-center",
             }}
             classNames={{
