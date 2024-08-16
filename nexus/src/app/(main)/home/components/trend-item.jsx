@@ -12,15 +12,15 @@ export default function TrendItem({ title, description, image, link, source, dat
           {/* <TimeAgo date={date} className="text-xs opacity-75" /> */}
         </div>
         <h1 className={`text-base font-semibold`}>{description}</h1>
-        <div className="flex gap-2 font-medium text-xs">
+        <div className="flex gap-2 text-xs font-medium">
           <p className="opacity-75">{upvotes} Upvotes</p>
           <p className="opacity-75"> • </p>
           <p className="opacity-75">{comments} Comments</p>
         </div>
       </div>
       {image && (
-        <div className="shimmer flex h-[3.5rem] w-[4.75rem] rounded-xl bg-blackLight">
-          {image && <Image src={image} alt="" fill className="object-cover" />}
+        <div className="shimmer flex h-14 w-[4.75rem] rounded-xl bg-blackLight">
+          {image && <Image src={image} alt="" fill sizes="100%" className="object-cover" />}
         </div>
       )}
     </Link>
