@@ -14,8 +14,8 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOwner, setIsOwner] = useState(false);
   const [projectOwner, setProjectOwner] = useState("");
-  const [questionaireExists, setQuestionaireExists] = useState(true);
-  const [submitted, setSubmitted] = useState(false);
+  const [questionaireExists, setQuestionaireExists] = useState(true); // Boolean for if questionaire exists
+  const [submitted, setSubmitted] = useState(false); // Boolean for if user has submitted a request to join
 
   const [isOpen2, setOpen2] = useState();
 
@@ -36,6 +36,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   };
 
   const checkQuestionaire = async () => {
+    'use server'
     const supabase = createClient();
     console.log('Project name: ', prjName);
     try {

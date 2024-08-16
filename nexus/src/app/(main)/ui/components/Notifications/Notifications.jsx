@@ -14,29 +14,6 @@ import { HiXMark } from "react-icons/hi2";
 export default function Notifications({}) {
   const supabase = createClient();
 
-  // interface Notification {
-  //   name: string;
-  //   link: string;
-  //   image: string;
-  //   ad: boolean;
-  //   receiver_id: string;
-  //   follow: boolean;
-  //   reply: boolean;
-  //   like: boolean;
-  //   prj_join_request: boolean;
-  //   read: boolean;
-  //   creator_id: string;
-  //   post_reply: string;
-  //   post_id: string;
-  //   project_id: string;
-  // }
-  
-  // const [replyNotification, setReplyNotification] = useState<Notification[]>([]);
-  // const [likeNotification, setLikeNotification] = useState<any[]>([]);
-  // const [followNotification, setFollowNotification] = useState<Notification[]>([]);
-  // const [mentionNotification, setMentionNotification] = useState<Notification[]>([]);
-  // const [projectRequestNotification, setProjectRequestNotification] = useState<Notification[]>([]);
-
   const [notifications, setNotifications] = useState([]);
 
   const fetchNotifications = async () => {
@@ -68,13 +45,9 @@ export default function Notifications({}) {
 
 
   return (
-    <div className={`h-full text-white bg-black p-5
-    `}>
-      <div className="w-full flex space-x-2">
+    <div className={`h-full text-white bg-black`}>
+      <div className="w-full flex p-5">
         <h1 className="text-xl font-bold">Notifications</h1>
-        {/* <button className='ml-auto' onClick={() => setIsOpen(!isOpen)}>
-          <HiXMark className="text-xl text-white hover:text-gray2" />
-        </button> */}
       </div>
       <div className="flex flex-col gap-2">
         {notifications.map( (notification, index) => {

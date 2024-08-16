@@ -33,21 +33,23 @@ export default function NotificationProjectRequest({ name, image, link }) {
     // },[])
 
     return (
-        <div className="flex flex-col hover:bg-white/20">
-            <div className="flex items-center space-x-2">
-                <Link href={""}>
-                    {/* <Image width={40} height={40} 
-                        src={`${notificationInfo[0].image}`}
-                        alt="avatar" className="w-8 h-8 rounded-full"
-                    /> */}
-                    <p className="text-sm font-semibold">
-                        {name}
-                    </p>
-                    <p className='text-sm'>
-                        {/* Minutes ago */}
-                    </p>
-                </Link>
+
+        <Link href={link} className=''>
+            <div className="flex flex-col hover:bg-white/20">
+                <div className="flex items-center space-x-4 p-3">
+                        <Image width={40} height={40} 
+                            src={image}
+                            alt="avatar" className="w-8 h-8 rounded-full"
+                        />
+                        <p className="text-sm font-semibold">
+                            {name}
+                        </p>
+                        <p className='text-sm'>
+                            {/* Minutes ago */}
+                        </p>
+                </div>
             </div>
-        </div>
+        </Link>
+
     )
 }
