@@ -21,8 +21,27 @@ export default function PersonalizedFeed({
 
   useEffect(() => {
     const fetchData = async () => {
+      console.log("fetching data");
       setLoading(true);
       const uid = (await supabase.auth.getUser()).data.user.id;
+
+      let { data: includeAllTagsData, error: includeAllTagsError } = await supabase.from("tags").select("name").in("slug", includesAllTags);
+      if (includeAllTagsError) {
+        console.error(includeAllTagsError);
+        setLoading(false);
+        return;
+      }
+
+      if (!includeAllTagsData) includeAllTagsData = [];
+
+      let { data: includeAnyTagsData, error: includeAnyTagsError } = await supabase.from("tags").select("name").in("slug", includesAnyTags);
+      if (includeAnyTagsError) {
+        console.error(includeAnyTagsError);
+        setLoading(false);
+        return;
+      }
+
+      if (!includeAnyTagsData) includeAnyTagsData = [];
 
       const {
         data: [userData],
@@ -35,8 +54,8 @@ export default function PersonalizedFeed({
       const { data, error } = await supabase.rpc("get_posts", {
         search_query: searchQuery,
         sort_by: sortBy,
-        includes_all_tags: null,
-        includes_any_tags: null,
+        includes_all_tags: includeAllTagsData.map((tag) => tag.name),
+        includes_any_tags: includeAnyTagsData.map((tag) => tag.name),
         project_id: project,
         result_limit: limit,
       });
@@ -51,6 +70,14 @@ export default function PersonalizedFeed({
     };
 
     fetchData();
+
+    const handleScroll = () => {
+      if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight || loading) return;
+      setLimit((prev) => prev + 10);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [searchQuery, sortBy, JSON.stringify(includesAllTags), JSON.stringify(includesAnyTags), limit]);
 
   const translateData = (data, userData) => {
@@ -96,7 +123,7 @@ export default function PersonalizedFeed({
   };
 
   return (
-    <div className="flex w-full flex-col">
+    <div className={`flex w-full flex-col ${loading && "opacity-40"}`}>
       {feed.map((post) => (
         <Post
           key={post.bodyData.postID}

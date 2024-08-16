@@ -23,7 +23,7 @@ export default async function Projects() {
               title={project.name}
               description={project.description}
               image={project.image}
-              link={`/project/${project.id}`}
+              link={`/project/${project.name}`}
               source={project.owner}
               date={project.created_at}
             />

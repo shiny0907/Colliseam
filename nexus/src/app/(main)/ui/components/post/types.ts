@@ -16,6 +16,7 @@ export interface headerData {
   time: string;
   profilePicture: string | StaticImport;
   postID: number;
+  showAllTags?: boolean;
 }
 export interface bodyData {
   title: string;

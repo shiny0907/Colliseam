@@ -25,6 +25,7 @@ export default function PostHeader({
   time,
   profilePicture,
   postID,
+  showAllTags,
 }: headerData) {
   const deleteModal = useDisclosure();
   const supabase = createClient();
@@ -41,6 +42,7 @@ export default function PostHeader({
       <div className="flex flex-grow items-center overflow-hidden">
         <ProfileTooltip
           profilePicture={profilePicture}
+          isSelf={isSelf}
           displayName={displayName}
           href={href}
           username={username}
@@ -59,6 +61,7 @@ export default function PostHeader({
           <div className="flex items-center">
             <ProfileTooltip
               profilePicture={profilePicture}
+              isSelf={isSelf}
               displayName={displayName}
               href={href}
               username={username}
@@ -79,21 +82,26 @@ export default function PostHeader({
               <TimeAgo date={time} />
             </time>
           </div>
-          <ScrollShadow orientation="horizontal" className="no-scrollbar flex w-full items-center gap-1">
+          <ScrollShadow className="no-scrollbar flex w-full items-center gap-1" orientation="horizontal" isEnabled={showAllTags} size={80} offset={1}>
             {tags &&
-              tags.map((tagName, i) => {
-                return (
-                  <TagTooltip key={i} tagName={tagName}>
-                    <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
-                      {tagName}
-                    </Link>
-                  </TagTooltip>
-                );
-              })}
-            {
-              /* in case there are no tags */
-              tags.length === 0 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</div>
-            }
+              (showAllTags
+                ? tags.map((tagName, i) => (
+                    <TagTooltip key={i} tagName={tagName}>
+                      <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                        {tagName}
+                      </Link>
+                    </TagTooltip>
+                  ))
+                : tags.slice(0, 4).map((tagName, i) => (
+                    <TagTooltip key={i} tagName={tagName}>
+                      <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                        {tagName}
+                      </Link>
+                    </TagTooltip>
+                  )))}
+            {tags && !showAllTags && tags.length > 4 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">+{tags.length - 4}</div>}
+            {/* in case there are no tags */}
+            {tags && tags.length === 0 && <div className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs">General</div>}
           </ScrollShadow>
         </div>
       </div>

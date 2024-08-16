@@ -8,11 +8,12 @@ import { useSearchParams, usePathname, useRouter } from "next/navigation";
 
 export default function ProjectExplore() {
   const [tags, setTags] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
   const supabase = createClient();
   const searchParams = useSearchParams();
   const { replace } = useRouter();
   const pathname = usePathname();
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
+  const [selectedTags, setSelectedTags] = useState(searchParams.get("t") ? searchParams.get("t").split("_") : []);
 
   useEffect(() => {
     fetchTags();
@@ -33,11 +34,27 @@ export default function ProjectExplore() {
     replace(`${pathname}?${params.toString()}`);
   }
 
+  function handleTagSelectionChange(selectedTags) {
+    console.log("tag selection change", selectedTags);
+    if (selectedTags.length > 5) selectedTags = selectedTags.slice(0, 5);
+
+    const params = new URLSearchParams(searchParams);
+    if (selectedTags.length) {
+      params.set("t", selectedTags.join("+"));
+    } else {
+      params.delete("t");
+    }
+
+    replace(`${pathname}?${params.toString()}`);
+
+    setSelectedTags(selectedTags);
+  }
+
   return (
     <div className="flex flex-grow justify-center overflow-x-hidden text-white">
       <section className="flex w-[750px] flex-shrink-0 flex-col border-x border-blackLight">
         <div className="border-b border-blackLight p-5">
-          <SearchBar onSearch={handleSearch} />
+          <SearchBar onSearch={handleSearch} onTagSelectionChange={handleTagSelectionChange} />
         </div>
         {searchQuery ? (
           <div className="border-b border-blackLight">
@@ -85,7 +102,7 @@ export default function ProjectExplore() {
         )}
         <div className="py-5">
           <h1 className="pb-5 pl-5 text-2xl font-bold">{searchQuery ? `Posts with "${searchQuery}"` : "You Might Like"}</h1>
-          <PersonalizedFeed searchQuery={searchQuery} />
+          <PersonalizedFeed searchQuery={searchQuery} includesAllTags={selectedTags} />
         </div>
       </section>
       <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
