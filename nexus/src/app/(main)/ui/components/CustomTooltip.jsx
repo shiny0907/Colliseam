@@ -66,7 +66,7 @@ export function ProfileTooltip({
         closeDelay={closeDelay}
         placement="bottom-start"
         content={
-          <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
+          <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-5 text-white shadow-2xl">
             <nav className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
