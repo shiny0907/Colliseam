@@ -7,7 +7,7 @@ import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 
 import { HiDotsHorizontal } from "react-icons/hi";
-import { Share, Edit, Unhappy, Copy, Delete, Report, Settings } from "@/app/(main)/ui/components/postIcons";
+import { Share, Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 
 export default function Panel1Client({ isMember, prjName, owner, tags = { tags } }) {
@@ -36,7 +36,6 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   };
 
   const checkQuestionaire = async () => {
-    'use server'
     const supabase = createClient();
     console.log('Project name: ', prjName);
     try {

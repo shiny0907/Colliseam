@@ -239,31 +239,36 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                     </div>
                     <div className='flex flex-col h-full'>
                         <div className='p-4'>
-                            <h1 className='text-gray2 font-bold text-base pb-4'>
-                                Question {questionNumber} of 3
-                            </h1>
-                            <div className="w-full border-t border-t-blackLight pb-4" />
-                            <p className="text-white mb-4">{questions[questionNumber - 1]}</p>
-                            <textarea
-                                value={answers[questionNumber - 1]}
-                                onChange={ (e) => {
-                                    handleAnswerChange(e);
-                                    // validateCurrentQuestion();
-                                    setError({question: ['', '', '']})
-                                }}
-                                className='no-scrollbar w-full p-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
-                                rows={5}
-                                maxLength={200}
-                                // onChange={ () => setError(questionNumber)}
-                            />
-                            <div className='flex w-full'>
-                                <p className="text-red-500 text-sm">{error.question[questionNumber - 1]}</p>
+                            {submited ? (
+                                <div className='flex flex-col w-full h-full'>
+                                    <h1 className='text-white font-bold text-lg'>Request Submitted</h1>
+                                    <p className='text-gray2 text-sm'>Your request has been submitted to the project owner. You will be notified when they respond.</p>
+                                </div>
+                            ) : (
+                                <>
+                                    <h1 className='text-gray2 font-bold text-base pb-4'>Question {questionNumber} of 3</h1>
+                                    <div className="w-full border-t border-t-blackLight pb-4" />
+                                    <p className="text-white mb-4">{questions[questionNumber - 1]}</p>
+                                    <textarea
+                                        value={answers[questionNumber - 1]}
+                                        onChange={ (e) => {
+                                            handleAnswerChange(e);
+                                            // validateCurrentQuestion();
+                                            setError({question: ['', '', '']})
+                                        }}
+                                        className='no-scrollbar w-full p-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
+                                        rows={5}
+                                        maxLength={200}
+                                        // onChange={ () => setError(questionNumber)}
+                                    />
+                                    <div className='flex w-full'>
+                                        <p className="text-red-500 text-sm">{error.question[questionNumber - 1]}</p>
 
-                                <CharacterCounter value={answers[questionNumber - 1]} maxLength={200} textColor={'white'} size={'sm'} className={`ml-auto`} />
-                            </div>
-
+                                        <CharacterCounter value={answers[questionNumber - 1]} maxLength={200} textColor={'white'} size={'sm'} className={`ml-auto`} />
+                                    </div>
+                                </>
+                            )}
                         </div>
-                        
                         <div className='flex mt-auto p-4 w-full'>
                             {questionNumber > 1 && (
                                 <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
