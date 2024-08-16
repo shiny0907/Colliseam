@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import LinesEllipsis from "react-lines-ellipsis";
 import { Message, Follow } from "./profileIcons";
+import { Spinner } from "@nextui-org/react";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { Tooltip } from "@nextui-org/react";
@@ -12,6 +13,7 @@ export function ProfileTooltip({
   openDelay = 500,
   closeDelay = 200,
   profilePicture,
+  isSelf,
   displayName,
   href,
   username,
@@ -23,6 +25,40 @@ export function ProfileTooltip({
   userPoints,
   userSkills,
 }) {
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const supabase = createClient();
+
+  useEffect(() => {
+    async function checkFollowing() {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      const { data, error } = await supabase.from("profiles").select("followed_by").eq("username", username).single();
+      if (error) {
+        console.error(error);
+        return;
+      }
+      if (!data) return;
+      setIsFollowing(data.followed_by.includes(user.id));
+      setLoading(false);
+    }
+    checkFollowing();
+  }, [username]);
+
+  const handleFollow = async () => {
+    setLoading(true);
+    const { data, error } = await supabase.rpc("toggle_follow", {
+      target_username: username,
+    });
+    if (error) {
+      console.error(error);
+      return;
+    }
+    setIsFollowing(data);
+    setLoading(false);
+  };
+
   return (
     <>
       <Tooltip
@@ -38,15 +74,25 @@ export function ProfileTooltip({
                   <Link href={href} className="text-base font-bold leading-tight">
                     {displayName}
                   </Link>
-                  <Link href={href} className="text-sm leading-tight font-medium opacity-75">
+                  <Link href={href} className="text-sm font-medium leading-tight opacity-75">
                     @{username}
                   </Link>
                 </div>
               </div>
               <div className="flex gap-1">
-                <button className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
-                  Follow
-                </button>
+                {!isSelf &&
+                  (loading ? (
+                    <div className="flex items-center rounded-full border border-white bg-black p-2">
+                      <Spinner size="sm" color="default" /> {/* doesnt spin for some reason */}
+                    </div>
+                  ) : (
+                    <button
+                      className="flex items-center rounded-full border border-white bg-black p-2 text-sm font-bold text-white hover:bg-white hover:text-black"
+                      onClick={handleFollow}
+                    >
+                      <Follow size="18" followed={isFollowing} />
+                    </button>
+                  ))}
               </div>
             </nav>
 
@@ -66,7 +112,7 @@ export function ProfileTooltip({
                 ))}
               </ol>
 
-              <div className="mt-3 flex items-center text-sm gap-2">
+              <div className="mt-3 flex items-center gap-2 text-sm">
                 <p>
                   <strong>{userFollowers}</strong> <span className="opacity-75">Followers</span>
                 </p>
