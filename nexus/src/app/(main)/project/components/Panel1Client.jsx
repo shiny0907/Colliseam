@@ -39,13 +39,14 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
     const supabase = createClient();
     console.log('Project name: ', prjName);
     try {
+      const { data: {user}, error: userError } = await supabase.auth.getUser();
       const { data, error } = await supabase.from("project_questionaire").select("*").eq("project_name", prjName);
       console.log('Data:', data);
       if (error) throw error;
       if (data[0].questions[0] !== "") {
         setQuestionaireExists(true);
       }
-      if (data[0].requestor_id !== null) {
+      if (data[0].requestor_id === user?.id) {
         setSubmitted(true);
       }
     } catch (error) {
