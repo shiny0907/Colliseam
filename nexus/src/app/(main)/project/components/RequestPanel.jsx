@@ -6,8 +6,6 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
-import { stat } from 'fs';
-
 
 export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
     const router = useRouter();
