@@ -34,15 +34,6 @@ export default function PersonalizedFeed({
 
       if (!includeAllTagsData) includeAllTagsData = [];
 
-      let { data: includeAnyTagsData, error: includeAnyTagsError } = await supabase.from("tags").select("name").in("slug", includesAnyTags);
-      if (includeAnyTagsError) {
-        console.error(includeAnyTagsError);
-        setLoading(false);
-        return;
-      }
-
-      if (!includeAnyTagsData) includeAnyTagsData = [];
-
       const {
         data: [userData],
         error: userDataError,
@@ -55,7 +46,6 @@ export default function PersonalizedFeed({
         search_query: searchQuery,
         sort_by: sortBy,
         includes_all_tags: includeAllTagsData.map((tag) => tag.name),
-        includes_any_tags: includeAnyTagsData.map((tag) => tag.name),
         project_id: project,
         result_limit: limit,
       });
@@ -78,7 +68,7 @@ export default function PersonalizedFeed({
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [searchQuery, sortBy, JSON.stringify(includesAllTags), JSON.stringify(includesAnyTags), limit]);
+  }, [searchQuery, sortBy, JSON.stringify(includesAllTags), limit]);
 
   const translateData = (data, userData) => {
     return data.map((item) => {
@@ -97,6 +87,7 @@ export default function PersonalizedFeed({
           href: `/profile/${item.username}`,
           tags: item.tags,
           time: item.date_created,
+          type: item.type,
           profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${item.profile_picture}`,
           postID: item.post_id,
         },
