@@ -52,11 +52,9 @@ export default function Notifications({}) {
       <div className="flex flex-col gap-2">
         {notifications.map( (notification, index) => {
           if (notification.prj_join_request) {
-            return <NotificationProjectRequest key={index} name={notification.name} image={notification.image} link={notification.link} />
+            return <NotificationProjectRequest key={index} id={notification.id} name={notification.name} image={notification.image} link={notification.link} creator_id={notification.creator_id} time={notification.created_at} status={notification.status} />
           }
         })}
-
-
       </div>
     </div>
   );

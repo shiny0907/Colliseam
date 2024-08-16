@@ -141,7 +141,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
             .insert([
                 {   
                     created_at: new Date(),
-                    name: `${creatorInfo.username} Requested to join your Project ${prjName}`,
+                    name: `${creatorInfo.username} requested to join ${prjName}`,
                     link: `/project/${prjName}/requests`,
                     image: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${creatorInfo.avatar_url}`,
                     // ad
