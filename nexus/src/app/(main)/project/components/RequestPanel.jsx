@@ -8,7 +8,7 @@ import { createClient } from '@/utils/supabase/client';
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
 
 
-export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited, onClose }) {
+export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
     const router = useRouter();
     const [creatorInfo, setCreatorInfo] = useState({
         username: '',
@@ -269,26 +269,34 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                                 </>
                             )}
                         </div>
-                        <div className='flex mt-auto p-4 w-full'>
-                            {questionNumber > 1 && (
-                                <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                                    Back
-                                </button>
-                            )}
-                            {
-                                questionNumber < 3 && (
-                                    <button onClick={incrementQuestions} className='ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                                        Next
-                                    </button>
-                                )
-                            }
-                            {questionNumber === 3 && (
-                                <button onClick={submitAnswers} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
-                                    transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
-                                    Submit
-                                </button>
-                            )}
-                        </div>
+                        {submited ? (
+                            <div>
+                                .
+                            </div>
+                        ):(
+                            <>
+                                <div className='flex mt-auto p-4 w-full'>
+                                    {questionNumber > 1 && (
+                                        <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                            Back
+                                        </button>
+                                    )}
+                                    {
+                                        questionNumber < 3 && (
+                                            <button onClick={incrementQuestions} className='ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                                Next
+                                            </button>
+                                        )
+                                    }
+                                    {questionNumber === 3 && (
+                                        <button onClick={submitAnswers} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
+                                            transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
+                                            Submit
+                                        </button>
+                                    )}
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>
