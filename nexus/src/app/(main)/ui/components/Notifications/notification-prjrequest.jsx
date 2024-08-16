@@ -104,7 +104,7 @@ export default function NotificationProjectRequest({ id, name, image, link, crea
                                         <TimeAgo date={time} />
                                     </time>
                                 </p>
-                            </div>
+                            </div> 
                             <div className='flex space-x-2'>
                                 {updateStatus === 'declined' ? (
                                     <button className='bg-blackLighter rounded-full px-4 py-2 text-sm font-semibold'>Request Declined</button>
