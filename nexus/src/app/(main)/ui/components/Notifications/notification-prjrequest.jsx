@@ -111,7 +111,7 @@ export default function NotificationProjectRequest({ id, name, image, link, crea
                                 ): (
                                     <>
                                         <button onClick={declineRequest} className='bg-blackLighter rounded-full px-4 py-2 text-sm font-semibold'>Decline</button>
-                                        <button onClick={() => router.push(`/project/${projectName}/settings/requests`)} className='bg-primary rounded-full px-4 py-2 text-sm font-semibold'>View</button>
+                                        <button onClick={() => router.push(`/project/${projectName}/requests`)} className='bg-primary rounded-full px-4 py-2 text-sm font-semibold'>View</button>
                                     </>
                                 )}
                             </div>
