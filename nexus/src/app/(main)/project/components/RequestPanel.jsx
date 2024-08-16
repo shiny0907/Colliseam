@@ -213,6 +213,10 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                     if (insertError) {
                         throw insertError
                     }
+                } else if (data.requestor_id === user.id) {
+                    console.log('Request already submitted')
+                    alert('You have already submitted a request to join this project!')
+                    return
                 }
             })
             
