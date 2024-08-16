@@ -7,7 +7,6 @@ import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
 
-
 export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
     const router = useRouter();
     const [creatorInfo, setCreatorInfo] = useState({
@@ -178,10 +177,53 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
             }
             const {data: questionData, error: questionError} = await supabase
             .from("project_questionaire")
-            .update({
-                answers: answers,
-                requestor_id: user.id
-            }).eq('project_name', prjName)
+            .select('*')
+            .eq('project_name', prjName)
+            if (questionError) {
+                throw questionError
+            }
+
+            questionData.map( (data) => {
+                if(data.requestor_id === "") {
+                    const {error: updateError} = supabase
+                    .from("project_questionaire")
+                    .update({
+                        answers: answers,
+                        requestor_id: user.id
+                    }).eq('id', data.id)
+                    if (updateError) {
+                        throw updateError
+                    }
+                } else if (data.requestor_id !== "") {
+                    const {error: insertError} = supabase
+                    .from("project_questionaire")
+                    .insert([{
+                        created_at: new Date(),
+                        requestor_id: user.id,
+                        questions: questions,
+                        answers: answers,
+                        msg_from_owner: messageFrmOwner,
+                        project_name: prjName,
+                        project_id: projectID,
+                        updated_at: new Date(),
+                        status: 'pending',
+                    }])
+                    if (insertError) {
+                        throw insertError
+                    }
+                } else if (data.requestor_id === user.id) {
+                    console.log('Request already submitted')
+                    alert('You have already submitted a request to join this project!')
+                    return
+                }
+            })
+            
+            // const {data: questionData, error: questionError} = await supabase
+            // .from("project_questionaire")
+            // .update({
+            //     answers: answers,
+            //     requestor_id: user.id
+            // }).eq('project_name', prjName)
             if (questionError) {
                 throw questionError
             }
