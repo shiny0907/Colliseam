@@ -194,6 +194,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                     if (updateError) {
                         throw updateError
                     }
+                    createNotification() 
                 } else if (data.requestor_id !== "") {
                     const {error: insertError} = supabase
                     .from("project_questionaire")
@@ -211,6 +212,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                     if (insertError) {
                         throw insertError
                     }
+                    createNotification() 
                 } else if (data.requestor_id === user.id) {
                     console.log('Request already submitted')
                     alert('You have already submitted a request to join this project!')
@@ -227,7 +229,6 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
             if (questionError) {
                 throw questionError
             }
-            createNotification() 
         } catch (error) {
             console.log(error)
         }
