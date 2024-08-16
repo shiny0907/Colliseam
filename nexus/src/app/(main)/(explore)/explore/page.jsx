@@ -100,13 +100,13 @@ export default function ProjectExplore() {
             </div>
           </div>
         )}
-        <div className="py-5">
+        <div className="pt-5">
           <h1 className="pb-5 pl-5 text-2xl font-bold">{searchQuery ? `Posts with "${searchQuery}"` : "You Might Like"}</h1>
           <PersonalizedFeed searchQuery={searchQuery} includesAllTags={selectedTags} />
         </div>
       </section>
       <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
-        projects projects projectsprojects projects projects{" "}
+        projects projects projectsprojects projects projects projects projects projectsprojects
       </section>
     </div>
   );
