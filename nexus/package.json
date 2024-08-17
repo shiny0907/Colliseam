@@ -45,7 +45,7 @@
     "@vercel/speed-insights": "^1.0.10",
     "base64-arraybuffer": "^1.0.2",
     "bcrypt": "^5.1.1",
-    "embla-carousel-react": "^8.0.4",
+    "embla-carousel-react": "^8.1.8",
     "fast-average-color": "^9.4.0",
     "framer-motion": "^11.2.11",
     "framer-motion-3d": "^11.3.21",
