@@ -7,29 +7,19 @@ import WritingArea from "./WritingArea";
 import { v4 as uuidv4 } from "uuid";
 import type { Area, AreaContextValue, HeaderData, PostEntries, TagsContextValue } from "./types";
 
-export default function createPost({ onClose }:{ onClose:Function }) {
-  const [profilePicture, setProfilePicture] = useState<string>("")
+export default function createPost({ onClose }: { onClose: Function }) {
+  const [profilePicture, setProfilePicture] = useState<string>("");
   const [postTags, setPostTags] = useState<string[]>([]);
   const [postType, setPostType] = useState<string>("");
-  const [username, setUsername] = useState<string>("")
-  const [submitable, setSubmitable] = useState<boolean>(false)
+  const [username, setUsername] = useState<string>("");
+  const [submitable, setSubmitable] = useState<boolean>(false);
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const initialId = uuidv4();
 
-  const typesData = [
-    "Critique Help",
-    "Discussion",
-    "General",
-    "Tips & Tricks",
-    "Meme",
-    "News",
-    "Poll",
-    "Question",
-    "Update"
-  ]
-  
-  // maye fix the any: need to remove the "?" 
-  function areaReducer(state: Area[], action: any):Area[] {
+  const typesData = ["Critique Help", "Discussion", "General", "Tips & Tricks", "Meme", "News", "Poll", "Question", "Update"];
+
+  // maye fix the any: need to remove the "?"
+  function areaReducer(state: Area[], action: any): Area[] {
     switch (action.type) {
       case "UPDATE_TEXT":
         return state.map((item: Area) => {
@@ -37,7 +27,7 @@ export default function createPost({ onClose }:{ onClose:Function }) {
             return {
               id: item.id,
               content: item.content,
-              // type + undefined 
+              // type + undefined
               text: action.text,
               files: item.files,
             };
@@ -60,12 +50,12 @@ export default function createPost({ onClose }:{ onClose:Function }) {
         });
       case "ADD_AREA":
         const id = uuidv4();
-        const area: Area = { 
-          id: id, 
-          content: <WritingArea id={id} />, 
-          text: null, 
-          files:[]
-        }
+        const area: Area = {
+          id: id,
+          content: <WritingArea id={id} />,
+          text: null,
+          files: [],
+        };
         return [...state, area];
 
       case "DELETE_NEXT_AREA":
@@ -73,27 +63,29 @@ export default function createPost({ onClose }:{ onClose:Function }) {
         const newState = state.filter((_, index: number) => index != AreaIndex + 1);
         return newState;
     }
-    throw new Error("Unknown action: " + action.type)
+    throw new Error("Unknown action: " + action.type);
+  }
+
+  const [areas, areaDispatch] = useReducer(areaReducer, [
+    {
+      id: initialId,
+      content: <WritingArea id={initialId} />,
+      text: null,
+      files: [],
+    },
+  ]);
+
+  const areaContextValue: AreaContextValue = {
+    areaDispatch: areaDispatch,
+    areas: areas,
   };
 
-  const [areas, areaDispatch] = useReducer(areaReducer, [{
-    id: initialId,
-    content: <WritingArea id={initialId} />,
-    text: null,
-    files:[]
-  },]);
+  const tagsContextValue: TagsContextValue = {
+    postTags: postTags,
+    setPostTags: setPostTags,
+  };
 
-  const areaContextValue:AreaContextValue = {
-    areaDispatch:areaDispatch,
-    areas:areas,
-  }
-
-  const tagsContextValue:TagsContextValue = {
-    postTags:postTags,
-    setPostTags:setPostTags,
-  }
-
-  const headerData:HeaderData = {
+  const headerData: HeaderData = {
     username: username,
     time: "June 18 2024, at 11:05pm",
     profilePicture: profilePicture,
@@ -102,28 +94,30 @@ export default function createPost({ onClose }:{ onClose:Function }) {
     setPostType: setPostType,
   };
 
-  function verifyData():Boolean {
-    //TODO: return more detailed issue 
-    if (postTags.length>10) {
-      setSubmitable(false)
-      return false
+  function verifyData(): Boolean {
+    //TODO: return more detailed issue
+    if (postTags.length > 10) {
+      setSubmitable(false);
+      return false;
     }
 
-    if (postType==="") {
-      setSubmitable(false)
-      return false
+    if (postType === "") {
+      setSubmitable(false);
+      return false;
     }
-  
-    setSubmitable(true)
-    return true
+
+    setSubmitable(true);
+    return true;
   }
 
-  useEffect(()=>{verifyData()},[postTags,postType])
+  useEffect(() => {
+    verifyData();
+  }, [postTags, postType]);
 
-  function fetchEntries():PostEntries {
-    // future update: more precise type than object[] 
-    let content:Object[] = [];
-    let files:File[] = [];
+  function fetchEntries(): PostEntries {
+    // future update: more precise type than object[]
+    let content: Object[] = [];
+    let files: File[] = [];
     areas.forEach((area) => {
       content.push({ type: "text", content: area.text });
       if (area.files.length > 0) {
@@ -137,9 +131,9 @@ export default function createPost({ onClose }:{ onClose:Function }) {
       type: postType,
       tags: postTags,
       files: files,
-      content: JSON.stringify(content),
-    }
-  };
+      content: content,
+    };
+  }
 
   async function submitPost() {
     const supabase = createClient();
@@ -147,61 +141,56 @@ export default function createPost({ onClose }:{ onClose:Function }) {
 
     // Inserting the data in supa without using the pl/pgsql function
     // feel free to change this later on if necessary
-    const {data: {user}} = await supabase.auth.getUser()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) {
-      const { data , error } = await supabase
-      .from("posts")
-      .insert({
-        title:post.title,
-        author:user.id,
-        type:post.type,
-        flairs:post.tags,
-        images:post.files.map(file=>file.name),
-        json_content:post.content
-      })
-      .select("id")
+      const { data, error } = await supabase.rpc("write_new_post", {
+        title: post.title,
+        type: post.type,
+        content: post.content,
+        tags: post.tags,
+        images: post.files.map((file) => file.name),
+      });
 
       if (error) {
-        throw new Error("Could not post: " + error.message)
+        throw new Error("Could not post: " + error.message);
       }
 
-      if (post.files.length > 0 ) {
-        const postId = data[0].id
+      if (post.files.length > 0) {
+        const postId = data[0].id;
         for (let file of post.files) {
-          const {error} = await supabase.storage
-            .from("posts")
-            .upload(`${postId}/${file.name}`, file)
+          const { error } = await supabase.storage.from("posts").upload(`${postId}/${file.name}`, file);
           if (error) {
-            console.log("Could not store file" + error.message)
+            console.log("Could not store file" + error.message);
           }
         }
       }
-      onClose()
+      onClose();
     }
   }
 
   async function fetchProfileData() {
-    const supabase = createClient()
-    const {data: {user}} = await supabase.auth.getUser()
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) {
-      const userId = user.id
-      const {data:profile, error} = await supabase
-        .from("profiles")
-        .select("username, avatar_url")
-        .eq("id", userId)
-        .single()
+      const userId = user.id;
+      const { data: profile, error } = await supabase.from("profiles").select("username, avatar_url").eq("id", userId).single();
       if (!error) {
-        const {data:{publicUrl}} = await supabase
-        .storage
-        .from("avatars")
-        .getPublicUrl(profile.avatar_url)
-        setProfilePicture(publicUrl)
-        setUsername(profile.username)
+        const {
+          data: { publicUrl },
+        } = await supabase.storage.from("avatars").getPublicUrl(profile.avatar_url);
+        setProfilePicture(publicUrl);
+        setUsername(profile.username);
       }
     }
   }
 
-  useEffect(()=>{fetchProfileData()},[])
+  useEffect(() => {
+    fetchProfileData();
+  }, []);
 
   return (
     <form className="no-scrollbar flex w-full flex-col overflow-x-hidden rounded-3xl border border-white/10 bg-[#111111] p-5 text-white">
@@ -225,7 +214,12 @@ export default function createPost({ onClose }:{ onClose:Function }) {
         <button type="button" onClick={() => onClose()} className="rounded-full bg-[#222222] px-4 py-2">
           Cancel
         </button>
-        <button type="submit" disabled={!submitable} onClick={() => submitPost()} className={"rounded-full px-4 py-2 " + (submitable? "bg-[#2746E6]": "bg-[#2746E6]/50")}>
+        <button
+          type="submit"
+          disabled={!submitable}
+          onClick={() => submitPost()}
+          className={"rounded-full px-4 py-2 " + (submitable ? "bg-[#2746E6]" : "bg-[#2746E6]/50")}
+        >
           Post
         </button>
       </div>
