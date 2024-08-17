@@ -1,5 +1,7 @@
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 
+export type type = "General" | "Discussion" | "Critique Help" | "Tips & Tricks" | "Meme" | "News" | "Poll" | "Question" | "Update";
+
 export interface headerData {
   isSelf: boolean;
   username: string;
@@ -14,8 +16,10 @@ export interface headerData {
   href: string;
   tags: string[];
   time: string;
+  type: type;
   profilePicture: string | StaticImport;
   postID: number;
+  showAllTags?: boolean;
 }
 export interface bodyData {
   title: string;

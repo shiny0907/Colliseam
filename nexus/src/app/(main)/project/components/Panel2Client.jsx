@@ -22,14 +22,14 @@ export default function Panel2Client({ project = [], userID }) {
 
   return (
     <>
-      <div className="no-scrollbar flex space-x-6 py-6">
+      <div className="no-scrollbar flex space-x-5 py-5">
         <Search />
         {isMember && (
           <button
             onClick={onOpen}
-            className="flex items-center rounded-full border-[1px] border-[#ffffff50] px-4 py-2.5 font-bold text-white duration-300 hover:bg-blackLight"
+            className="flex items-center rounded-full border border-white/50 px-4 py-2 font-bold text-sm text-white hover:bg-white hover:text-black"
           >
-            <FiPlus className="mr-2 text-xl" />
+            <FiPlus className="mr-2 font-bold text-sm" />
             New Project Post
           </button>
         )}

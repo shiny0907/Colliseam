@@ -247,7 +247,7 @@ export default function CreateProject() {
   const createQuestionaire = async () => {
     console.log('Create Questionaire Function called.')
     try{
-      const { data: questionaireData, error: createProjectQuestionaireError } = await supabase
+      const { error: createProjectQuestionaireError } = await supabase
         .from('project_questionaire')
         .insert([
           {
@@ -499,6 +499,10 @@ export default function CreateProject() {
               </div>
               {error.budget && <label className="ml-2 text-sm font-medium text-red-500">{error.budget}</label>}
             </div>
+          </div>
+
+          <div className="mt-4">
+            
           </div>
 
           {/* Submit button */}

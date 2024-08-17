@@ -13,6 +13,7 @@ export default function Feed() {
 
   useEffect(() => {
     const fetchPosts = async () => {
+      console.log("Fetching posts");
       const { data } = await supabase.auth.getUser();
       if (!data) {
         console.log("Error fetching user info");
@@ -57,6 +58,7 @@ export default function Feed() {
             href: `/profile/${authorData.username}`,
             tags: postData.flairs,
             time: postData.created_at,
+            type: postData.type,
             profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
             postID: postData.id,
           },
@@ -84,12 +86,12 @@ export default function Feed() {
     };
 
     fetchPosts();
-  });
+  }, []);
 
   return (
     <>
       <div className={`relative w-full bg-black text-white`}>
-        <nav className="sticky top-0 z-50 flex justify-between border-b border-blackLight bg-black font-medium text-white">
+        <nav className="sticky top-0 z-20 flex justify-between border-b border-blackLight bg-black font-medium text-white">
           <button className="text-bold flex w-1/2 items-center justify-center py-5 duration-200 hover:text-white/75">For you</button>
           <button className="flex w-1/2 items-center justify-center py-5 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>

@@ -53,10 +53,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
             <h2 className="text-sm text-white font-medium opacity-75">@{username}</h2>
           </div>
           <div className="ml-auto flex pb-2">
-            <button className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
-              {/* <Portfolio size="1.5em" className="mr-1" /> */}
-              View Portfolio
-            </button>
+            
             {isSelf ? (
               <button className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
                 {/* <Edit size="1.5em" className="mr-1" /> */}

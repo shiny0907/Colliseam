@@ -62,6 +62,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
   const post = {
     headerData: {
       isSelf: user.id === authorData.id,
+      userID: authorData.id,
       username: authorData.username,
       displayName: authorData.full_name,
       userTitle: authorData.aboutme.title,
@@ -74,8 +75,10 @@ export default async function PostPage({ params }: { params: { postID: string } 
       href: `/profile/${authorData.username}`,
       tags: postData.flairs,
       time: postData.created_at,
+      type: postData.type,
       profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
       postID: postData.id,
+      showAllTags: true,
     },
     bodyData: {
       title: postData.title,

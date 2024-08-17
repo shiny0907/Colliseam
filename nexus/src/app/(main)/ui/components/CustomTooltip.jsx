@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import LinesEllipsis from "react-lines-ellipsis";
-import { Message, Follow } from "./profileIcons";
+import { Message } from "./profileIcons";
+import { Spinner } from "@nextui-org/react";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { Tooltip } from "@nextui-org/react";
@@ -12,6 +13,7 @@ export function ProfileTooltip({
   openDelay = 500,
   closeDelay = 200,
   profilePicture,
+  isSelf,
   displayName,
   href,
   username,
@@ -23,14 +25,53 @@ export function ProfileTooltip({
   userPoints,
   userSkills,
 }) {
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [isFollowHovered, setIsFollowHovered] = useState(false);
+  const supabase = createClient();
+
+  async function checkFollowing() {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    const { data, error } = await supabase.from("profiles").select("followed_by").eq("username", username).single();
+    if (error) {
+      console.error(error);
+      return;
+    }
+    if (!data) return;
+    setIsFollowing(data.followed_by.includes(user.id));
+    setLoading(false);
+  }
+
+  const handleOpenChange = (isOpen) => {
+    if (isOpen && loading) {
+      checkFollowing();
+    }
+  };
+
+  const handleFollow = async () => {
+    setLoading(true);
+    const { data, error } = await supabase.rpc("toggle_follow", {
+      target_username: username,
+    });
+    if (error) {
+      console.error(error);
+      return;
+    }
+    setIsFollowing(data);
+    setLoading(false);
+  };
+
   return (
     <>
       <Tooltip
         delay={openDelay}
         closeDelay={closeDelay}
         placement="bottom-start"
+        onOpenChange={handleOpenChange}
         content={
-          <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-4 text-white shadow-2xl">
+          <main className="w-96 -translate-x-3 rounded-xl border-[1px] border-blackLight bg-black p-5 text-white shadow-2xl">
             <nav className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Image src={profilePicture} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
@@ -38,15 +79,34 @@ export function ProfileTooltip({
                   <Link href={href} className="text-base font-bold leading-tight">
                     {displayName}
                   </Link>
-                  <Link href={href} className="text-sm leading-tight font-medium opacity-75">
+                  <Link href={href} className="text-sm font-medium leading-tight opacity-75">
                     @{username}
                   </Link>
                 </div>
               </div>
               <div className="flex gap-1">
-                <button className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
-                  Follow
-                </button>
+                {!isSelf &&
+                  (loading ? (
+                    <div className="flex items-center rounded-full border border-white bg-black p-2">
+                      <Spinner size="sm" color="default" /> {/* doesnt spin for some reason */}
+                    </div>
+                  ) : isFollowing ? (
+                    <button
+                      className={`flex items-center rounded-full border px-4 py-2 text-sm font-bold text-white ${isFollowHovered ? "hover:border-danger hover:bg-danger" : "border-white/50"}`}
+                      onClick={handleFollow}
+                      onMouseEnter={() => setIsFollowHovered(true)}
+                      onMouseLeave={() => setIsFollowHovered(false)}
+                    >
+                      {isFollowHovered ? "Unfollow" : "Followed"}
+                    </button>
+                  ) : (
+                    <button
+                      className="flex items-center rounded-full border border-white bg-black px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
+                      onClick={handleFollow}
+                    >
+                      Follow
+                    </button>
+                  ))}
               </div>
             </nav>
 
@@ -66,7 +126,7 @@ export function ProfileTooltip({
                 ))}
               </ol>
 
-              <div className="mt-3 flex items-center text-sm gap-2">
+              <div className="mt-3 flex items-center gap-2 text-sm">
                 <p>
                   <strong>{userFollowers}</strong> <span className="opacity-75">Followers</span>
                 </p>
@@ -91,24 +151,30 @@ export function ProfileTooltip({
 export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagName }) {
   const supabase = createClient();
   const [tag, setTag] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchTag() {
-      const { data, error } = await supabase.from("tags").select("*").eq("name", tagName).single();
-      if (error) {
-        console.error(error);
-        return;
-      }
-      setTag(data);
+  async function fetchTag() {
+    const { data, error } = await supabase.from("tags").select("*").eq("name", tagName).single();
+    if (error) {
+      console.error(error);
+      return;
     }
-    fetchTag();
-  }, [tagName]);
+    setTag(data);
+    setLoading(false);
+  }
 
-  return tag ? (
+  const handleOpenChange = (isOpen) => {
+    if (isOpen && loading) {
+      fetchTag();
+    }
+  };
+
+  return tag && !loading ? (
     <Tooltip
       delay={openDelay}
       closeDelay={closeDelay}
       placement="bottom-start"
+      onOpenChange={handleOpenChange}
       content={
         <main className="w-96 -translate-x-3 rounded-xl border border-blackLight bg-black p-5 text-white shadow-2xl">
           <Link href={`/tag/${tag.slug}`} className="flex items-center justify-between text-2xl font-bold">
@@ -140,6 +206,7 @@ export function TagTooltip({ children, openDelay = 500, closeDelay = 200, tagNam
       delay={openDelay}
       closeDelay={closeDelay}
       placement="bottom-start"
+      onOpenChange={handleOpenChange}
       content={
         <main className="w-96 -translate-x-3 rounded-xl border border-blackLight bg-black p-5 text-white shadow-2xl">
           <nav className="flex items-center justify-between text-2xl font-bold">
