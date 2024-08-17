@@ -2,6 +2,7 @@
 
 // CSS FILES
 import "@/app/ui/Anims.css";
+import "@/app/ui/Carousel.css";
 
  //NextUI Accordian
  import {Accordion, AccordionItem} from "@nextui-org/accordion";
@@ -22,7 +23,7 @@ import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 
 // Next/React
-import { useEffect, useState, useRef, Suspense } from "react";
+import { useEffect, useState, useRef, Suspense, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -213,18 +214,18 @@ export default function Home() {
                 <h3 className="text-center text-3xl font-semibold text-white/75"> Share, Learn & Grow </h3>
               </div>
               <div className="flex h-fit w-full flex-row gap-3">
-                <div className="mt-14 flex h-80 w-full flex-row justify-center gap-4 px-12">
-                <div className="mt-14 flex h-80 w-1/2 flex-col justify-center gap-4 px-12">
+                <div className="mt-14 flex h-fit w-full overflow-hidden flex-row justify-center gap-4 px-12">
+                <div className="mt-14 flex h-fit w-1/2 flex-col justify-center gap-4 px-12">
                   <h3 className="font-fira pb-8 text-3xl font-semibold text-white"> Join the Conversation </h3>
                   {/* <h3 className="font-futura text-2xl text-white/75"> */}
-                  <h3 className="font-futura text-2xl text-white/75">
+                  <h3 className="font-futura text-lg text-white/75">
                     Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
                     you're seeking advice or sharing knowledge, Nexus makes it easy.
                   </h3>
 
                   <button className="mt-8 w-fit rounded-full bg-primary px-4 py-2 text-lg font-bold text-white"> Start Posting </button>
                 </div>
-                <div className="mt-14 flex h-80 w-1/2 flex-col items-end">
+                <div className="mt-14 flex h-fit w-1/2 flex-col items-end">
                   <Image src={CommunitySectionPic} width={"75%"} height={384} />
                 </div>
               </div>
@@ -319,13 +320,13 @@ export default function Home() {
               
 
       <Accordion variant="splitted">
-      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Organize Your Workflow" className='bg-neutral-950 text-white border border-white/10 my-1 dark' >
+      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Organize Your Workflow" className='bg-neutral-950 text-white border border-white/10 my-1 dark rounded-xl' >
         {defaultContent}
       </AccordionItem>
-      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Real-Time Communication" className='bg-neutral-950 text-white border border-white/10 my-1 dark' >
+      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Real-Time Communication" className='bg-neutral-950 text-white border border-white/10 my-1 dark rounded-xl' >
         {defaultContent}
       </AccordionItem>
-      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Stay in Sync" className='bg-neutral-950 text-white border border-white/10 my-1 dark' >
+      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Stay in Sync" className='bg-neutral-950 text-white border border-white/10 my-1 dark rounded-xl' >
         {defaultContent}
       </AccordionItem>
     </Accordion>
@@ -443,32 +444,32 @@ export default function Home() {
     <div className='min-h-96 w-2/6'>
 
       <Accordion variant="splitted" className=' place-content-between h-full'>
-      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Collaboration" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end' >
+      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Collaboration" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end rounded-xl' >
       {defaultContent}
       </AccordionItem>
-      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Innovation" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5' >
+      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Innovation" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 rounded-xl' >
       {defaultContent}
       </AccordionItem>
-      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Community" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end' >
+      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Community" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end rounded-xl' >
       {defaultContent}
       </AccordionItem>
       </Accordion>
     
     </div>
     <div className='min-h-96 w-2/6 p-16 flex flex-col place-content-center'>
-      <Image src={PlusIcon} width={"18rem"} height={"18rem"} className=" place-self-center" />
+      <Image src={AboutUsPic} width={"18rem"} height={"18rem"} className=" place-self-center" />
     </div>
     
     <div className='min-h-96 w-2/6'>
 
       <Accordion variant="splitted" className=' place-content-between h-full'>
-      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Collaboration" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-start' >
+      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Learning" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-start rounded-xl' >
       {defaultContent}
       </AccordionItem>
-      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Innovation" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end' >
+      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Integrity" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end rounded-xl' >
       {defaultContent}
       </AccordionItem>
-      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Community" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-start' >                
+      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Excellence" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-start rounded-xl' >                
       {defaultContent}
       </AccordionItem>
       </Accordion>
