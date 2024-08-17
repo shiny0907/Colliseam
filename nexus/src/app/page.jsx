@@ -3,11 +3,23 @@
 // CSS FILES
 import "@/app/ui/Anims.css";
 
+ //NextUI Accordian
+ import {Accordion, AccordionItem} from "@nextui-org/accordion";
+
+//EmblaCarousel
+import useEmblaCarousel from 'embla-carousel-react';
+
 //Images
 import Clock from "../../public/images/Clock.png";
 import Goal from "../../public/images/Goal.png";
 import ProjectManagement from "../../public/images/Project-Management.png";
 import CommunitySectionPic from "../../public/images/Community-Section-Pic.jpg";
+import ArrowLeft from "../../public/images/arrow-left-sm.png";
+import PlusIcon from "../../public/images/plus-01.png";
+import CollaboratePic from "../../public/images/3D Mockup Laptop On Podium With Simple Background Style 1.png";
+import TestimonialPic1 from "../../public/images/TestimonialPic.png";
+import AboutUsPic from "../../public/images/AboutUsPic.png";
+
 
 // Next/React
 import { useEffect, useState, useRef, Suspense } from "react";
@@ -75,6 +87,10 @@ export default function Home() {
 
   const { scrollYProgress } = useScroll({ target: videoContainerRef, offset: ["start 80%", "end end"] });
   const width = useTransform(scrollYProgress, [0, 1], ["40%", "90%"]);
+
+  //Accordian
+  const defaultContent =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
   return (
     <SmoothScroll>
@@ -261,6 +277,196 @@ export default function Home() {
 </div>
 
 </section>
+
+
+{/* Collaborate Section */}
+<section>
+
+            <div className='min-h-screen bg-black flex flex-col place-content-center items-center'>
+
+            <div className='h-auto'>
+
+              <h3 className=' text-lg text-center text-blue-700 font-medium'> Collaborate </h3>
+              <h2 className=' text-4xl text-center text-white font-bold'> Collaborate with Ease </h2>
+              <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Work Together, Smarter </h3>
+
+            </div>
+            <div className='h-1/2 flex flex-row w-full gap-3 px-14'> 
+              
+              <div className='w-1/2 h-80 flex flex-col mt-14 px-12 justify-center'> 
+              
+              <Image src={CollaboratePic} width={"auto"} height={"75%"} />
+
+              </div>
+              <div className='w-1/2 h-96 flex flex-col mt-14 items-end'>
+
+              <p className='text-white font-medium text-lg text-left text-pretty mb-5 dark'>
+                Once you find the perfect project, it's time to get to work-and Nexus makes collaboration <span className=' text-blue-700 font-medium text-lg text-left text-pretty'> effortless </span>
+              </p>
+              
+
+      <Accordion variant="splitted">
+      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Organize Your Workflow" className='bg-neutral-950 text-white border border-white/10 my-1 dark' >
+        {defaultContent}
+      </AccordionItem>
+      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Real-Time Communication" className='bg-neutral-950 text-white border border-white/10 my-1 dark' >
+        {defaultContent}
+      </AccordionItem>
+      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Stay in Sync" className='bg-neutral-950 text-white border border-white/10 my-1 dark' >
+        {defaultContent}
+      </AccordionItem>
+    </Accordion>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          </section>
+      
+
+  {/* Testimonial Section */}
+  <section>
+
+            <div className='min-h-fit py-40 bg-neutral-950 flex flex-col place-content-center items-center'>
+
+            <div className='h-auto'>
+
+              <h3 className=' text-lg text-center text-blue-700 font-medium'> Testimonial </h3>
+              <h2 className=' text-4xl text-center text-white font-bold'> What Our Users Say </h2>
+              <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Join Thousands Who Trust Nexus </h3>
+
+            </div>
+            
+            <div className='flex flex-row items-center justify-items-center px-7'>
+
+            <button className="embla__prev col-span-2 rounded-full p-2 bg-white w-fit" onClick={scrollPrev}>
+            <Image src={ArrowLeft} width={"1.75rem"} height={"1.75rem"} className="rotate-180" />
+      </button>
+
+            <div className="embla w-full items-center justify-items-center" ref={emblaRef}>    
+
+<div className="embla__container">
+  <div className="embla__slide flex flex-col items-center gap-5">
+
+  <p className='text-white/75 text-center text-pretty font-medium text-base w-3/4  mt-10'>
+    I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.
+  </p>
+  <div className='flex flex-row gap-3'>
+    <div><Image src={TestimonialPic1} width={"3rem"} height={"3rem"}  /></div>
+    <div className='flex flex-col gap-0'> 
+
+      <h2 className='text-white font-medium text-sm'>Abraham A.</h2>
+      <p className='text-white font-normal text-sm'>Full-Stack Developer</p>
+
+    </div>
+  </div>
+
+  </div>
+  <div className="embla__slide flex flex-col items-center gap-5">
+
+  <p className='text-white/75 text-center text-pretty font-medium text-base w-3/4 mt-10'>
+    I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.
+  </p>
+  <div className='flex flex-row gap-3'>
+    <div><Image src={TestimonialPic1} width={"3rem"} height={"3rem"}  /></div>
+    <div className='flex flex-col gap-0'> 
+
+      <h2 className='text-white font-medium text-sm'>Abraham A.</h2>
+      <p className='text-white font-normal text-sm'>Full-Stack Developer</p>
+
+    </div>
+  </div>
+
+  </div>
+  <div className="embla__slide flex flex-col items-center gap-5">
+
+  <p className='text-white/75 text-center text-pretty font-medium text-base w-3/4 mt-10'>
+    I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.
+  </p>
+  <div className='flex flex-row gap-3'>
+    <div><Image src={TestimonialPic1} width={"3rem"} height={"3rem"}  /></div>
+    <div className='flex flex-col gap-0'> 
+
+      <h2 className='text-white font-medium text-sm'>Abraham A.</h2>
+      <p className='text-white font-normal text-sm'>Full-Stack Developer</p>
+
+    </div>
+  </div>
+
+  </div>
+  
+</div>
+
+    </div>
+
+
+    <button className="embla__next col-span-2 rounded-full p-2 bg-white w-fit" onClick={scrollNext}>
+    <Image src={ArrowLeft} width={"1.75rem"} height={"1.75rem"}  />
+      </button>
+
+            </div>
+
+      </div>
+
+          </section>
+
+    
+    {/* About Us Section */}
+    <section>
+
+<div className='min-h-fit py-20 bg-black flex flex-col place-content-center items-center'>
+
+  <div className='h-auto'>
+
+    <h3 className=' text-lg text-center text-blue-700 font-medium'> About Us </h3>
+    <h2 className=' text-4xl text-center text-white font-bold'> Discover the Vision Behind Nexus </h2>
+    <h3 className=' text-2xl text-center text-slate-400 font-semibold'> Our Values </h3>
+
+  </div>
+  <div className='flex flex-row w-full px-10 pt-10 mt-10'>
+
+    <div className='min-h-96 w-2/6'>
+
+      <Accordion variant="splitted" className=' place-content-between h-full'>
+      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Collaboration" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end' >
+      {defaultContent}
+      </AccordionItem>
+      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Innovation" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5' >
+      {defaultContent}
+      </AccordionItem>
+      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Community" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end' >
+      {defaultContent}
+      </AccordionItem>
+      </Accordion>
+    
+    </div>
+    <div className='min-h-96 w-2/6 p-16 flex flex-col place-content-center'>
+      <Image src={PlusIcon} width={"18rem"} height={"18rem"} className=" place-self-center" />
+    </div>
+    
+    <div className='min-h-96 w-2/6'>
+
+      <Accordion variant="splitted" className=' place-content-between h-full'>
+      <AccordionItem key="1" aria-label="Accordion 1" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Collaboration" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-start' >
+      {defaultContent}
+      </AccordionItem>
+      <AccordionItem key="2" aria-label="Accordion 2" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Innovation" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-end' >
+      {defaultContent}
+      </AccordionItem>
+      <AccordionItem key="3" aria-label="Accordion 3" indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />} title="Community" className='bg-neutral-950 text-white border border-white/10 my-1 dark w-3/5 place-self-start' >                
+      {defaultContent}
+      </AccordionItem>
+      </Accordion>
+
+</div>
+
+  </div>
+</div>
+
+</section>
+
 
       </main>
     </SmoothScroll>
