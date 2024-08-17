@@ -46,7 +46,7 @@ export default async function ProfileDetails({ params }) {
     const { data, error, status } = await supabase
       .from("profiles")
       .select(
-        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, comm_in, skills, availability, followed_by, users_following, points, created_at`,
+        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, skills, availability, followed_by, users_following, points, created_at`,
       )
       .eq("username", params.userprofile)
       .single();
