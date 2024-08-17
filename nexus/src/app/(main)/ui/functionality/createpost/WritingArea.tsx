@@ -9,11 +9,11 @@ import Paragraph from "@tiptap/extension-paragraph";
 import Text from "@tiptap/extension-text";
 import Bold from "@tiptap/extension-bold";
 import Code from "@tiptap/extension-code";
-// import Link from "@tiptap/extension-link";
+import Link from "@tiptap/extension-link";
 import Italic from "@tiptap/extension-italic";
 import Strike from "@tiptap/extension-strike";
-// import Underline from "@tiptap/extension-underline";
-// import Placeholder from "@tiptap/extension-placeholder";
+import Underline from "@tiptap/extension-underline";
+import Placeholder from "@tiptap/extension-placeholder";
 import ToolBar from "./ToolBar";
 import type { AreaContextValue } from "./types";
 
