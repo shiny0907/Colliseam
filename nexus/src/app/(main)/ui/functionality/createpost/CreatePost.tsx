@@ -172,7 +172,7 @@ export default function createPost({ onClose }:{ onClose:Function }) {
             .from("posts")
             .upload(`${postId}/${file.name}`, file)
           if (error) {
-            throw new Error("Could not store files" + error.message)
+            console.log("Could not store file" + error.message)
           }
         }
       }

@@ -23,11 +23,11 @@ const EXTENSIONS = [
   Text,
   Bold,
   Code,
-  // Link,
+  Link,
   Italic,
   Strike,
-  // Placeholder,
-  // Underline,
+  Placeholder,
+  Underline,
 ];
 
 export default function WritingArea({ id }: { id: string }) {
