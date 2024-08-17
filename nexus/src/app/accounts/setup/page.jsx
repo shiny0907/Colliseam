@@ -135,6 +135,20 @@ export default function SetupProfile() {
     })
   }
 
+  const checkUser = async () => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
+    if (error) {
+      console.log("Error fetching user data: ", error.message)
+    }
+    if (data.length > 0) {
+      console.log("User already exists: ", data)
+      setError("Username already exists")
+    }
+  }
+
   const createProfile = async () => {
     let fileExtension = avatar.name.split('.').pop()
     let filePath = `${user.id}-${Math.random()}.${fileExtension}`
@@ -166,6 +180,7 @@ export default function SetupProfile() {
         console.log("Error creating profile: ", error.message)
       }
       console.log("Profile created: ", data)
+      router.push(`/profile/${user.username}`)
     } catch (error) {
       console.log("Error creating profile: ", error.message)
     }

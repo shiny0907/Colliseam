@@ -27,7 +27,7 @@ async function checkUserLoggedIn() {
 export async function middleware(request) {
   const supabase = createClient();
   const userLoggedIn = await checkUserLoggedIn();
-
+  
   const isProtectedRoute = protectedRoutes.some(route => 
     request.nextUrl.pathname.startsWith(route)
   );
@@ -52,6 +52,10 @@ export async function middleware(request) {
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/signup") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
+
+  // if(userLoggedIn && username !== null && request.nextUrl.pathname === "/accounts/setup"){
+  //   return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
+  // }
 
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/logout") {
     return NextResponse.redirect(new URL("/home", request.url));
