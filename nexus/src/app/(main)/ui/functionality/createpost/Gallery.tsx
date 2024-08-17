@@ -1,5 +1,4 @@
 "use client";
-import { useEffect } from "react";
 import { BsX } from "react-icons/bs";
 
 export default function gallery({ files , setFiles}: { files: File[], setFiles:Function}) {

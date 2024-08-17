@@ -18,7 +18,8 @@ import ProjectFilled from "../../../../../../public/icons/home-ProjectFilled.svg
 import Messages from "../../../../../../public/icons/home-messages.svg";
 import Bell from "../../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
-import CreatePost from "../../functionality/createpost";
+import CreatePost from "../../functionality/createpost/CreatePost"; 
+// import CreatePost from "../../functionality/createpost";
 
 import { Tooltip } from "@nextui-org/tooltip";
 
@@ -152,7 +153,7 @@ export default function LeftPnlSect1() {
           backdrop: "bg-black/60",
         }}
       >
-        <ModalContent>{(onClose) => <CreatePost2 onClose={onClose} />}</ModalContent>
+        <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
       </Modal>
     </div>
     
