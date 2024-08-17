@@ -129,6 +129,7 @@ export default function SetupProfile() {
       console.log("Error fetching user data: ", userError.message)
     }
     setUser({
+      ...user,
       id: user.id,
       uemail: user.email
     })
@@ -171,7 +172,7 @@ export default function SetupProfile() {
   }
 
   useEffect(() => {
-    // getBasicData()
+    getBasicData()
     return () => {
       setAvatar(null);
     };
