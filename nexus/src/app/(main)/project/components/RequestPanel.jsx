@@ -7,8 +7,7 @@ import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
 
-
-export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited, onClose }) {
+export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
     const router = useRouter();
     const [creatorInfo, setCreatorInfo] = useState({
         username: '',
@@ -141,7 +140,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
             .insert([
                 {   
                     created_at: new Date(),
-                    name: `${creatorInfo.username} Requested to join your Project ${prjName}`,
+                    name: `${creatorInfo.username} requested to join ${prjName}`,
                     link: `/project/${prjName}/requests`,
                     image: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${creatorInfo.avatar_url}`,
                     // ad
@@ -178,14 +177,58 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
             }
             const {data: questionData, error: questionError} = await supabase
             .from("project_questionaire")
-            .update({
-                answers: answers,
-                requestor_id: user.id
-            }).eq('project_name', prjName)
+            .select('*')
+            .eq('project_name', prjName)
             if (questionError) {
                 throw questionError
             }
-            createNotification() 
+
+            questionData.map( (data) => {
+                if(data.requestor_id === "") {
+                    const {error: updateError} = supabase
+                    .from("project_questionaire")
+                    .update({
+                        answers: answers,
+                        requestor_id: user.id
+                    }).eq('id', data.id)
+                    if (updateError) {
+                        throw updateError
+                    }
+                    createNotification() 
+                } else if (data.requestor_id !== "") {
+                    const {error: insertError} = supabase
+                    .from("project_questionaire")
+                    .insert([{
+                        created_at: new Date(),
+                        requestor_id: user.id,
+                        questions: questions,
+                        answers: answers,
+                        msg_from_owner: messageFrmOwner,
+                        project_name: prjName,
+                        project_id: projectID,
+                        updated_at: new Date(),
+                        status: 'pending',
+                    }])
+                    if (insertError) {
+                        throw insertError
+                    }
+                    createNotification() 
+                } else if (data.requestor_id === user.id) {
+                    console.log('Request already submitted')
+                    alert('You have already submitted a request to join this project!')
+                    return
+                }
+            })
+            
+            // const {data: questionData, error: questionError} = await supabase
+            // .from("project_questionaire")
+            // .update({
+            //     answers: answers,
+            //     requestor_id: user.id
+            // }).eq('project_name', prjName)
+            if (questionError) {
+                throw questionError
+            }
         } catch (error) {
             console.log(error)
         }
@@ -239,51 +282,64 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                     </div>
                     <div className='flex flex-col h-full'>
                         <div className='p-4'>
-                            <h1 className='text-gray2 font-bold text-base pb-4'>
-                                Question {questionNumber} of 3
-                            </h1>
-                            <div className="w-full border-t border-t-blackLight pb-4" />
-                            <p className="text-white mb-4">{questions[questionNumber - 1]}</p>
-                            <textarea
-                                value={answers[questionNumber - 1]}
-                                onChange={ (e) => {
-                                    handleAnswerChange(e);
-                                    // validateCurrentQuestion();
-                                    setError({question: ['', '', '']})
-                                }}
-                                className='no-scrollbar w-full p-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
-                                rows={5}
-                                maxLength={200}
-                                // onChange={ () => setError(questionNumber)}
-                            />
-                            <div className='flex w-full'>
-                                <p className="text-red-500 text-sm">{error.question[questionNumber - 1]}</p>
+                            {submited ? (
+                                <div className='flex flex-col w-full h-full'>
+                                    <h1 className='text-white font-bold text-lg'>Request Submitted</h1>
+                                    <p className='text-gray2 text-sm'>Your request has been submitted to the project owner. You will be notified when they respond.</p>
+                                </div>
+                            ) : (
+                                <>
+                                    <h1 className='text-gray2 font-bold text-base pb-4'>Question {questionNumber} of 3</h1>
+                                    <div className="w-full border-t border-t-blackLight pb-4" />
+                                    <p className="text-white mb-4">{questions[questionNumber - 1]}</p>
+                                    <textarea
+                                        value={answers[questionNumber - 1]}
+                                        onChange={ (e) => {
+                                            handleAnswerChange(e);
+                                            // validateCurrentQuestion();
+                                            setError({question: ['', '', '']})
+                                        }}
+                                        className='no-scrollbar w-full p-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
+                                        rows={5}
+                                        maxLength={200}
+                                        // onChange={ () => setError(questionNumber)}
+                                    />
+                                    <div className='flex w-full'>
+                                        <p className="text-red-500 text-sm">{error.question[questionNumber - 1]}</p>
 
-                                <CharacterCounter value={answers[questionNumber - 1]} maxLength={200} textColor={'white'} size={'sm'} className={`ml-auto`} />
+                                        <CharacterCounter value={answers[questionNumber - 1]} maxLength={200} textColor={'white'} size={'sm'} className={`ml-auto`} />
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                        {submited ? (
+                            <div>
+                                .
                             </div>
-
-                        </div>
-                        
-                        <div className='flex mt-auto p-4 w-full'>
-                            {questionNumber > 1 && (
-                                <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                                    Back
-                                </button>
-                            )}
-                            {
-                                questionNumber < 3 && (
-                                    <button onClick={incrementQuestions} className='ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                                        Next
-                                    </button>
-                                )
-                            }
-                            {questionNumber === 3 && (
-                                <button onClick={submitAnswers} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
-                                    transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
-                                    Submit
-                                </button>
-                            )}
-                        </div>
+                        ):(
+                            <>
+                                <div className='flex mt-auto p-4 w-full'>
+                                    {questionNumber > 1 && (
+                                        <button onClick={decrementQuestions} className='bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                            Back
+                                        </button>
+                                    )}
+                                    {
+                                        questionNumber < 3 && (
+                                            <button onClick={incrementQuestions} className='ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                                                Next
+                                            </button>
+                                        )
+                                    }
+                                    {questionNumber === 3 && (
+                                        <button onClick={submitAnswers} className={`${questionNumber < 3 ? 'bg-primary' : 'bg-blackLighter'} 
+                                            transition-all ease-in-out duration-100 ml-auto h-max w-max px-3 py-2 rounded-full font-semibold text-white`}>
+                                            Submit
+                                        </button>
+                                    )}
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>

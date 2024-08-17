@@ -54,7 +54,7 @@ export default function ProjectExplore() {
     <div className="flex flex-grow justify-center overflow-x-hidden text-white">
       <section className="flex w-[750px] flex-shrink-0 flex-col border-x border-blackLight">
         <div className="border-b border-blackLight p-5">
-          <SearchBar onSearch={handleSearch} onTagSelectionChange={handleTagSelectionChange} />
+          <SearchBar initialSelection={selectedTags} onSearch={handleSearch} onTagSelectionChange={handleTagSelectionChange} />
         </div>
         {searchQuery ? (
           <div className="border-b border-blackLight">
@@ -73,12 +73,10 @@ export default function ProjectExplore() {
                   <div className="flex flex-col">tags</div>
                 </Tab>
                 <Tab key="projects" title="Projects">
-                  {" "}
                   <div className="flex flex-col">projects</div>
                 </Tab>
 
                 <Tab key="users" title="Users">
-                  {" "}
                   <div className="flex flex-col">users</div>
                 </Tab>
               </Tabs>
@@ -100,13 +98,13 @@ export default function ProjectExplore() {
             </div>
           </div>
         )}
-        <div className="py-5">
+        <div className="pt-5">
           <h1 className="pb-5 pl-5 text-2xl font-bold">{searchQuery ? `Posts with "${searchQuery}"` : "You Might Like"}</h1>
           <PersonalizedFeed searchQuery={searchQuery} includesAllTags={selectedTags} />
         </div>
       </section>
       <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
-        projects projects projectsprojects projects projects{" "}
+        projects projects projectsprojects projects projects projects projects projectsprojects
       </section>
     </div>
   );

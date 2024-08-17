@@ -7,15 +7,15 @@ import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 
 import { HiDotsHorizontal } from "react-icons/hi";
-import { Share, Edit, Unhappy, Copy, Delete, Report, Settings } from "@/app/(main)/ui/components/postIcons";
+import { Share, Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 
 export default function Panel1Client({ isMember, prjName, owner, tags = { tags } }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOwner, setIsOwner] = useState(false);
   const [projectOwner, setProjectOwner] = useState("");
-  const [questionaireExists, setQuestionaireExists] = useState(true);
-  const [submitted, setSubmitted] = useState(false);
+  const [questionaireExists, setQuestionaireExists] = useState(true); // Boolean for if questionaire exists
+  const [submitted, setSubmitted] = useState(false); // Boolean for if user has submitted a request to join
 
   const [isOpen2, setOpen2] = useState();
 
@@ -39,13 +39,14 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
     const supabase = createClient();
     console.log('Project name: ', prjName);
     try {
+      const { data: {user}, error: userError } = await supabase.auth.getUser();
       const { data, error } = await supabase.from("project_questionaire").select("*").eq("project_name", prjName);
       console.log('Data:', data);
       if (error) throw error;
       if (data[0].questions[0] !== "") {
         setQuestionaireExists(true);
       }
-      if (data[0].requestor_id !== null) {
+      if (data[0].requestor_id === user?.id) {
         setSubmitted(true);
       }
     } catch (error) {
@@ -60,40 +61,40 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
 
   return (
     <>
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center gap-2">
         {(!isMember && !submitted && questionaireExists) && (
           <>
               <button
                 onClick={onOpen}
-                className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+                className="w-full rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
               >
-                <h1 className="font-semibold text-white">Request to Join</h1>
+                <h1 className="font-bold text-sm">Request to Join</h1>
               </button>
           </>
         )}
         {(!submitted && !questionaireExists && !isMember && !isOwner) && (
               <button
                 onClick={changeVisibility}
-                className="w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+                className="w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
               >
-                <h1 className="font-semibold text-white">Requests Unavailable</h1>
+                <h1 className="font-bold text-sm">Requests Unavailable</h1>
               </button>
         )}
         {(submitted && !isMember) && (
           <button
             // onClick={changeVisibility}
-            className="disabled w-5/6 rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:cursor-default"
+            className="disabled w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-blackhover:bg-white hover:text-black hover:cursor-default"
             title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
-            <h1 className="font-semibold text-white/50">Application Submitted</h1>
+            <h1 className="font-bold text-sm">Application Submitted</h1>
           </button>
         )}
         {isMember && (
           <Link
             href={`/messages/projects/${prjName}`}
-            className="flex w-5/6 items-center justify-center rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
+            className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
           >
-            <h1 className="font-semibold text-white">Go to Chat</h1>
+            <h1 className="font-bold text-sm">Go to Chat</h1>
           </Link>
         )}
         <Dropdown
@@ -105,13 +106,13 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
           offset={0}
         >
           <DropdownTrigger>
-            <button className="flex items-center justify-center rounded-full border border-white/50 p-2 font-semibold text-white transition-colors duration-300 ease-in-out hover:bg-gray2">
-              <HiDotsHorizontal className="text-2xl text-white" />
+            <button className="flex items-center justify-center rounded-full border border-white/50 p-2 font-semibold text-white hover:bg-white hover:text-black">
+              <HiDotsHorizontal className="text-2xl hover:text-black " />
             </button>
           </DropdownTrigger>
           <DropdownMenu
             itemClasses={{
-              base: "rounded-xl hover:bg-blackLight text-white",
+              base: "rounded-lg hover:bg-blackLight text-white",
               title: "text-sm font-semibold flex gap-1.5 items-center",
             }}
             classNames={{

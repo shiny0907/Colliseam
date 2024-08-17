@@ -247,7 +247,7 @@ export default function CreateProject() {
   const createQuestionaire = async () => {
     console.log('Create Questionaire Function called.')
     try{
-      const { data: questionaireData, error: createProjectQuestionaireError } = await supabase
+      const { error: createProjectQuestionaireError } = await supabase
         .from('project_questionaire')
         .insert([
           {

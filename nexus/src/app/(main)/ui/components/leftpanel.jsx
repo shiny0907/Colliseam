@@ -12,10 +12,8 @@ import Link from "next/link";
 import { useEffect, useContext } from "react";
 
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
-// import component 👇
 import Drawer from "react-modern-drawer";
 
-//import styles 👇
 import "react-modern-drawer/dist/index.css";
 
 export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
@@ -42,7 +40,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
         </div>
       </div>
       {/* </div> */}
-      <Drawer open={isToggled} onClose={toggleState} direction="left" className="ml-[5.3rem] bg-black" size={300} zIndex={20}>
+      <Drawer open={isToggled} onClose={toggleState} direction="left" className="ml-[5.3rem] bg-black" size={350} zIndex={30} customIdSuffix="drawer">
         {/* <div className="bg-black text-white h-full">
             Hello World
           </div> */}
