@@ -160,9 +160,10 @@ export default function createPost({ onClose }: { onClose: Function }) {
       if (post.files.length > 0) {
         const postId = data[0].id;
         for (let file of post.files) {
+          console.log(file.name);
           const { error } = await supabase.storage.from("posts").upload(`${postId}/${file.name}`, file);
           if (error) {
-            console.log("Could not store file" + error.message);
+            console.error("Could not store file" + error.message);
           }
         }
       }
@@ -215,7 +216,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
           Cancel
         </button>
         <button
-          type="submit"
+          type="button"
           disabled={!submitable}
           onClick={() => submitPost()}
           className={"rounded-full px-4 py-2 " + (submitable ? "bg-[#2746E6]" : "bg-[#2746E6]/50")}
