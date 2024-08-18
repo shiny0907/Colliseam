@@ -73,7 +73,7 @@ export default async function Panel1({ prjName }) {
   }
 
   return (
-    <div className="top-0 flex h-screen w-[25rem] flex-shrink-0 flex-col border text-white border-blackLight">
+    <div className="top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l text-white border-blackLight">
       <div className="flex items-center px-5 pt-5">
         <Image
           width={`80`}
@@ -83,17 +83,17 @@ export default async function Panel1({ prjName }) {
         />
         <h1 className="ml-2 text-2xl font-bold text-white">{project.name}</h1>
       </div>
-      <div className="flex max-w-[25rem] flex-col gap-5 p-5">
+      <div className="flex max-w-96 flex-col gap-5 p-5">
         <div className="flex flex-col">
           <h2 className="font-semibold mb-2">About</h2>
           <p className="text-sm font-medium leading-tight text-white/75">{project.description}</p>
         </div>
 
-        <div className="flex flex-col space-y-2">
+        <div className="flex flex-col">
           <h1 className="font-semibold mb-2">Tags</h1>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag, index) => (
-              <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-medium`} />
+              <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-semibold`} />
             ))}
           </div>
           <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectID={project.id}/>
