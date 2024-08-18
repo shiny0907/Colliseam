@@ -51,7 +51,7 @@ export default function SetupProfile() {
     availability: "",
     dateCreated: new Date(),
   })
-  const [questionNumber, setQuestionNumber] = useState(0)
+  const [questionNumber, setQuestionNumber] = useState(1)
   const [error, setError] = useState(null)
 
   const validateQuestion = () => {
@@ -123,35 +123,14 @@ export default function SetupProfile() {
     console.log(selectedFile);
   }
 
-  const getBasicData = async () => {
-    const { data: { user }, error: userError } = await supabase.auth.getUser()
-    if (userError) {
-      console.log("Error fetching user data: ", userError.message)
-    }
-    setUser({
-      ...user,
-      id: user.id,
-      uemail: user.email
-    })
-  }
-
-  const checkUser = async () => {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-    if (error) {
-      console.log("Error fetching user data: ", error.message)
-    }
-    if (data.length > 0) {
-      console.log("User already exists: ", data)
-      setError("Username already exists")
-    }
-  }
-
   const createProfile = async () => {
+    const { data, error: userError } = await supabase.auth.getUser()
+    if (userError) {
+      console.log("Error getting user: ", userError.message)
+      return
+    }
     let fileExtension = avatar.name.split('.').pop()
-    let filePath = `${user.id}-${Math.random()}.${fileExtension}`
+    let filePath = `${data.user.id}-${Math.random()}.${fileExtension}`
     try {
       const { error: storageError } = await supabase
         .storage.from('avatars')
@@ -187,7 +166,6 @@ export default function SetupProfile() {
   }
 
   useEffect(() => {
-    getBasicData()
     return () => {
       setAvatar(null);
     };
@@ -196,7 +174,7 @@ export default function SetupProfile() {
   return (
     <div className="h-screen w-screen overflow-hidden">
       <div className="h-full grid grid-cols-3 pt-12">
-        <div className={`h-full col-span-2 p-5 text-white`}>
+        <div className={`h-full w-full flex flex-col items-center justify-center col-span-2 p-5 text-white`}>
           <div className={`${questionNumber === 0 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
             <h1 className='text-3xl font-bold'>Welcome!</h1>
             <h2 className='text-base font-medium'>Let's get you set up.</h2>
@@ -204,9 +182,11 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 1 */}
-          <div className={`${questionNumber === 1 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
-              <h1 className='text-3xl font-bold'>Lets get you a username that everyone will recognize you by!</h1>
+          <div className={`${questionNumber === 1 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl
+           `}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>Set your username!</h1>
             </div>
             <h2 className='text-sm text-gray2 font-medium'>If you can't pick, we have some options.</h2>
             <input 
@@ -223,8 +203,9 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 2 */}
-          <div className={`${questionNumber === 2 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
+          <div className={`${questionNumber === 2 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
               <h1 className='text-3xl font-bold'>Now tell us your Full Name.</h1>
             </div>
             <p className='text-sm text-gray2 font-medium'>Don't worry, your information is not sold to other companies!</p>
@@ -242,12 +223,13 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 3 */}
-          <div className={`${questionNumber === 3 ? `visible` : `hidden`} h-full grid grid-cols-2 grid-rows-3 justify-center`}>
-            <div className='w-1/2 row-start-1 row-end-1 col-start-1 col-end-3'>
-              <h1 className='text-3xl font-bold'>No profile is complete without a profile picture.</h1>
+          <div className={`${questionNumber === 3 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>Now let's get a profile picture</h1>
               <p className='text-sm text-gray2 font-medium'>Choose something that represents <span className='font-bold underline'>you!</span></p>
             </div>
-            <div className=' row-start-2 row-end-2 col-start-1'>
+            <div className=''>
               <label className="group inset-0 flex cursor-pointer items-center justify-center p-2 w-32 h-24">
                 <div className="z-50 flex items-center justify-center rounded-full bg-primary p-1 transition-colors duration-300 ease-in-out hover:bg-gray2">
                   <HiPlusSmall className="text-3xl text-white" />
@@ -256,26 +238,27 @@ export default function SetupProfile() {
                 <p className='text-red-500 text-sm'>{error}</p>
               </label>
             </div>
-            <div className='row-start-2 col-start-2 col-end-3 h-52 w-52 rounded-full'>              
+            <div className='h-20 w-20 rounded-full mb-6'>              
               {avatar && typeof avatar === "object" && (
                 <img
                   src={URL.createObjectURL(avatar)}
                   alt="Uploaded Cover Page"
-                  className="inset-0 z-10 h-52 w-52 rounded-full object-cover"
+                  className="inset-0 z-10 h-20 w-20 rounded-full object-cover"
                   onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
                 />
               )}
             </div>
-            <div className='flex w-full space-x-2 row-start-3 col-start-1 col-end-3 '>
-              <button onClick={gobackQuestion} className='w-max h-1/6 bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
-              <button onClick={advanceQuestion} className='w-max h-1/6 bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
+            <div className='flex w-full space-x-2 justify-center'>
+              <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
+              <button onClick={advanceQuestion} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
             </div>
           </div>
 
           {/* Question 4 */}
-          <div className={`${questionNumber === 4 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
-              <h1 className='text-3xl font-bold'>Alright. Now, share your website or portfolio with the world!</h1>
+          <div className={`${questionNumber === 4 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>Do you have a Website? </h1>
             </div>
             <p className='text-sm text-gray2 font-medium'>It's fine if you don't have one. We'll make one for you :)</p>
             <input 

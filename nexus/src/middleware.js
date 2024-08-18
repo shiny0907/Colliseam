@@ -68,9 +68,9 @@ export async function middleware(request) {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  if(userLoggedIn && username !== null && request.nextUrl.pathname === "/accounts/setup"){
-    return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
-  }
+  // if(userLoggedIn && username !== null && request.nextUrl.pathname === "/accounts/setup"){
+  //   return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
+  // }
 
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/logout") {
     return NextResponse.redirect(new URL("/home", request.url));
