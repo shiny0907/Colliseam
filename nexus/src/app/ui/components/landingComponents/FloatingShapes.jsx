@@ -17,13 +17,26 @@ const darkMaterial = new MeshStandardMaterial({
 
 // FloatingShapes Component
 const FloatingShapes = () => {
-  const { perfVisible } = useControls({
+  const { perfVisible, lightIntensity, environmentPreset } = useControls({
     perfVisible: false,
+    lightIntensity: {
+      value: 0.1,
+      min: -1,
+      max: 1,
+      step: 0.1,
+    },
+    environmentPreset: {
+      value: "sunset", // Default value
+      options: ["sunset", "city", "dawn", "night", "forest", "apartment", "studio", "warehouse", "park", "lobby"],
+    },
   });
+
   return (
     <>
       {perfVisible && <Perf position="top-left" showGraph={false} />}
-      <ambientLight intensity={0.5} />
+      <ambientLight intensity={lightIntensity} />
+      <Environment preset={environmentPreset} />
+
       <CameraRig>
         <SpringMesh position={[23.5, 0, 0]} scale={1.8} rotation={[0, 0, -1.3]} />
         <CylinderMesh position={[-15, 3, 0]} scale={0.6} rotation={[-0.3, -0.2, 0]} />
@@ -34,7 +47,6 @@ const FloatingShapes = () => {
         <Model7 position={[-12, -6, 3]} scale={0.6} rotation={[-2.8, 3, 0.5]} />
         <Model8 position={[18, -5, 0]} scale={0.6} rotation={[-0.4, -0.8, 0.2]} />
       </CameraRig>
-      <Environment preset="city" />
     </>
   );
 };
@@ -54,7 +66,7 @@ function SpringMesh(props) {
 
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.Plane054.geometry} material={materials["Material.008"]} />
+      <mesh geometry={nodes.Plane054.geometry} material={darkMaterial} />
     </group>
   );
 }
@@ -82,44 +94,44 @@ export function MomoMesh(props) {
   const { nodes, materials } = useGLTF("/3D/model4.glb");
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.Sphere026.geometry} material={materials["Material.008"]} />
+      <mesh geometry={nodes.Sphere026.geometry} material={darkMaterial} />
     </group>
   );
 }
 
 function CylinderMesh(props) {
-  const { nodes } = useGLTF("/3D/model2.glb");
+  const { nodes, materials } = useGLTF("/3D/model2.glb");
 
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.Circle001.geometry} material={darkMaterial} />
+      <mesh geometry={nodes.Circle001.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
 
 export function ConnectorMesh(props) {
-  const { nodes } = useGLTF("/3D/model6.glb");
+  const { nodes, materials } = useGLTF("/3D/model6.glb");
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.Retopo_Cylinder014.geometry} material={darkMaterial} />
+      <mesh geometry={nodes.Retopo_Cylinder014.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
 
 export function Model7(props) {
-  const { nodes } = useGLTF("/3D/model7.glb");
+  const { nodes, materials } = useGLTF("/3D/model7.glb");
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.Cube014.geometry} material={darkMaterial} />
+      <mesh geometry={nodes.Cube014.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
 
 export function Model8(props) {
-  const { nodes } = useGLTF("/3D/model8.glb");
+  const { nodes, materials } = useGLTF("/3D/model8.glb");
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.Retopo_Cylinder039.geometry} material={darkMaterial} />
+      <mesh geometry={nodes.Retopo_Cylinder039.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
