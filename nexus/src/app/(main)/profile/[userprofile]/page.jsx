@@ -121,7 +121,7 @@ export default async function ProfileDetails({ params }) {
   return (
     <>
       {profileExists ? (
-        <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-4 px-4 py-4 md:px-8">
+        <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-5 px-5 py-5 md:px-8">
           <BannerCard
             bannerUrl={userInfo.bannerUrl}
             username={userInfo.username}
@@ -131,7 +131,7 @@ export default async function ProfileDetails({ params }) {
             isFollowedBy={userInfo.usersFollowing.includes(user.id)}
             isSelf={userInfo.id === user.id}
           />
-          <section className="flex gap-4">
+          <section className="flex gap-5">
             <BioCard
               name={userInfo.fullname}
               title={userInfo.aboutme.title}

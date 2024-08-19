@@ -231,9 +231,9 @@ export default function Home() {
         <section>
           <div className="flex min-h-screen flex-col place-content-center items-center bg-zinc-950">
             <div className="h-auto">
-              <h3 className="text-center text-lg font-medium text-blue-700"> Projects </h3>
-              <h2 className="text-center text-4xl font-bold text-white"> Seamless Project Discovery </h2>
-              <h3 className="text-center text-2xl font-semibold text-slate-400"> Find Your Next Big Project </h3>
+              <h3 className="text-center text-2xl font-medium text-primary"> Projects </h3>
+              <h2 className="font-fira text-center text-5xl font-bold text-white"> Seamless Project Discovery </h2>
+              <h3 className="text-center text-3xl font-semibold text-white/75"> Find Your Next Big Project </h3>
             </div>
             <div className="flex h-1/2 w-full flex-row place-content-center gap-10 p-14">
               <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-zinc-800 bg-black px-5 py-7">
@@ -280,9 +280,9 @@ export default function Home() {
         <section>
           <div className="flex min-h-screen flex-col place-content-center items-center bg-black">
             <div className="h-auto">
-              <h3 className="text-center text-lg font-medium text-blue-700"> Collaborate </h3>
-              <h2 className="text-center text-4xl font-bold text-white"> Collaborate with Ease </h2>
-              <h3 className="text-center text-2xl font-semibold text-slate-400"> Work Together, Smarter </h3>
+              <h3 className="text-center text-2xl font-medium text-primary"> Collaborate </h3>
+              <h2 className="font-fira text-center text-5xl font-bold text-white"> Collaborate with Ease </h2>
+              <h3 className="text-center text-3xl font-semibold text-white/75"> Work Together, Smarter </h3>
             </div>
             <div className="flex h-1/2 w-full flex-row gap-3 px-14">
               <div className="mt-14 flex h-80 w-1/2 flex-col justify-center px-12">
@@ -332,9 +332,9 @@ export default function Home() {
         <section>
           <div className="flex min-h-fit flex-col place-content-center items-center bg-neutral-950 py-40">
             <div className="h-auto">
-              <h3 className="text-center text-lg font-medium text-blue-700"> Testimonial </h3>
-              <h2 className="text-center text-4xl font-bold text-white"> What Our Users Say </h2>
-              <h3 className="text-center text-2xl font-semibold text-slate-400"> Join Thousands Who Trust Nexus </h3>
+              <h3 className="text-center text-2xl font-medium text-primary"> Testimonial </h3>
+              <h2 className="font-fira text-center text-5xl font-bold text-white"> What Our Users Say </h2>
+              <h3 className="text-center text-3xl font-semibold text-white/75"> Join Thousands Who Trust Nexus </h3>
             </div>
 
             <div className="flex flex-row items-center justify-items-center px-7">
@@ -403,9 +403,9 @@ export default function Home() {
         <section>
           <div className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
             <div className="h-auto">
-              <h3 className="text-center text-lg font-medium text-blue-700"> About Us </h3>
-              <h2 className="text-center text-4xl font-bold text-white"> Discover the Vision Behind Nexus </h2>
-              <h3 className="text-center text-2xl font-semibold text-slate-400"> Our Values </h3>
+              <h3 className="text-center text-2xl font-medium text-primary"> About Us </h3>
+              <h2 className="font-fira text-center text-5xl font-bold text-white"> Discover the Vision Behind Nexus </h2>
+              <h3 className="text-center text-3xl font-semibold text-white/75"> Our Values </h3>
             </div>
             <div className="mt-10 flex w-full flex-row px-10 pt-10">
               <div className="min-h-96 w-2/6">
