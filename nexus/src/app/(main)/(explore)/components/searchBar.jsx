@@ -3,6 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import { Autocomplete, AutocompleteItem, AutocompleteSection } from "@nextui-org/react";
 import { useAsyncList } from "@react-stately/data";
 import { SearchIcon } from "@/app/(main)/ui/components/miscIcons";
+import { IoIosSearch } from "react-icons/io";
 import { BiX } from "react-icons/bi";
 import Image from "next/image";
 
@@ -119,7 +120,8 @@ export default function SearchBar({ initialSelection = [], onSearch, onTagSelect
       startContent={
         <div className="flex items-center justify-center gap-1 py-2">
           <button onClick={() => onSearch(search)}>
-            <SearchIcon size="28" />
+            {/* <SearchIcon size="28" /> */}
+            <IoIosSearch className="ml-2 text-2xl opacity-70" />
           </button>
           {selectedTags.map((tag) => (
             <button
