@@ -231,6 +231,7 @@ export default function SetupProfile() {
         console.log("Error creating profile: ", error.message)
       }
       console.log("Profile created: ", data)
+      alert("Profile created!")
       router.push(`/profile/${user.username}`)
     } catch (error) {
       console.log("Error creating profile: ", error.message)
@@ -254,6 +255,9 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 1 */}
+          <div className='w-1/2 text-white mb-2'>
+            {(user.username && questionNumber !== 0) && <h1 className='text-4xl font-bold'>Welcome, {user.username}!</h1>}
+          </div>
           <div className={`${questionNumber === 1 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
             border border-blackLighter rounded-3xl`}>
             <div className='w-1/2 text-center'>
