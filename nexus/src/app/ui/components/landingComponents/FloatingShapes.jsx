@@ -111,11 +111,7 @@ const FloatingShapes = () => {
     { collapsed: true },
   );
 
-  const shinyMaterialColor = new Color(
-    Math.min(0.012269552797079086 * red, 1),
-    Math.min(0.0071920594200491905 * green, 1),
-    Math.min(0.008593108505010605 * blue, 1),
-  );
+  const shinyMaterialColor = new Color(red, green, blue);
   const shinyMaterial = new MeshStandardMaterial(
     {
       color: shinyMaterialColor,
