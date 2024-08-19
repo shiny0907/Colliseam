@@ -300,7 +300,7 @@ export default function Home() {
                     aria-label="Accordion 1"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Organize Your Workflow"
-                    className="dark my-1 rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -309,7 +309,7 @@ export default function Home() {
                     aria-label="Accordion 2"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Real-Time Communication"
-                    className="dark my-1 rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 rounded-xl border border-white/10 bg-[#151515]text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -318,7 +318,7 @@ export default function Home() {
                     aria-label="Accordion 3"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Stay in Sync"
-                    className="dark my-1 rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -415,7 +415,7 @@ export default function Home() {
                     aria-label="Accordion 1"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Collaboration"
-                    className="dark my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -424,7 +424,7 @@ export default function Home() {
                     aria-label="Accordion 2"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Innovation"
-                    className="dark my-1 w-3/5 rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 w-3/5 rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -433,7 +433,7 @@ export default function Home() {
                     aria-label="Accordion 3"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Community"
-                    className="dark my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-[#151515]text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -450,7 +450,7 @@ export default function Home() {
                     aria-label="Accordion 1"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Learning"
-                    className="dark my-1 w-3/5 place-self-start rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 w-3/5 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -459,7 +459,7 @@ export default function Home() {
                     aria-label="Accordion 2"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Integrity"
-                    className="dark my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -468,7 +468,7 @@ export default function Home() {
                     aria-label="Accordion 3"
                     indicator={<Image src={PlusIcon} width={"1.5rem"} height={"1.5rem"} />}
                     title="Excellence"
-                    className="dark my-1 w-3/5 place-self-start rounded-xl border border-white/10 bg-neutral-950 text-white"
+                    className="dark my-1 w-3/5 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white"
                   >
                     {defaultContent}
                   </AccordionItem>
