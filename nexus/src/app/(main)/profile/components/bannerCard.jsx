@@ -46,7 +46,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
       {!bannerBackground ? (
         <Loading />
       ) : (
-        <div className="flex h-[22.5%] w-full items-center self-end rounded-b-2xl border border-blackLight bg-black px-4 pt-2">
+        <div className="flex h-[22.5%] w-full items-center self-end rounded-b-2xl border border-blackLight bg-black px-5 pt-2">
           <img src={avatarUrl} alt="Avatar" className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black" />
           <div className="ml-4 pb-2">
             <h1 className="text-2xl font-bold text-white">{fullname}</h1>

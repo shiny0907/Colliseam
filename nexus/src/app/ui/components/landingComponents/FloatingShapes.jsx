@@ -1,32 +1,239 @@
-import { Environment, useGLTF, PivotControls } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
-import { Color } from "three";
-
-import { easing } from "maath";
 import { useRef } from "react";
 
+import { useFrame } from "@react-three/fiber";
+import { Environment, useGLTF } from "@react-three/drei";
+import { easing } from "maath";
+
 // Debug
-import { useControls } from "leva";
+import { folder, useControls } from "leva";
 import { Perf } from "r3f-perf";
+import { MeshStandardMaterial, Color } from "three";
 
 // FloatingShapes Component
 const FloatingShapes = () => {
-  const { perfVisible } = useControls({
-    perfVisible: true,
+  const { perfVisible } = useControls(
+    "PerformanceOverlay",
+    {
+      perfVisible: false,
+    },
+    { collapsed: true },
+  );
+
+  const { lightIntensity, environmentPreset, lightColor } = useControls(
+    "light",
+    {
+      lightColor: "#0000ff",
+      lightIntensity: {
+        value: 0.3,
+        min: -1,
+        max: 1,
+        step: 0.1,
+      },
+      environmentPreset: {
+        value: "sunset", // Default value
+        options: ["sunset", "city", "dawn", "night", "forest", "apartment", "studio", "warehouse", "park", "lobby"],
+      },
+    },
+    { collapsed: true },
+  );
+
+  // Black
+  const { blueAccent, blackMetalness, blackRoughness } = useControls(
+    "Black",
+    {
+      blueAccent: {
+        value: 6,
+        min: 0,
+        max: 20,
+        step: 0.5,
+      },
+      blackMetalness: {
+        value: 0.1,
+        min: 0,
+        max: 3,
+        step: 0.1,
+      },
+      blackRoughness: {
+        value: 0.5,
+        min: 0,
+        max: 3,
+        step: 0.1,
+      },
+    },
+    { collapsed: true },
+  );
+
+  const darkMaterialColor = new Color(0.012269552797079086, 0.0071920594200491905, Math.min(0.008593108505010605 * blueAccent, 1));
+  const darkMaterial = new MeshStandardMaterial(
+    {
+      color: darkMaterialColor,
+      metalness: blackMetalness,
+      roughness: blackRoughness,
+    },
+    { collapsed: true },
+  );
+
+  // Shiny
+  const { red, green, blue, metalnessShiny, roughnessShiny } = useControls(
+    "Shiny",
+    {
+      red: {
+        value: 1,
+        min: 0,
+        max: 1,
+        step: 0.05,
+      },
+      green: {
+        value: 1,
+        min: 0,
+        max: 1,
+        step: 0.05,
+      },
+      blue: {
+        value: 1,
+        min: 0,
+        max: 1,
+        step: 0.05,
+      },
+      metalnessShiny: {
+        value: 0.584,
+        min: 0,
+        max: 3,
+        step: 0.1,
+      },
+      roughnessShiny: {
+        value: 0.15,
+        min: 0,
+        max: 3,
+        step: 0.1,
+      },
+    },
+    { collapsed: true },
+  );
+
+  const shinyMaterialColor = new Color(red, green, blue);
+  const shinyMaterial = new MeshStandardMaterial(
+    {
+      color: shinyMaterialColor,
+      metalness: metalnessShiny,
+      roughness: roughnessShiny,
+    },
+    { collapsed: true },
+  );
+
+  const {
+    springPosition,
+    springScale,
+    springRotation,
+    momoPosition,
+    momoScale,
+    momoRotation,
+    cylinderPosition,
+    cylinderScale,
+    cylinderRotation,
+    ringPosition,
+    ringScale,
+    ringRotation,
+    wavePosition,
+    waveScale,
+    waveRotation,
+    plusPosition,
+    plusScale,
+    plusRotation,
+    model7Position,
+    model7Scale,
+    model7Rotation,
+    model8Position,
+    model8Scale,
+    model8Rotation,
+  } = useControls("Layout", {
+    springLayout: folder(
+      {
+        springPosition: [25, 1.387, 0],
+        springRotation: [0, 0, -1.443],
+        springScale: 1.8,
+      },
+      { collapsed: true },
+    ),
+    momoLayout: folder(
+      {
+        momoPosition: [-22.3, -3.7, 0],
+        momoRotation: [0.01, -0.26, 1.7],
+        momoScale: 3.2,
+      },
+      { collapsed: true },
+    ),
+    cylinderLayout: folder(
+      {
+        cylinderPosition: [-16.42, 0.74, 0],
+        cylinderRotation: [-0.3, -0.03, 0],
+        cylinderScale: 0.6,
+      },
+      { collapsed: true },
+    ),
+    ringLayout: folder(
+      {
+        ringPosition: [-25.6, 3.3, 0],
+        ringRotation: [1.33, 1.17, 0],
+        ringScale: 1,
+      },
+      { collapsed: true },
+    ),
+    waveLayout: folder(
+      {
+        wavePosition: [19.5, 4, 0.3],
+        waveRotation: [0.01, -0.26, 1.7],
+        waveScale: 0.8,
+      },
+      { collapsed: true },
+    ),
+    plusLayout: folder(
+      {
+        plusPosition: [13.42, -0.89, 0],
+        plusRotation: [-0.2, -0.59, 100],
+        plusScale: 0.6,
+      },
+      { collapsed: true },
+    ),
+    model7Layout: folder(
+      {
+        model7Position: [-13.15, -5.23, 3],
+        model7Rotation: [-2.8, 3, 0.5],
+        model7Scale: 0.6,
+      },
+      { collapsed: true },
+    ),
+    model8Layout: folder(
+      {
+        model8Position: [17.64, -5, 0],
+        model8Rotation: [-0.455, -0.863, 0.1],
+        model8Scale: 0.6,
+      },
+      { collapsed: true },
+    ),
   });
+
   return (
     <>
       {perfVisible && <Perf position="top-left" showGraph={false} />}
+      <ambientLight color={lightColor} intensity={lightIntensity} />
+      <Environment preset={environmentPreset} />
 
-      <ambientLight intensity={0.5} />
       <CameraRig>
-        <SpringMesh position={[23.5, 0, 0]} scale={1.8} rotation={[0, 0, -1.3]} />
-        <CylinderMesh position={[-15, 3, 0]} scale={0.6} rotation={[-0.3, -0.2, 0]} />
-        <RingMesh position={[-24, 5, 0]} scale={1} rotation={[1, 0.95, 0]} />
-        <MomoMesh position={[-20, -2, 0]} scale={3.2} rotation={[0.01, -0.26, 1.7]} />
-        <WaveMesh position={[19.5, 4, 0.3]} scale={0.8} rotation={[0.01, -0.26, 1.7]} />
+        {/* Black */}
+        <SpringMesh material={darkMaterial} position={springPosition} rotation={springRotation} scale={springScale} />
+        <MomoMesh material={darkMaterial} position={momoPosition} rotation={momoRotation} scale={momoScale} />
+
+        {/* Shiny */}
+        <CylinderMesh material={shinyMaterial} position={cylinderPosition} rotation={cylinderRotation} scale={cylinderScale} />
+        <WaveMesh material={shinyMaterial} position={wavePosition} rotation={waveRotation} scale={waveScale} />
+        <Model8 material={shinyMaterial} position={model8Position} rotation={model8Rotation} scale={model8Scale} />
+
+        {/* White */}
+        <RingMesh position={ringPosition} rotation={ringRotation} scale={ringScale} />
+        <ConnectorMesh position={plusPosition} rotation={plusRotation} scale={plusScale} />
+        <Model7 position={model7Position} rotation={model7Rotation} scale={model7Scale} />
       </CameraRig>
-      <Environment preset="city" />
     </>
   );
 };
@@ -41,59 +248,83 @@ function CameraRig({ children }) {
   return <group ref={group}>{children}</group>;
 }
 
-function SpringMesh(props) {
-  const { nodes, materials } = useGLTF("/3D/model1.glb");
+// Black
+function SpringMesh({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model1.glb");
 
   return (
-    <group {...props} dispose={null}>
-      <mesh castShadow receiveShadow geometry={nodes.Plane054.geometry} material={materials["Material.008"]} />
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Plane054.geometry} material={material} />
     </group>
   );
 }
 
-function CylinderMesh(props) {
-  const { nodes, materials } = useGLTF("/3D/model2.glb");
-
+export function MomoMesh({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model4.glb");
   return (
-    <group {...props} dispose={null}>
-      <mesh castShadow receiveShadow geometry={nodes.Circle001.geometry} material={materials["Material.008"]} />
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Sphere026.geometry} material={material} />
     </group>
   );
 }
 
-export function RingMesh(props) {
+// Shiny
+export function WaveMesh({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model5.glb");
+  return (
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Cube017.geometry} material={material} />
+    </group>
+  );
+}
+
+function CylinderMesh({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model2.glb");
+
+  return (
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Circle001.geometry} material={material} />
+    </group>
+  );
+}
+
+export function Model8({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model8.glb");
+  return (
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Retopo_Cylinder039.geometry} material={material} />
+    </group>
+  );
+}
+
+// White
+export function RingMesh({ position, scale, rotation }) {
   const { nodes, materials } = useGLTF("/3D/model3.glb");
 
   return (
-    <group {...props} dispose={null}>
-      <PivotControls anchor={[0, 0, 0]} depthTest={false} scale={3}>
-        <mesh castShadow receiveShadow geometry={nodes.BezierCircle.geometry} material={materials["Material.008"]} />
-      </PivotControls>
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.BezierCircle.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
 
-export function MomoMesh(props) {
-  const { nodes, materials } = useGLTF("/3D/model4.glb");
+export function ConnectorMesh({ position, scale, rotation }) {
+  const { nodes, materials } = useGLTF("/3D/model6.glb");
   return (
-    <group {...props} dispose={null}>
-      <PivotControls anchor={[0, 0, 0]} depthTest={false} scale={3}>
-        <mesh castShadow receiveShadow geometry={nodes.Sphere026.geometry} material={materials["Material.008"]} />
-      </PivotControls>
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Retopo_Cylinder014.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
 
-export function WaveMesh(props) {
-  const { nodes, materials } = useGLTF("/3D/model5.glb");
+export function Model7({ position, scale, rotation }) {
+  const { nodes, materials } = useGLTF("/3D/model7.glb");
   return (
-    <group {...props} dispose={null}>
-      <mesh castShadow receiveShadow geometry={nodes.Cube017.geometry} material={materials["Material.008"]} />
+    <group position={position} rotation={rotation} scale={scale} dispose={null}>
+      <mesh geometry={nodes.Cube014.geometry} material={materials["Material.008"]} />
     </group>
   );
 }
-
-export default FloatingShapes;
 
 useGLTF.preload("/3D/model1.glb");
 useGLTF.preload("/3D/model2.glb");
@@ -101,3 +332,7 @@ useGLTF.preload("/3D/model3.glb");
 useGLTF.preload("/3D/model4.glb");
 useGLTF.preload("/3D/model5.glb");
 useGLTF.preload("/3D/model6.glb");
+useGLTF.preload("/3D/model7.glb");
+useGLTF.preload("/3D/model8.glb");
+
+export default FloatingShapes;

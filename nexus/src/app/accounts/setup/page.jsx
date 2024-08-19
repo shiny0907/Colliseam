@@ -2,6 +2,7 @@
 import { createClient } from '@/utils/supabase/client'
 import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import CharacterCounter from '@/app/ui/components/CharacterCounter';
 import Link from 'next/link'
 import Image from 'next/image'
 import NexusLogo from '../../../../public/nexusbrand/nexuslogo.svg'
@@ -51,7 +52,7 @@ export default function SetupProfile() {
     availability: "",
     dateCreated: new Date(),
   })
-  const [questionNumber, setQuestionNumber] = useState(0)
+  const [questionNumber, setQuestionNumber] = useState(1)
   const [error, setError] = useState(null)
 
   const validateQuestion = () => {
@@ -67,12 +68,40 @@ export default function SetupProfile() {
           setError("Username cannot be empty");
           console.log("Validation failed: Username cannot be empty");
           return false;
+        } else if(user.username.length < 5) {
+          setError("Username must be at least 5 characters long");
+          console.log("Validation failed: Username must be at least 3 characters long");
+          return false;
+        } else if(user.username.length > 15) {
+          setError("Username must be at most 15 characters long");
+          console.log("Validation failed: Username must be at most 15 characters long");
+          return false;
+        } else if (!/^[a-zA-Z0-9_]*$/.test(user.username)) {
+          setError("Username must only contain letters, numbers, and underscores");
+          console.log("Validation failed: Username must only contain letters, numbers, and underscores. No spaces.");
+          return false;
+        } else if(checkUsername() === false) {
+          console.log("Validation failed: Username already exists");
+          return false;
         }
         break;
       case 2:
+        if(error !== null) {
+          setError('Please go back and enter a valid username')
+          gobackQuestion()
+          return false
+        }
         if (user.full_name === "") {
           setError("Full name cannot be empty");
           console.log("Validation failed: Full name cannot be empty");
+          return false;
+        } else if(user.full_name.length < 5) {
+          setError("Full name must be at least 5 characters long");
+          console.log("Validation failed: Full name must be at least 5 characters long");
+          return false;
+        } else if(user.full_name.length > 50) {
+          setError("Full name must be at most 50 characters long");
+          console.log("Validation failed: Full name must be at most 50 characters long");
           return false;
         }
         break;
@@ -85,15 +114,24 @@ export default function SetupProfile() {
         break;
       case 4:
         if (user.website === "") {
-          setError("Website cannot be empty");
-          console.log("Validation failed: Website cannot be empty");
-          return false;
+          setError("It's fine to not have a website.");
+          // console.log("Validation failed: Website cannot be empty");
+          // return false;
+          return true;
         }
         break;
       case 5:
         if (user.aboutme === "") {
           setError("About me cannot be empty");
           console.log("Validation failed: About me cannot be empty");
+          return false;
+        } else if(user.aboutme.length < 50) {
+          setError("About me must be at least 50 characters long");
+          console.log("Validation failed: About me must be at least 50 characters long");
+          return false;
+        } else if(user.aboutme.length > 200) {
+          setError("About me must be at most 200 characters long");
+          console.log("Validation failed: About me must be at most 200 characters long");
           return false;
         }
         break;
@@ -105,12 +143,41 @@ export default function SetupProfile() {
     return true;
   };
 
-  const advanceQuestion = () => {
-    if (!validateQuestion()) {
-      console.log("Validation failed. Not advancing.");
-      return;
+  const checkUsername = async () => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('username')
+      .eq('username', user.username)
+    if (error) {
+      console.log("Error checking username: ", error.message)
+      return true
     }
-    setQuestionNumber(prev => prev + 1);
+    if (data.length > 0) {
+      setError("Username already exists")
+      console.log("Username already exists")
+      return false
+    }
+  }
+
+  const advanceQuestion = () => {
+    if(questionNumber === 1){
+      if (validateQuestion() === false) {
+        console.log("Validation failed. Not advancing.");
+        return;
+      } else {
+        console.log("Validation passed. Advancing.");
+        setTimeout( () => {
+          setQuestionNumber(prev => prev + 1);
+        }, 300);
+      }
+      
+    } else {
+      if (!validateQuestion()) {
+        console.log("Validation failed. Not advancing.");
+        return;
+      }
+      setQuestionNumber(prev => prev + 1);
+    }
   };
 
   const gobackQuestion = () => {
@@ -123,35 +190,19 @@ export default function SetupProfile() {
     console.log(selectedFile);
   }
 
-  const getBasicData = async () => {
-    const { data: { user }, error: userError } = await supabase.auth.getUser()
-    if (userError) {
-      console.log("Error fetching user data: ", userError.message)
-    }
-    setUser({
-      ...user,
-      id: user.id,
-      uemail: user.email
-    })
-  }
-
-  const checkUser = async () => {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-    if (error) {
-      console.log("Error fetching user data: ", error.message)
-    }
-    if (data.length > 0) {
-      console.log("User already exists: ", data)
-      setError("Username already exists")
-    }
-  }
-
   const createProfile = async () => {
+    if (!validateQuestion()) {
+      console.log("Validation failed. Not creating profile.");
+      setError("Please go back and fix the errors.")
+      return;
+    }
+    const { data, error: userError } = await supabase.auth.getUser()
+    if (userError) {
+      console.log("Error getting user: ", userError.message)
+      return
+    }
     let fileExtension = avatar.name.split('.').pop()
-    let filePath = `${user.id}-${Math.random()}.${fileExtension}`
+    let filePath = `${data.user.id}-${Math.random()}.${fileExtension}`
     try {
       const { error: storageError } = await supabase
         .storage.from('avatars')
@@ -180,6 +231,7 @@ export default function SetupProfile() {
         console.log("Error creating profile: ", error.message)
       }
       console.log("Profile created: ", data)
+      alert("Profile created!")
       router.push(`/profile/${user.username}`)
     } catch (error) {
       console.log("Error creating profile: ", error.message)
@@ -187,7 +239,6 @@ export default function SetupProfile() {
   }
 
   useEffect(() => {
-    getBasicData()
     return () => {
       setAvatar(null);
     };
@@ -196,26 +247,37 @@ export default function SetupProfile() {
   return (
     <div className="h-screen w-screen overflow-hidden">
       <div className="h-full grid grid-cols-3 pt-12">
-        <div className={`h-full col-span-2 p-5 text-white`}>
-          <div className={`${questionNumber === 0 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
+        <div className={`h-full w-full flex flex-col items-center justify-center col-span-2 p-5 text-white`}>
+          <div className={`${questionNumber === 0 ? `visible` : `hidden`} h-full flex flex-col text-center items-center justify-center`}>
             <h1 className='text-3xl font-bold'>Welcome!</h1>
             <h2 className='text-base font-medium'>Let's get you set up.</h2>
             <button onClick={advanceQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Get Started</button>
           </div>
 
           {/* Question 1 */}
-          <div className={`${questionNumber === 1 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
-              <h1 className='text-3xl font-bold'>Lets get you a username that everyone will recognize you by!</h1>
+          <div className='w-1/2 text-white mb-2'>
+            {(user.username && questionNumber !== 0) && <h1 className='text-4xl font-bold'>Welcome, {user.username}!</h1>}
+          </div>
+          <div className={`${questionNumber === 1 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>Set your username!</h1>
             </div>
-            <h2 className='text-sm text-gray2 font-medium'>If you can't pick, we have some options.</h2>
+            {/* <h2 className='text-sm text-gray2 font-medium'>If you can't pick, we have some options.</h2> */}
             <input 
               type="text"
               className='w-1/2 bg-blackLighter text-white font-semibold text-sm rounded-full px-4 py-2 mt-2 focus:outline-none' 
               placeholder='e.g. realSynced'
-              onChange={(e) => setUser({...user, username: e.target.value})}
+              onChange={(e) => {
+                setUser({...user, username: e.target.value});
+                // checkUsername();
+              }}
+              maxLength={15}
             />
-            <p className='text-red-500 text-sm'>{error}</p>
+            <CharacterCounter value={user.username} maxLength={15} textColor={'white'} size={'sm'} className={`ml-52`} />
+            <div className='w-2/3 text-center'>
+              <p className='text-red-500 text-sm'>{error}</p>
+            </div>
             <div className='flex space-x-2'>
               <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
               <button onClick={advanceQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
@@ -223,8 +285,9 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 2 */}
-          <div className={`${questionNumber === 2 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
+          <div className={`${questionNumber === 2 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
               <h1 className='text-3xl font-bold'>Now tell us your Full Name.</h1>
             </div>
             <p className='text-sm text-gray2 font-medium'>Don't worry, your information is not sold to other companies!</p>
@@ -234,7 +297,9 @@ export default function SetupProfile() {
               placeholder='e.g. John Doe'
               onChange={(e) => setUser({...user, full_name: e.target.value})}
             />
-            <p className='text-red-500 text-sm'>{error}</p>
+            <div className='w-2/3 text-center'>
+              <p className='text-red-500 text-sm'>{error}</p>
+            </div>
             <div className='flex space-x-2'>
               <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
               <button onClick={advanceQuestion} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
@@ -242,40 +307,44 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 3 */}
-          <div className={`${questionNumber === 3 ? `visible` : `hidden`} h-full grid grid-cols-2 grid-rows-3 justify-center`}>
-            <div className='w-1/2 row-start-1 row-end-1 col-start-1 col-end-3'>
-              <h1 className='text-3xl font-bold'>No profile is complete without a profile picture.</h1>
+          <div className={`${questionNumber === 3 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>Now let's get a profile picture</h1>
               <p className='text-sm text-gray2 font-medium'>Choose something that represents <span className='font-bold underline'>you!</span></p>
             </div>
-            <div className=' row-start-2 row-end-2 col-start-1'>
+            <div className='flex flex-col'>
               <label className="group inset-0 flex cursor-pointer items-center justify-center p-2 w-32 h-24">
                 <div className="z-50 flex items-center justify-center rounded-full bg-primary p-1 transition-colors duration-300 ease-in-out hover:bg-gray2">
                   <HiPlusSmall className="text-3xl text-white" />
                 </div>
                 <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
-                <p className='text-red-500 text-sm'>{error}</p>
               </label>
+              <div className='w-2/3 text-center'>
+                <p className='text-red-500 text-sm'>{error}</p>
+              </div>
             </div>
-            <div className='row-start-2 col-start-2 col-end-3 h-52 w-52 rounded-full'>              
+            <div className='h-20 w-20 rounded-full mb-6'>              
               {avatar && typeof avatar === "object" && (
                 <img
                   src={URL.createObjectURL(avatar)}
                   alt="Uploaded Cover Page"
-                  className="inset-0 z-10 h-52 w-52 rounded-full object-cover"
+                  className="inset-0 z-10 h-20 w-20 rounded-full object-cover"
                   onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
                 />
               )}
             </div>
-            <div className='flex w-full space-x-2 row-start-3 col-start-1 col-end-3 '>
-              <button onClick={gobackQuestion} className='w-max h-1/6 bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
-              <button onClick={advanceQuestion} className='w-max h-1/6 bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
+            <div className='flex w-full space-x-2 justify-center'>
+              <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
+              <button onClick={advanceQuestion} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
             </div>
           </div>
 
           {/* Question 4 */}
-          <div className={`${questionNumber === 4 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
-              <h1 className='text-3xl font-bold'>Alright. Now, share your website or portfolio with the world!</h1>
+          <div className={`${questionNumber === 4 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>Do you have a Website? </h1>
             </div>
             <p className='text-sm text-gray2 font-medium'>It's fine if you don't have one. We'll make one for you :)</p>
             <input 
@@ -284,7 +353,9 @@ export default function SetupProfile() {
               placeholder='e.g. nexdev.org'
               onChange={(e) => setUser({...user, website: e.target.value})}
             />
-            <p className='text-red-500 text-sm'>{error}</p>
+            <div className='w-2/3 text-center'>
+              <p className='text-red-500 text-sm'>{error}</p>
+            </div>
             <div className='flex space-x-2'>
               <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
               <button onClick={advanceQuestion} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
@@ -292,19 +363,24 @@ export default function SetupProfile() {
           </div>
 
           {/* Question 5 */}
-          <div className={`${questionNumber === 5 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
+          <div className={`${questionNumber === 5 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
               <h1 className='text-3xl font-bold'>Help us get to know you better.</h1>
             </div>
             <p className='text-sm text-gray2 font-medium'>Who are you? What are your hobbies?</p>
             <textarea
               type="text"
-              className='no-scrollbar mt-2 w-1/2 px-4 py-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
+              className='no-scrollbar mt-2 w-2/3 px-4 py-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
               rows={5}
               placeholder='e.g. I am a software developer who loves to code and build things. By night I am a musician who plays the guitar and sings. I also enjoy watching cat videos while eating pizza.'
               onChange={(e) => setUser({...user, aboutme: e.target.value})}
+              maxLength={200}
             />
-            <p className='text-red-500 text-sm'>{error}</p>
+            <CharacterCounter value={user.aboutme} maxLength={200} textColor={'white'} size={'sm'} className={`ml-[17rem]`} />
+            <div className='w-2/3 text-center'>
+              <p className='text-red-500 text-sm'>{error}</p>
+            </div>
             <div className='flex space-x-2'>
               <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
               <button onClick={advanceQuestion} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
@@ -312,11 +388,15 @@ export default function SetupProfile() {
           </div>
           
           {/* Confirmation */}
-          <div className={`${questionNumber === 6 ? `visible` : `hidden`} h-full flex flex-col justify-center`}>
-            <div className='w-1/2'>
+          <div className={`${questionNumber === 6 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
               <h1 className='text-3xl font-bold'>Happy with your responses?</h1>
             </div>
             <p className='text-sm text-gray2 font-medium'>Submit so we can begin creating your profile!</p>
+            <div className='w-2/3 text-center'>
+              <p className='text-red-500 text-sm'>{error}</p>
+            </div>
             <div className='flex space-x-2'>
               <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
               <button onClick={createProfile} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Submit</button>

@@ -84,7 +84,7 @@ export default function PostHeader({
             </time>
           </div>
           <ScrollShadow className="no-scrollbar flex w-full items-center gap-1" orientation="horizontal" isEnabled={showAllTags} size={80} offset={1}>
-            <div className="mt-1 rounded-full bg-primary/75 px-2 py-1 text-xs font-semibold hover:bg-white hover:text-black">{type}</div>
+            <div className="mt-1 rounded-full bg-primary/75 px-2 py-1 text-xs hover:bg-white hover:text-black">{type}</div>
             {tags &&
               (showAllTags
                 ? tags.map((tagName, i) => (
@@ -116,8 +116,8 @@ export default function PostHeader({
         offset={0}
       >
         <DropdownTrigger>
-          <button className="flex h-9 w-9 flex-shrink-0 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-blackLight">
-            <BiDotsHorizontalRounded className="h-5 w-5 opacity-75" />
+          <button className="group flex h-9 w-9 flex-shrink-0 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-primary/30">
+            <BiDotsHorizontalRounded className="h-5 w-5 opacity-75 group-hover:fill-primary" />
           </button>
         </DropdownTrigger>
         <DropdownMenu

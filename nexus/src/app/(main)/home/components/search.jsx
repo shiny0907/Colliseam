@@ -5,7 +5,7 @@ export default function Search() {
     <nav className="mx-5 flex items-center justify-between gap-5">
       <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
         <label className="cursor-pointer" htmlFor="searchInput">
-          <IoIosSearch className="ml-2 text-2xl opacity-70" />
+          <IoIosSearch className="ml-2 text-2xl opacity-75" />
         </label>
         <input id="searchInput" placeholder="Search" type="text" className="flex-1 border-none bg-transparent py-2 outline-none" />
       </div>
