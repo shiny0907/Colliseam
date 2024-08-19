@@ -105,7 +105,7 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <main className="font-futura relative bg-bodybg text-white">
+      <main className="font-futura relative bg-black text-white">
         <Leva collapsed={true} flat={true} />
         <div className="absolute left-0 top-0 z-[100] h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
@@ -229,14 +229,14 @@ export default function Home() {
         </section>
 
         <section>
-          <div className="flex min-h-screen flex-col place-content-center items-center bg-zinc-950">
+          <div className="flex min-h-screen flex-col place-content-center items-center bg-[#151515]">
             <div className="h-auto">
               <h3 className="text-center text-2xl font-medium text-primary"> Projects </h3>
               <h2 className="font-fira text-center text-5xl font-bold text-white"> Seamless Project Discovery </h2>
               <h3 className="text-center text-3xl font-semibold text-white/75"> Find Your Next Big Project </h3>
             </div>
             <div className="flex h-1/2 w-full flex-row place-content-center gap-10 p-14">
-              <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-zinc-800 bg-black px-5 py-7">
+              <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-white/10 bg-black px-5 py-7">
                 <div className="flex min-h-16 w-16 flex-col place-content-center items-center rounded-full bg-blue-300">
                   <Image src={ProjectManagement} width={44} height={44} />
                 </div>
@@ -248,7 +248,7 @@ export default function Home() {
                   Nexus curates projects that align with your interests, ensuring you always find something that excites you.{" "}
                 </p>
               </div>
-              <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-zinc-800 bg-black px-5 py-7">
+              <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-white/10 bg-black px-5 py-7">
                 <div className="flex min-h-16 w-16 flex-col place-content-center items-center rounded-full bg-blue-300">
                   <Image src={Goal} width={44} height={44} />
                 </div>
@@ -260,7 +260,7 @@ export default function Home() {
                   From small, passion-driven endeavors to large-scale collaborations, Nexus offers projects that suit your needs.{" "}
                 </p>
               </div>
-              <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-zinc-800 bg-black px-5 py-7">
+              <div className="flex min-h-fit w-64 flex-col place-items-center gap-6 rounded-xl border border-white/10 bg-black px-5 py-7">
                 <div className="flex min-h-16 w-16 flex-col place-content-center items-center rounded-full bg-blue-300">
                   <Image src={Clock} width={44} height={44} />
                 </div>
@@ -330,7 +330,7 @@ export default function Home() {
 
         {/* Testimonial Section */}
         <section>
-          <div className="flex min-h-fit flex-col place-content-center items-center bg-neutral-950 py-40">
+          <div className="flex min-h-fit flex-col place-content-center items-center bg-[#151515] py-40">
             <div className="h-auto">
               <h3 className="text-center text-2xl font-medium text-primary"> Testimonial </h3>
               <h2 className="font-fira text-center text-5xl font-bold text-white"> What Our Users Say </h2>
