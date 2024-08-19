@@ -106,7 +106,7 @@ export default function Home() {
   return (
     <SmoothScroll>
       <main className="font-futura relative bg-bodybg text-white">
-        <Leva collapsed={true} />
+        <Leva collapsed={true} flat={true} />
         <div className="absolute left-0 top-0 z-[100] h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
             <Suspense fallback={null}>
