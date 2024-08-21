@@ -23,8 +23,8 @@ function useDebounce(value, delay) {
   return debouncedValue;
 }
 
-export default function SearchBar({ initialSelection = [], onSearch, onTagSelectionChange }) {
-  const [search, setSearch] = useState("");
+export default function SearchBar({ initialSelection = [], initialValue = "", onSearch, onTagSelectionChange }) {
+  const [search, setSearch] = useState(initialValue);
   const debouncedSearch = useDebounce(search, 500);
   const supabase = createClient();
   const [selectedTags, setSelectedTags] = useState([]);
