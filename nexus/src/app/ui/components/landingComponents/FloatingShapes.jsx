@@ -144,15 +144,15 @@ const FloatingShapes = () => {
         step: 0.05,
       },
       metalnessClay: {
-        value: 0.584,
+        value: 0.5,
         min: 0,
         max: 3,
         step: 0.1,
       },
       roughnessClay: {
-        value: 0.15,
+        value: 3,
         min: 0,
-        max: 3,
+        max: 5,
         step: 0.1,
       },
     },
