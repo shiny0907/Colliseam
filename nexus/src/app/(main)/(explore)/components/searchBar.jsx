@@ -23,7 +23,7 @@ function useDebounce(value, delay) {
   return debouncedValue;
 }
 
-export default function SearchBar({ initialSelection = [], initialValue = "", onSearch, onTagSelectionChange }) {
+export default function SearchBar({ initialSelection = [], initialValue = "", onSearch, onTagSelectionChange, newTag, setNewTag }) {
   const [search, setSearch] = useState(initialValue);
   const debouncedSearch = useDebounce(search, 500);
   const supabase = createClient();
@@ -53,6 +53,13 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
       setSelectedTags([...selectedTags, data]);
     });
   }, []);
+
+  useEffect(() => {
+    if (newTag) {
+      onSelectionChange(newTag);
+      setNewTag(null);
+    }
+  }, [newTag]);
 
   const onSelectionChange = (key) => {
     if (!key) return;

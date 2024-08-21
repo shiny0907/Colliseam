@@ -8,19 +8,20 @@ import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function ProjectExplore() {
-  const [tags, setTags] = useState([]);
   const supabase = createClient();
   const searchParams = useSearchParams();
-  const { replace } = useRouter();
   const pathname = usePathname();
+  const { replace } = useRouter();
+  const [tags, setTags] = useState([]);
   const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
   const [selectedTags, setSelectedTags] = useState(searchParams.get("t") ? searchParams.get("t").split("_") : []);
   const [searchResults, setSearchResults] = useState([]);
+  const [newTag, setNewTag] = useState(null);
 
   useEffect(() => {
     fetchTags();
 
-    if (searchQuery) fetchSearchResults();
+    if (searchQuery) fetchSearchResults(searchQuery);
   }, []);
 
   async function fetchTags() {
@@ -37,11 +38,11 @@ export default function ProjectExplore() {
 
     replace(`${pathname}?${params.toString()}`);
 
-    if (value) fetchSearchResults();
+    if (value) fetchSearchResults(value);
   }
 
-  async function fetchSearchResults() {
-    const { data, error } = await supabase.rpc("search_data_strict", { filter_text: searchQuery, result_limit: 5 });
+  async function fetchSearchResults(value) {
+    const { data, error } = await supabase.rpc("search_data_strict", { filter_text: value, result_limit: 5 });
     if (error) console.error(error);
     else setSearchResults(data);
     console.log(data);
@@ -72,18 +73,21 @@ export default function ProjectExplore() {
             initialValue={searchQuery}
             onSearch={handleSearch}
             onTagSelectionChange={handleTagSelectionChange}
+            newTag={newTag}
+            setNewTag={setNewTag}
           />
         </div>
-        {searchResults ? (
+        {searchResults && searchResults.length > 0 ? (
           <div className="border-b border-blackLight">
             <div className="flex w-full flex-col">
               <Tabs
                 aria-label="Explore"
                 variant="underlined"
                 classNames={{
-                  base: "border-b border-blackLight w-full",
+                  base: "border-b border-blackLight w-full text-white/50",
                   tabList: "overflow-x-hidden py-0 px-5",
-                  tab: "py-2 h-12",
+                  tab: "py-2 h-12 font-semibold",
+                  tabContent: "group-data-[selected=true]:text-white",
                   panel: "p-0",
                 }}
                 color="white"
@@ -95,12 +99,12 @@ export default function ProjectExplore() {
                         .filter((result) => result.table === "tags")
                         .map(({ data }) => (
                           <div key={data.slug} className="flex w-full items-center hover:bg-blackLight">
-                            <button className="flex-grow py-3 pl-5 text-start font-semibold">
+                            <button className="flex-grow py-4 pl-8 text-start font-semibold" onClick={() => setNewTag(data.name)}>
                               <p>{data.name}</p>
                               <p className="text-xs text-white/50">{data.num_posts} posts</p>
                             </button>
-                            <button className="mr-5 rounded-full border border-white/50 px-4 py-2 font-semibold hover:border-white hover:bg-white hover:text-black">
-                              Follow
+                            <button className="mr-8 rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
+                              {data.is_followed ? "Followed" : "Follow"}
                             </button>
                           </div>
                         ))
@@ -120,10 +124,10 @@ export default function ProjectExplore() {
                           <div key={data.id} className="flex w-full items-center hover:bg-blackLight">
                             <Link
                               href={`/projects/${data.name.toLowerCase().replace(/ /g, "-")}`}
-                              className="flex-grow py-3 pl-5 text-start font-semibold"
+                              className="flex-grow py-4 pl-8 text-start font-semibold"
                             >
                               <p>{data.name}</p>
-                              <p className="text-xs text-white/50">{data.owner}</p>
+                              <p className="text-xs text-white/50">{data.full_name}</p>
                             </Link>
                           </div>
                         ))
@@ -142,12 +146,12 @@ export default function ProjectExplore() {
                         .filter((result) => result.table === "profiles")
                         .map(({ data }) => (
                           <div key={data.username} className="flex w-full items-center hover:bg-blackLight">
-                            <Link href={`/profile/${data.username}`} className="flex-grow py-3 pl-5 text-start font-semibold">
+                            <Link href={`/profile/${data.username}`} className="flex-grow py-4 pl-8 text-start font-semibold">
                               <p>{data.full_name}</p>
                               <p className="text-xs text-white/50">{data.followed_by.length} followers</p>
                             </Link>
-                            <button className="mr-5 rounded-full border border-white/50 px-4 py-2 font-semibold hover:border-white hover:bg-white hover:text-black">
-                              Follow
+                            <button className="mr-8 rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
+                              {data.is_followed ? "Followed" : "Follow"}
                             </button>
                           </div>
                         ))
