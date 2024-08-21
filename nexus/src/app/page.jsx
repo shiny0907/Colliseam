@@ -29,6 +29,7 @@ import Image from "next/image";
 // Components/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
 import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
+import Footer from "./ui/components/landingComponents/Footer";
 
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 
@@ -477,6 +478,29 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+
+        <section>
+
+            <div className='min-h-fit w-full py-14 px-10 flex flex-col gap-8 bg-black'>
+              <h1 className='text-5xl text-white font-extrabold text-center whitespace-nowrap leading-tight'>
+                Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
+              </h1>
+              <p className='text-white/40 text-xl text-center text-pretty'>
+                Nexus isn’t just another platform—it’s the key to unlocking your creative <br />potential and turning ideas into reality. 
+              </p>
+              <div className='flex flex-row gap-5 mt-10 place-items-center justify-center'>
+
+                <buton className="rounded-full font-semibold bg-white text-black text-xl px-5 py-2 h-fit w-fit"> Join Now </buton>
+                <buton className="rounded-full font-semibold bg-neutral-900 text-white text-xl px-5 py-2 h-fit w-fit"> Back to top </buton>
+
+              </div>
+            </div>
+
+          </section>
+
+        {/* Footer */}
+        <Footer />
       </main>
     </SmoothScroll>
   );
