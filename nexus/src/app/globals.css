@@ -50,12 +50,10 @@
   align-items: center;
   justify-content: center;
 
+  font-weight: 600;
+
   padding: 0.75rem 1.25rem;
   border-radius: 9999px;
-}
-
-button {
-  cursor: pointer;
 }
 
 .gra-blueToCyan {
@@ -365,7 +363,7 @@ input:-internal-autofill-selected {
 
 .tiptap {
   code {
-    background-color: rgba(255,255,255,0.10);
+    background-color: rgba(255, 255, 255, 0.1);
     border-radius: 0.4rem;
     color: white;
     font-size: 0.85rem;
@@ -373,6 +371,6 @@ input:-internal-autofill-selected {
   }
   a {
     color: rgb(37, 99, 235);
-    cursor:pointer;
+    cursor: pointer;
   }
 }

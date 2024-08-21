@@ -42,19 +42,19 @@ const FloatingShapes = () => {
     "Black",
     {
       blueAccent: {
-        value: 6,
+        value: 8.5,
         min: 0,
         max: 20,
         step: 0.5,
       },
       blackMetalness: {
-        value: 0.1,
+        value: 0.6,
         min: 0,
         max: 3,
         step: 0.1,
       },
       blackRoughness: {
-        value: 0.5,
+        value: 0.2,
         min: 0,
         max: 3,
         step: 0.1,
@@ -78,13 +78,13 @@ const FloatingShapes = () => {
     "Shiny",
     {
       red: {
-        value: 1,
+        value: 0,
         min: 0,
         max: 1,
         step: 0.05,
       },
       green: {
-        value: 1,
+        value: 0.25,
         min: 0,
         max: 1,
         step: 0.05,
@@ -96,13 +96,13 @@ const FloatingShapes = () => {
         step: 0.05,
       },
       metalnessShiny: {
-        value: 0.584,
+        value: 0.6,
         min: 0,
         max: 3,
         step: 0.1,
       },
       roughnessShiny: {
-        value: 0.15,
+        value: 0.2,
         min: 0,
         max: 3,
         step: 0.1,
@@ -126,7 +126,7 @@ const FloatingShapes = () => {
     "Clay",
     {
       redClay: {
-        value: 1,
+        value: 0.75,
         min: 0,
         max: 1,
         step: 0.05,
@@ -144,13 +144,13 @@ const FloatingShapes = () => {
         step: 0.05,
       },
       metalnessClay: {
-        value: 0.5,
+        value: 0.6,
         min: 0,
         max: 3,
         step: 0.1,
       },
       roughnessClay: {
-        value: 3,
+        value: 0.2,
         min: 0,
         max: 5,
         step: 0.1,
