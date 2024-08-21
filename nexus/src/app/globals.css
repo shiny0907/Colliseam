@@ -363,16 +363,15 @@ input:-internal-autofill-selected {
   pointer-events: none;
 }
 
-.tiptap {
-  code {
-    background-color: rgba(255,255,255,0.10);
-    border-radius: 0.4rem;
-    color: white;
-    font-size: 0.85rem;
-    padding: 0.25em 0.3em;
-  }
-  a {
-    color: rgb(37, 99, 235);
-    cursor:pointer;
-  }
+.tiptap code {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 0.4rem;
+  color: white;
+  font-size: 0.85rem;
+  padding: 0.25em 0.3em;
+}
+
+.tiptap a {
+  color: rgb(37, 99, 235);
+  cursor: pointer;
 }
