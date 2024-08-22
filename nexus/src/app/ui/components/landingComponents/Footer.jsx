@@ -1,81 +1,67 @@
-import React from "react";
-import LogoImg from "../../../../../public/images/LogoImg.png";
+import Image from "next/image";
+
+import Logo from "../../../../../public/nexusbrand/newLogo.png";
 import FacebookIcon from "../../../../../public/images/FacebookIcon.png";
 import TwitterIcon from "../../../../../public/images/TwitterIcon.png";
 import LinkedInIcon from "../../../../../public/images/LinkedInIcon.png";
+import Link from "next/link";
 
-function Footer() 
-{
-    return(
-        <>
-        
-        {/* Footer */}
-        <section>
-            <div className='flex flex-col py-5 px-14 min-h-fit w-full bg-neutral-950'>
-              <div className='h-4/5 flex flex-row w-full content-between pb-5'>
+function Footer() {
+  return (
+    <footer className="rounded-t-[3rem] bg-[#151515]">
+      <div className="mx-auto flex w-[90vw] justify-between py-16">
+        <div className="flex w-2/5 flex-col gap-8">
+          <Image src={Logo} className="w-40" />
+          <p className="text-xl font-normal text-white/80">
+            Nexus is a platform that connects designers and developers to collaborate on innovative projects and grow together.
+          </p>
+          <Link href="/accounts/login" className="w-fit rounded-full bg-white px-4 py-2 text-lg text-black">
+            Contact Us
+          </Link>
+        </div>
 
-              <div className='flex flex-col gap-5 py-5'>
-                <Image src={LogoImg} width={"12rem"} height={"3rem"} />
-                <p className='text-white/40 w-3/5 text-lg font-semibold'>
-                Nexus is a platform that connects designers and developers to collaborate on innovative projects and grow together.
-                </p>
-                <buton className="rounded-full font-semibold bg-white text-black text-base px-5 py-2 h-fit w-fit"> Contact Us </buton>
-              </div>
-              <div className='flex flex-row min-h-full w-4/5 py-5 justify-end'>
-                <div className='h-full w-2/6 flex flex-col gap-4'>
-                
-                  <h3 className='text-white text-lg font-semibold'>Resources</h3>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Events </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Events </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Events </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Events </h4>
+        <div className="flex w-1/2 justify-end gap-32">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-lg font-semibold text-white">Resources</h1>
+            {["Events", "Events", "Events", "Events"].map((item) => (
+              <button className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+            ))}
+          </div>
 
-                </div>
-                <div className='h-full w-2/6 flex flex-col gap-4'>
-                
-                <h3 className='text-white text-lg font-semibold'>Partners</h3>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Funding </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Funding </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Funding </h4>
+          <div className="flex flex-col gap-4">
+            <h1 className="text-lg font-semibold text-white">Partners</h1>
+            {["Funding", "Funding", "Funding", "Funding"].map((item) => (
+              <button className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+            ))}
+          </div>
 
-                </div>
-                <div className='h-full w-2/6 flex flex-col gap-4'>
-                
-                <h3 className='text-white text-lg font-semibold'>Legal</h3>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Privacy Policy  </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Terms of Service </h4>
-                  <h4 className='text-white/40 text-base font-normal w-fit hover:text-white transition-all ease-in-out'> Terms of Use </h4>
+          <div className="flex flex-col gap-4">
+            <h1 className="text-lg font-semibold text-white">Legal</h1>
+            {["Privacy Policy", "Terms of Service", "Terms of Use"].map((item) => (
+              <button className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
-                </div>
-              </div>
+      <div className="w-full border-t border-white/20 py-4"></div>
 
-              </div>
-              <div className='min-h-fit min-w-full py-2 border-t border-white/20'></div>
-
-                <div className='flex flex-row w-full justify-between items-center'>
-                <div className='flex flex-col w-fit h-fit items-center center'>
-                  <h2 className='text-white text-sm font-semibold'>© 2024 Nexus. All Rights Reserved. </h2>
-                </div>
-                <div className=' flex flex-row w-fit gap-7'>
-                  <div className='p-3 rounded-full border border-white/30'>
-                  <Image src={TwitterIcon} width={"1rem"} height={"1rem"} />
-                  </div>
-                  <div className='p-3 rounded-full border border-white/30'>
-                  <Image src={FacebookIcon} width={"1rem"} height={"1rem"} />
-                  </div>
-                  <div className='p-3 rounded-full border border-white/30'>
-                  <Image src={LinkedInIcon} width={"1rem"} height={"1rem"} />
-                  </div>
-               
-                </div>  
-                </div>
-                
-
-            </div>
-          </section>
-        
-        </>
-    )
+      <div className="mx-auto flex w-[90vw] items-center justify-between pb-4">
+        <h2 className="text-sm font-semibold text-white">© 2024 Nexus. All Rights Reserved. </h2>
+        <div className="flex gap-8">
+          <div className="rounded-full border border-white/30 p-3">
+            <Image src={TwitterIcon} className="size-5" alt="socialIcon" />
+          </div>
+          <div className="rounded-full border border-white/30 p-3">
+            <Image src={LinkedInIcon} className="size-5" alt="socialIcon" />
+          </div>
+          <div className="rounded-full border border-white/30 p-3">
+            <Image src={FacebookIcon} className="size-5" alt="socialIcon" />
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

@@ -1,22 +1,5 @@
 "use client";
-
-// CSS FILES
 import "@/app/ui/Carousel.css";
-
-//NextUI Accordian
-import { Accordion, AccordionItem } from "@nextui-org/accordion";
-
-//EmblaCarousel
-import useEmblaCarousel from "embla-carousel-react";
-
-//Images
-import Clock from "../../public/images/Clock.png";
-import Goal from "../../public/images/Goal.png";
-import ProjectManagement from "../../public/images/Project-Management.png";
-import CommunitySectionPic from "../../public/images/Community-Section-Pic.jpg";
-import CollaboratePic from "../../public/images/3D Mockup Laptop On Podium With Simple Background Style 1.png";
-import TestimonialPic1 from "../../public/images/TestimonialPic.png";
-import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 // Next/React
 import { useEffect, useState, useRef, Suspense, useCallback } from "react";
@@ -27,13 +10,24 @@ import Image from "next/image";
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
 import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 import Footer from "./ui/components/landingComponents/Footer";
-
-import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
+import { Accordion, AccordionItem } from "@nextui-org/accordion";
 
 // Images/Icons
-import NexusLogoIcon from "../../public/nexusbrand/logoIconTransparentBg.svg";
-import { BsArrowLeft, BsPlusLg } from "react-icons/bs";
+import { BsArrowLeft } from "react-icons/bs";
+import { BiChevronRight } from "react-icons/bi";
 import { FaPlay } from "react-icons/fa";
+
+import ProjectManagement from "../../public/images/Project-Management.png";
+import Clock from "../../public/images/Clock.png";
+import Goal from "../../public/images/Goal.png";
+import Chat from "../../public/icons/landing-chat.svg";
+import Workflow from "../../public/icons/landing-workflow.svg";
+import Sync from "../../public/icons/landing-sync.svg";
+
+import CommunitySectionPic from "../../public/images/Community-Section-Pic.jpg";
+import CollaboratePic from "../../public/images/3D Mockup Laptop On Podium With Simple Background Style 1.png";
+import TestimonialPic1 from "../../public/images/TestimonialPic.png";
+import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 // Animations/Libraries
 import { useLenis } from "@studio-freight/react-lenis";
@@ -41,6 +35,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { Leva } from "leva";
 import { Loader } from "@react-three/drei";
+
+import useEmblaCarousel from "embla-carousel-react";
+import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 
 export default function Home() {
   const lenis = useLenis();
@@ -103,7 +100,7 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <main className="relative bg-black text-white">
+      <main className="font-futura relative bg-black text-white">
         <Leva collapsed={true} flat={true} />
         <div className="absolute left-0 top-0 z-[100] h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
@@ -167,16 +164,12 @@ export default function Home() {
           </motion.div>
         </section>
 
-        <section className="flex h-[60vh] items-center">
-          <div className="mx-auto w-[60vw] text-justify text-2xl font-semibold" style={{ textAlignLast: "center" }}>
-            <h2>
-              Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that
-              place-a platform built for designers and developers who are passionate about bringning ideas to life.
-            </h2>
-          </div>
-        </section>
+        <TextReveal
+          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that
+      place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
+        />
 
-        <section className="font-futura flex min-h-[85vh] flex-col justify-between">
+        <section className="flex min-h-[85vh] flex-col justify-between">
           <SectionTitle sectionName={"Community"} heading={"Engage with the Community"} subHeading={"Share, Learn & Grow"} />
 
           <div className="flex items-center justify-between">
@@ -248,15 +241,16 @@ export default function Home() {
 
               <Accordion variant="splitted">
                 {[
-                  { title: "Organize Your Workflow", content: defaultContent },
-                  { title: "Real-Time Communication", content: defaultContent },
-                  { title: "Stay in Sync", content: defaultContent },
-                ].map(({ title, content }) => (
+                  { title: "Organize Your Workflow", content: defaultContent, image: Workflow },
+                  { title: "Real-Time Communication", content: defaultContent, image: Chat },
+                  { title: "Stay in Sync", content: defaultContent, image: Sync },
+                ].map(({ title, content, image }) => (
                   <AccordionItem
                     key={title}
                     aria-label={title}
-                    indicator={<BsPlusLg className="size-6" />}
                     title={title}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
+                    startContent={<Image src={image} className="size-8" alt={`${title}'s icon`} />}
                     className="my-2 rounded-xl border border-white/10 bg-[#151515]"
                   >
                     {content}
@@ -276,7 +270,7 @@ export default function Home() {
               <BsArrowLeft className="stroke-1" />
             </button>
 
-            <div className="embla mt-12 flex w-full" ref={emblaRef}>
+            <div className="embla flex w-full pt-12" ref={emblaRef}>
               {[
                 {
                   message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
@@ -299,9 +293,13 @@ export default function Home() {
                   name: "Abraham A.",
                   job: "Full-Stack Developer",
                 },
-              ].map(({ message, image, name, job }) => (
-                <div className="embla__slide flex flex-col items-center gap-8">
-                  <p className="w-[60vw] text-center text-2xl font-semibold leading-relaxed">{message}</p>
+              ].map(({ message, image, name, job }, i) => (
+                <div key={i} className="embla__slide flex flex-col items-center gap-8">
+                  <p className="relative w-[60vw] text-center text-2xl font-semibold leading-relaxed">
+                    {message}
+                    <span className="absolute -left-16 -top-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
+                    <span className="absolute -bottom-16 -right-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
+                  </p>
 
                   <div className="flex items-center gap-3">
                     <Image src={image} className="size-12" alt={`${name}'s avatar`} />
@@ -325,68 +323,68 @@ export default function Home() {
           <div className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
             <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Nexus"} subHeading={"Our Values"} />
 
-            <div className="mt-10 flex w-full flex-row px-10 pt-10">
+            <div className="mt-10 flex w-full p-10">
               <div className="min-h-96 w-2/6">
                 <Accordion variant="splitted" className="h-full place-content-between">
                   <AccordionItem
                     key="1"
                     aria-label="Accordion 1"
-                    indicator={<BsPlusLg className="size-6" />}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
                     title="Collaboration"
-                    className="my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white"
+                    className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
                   >
                     {defaultContent}
                   </AccordionItem>
                   <AccordionItem
                     key="2"
                     aria-label="Accordion 2"
-                    indicator={<BsPlusLg className="size-6" />}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
                     title="Innovation"
-                    className="my-1 w-3/5 rounded-xl border border-white/10 bg-[#151515] text-white"
+                    className="my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
                   >
                     {defaultContent}
                   </AccordionItem>
                   <AccordionItem
                     key="3"
                     aria-label="Accordion 3"
-                    indicator={<BsPlusLg className="size-6" />}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
                     title="Community"
-                    className="my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white"
+                    className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
                   >
                     {defaultContent}
                   </AccordionItem>
                 </Accordion>
               </div>
-              <div className="flex min-h-96 w-2/6 flex-col place-content-center p-16">
+              <div className="flex min-h-96 w-2/6 flex-col place-content-center">
                 <Image src={AboutUsPic} width={"18rem"} height={"18rem"} className="place-self-center" />
               </div>
 
               <div className="min-h-96 w-2/6">
-                <Accordion variant="splitted" className="h-full place-content-between">
+                <Accordion variant="splitted" className="h-full place-content-between duration-300">
                   <AccordionItem
                     key="1"
                     aria-label="Accordion 1"
-                    indicator={<BsPlusLg className="size-6" />}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
                     title="Learning"
-                    className="my-1 w-3/5 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white"
+                    className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
                   >
                     {defaultContent}
                   </AccordionItem>
                   <AccordionItem
                     key="2"
                     aria-label="Accordion 2"
-                    indicator={<BsPlusLg className="size-6" />}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
                     title="Integrity"
-                    className="my-1 w-3/5 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white"
+                    className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
                   >
                     {defaultContent}
                   </AccordionItem>
                   <AccordionItem
                     key="3"
                     aria-label="Accordion 3"
-                    indicator={<BsPlusLg className="size-6" />}
+                    indicator={<BiChevronRight className="size-6 rotate-180" />}
                     title="Excellence"
-                    className="my-1 w-3/5 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white"
+                    className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
                   >
                     {defaultContent}
                   </AccordionItem>
@@ -396,27 +394,28 @@ export default function Home() {
           </div>
         </section>
 
+        <TextReveal
+          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
+        />
 
-        <section>
+        <section className="mx-auto mb-24 flex w-[60vw] flex-col gap-12">
+          <h1 className="font-fira whitespace-nowrap text-center text-5xl font-extrabold leading-tight">
+            Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
+          </h1>
 
-            <div className='min-h-fit w-full py-14 px-10 flex flex-col gap-8 bg-black'>
-              <h1 className='text-5xl text-white font-extrabold text-center whitespace-nowrap leading-tight'>
-                Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
-              </h1>
-              <p className='text-white/40 text-xl text-center text-pretty'>
-                Nexus isn’t just another platform—it’s the key to unlocking your creative <br />potential and turning ideas into reality. 
-              </p>
-              <div className='flex flex-row gap-5 mt-10 place-items-center justify-center'>
+          <p className="text-pretty text-center text-3xl text-white/75">
+            Nexus isn’t just another platform—it’s the key to unlocking your creative <br />
+            potential and turning ideas into reality.
+          </p>
 
-                <buton className="rounded-full font-semibold bg-white text-black text-xl px-5 py-2 h-fit w-fit"> Join Now </buton>
-                <buton className="rounded-full font-semibold bg-neutral-900 text-white text-xl px-5 py-2 h-fit w-fit"> Back to top </buton>
+          <div className="flex justify-center gap-4 font-bold">
+            <Link href="/accounts/login" className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-lg text-black">
+              Join Now
+            </Link>
+            <button className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-lg">Back to top</button>
+          </div>
+        </section>
 
-              </div>
-            </div>
-
-          </section>
-
-        {/* Footer */}
         <Footer />
       </main>
     </SmoothScroll>
@@ -430,5 +429,15 @@ const SectionTitle = ({ sectionName, heading, subHeading }) => {
       <h2 className="font-fira my-2 text-5xl">{heading}</h2>
       <h3 className="text-white/75">{subHeading}</h3>
     </div>
+  );
+};
+
+const TextReveal = ({ message }) => {
+  return (
+    <section className="flex h-[80vh] items-center">
+      <h1 className="font-futura mx-auto w-[58vw] text-justify text-2xl" style={{ textAlignLast: "center" }}>
+        {message}
+      </h1>
+    </section>
   );
 };
