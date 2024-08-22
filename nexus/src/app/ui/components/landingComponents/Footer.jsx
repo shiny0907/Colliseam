@@ -23,22 +23,22 @@ function Footer() {
         <div className="flex w-1/2 justify-end gap-32">
           <div className="flex flex-col gap-4">
             <h1 className="text-lg font-semibold text-white">Resources</h1>
-            {["Events", "Events", "Events", "Events"].map((item) => (
-              <button className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+            {["Events", "Events", "Events", "Events"].map((item, i) => (
+              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
             ))}
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-lg font-semibold text-white">Partners</h1>
-            {["Funding", "Funding", "Funding", "Funding"].map((item) => (
-              <button className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+            {["Funding", "Funding", "Funding", "Funding"].map((item, i) => (
+              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
             ))}
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-lg font-semibold text-white">Legal</h1>
-            {["Privacy Policy", "Terms of Service", "Terms of Use"].map((item) => (
-              <button className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+            {["Privacy Policy", "Terms of Service", "Terms of Use"].map((item, i) => (
+              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
             ))}
           </div>
         </div>
