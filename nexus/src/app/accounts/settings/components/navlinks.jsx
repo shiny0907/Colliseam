@@ -37,21 +37,13 @@ export default function Navlinks() {
   ];
 
   return (
-    <div className="flex flex-wrap md:w-full justify-center mt-12 mb-4 md:flex-col md:space-x-0 md:space-y-4 md:mt-0 md:mb-0  ">
+    <div className="mb-4 mt-12 flex flex-wrap justify-center md:mb-0 md:mt-0 md:w-full md:flex-col md:space-x-0 md:space-y-4">
       {links.map((link) => (
         <Link
           key={link.name}
           target={link.name === "Setup Profile" ? "_blank" : ""}
           href={link.href}
-          className={`
-                
-                text-center text-sm font-medium 
-                rounded-md bg-gray-50 p-3 hover:bg-sky-100 hover:text-blue-600 
-                md:p-2 md:px-3
-
-                ${link.name === "Billing Settings" ? "mr-0" : ""}
-
-                `}
+          className={`bg-gray-50 rounded-md p-3 text-center text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:p-2 md:px-3 ${link.name === "Billing Settings" ? "mr-0" : ""} `}
         >
           {/* <ul className="inline-block">
                         <li>{link.name}</li>
@@ -62,11 +54,7 @@ export default function Navlinks() {
       <div>
         <form action="/auth/signout" method="post">
           <button
-            className="button block w-full
-                    text-center text-sm font-medium 
-                    rounded-md bg-gray-50 p-3 hover:bg-sky-100 hover:text-blue-600 
-                    md:p-2 md:px-3
-                    "
+            className="button bg-gray-50 block w-full rounded-md p-3 text-center text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:p-2 md:px-3"
             type="submit"
           >
             Sign out

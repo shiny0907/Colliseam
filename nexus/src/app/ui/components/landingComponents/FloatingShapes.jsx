@@ -42,19 +42,19 @@ const FloatingShapes = () => {
     "Black",
     {
       blueAccent: {
-        value: 6,
+        value: 8.5,
         min: 0,
         max: 20,
         step: 0.5,
       },
       blackMetalness: {
-        value: 0.1,
+        value: 0.6,
         min: 0,
         max: 3,
         step: 0.1,
       },
       blackRoughness: {
-        value: 0.5,
+        value: 0.2,
         min: 0,
         max: 3,
         step: 0.1,
@@ -78,13 +78,13 @@ const FloatingShapes = () => {
     "Shiny",
     {
       red: {
-        value: 1,
+        value: 0,
         min: 0,
         max: 1,
         step: 0.05,
       },
       green: {
-        value: 1,
+        value: 0.25,
         min: 0,
         max: 1,
         step: 0.05,
@@ -96,13 +96,13 @@ const FloatingShapes = () => {
         step: 0.05,
       },
       metalnessShiny: {
-        value: 0.584,
+        value: 0.6,
         min: 0,
         max: 3,
         step: 0.1,
       },
       roughnessShiny: {
-        value: 0.15,
+        value: 0.2,
         min: 0,
         max: 3,
         step: 0.1,
@@ -117,6 +117,54 @@ const FloatingShapes = () => {
       color: shinyMaterialColor,
       metalness: metalnessShiny,
       roughness: roughnessShiny,
+    },
+    { collapsed: true },
+  );
+
+  // Clay
+  const { redClay, greenClay, blueClay, metalnessClay, roughnessClay } = useControls(
+    "Clay",
+    {
+      redClay: {
+        value: 0.75,
+        min: 0,
+        max: 1,
+        step: 0.05,
+      },
+      greenClay: {
+        value: 1,
+        min: 0,
+        max: 1,
+        step: 0.05,
+      },
+      blueClay: {
+        value: 1,
+        min: 0,
+        max: 1,
+        step: 0.05,
+      },
+      metalnessClay: {
+        value: 0.6,
+        min: 0,
+        max: 3,
+        step: 0.1,
+      },
+      roughnessClay: {
+        value: 0.2,
+        min: 0,
+        max: 5,
+        step: 0.1,
+      },
+    },
+    { collapsed: true },
+  );
+
+  const clayMaterialColor = new Color(redClay, greenClay, blueClay);
+  const clayMaterial = new MeshStandardMaterial(
+    {
+      color: clayMaterialColor,
+      metalness: metalnessClay,
+      roughness: roughnessClay,
     },
     { collapsed: true },
   );
@@ -149,7 +197,7 @@ const FloatingShapes = () => {
   } = useControls("Layout", {
     springLayout: folder(
       {
-        springPosition: [25, 1.387, 0],
+        springPosition: [24.350000000000048, 0.46999999999999975, 0],
         springRotation: [0, 0, -1.443],
         springScale: 1.8,
       },
@@ -157,7 +205,7 @@ const FloatingShapes = () => {
     ),
     momoLayout: folder(
       {
-        momoPosition: [-22.3, -3.7, 0],
+        momoPosition: [-22.180999999999983, -4.397999999999962, 0],
         momoRotation: [0.01, -0.26, 1.7],
         momoScale: 3.2,
       },
@@ -165,7 +213,7 @@ const FloatingShapes = () => {
     ),
     cylinderLayout: folder(
       {
-        cylinderPosition: [-16.42, 0.74, 0],
+        cylinderPosition: [-17.223000000000006, 1.1349999999999987, 0],
         cylinderRotation: [-0.3, -0.03, 0],
         cylinderScale: 0.6,
       },
@@ -173,7 +221,7 @@ const FloatingShapes = () => {
     ),
     ringLayout: folder(
       {
-        ringPosition: [-25.6, 3.3, 0],
+        ringPosition: [-24.95999999999993, 3.2469999999999923, 0],
         ringRotation: [1.33, 1.17, 0],
         ringScale: 1,
       },
@@ -189,7 +237,7 @@ const FloatingShapes = () => {
     ),
     plusLayout: folder(
       {
-        plusPosition: [13.42, -0.89, 0],
+        plusPosition: [13.726000000000015, -1.0929999999999993, 0],
         plusRotation: [-0.2, -0.59, 100],
         plusScale: 0.6,
       },
@@ -197,7 +245,7 @@ const FloatingShapes = () => {
     ),
     model7Layout: folder(
       {
-        model7Position: [-13.15, -5.23, 3],
+        model7Position: [-13.679999999999989, -5.110000000000002, 0],
         model7Rotation: [-2.8, 3, 0.5],
         model7Scale: 0.6,
       },
@@ -205,7 +253,7 @@ const FloatingShapes = () => {
     ),
     model8Layout: folder(
       {
-        model8Position: [17.64, -5, 0],
+        model8Position: [18.090000000000035, -4.920000000000002, 0],
         model8Rotation: [-0.455, -0.863, 0.1],
         model8Scale: 0.6,
       },
@@ -230,9 +278,9 @@ const FloatingShapes = () => {
         <Model8 material={shinyMaterial} position={model8Position} rotation={model8Rotation} scale={model8Scale} />
 
         {/* White */}
-        <RingMesh position={ringPosition} rotation={ringRotation} scale={ringScale} />
-        <ConnectorMesh position={plusPosition} rotation={plusRotation} scale={plusScale} />
-        <Model7 position={model7Position} rotation={model7Rotation} scale={model7Scale} />
+        <RingMesh material={clayMaterial} position={ringPosition} rotation={ringRotation} scale={ringScale} />
+        <ConnectorMesh material={clayMaterial} position={plusPosition} rotation={plusRotation} scale={plusScale} />
+        <Model7 material={clayMaterial} position={model7Position} rotation={model7Rotation} scale={model7Scale} />
       </CameraRig>
     </>
   );
@@ -298,30 +346,30 @@ export function Model8({ position, scale, rotation, material }) {
 }
 
 // White
-export function RingMesh({ position, scale, rotation }) {
-  const { nodes, materials } = useGLTF("/3D/model3.glb");
+export function RingMesh({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model3.glb");
 
   return (
     <group position={position} rotation={rotation} scale={scale} dispose={null}>
-      <mesh geometry={nodes.BezierCircle.geometry} material={materials["Material.008"]} />
+      <mesh geometry={nodes.BezierCircle.geometry} material={material} />
     </group>
   );
 }
 
-export function ConnectorMesh({ position, scale, rotation }) {
-  const { nodes, materials } = useGLTF("/3D/model6.glb");
+export function ConnectorMesh({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model6.glb");
   return (
     <group position={position} rotation={rotation} scale={scale} dispose={null}>
-      <mesh geometry={nodes.Retopo_Cylinder014.geometry} material={materials["Material.008"]} />
+      <mesh geometry={nodes.Retopo_Cylinder014.geometry} material={material} />
     </group>
   );
 }
 
-export function Model7({ position, scale, rotation }) {
-  const { nodes, materials } = useGLTF("/3D/model7.glb");
+export function Model7({ position, scale, rotation, material }) {
+  const { nodes } = useGLTF("/3D/model7.glb");
   return (
     <group position={position} rotation={rotation} scale={scale} dispose={null}>
-      <mesh geometry={nodes.Cube014.geometry} material={materials["Material.008"]} />
+      <mesh geometry={nodes.Cube014.geometry} material={material} />
     </group>
   );
 }

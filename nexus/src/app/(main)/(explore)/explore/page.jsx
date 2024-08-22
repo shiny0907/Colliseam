@@ -5,18 +5,23 @@ import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
 import { Tabs, Tab } from "@nextui-org/react";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function ProjectExplore() {
-  const [tags, setTags] = useState([]);
   const supabase = createClient();
   const searchParams = useSearchParams();
-  const { replace } = useRouter();
   const pathname = usePathname();
+  const { replace } = useRouter();
+  const [tags, setTags] = useState([]);
   const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
   const [selectedTags, setSelectedTags] = useState(searchParams.get("t") ? searchParams.get("t").split("_") : []);
+  const [searchResults, setSearchResults] = useState([]);
+  const [newTag, setNewTag] = useState(null);
 
   useEffect(() => {
     fetchTags();
+
+    if (searchQuery) fetchSearchResults(searchQuery);
   }, []);
 
   async function fetchTags() {
@@ -32,6 +37,15 @@ export default function ProjectExplore() {
     else params.delete("search");
 
     replace(`${pathname}?${params.toString()}`);
+
+    if (value) fetchSearchResults(value);
+  }
+
+  async function fetchSearchResults(value) {
+    const { data, error } = await supabase.rpc("search_data_strict", { filter_text: value, result_limit: 5 });
+    if (error) console.error(error);
+    else setSearchResults(data);
+    console.log(data);
   }
 
   function handleTagSelectionChange(selectedTags) {
@@ -40,7 +54,7 @@ export default function ProjectExplore() {
 
     const params = new URLSearchParams(searchParams);
     if (selectedTags.length) {
-      params.set("t", selectedTags.join("+"));
+      params.set("t", selectedTags.join("_"));
     } else {
       params.delete("t");
     }
@@ -54,30 +68,99 @@ export default function ProjectExplore() {
     <div className="flex flex-grow justify-center overflow-x-hidden text-white">
       <section className="flex w-[750px] flex-shrink-0 flex-col border-x border-blackLight">
         <div className="border-b border-blackLight p-5">
-          <SearchBar initialSelection={selectedTags} onSearch={handleSearch} onTagSelectionChange={handleTagSelectionChange} />
+          <SearchBar
+            initialSelection={selectedTags}
+            initialValue={searchQuery}
+            onSearch={handleSearch}
+            onTagSelectionChange={handleTagSelectionChange}
+            newTag={newTag}
+            setNewTag={setNewTag}
+          />
         </div>
-        {searchQuery ? (
+        {searchResults && searchResults.length > 0 ? (
           <div className="border-b border-blackLight">
             <div className="flex w-full flex-col">
               <Tabs
                 aria-label="Explore"
                 variant="underlined"
                 classNames={{
-                  base: "border-b border-blackLight w-full",
+                  base: "border-b border-blackLight w-full text-white/50",
                   tabList: "overflow-x-hidden py-0 px-5",
-                  tab: "py-2 h-12",
+                  tab: "py-2 h-12 font-semibold",
+                  tabContent: "group-data-[selected=true]:text-white",
+                  panel: "p-0",
                 }}
                 color="white"
               >
                 <Tab key="tags" title="Tags">
-                  <div className="flex flex-col">tags</div>
+                  <div className="flex flex-col">
+                    {searchResults.filter((result) => result.table === "tags").length > 0 ? (
+                      searchResults
+                        .filter((result) => result.table === "tags")
+                        .map(({ data }) => (
+                          <div key={data.slug} className="flex w-full items-center hover:bg-blackLight">
+                            <button className="flex-grow py-4 pl-8 text-start font-semibold" onClick={() => setNewTag(data.name)}>
+                              <p>{data.name}</p>
+                              <p className="text-xs text-white/50">{data.num_posts} posts</p>
+                            </button>
+                            <button className="mr-8 rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
+                              {data.is_followed ? "Followed" : "Follow"}
+                            </button>
+                          </div>
+                        ))
+                    ) : (
+                      <div className="flex h-32 w-full items-center justify-center">
+                        <p className="text-2xl font-bold">No Tags Found</p>
+                      </div>
+                    )}
+                  </div>
                 </Tab>
                 <Tab key="projects" title="Projects">
-                  <div className="flex flex-col">projects</div>
+                  <div className="flex flex-col">
+                    {searchResults.filter((result) => result.table === "projects").length > 0 ? (
+                      searchResults
+                        .filter((result) => result.table === "projects")
+                        .map(({ data }) => (
+                          <div key={data.id} className="flex w-full items-center hover:bg-blackLight">
+                            <Link
+                              href={`/projects/${data.name.toLowerCase().replace(/ /g, "-")}`}
+                              className="flex-grow py-4 pl-8 text-start font-semibold"
+                            >
+                              <p>{data.name}</p>
+                              <p className="text-xs text-white/50">{data.full_name}</p>
+                            </Link>
+                          </div>
+                        ))
+                    ) : (
+                      <div className="flex h-32 w-full items-center justify-center">
+                        <p className="text-2xl font-bold">No Projects Found</p>
+                      </div>
+                    )}
+                  </div>
                 </Tab>
 
                 <Tab key="users" title="Users">
-                  <div className="flex flex-col">users</div>
+                  <div className="flex flex-col">
+                    {searchResults.filter((result) => result.table === "profiles").length > 0 ? (
+                      searchResults
+                        .filter((result) => result.table === "profiles")
+                        .map(({ data }) => (
+                          <div key={data.username} className="flex w-full items-center hover:bg-blackLight">
+                            <Link href={`/profile/${data.username}`} className="flex-grow py-4 pl-8 text-start font-semibold">
+                              <p>{data.full_name}</p>
+                              <p className="text-xs text-white/50">{data.followed_by.length} followers</p>
+                            </Link>
+                            <button className="mr-8 rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
+                              {data.is_followed ? "Followed" : "Follow"}
+                            </button>
+                          </div>
+                        ))
+                    ) : (
+                      <div className="flex h-32 w-full items-center justify-center">
+                        <p className="text-2xl font-bold">No Users Found</p>
+                      </div>
+                    )}
+                  </div>
                 </Tab>
               </Tabs>
             </div>
