@@ -87,8 +87,9 @@ export default function Home() {
   const defaultContent =
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
-  //embla Carousl const
-  const [emblaRef, emblaApi] = useEmblaCarousel();
+  //embla Slider
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -97,6 +98,8 @@ export default function Home() {
   const scrollNext = useCallback(() => {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
+
+  const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(emblaApi);
 
   return (
     <SmoothScroll>
@@ -194,7 +197,7 @@ export default function Home() {
             <div className="mx-auto grid w-[90vw] grid-cols-3 gap-16">
               <div className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
                 <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
-                  <Image src={ProjectManagement} className="w-3/5" />
+                  <Image src={ProjectManagement} className="w-3/5" alt="feature section Icon" />
                 </div>
                 <h1 className="font-fira my-8 whitespace-nowrap text-3xl font-bold text-primary">Tailored to Your Interests</h1>
                 <p className="text-pretty text-lg font-semibold">
@@ -204,7 +207,7 @@ export default function Home() {
 
               <div className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
                 <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
-                  <Image src={Goal} className="w-3/5" />
+                  <Image src={Goal} className="w-3/5" alt="feature section Icon" />
                 </div>
                 <h1 className="font-fira my-8 whitespace-nowrap text-3xl font-bold text-primary">Flexible Opportunities</h1>
                 <p className="text-pretty text-lg font-semibold">
@@ -214,7 +217,7 @@ export default function Home() {
 
               <div className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
                 <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
-                  <Image src={Clock} className="w-3/5" />
+                  <Image src={Clock} className="w-3/5" alt="feature section Icon" />
                 </div>
                 <h1 className="font-fira my-8 whitespace-nowrap text-3xl font-bold text-primary">Get Started Quickly</h1>
                 <p className="text-pretty text-lg font-semibold">
@@ -231,7 +234,7 @@ export default function Home() {
 
           <div className="mx-auto flex w-[90vw] items-center justify-between">
             <div className="flex w-1/2 flex-col justify-center self-end overflow-hidden">
-              <Image src={CollaboratePic} className="w-[90%]" />
+              <Image src={CollaboratePic} className="w-[90%]" alt="Collaborate Section Image" />
             </div>
 
             <div className="w-[45%]">
@@ -273,49 +276,69 @@ export default function Home() {
               <BsArrowLeft className="stroke-1" />
             </button>
 
-            <div className="embla flex w-full pt-12" ref={emblaRef}>
-              {[
-                {
-                  message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
+            <main className="flex w-full flex-col items-center gap-8">
+              <div className="embla flex w-full pt-12" ref={emblaRef}>
+                <div className="embla__container">
+                  {[
+                    {
+                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
                       discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
-                  image: TestimonialPic1,
-                  name: "Abraham A.",
-                  job: "Full-Stack Developer",
-                },
-                {
-                  message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
+                      image: TestimonialPic1,
+                      name: "Abraham A.",
+                      job: "Full-Stack Developer",
+                    },
+                    {
+                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
                       discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
-                  image: TestimonialPic1,
-                  name: "Abraham A.",
-                  job: "Full-Stack Developer",
-                },
-                {
-                  message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
+                      image: TestimonialPic1,
+                      name: "Abraham A.",
+                      job: "Full-Stack Developer",
+                    },
+                    {
+                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
                       discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
-                  image: TestimonialPic1,
-                  name: "Abraham A.",
-                  job: "Full-Stack Developer",
-                },
-              ].map(({ message, image, name, job }, i) => (
-                <div key={i} className="embla__slide flex flex-col items-center gap-8">
-                  <p className="relative w-[60vw] text-center text-2xl font-semibold leading-relaxed">
-                    {message}
-                    <span className="absolute -left-16 -top-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
-                    <span className="absolute -bottom-16 -right-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
-                  </p>
+                      image: TestimonialPic1,
+                      name: "Abraham A.",
+                      job: "Full-Stack Developer",
+                    },
+                    {
+                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
+                      discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
+                      image: TestimonialPic1,
+                      name: "Abraham A.",
+                      job: "Full-Stack Developer",
+                    },
+                  ].map(({ message, image, name, job }, i) => (
+                    <div key={i} className="embla__slide flex flex-col items-center gap-8">
+                      <p className="relative w-[60vw] text-center text-2xl font-semibold leading-relaxed">
+                        {message}
+                        <span className="absolute -left-16 -top-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
+                        <span className="absolute -bottom-16 -right-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
+                      </p>
 
-                  <div className="flex items-center gap-3">
-                    <Image src={image} className="size-12" alt={`${name}'s avatar`} />
-                    <div className="flex flex-col gap-0">
-                      <h2 className="text-lg font-medium leading-snug">{name}</h2>
-                      <p className="text-md font-semibold text-white/70">{job}</p>
+                      <div className="flex items-center gap-3">
+                        <Image src={image} className="size-12" alt={`${name}'s avatar`} />
+                        <div className="flex flex-col gap-0">
+                          <h2 className="text-lg font-medium leading-snug">{name}</h2>
+                          <p className="text-md font-semibold text-white/70">{job}</p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+              <div className="flex items-center gap-2">
+                {scrollSnaps.map((_, index) => (
+                  <DotButton
+                    key={index}
+                    onClick={() => onDotButtonClick(index)}
+                    className={`size-3 rounded-full bg-white/70 duration-300 ${selectedIndex === index ? "w-7 !bg-primary" : ""}`}
+                  />
+                ))}
+              </div>
+            </main>
 
-            <button className="embla__next flex h-12 w-12 items-center justify-center rounded-full bg-blackLight" onClick={scrollPrev}>
+            <button className="embla__next flex h-12 w-12 items-center justify-center rounded-full bg-blackLight" onClick={scrollNext}>
               <BsArrowLeft className="rotate-180 stroke-1" />
             </button>
           </div>
@@ -359,7 +382,7 @@ export default function Home() {
                 </Accordion>
               </div>
               <div className="flex min-h-96 w-2/6 flex-col place-content-center">
-                <Image src={AboutUsPic} width={"18rem"} height={"18rem"} className="place-self-center" />
+                <Image src={AboutUsPic} alt="about us pic" width={"18rem"} height={"18rem"} className="place-self-center" />
               </div>
 
               <div className="min-h-96 w-2/6">
@@ -442,5 +465,50 @@ const TextReveal = ({ message }) => {
         {message}
       </h1>
     </section>
+  );
+};
+
+const useDotButton = (emblaApi) => {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState([]);
+
+  const onDotButtonClick = useCallback(
+    (index) => {
+      if (!emblaApi) return;
+      emblaApi.scrollTo(index);
+    },
+    [emblaApi],
+  );
+
+  const onInit = useCallback((emblaApi) => {
+    setScrollSnaps(emblaApi.scrollSnapList());
+  }, []);
+
+  const onSelect = useCallback((emblaApi) => {
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    onInit(emblaApi);
+    onSelect(emblaApi);
+    emblaApi.on("reInit", onInit).on("reInit", onSelect).on("select", onSelect);
+  }, [emblaApi, onInit, onSelect]);
+
+  return {
+    selectedIndex,
+    scrollSnaps,
+    onDotButtonClick,
+  };
+};
+
+const DotButton = (props) => {
+  const { children, ...restProps } = props;
+
+  return (
+    <button type="button" {...restProps}>
+      {children}
+    </button>
   );
 };

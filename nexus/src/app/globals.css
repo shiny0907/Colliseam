@@ -373,3 +373,9 @@ input:-internal-autofill-selected {
   color: rgb(37, 99, 235);
   cursor: pointer;
 }
+
+.embla__container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%; /* Each slide covers 80% of the viewport */
+}

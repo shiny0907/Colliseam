@@ -11,7 +11,7 @@ function Footer() {
     <footer className="rounded-t-[3rem] bg-[#151515]">
       <div className="mx-auto flex w-[90vw] justify-between py-16">
         <div className="flex w-2/5 flex-col gap-8">
-          <Image src={Logo} className="w-40" />
+          <Image src={Logo} className="w-40" alt="Nexus Logo in Footer" />
           <p className="text-xl font-normal text-white/80">
             Nexus is a platform that connects designers and developers to collaborate on innovative projects and grow together.
           </p>
@@ -24,21 +24,27 @@ function Footer() {
           <div className="flex flex-col gap-4">
             <h1 className="text-lg font-semibold text-white">Resources</h1>
             {["Events", "Events", "Events", "Events"].map((item, i) => (
-              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white">
+                {item}
+              </button>
             ))}
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-lg font-semibold text-white">Partners</h1>
             {["Funding", "Funding", "Funding", "Funding"].map((item, i) => (
-              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white">
+                {item}
+              </button>
             ))}
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-lg font-semibold text-white">Legal</h1>
             {["Privacy Policy", "Terms of Service", "Terms of Use"].map((item, i) => (
-              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white"> {item} </button>
+              <button key={i} className="w-fit text-base font-normal text-white/40 transition-all ease-in-out hover:text-white">
+                {item}
+              </button>
             ))}
           </div>
         </div>
