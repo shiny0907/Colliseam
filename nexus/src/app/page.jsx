@@ -14,7 +14,7 @@ import { Accordion, AccordionItem } from "@nextui-org/accordion";
 
 // Images/Icons
 import { BsArrowLeft } from "react-icons/bs";
-import { BiChevronRight } from "react-icons/bi";
+import { BiChevronRight, BiPlus } from "react-icons/bi";
 import { FaPlay } from "react-icons/fa";
 
 import ProjectManagement from "../../public/images/Project-Management.png";
@@ -249,9 +249,12 @@ export default function Home() {
                     key={title}
                     aria-label={title}
                     title={title}
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
+                    indicator={<BiPlus className="size-6 rotate-180" />}
                     startContent={<Image src={image} className="size-8" alt={`${title}'s icon`} />}
                     className="my-2 rounded-xl border border-white/10 bg-[#151515]"
+                    classNames={{
+                      indicator: "rotate-0 data-[open=true]:rotate-0 rtl:-rotate-180 rtl:data-[open=true]:rotate-0",
+                    }}
                   >
                     {content}
                   </AccordionItem>
