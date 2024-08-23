@@ -6,14 +6,14 @@ export default async function Messages({ params }) {
 
     return (
         <div className="h-full grid grid-cols-4 ">
-        <div className="p-5">
-            <div className="col-span-1 flex flex-col">
-                
+            <div className="p-5">
+                <div className="col-span-1 flex flex-col">
+                    
+                </div>
+                <div className="col-span-3 text-white">
+                    {params.username}        
+                </div>
             </div>
-            <div className="col-span-3">
-                {params.username}        
-            </div>
-        </div>
         </div>
     );
 }

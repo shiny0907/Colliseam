@@ -6,10 +6,12 @@ import Loading from "../../ui/components/loading";
 import { Follow, Portfolio, Message, Edit } from "../../ui/components/profileIcons";
 import { FaCheck } from "react-icons/fa6";
 import { IoEllipsisHorizontal } from "react-icons/io5";
+import { useRouter } from "next/navigation";
 
 export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, initialFollowing, isFollowedBy, isSelf }) {
   const supabase = createClient();
   const fac = new FastAverageColor();
+  const router = useRouter();
 
   const [bannerBackground, setBannerBackground] = useState(null);
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
@@ -34,6 +36,27 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
     }
 
     setIsFollowing(data);
+  }
+
+  async function goToMessages() {
+    const { data: {user}, error: userError} = await supabase.auth.getUser();
+    const { data: profileData, error: profileError } = await supabase.from('profiles').select('id').eq('username', username);
+    try{
+      const { data, error } = await supabase
+        .from('messages_info')
+        .insert([{
+          user_id: user.id,
+          recipient_id: profileData[0].id,
+          blocked: false,
+        }])
+        .select()
+      
+      if (error) throw error;
+      
+    } catch(error) {
+      console.log(error);
+    }
+    router.push(`/messages/u/${username}`);
   }
 
   return (
@@ -70,7 +93,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                       {/* <Follow size="1.5em" className="mr-1" followed /> */}
                       Followed
                     </button>
-                    <button className="mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black">
+                    <button onClick={() => router.push(`/messages/u/${username}`)} className="mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black">
                       <Message size="1.25em" />
                     </button>
                   </>
