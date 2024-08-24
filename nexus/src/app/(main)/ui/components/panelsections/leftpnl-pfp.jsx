@@ -3,9 +3,11 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { createClient } from "@/utils/supabase/client";
+import { useRouter } from "next/navigation";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const supabase = createClient();
+  const router = useRouter();
 
   const logout = async () => {
     const { data, error } = await supabase.auth.signOut();
@@ -31,7 +33,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           height={80}
         />
         <p className="text-lg font-bold">{fullName}</p>
-        <button className="mx-8 flex w-full justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold hover:bg-white hover:text-black">
+        <button onClick={() => router.push('/profile/edit')} className="mx-8 flex w-full justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold hover:bg-white hover:text-black">
           Edit Your Profile
         </button>
       </div>

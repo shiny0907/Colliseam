@@ -38,24 +38,6 @@
   font-family: "Futura PT";
 }
 
-.fullscreen {
-  width: calc(100vw - 10px) !important;
-  height: 100% !important;
-  border-radius: 0 !important;
-  transform: translateY(0) !important;
-}
-
-.button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-weight: 600;
-
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-}
-
 .gra-blueToCyan {
   background: linear-gradient(to right, rgb(var(--primary)), rgb(var(--cyan)));
   background-clip: text;
@@ -372,4 +354,39 @@ input:-internal-autofill-selected {
 .tiptap a {
   color: rgb(37, 99, 235);
   cursor: pointer;
+}
+
+/* Landing */
+.fullscreen {
+  width: calc(100vw - 10px) !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  transform: translateY(0) !important;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+}
+
+.embla__container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%; /* Each slide covers 80% of the viewport */
+}
+
+.embla {
+  overflow: hidden;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  /* max-width: 100%; */
 }

@@ -44,6 +44,6 @@ export async function signup(formData: FormData) {
     redirect("/error");
   }
 
-  revalidatePath("/auth/notification", "layout");
-  redirect("/auth/notification");
+  revalidatePath("/confirmation", "layout");
+  redirect("/confirmation");
 }

@@ -101,7 +101,7 @@ export function ProfileTooltip({
                     </button>
                   ) : (
                     <button
-                      className="flex items-center rounded-full border border-white bg-black px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
+                      className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white"
                       onClick={handleFollow}
                     >
                       Follow

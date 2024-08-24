@@ -59,6 +59,7 @@ export default function SignUpPage() {
 
   const handleSubmitStep1 = async (event) => {
     event.preventDefault();
+    console.log('Submit button clicked')
 
     const formData = new FormData(event.target);
     const email = formData.get("email");
@@ -85,6 +86,7 @@ export default function SignUpPage() {
     const accExists = async () => {
       const exists = await accountExists(email);
       if (exists === true) {
+        validationErrors.email = "Account with this email already exists.";
         return true;
       } else {
         return false;
@@ -96,6 +98,7 @@ export default function SignUpPage() {
     } else if (!email.includes("@")) {
       validationErrors.email = "Please enter a valid email.";
     } else if ((await accExists()) === true) {
+      console.log("Account with this email already exists.");
       validationErrors.email = "Account with this email already exists.";
     }
 
@@ -197,7 +200,7 @@ export default function SignUpPage() {
           <form className="w-full" onSubmit={handleSubmitStep1}>
             {error && (
               <label className="text-sm font-medium text-red-500">
-                {error.username} {error.password}
+                {error.email}
               </label>
             )}
 
@@ -206,7 +209,8 @@ export default function SignUpPage() {
                 placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/30"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
+                onChange={() => setError({ ...error, email: "" })}
               />
             </div>
 
@@ -224,8 +228,14 @@ export default function SignUpPage() {
                   placeholder="Password"
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/30"
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
+                  onChange={() => setError({ ...error, password: "" })}
                 />
+                {error && (
+                  <label className="text-sm font-medium text-red-500 mt-4">
+                    {error.password}
+                  </label>
+                )}
               </div>
             </div>
 

@@ -44,7 +44,11 @@ export default function SetupProfile() {
     full_name: "",
     avatar_url: "",
     website: "",
-    aboutme: "",
+    aboutme: {
+      "bio": "Hi! I'm an alt account, and currently testing the accounts setup to see how well it works.",
+      "title": "Alt Account",
+      "subtitle": "",
+    },
     skills: [],
     uemail: "",
     banner_url: "",
@@ -121,21 +125,35 @@ export default function SetupProfile() {
         }
         break;
       case 5:
-        if (user.aboutme === "") {
+        if (user.aboutme.title === "") {
+          setError("Title cannot be empty");
+          console.log("Validation failed: Title cannot be empty");
+          return false;
+        } else if(user.aboutme.title.length < 5) {
+          setError("Title must be at least 5 characters long");
+          console.log("Validation failed: Title must be at least 5 characters long");
+          return false;
+        }
+        break;
+      case 6:
+        if (user.aboutme.bio === "") {
           setError("About me cannot be empty");
           console.log("Validation failed: About me cannot be empty");
           return false;
-        } else if(user.aboutme.length < 50) {
+        } else if(user.aboutme.bio.length < 50) {
           setError("About me must be at least 50 characters long");
           console.log("Validation failed: About me must be at least 50 characters long");
           return false;
-        } else if(user.aboutme.length > 200) {
+        } else if(user.aboutme.bio.length > 200) {
           setError("About me must be at most 200 characters long");
           console.log("Validation failed: About me must be at most 200 characters long");
           return false;
         }
         break;
-      default:
+      case 7:
+        return true
+        // break;
+        default:
         // Handle unexpected question numbers
         console.log("Unexpected question number: ", questionNumber);
         return false;
@@ -212,7 +230,8 @@ export default function SetupProfile() {
         throw storageError
       }
 
-      const { error } = await supabase.from('profiles').update([
+      const { error } = await supabase.from('profiles')
+      .update([
         {
           username: user.username,
           full_name: user.full_name,
@@ -224,9 +243,8 @@ export default function SetupProfile() {
           banner_url: user.banner_url,
           connections: user.connections,
           availability: user.availability,
-          dateCreated: user.dateCreated,
         }
-      ])
+      ]).eq('id', data.user.id)
       if (error) {
         console.log("Error creating profile: ", error.message)
       }
@@ -362,8 +380,35 @@ export default function SetupProfile() {
             </div>
           </div>
 
-          {/* Question 5 */}
           <div className={`${questionNumber === 5 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+            border border-blackLighter rounded-3xl`}>
+            <div className='w-1/2 text-center'>
+              <h1 className='text-3xl font-bold'>What do you want to be known as? </h1>
+            </div>
+            <p className='text-sm text-gray2 font-medium'>This will be your title (e.g. Full-stack Developer, Frontend Developer)</p>
+            <input 
+              type="text"
+              className='w-1/2 bg-blackLighter text-white font-semibold text-sm rounded-full px-4 py-2 mt-2 focus:outline-none' 
+              placeholder='e.g. nexdev.org'
+              onChange={(e) => setUser(prevUser => ({
+                ...prevUser,
+                aboutme: {
+                  ...prevUser.aboutme,
+                  title: e.target.value
+                }
+              }))}
+            />
+            <div className='w-2/3 text-center'>
+              <p className='text-red-500 text-sm'>{error}</p>
+            </div>
+            <div className='flex space-x-2'>
+              <button onClick={gobackQuestion} className='w-max bg-white text-black font-semibold text-sm rounded-full px-4 py-2 mt-2'>Go back</button>
+              <button onClick={advanceQuestion} className='w-max bg-primary text-white font-semibold text-sm rounded-full px-4 py-2 mt-2'>Continue</button>
+            </div>
+          </div>
+
+          {/* Question 5 */}
+          <div className={`${questionNumber === 6 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
             border border-blackLighter rounded-3xl`}>
             <div className='w-1/2 text-center'>
               <h1 className='text-3xl font-bold'>Help us get to know you better.</h1>
@@ -374,7 +419,13 @@ export default function SetupProfile() {
               className='no-scrollbar mt-2 w-2/3 px-4 py-2 border-blackLighter rounded-xl bg-blackLight outline-none text-white resize-none'
               rows={5}
               placeholder='e.g. I am a software developer who loves to code and build things. By night I am a musician who plays the guitar and sings. I also enjoy watching cat videos while eating pizza.'
-              onChange={(e) => setUser({...user, aboutme: e.target.value})}
+              onChange={(e) => setUser(prevUser => ({
+                  ...prevUser,
+                aboutme: {
+                  ...prevUser.aboutme,
+                  bio: e.target.value
+                }
+              }))}
               maxLength={200}
             />
             <CharacterCounter value={user.aboutme} maxLength={200} textColor={'white'} size={'sm'} className={`ml-[17rem]`} />
@@ -388,7 +439,7 @@ export default function SetupProfile() {
           </div>
           
           {/* Confirmation */}
-          <div className={`${questionNumber === 6 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
+          <div className={`${questionNumber === 7 ? `visible` : `hidden`} w-1/2 h-2/3 flex flex-col items-center justify-center 
             border border-blackLighter rounded-3xl`}>
             <div className='w-1/2 text-center'>
               <h1 className='text-3xl font-bold'>Happy with your responses?</h1>

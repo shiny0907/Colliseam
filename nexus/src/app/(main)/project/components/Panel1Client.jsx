@@ -91,7 +91,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
         )}
         {isMember && (
           <Link
-            href={`/m/p/${prjName}`}
+            href={`/messages/p/${prjName}`}
             className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
           >
             <h1 className="font-bold text-sm">Go to Chat</h1>
@@ -122,7 +122,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
           >
             {!isOwner && (
               <DropdownItem className="text-white" textValue="Contact Owner">
-                <Link href={`/m/${projectOwner}`} className="flex w-full items-center space-x-2">
+                <Link href={`/messages/u/${projectOwner}`} className="flex w-full items-center space-x-2">
                   <p className="mr-4">Contact Owner</p>
                 </Link>
               </DropdownItem>
