@@ -50,6 +50,7 @@ export default function Home() {
     setIsFullScreen(true);
     videoContainerRef.current.classList.add("fullscreen");
     videoContainerRef.current.currentTime = 0;
+    // videoContainerRef.current.
 
     setTimeout(() => {
       lenis.scrollTo("#video", {
@@ -281,11 +282,12 @@ export default function Home() {
                 <div className="embla__container">
                   {[
                     {
-                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
-                      discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
+                      message: `I’ve always struggled to find the right projects and people to work with. With Nexus, I hope to minimize that 
+                      struggle, and help others land their dream projects and create amazing things together. If you give people the right
+                      tools, they can create wonderful things.`,
                       image: TestimonialPic1,
                       name: "Abraham A.",
-                      job: "Full-Stack Developer",
+                      job: "Founder/CEO",
                     },
                     {
                       message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project

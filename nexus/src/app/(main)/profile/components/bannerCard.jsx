@@ -15,6 +15,8 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
 
   const [bannerBackground, setBannerBackground] = useState(null);
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
+  const [disableButton, setDisableButton] = useState(false);
+  const [dmCreated, setDmCreated] = useState(true);
 
   useEffect(() => {
     if (!bannerUrl) {
@@ -38,26 +40,61 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
     setIsFollowing(data);
   }
 
-  async function goToMessages() {
+  const checkDMCreated = async () => {
     const { data: {user}, error: userError} = await supabase.auth.getUser();
-    const { data: profileData, error: profileError } = await supabase.from('profiles').select('id').eq('username', username);
     try{
+      const { data: profileData, error: profileError } = await supabase.from('profiles').select('id').eq('username', username);
       const { data, error } = await supabase
-        .from('messages_info')
+        .from('active_messages')
+        .select('*')
+        .eq('recipient_id', profileData[0].id);
+      
+      if (error) throw error;
+      if(profileError) throw profileError;
+      
+      if(data.length > 0) {
+        disableBtn();
+        router.push(`/messages/u/${username}`);
+      } else {
+        goToCreateMessages();
+      }
+    } catch(error) {
+      console.log
+    }
+  }
+  
+
+  async function goToCreateMessages() {
+    const { data: {user}, error: userError} = await supabase.auth.getUser();
+    try{
+      const { data: profileData, error: profileError } = await supabase.from('profiles').select('id').eq('username', username);
+      const { data, error } = await supabase
+        .from('active_messages')
         .insert([{
           user_id: user.id,
           recipient_id: profileData[0].id,
-          blocked: false,
         }])
         .select()
       
       if (error) throw error;
+      if(profileError) throw profileError;
+      
+      disableBtn();
+      router.push(`/messages/u/${username}`);
       
     } catch(error) {
       console.log(error);
     }
-    router.push(`/messages/u/${username}`);
   }
+
+  const disableBtn = () => {
+    setDisableButton(true);
+    setTimeout(() => {
+      setDisableButton(false);
+    }, 3000);
+  }
+
+  
 
   return (
     <section
@@ -93,7 +130,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                       {/* <Follow size="1.5em" className="mr-1" followed /> */}
                       Followed
                     </button>
-                    <button onClick={() => router.push(`/messages/u/${username}`)} className="mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black">
+                    <button onClick={checkDMCreated} className={`${disableButton ? `disabled` : `enabled`} mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black`}>
                       <Message size="1.25em" />
                     </button>
                   </>
