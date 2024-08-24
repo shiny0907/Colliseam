@@ -396,7 +396,7 @@ const TextReveal = ({ message }) => {
   let words = message.split(" ");
 
   return (
-    <section className="font-futura flex h-[80vh] items-center justify-center text-3xl">
+    <section className="font-futura flex h-screen items-center justify-center text-3xl">
       <div className="relative">
         <p ref={paraRef} className="z-2 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {
