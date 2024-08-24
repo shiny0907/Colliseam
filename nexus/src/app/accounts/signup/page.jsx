@@ -206,7 +206,7 @@ export default function SignUpPage() {
                 placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/30"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
               />
             </div>
 
@@ -224,7 +224,7 @@ export default function SignUpPage() {
                   placeholder="Password"
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/30"
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
                 />
               </div>
             </div>

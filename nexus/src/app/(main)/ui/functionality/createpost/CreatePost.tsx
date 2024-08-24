@@ -87,7 +87,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
 
   const headerData: HeaderData = {
     username: username,
-    time: "June 18 2024, at 11:05pm",
+    time: "",
     profilePicture: profilePicture,
     postTypes: typesData,
     postType: postType,
@@ -194,16 +194,16 @@ export default function createPost({ onClose }: { onClose: Function }) {
   }, []);
 
   return (
-    <form className="no-scrollbar flex w-full flex-col overflow-x-hidden rounded-3xl border border-white/10 bg-[#111111] p-5 text-white">
+    <form className="no-scrollbar flex w-full flex-col overflow-x-hidden rounded-3xl border border-white/10 bg-black p-5 text-white">
       <TagsContext.Provider value={tagsContextValue}>
         <Header {...headerData} />
       </TagsContext.Provider>
-      <div className="flex flex-col gap-y-2 pt-7">
+      <div className="flex flex-col gap-y-2 pt-5">
         <textarea
           rows={1}
           ref={titleRef}
           placeholder="Title"
-          className="resize-none bg-transparent text-lg font-semibold text-white outline-0 placeholder:text-white/50"
+          className="resize-none bg-transparent font-semibold text-base text-white outline-0 placeholder:text-white/50"
         />
         <AreaContext.Provider value={areaContextValue}>
           {areas?.map((area: any, index: number) => {
@@ -211,15 +211,15 @@ export default function createPost({ onClose }: { onClose: Function }) {
           })}
         </AreaContext.Provider>
       </div>
-      <div className="mt-4 flex flex-row justify-between">
-        <button type="button" onClick={() => onClose()} className="rounded-full bg-[#222222] px-4 py-2">
+      <div className="mt-5 flex flex-row justify-between">
+        <button type="button" onClick={() => onClose()} className="rounded-full bg-blackLight text-sm font-bold px-4 py-2 hover:bg-white hover:text-black">
           Cancel
         </button>
         <button
           type="button"
           disabled={!submitable}
           onClick={() => submitPost()}
-          className={"rounded-full px-4 py-2 " + (submitable ? "bg-[#2746E6]" : "bg-[#2746E6]/50")}
+          className={"rounded-full text-sm font-bold px-4 py-2 " + (submitable ? "bg-primary" : "bg-primary/50")}
         >
           Post
         </button>

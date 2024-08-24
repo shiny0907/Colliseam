@@ -1,0 +1,97 @@
+'use client'
+import { useState, useEffect } from 'react';
+import { createClient } from '@/utils/supabase/client';
+import Link from 'next/link';
+import Image from 'next/image';
+import Search from "@/app/(main)/home/components/search";
+
+export default function ActiveMessages() {
+    const [usersData, setUsersData] = useState([]);
+    const supabase = createClient();
+    
+    useEffect(() => {
+        const getMembers = async () => {
+            let user_ids = [];
+            let users = [];
+
+            const { data: {user}, error: userError } = await supabase.auth.getUser();
+            if (userError) {
+                console.error(userError);
+                return;
+            }
+
+            const { data, error } = await supabase
+                .from('active_messages')
+                .select('*')
+                .eq('user_id', user.id);
+            if (error) {
+                console.error(error);
+                return;
+            }
+
+            if (data && data.length > 0) {
+                user_ids = data.map((message) => message.recipient_id);
+                console.log('User_ids are: ' + user_ids);
+            }
+
+            for (const memb of user_ids) {
+                try {
+                    const { data: userData, error: userError } = await supabase
+                        .from('profiles')
+                        .select('*')
+                        .eq('id', memb)
+                        .single();
+                    if (userError) throw userError;
+
+                    if (userData) {
+                        users.push(userData);
+                    }
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+            setUsersData(users);
+        };
+
+        getMembers();
+    }, []);
+
+    return (
+        <nav className="z-0 w-72 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
+            <div className='flex flex-col text-white w-full'>
+                <div className='w-full flex items-center border-b border-blackLighter py-5 '>
+                    <Search />
+                </div>
+                <div className='p-5'>
+                    <h1 className='text-xl font-bold'>Active</h1>
+                </div>
+                <div className='flex flex-col p-5'>
+                    <h1 className='text-xl font-bold'>Messages</h1>
+                    <div className='flex flex-col space-y-2'>
+                        {usersData.map((user, index) => (
+                            <Link key={index} href={`/messages/u/${user.username}`}>
+                                <div className='flex items-center space-x-2 text-white hover:bg-white/30 px-5 py-4 rounded-xl'>
+                                    <Image 
+                                        width={40} 
+                                        height={40} 
+                                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
+                                        className='rounded-full' 
+                                    />
+                                    <div className='grid grid-cols-3'>
+                                        <div className='flex flex-col col-span-2'>
+                                            <h1 className='text-lg font-bold'>{user.username}</h1>
+                                            <p>{/*Last message sent*/}</p>
+                                        </div>
+                                        <div className='col-span-1'>
+                                            {/* Messages unread */}
+                                        </div>
+                                    </div>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </nav>
+    );
+}
