@@ -25,7 +25,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
           <div className="relative">
             <button
               type="button"
-              className="flex h-7 flex-row items-center rounded-full bg-[#2746E6] px-3 text-sm"
+              className="flex h-7 flex-row items-center rounded-full bg-primary px-3 text-sm"
               onClick={() => toggleTypes(!displayTypes)}
             >
               {postType === "" ? (
