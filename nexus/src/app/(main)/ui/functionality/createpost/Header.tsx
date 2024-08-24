@@ -40,13 +40,13 @@ export default function Header({ username, time, profilePicture, postTypes, post
               )}
             </button>
             {displayTypes && (
-              <div className="fixed z-10 w-40 mt-2 rounded-xl border border-white/10 bg-[#111111] p-3 text-white">
+              <div className="fixed z-10 w-40 mt-2 flex flex-col gap-0.5 rounded-xl border border-white/10 bg-black p-2 text-white">
                 {postTypes.map((typeName, typeIndex) => {
                   return (
                     <button
                       key={typeIndex}
                       type="button"
-                      className="w-full text-nowrap rounded-xl px-3 py-2 text-left text-sm hover:bg-[#222222]"
+                      className="w-full text-nowrap rounded-lg px-2 py-1.5 text-left text-sm font-semibold hover:bg-blackLight"
                       onClick={() => {
                         setPostType(typeName);
                         toggleTypes(false);
@@ -62,7 +62,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
 
           {postTags.map((tagName, tagIndex) => {
             return (
-              <div key={tagIndex} className="flex flex-none flex-row items-center rounded-full bg-[#222222] p-1 px-3 text-sm">
+              <div key={tagIndex} className="flex flex-none flex-row items-center rounded-full bg-blackLight p-1 px-3 text-sm">
                 {tagName}
                 <button
                   type="button"
@@ -80,7 +80,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
           })}
           <button
             type="button"
-            className="flex h-7 flex-row items-center rounded-full bg-[#222222] px-3 text-sm"
+            className="flex h-7 flex-row items-center rounded-full bg-blackLight px-3 text-sm"
             onClick={() => toggleMenu(!displayMenu)}
           >
             <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg" className="size-3">
