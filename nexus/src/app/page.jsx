@@ -15,7 +15,6 @@ import { Accordion, AccordionItem } from "@nextui-org/accordion";
 // Images/Icons
 import { BsArrowLeft } from "react-icons/bs";
 import { BiChevronRight, BiPlus } from "react-icons/bi";
-import { FaPlay } from "react-icons/fa";
 
 import ProjectManagement from "../../public/images/Project-Management.png";
 import Clock from "../../public/images/Clock.png";
@@ -30,8 +29,7 @@ import TestimonialPic1 from "../../public/images/TestimonialPic.png";
 import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 // Animations/Libraries
-import { useLenis } from "@studio-freight/react-lenis";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, progress, useScroll, useSpring, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { Leva } from "leva";
 import { Loader } from "@react-three/drei";
@@ -40,49 +38,9 @@ import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 
 export default function Home() {
-  const lenis = useLenis();
-  const [isFullScreen, setIsFullScreen] = useState(false);
-
-  const videoContainerRef = useRef(null);
-
-  const fullscreenAndPlay = () => {
-    if (isFullScreen) return;
-    setIsFullScreen(true);
-    videoContainerRef.current.classList.add("fullscreen");
-    videoContainerRef.current.currentTime = 0;
-    // videoContainerRef.current.
-
-    setTimeout(() => {
-      lenis.scrollTo("#video", {
-        lock: true,
-        onComplete: () => lenis.stop(),
-      });
-    }, 200);
-  };
-
-  const turnOffFullscreen = () => {
-    if (!isFullScreen) return;
-    setIsFullScreen(false);
-    videoContainerRef.current.classList.remove("fullscreen");
-    setTimeout(() => {
-      lenis.start();
-    }, 300);
-  };
-
-  const scrollToVideo = () => {
-    lenis.scrollTo("#video", {
-      duration: 0.5,
-      easing: function easeInCubic(t) {
-        return t * t * t;
-      },
-      lock: true,
-      offset: -120,
-      onComplete: fullscreenAndPlay,
-    });
-  };
-
-  const { scrollYProgress } = useScroll({ target: videoContainerRef, offset: ["start 80%", "end end"] });
-  const width = useTransform(scrollYProgress, [0, 1], ["40%", "90%"]);
+  const slideShowContainerRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: slideShowContainerRef, offset: ["start 80%", "end end"] });
+  const width = useTransform(scrollYProgress, [0, 1], ["60%", "90%"]);
 
   //Accordian
   const defaultContent =
@@ -115,7 +73,7 @@ export default function Home() {
         </div>
         <Loader containerStyles={{ position: "fixed", top: 0, left: 0, background: "#111", scale: 2, height: "100vh" }} />
 
-        <NavbarLanding isFullScreen={isFullScreen} />
+        <NavbarLanding />
 
         <header className="relative flex min-h-[90vh] items-center justify-center">
           <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
@@ -126,32 +84,25 @@ export default function Home() {
             <p className="my-10 text-2xl font-semibold text-white/75 xl:text-3xl">
               Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
             </p>
-            <div className="flex justify-center gap-4 font-bold">
-              <Link href="/accounts/login" className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-lg text-black">
-                Sign In
-              </Link>
-              <button onClick={scrollToVideo} className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-lg">
-                <FaPlay />
-                Play Reel
-              </button>
-            </div>
+            <Link href="/accounts/login" className="button flex items-center gap-4 bg-white text-xl font-semibold text-black">
+              Get Started <BsArrowLeft className="size-4 rotate-180 stroke-1" />
+            </Link>
           </div>
         </header>
 
-        <section id="video" className="min-h-screen">
+        {/* Slideshow */}
+        <section className="min-h-screen">
           <motion.div
-            onClick={turnOffFullscreen}
-            ref={videoContainerRef}
+            ref={slideShowContainerRef}
             style={{ width: width }}
-            className="relative mx-auto h-[85vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight"
+            className="relative mx-auto h-[85vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight ease-out"
           >
-            <div className="h-full w-full bg-blackLight"></div>
+            {/* <div className="h-full w-full bg-blackLight"></div> */}
           </motion.div>
         </section>
 
         <TextReveal
-          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that
-      place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
+          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
         />
 
         <section className="flex min-h-[85vh] flex-col justify-between">
@@ -398,10 +349,10 @@ export default function Home() {
         </section>
 
         <TextReveal
-          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
+          message={`Behind Nexus is a team of developers, designers, who are passionate about creating a platform that truly serves its users. We’re here to support you every step of the way, whether you’re looking for your next project, seeking advice, or ready to collaborate with others.`}
         />
 
-        <section className="mx-auto flex h-screen w-[60vw] flex-col items-center justify-center gap-16">
+        <section className="mx-auto flex h-screen flex-col items-center justify-center gap-16">
           <h1 className="font-fira whitespace-nowrap text-center text-5xl font-extrabold leading-tight">
             Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
           </h1>
@@ -436,19 +387,53 @@ const SectionTitle = ({ sectionName, heading, subHeading }) => {
 };
 
 const TextReveal = ({ message }) => {
-  const { scrollYProgress } = useScroll();
+  const paraRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: paraRef,
+    offset: ["start 0.95", "center center"],
+  });
+
+  let words = message.split(" ");
 
   return (
-    <section className="flex h-[80vh] items-center">
-      <motion.h1
-        className="font-futura relative mx-auto w-[58vw] text-justify text-2xl"
-        style={{
-          textAlignLast: "center",
-        }}
-      >
-        {message}
-      </motion.h1>
+    <section className="font-futura flex h-[80vh] items-center justify-center text-2xl">
+      <div className="relative">
+        <p ref={paraRef} className="z-2 mx-auto flex w-[58vw] flex-wrap justify-center">
+          {words.map((word, i) => {
+            let start = i / words.length;
+            let end = start + 1 / words.length;
+
+            return (
+              <Word key={i} range={[start, end]} progress={scrollYProgress}>
+                {word}
+              </Word>
+            );
+          })}
+        </p>
+        <p className="absolute left-0 top-0 mx-auto flex w-[58vw] flex-wrap justify-center">
+          {words.map((word, i) => {
+            return <Word key={i}>{word}</Word>;
+          })}
+        </p>
+      </div>
     </section>
+  );
+};
+
+const Word = ({ children, progress, range }) => {
+  let opacity;
+  if (range) {
+    const opacityTransform = useTransform(progress, range, [0, 1]);
+    opacity = useSpring(opacityTransform, {
+      stiffness: 100,
+      damping: 10,
+    });
+  }
+
+  return (
+    <motion.span style={range ? { opacity: opacity } : { opacity: "0.2" }} className="mr-2">
+      {children}
+    </motion.span>
   );
 };
 
