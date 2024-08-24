@@ -21,7 +21,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
           <time className="ml-2 text-sm text-white/50">{time}</time>
         </div>
 
-        <div className="flex flex-row gap-1">
+        <div className="flex flex-row gap-1 items-center">
           <div className="relative">
             <button
               type="button"
