@@ -116,8 +116,8 @@ export default function PostHeader({
         offset={0}
       >
         <DropdownTrigger>
-          <button className="group flex h-9 w-9 flex-shrink-0 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-primary/30">
-            <BiDotsHorizontalRounded className="h-5 w-5 opacity-75 group-hover:fill-primary" />
+          <button className="group flex h-9 w-9 flex-shrink-0 -translate-y-2 items-center justify-center self-start rounded-full duration-200 hover:bg-primary/10">
+            <BiDotsHorizontalRounded className="h-5 w-5 opacity-75 group-hover:fill-primary group-hover:opacity-100" />
           </button>
         </DropdownTrigger>
         <DropdownMenu
