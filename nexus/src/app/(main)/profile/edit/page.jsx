@@ -155,8 +155,19 @@ export default function EditProfile() {
             }]).eq('id', user.id);
     
             if (profileError) throw profileError;
+            
+            let filePath = profileData[0].avatar_url;
+            const { error: storageError } = await supabase
+                .storage.from('avatars')
+                .upload(filePath, avatar)
+            if (storageError) {
+                console.log("Error uploading avatar: ", storageError.message)
+                throw storageError
+            }
+
 
             confirmModal.onOpen()
+            router.refresh();
             console.log('Profile data updated successfully: ', profileData);
         } catch (error) {
             console.log('Error fetching profile info: ', error)
