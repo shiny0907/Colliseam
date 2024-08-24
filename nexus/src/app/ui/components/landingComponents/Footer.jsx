@@ -22,7 +22,7 @@ function Footer() {
           <div className="flex w-1/2 flex-1 justify-between">
             <div className="flex flex-col gap-4">
               <h1 className="text-lg font-semibold text-white">Contact</h1>
-              {["Sansevarino 95, Trento (TN)", "0123456789", "info@nexus.com"].map((item, i) => (
+              {["Sansevarino 95, Trento (TN)", "0123456789", "info@nexdev.org"].map((item, i) => (
                 <button key={i} className="w-fit text-left text-base font-normal text-white/40 transition-all ease-in-out hover:text-white/65">
                   {item}
                 </button>

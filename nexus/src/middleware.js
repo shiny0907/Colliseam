@@ -45,6 +45,7 @@ export async function middleware(request) {
       return NextResponse.error();
     }
     username = userData.username;
+    console.log("Found username is this: ", username);
   }
 
   if (isProtectedRoute && !userLoggedIn) {
@@ -68,12 +69,9 @@ export async function middleware(request) {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  if(userLoggedIn && (username!== 'NULL' || username !== null) && request.nextUrl.pathname === "/accounts/setup"){
+  if(userLoggedIn && username !== 'NULL' && request.nextUrl.pathname === "/accounts/setup"){
+    console.log(`User has a username and is trying to go to /accounts/setup. Redirecting to /profile/${username}`);
     return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
-  }
-
-  if(userLoggedIn && username === 'NULL' && request.nextUrl.pathname === "/accounts/setup"){
-    return NextResponse.next();
   }
 
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/logout") {
