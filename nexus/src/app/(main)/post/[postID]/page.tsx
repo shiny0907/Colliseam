@@ -17,18 +17,13 @@ export default async function PostPage({ params }: { params: { postID: string } 
   }
 
   const { data, error } = await supabase.from("profiles").select(`avatar_url`).eq("id", user?.id).single();
-  const { data: postData, error: postError } = await supabase.from("posts").select("*").eq("id", parseInt(params.postID)).single();
-  const { data: authorData, error: authorError } = await supabase
-    .from("profiles")
-    .select("id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme")
-    .eq("id", postData.author)
-    .single();
-  if (authorError) {
-    console.log("Error fetching author info: ", authorError.message);
-  }
-  if (!authorData) {
-    console.log("No author data found");
-    return;
+  const {
+    data: [postData],
+    error: postError,
+  } = await supabase.rpc("get_post", { post_id: parseInt(params.postID) });
+  if (postError) {
+    console.log("Error fetching post data: ", postError.message);
+    return null;
   }
 
   let { data: initialProfileData, error: profileError } = await supabase
@@ -42,59 +37,42 @@ export default async function PostPage({ params }: { params: { postID: string } 
     return null;
   }
 
-  const {
-    data: [personalPostData],
-  } = await supabase.rpc("get_personal_post_ids", {
-    target_user: user.id,
-    result_limit: 1000,
-  });
-  console.log("Personal post data: ", personalPostData);
-
-  const profileData = {
-    ...initialProfileData,
-    posts_upvoted: personalPostData.posts_upvoted,
-    posts_downvoted: personalPostData.posts_downvoted,
-    posts_saved: personalPostData.posts_saved,
-  };
-
-  console.log("Profile data: ", profileData);
-
   const post = {
     headerData: {
-      isSelf: user.id === authorData.id,
-      userID: authorData.id,
-      username: authorData.username,
-      displayName: authorData.full_name,
-      userTitle: authorData.aboutme.title,
-      userSubtitle: authorData.aboutme.subtitle,
-      userBio: authorData.aboutme.bio,
-      userFollowers: authorData.followed_by.length,
-      userFollowing: authorData.users_following.length,
-      userSkills: authorData.skills,
-      userPoints: authorData.points,
-      href: `/profile/${authorData.username}`,
-      tags: postData.flairs,
-      time: postData.created_at,
+      isSelf: postData.is_self,
+      username: postData.username,
+      displayName: postData.display_name,
+      userTitle: postData.user_about.title || "",
+      userSubtitle: postData.user_about.subtitle || "",
+      userBio: postData.user_about.bio || "",
+      userFollowers: postData.user_followers,
+      userFollowing: postData.user_following,
+      userSkills: postData.user_skills,
+      userPoints: postData.user_points,
+      href: `/profile/${postData.username}`,
+      tags: postData.tags,
+      time: postData.date_created,
       type: postData.type,
-      profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${authorData.avatar_url}`,
-      postID: postData.id,
-      showAllTags: true,
+      profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${postData.profile_picture}`,
+      postID: postData.post_id,
     },
+
     bodyData: {
       title: postData.title,
       content: postData.content,
-      images: postData.images ?? [],
-      displayMode: "Big",
-      postID: postData.id,
+      images: postData.images,
+      displayMode: postData.display_mode,
+      postID: postData.post_id,
     },
+
     footerData: {
-      voteStat: postData.num_upvotes - postData.num_downvotes,
-      initialUpvote: profileData.posts_upvoted.includes(postData.id),
-      initialDownvote: profileData.posts_downvoted.includes(postData.id),
-      initialFavorite: profileData.posts_saved.includes(postData.id),
-      numberOfComments: postData.num_comments,
-      numberOfViews: postData.num_views,
-      postID: postData.id,
+      voteStat: postData.vote_stat,
+      initialUpvote: postData.is_upvoted,
+      initialDownvote: postData.is_downvoted,
+      initialFavorite: postData.is_saved,
+      numberOfComments: postData.number_of_comments.toString(),
+      numberOfViews: postData.number_of_views.toString(),
+      postID: postData.post_id,
     },
   };
 
@@ -114,7 +92,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
           styleOverrides="cursor-default border-none hover:bg-black px-5"
         />
         <ReplyField postID={parseInt(params.postID)} avatarUrl={data?.avatar_url} />
-        <CommentSection postID={parseInt(params.postID)} profileData={profileData} />
+        <CommentSection postID={parseInt(params.postID)} profileData={initialProfileData} />
       </div>
       <div className="w-96">
         <RightPanel />

@@ -5,6 +5,7 @@ import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
 import { Tabs, Tab } from "@nextui-org/react";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
+import { UserFollowButton, TagFollowButton } from "@/app/(main)/ui/components/followButtons";
 import Link from "next/link";
 
 export default function ProjectExplore() {
@@ -103,9 +104,13 @@ export default function ProjectExplore() {
                               <p>{data.name}</p>
                               <p className="text-xs text-white/50">{data.num_posts} posts</p>
                             </button>
-                            <button className="mr-8 rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
-                              {data.is_followed ? "Followed" : "Follow"}
-                            </button>
+                            <TagFollowButton
+                              targetTag={data.slug}
+                              initialIsFollowing={data.is_followed}
+                              classNames={{
+                                base: "mr-8",
+                              }}
+                            />
                           </div>
                         ))
                     ) : (
@@ -150,9 +155,13 @@ export default function ProjectExplore() {
                               <p>{data.full_name}</p>
                               <p className="text-xs text-white/50">{data.followed_by.length} followers</p>
                             </Link>
-                            <button className="mr-8 rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white">
-                              {data.is_followed ? "Followed" : "Follow"}
-                            </button>
+                            <UserFollowButton
+                              targetUsername={data.username}
+                              initialIsFollowing={data.is_followed}
+                              classNames={{
+                                base: "mr-8",
+                              }}
+                            />
                           </div>
                         ))
                     ) : (
