@@ -198,12 +198,12 @@ export default function createPost({ onClose }: { onClose: Function }) {
       <TagsContext.Provider value={tagsContextValue}>
         <Header {...headerData} />
       </TagsContext.Provider>
-      <div className="flex flex-col gap-y-2 pt-7">
+      <div className="flex flex-col gap-y-2 pt-5">
         <textarea
           rows={1}
           ref={titleRef}
           placeholder="Title"
-          className="resize-none bg-transparent text-lg font-semibold text-white outline-0 placeholder:text-white/50"
+          className="resize-none bg-transparent font-semibold text-base text-white outline-0 placeholder:text-white/50"
         />
         <AreaContext.Provider value={areaContextValue}>
           {areas?.map((area: any, index: number) => {
@@ -211,7 +211,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
           })}
         </AreaContext.Provider>
       </div>
-      <div className="mt-4 flex flex-row justify-between">
+      <div className="mt-5 flex flex-row justify-between">
         <button type="button" onClick={() => onClose()} className="rounded-full bg-blackLight text-sm font-bold px-4 py-2 hover:bg-white hover:text-black">
           Cancel
         </button>
