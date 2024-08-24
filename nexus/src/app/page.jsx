@@ -111,11 +111,11 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div className="ml-[5vw] w-2/5">
               <h3 className="font-fira text-4xl font-semibold">Join the Conversation</h3>
-              <p className="my-6 text-xl text-white/75">
+              <p className="my-8 text-xl text-white/75">
                 Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
                 you're seeking advice or sharing knowledge, Nexus makes it easy.
               </p>
-              <button className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-lg text-white">Start Posting</button>
+              <button className="button bg-primary">Start Posting</button>
             </div>
             <div className="w-2/5 self-end overflow-hidden">
               <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />
@@ -145,12 +145,12 @@ export default function Home() {
                   image: Clock,
                 },
               ].map(({ title, content, image }) => (
-                <div key={title} className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
-                  <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
+                <div key={title} className="text-center">
+                  <div className="mx-auto mb-2 flex size-20 items-center justify-center rounded-full bg-[#cedeff]">
                     <Image src={image} className="w-3/5" alt={title + " Icon"} />
                   </div>
-                  <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-[2.1vw] 2xl:text-4xl">{title}</h1>
-                  <p className="text-pretty text-lg font-semibold leading-normal lg:text-[1.5vw]">{content}</p>
+                  <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-lg 2xl:text-2xl">{title}</h1>
+                  <p className="text-pretty text-white/75 text-md font-semibold leading-normal lg:text-xl">{content}</p>
                 </div>
               ))}
             </div>
@@ -167,7 +167,7 @@ export default function Home() {
             </div>
 
             <div className="w-[45%]">
-              <h1 className="font-fira mb-10 text-2xl text-white/90">
+              <h1 className="font-futura mb-10 text-2xl text-white/90">
                 Once you find the perfect project, it's time to get to work-and Nexus makes collaboration effortless
               </h1>
 
@@ -201,7 +201,7 @@ export default function Home() {
           <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Nexus"} />
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
-            <button className="embla__prev flex h-12 w-12 items-center justify-center rounded-full bg-blackLight" onClick={scrollPrev}>
+            <button className="embla__prev flex h-12 w-12 items-center justify-center rounded-full bg-blackLight hover:bg-white hover:text-black" onClick={scrollPrev}>
               <BsArrowLeft className="stroke-1" />
             </button>
 
@@ -262,14 +262,14 @@ export default function Home() {
                   <DotButton
                     key={index}
                     onClick={() => onDotButtonClick(index)}
-                    className={`size-3 rounded-full bg-white/70 duration-300 ${selectedIndex === index ? "w-7 !bg-primary" : ""}`}
+                    className={`size-3 rounded-full bg-white duration-300 ${selectedIndex === index ? "w-7 !bg-primary" : ""}`}
                   />
                 ))}
               </div>
             </main>
 
-            <button className="embla__next flex h-12 w-12 items-center justify-center rounded-full bg-blackLight" onClick={scrollNext}>
-              <BsArrowLeft className="rotate-180 stroke-1" />
+            <button className="embla__next flex h-12 w-12 items-center justify-center rounded-full bg-blackLight hover:bg-white hover:text-black"  onClick={scrollNext}>
+              <BsArrowLeft className="rotate-180 stroke-1 " />
             </button>
           </div>
         </section>
@@ -363,10 +363,10 @@ export default function Home() {
           </p>
 
           <div className="flex justify-center gap-4 font-bold">
-            <Link href="/accounts/login" className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-lg text-black">
+            <Link href="/accounts/login" className="button bg-white text-black">
               Join Now
             </Link>
-            <button className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-lg">Back to top</button>
+            <button className="button bg-blackLight text-white">Back to top</button>
           </div>
         </section>
 
@@ -396,9 +396,9 @@ const TextReveal = ({ message }) => {
   let words = message.split(" ");
 
   return (
-    <section className="font-futura flex h-[80vh] items-center justify-center text-2xl">
+    <section className="font-futura flex h-[80vh] items-center justify-center text-3xl">
       <div className="relative">
-        <p ref={paraRef} className="z-2 mx-auto flex w-[58vw] flex-wrap justify-center">
+        <p ref={paraRef} className="z-2 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {
             let start = i / words.length;
             let end = start + 1 / words.length;
@@ -410,7 +410,7 @@ const TextReveal = ({ message }) => {
             );
           })}
         </p>
-        <p className="absolute left-0 top-0 mx-auto flex w-[58vw] flex-wrap justify-center">
+        <p className="absolute left-0 top-0 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {
             return <Word key={i}>{word}</Word>;
           })}

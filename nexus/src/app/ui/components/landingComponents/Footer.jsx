@@ -12,10 +12,10 @@ function Footer() {
       <div className="mx-auto flex w-[90vw] justify-between py-16">
         <div className="flex w-2/5 flex-col gap-8">
           <Image src={Logo} className="w-40" alt="Nexus Logo in Footer" />
-          <p className="text-xl font-normal text-white/80">
+          <p className="text-xl font-normal text-white/75">
             Nexus is a platform that connects designers and developers to collaborate on innovative projects and grow together.
           </p>
-          <Link href="/accounts/login" className="w-fit rounded-full bg-white px-4 py-2 text-lg text-black">
+          <Link href="/accounts/login" className="w-fit button bg-white text-black">
             Contact Us
           </Link>
         </div>
@@ -50,7 +50,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className="w-full border-t border-white/20 py-4"></div>
+      <div className="w-full border-t border-white/10 py-4"></div>
 
       <div className="mx-auto flex w-[90vw] items-center justify-between pb-4">
         <h2 className="text-sm font-semibold text-white">© 2024 Nexus. All Rights Reserved. </h2>
