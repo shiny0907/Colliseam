@@ -102,7 +102,7 @@ export default function Home() {
         </section>
 
         <TextReveal
-          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
+          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringing ideas to life.`}
         />
 
         <section className="flex min-h-[85vh] flex-col justify-between">
@@ -396,7 +396,7 @@ const TextReveal = ({ message }) => {
   let words = message.split(" ");
 
   return (
-    <section className="font-futura flex h-screen items-center justify-center text-3xl">
+    <section className="font-futura flex h-[120vh] items-center justify-center text-3xl">
       <div className="relative">
         <p ref={paraRef} className="z-2 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {
