@@ -1,20 +1,24 @@
 "use client";
-import "@/app/ui/Carousel.css";
 
 // Next/React
 import { useEffect, useState, useRef, Suspense, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-// Components/Functions
+// Components/Sections/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
+import HeroText from "./ui/components/landingComponents/HeroText";
 import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
+
+import CommunitySec from "./ui/components/landingComponents/CommunitySec";
 import Footer from "./ui/components/landingComponents/Footer";
+
+import SectionTitle from "./ui/components/landingComponents/SectionTitle";
 import { Accordion, AccordionItem } from "@nextui-org/accordion";
 
 // Images/Icons
-import { BsArrowLeft } from "react-icons/bs";
-import { BiChevronRight, BiPlus } from "react-icons/bi";
+import { BsArrowLeftCircleFill } from "react-icons/bs";
+import { BiPlus } from "react-icons/bi";
 
 import ProjectManagement from "../../public/images/Project-Management.png";
 import Clock from "../../public/images/Clock.png";
@@ -23,13 +27,12 @@ import Chat from "../../public/icons/landing-chat.svg";
 import Workflow from "../../public/icons/landing-workflow.svg";
 import Sync from "../../public/icons/landing-sync.svg";
 
-import CommunitySectionPic from "../../public/images/Community-Section-Pic.jpg";
 import CollaboratePic from "../../public/images/3D Mockup Laptop On Podium With Simple Background Style 1.png";
 import TestimonialPic1 from "../../public/images/TestimonialPic.png";
 import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 // Animations/Libraries
-import { motion, progress, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { Leva } from "leva";
 import { Loader } from "@react-three/drei";
@@ -47,7 +50,6 @@ export default function Home() {
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
   //embla Slider
-
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
   const scrollPrev = useCallback(() => {
@@ -59,6 +61,10 @@ export default function Home() {
   }, [emblaApi]);
 
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(emblaApi);
+
+  useEffect(() => {
+    document.body.classList.add("no-scrollbar");
+  }, []);
 
   return (
     <SmoothScroll>
@@ -74,21 +80,7 @@ export default function Home() {
         <Loader containerStyles={{ position: "fixed", top: 0, left: 0, background: "#111", scale: 2, height: "100vh" }} />
 
         <NavbarLanding />
-
-        <header className="relative flex min-h-[90vh] items-center justify-center">
-          <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
-            <h1 className="font-fira whitespace-nowrap text-6xl font-extrabold leading-tight 2xl:text-7xl 3xl:text-8xl">
-              A Place Where<span className="gra-blueToCyan"> Developers</span>
-              <br /> and <span className="gra-blueToCyan">Designers</span> Unite
-            </h1>
-            <p className="my-10 text-2xl font-semibold text-white/75 xl:text-3xl">
-              Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
-            </p>
-            <Link href="/accounts/login" className="button flex items-center gap-4 bg-white text-xl font-semibold text-black">
-              Get Started <BsArrowLeft className="size-4 rotate-180 stroke-1" />
-            </Link>
-          </div>
-        </header>
+        <HeroText />
 
         {/* Slideshow */}
         <section className="min-h-screen">
@@ -105,23 +97,7 @@ export default function Home() {
           message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
         />
 
-        <section className="flex min-h-[85vh] flex-col justify-between">
-          <SectionTitle sectionName={"Community"} heading={"Engage with the Community"} subHeading={"Share, Learn & Grow"} />
-
-          <div className="flex items-center justify-between">
-            <div className="ml-[5vw] w-2/5">
-              <h3 className="font-fira text-4xl font-semibold">Join the Conversation</h3>
-              <p className="my-6 text-xl text-white/75">
-                Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
-                you're seeking advice or sharing knowledge, Nexus makes it easy.
-              </p>
-              <button className="button bg-primary">Start Posting</button>
-            </div>
-            <div className="w-2/5 self-end overflow-hidden">
-              <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />
-            </div>
-          </div>
-        </section>
+        <CommunitySec />
 
         <section className="flex h-screen flex-col bg-[#151515] pt-[8vh]">
           <SectionTitle sectionName={"Projects"} heading={"Seamless Project Discovery"} subHeading={"Find Your Next Big Project"} />
@@ -145,12 +121,12 @@ export default function Home() {
                   image: Clock,
                 },
               ].map(({ title, content, image }) => (
-                <div key={title} className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
-                  <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
+                <div key={title} className="text-center">
+                  <div className="mx-auto mb-2 flex size-20 items-center justify-center rounded-full bg-[#cedeff]">
                     <Image src={image} className="w-3/5" alt={title + " Icon"} />
                   </div>
-                  <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-[2.1vw] 2xl:text-4xl">{title}</h1>
-                  <p className="text-pretty text-lg font-semibold leading-normal lg:text-[1.5vw]">{content}</p>
+                  <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-xl 2xl:text-3xl">{title}</h1>
+                  <p className="text-md text-pretty font-semibold leading-normal text-white/75 lg:text-xl">{content}</p>
                 </div>
               ))}
             </div>
@@ -167,11 +143,11 @@ export default function Home() {
             </div>
 
             <div className="w-[45%]">
-              <h1 className="font-fira mb-10 text-2xl text-white/90">
+              <h1 className="font-futura mb-10 text-2xl text-white/90">
                 Once you find the perfect project, it's time to get to work-and Nexus makes collaboration effortless
               </h1>
 
-              <Accordion variant="splitted">
+              <Accordion className="p-0" variant="splitted">
                 {[
                   { title: "Organize Your Workflow", content: defaultContent, image: Workflow },
                   { title: "Real-Time Communication", content: defaultContent, image: Chat },
@@ -185,7 +161,7 @@ export default function Home() {
                     startContent={<Image src={image} className="size-8" alt={`${title}'s icon`} />}
                     className="my-2 rounded-xl border border-white/10 bg-[#151515]"
                     classNames={{
-                      indicator: "rotate-0 data-[open=true]:rotate-0 rtl:-rotate-180 rtl:data-[open=true]:rotate-0",
+                      indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
                     {content}
@@ -201,8 +177,8 @@ export default function Home() {
           <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Nexus"} />
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
-            <button className="embla__prev flex h-12 w-12 items-center justify-center rounded-full bg-blackLight" onClick={scrollPrev}>
-              <BsArrowLeft className="stroke-1" />
+            <button className="embla__prev" onClick={scrollPrev}>
+              <BsArrowLeftCircleFill className="size-9" />
             </button>
 
             <main className="flex w-full flex-col items-center gap-8">
@@ -262,14 +238,14 @@ export default function Home() {
                   <DotButton
                     key={index}
                     onClick={() => onDotButtonClick(index)}
-                    className={`size-3 rounded-full bg-white/70 duration-300 ${selectedIndex === index ? "w-7 !bg-primary" : ""}`}
+                    className={`size-3 rounded-full bg-white duration-300 ${selectedIndex === index ? "w-7 !bg-primary" : ""}`}
                   />
                 ))}
               </div>
             </main>
 
-            <button className="embla__next flex h-12 w-12 items-center justify-center rounded-full bg-blackLight" onClick={scrollNext}>
-              <BsArrowLeft className="rotate-180 stroke-1" />
+            <button className="embla__next" onClick={scrollNext}>
+              <BsArrowLeftCircleFill className="size-9 rotate-180" />
             </button>
           </div>
         </section>
@@ -284,27 +260,36 @@ export default function Home() {
                 <AccordionItem
                   key="1"
                   aria-label="Accordion 1"
-                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  indicator={<BiPlus className="size-6" />}
                   title="Collaboration"
                   className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                  classNames={{
+                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                  }}
                 >
                   {defaultContent}
                 </AccordionItem>
                 <AccordionItem
                   key="2"
                   aria-label="Accordion 2"
-                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  indicator={<BiPlus className="size-6" />}
                   title="Innovation"
                   className="my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                  classNames={{
+                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                  }}
                 >
                   {defaultContent}
                 </AccordionItem>
                 <AccordionItem
                   key="3"
                   aria-label="Accordion 3"
-                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  indicator={<BiPlus className="size-6" />}
                   title="Community"
                   className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                  classNames={{
+                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                  }}
                 >
                   {defaultContent}
                 </AccordionItem>
@@ -319,27 +304,36 @@ export default function Home() {
                 <AccordionItem
                   key="1"
                   aria-label="Accordion 1"
-                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  indicator={<BiPlus className="size-6" />}
                   title="Learning"
                   className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                  classNames={{
+                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                  }}
                 >
                   {defaultContent}
                 </AccordionItem>
                 <AccordionItem
                   key="2"
                   aria-label="Accordion 2"
-                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  indicator={<BiPlus className="size-6" />}
                   title="Integrity"
                   className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                  classNames={{
+                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                  }}
                 >
                   {defaultContent}
                 </AccordionItem>
                 <AccordionItem
                   key="3"
                   aria-label="Accordion 3"
-                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  indicator={<BiPlus className="size-6" />}
                   title="Excellence"
                   className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                  classNames={{
+                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                  }}
                 >
                   {defaultContent}
                 </AccordionItem>
@@ -363,11 +357,10 @@ export default function Home() {
           </p>
 
           <div className="flex justify-center gap-4 font-bold">
-            <Link href="/accounts/login" className="button flex items-center gap-2 bg-white text-black">
+            <Link href="/accounts/login" className="button bg-white text-black">
               Join Now
             </Link>
-
-            <button className="button bg-blackLight">Start Posting</button>
+            <button className="button bg-blackLight text-white">Back to top</button>
           </div>
         </section>
 
@@ -376,16 +369,6 @@ export default function Home() {
     </SmoothScroll>
   );
 }
-
-const SectionTitle = ({ sectionName, heading, subHeading }) => {
-  return (
-    <div className="text-center text-2xl font-semibold">
-      <h3 className="font-medium text-primary">{sectionName}</h3>
-      <h2 className="font-fira my-2 text-5xl">{heading}</h2>
-      <h3 className="text-white/75">{subHeading}</h3>
-    </div>
-  );
-};
 
 const TextReveal = ({ message }) => {
   const paraRef = useRef(null);
@@ -397,9 +380,9 @@ const TextReveal = ({ message }) => {
   let words = message.split(" ");
 
   return (
-    <section className="font-futura flex h-[80vh] items-center justify-center text-2xl">
+    <section className="font-futura flex h-screen items-center justify-center text-3xl">
       <div className="relative">
-        <p ref={paraRef} className="z-2 mx-auto flex w-[58vw] flex-wrap justify-center">
+        <p ref={paraRef} className="z-2 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {
             let start = i / words.length;
             let end = start + 1 / words.length;
@@ -411,7 +394,7 @@ const TextReveal = ({ message }) => {
             );
           })}
         </p>
-        <p className="absolute left-0 top-0 mx-auto flex w-[58vw] flex-wrap justify-center">
+        <p className="absolute left-0 top-0 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {
             return <Word key={i}>{word}</Word>;
           })}
