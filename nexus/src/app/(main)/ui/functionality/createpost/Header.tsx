@@ -12,7 +12,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
   const { postTags, setPostTags } = useContext<TagsContextValue>(TagsContext);
 
   return (
-    <div className="relative flex w-full flex-row items-center">
+    <div className="relative flex w-full flex-row">
       <Image src={profilePicture} width={50} height={50} alt="pfp" className="size-12 flex-none rounded-full object-cover" />
 
       <div className="ml-2 flex w-auto flex-col">
@@ -88,7 +88,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
             </svg>
             <p className="ml-2">Add tag</p>
           </button>
-          {postTags.length < 1 && <p className="text-sm text-white/75">Maximum 5 tags</p>}
+          {postTags.length < 1 && <p className="mt-1 text-xs text-white/75">Maximum 5 tags</p>}
         </div>
       </div>
       {displayMenu && <TagsMenu toggleMenu={toggleMenu} />}
