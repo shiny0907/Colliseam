@@ -17,7 +17,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
 
       <div className="ml-2 flex w-auto flex-col">
         <div className="flex flex-row items-center">
-          <h1 className="text-lg font-bold">{username}</h1>
+          <h1 className="text-base font-bold">{username}</h1>
           <time className="ml-2 text-sm text-white/50">{time}</time>
         </div>
 
@@ -25,7 +25,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
           <div className="relative">
             <button
               type="button"
-              className="flex h-7 flex-row items-center rounded-full bg-primary px-3 text-sm"
+              className="flex h-7 flex-row items-center rounded-full bg-primary px-2 py-1 text-xs"
               onClick={() => toggleTypes(!displayTypes)}
             >
               {postType === "" ? (
@@ -80,7 +80,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
           })}
           <button
             type="button"
-            className="flex h-7 flex-row items-center rounded-full bg-blackLight px-3 text-sm"
+            className="flex h-7 flex-row items-center rounded-full bg-blackLight px-2 py-1 text-xs"
             onClick={() => toggleMenu(!displayMenu)}
           >
             <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg" className="size-3">
