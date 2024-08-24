@@ -115,7 +115,7 @@ export default function Home() {
                 Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Weather
                 you're seeking advice or sharing knowledge, Nexus makes it easy.
               </p>
-              <button className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-lg text-white">Start Posting</button>
+              <button className="button bg-primary">Start Posting</button>
             </div>
             <div className="w-2/5 self-end overflow-hidden">
               <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />
@@ -363,10 +363,11 @@ export default function Home() {
           </p>
 
           <div className="flex justify-center gap-4 font-bold">
-            <Link href="/accounts/login" className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-lg text-black">
+            <Link href="/accounts/login" className="button flex items-center gap-2 bg-white text-black">
               Join Now
             </Link>
-            <button className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-lg">Back to top</button>
+
+            <button className="button bg-blackLight">Start Posting</button>
           </div>
         </section>
 
