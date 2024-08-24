@@ -269,7 +269,6 @@ export default function EditProfile() {
                     <div className="flex gap-2.5 font-semibold">
                         <button className="bg-blue-700 flex w-full justify-center gap-1.5 rounded-full py-2" onClick={() => {
                             confirmModal.onClose;
-                            router.refresh()
                         }}>
                             Okay!
                         </button>
