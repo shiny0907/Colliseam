@@ -1,17 +1,23 @@
 "use client";
 
 // Next/React
-import { useEffect, useState, useRef, Suspense, useCallback } from "react";
-import Link from "next/link";
+import { useEffect, useState, Suspense, useCallback } from "react";
 import Image from "next/image";
 
 // Components/Sections/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
 import HeroText from "./ui/components/landingComponents/HeroText";
 import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
+import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
 
 import CommunitySec from "./ui/components/landingComponents/CommunitySec";
+import FeatureSec from "./ui/components/landingComponents/FeatureSec";
+import CTASec from "./ui/components/landingComponents/CTASec";
+
+import TextReveal from "./ui/components/landingComponents/TextReveal";
 import Footer from "./ui/components/landingComponents/Footer";
+
+import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
 
 import SectionTitle from "./ui/components/landingComponents/SectionTitle";
 import { Accordion, AccordionItem } from "@nextui-org/accordion";
@@ -20,9 +26,6 @@ import { Accordion, AccordionItem } from "@nextui-org/accordion";
 import { BsArrowLeftCircleFill } from "react-icons/bs";
 import { BiPlus } from "react-icons/bi";
 
-import ProjectManagement from "../../public/images/Project-Management.png";
-import Clock from "../../public/images/Clock.png";
-import Goal from "../../public/images/Goal.png";
 import Chat from "../../public/icons/landing-chat.svg";
 import Workflow from "../../public/icons/landing-workflow.svg";
 import Sync from "../../public/icons/landing-sync.svg";
@@ -32,7 +35,6 @@ import TestimonialPic1 from "../../public/images/TestimonialPic.png";
 import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 // Animations/Libraries
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { Leva } from "leva";
 import { Loader } from "@react-three/drei";
@@ -41,10 +43,6 @@ import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 
 export default function Home() {
-  const slideShowContainerRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: slideShowContainerRef, offset: ["start 80%", "end end"] });
-  const width = useTransform(scrollYProgress, [0, 1], ["60%", "90%"]);
-
   //Accordian
   const defaultContent =
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
@@ -68,8 +66,9 @@ export default function Home() {
 
   return (
     <SmoothScroll>
+      <Leva collapsed={true} flat={true} />
+      <CustomScrollbar />
       <main className="font-futura relative bg-black text-white">
-        <Leva collapsed={true} flat={true} />
         <div className="absolute left-0 top-0 z-[100] h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
             <Suspense fallback={null}>
@@ -83,55 +82,14 @@ export default function Home() {
         <HeroText />
 
         {/* Slideshow */}
-        <section className="min-h-screen">
-          <motion.div
-            ref={slideShowContainerRef}
-            style={{ width: width }}
-            className="relative mx-auto h-[85vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight ease-out"
-          >
-            {/* <div className="h-full w-full bg-blackLight"></div> */}
-          </motion.div>
-        </section>
+        <SlideshowSec />
 
         <TextReveal
           message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringing ideas to life.`}
         />
 
         <CommunitySec />
-
-        <section className="flex h-screen flex-col bg-[#151515] pt-[8vh]">
-          <SectionTitle sectionName={"Projects"} heading={"Seamless Project Discovery"} subHeading={"Find Your Next Big Project"} />
-
-          <div className="flex flex-grow items-center justify-center">
-            <div className="mx-auto grid w-[90vw] grid-cols-3 gap-20 2xl:gap-24">
-              {[
-                {
-                  title: "Tailored to Your Interests",
-                  content: "Nexus curates projects that align with your interests, ensuring you always find something that excites you.",
-                  image: ProjectManagement,
-                },
-                {
-                  title: "Flexible Opportunities",
-                  content: "From small, passion-driven endeavors to large-scale collaborations, Nexus offers projects that suit your needs.",
-                  image: Goal,
-                },
-                {
-                  title: "Get Started Quickly",
-                  content: "You can quickly browse through available projects, view details, and join the ones that resonate with you.",
-                  image: Clock,
-                },
-              ].map(({ title, content, image }) => (
-                <div key={title} className="text-center">
-                  <div className="mx-auto mb-2 flex size-20 items-center justify-center rounded-full bg-[#cedeff]">
-                    <Image src={image} className="w-3/5" alt={title + " Icon"} />
-                  </div>
-                  <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-xl 2xl:text-3xl">{title}</h1>
-                  <p className="text-md text-pretty font-semibold leading-normal text-white/75 lg:text-xl">{content}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FeatureSec />
 
         {/* Collaborate Section */}
         <section className="flex h-screen flex-col justify-between pt-[8vh]">
@@ -346,80 +304,12 @@ export default function Home() {
           message={`Behind Nexus is a team of developers, designers, who are passionate about creating a platform that truly serves its users. We’re here to support you every step of the way, whether you’re looking for your next project, seeking advice, or ready to collaborate with others.`}
         />
 
-        <section className="mx-auto flex h-screen flex-col items-center justify-center gap-16">
-          <h1 className="font-fira whitespace-nowrap text-center text-5xl font-extrabold leading-tight">
-            Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
-          </h1>
-
-          <p className="text-pretty text-center text-3xl text-white/75">
-            Nexus isn’t just another platform—it’s the key to unlocking your creative <br />
-            potential and turning ideas into reality.
-          </p>
-
-          <div className="flex justify-center gap-4 font-bold">
-            <Link href="/accounts/login" className="button bg-white text-black">
-              Join Now
-            </Link>
-            <button className="button bg-blackLight text-white">Back to top</button>
-          </div>
-        </section>
-
+        <CTASec />
         <Footer />
       </main>
     </SmoothScroll>
   );
 }
-
-const TextReveal = ({ message }) => {
-  const paraRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: paraRef,
-    offset: ["start 0.95", "center center"],
-  });
-
-  let words = message.split(" ");
-
-  return (
-    <section className="font-futura flex h-[120vh] items-center justify-center text-3xl">
-      <div className="relative">
-        <p ref={paraRef} className="z-2 mx-auto flex w-[65vw] flex-wrap justify-center">
-          {words.map((word, i) => {
-            let start = i / words.length;
-            let end = start + 1 / words.length;
-
-            return (
-              <Word key={i} range={[start, end]} progress={scrollYProgress}>
-                {word}
-              </Word>
-            );
-          })}
-        </p>
-        <p className="absolute left-0 top-0 mx-auto flex w-[65vw] flex-wrap justify-center">
-          {words.map((word, i) => {
-            return <Word key={i}>{word}</Word>;
-          })}
-        </p>
-      </div>
-    </section>
-  );
-};
-
-const Word = ({ children, progress, range }) => {
-  let opacity;
-  if (range) {
-    const opacityTransform = useTransform(progress, range, [0, 1]);
-    opacity = useSpring(opacityTransform, {
-      stiffness: 100,
-      damping: 10,
-    });
-  }
-
-  return (
-    <motion.span style={range ? { opacity: opacity } : { opacity: "0.2" }} className="mr-2">
-      {children}
-    </motion.span>
-  );
-};
 
 const useDotButton = (emblaApi) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
