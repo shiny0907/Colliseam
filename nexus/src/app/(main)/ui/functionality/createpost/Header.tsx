@@ -16,16 +16,16 @@ export default function Header({ username, time, profilePicture, postTypes, post
       <Image src={profilePicture} width={50} height={50} alt="pfp" className="size-12 flex-none rounded-full object-cover" />
 
       <div className="ml-2 flex w-auto flex-col">
-        <div className="flex flex-row">
+        <div className="flex flex-row items-center">
           <h1 className="text-base font-bold leading-tight">{username}</h1>
           <time className="ml-2 text-sm text-white/50">{time}</time>
         </div>
 
-        <div className="relative mt-1 flex w-auto flex-row flex-wrap items-center gap-1">
+        <div className="flex flex-row gap-1">
           <div className="relative">
             <button
               type="button"
-              className="rounded-full flex flex-row items-center bg-primary px-2 py-1 text-xs"
+              className="rounded-full mt-1 flex flex-row items-center bg-primary px-2 py-1 text-xs"
               onClick={() => toggleTypes(!displayTypes)}
             >
               {postType === "" ? (
