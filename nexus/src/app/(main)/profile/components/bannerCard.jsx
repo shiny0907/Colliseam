@@ -115,7 +115,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
           <div className="ml-auto flex pb-3">
             
             {isSelf ? (
-              <button className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
+              <button onClick={() => router.push('/profile/edit')} className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
                 {/* <Edit size="1.5em" className="mr-1" /> */}
                 Edit Profile
               </button>
