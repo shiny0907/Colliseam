@@ -116,7 +116,7 @@ export default function Home() {
 
         <NavbarLanding isFullScreen={isFullScreen} />
 
-        <header className="relative flex min-h-[86vh] items-center justify-center">
+        <header className="relative flex min-h-[90vh] items-center justify-center">
           <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
             <h1 className="font-fira whitespace-nowrap text-6xl font-extrabold leading-tight 2xl:text-7xl 3xl:text-8xl">
               A Place Where<span className="gra-blueToCyan"> Developers</span>
@@ -142,28 +142,9 @@ export default function Home() {
             onClick={turnOffFullscreen}
             ref={videoContainerRef}
             style={{ width: width }}
-            className="relative mx-auto h-[80vh] w-[50%] overflow-hidden rounded-3xl bg-blackLight"
+            className="relative mx-auto h-[85vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight"
           >
-            <h1
-              onClick={fullscreenAndPlay}
-              style={isFullScreen ? { opacity: 0, pointerEvents: "none" } : { opacity: 1, pointerEvents: "all" }}
-              className="font-fira absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-6 text-7xl font-extrabold duration-500"
-            >
-              PLAY <FaPlay className="h-16 w-32 rounded-full bg-white py-5 text-black" /> REEL
-            </h1>
-
-            {/* Controls */}
-            <div
-              className="absolute inset-0 cursor-pointer duration-500"
-              style={isFullScreen ? { opacity: 1, pointerEvents: "all" } : { opacity: 0, pointerEvents: "none" }}
-            >
-              <h1>For now Click On video to stop/close fullscreen</h1>
-              <h2>CONTROLS HERE</h2>
-            </div>
-
-            <video src="/exampleVid.mp4" className="h-screen w-screen object-cover" autoPlay muted loop preload="none">
-              Your browser does not support the video tag.
-            </video>
+            <div className="h-full w-full bg-blackLight"></div>
           </motion.div>
         </section>
 
@@ -194,36 +175,32 @@ export default function Home() {
           <SectionTitle sectionName={"Projects"} heading={"Seamless Project Discovery"} subHeading={"Find Your Next Big Project"} />
 
           <div className="flex flex-grow items-center justify-center">
-            <div className="mx-auto grid w-[90vw] grid-cols-3 gap-16">
-              <div className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
-                <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
-                  <Image src={ProjectManagement} className="w-3/5" alt="feature section Icon" />
+            <div className="mx-auto grid w-[90vw] grid-cols-3 gap-20 2xl:gap-24">
+              {[
+                {
+                  title: "Tailored to Your Interests",
+                  content: "Nexus curates projects that align with your interests, ensuring you always find something that excites you.",
+                  image: ProjectManagement,
+                },
+                {
+                  title: "Flexible Opportunities",
+                  content: "From small, passion-driven endeavors to large-scale collaborations, Nexus offers projects that suit your needs.",
+                  image: Goal,
+                },
+                {
+                  title: "Get Started Quickly",
+                  content: "You can quickly browse through available projects, view details, and join the ones that resonate with you.",
+                  image: Clock,
+                },
+              ].map(({ title, content, image }) => (
+                <div key={title} className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
+                  <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
+                    <Image src={image} className="w-3/5" alt={title + " Icon"} />
+                  </div>
+                  <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-[2.1vw] 2xl:text-4xl">{title}</h1>
+                  <p className="text-pretty text-lg font-semibold leading-normal lg:text-[1.5vw]">{content}</p>
                 </div>
-                <h1 className="font-fira my-8 whitespace-nowrap text-3xl font-bold text-primary">Tailored to Your Interests</h1>
-                <p className="text-pretty text-lg font-semibold">
-                  Nexus curates projects that align with your interests, ensuring you always find something that excites you.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
-                <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
-                  <Image src={Goal} className="w-3/5" alt="feature section Icon" />
-                </div>
-                <h1 className="font-fira my-8 whitespace-nowrap text-3xl font-bold text-primary">Flexible Opportunities</h1>
-                <p className="text-pretty text-lg font-semibold">
-                  From small, passion-driven endeavors to large-scale collaborations, Nexus offers projects that suit your needs.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/5 bg-black px-7 py-12 text-center">
-                <div className="mx-auto mb-2 flex size-24 items-center justify-center rounded-full bg-[#cedeff]">
-                  <Image src={Clock} className="w-3/5" alt="feature section Icon" />
-                </div>
-                <h1 className="font-fira my-8 whitespace-nowrap text-3xl font-bold text-primary">Get Started Quickly</h1>
-                <p className="text-pretty text-lg font-semibold">
-                  You can quickly browse through available projects, view details, and join the ones that resonate with you.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -345,77 +322,75 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section>
-          <div className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
-            <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Nexus"} subHeading={"Our Values"} />
+        <section className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
+          <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Nexus"} subHeading={"Our Values"} />
 
-            <div className="mt-10 flex w-full p-10">
-              <div className="min-h-96 w-2/6">
-                <Accordion variant="splitted" className="h-full place-content-between">
-                  <AccordionItem
-                    key="1"
-                    aria-label="Accordion 1"
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
-                    title="Collaboration"
-                    className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  >
-                    {defaultContent}
-                  </AccordionItem>
-                  <AccordionItem
-                    key="2"
-                    aria-label="Accordion 2"
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
-                    title="Innovation"
-                    className="my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  >
-                    {defaultContent}
-                  </AccordionItem>
-                  <AccordionItem
-                    key="3"
-                    aria-label="Accordion 3"
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
-                    title="Community"
-                    className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  >
-                    {defaultContent}
-                  </AccordionItem>
-                </Accordion>
-              </div>
-              <div className="flex min-h-96 w-2/6 flex-col place-content-center">
-                <Image src={AboutUsPic} alt="about us pic" width={"18rem"} height={"18rem"} className="place-self-center" />
-              </div>
+          <div className="mt-10 flex w-full p-10">
+            <div className="min-h-96 w-2/6">
+              <Accordion variant="splitted" className="h-full place-content-between">
+                <AccordionItem
+                  key="1"
+                  aria-label="Accordion 1"
+                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  title="Collaboration"
+                  className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                >
+                  {defaultContent}
+                </AccordionItem>
+                <AccordionItem
+                  key="2"
+                  aria-label="Accordion 2"
+                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  title="Innovation"
+                  className="my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                >
+                  {defaultContent}
+                </AccordionItem>
+                <AccordionItem
+                  key="3"
+                  aria-label="Accordion 3"
+                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  title="Community"
+                  className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                >
+                  {defaultContent}
+                </AccordionItem>
+              </Accordion>
+            </div>
+            <div className="flex min-h-96 w-2/6 flex-col place-content-center">
+              <Image src={AboutUsPic} alt="about us pic" width={"18rem"} height={"18rem"} className="place-self-center" />
+            </div>
 
-              <div className="min-h-96 w-2/6">
-                <Accordion variant="splitted" className="h-full place-content-between duration-300">
-                  <AccordionItem
-                    key="1"
-                    aria-label="Accordion 1"
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
-                    title="Learning"
-                    className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  >
-                    {defaultContent}
-                  </AccordionItem>
-                  <AccordionItem
-                    key="2"
-                    aria-label="Accordion 2"
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
-                    title="Integrity"
-                    className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  >
-                    {defaultContent}
-                  </AccordionItem>
-                  <AccordionItem
-                    key="3"
-                    aria-label="Accordion 3"
-                    indicator={<BiChevronRight className="size-6 rotate-180" />}
-                    title="Excellence"
-                    className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  >
-                    {defaultContent}
-                  </AccordionItem>
-                </Accordion>
-              </div>
+            <div className="min-h-96 w-2/6">
+              <Accordion variant="splitted" className="h-full place-content-between duration-300">
+                <AccordionItem
+                  key="1"
+                  aria-label="Accordion 1"
+                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  title="Learning"
+                  className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                >
+                  {defaultContent}
+                </AccordionItem>
+                <AccordionItem
+                  key="2"
+                  aria-label="Accordion 2"
+                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  title="Integrity"
+                  className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                >
+                  {defaultContent}
+                </AccordionItem>
+                <AccordionItem
+                  key="3"
+                  aria-label="Accordion 3"
+                  indicator={<BiChevronRight className="size-6 rotate-180" />}
+                  title="Excellence"
+                  className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
+                >
+                  {defaultContent}
+                </AccordionItem>
+              </Accordion>
             </div>
           </div>
         </section>
@@ -424,7 +399,7 @@ export default function Home() {
           message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringning ideas to life.`}
         />
 
-        <section className="mx-auto mb-24 flex w-[60vw] flex-col gap-12">
+        <section className="mx-auto flex h-screen w-[60vw] flex-col items-center justify-center gap-16">
           <h1 className="font-fira whitespace-nowrap text-center text-5xl font-extrabold leading-tight">
             Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
           </h1>
@@ -459,11 +434,18 @@ const SectionTitle = ({ sectionName, heading, subHeading }) => {
 };
 
 const TextReveal = ({ message }) => {
+  const { scrollYProgress } = useScroll();
+
   return (
     <section className="flex h-[80vh] items-center">
-      <h1 className="font-futura mx-auto w-[58vw] text-justify text-2xl" style={{ textAlignLast: "center" }}>
+      <motion.h1
+        className="font-futura relative mx-auto w-[58vw] text-justify text-2xl"
+        style={{
+          textAlignLast: "center",
+        }}
+      >
         {message}
-      </h1>
+      </motion.h1>
     </section>
   );
 };
