@@ -7,10 +7,12 @@ import { twMerge } from "tailwind-merge";
 export function UserFollowButton({
   targetUsername,
   initialIsFollowing,
+  initialIsFollowed,
   classNames,
 }: {
   targetUsername: string;
   initialIsFollowing: boolean;
+  initialIsFollowed: boolean;
   classNames?: {
     base?: string;
     follow?: string;
@@ -28,13 +30,12 @@ export function UserFollowButton({
     const { data, error } = await supabase.rpc("toggle_follow", { target_username: targetUsername });
     if (error) console.error(error);
 
-    setIsHovered(false);
     setIsLoading(false);
     setIsFollowing(data);
   }
 
   const mergedClassNames = {
-    base: twMerge("flex items-center rounded-full border px-4 py-2 text-sm font-bold", classNames?.base ?? ""),
+    base: twMerge("flex items-center rounded-full border px-4 py-2 text-sm font-bold disabled:opacity-75", classNames?.base ?? ""),
     follow: twMerge("bg-white text-black border-white hover:bg-primary hover:border-primary hover:text-white", classNames?.follow ?? ""),
     followed: twMerge("bg-inherit text-white border-white/50 hover:bg-danger hover:border-danger hover:text-white", classNames?.followed ?? ""),
   };
@@ -47,7 +48,7 @@ export function UserFollowButton({
       onMouseLeave={() => setIsHovered(false)}
       disabled={isLoading}
     >
-      {isFollowing && isHovered ? "Unfollow" : isFollowing ? "Followed" : "Follow"}
+      {isFollowing && isHovered ? "Unfollow" : isFollowing ? "Followed" : initialIsFollowed ? "Follow back" : "Follow"}
     </button>
   );
 }
