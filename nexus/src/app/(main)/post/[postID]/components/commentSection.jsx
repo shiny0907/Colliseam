@@ -44,7 +44,7 @@ export default function CommentSection({ postID, profileData }) {
           .select(
             `
             *,
-            profiles (username, full_name, avatar_url, skills, users_following, followed_by, points, aboutme)
+            profiles (username, full_name, avatar_url, skills, points, aboutme)
           `,
           )
           .eq("post_id", postID)
@@ -85,8 +85,6 @@ export default function CommentSection({ postID, profileData }) {
       authorBio: authorData.aboutme.bio,
       authorSkills: authorData.skills,
       authorPoints: authorData.points,
-      userFollowing: authorData.users_following.length,
-      userFollowers: authorData.followed_by.length,
       voteStat: commentRow.num_upvotes - commentRow.num_downvotes,
       bookmarkState: profileData.comments_saved.includes(commentRow.id),
       userVote: profileData.comments_upvoted.includes(commentRow.id) ? "up" : profileData.comments_downvoted.includes(commentRow.id) ? "down" : null,

@@ -81,8 +81,6 @@ export default function Comment({ comment, userAvatar }) {
           userTitle={comment.authorTitle}
           userSubtitle={comment.authorSubtitle}
           userBio={comment.authorBio}
-          userFollowers={comment.userFollowers}
-          userFollowing={comment.userFollowing}
           userPoints={comment.authorPoints}
           userSkills={comment.authorSkills}
         >
@@ -99,8 +97,6 @@ export default function Comment({ comment, userAvatar }) {
             userTitle={comment.authorTitle}
             userSubtitle={comment.authorSubtitle}
             userBio={comment.authorBio}
-            userFollowers={comment.userFollowers}
-            userFollowing={comment.userFollowing}
             userPoints={comment.authorPoints}
             userSkills={comment.authorSkills}
           >

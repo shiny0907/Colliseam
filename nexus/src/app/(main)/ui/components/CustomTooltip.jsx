@@ -28,19 +28,48 @@ export function ProfileTooltip({
   const [isFollowing, setIsFollowing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isFollowHovered, setIsFollowHovered] = useState(false);
+  const [numFollowers, setNumFollowers] = useState(userFollowers || 0);
+  const [numFollowing, setNumFollowing] = useState(userFollowing || 0);
   const supabase = createClient();
 
   async function checkFollowing() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    const { data, error } = await supabase.from("profiles").select("followed_by").eq("username", username).single();
+
+    const { count: numFollowers, error: numFollowersError } = await supabase
+      .from("user_follows")
+      .select("*", { count: "estimated", head: true })
+      .eq("followed_id", user.id);
+    const { count: numFollowing, error: numFollowingError } = await supabase
+      .from("user_follows")
+      .select("*", { count: "estimated", head: true })
+      .eq("follower_id", user.id);
+
+    if (numFollowersError || numFollowingError) {
+      console.error(numFollowersError);
+      return;
+    }
+
+    if (isSelf) {
+      setNumFollowers(numFollowers);
+      setNumFollowing(numFollowing);
+      setLoading(false);
+      return;
+    }
+
+    const { data, error } = await supabase.rpc("is_following", {
+      target_username: username,
+    });
     if (error) {
       console.error(error);
       return;
     }
     if (!data) return;
-    setIsFollowing(data.followed_by.includes(user.id));
+
+    setNumFollowers(numFollowers);
+    setNumFollowing(numFollowing);
+    setIsFollowing(data);
     setLoading(false);
   }
 
@@ -60,6 +89,13 @@ export function ProfileTooltip({
       return;
     }
     setIsFollowing(data);
+
+    if (data) {
+      setNumFollowers(numFollowers + 1);
+    } else {
+      setNumFollowers(numFollowers - 1);
+    }
+
     setLoading(false);
   };
 
@@ -128,10 +164,10 @@ export function ProfileTooltip({
 
               <div className="mt-3 flex items-center gap-2 text-sm">
                 <p>
-                  <strong>{userFollowers}</strong> <span className="opacity-75">Followers</span>
+                  <strong>{loading ? "..." : numFollowers}</strong> <span className="opacity-75">Followers</span>
                 </p>
                 <p>
-                  <strong>{userFollowing}</strong> <span className="opacity-75">Following</span>
+                  <strong>{loading ? "..." : numFollowing}</strong> <span className="opacity-75">Following</span>
                 </p>
 
                 <p className="ml-auto flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-sm">

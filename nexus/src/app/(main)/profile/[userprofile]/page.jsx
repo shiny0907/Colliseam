@@ -45,11 +45,26 @@ export default async function ProfileDetails({ params }) {
 
     const { data, error, status } = await supabase
       .from("profiles")
-      .select(
-        `id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, skills, availability, followed_by, users_following, points, created_at`,
-      )
+      .select(`id, full_name, website, avatar_url, banner_url, aboutme, connections, list_posts, skills, availability, points, created_at`)
       .eq("username", params.userprofile)
       .single();
+
+    const { data: userFollowData, error: userFollowError } = await supabase.from("user_follows").select("followed_id").eq("follower_id", data.id);
+
+    if (userFollowError) {
+      console.log("Error fetching follow data: ", userFollowError.message);
+    }
+
+    const { data: userFollowedByData, error: userFollowedByError } = await supabase
+      .from("user_follows")
+      .select("follower_id")
+      .eq("followed_id", data.id);
+
+    if (userFollowedByError) {
+      console.log("Error fetching followed by data: ", userFollowedByError.message);
+    }
+
+    console.log(userFollowData, userFollowedByData);
 
     if (error) {
       console.log("Error fetching user data: ", error.message);
@@ -76,8 +91,8 @@ export default async function ProfileDetails({ params }) {
       userInfo.connections = data.connections;
       userInfo.postIDs = data.list_posts;
       userInfo.skills = data.skills;
-      userInfo.usersFollowing = data.users_following;
-      userInfo.followedBy = data.followed_by;
+      userInfo.usersFollowing = userFollowData;
+      userInfo.followedBy = userFollowedByData;
       userInfo.points = data.points;
       userInfo.postsUpvoted = personalPostData.posts_upvoted;
       userInfo.postsDownvoted = personalPostData.posts_downvoted;

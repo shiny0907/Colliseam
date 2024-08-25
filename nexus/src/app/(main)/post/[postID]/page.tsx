@@ -28,9 +28,27 @@ export default async function PostPage({ params }: { params: { postID: string } 
 
   let { data: initialProfileData, error: profileError } = await supabase
     .from("profiles")
-    .select("comments_upvoted, comments_downvoted, comments_saved, avatar_url")
+    .select("comments_saved, avatar_url")
     .eq("id", user.id)
     .single();
+
+  const { data: commentsVoted } = await supabase.from("votes_comment").select("comment_id, increment").eq("user_id", user.id);
+
+  if (!commentsVoted) {
+    console.log("Error fetching comments voted data");
+    return null;
+  }
+
+  const { commentsUpvoted, commentsDownvoted } = {
+    commentsUpvoted: commentsVoted.filter((comment) => comment.increment === 1).map((comment) => comment.comment_id),
+    commentsDownvoted: commentsVoted.filter((comment) => comment.increment === -1).map((comment) => comment.comment_id),
+  };
+
+  const profileData = {
+    ...initialProfileData,
+    comments_upvoted: commentsUpvoted,
+    comments_downvoted: commentsDownvoted,
+  };
 
   if (profileError) {
     console.log("Error fetching profile data: ", profileError.message);
@@ -92,7 +110,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
           styleOverrides="cursor-default border-none hover:bg-black px-5"
         />
         <ReplyField postID={parseInt(params.postID)} avatarUrl={data?.avatar_url} />
-        <CommentSection postID={parseInt(params.postID)} profileData={initialProfileData} />
+        <CommentSection postID={parseInt(params.postID)} profileData={profileData} />
       </div>
       <div className="w-96">
         <RightPanel />

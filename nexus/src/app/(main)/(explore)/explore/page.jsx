@@ -153,7 +153,7 @@ export default function ProjectExplore() {
                           <div key={data.username} className="flex w-full items-center hover:bg-blackLight">
                             <Link href={`/profile/${data.username}`} className="flex-grow py-4 pl-8 text-start font-semibold">
                               <p>{data.full_name}</p>
-                              <p className="text-xs text-white/50">{data.followed_by.length} followers</p>
+                              <p className="text-xs text-white/50">{data.num_followers} followers</p>
                             </Link>
                             <UserFollowButton
                               targetUsername={data.username}

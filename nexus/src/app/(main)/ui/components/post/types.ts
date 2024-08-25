@@ -9,8 +9,8 @@ export interface headerData {
   userTitle: string;
   userSubtitle: string;
   userBio: string;
-  userFollowers: number;
-  userFollowing: number;
+  userFollowers?: number;
+  userFollowing?: number;
   userSkills: string[];
   userPoints: number;
   href: string;

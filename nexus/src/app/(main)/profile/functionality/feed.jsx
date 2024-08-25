@@ -55,7 +55,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
 
       let query = supabase.from("posts").select(`
         *,
-        profiles (id, full_name, username, avatar_url, skills, users_following, followed_by, points, aboutme)
+        profiles (id, full_name, username, avatar_url, skills, points, aboutme)
       `);
 
       if (postIDs) {
@@ -78,8 +78,6 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
             userTitle: authorData.aboutme.title,
             userSubtitle: authorData.aboutme.subtitle,
             userBio: authorData.aboutme.bio,
-            userFollowers: authorData.followed_by.length,
-            userFollowing: authorData.users_following.length,
             userSkills: authorData.skills,
             userPoints: authorData.points,
             href: `/profile/${authorData.username}`,
