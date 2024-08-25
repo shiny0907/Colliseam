@@ -157,7 +157,8 @@ export default function ProjectExplore() {
                             </Link>
                             <UserFollowButton
                               targetUsername={data.username}
-                              initialIsFollowing={data.is_followed}
+                              initialIsFollowing={data.is_following_self}
+                              initialIsFollowed={data.is_followed_by_self}
                               classNames={{
                                 base: "mr-8",
                               }}

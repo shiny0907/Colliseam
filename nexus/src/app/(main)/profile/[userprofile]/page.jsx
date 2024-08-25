@@ -64,8 +64,6 @@ export default async function ProfileDetails({ params }) {
       console.log("Error fetching followed by data: ", userFollowedByError.message);
     }
 
-    console.log(userFollowData, userFollowedByData);
-
     if (error) {
       console.log("Error fetching user data: ", error.message);
       profileExists = false;

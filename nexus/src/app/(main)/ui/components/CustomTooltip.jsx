@@ -26,6 +26,7 @@ export function ProfileTooltip({
   userSkills,
 }) {
   const [isFollowing, setIsFollowing] = useState(false);
+  const [isFollowed, setIsFollowed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isFollowHovered, setIsFollowHovered] = useState(false);
   const [numFollowers, setNumFollowers] = useState(userFollowers || 0);
@@ -37,17 +38,37 @@ export function ProfileTooltip({
       data: { user },
     } = await supabase.auth.getUser();
 
-    const { count: numFollowers, error: numFollowersError } = await supabase
+    const {
+      data: followers,
+      count: numFollowers,
+      error: numFollowersError,
+    } = await supabase
       .from("user_follows")
-      .select("*", { count: "estimated", head: true })
+      .select(
+        `
+        follower_id,
+        profiles!user_follows_follower_id_fkey (username)
+        `,
+        { count: "estimated" },
+      )
       .eq("followed_id", user.id);
-    const { count: numFollowing, error: numFollowingError } = await supabase
+    const {
+      data: following,
+      count: numFollowing,
+      error: numFollowingError,
+    } = await supabase
       .from("user_follows")
-      .select("*", { count: "estimated", head: true })
+      .select(
+        `
+      followed_id,
+      profiles!user_follows_followed_id_fkey (username)
+      `,
+        { count: "estimated" },
+      )
       .eq("follower_id", user.id);
 
     if (numFollowersError || numFollowingError) {
-      console.error(numFollowersError);
+      console.error(numFollowersError || numFollowingError);
       return;
     }
 
@@ -58,18 +79,10 @@ export function ProfileTooltip({
       return;
     }
 
-    const { data, error } = await supabase.rpc("is_following", {
-      target_username: username,
-    });
-    if (error) {
-      console.error(error);
-      return;
-    }
-    if (!data) return;
-
     setNumFollowers(numFollowers);
     setNumFollowing(numFollowing);
-    setIsFollowing(data);
+    setIsFollowing(following.some((followed) => followed.profiles.username === username));
+    setIsFollowed(followers.some((follower) => follower.profiles.username === username));
     setLoading(false);
   }
 
@@ -140,7 +153,7 @@ export function ProfileTooltip({
                       className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white"
                       onClick={handleFollow}
                     >
-                      Follow
+                      {isFollowed ? "Follow Back" : "Follow"}
                     </button>
                   ))}
               </div>
