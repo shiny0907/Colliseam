@@ -46,7 +46,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
                     <button
                       key={typeIndex}
                       type="button"
-                      className="w-full text-nowrap rounded-xl px-3 py-2 text-left text-sm hover:bg-blackLight"
+                      className="w-full text-nowrap rounded-lg px-2 py-1.5 font-semibold text-left text-sm hover:bg-blackLight"
                       onClick={() => {
                         setPostType(typeName);
                         toggleTypes(false);

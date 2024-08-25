@@ -337,7 +337,7 @@ input:-internal-autofill-selected {
 .tiptap p.is-editor-empty:first-child::before {
   color: rgba(255, 255, 255, 0.5);
   content: attr(data-placeholder);
-  font-weight: 600;
+  font-weight: 400;
   float: left;
   height: 0;
   pointer-events: none;
@@ -356,7 +356,10 @@ input:-internal-autofill-selected {
   cursor: pointer;
 }
 
-/* Landing */
+/* --------------- */
+/* --------------- Landing --------------- */
+/* --------------- */
+
 .fullscreen {
   width: calc(100vw - 10px) !important;
   height: 100% !important;
@@ -385,8 +388,46 @@ input:-internal-autofill-selected {
   overflow: hidden;
 }
 
+.embla::before {
+  display: block;
+  content: " ";
+  height: 100%;
+  width: 4.5rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  background: linear-gradient(90deg, #151515 10%, transparent 100%);
+}
+
+.embla::after {
+  display: block;
+  content: " ";
+  height: 100%;
+  width: 4.5rem;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  background: linear-gradient(-90deg, #151515 10%, transparent 100%);
+}
+
 .embla__slide {
   flex: 0 0 100%;
   min-width: 0;
-  /* max-width: 100%; */
+}
+
+.slideBtn {
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+.slideBtn.active {
+  transform: scale(1.1);
+  border-color: #ffffff55;
+}
+.slideBtn:hover {
+  transform: translateY(-3px);
+}
+.slideBtn.active:hover {
+  transform: scale(1.1) translateY(-3px);
 }
