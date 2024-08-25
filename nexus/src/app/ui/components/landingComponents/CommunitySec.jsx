@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import CommunitySectionPic from "../../../../../public/images/Community-Section-Pic.jpg";
+import CommunitySectionPic from "../../../../../public/images/community.jpg";
 import SectionTitle from "./SectionTitle";
 
 const CommunitySec = () => {

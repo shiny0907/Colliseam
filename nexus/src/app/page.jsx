@@ -9,16 +9,12 @@ import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
 import HeroText from "./ui/components/landingComponents/HeroText";
 import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
-
 import CommunitySec from "./ui/components/landingComponents/CommunitySec";
 import FeatureSec from "./ui/components/landingComponents/FeatureSec";
 import CTASec from "./ui/components/landingComponents/CTASec";
-
 import TextReveal from "./ui/components/landingComponents/TextReveal";
 import Footer from "./ui/components/landingComponents/Footer";
-
 import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
-
 import SectionTitle from "./ui/components/landingComponents/SectionTitle";
 import { Accordion, AccordionItem } from "@nextui-org/accordion";
 
@@ -30,8 +26,8 @@ import Chat from "../../public/icons/landing-chat.svg";
 import Workflow from "../../public/icons/landing-workflow.svg";
 import Sync from "../../public/icons/landing-sync.svg";
 
-import CollaboratePic from "../../public/images/3D Mockup Laptop On Podium With Simple Background Style 1.png";
-import TestimonialPic1 from "../../public/images/TestimonialPic.png";
+import CollaboratePic from "../../public/images/collaborate.png";
+import UserDefaultPic from "../../public/images/default-jobs.jpg";
 import AboutUsPic from "../../public/images/AboutUsPic.png";
 
 // Animations/Libraries
@@ -43,10 +39,6 @@ import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 
 export default function Home() {
-  //Accordian
-  const defaultContent =
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
-
   //embla Slider
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
@@ -107,18 +99,32 @@ export default function Home() {
 
               <Accordion className="p-0" variant="splitted">
                 {[
-                  { title: "Organize Your Workflow", content: defaultContent, image: Workflow },
-                  { title: "Real-Time Communication", content: defaultContent, image: Chat },
-                  { title: "Stay in Sync", content: defaultContent, image: Sync },
+                  {
+                    title: "Organize Your Workflow",
+                    content: `Our dashboard is designed to keep your project on track. Assign tasks, set deadlines, and monitor progress with a system that’s as flexible as it is powerful. No more missed deadlines or unclear responsibilities—everyone knows exactly what they need to do.`,
+                    image: Workflow,
+                  },
+                  {
+                    title: "Real-Time Communication",
+                    content: `Nexus includes an integrated chat system that allows you to communicate with your team members instantly. Share ideas, ask questions, and collaborate without the hassle of switching between multiple platforms.`,
+                    image: Chat,
+                  },
+                  {
+                    title: "Stay in Sync",
+                    content: `With all project details in one place, you’ll always be in the loop. Whether you’re managing a project or contributing to one, Nexus keeps everyone aligned and working towards a common goal.`,
+                    image: Sync,
+                  },
                 ].map(({ title, content, image }) => (
                   <AccordionItem
                     key={title}
                     aria-label={title}
                     title={title}
                     indicator={<BiPlus className="size-6 rotate-180" />}
-                    startContent={<Image src={image} className="size-8" alt={`${title}'s icon`} />}
-                    className="my-2 rounded-xl border border-white/10 bg-[#151515]"
+                    startContent={<Image src={image} className="size-8 rounded-2xl bg-[#cedeff] py-2 text-primary" alt={`${title}'s icon`} />}
+                    className="my-2 rounded-xl border border-white/10 bg-[#151515] py-3"
                     classNames={{
+                      content: "p-0 pt-3",
+                      trigger: "p-0",
                       indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
@@ -136,7 +142,7 @@ export default function Home() {
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
             <button className="embla__prev" onClick={scrollPrev}>
-              <BsArrowLeftCircleFill className="size-9" />
+              <BsArrowLeftCircleFill className="size-10" />
             </button>
 
             <main className="flex w-full flex-col items-center gap-8">
@@ -144,33 +150,28 @@ export default function Home() {
                 <div className="embla__container">
                   {[
                     {
-                      message: `I’ve always struggled to find the right projects and people to work with. With Nexus, I hope to minimize that 
-                      struggle, and help others land their dream projects and create amazing things together. If you give people the right
-                      tools, they can create wonderful things.`,
-                      image: TestimonialPic1,
-                      name: "Abraham A.",
-                      job: "Founder/CEO",
+                      message: `Nexus made it so much easier to find the right projects and collaborate effectively. The project discovery feature connected me with the perfect developer for my skills. The integrated dashboard and chat system kept everything organized, making collaboration smooth and efficient.`,
+                      image: UserDefaultPic,
+                      name: "Sarah L.",
+                      job: "UX Designer",
                     },
                     {
-                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
-                      discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
-                      image: TestimonialPic1,
-                      name: "Abraham A.",
+                      message: `As a developer, Nexus helped me quickly find talented designers to collaborate with. The dashboard made task management straightforward, and the chat feature ensured we stayed aligned throughout the project. Nexus has streamlined the way I work with others.`,
+                      image: UserDefaultPic,
+                      name: "John M.",
                       job: "Full-Stack Developer",
                     },
                     {
-                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
-                      discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
-                      image: TestimonialPic1,
-                      name: "Abraham A.",
-                      job: "Full-Stack Developer",
+                      message: `The Nexus community is incredibly supportive. Whenever I have coding issues or need advice, I can easily find help through the feed and tagging system. Nexus has not only been a tool but also a network where I’ve learned and grown as a developer.`,
+                      image: UserDefaultPic,
+                      name: "Emily R.",
+                      job: "Front-End Developer",
                     },
                     {
-                      message: `I’ve always struggled to find the right projects and people to work with. Nexus changed that for me. The platform’s project
-                      discovery feature helped me land a dream collaboration with a developer who perfectly complemented my design skills.`,
-                      image: TestimonialPic1,
-                      name: "Abraham A.",
-                      job: "Full-Stack Developer",
+                      message: `Nexus offers everything I need for successful project management in one place. From finding collaborators to staying organized, the platform is seamless. The dashboard keeps my projects on track, and the chat function is ideal for quick updates. Nexus has significantly improved my workflow.`,
+                      image: UserDefaultPic,
+                      name: "Michael T.",
+                      job: "Graphic Designer",
                     },
                   ].map(({ message, image, name, job }, i) => (
                     <div key={i} className="embla__slide flex flex-col items-center gap-8">
@@ -181,7 +182,7 @@ export default function Home() {
                       </p>
 
                       <div className="flex items-center gap-3">
-                        <Image src={image} className="size-12" alt={`${name}'s avatar`} />
+                        <Image src={image} className="size-12 rounded-full" alt={`${name}'s avatar`} />
                         <div className="flex flex-col gap-0">
                           <h2 className="text-lg font-medium leading-snug">{name}</h2>
                           <p className="text-md font-semibold text-white/70">{job}</p>
@@ -196,14 +197,14 @@ export default function Home() {
                   <DotButton
                     key={index}
                     onClick={() => onDotButtonClick(index)}
-                    className={`size-3 rounded-full bg-white duration-300 ${selectedIndex === index ? "w-7 !bg-primary" : ""}`}
+                    className={`size-[10px] rounded-full bg-white duration-300 ${selectedIndex === index ? "w-6 !bg-primary" : ""}`}
                   />
                 ))}
               </div>
             </main>
 
             <button className="embla__next" onClick={scrollNext}>
-              <BsArrowLeftCircleFill className="size-9 rotate-180" />
+              <BsArrowLeftCircleFill className="size-10 rotate-180" />
             </button>
           </div>
         </section>
@@ -215,86 +216,69 @@ export default function Home() {
           <div className="mt-10 flex w-full p-10">
             <div className="min-h-96 w-2/6">
               <Accordion variant="splitted" className="h-full place-content-between">
-                <AccordionItem
-                  key="1"
-                  aria-label="Accordion 1"
-                  indicator={<BiPlus className="size-6" />}
-                  title="Collaboration"
-                  className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  classNames={{
-                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
-                  }}
-                >
-                  {defaultContent}
-                </AccordionItem>
-                <AccordionItem
-                  key="2"
-                  aria-label="Accordion 2"
-                  indicator={<BiPlus className="size-6" />}
-                  title="Innovation"
-                  className="my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  classNames={{
-                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
-                  }}
-                >
-                  {defaultContent}
-                </AccordionItem>
-                <AccordionItem
-                  key="3"
-                  aria-label="Accordion 3"
-                  indicator={<BiPlus className="size-6" />}
-                  title="Community"
-                  className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  classNames={{
-                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
-                  }}
-                >
-                  {defaultContent}
-                </AccordionItem>
+                {[
+                  {
+                    title: `Collaboration`,
+                    message: `We believe in the power of working together. By connecting designers and developers, Nexus fosters collaboration that leads to innovative and impactful projects.`,
+                  },
+                  {
+                    title: `Innovation`,
+                    message: `We encourage creativity and forward-thinking. Nexus is a platform where new ideas are born and nurtured, pushing the boundaries of what’s possible.`,
+                  },
+                  {
+                    title: `Community`,
+                    message: `Our strength lies in our community. We are committed to building an inclusive and supportive environment where everyone can contribute, learn, and grow together.`,
+                  },
+                ].map(({ title, message }, i) => (
+                  <AccordionItem
+                    key={title}
+                    aria-label={`Accordion ${i}`}
+                    indicator={<BiPlus className="size-6" />}
+                    title={title}
+                    className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300`}
+                    classNames={{
+                      indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                    }}
+                  >
+                    {message}
+                  </AccordionItem>
+                ))}
               </Accordion>
             </div>
+
             <div className="flex min-h-96 w-2/6 flex-col place-content-center">
               <Image src={AboutUsPic} alt="about us pic" width={"18rem"} height={"18rem"} className="place-self-center" />
             </div>
 
             <div className="min-h-96 w-2/6">
-              <Accordion variant="splitted" className="h-full place-content-between duration-300">
-                <AccordionItem
-                  key="1"
-                  aria-label="Accordion 1"
-                  indicator={<BiPlus className="size-6" />}
-                  title="Learning"
-                  className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  classNames={{
-                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
-                  }}
-                >
-                  {defaultContent}
-                </AccordionItem>
-                <AccordionItem
-                  key="2"
-                  aria-label="Accordion 2"
-                  indicator={<BiPlus className="size-6" />}
-                  title="Integrity"
-                  className="my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  classNames={{
-                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
-                  }}
-                >
-                  {defaultContent}
-                </AccordionItem>
-                <AccordionItem
-                  key="3"
-                  aria-label="Accordion 3"
-                  indicator={<BiPlus className="size-6" />}
-                  title="Excellence"
-                  className="my-1 w-fit max-w-64 place-self-start rounded-xl border border-white/10 bg-[#151515] text-white duration-300"
-                  classNames={{
-                    indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
-                  }}
-                >
-                  {defaultContent}
-                </AccordionItem>
+              <Accordion variant="splitted" className="h-full place-content-between">
+                {[
+                  {
+                    title: `Learning`,
+                    message: `We prioritize continuous learning and development. Nexus offers opportunities for both seasoned professionals and those just starting out to expand their skills and knowledge through real-world projects.`,
+                  },
+                  {
+                    title: `Integrity`,
+                    message: `We operate with transparency and honesty. At Nexus, we are committed to creating a trustworthy platform where users can collaborate with confidence.`,
+                  },
+                  {
+                    title: `Excellence`,
+                    message: `We strive for excellence in everything we do. From the quality of our platform to the success of the projects completed, we are dedicated to achieving the highest standards.`,
+                  },
+                ].map(({ title, message }, i) => (
+                  <AccordionItem
+                    key={title}
+                    aria-label={`Accordion ${i}`}
+                    indicator={<BiPlus className="size-6" />}
+                    title={title}
+                    className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300`}
+                    classNames={{
+                      indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                    }}
+                  >
+                    {message}
+                  </AccordionItem>
+                ))}
               </Accordion>
             </div>
           </div>
