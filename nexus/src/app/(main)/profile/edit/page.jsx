@@ -152,17 +152,30 @@ export default function EditProfile() {
                 // newProfileInfo
                 full_name: newProfileInfo.full_name,
                 aboutme: newProfileInfo.aboutme,
-            }]).eq('id', user.id);
+            }]).eq('id', user.id)
+            .select('*');
     
             if (profileError) throw profileError;
             
-            let filePath = profileData[0].avatar_url;
-            const { error: storageError } = await supabase
-                .storage.from('avatars')
-                .upload(filePath, avatar)
-            if (storageError) {
-                console.log("Error uploading avatar: ", storageError.message)
-                throw storageError
+            if(avatar) {
+
+                const { error: storageDeleteError } = await supabase
+                    .storage.from('avatars')
+                    .remove([`${profileData[0].avatar__url}`])
+                if (storageDeleteError) {
+                    console.log("Error deleting avatar: ", storageDeleteError.message)
+                    throw storageDeleteError
+                }
+
+                let fileExtension = avatar.name.split('.').pop()
+                let filePath = `${user.id}-${Math.random()}.${fileExtension}`
+                const { error: storageError } = await supabase
+                    .storage.from('avatars')
+                    .upload(filePath, avatar)
+                if (storageError) {
+                    console.log("Error uploading avatar: ", storageError.message)
+                    throw storageError
+                }
             }
 
 
@@ -271,19 +284,17 @@ export default function EditProfile() {
             <ModalContent>
                 {(onClose) => (
                     <div className="mt-12 flex w-96 flex-col gap-5 rounded-xl border border-blackLight bg-black p-5 text-white">
-                    <div className="flex flex-col items-center gap-5">
-                        <h2 className="text-xl font-bold">Confirmation</h2>
-                        <p className="w-2/3 text-center text-sm font-semibold text-white/75">
-                            Your Profile has been successfully updated!
-                        </p>
-                    </div>
-                    <div className="flex gap-2.5 font-semibold">
-                        <button className="bg-blue-700 flex w-full justify-center gap-1.5 rounded-full py-2" onClick={() => {
-                            confirmModal.onClose;
-                        }}>
-                            Okay!
-                        </button>
-                    </div>
+                        <div className="flex flex-col items-center gap-5">
+                            <h2 className="text-xl font-bold">Confirmation</h2>
+                            <p className="w-2/3 text-center text-sm font-semibold text-white/75">
+                                Your Profile has been successfully updated!
+                            </p>
+                        </div>
+                        <div className="flex gap-2.5 font-semibold">
+                            <button className="bg-blue-700 flex w-full justify-center gap-1.5 rounded-full py-2" onClick={confirmModal.onClose}>
+                                Okay!
+                            </button>
+                        </div>
                     </div>
                 )}
             </ModalContent>
