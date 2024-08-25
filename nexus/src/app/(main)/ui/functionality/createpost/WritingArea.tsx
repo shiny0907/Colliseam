@@ -38,7 +38,7 @@ export default function WritingArea({ id }: { id: string }) {
     editorProps: {
       attributes: {
         class:
-          "bg-transparent outline-0 text-white placeholder:text-white/50 resize-none",
+          "bg-transparent outline-0 text-white resize-none",
       },
     },
     onUpdate({ editor }) {

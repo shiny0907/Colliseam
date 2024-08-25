@@ -48,7 +48,7 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
         type="text"
         value={searchQuery}
         placeholder="Search tag"
-        className="mb-2 rounded-3xl bg-[#222222] px-4 py-2 text-sm focus:outline-none focus:border focus:border-white/15"
+        className="mb-2 rounded-3xl bg-[#222222] px-4 py-2 text-sm focus:outline-none focus:border focus:border-white/50"
         onChange={(e) => setSearchQuery(e.target.value)}
       />
       {availableTags.map((tag, tagIndex) => {

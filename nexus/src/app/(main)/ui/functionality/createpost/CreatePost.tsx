@@ -198,7 +198,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
       <TagsContext.Provider value={tagsContextValue}>
         <Header {...headerData} />
       </TagsContext.Provider>
-      <div className="flex flex-col gap-y-2 pt-5">
+      <div className="flex flex-col font-normal gap-y-2 pt-5">
         <textarea
           rows={1}
           ref={titleRef}
