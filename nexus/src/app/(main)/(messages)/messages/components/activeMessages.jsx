@@ -4,10 +4,17 @@ import { createClient } from '@/utils/supabase/client';
 import Link from 'next/link';
 import Image from 'next/image';
 import Search from "@/app/(main)/home/components/search";
+import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import FindUsersModal from './findUsersModal'
+// Icons
+import MessagePlus from '../../../../../../public/icons/messages-square_plus.svg'
 
 export default function ActiveMessages() {
-    const [usersData, setUsersData] = useState([]);
     const supabase = createClient();
+    const [usersData, setUsersData] = useState([]);
+
+    const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
     
     useEffect(() => {
         const getMembers = async () => {
@@ -56,17 +63,22 @@ export default function ActiveMessages() {
         getMembers();
     }, []);
 
-    return (
+    return (<>
         <nav className="z-0 w-72 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
             <div className='flex flex-col text-white w-full'>
                 <div className='w-full flex items-center border-b border-blackLighter py-5 '>
                     <Search />
                 </div>
-                <div className='p-5'>
+                <div className='p-5 border-b border-blackLighter'>
                     <h1 className='text-xl font-bold'>Active</h1>
                 </div>
                 <div className='flex flex-col p-5'>
-                    <h1 className='text-xl font-bold'>Messages</h1>
+                    <div className='w-full flex'>
+                        <h1 className='text-xl font-bold '>Messages</h1>
+                        <button className='ml-auto' onClick={onOpen}>
+                            <Image src={MessagePlus} width={20} height={20} className='ml-auto' />
+                        </button>
+                    </div>
                     <div className='flex flex-col space-y-2'>
                         {usersData.map((user, index) => (
                             <Link key={index} href={`/messages/u/${user.username}`}>
@@ -92,6 +104,13 @@ export default function ActiveMessages() {
                     </div>
                 </div>
             </div>
-        </nav>
-    );
+       </nav>
+
+       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
+            <ModalContent>{(onClose) => 
+                <FindUsersModal onClose={onClose} />
+                }
+            </ModalContent>
+        </Modal>
+    </>);
 }
