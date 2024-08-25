@@ -60,7 +60,7 @@ const SlideshowSec = () => {
     };
   }, []);
 
-  const timerWidth = useTransform(elapsedTime, [0, timeBeforeSlideChange], ["100%", "0%"]);
+  const timerWidth = useTransform(elapsedTime, [0, timeBeforeSlideChange], ["0%", "100%"]);
 
   const handleButtonClick = (index) => {
     if (isTransitioning || index === currentSlideIndex) return;
@@ -70,11 +70,12 @@ const SlideshowSec = () => {
     if (intervalId) {
       clearInterval(intervalId);
     }
-    elapsedTime.set(0); // Reset elapsed time when button is clicked
+    elapsedTime.set(0);
 
     const newIntervalId = setInterval(() => {
       setIsTransitioning(true);
       setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % images.length);
+      elapsedTime.set(0);
     }, timeBeforeSlideChange);
     setIntervalId(newIntervalId);
   };

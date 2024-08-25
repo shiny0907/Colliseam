@@ -19,8 +19,7 @@ import SectionTitle from "./ui/components/landingComponents/SectionTitle";
 import { Accordion, AccordionItem } from "@nextui-org/accordion";
 
 // Images/Icons
-import { BsArrowLeftCircleFill } from "react-icons/bs";
-import { BiPlus } from "react-icons/bi";
+import { BiPlus, BiArrowBack } from "react-icons/bi";
 
 import Chat from "../../public/icons/landing-chat.svg";
 import Workflow from "../../public/icons/landing-workflow.svg";
@@ -120,7 +119,7 @@ export default function Home() {
                     aria-label={title}
                     title={title}
                     indicator={<BiPlus className="size-6 rotate-180" />}
-                    startContent={<Image src={image} className="size-8 rounded-2xl bg-[#cedeff] py-2 text-primary" alt={`${title}'s icon`} />}
+                    startContent={<Image src={image} className="size-8" alt={`${title}'s icon`} />}
                     className="my-2 rounded-xl border border-white/10 bg-[#151515] py-3"
                     classNames={{
                       content: "p-0 pt-3",
@@ -141,12 +140,17 @@ export default function Home() {
           <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Nexus"} />
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
-            <button className="embla__prev" onClick={scrollPrev}>
-              <BsArrowLeftCircleFill className="size-10" />
+            <button className="embla__prev rounded-full bg-blackLight p-4" onClick={scrollPrev}>
+              <BiArrowBack className="size-6" />
             </button>
 
             <main className="flex w-full flex-col items-center gap-8">
-              <div className="embla flex w-full pt-12" ref={emblaRef}>
+              <div
+                className="embla flex w-full cursor-grab pt-12"
+                onPointerUp={(e) => e.target.classList.remove("!cursor-grabbing")}
+                onPointerDown={(e) => e.target.classList.add("!cursor-grabbing")}
+                ref={emblaRef}
+              >
                 <div className="embla__container">
                   {[
                     {
@@ -174,7 +178,7 @@ export default function Home() {
                       job: "Graphic Designer",
                     },
                   ].map(({ message, image, name, job }, i) => (
-                    <div key={i} className="embla__slide flex flex-col items-center gap-8">
+                    <div key={i} className="embla__slide flex select-none flex-col items-center gap-8">
                       <p className="relative w-[60vw] text-center text-2xl font-semibold leading-relaxed">
                         {message}
                         <span className="absolute -left-16 -top-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
@@ -203,8 +207,8 @@ export default function Home() {
               </div>
             </main>
 
-            <button className="embla__next" onClick={scrollNext}>
-              <BsArrowLeftCircleFill className="size-10 rotate-180" />
+            <button className="embla__next rounded-full bg-blackLight p-4" onClick={scrollNext}>
+              <BiArrowBack className="size-6 rotate-180" />
             </button>
           </div>
         </section>
@@ -235,8 +239,10 @@ export default function Home() {
                     aria-label={`Accordion ${i}`}
                     indicator={<BiPlus className="size-6" />}
                     title={title}
-                    className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] text-white duration-300`}
+                    className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] py-3 text-white duration-300`}
                     classNames={{
+                      content: "p-0 pt-3",
+                      trigger: "p-0",
                       indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
@@ -271,8 +277,10 @@ export default function Home() {
                     aria-label={`Accordion ${i}`}
                     indicator={<BiPlus className="size-6" />}
                     title={title}
-                    className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] text-white duration-300`}
+                    className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] py-3 text-white duration-300`}
                     classNames={{
+                      content: "p-0 pt-3",
+                      trigger: "p-0",
                       indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >

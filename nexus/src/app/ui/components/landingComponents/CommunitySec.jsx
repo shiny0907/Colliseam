@@ -17,7 +17,7 @@ const CommunitySec = () => {
           </p>
           <button className="button bg-primary">Start Posting</button>
         </div>
-        <div className="w-2/5 self-end overflow-hidden">
+        <div className="w-2/4 self-end overflow-hidden">
           <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />
         </div>
       </div>
