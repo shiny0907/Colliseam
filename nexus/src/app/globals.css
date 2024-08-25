@@ -386,6 +386,7 @@ input:-internal-autofill-selected {
 
 .embla {
   overflow: hidden;
+  position: relative;
 }
 
 .embla::before {
