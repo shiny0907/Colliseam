@@ -356,7 +356,10 @@ input:-internal-autofill-selected {
   cursor: pointer;
 }
 
-/* Landing */
+/* --------------- */
+/* --------------- Landing --------------- */
+/* --------------- */
+
 .fullscreen {
   width: calc(100vw - 10px) !important;
   height: 100% !important;
@@ -388,5 +391,19 @@ input:-internal-autofill-selected {
 .embla__slide {
   flex: 0 0 100%;
   min-width: 0;
-  /* max-width: 100%; */
+}
+
+.slideBtn {
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+.slideBtn.active {
+  transform: scale(1.1);
+  border-color: #ffffff55;
+}
+.slideBtn:hover {
+  transform: translateY(-3px);
+}
+.slideBtn.active:hover {
+  transform: scale(1.1) translateY(-3px);
 }
