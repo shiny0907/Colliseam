@@ -124,6 +124,7 @@ export default function PersonalizedFeed({
           styleOverrides={styleOverrides}
         />
       ))}
+      {feed.length === 0 && <p className="text-center text-2xl font-normal">No posts found</p>}
     </div>
   );
 }

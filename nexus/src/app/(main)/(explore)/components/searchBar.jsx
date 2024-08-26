@@ -56,12 +56,12 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
 
   useEffect(() => {
     if (newTag) {
-      onSelectionChange(newTag);
+      handleSelectionChange(newTag);
       setNewTag(null);
     }
   }, [newTag]);
 
-  const onSelectionChange = (key) => {
+  const handleSelectionChange = (key) => {
     if (!key) return;
 
     if (selectedTags.find((tag) => tag.name === key)) {
@@ -75,7 +75,6 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
         .eq("name", key)
         .single()
         .then(({ data, error }) => {
-          console.log(data);
           if (!error) {
             setSelectedTags([...selectedTags, data]);
             setSearch("");
@@ -92,7 +91,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
       value={search}
       onChange={setSearch}
       onInputChange={(value) => setSearch(value)}
-      onSelectionChange={onSelectionChange}
+      onSelectionChange={handleSelectionChange}
       inputValue={search}
       isLoading={list.isLoading}
       items={list.items}
@@ -133,8 +132,8 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
           {selectedTags.map((tag) => (
             <button
               key={tag.slug}
-              onClick={() => onSelectionChange(tag.name)}
-              className="flex items-center justify-center rounded-full bg-blackLighter px-2 py-1 text-sm text-white"
+              onClick={() => handleSelectionChange(tag.name)}
+              className="flex items-center justify-center whitespace-nowrap text-nowrap rounded-full bg-blackLighter px-2 py-1 text-sm text-white"
             >
               {tag.name}
               <BiX className="ml-1" />
