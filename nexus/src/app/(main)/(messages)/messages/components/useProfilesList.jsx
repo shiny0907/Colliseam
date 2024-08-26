@@ -40,6 +40,24 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
       console.log('The current profile id is:', user.id);
       let filteredData = profileData.filter((profile) => profile.id !== user.id && profile.username !== 'NULL');
 
+      // Filter out users that are already in message list
+      const { data, error } = await supabase
+        .from('active_messages')
+        .select('*')
+        .eq('user_id', user.id);
+      
+      if (error) {
+        console.error(error);
+        throw error;
+      }
+
+      if (data && data.length > 0) {
+        const user_ids = data.map((message) => message.recipient_id);
+        console.log('User_ids are: ' + user_ids);
+
+        filteredData = filteredData.filter((profile) => !user_ids.includes(profile.id));
+      }
+
       // Append new results to existing ones, ensuring no duplicates
       setItems(prevItems => [...prevItems, ...filteredData.filter(item => !prevItems.some(prevItem => prevItem.id === item.id))]);
 

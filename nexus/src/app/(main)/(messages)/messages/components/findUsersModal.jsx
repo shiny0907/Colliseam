@@ -15,7 +15,30 @@ export default function FindUsersModal({ onClose }) {
 
     const messageUser = (user) => {
         console.log("clicked");
-        router.push(`/messages/u/${user}`);
+        goToCreateMessages(user)
+    }
+
+    async function goToCreateMessages(username) {
+        const { data: { user }, error: userError} = await supabase.auth.getUser();
+        try {
+          const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
+          const { data, error } = await supabase
+            .from("active_messages")
+            .insert([
+              {
+                user_id: user.id,
+                recipient_id: profileData[0].id,
+              },
+            ])
+            .select();
+    
+          if (error) throw error;
+          if (profileError) throw profileError;
+
+          router.push(`/messages/u/${username}`);
+        } catch (error) {
+          console.log(error);
+        }
     }
 
     const [, scrollerRef] = useInfiniteScroll({
