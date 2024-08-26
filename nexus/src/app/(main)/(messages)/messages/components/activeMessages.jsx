@@ -81,7 +81,7 @@ export default function ActiveMessages() {
         }
 
         if (data && data.length > 0) {
-            user_ids = data.map((message) => message.recipient_id);
+            user_ids = data.map((message) => message.user_id);
             console.log('User_ids are: ' + user_ids);
         }
 
