@@ -36,6 +36,7 @@ export default function FindUsersModal({ onClose }) {
           if (profileError) throw profileError;
 
           router.push(`/messages/u/${username}`);
+          router.refresh()
         } catch (error) {
           console.log(error);
         }
