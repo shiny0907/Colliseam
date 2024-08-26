@@ -18,7 +18,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="leftPanelProfile z-[800] fixed bottom-0 left-0 mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
+    <div className="leftPanelProfile fixed bottom-0 left-0 z-[800] mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
       <button className="absolute right-0 top-0 p-3" onClick={() => setExpanded(false)}>
         <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -33,7 +33,10 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           height={80}
         />
         <p className="text-lg font-bold">{fullName}</p>
-        <button onClick={() => router.push('/profile/edit')} className="mx-8 flex w-full justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold hover:bg-white hover:text-black">
+        <button
+          onClick={() => router.push("/profile/edit")}
+          className="mx-8 flex w-full justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold hover:bg-white hover:text-black"
+        >
           Edit Your Profile
         </button>
       </div>
@@ -48,7 +51,12 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
             />
           </svg>
           Dark Mode
-          <button className="ml-auto flex h-4 w-8 items-center rounded-xl bg-white outline outline-2 outline-white">
+          <button
+            className="ml-auto flex h-4 w-8 items-center rounded-xl bg-white outline outline-2 outline-white"
+            onClick={() => {
+              document.querySelector("html").classList.toggle("light");
+            }}
+          >
             <div className="h-4 w-4 rounded-full bg-black"></div>
           </button>
         </div>
