@@ -3,9 +3,11 @@ import Image from "next/image";
 import CommunitySectionPic from "../../../../../public/images/community.jpg";
 import SectionTitle from "./SectionTitle";
 
+import SpecialButton from "./SpecialButton";
+
 const CommunitySec = () => {
   return (
-    <section className="flex min-h-[85vh] flex-col justify-between">
+    <section id="features" className="flex min-h-[85vh] flex-col justify-between">
       <SectionTitle sectionName={"Community"} heading={"Engage with the Community"} subHeading={"Share, Learn & Grow"} />
 
       <div className="flex items-center justify-between">
@@ -15,7 +17,7 @@ const CommunitySec = () => {
             Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Whether
             you're seeking advice or sharing knowledge, Nexus makes it easy.
           </p>
-          <button className="button bg-primary">Start Posting</button>
+          <SpecialButton>Start Posting</SpecialButton>
         </div>
         <div className="w-2/4 self-end overflow-hidden">
           <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />

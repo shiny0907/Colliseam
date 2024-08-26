@@ -1,10 +1,16 @@
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import Image from "next/image";
-import Logo from "../../../../../public/nexusbrand/newLogo.png";
-import Link from "next/link";
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+import Logo from "../../../../../public/nexusbrand/newLogo.png";
+import SpecialButton from "./SpecialButton";
+
+import { useLenis } from "@studio-freight/react-lenis";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 
 const NavbarLanding = () => {
+  const lenis = useLenis();
+
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
 
@@ -28,14 +34,20 @@ const NavbarLanding = () => {
       <nav className="flex w-[58vw] items-center justify-between rounded-full bg-[#222]/50 p-3 pl-5 shadow-2xl backdrop-blur-lg duration-300">
         <Image className="h-[35px] w-auto" src={Logo} alt="logo" />
         <ul className="flex gap-8 text-lg">
-          <a href="#">Home</a>
-          <a href="#">Features</a>
-          <a href="#">Testimonial</a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
+          {["Home", "Features", "Testimonial", "About Us", "Contact"].map((link) => (
+            <li
+              className="cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                lenis.scrollTo("#" + link.replace(/\s+/g, "").toLowerCase());
+              }}
+            >
+              {link}
+            </li>
+          ))}
         </ul>
-        <Link href="/accounts/signup" className="button bg-white text-black">
-          Register
+        <Link href="/accounts/signup">
+          <SpecialButton>Register</SpecialButton>
         </Link>
       </nav>
     </motion.div>

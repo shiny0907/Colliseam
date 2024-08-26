@@ -100,7 +100,7 @@ const SlideshowSec = () => {
                   key={index}
                   initial={{ height: "0%", scale: 1.25 }}
                   animate={{ height: "100%", scale: 1 }}
-                  exit={{ height: "0%", scale: 1.25, transition: { duration: 0, ease: [0.79, 0.14, 0.15, 0.86], delay: 0.8 } }}
+                  exit={{ scale: 1.25, y: "-20vh" }}
                   transition={{ duration: 0.8, ease: [0.79, 0.14, 0.15, 0.86] }}
                   className="absolute bottom-0 left-0 z-10 w-full overflow-hidden"
                   onAnimationComplete={() => setIsTransitioning(false)} // Set transition to false after animation completes

@@ -60,7 +60,7 @@ export default function Home() {
       <Leva collapsed={true} flat={true} />
       <CustomScrollbar />
       <main className="font-futura relative bg-black text-white">
-        <div className="absolute left-0 top-0 z-[100] h-screen w-full">
+        <div id="home" className="absolute left-0 top-0 h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
             <Suspense fallback={null}>
               <FloatingShapes />
@@ -136,7 +136,7 @@ export default function Home() {
         </section>
 
         {/* Testimonial Section */}
-        <section className="flex h-screen flex-col items-center justify-center bg-[#151515] pt-[8vh]">
+        <section id="testimonial" className="flex h-screen flex-col items-center justify-center bg-[#151515] pt-[8vh]">
           <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Nexus"} />
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
@@ -214,7 +214,7 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
+        <section id="aboutus" className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
           <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Nexus"} subHeading={"Our Values"} />
 
           <div className="mt-10 flex w-full p-10">
