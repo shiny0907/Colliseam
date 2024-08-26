@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import Logo from "../../../../../public/nexusbrand/newLogo.png";
 import { FaFacebookF, FaLinkedinIn, FaTwitter } from "react-icons/fa";
+import SpecialButton from "./SpecialButton";
 
 function Footer() {
   return (
@@ -14,8 +15,8 @@ function Footer() {
             <p className="text-xl font-normal text-white/75">
               Nexus is a platform that connects designers and developers to collaborate on innovative projects and grow together.
             </p>
-            <Link href="/accounts/login" className="button w-fit bg-white text-black">
-              Contact Us
+            <Link href="/accounts/login">
+              <SpecialButton>Contact Us</SpecialButton>
             </Link>
           </div>
 
