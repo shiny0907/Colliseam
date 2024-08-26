@@ -7,8 +7,8 @@ import { FaFacebookF, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 function Footer() {
   return (
     <>
-      <footer className="m-6 mb-0 rounded-[2rem] bg-[#151515] border border-white/10">
-        <div className="mx-auto flex w-[90vw] justify-between gap-32 py-16 ">
+      <footer id="contact" className="m-6 mb-0 rounded-[2rem] border border-white/10 bg-[#151515]">
+        <div className="mx-auto flex w-[90vw] justify-between gap-32 py-16">
           <div className="flex w-2/5 flex-col gap-8">
             <Image src={Logo} className="w-40" alt="Nexus Logo in Footer" />
             <p className="text-xl font-normal text-white/75">
@@ -41,9 +41,13 @@ function Footer() {
             <div className="flex flex-col gap-4">
               <h1 className="text-lg font-semibold text-white">Legal</h1>
               {["Privacy Policy", "Terms of Service", "Terms of Use"].map((item, i) => (
-                <button key={i} className="w-fit text-left text-base font-normal text-white/40 transition-all ease-in-out hover:text-white/65">
+                <Link
+                  key={i}
+                  href={`/legal`}
+                  className="w-fit text-left text-base font-normal text-white/40 transition-all ease-in-out hover:text-white/65"
+                >
                   {item}
-                </button>
+                </Link>
               ))}
             </div>
           </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SpecialButton from "./SpecialButton";
 
 const CTASec = () => {
   return (
@@ -13,10 +14,10 @@ const CTASec = () => {
       </p>
 
       <div className="flex justify-center gap-4 font-bold">
-        <Link href="/accounts/login" className="button bg-white text-black">
-          Join Now
+        <Link href="/accounts/login">
+          <SpecialButton>Join Now</SpecialButton>
         </Link>
-        <button className="button bg-blackLight text-white">Back to top</button>
+        <SpecialButton darkBtn>Back To Top</SpecialButton>
       </div>
     </section>
   );

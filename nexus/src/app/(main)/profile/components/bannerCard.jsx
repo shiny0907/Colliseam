@@ -29,11 +29,11 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
   }, [bannerUrl, avatarUrl]);
 
   const checkDMCreated = async () => {
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
     try {
+      // person you're trying to message is the recipient
+      // user who is recieving the message is the recipient
+
       const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
       const { data, error } = await supabase.from("active_messages").select("*").eq("recipient_id", profileData[0].id);
 

@@ -52,6 +52,10 @@
   -webkit-text-fill-color: transparent;
 }
 
+body {
+  scroll-behavior: smooth;
+}
+
 /* width */
 body::-webkit-scrollbar {
   width: 10px;
@@ -386,6 +390,7 @@ input:-internal-autofill-selected {
 
 .embla {
   overflow: hidden;
+  position: relative;
 }
 
 .embla::before {

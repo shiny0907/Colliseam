@@ -210,7 +210,7 @@ export default function EditProfile() {
                     />}
                     <label className="group inset-0 flex cursor-pointer items-center justify-center p-2 w-32 h-24">
                         <div className="z-50 flex items-center justify-center rounded-full bg-primary p-1 transition-colors duration-300 ease-in-out hover:bg-blackLighter">
-                        <HiPlusSmall className="text-3xl text-white" />
+                            <HiPlusSmall className="text-3xl text-white" />
                         </div>
                         <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
                     </label>
