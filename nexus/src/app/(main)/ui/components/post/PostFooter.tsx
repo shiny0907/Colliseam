@@ -106,7 +106,7 @@ export default function PostFooter({
         </div>
 
         {/* COMMENT BUTTON */}
-        <div className="ml-3 flex items-center gap-1 rounded-full px-3 group-hover:bg-primary/10 group-hover:fill-primary group-hover:stroke-primary group-hover:text-primary">
+        <div className="ml-3 flex items-center gap-1 rounded-full px-3 hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
           <Comment />
           <data className="flex items-center">{numberOfComments}</data>
         </div>
