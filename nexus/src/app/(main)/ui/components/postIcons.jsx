@@ -11,7 +11,7 @@ export function Upvote({ upvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up stroke-white hover:fill-primary"
+            className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up stroke-white opacity-75 hover:stroke-primary hover:opacity-100"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -28,7 +28,7 @@ export function Upvote({ upvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up fill-white stroke-white hover:fill-primary"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up fill-primary stroke-primary"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
