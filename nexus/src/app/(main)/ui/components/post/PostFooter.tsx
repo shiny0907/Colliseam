@@ -94,32 +94,32 @@ export default function PostFooter({
         {/* VOTING GROUP */}
         <div className="flex items-center">
           {/* UPVOTE */}
-          <button onClick={registerUpvote} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-primary/10 fill-primary stroke-primary">
+          <button onClick={registerUpvote} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
             <Upvote upvoteState={upvoteState} />
           </button>
           {/* STATS */}
           <data className="mx-0.5">{voteCount}</data>
           {/* DOWNVOTE */}
-          <button onClick={registerDownvote} className="flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-primary/10 fill-primary stroke-primary">
+          <button onClick={registerDownvote} className="flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
             <Downvote downvoteState={downvoteState} />
           </button>
         </div>
 
         {/* COMMENT BUTTON */}
-        <div className="ml-3 flex items-center gap-1 rounded-full px-3 hover:bg-primary/10 fill-primary stroke-primary">
+        <div className="ml-3 flex items-center gap-1 rounded-full px-3 hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
           <Comment />
           <data className="flex items-center">{numberOfComments}</data>
         </div>
 
         {/* VIEWS STATS */}
-        <div className="ml-3 flex items-center gap-[0.1rem] rounded-full px-3 hover:bg-primary/10 fill-primary stroke-primary">
+        <div className="ml-3 flex items-center gap-[0.1rem] rounded-full px-3 hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
           <Stats />
           <data className="ml-1">{numberOfViews}</data>
         </div>
       </div>
 
       {/* BOOKMARK BUTTON */}
-      <button onClick={registerBookmark} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-primary/10 fill-primary stroke-primary">
+      <button onClick={registerBookmark} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
         <Bookmark bookmarkState={bookmarkState} />
       </button>
     </div>
