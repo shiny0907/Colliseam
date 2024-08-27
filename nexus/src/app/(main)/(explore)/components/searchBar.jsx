@@ -100,7 +100,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
         if (e.key === "Enter") onSearch(search);
       }}
       listboxProps={{
-        className: "w-full bg-black text-white rounded-2xl p-6 border border-blackLight",
+        className: "w-full bg-black text-white rounded-2xl p-5 border border-blackLight",
         classNames: {
           list: "grid grid-cols-2 gap-4",
         },
