@@ -11,7 +11,7 @@ export function Upvote({ upvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up stroke-white"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up stroke-white hover:fill-primary"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -28,7 +28,7 @@ export function Upvote({ upvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up fill-white stroke-white"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up fill-white stroke-white hover:fill-primary"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -54,7 +54,7 @@ export function Downvote({ downvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down stroke-white"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down stroke-white hover:fill-primary"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -71,7 +71,7 @@ export function Downvote({ downvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down fill-white stroke-white"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down fill-white stroke-white hover:fill-primary"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -86,7 +86,7 @@ export function Downvote({ downvoteState, size = "20px" }) {
 
 export function Comment({ size = "20px" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white hover:fill-primary">
       <path
         d="M7.79111 25.2L13.6346 19.3566H23.1998C24.3044 19.3566 25.1998 18.4611 25.1998 17.3566V4.80005C25.1998 3.69548 24.3044 2.80005 23.1998 2.80005H4.7998C3.69524 2.80005 2.7998 3.69548 2.7998 4.80005V17.3566C2.7998 18.4611 3.69524 19.3566 4.79981 19.3566H7.79111V25.2Z"
         strokeWidth="2"
@@ -100,7 +100,7 @@ export function Comment({ size = "20px" }) {
 
 export function Stats({ size = "20px" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white hover:fill-primary">
       <path
         d="M17.4341 24.6026V4.39722C17.4341 3.84493 16.9864 3.39722 16.4341 3.39722H11.3662C10.8139 3.39722 10.3662 3.84493 10.3662 4.39722V24.6026M17.4341 24.6026L17.4322 12.396C17.4321 11.8437 17.8799 11.3959 18.4322 11.3959H23.5C24.0523 11.3959 24.5 11.8436 24.5 12.3959V23.6026C24.5 24.1548 24.0523 24.6026 23.5 24.6026H17.4341ZM17.4341 24.6026H10.3662M10.3662 24.6026V18.6026C10.3662 18.0503 9.91845 17.6026 9.36616 17.6026H4.5C3.94772 17.6026 3.5 18.0503 3.5 18.6026V23.6026C3.5 24.1548 3.94771 24.6026 4.5 24.6026H10.3662Z"
         strokeWidth="2"
@@ -115,7 +115,7 @@ export function Bookmark({ bookmarkState, size = "20px" }) {
   return (
     <>
       {!bookmarkState ? (
-        <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+        <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white hover:fill-primary">
           <path
             d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
             strokeWidth="2"
@@ -141,7 +141,7 @@ export function Bookmark({ bookmarkState, size = "20px" }) {
 
 export function Reply({ size = "20", color = "#fff" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current hover:fill-primary">
       <path
         d="M10.3999 4.9001L4.2002 11.0998M4.2002 11.0998L10.3999 17.2995M4.2002 11.0998L19.8002 11.0998C22.0093 11.0998 23.8002 12.8906 23.8002 15.0998L23.8002 23.1001"
         stroke={color}
@@ -155,7 +155,7 @@ export function Reply({ size = "20", color = "#fff" }) {
 
 export function Share() {
   return (
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current hover:fill-primary">
       <path
         d="M14.7501 5.59426L7.55008 0.824997L7.55008 3.525C1.24994 4.875 1.24994 11.175 1.24994 11.175C1.24994 11.175 3.94994 7.575 7.55008 8.025L7.55008 10.815L14.7501 5.59426Z"
         strokeWidth="1.5"
@@ -167,7 +167,7 @@ export function Share() {
 
 export function Edit() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current hover:fill-primary">
       <path
         d="M8.08647 3.2137L10.7865 5.9137M1.33652 12.6637L4.61101 12.0039C4.78484 11.9689 4.94445 11.8833 5.0698 11.7579L12.4001 4.42358C12.7515 4.07194 12.7513 3.50195 12.3995 3.1506L10.8467 1.59955C10.4951 1.24835 9.92541 1.24859 9.57411 1.60008L2.24309 8.93512C2.11798 9.0603 2.03255 9.21959 1.99749 9.39306L1.33652 12.6637Z"
         strokeWidth="1.5"
@@ -180,7 +180,7 @@ export function Edit() {
 
 export function Copy() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current hover:fill-primary">
       <path
         d="M3.53388 5.64291L1.85879 7.318C1.23319 7.9436 0.873431 8.79482 0.880005 9.68943C0.886579 10.584 1.23847 11.4405 1.89375 12.0755C2.52877 12.7308 3.38536 13.0827 4.27983 13.0893C5.1947 13.096 6.02577 12.7565 6.65141 12.1309L8.3265 10.4558M10.4661 8.3571L12.1412 6.68201C12.7668 6.05641 13.1266 5.20518 13.12 4.31057C13.1134 3.41596 12.7615 2.55955 12.1062 1.9245C11.4714 1.28963 10.6149 0.937727 9.72032 0.931152C8.82571 0.924578 7.97437 1.26392 7.34874 1.88954L5.67364 3.56463M4.45983 9.49538L9.4851 4.4701"
         strokeWidth="1.5"
@@ -204,7 +204,7 @@ export function Unhappy() {
 
 export function Delete() {
   return (
-    <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current hover:fill-primary">
       <path
         d="M1 3.63235H13M5.5 11.5735V6.80882M8.5 11.5735V6.80882M10 14.75H4C3.17157 14.75 2.5 14.0389 2.5 13.1618V4.42647C2.5 3.98789 2.83579 3.63235 3.25 3.63235H10.75C11.1642 3.63235 11.5 3.98789 11.5 4.42647V13.1618C11.5 14.0389 10.8284 14.75 10 14.75ZM5.5 3.63235H8.5C8.91421 3.63235 9.25 3.27681 9.25 2.83824V2.04412C9.25 1.60554 8.91421 1.25 8.5 1.25H5.5C5.08579 1.25 4.75 1.60554 4.75 2.04412V2.83824C4.75 3.27681 5.08579 3.63235 5.5 3.63235Z"
         strokeWidth="1.5"
@@ -217,7 +217,7 @@ export function Delete() {
 
 export function Report() {
   return (
-    <svg width="14" height="13" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg width="14" height="13" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current hover:fill-primary">
       <path
         d="M10 9.90003V5.41447M10 13.2248V13.2642M15.6699 17H4.33007C2.7811 17 1.47392 15.9763 1.06265 14.5757C0.887092 13.9778 1.10281 13.3551 1.43276 12.8249L7.10269 2.60102C8.4311 0.466323 11.5689 0.466326 12.8973 2.60103L18.5672 12.8249C18.8972 13.3551 19.1129 13.9778 18.9373 14.5757C18.5261 15.9763 17.2189 17 15.6699 17Z"
         strokeWidth="2"
