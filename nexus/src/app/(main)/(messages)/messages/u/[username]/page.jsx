@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import TimeAgo from 'react-timeago';
 import Image from 'next/image';
+import debounce from 'lodash/debounce'; // Add lodash for debounce
 
 export default function Messages({ params }) {
     const supabase = createClient();
@@ -25,7 +26,6 @@ export default function Messages({ params }) {
     const chatEndRef = useRef(null);
     const channel = useRef(null);
 
-    // Fetch user and recipient information
     const getUsersInfo = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -52,7 +52,6 @@ export default function Messages({ params }) {
         }
     };
 
-    // Fetch messages sent by the sender
     const getSenderMessages = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -74,7 +73,6 @@ export default function Messages({ params }) {
         }
     };
 
-    // Fetch messages sent by the recipient
     const getRecipientMessages = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -96,7 +94,6 @@ export default function Messages({ params }) {
         }
     };
 
-    // Combine and fetch all messages
     const getMessages = async () => {
         try {
             const senderMessagesData = await getSenderMessages();
@@ -109,7 +106,6 @@ export default function Messages({ params }) {
         }
     };
 
-    // Send a new message
     const sendMessage = async () => {
         if (state.disabled || state.loading || newMessage.message.trim() === '') return;
 
@@ -168,9 +164,9 @@ export default function Messages({ params }) {
             const channelName = `chat_${senderInfo.id}_${recipientInfo.id}`;
             channel.current = supabase
                 .channel(channelName)
-                .on('INSERT', { schema: 'public', table: 'messages' }, payload => {
+                .on('INSERT', { schema: 'public', table: 'messages' }, debounce((payload) => {
                     setMessages(prevMessages => [...prevMessages, payload.new].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
-                })
+                }, 300)) // Debounce updates
                 .subscribe();
 
             // Cleanup subscription on unmount
@@ -206,7 +202,7 @@ export default function Messages({ params }) {
 
                             return (
                                 <div key={index} className={`flex ${isSender ? 'justify-start' : 'justify-end'} w-full`}>
-                                    <div className={`flex items-start space-x-2 ${isSender ? '' : 'ml-auto'} max-w-full`}>
+                                    <div className={`flex items-start space-x-2 ${isSender ? 'ml-auto' : 'mr-auto'} max-w-full`}>
                                         {isSender && showAvatarAndTime && (
                                             <Image
                                                 width={40}
