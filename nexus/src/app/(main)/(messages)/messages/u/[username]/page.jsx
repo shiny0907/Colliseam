@@ -20,6 +20,10 @@ export default function Messages({ params }) {
         disabled: false,
         error: undefined,
     });
+    const refreshTime = 2000 //How frequently you want to refresh the data, in ms
+    // https://stackoverflow.com/questions/67337501/how-do-you-constantly-refresh-a-react-component-every-certain-amount-of-time
+
+
 
     const chatEndRef = useRef(null);
     const channel = useRef(null);
@@ -129,6 +133,8 @@ export default function Messages({ params }) {
 
     useEffect(() => {
         getUsersInfo();
+        const loadInvertal = setInterval(getMessages(), refreshTime); //This will refresh the data at regularIntervals of refreshTime
+        return () => clearInterval(loadInvertal) //Clear interval on component unmount to avoid memory leak
     }, []);
 
     useEffect(() => {
@@ -157,7 +163,7 @@ export default function Messages({ params }) {
     return (
         <div className="h-screen sticky top-0">
             <div className="grid grid-rows-[auto_1fr_auto] h-full">
-                <div className="row-start-1 text-white py-4 px-5 border-b border-blackLighter">
+                <div className="row-start-1 text-white py-4 px-5 border-b border-blackLighter select-none">
                     <h1 className="text-base font-bold">{params.username}</h1>
                     <p className="text-sm font-semibold text-gray2">
                         {recipientInfo?.aboutme?.title || '...'}
