@@ -1,8 +1,9 @@
-'use client'
+'use client';
 import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import TimeAgo from 'react-timeago';
 import Image from 'next/image';
+import debounce from 'lodash/debounce';
 
 export default function Messages({ params }) {
     const supabase = createClient();
@@ -19,11 +20,14 @@ export default function Messages({ params }) {
         disabled: false,
         error: undefined,
     });
+    const refreshTime = 2000 //How frequently you want to refresh the data, in ms
+    // https://stackoverflow.com/questions/67337501/how-do-you-constantly-refresh-a-react-component-every-certain-amount-of-time
+
+
 
     const chatEndRef = useRef(null);
     const channel = useRef(null);
 
-    // Fetch user and recipient information
     const getUsersInfo = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -50,38 +54,35 @@ export default function Messages({ params }) {
         }
     };
 
-    // Fetch messages between sender and recipient
     const getMessages = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
             if (userError) throw userError;
 
-            const { data: profileData, error: profileError } = await supabase
-                .from('profiles')
-                .select('id')
-                .eq('username', params.username)
-                .single();
-            if (profileError) throw profileError;
-
-            // Fetch messages for both sender and recipient
-            const { data: messagesData, error: messagesError } = await supabase
+            const { data: senderMessagesData, error: senderMessagesError } = await supabase
                 .from('messages')
                 .select('*')
-                .or(`sender_id.eq.${user.id}, recipient_id.eq.${profileData?.id}`)
-                .order('created_at', { ascending: true }); // Ensure chronological order
+                .eq('sender_id', user.id)
+                .eq('recipient_id', recipientInfo.id)
+                .order('created_at', { ascending: true });
+            if (senderMessagesError) throw senderMessagesError;
 
-            if (messagesError) throw messagesError;
+            const { data: recipientMessagesData, error: recipientMessagesError } = await supabase
+                .from('messages')
+                .select('*')
+                .eq('sender_id', recipientInfo.id)
+                .eq('recipient_id', user.id)
+                .order('created_at', { ascending: true });
+            if (recipientMessagesError) throw recipientMessagesError;
 
-            // Tomorrow, make sure messages isnt just showing the id of the sender, but also the recipient.
-
-            setMessages(messagesData || []);
-            console.log(messagesData);
+            const allMessages = [...(senderMessagesData || []), ...(recipientMessagesData || [])]
+                .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+            setMessages(allMessages);
         } catch (error) {
             console.error(error);
         }
     };
 
-    // Send a new message
     const sendMessage = async () => {
         if (state.disabled || state.loading || newMessage.message.trim() === '') return;
 
@@ -98,20 +99,22 @@ export default function Messages({ params }) {
                 .single();
             if (profileError) throw profileError;
 
+            // Optimistically add the new message to the UI
+            const newMessageObj = {
+                sender_id: senderInfo.id,
+                recipient_id: profileData?.id,
+                content: newMessage,
+                created_at: new Date().toISOString(), // Assume current time for optimistic UI
+            };
+
+            setMessages(prevMessages => [...prevMessages, newMessageObj].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
+
             const { data: messageInfo, error } = await supabase
                 .from('messages')
-                .insert([{
-                    sender_id: senderInfo.id,
-                    recipient_id: profileData?.id,
-                    content: newMessage
-                }])
+                .insert([newMessageObj])
                 .select();
 
             if (error) throw error;
-
-            if (messageInfo) {
-                setMessages(prevMessages => [...prevMessages, messageInfo[0]]);
-            }
 
             setNewMessage({
                 message: '',
@@ -130,22 +133,27 @@ export default function Messages({ params }) {
 
     useEffect(() => {
         getUsersInfo();
-        getMessages();
+        const loadInvertal = setInterval(getMessages(), refreshTime); //This will refresh the data at regularIntervals of refreshTime
+        return () => clearInterval(loadInvertal) //Clear interval on component unmount to avoid memory leak
+    }, []);
 
-        // Initialize Realtime channel
-        const channelName = `chat_${senderInfo.id}_${recipientInfo.id}`;
-        channel.current = supabase
-            .channel(channelName)
-            .on('INSERT', { schema: 'public', table: 'messages' }, payload => {
-                setMessages(prevMessages => [...prevMessages, payload.new]);
-            })
-            .subscribe();
+    useEffect(() => {
+        if (senderInfo.id && recipientInfo.id) {
+            getMessages();
 
-        // Cleanup subscription on unmount
-        return () => {
-            channel.current?.unsubscribe();
-            channel.current = null;
-        };
+            const channelName = `chat_${senderInfo.id}_${recipientInfo.id}`;
+            channel.current = supabase
+                .channel(channelName)
+                .on('INSERT', { schema: 'public', table: 'messages' }, (payload) => {
+                    setMessages(prevMessages => [...prevMessages, payload.new].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
+                })
+                .subscribe();
+
+            return () => {
+                channel.current?.unsubscribe();
+                channel.current = null;
+            };
+        }
     }, [senderInfo.id, recipientInfo.id]);
 
     useEffect(() => {
@@ -172,18 +180,27 @@ export default function Messages({ params }) {
                             const isSender = message.sender_id === senderInfo.id;
 
                             return (
-                                <div key={index} className={`flex ${isSender ? 'justify-end' : 'justify-start'} w-full`}>
-                                    <div className={`flex items-start space-x-2 ${isSender ? 'ml-auto' : ''} max-w-full`}>
-                                        {showAvatarAndTime && (
+                                <div key={index} className={`flex ${isSender ? 'justify-start' : 'justify-end'} w-full`}>
+                                    <div className={`flex items-start space-x-2 ${isSender ? 'ml-auto' : 'mr-auto'} max-w-full`}>
+                                        {isSender && showAvatarAndTime && (
                                             <Image
                                                 width={40}
                                                 height={40}
-                                                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${isSender ? senderInfo?.avatar_url : recipientInfo?.avatar_url}`}
-                                                alt={isSender ? senderInfo.username : recipientInfo.username}
+                                                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo?.avatar_url}`}
+                                                alt={senderInfo.username}
                                                 className="rounded-full"
                                             />
                                         )}
-                                        <div className={`flex flex-col ${isSender ? 'ml-4' : ''} max-w-full`}>
+                                        {!isSender && showAvatarAndTime && (
+                                            <Image
+                                                width={40}
+                                                height={40}
+                                                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${recipientInfo?.avatar_url}`}
+                                                alt={recipientInfo.username}
+                                                className="rounded-full"
+                                            />
+                                        )}
+                                        <div className={`flex flex-col ${isSender ? 'ml-4' : 'mr-4'} max-w-full`}>
                                             {showAvatarAndTime && (
                                                 <div className="flex space-x-2 items-center">
                                                     <p className="text-white font-semibold">
@@ -195,7 +212,7 @@ export default function Messages({ params }) {
                                                     <TimeAgo className="text-xs text-gray2" date={message.created_at} />
                                                 </div>
                                             )}
-                                            <div className={`bg-blackLighter rounded-3xl py-2 px-3 ${isSender ? 'ml-auto' : ''}`}>
+                                            <div className={`bg-blackLighter rounded-3xl py-2 px-3 ${isSender ? '' : 'ml-auto'}`}>
                                                 <p className="text-white">{message?.content?.message}</p>
                                             </div>
                                         </div>
