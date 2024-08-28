@@ -214,10 +214,10 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section id="aboutus" className="flex min-h-fit flex-col place-content-center items-center bg-black py-20">
+        <section id="aboutus" className="flex h-screen flex-col justify-between bg-black pt-[8vh]">
           <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Nexus"} subHeading={"Our Values"} />
 
-          <div className="mt-10 flex w-full p-10">
+          <div className="flex w-full">
             <div className="min-h-96 w-2/6">
               <Accordion variant="splitted" className="h-full place-content-between">
                 {[
@@ -253,7 +253,14 @@ export default function Home() {
             </div>
 
             <div className="flex min-h-96 w-2/6 flex-col place-content-center">
-              <Image src={AboutUsPic} alt="about us pic" width={"18rem"} height={"18rem"} className="place-self-center" />
+              <Image
+                draggable="false"
+                src={AboutUsPic}
+                alt="about us pic"
+                width={"18rem"}
+                height={"18rem"}
+                className="pointer-events-none select-none place-self-center"
+              />
             </div>
 
             <div className="min-h-96 w-2/6">
