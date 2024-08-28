@@ -5,7 +5,7 @@ import TimeAgo from "react-timeago";
 
 export default function TrendItem({ title, description, image, link, source, date, upvotes, comments }) {
   return (
-    <Link className="mr-1.5 flex items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight" href={link}>
+    <Link className="mr-1.5 flex w-full items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight" href={link}>
       <div className="flex w-10/12 flex-col pr-4">
         <div className="flex w-full items-center gap-2">
           <p className={`text-xs font-medium opacity-75`}>{title}</p>

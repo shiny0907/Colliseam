@@ -32,7 +32,7 @@ export default function Notifications({}) {
     
         if (notificationsData) {
           setNotifications(notificationsData)
-          console.log('Notifications Data:', notifications)
+          // console.log('Notifications Data:', notifications)
         }
     }
     

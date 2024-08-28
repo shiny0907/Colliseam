@@ -25,7 +25,7 @@ export default function SearchResults({ searchResults, onTagResultClick }) {
                   .filter((result) => result.table === "tags")
                   .map(({ data }) => (
                     <div key={data.slug} className="flex w-full items-center hover:bg-blackLight">
-                      <button className="flex-grow py-4 pl-8 text-start font-semibold" onClick={() => onTagResultClick(data.name)}>
+                      <button className="flex-grow py-3 pl-8 text-start font-semibold" onClick={() => onTagResultClick(data.name)}>
                         <p>{data.name}</p>
                         <p className="text-xs text-white/50">{data.num_posts} posts</p>
                       </button>
