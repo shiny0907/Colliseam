@@ -78,6 +78,10 @@ export async function middleware(request) {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
+  if(!userLoggedIn && request.nextUrl.pathname.startsWith("/messages")){
+    return NextResponse.redirect(new URL("/accounts/login", request.url));
+  }
+
   if (request.nextUrl.pathname.startsWith("/api") && request.method === "GET") {
     return NextResponse.redirect(new URL("/home", request.url));
   }

@@ -7,7 +7,7 @@ import SpecialButton from "./SpecialButton";
 
 const CommunitySec = () => {
   return (
-    <section id="features" className="flex min-h-[85vh] flex-col justify-between">
+    <section id="features" className="flex h-screen flex-col justify-between overflow-hidden pt-[8vh]">
       <SectionTitle sectionName={"Community"} heading={"Engage with the Community"} subHeading={"Share, Learn & Grow"} />
 
       <div className="flex items-center justify-between">

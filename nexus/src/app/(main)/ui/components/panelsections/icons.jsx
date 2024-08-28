@@ -191,7 +191,7 @@ export function Bell() {
 
 export function BellFilled() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" className="fill-white stroke-white">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 40 40" className="fill-white stroke-white">
       <path d="M7.513 28.636h24.976c.694 0 1.088-1.073.68-1.688-.947-1.423-1.866-3.522-1.866-6.053l.04-3.462C31.343 10.567 26.265 5 20 5 13.827 5 8.822 10.486 8.822 17.253l-.04 3.642c0 2.514-.953 4.6-1.939 6.024-.425.613-.033 1.717.67 1.717Z" />
       <path
         strokeLinecap="round"

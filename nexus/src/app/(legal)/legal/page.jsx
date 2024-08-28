@@ -4,7 +4,7 @@ export default function Legal() {
   let legalInfo = [
     {
       name: "Privacy Policy",
-      path: `/lega/privacy`,
+      path: `/legal/privacy`,
     },
     {
       name: "Terms of Service",
@@ -16,8 +16,8 @@ export default function Legal() {
     },
   ];
   return (
-    <div className="h-full w-full">
-      <div className="h-full w-full font-bold">
+    <div className="h-screen w-full">
+      <div className="h-full w-full font-bold text-white">
         <h1 className="text-xl font-bold">Legal</h1>
         {legalInfo.map((info, index) => {
           return (
