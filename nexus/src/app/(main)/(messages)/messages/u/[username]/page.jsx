@@ -1,7 +1,7 @@
-'use client';
-import { createClient } from '@/utils/supabase/client';
+'use client'
 import { useState, useEffect, useRef } from 'react';
-import TimeAgo from "react-timeago";
+import { createClient } from '@/utils/supabase/client';
+import TimeAgo from 'react-timeago';
 import Image from 'next/image';
 
 export default function Messages({ params }) {
@@ -27,39 +27,26 @@ export default function Messages({ params }) {
     const getUsersInfo = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
-            if (userError) {
-                console.error(userError);
-                throw userError;
-            }
+            if (userError) throw userError;
 
             const { data: senderData, error: senderError } = await supabase
                 .from('profiles')
                 .select('*')
                 .eq('id', user.id)
                 .single();
-
-            if (senderError) {
-                console.error(senderError);
-                throw senderError;
-            }
+            if (senderError) throw senderError;
 
             const { data: recipientData, error: recipientError } = await supabase
                 .from('profiles')
                 .select('*')
                 .eq('username', params.username)
                 .single();
-
-            if (recipientError) {
-                console.error(recipientError);
-                throw recipientError;
-            }
+            if (recipientError) throw recipientError;
 
             setSenderInfo(senderData);
             setRecipientInfo(recipientData);
-            
         } catch (error) {
             console.error(error);
-            throw error;
         }
     };
 
@@ -67,35 +54,30 @@ export default function Messages({ params }) {
     const getMessages = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
-            if (userError) {
-                console.error(userError);
-                throw userError;
-            }
+            if (userError) throw userError;
 
             const { data: profileData, error: profileError } = await supabase
                 .from('profiles')
                 .select('id')
                 .eq('username', params.username)
                 .single();
-            if (profileError) {
-                console.error(profileError);
-                throw profileError;
-            }
+            if (profileError) throw profileError;
 
+            // Fetch messages for both sender and recipient
             const { data: messagesData, error: messagesError } = await supabase
                 .from('messages')
                 .select('*')
-                .or(`sender_id.eq.${user.id},recipient_id.eq.${profileData?.id}`);
-            
-            if (messagesError) {
-                console.error(messagesError);
-                throw messagesError;
-            }
+                .or(`sender_id.eq.${user.id}, recipient_id.eq.${profileData?.id}`)
+                .order('created_at', { ascending: true }); // Ensure chronological order
+
+            if (messagesError) throw messagesError;
+
+            // Tomorrow, make sure messages isnt just showing the id of the sender, but also the recipient.
 
             setMessages(messagesData || []);
+            console.log(messagesData);
         } catch (error) {
             console.error(error);
-            throw error;
         }
     };
 
@@ -114,10 +96,7 @@ export default function Messages({ params }) {
                 .select('id')
                 .eq('username', params.username)
                 .single();
-            if (profileError) {
-                console.error(profileError);
-                throw profileError;
-            }
+            if (profileError) throw profileError;
 
             const { data: messageInfo, error } = await supabase
                 .from('messages')
@@ -128,10 +107,7 @@ export default function Messages({ params }) {
                 }])
                 .select();
 
-            if (error) {
-                console.error(error);
-                throw error;
-            }
+            if (error) throw error;
 
             if (messageInfo) {
                 setMessages(prevMessages => [...prevMessages, messageInfo[0]]);
@@ -142,10 +118,8 @@ export default function Messages({ params }) {
                 images: [],
                 videos: [],
             });
-
         } catch (error) {
             console.error(error);
-            throw error;
         } finally {
             setState(prevState => ({
                 ...prevState,
@@ -159,26 +133,24 @@ export default function Messages({ params }) {
         getMessages();
 
         // Initialize Realtime channel
+        const channelName = `chat_${senderInfo.id}_${recipientInfo.id}`;
         channel.current = supabase
-            .channel('realtime:messages')
+            .channel(channelName)
             .on('INSERT', { schema: 'public', table: 'messages' }, payload => {
-                // Update messages when a new message is inserted
                 setMessages(prevMessages => [...prevMessages, payload.new]);
             })
             .subscribe();
 
-        // Cleanup subscription on unmount --> for memory leaks
+        // Cleanup subscription on unmount
         return () => {
             channel.current?.unsubscribe();
             channel.current = null;
         };
-    }, []);
+    }, [senderInfo.id, recipientInfo.id]);
 
     useEffect(() => {
         chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
-    // console.log('Recipient Info:', recipientInfo);
-    // console.log('Sender Info:', senderInfo);
 
     return (
         <div className="h-screen sticky top-0">
@@ -214,12 +186,16 @@ export default function Messages({ params }) {
                                         <div className={`flex flex-col ${isSender ? 'ml-4' : ''} max-w-full`}>
                                             {showAvatarAndTime && (
                                                 <div className="flex space-x-2 items-center">
-                                                    <p className="text-white font-semibold">{isSender ? senderInfo.username : recipientInfo.username}</p>
-                                                    <p className="text-white text-xs">{message.created_at.split('T')[1].split('.')[0]}</p>
+                                                    <p className="text-white font-semibold">
+                                                        {isSender ? senderInfo.username : recipientInfo.username}
+                                                    </p>
+                                                    <p className="text-white text-xs">
+                                                        {message.created_at.split('T')[1].split('.')[0]}
+                                                    </p>
                                                     <TimeAgo className="text-xs text-gray2" date={message.created_at} />
                                                 </div>
                                             )}
-                                            <div className="bg-blackLighter rounded-3xl py-2 px-3">
+                                            <div className={`bg-blackLighter rounded-3xl py-2 px-3 ${isSender ? 'ml-auto' : ''}`}>
                                                 <p className="text-white">{message?.content?.message}</p>
                                             </div>
                                         </div>
