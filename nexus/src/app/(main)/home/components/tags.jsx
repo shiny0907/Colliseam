@@ -12,7 +12,7 @@ export default async function Tags() {
 
   return (
     <>
-      <nav className="flex items-center justify-between border-t border-blackLight pl-3.5 pr-5 pt-5">
+      <nav className="flex items-center justify-between border-t border-blackLight px-3 pt-5">
         <h1 className={`text-xl font-bold`}>Followed Tags</h1>
         <button className="text-sm opacity-50">View All</button>
       </nav>

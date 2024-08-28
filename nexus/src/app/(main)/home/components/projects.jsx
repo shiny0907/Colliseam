@@ -11,7 +11,7 @@ export default async function Projects() {
 
   return (
     <>
-      <nav className="flex items-center justify-between border-t-[1px] border-t-blackLight pl-3.5 pr-5 pt-5">
+      <nav className="flex items-center justify-between border-t-[1px] border-t-blackLight px-3 pt-5">
         <h1 className={`text-xl font-bold`}>Projects for You</h1>
         <button className="text-sm opacity-50">View More</button>
       </nav>
