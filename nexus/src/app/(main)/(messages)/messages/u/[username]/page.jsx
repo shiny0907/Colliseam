@@ -163,7 +163,7 @@ export default function Messages({ params }) {
     return (
         <div className="h-screen sticky top-0">
             <div className="grid grid-rows-[auto_1fr_auto] h-full">
-                <div className="row-start-1 text-white py-4 px-5 border-b border-blackLighter select-none">
+                <div className="row-start-1 text-white py-4 px-5 border-b border-blackLighter">
                     <h1 className="text-base font-bold">{params.username}</h1>
                     <p className="text-sm font-semibold text-gray2">
                         {recipientInfo?.aboutme?.title || '...'}
