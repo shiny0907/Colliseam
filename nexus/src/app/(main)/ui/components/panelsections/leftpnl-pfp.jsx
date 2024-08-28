@@ -18,7 +18,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="leftPanelProfile fixed bottom-0 left-0 z-[800] mb-16 flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
+    <div className="leftPanelProfile fixed bottom-0 left-[5.3rem] z-[800] flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
       <button className="absolute right-0 top-0 p-3" onClick={() => setExpanded(false)}>
         <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
