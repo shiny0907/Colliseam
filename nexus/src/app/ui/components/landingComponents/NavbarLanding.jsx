@@ -36,6 +36,7 @@ const NavbarLanding = () => {
         <ul className="flex gap-8 text-lg">
           {["Home", "Features", "Testimonial", "About Us", "Contact"].map((link) => (
             <li
+              key={link}
               className="cursor-pointer"
               onClick={(e) => {
                 e.preventDefault();

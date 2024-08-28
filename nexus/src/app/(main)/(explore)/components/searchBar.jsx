@@ -127,7 +127,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
         <div className="flex items-center justify-center gap-1 py-2">
           <button onClick={() => onSearch(search)}>
             {/* <SearchIcon size="28" /> */}
-            <IoIosSearch className="ml-2 text-2xl opacity-70" />
+            <IoIosSearch className="text-2xl opacity-75" />
           </button>
           {selectedTags.map((tag) => (
             <button
