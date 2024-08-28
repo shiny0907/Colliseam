@@ -3,14 +3,12 @@ import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import TimeAgo from 'react-timeago';
 import Image from 'next/image';
-import debounce from 'lodash/debounce'; // Add lodash for debounce
+import debounce from 'lodash/debounce';
 
 export default function Messages({ params }) {
     const supabase = createClient();
     const [senderInfo, setSenderInfo] = useState({});
     const [recipientInfo, setRecipientInfo] = useState({});
-    const [senderMessages, setSenderMessages] = useState([]);
-    const [recipientMessages, setRecipientMessages] = useState([]);
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState({
         message: '',
@@ -52,7 +50,7 @@ export default function Messages({ params }) {
         }
     };
 
-    const getSenderMessages = async () => {
+    const getMessages = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
             if (userError) throw userError;
@@ -63,20 +61,7 @@ export default function Messages({ params }) {
                 .eq('sender_id', user.id)
                 .eq('recipient_id', recipientInfo.id)
                 .order('created_at', { ascending: true });
-
             if (senderMessagesError) throw senderMessagesError;
-
-            setSenderMessages(senderMessagesData || []);
-            return senderMessagesData || [];
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
-    const getRecipientMessages = async () => {
-        try {
-            const { data: { user }, error: userError } = await supabase.auth.getUser();
-            if (userError) throw userError;
 
             const { data: recipientMessagesData, error: recipientMessagesError } = await supabase
                 .from('messages')
@@ -84,22 +69,10 @@ export default function Messages({ params }) {
                 .eq('sender_id', recipientInfo.id)
                 .eq('recipient_id', user.id)
                 .order('created_at', { ascending: true });
-
             if (recipientMessagesError) throw recipientMessagesError;
 
-            setRecipientMessages(recipientMessagesData || []);
-            return recipientMessagesData || [];
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
-    const getMessages = async () => {
-        try {
-            const senderMessagesData = await getSenderMessages();
-            const recipientMessagesData = await getRecipientMessages();
-
-            const allMessages = [...senderMessagesData, ...recipientMessagesData].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+            const allMessages = [...(senderMessagesData || []), ...(recipientMessagesData || [])]
+                .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
             setMessages(allMessages);
         } catch (error) {
             console.error(error);
@@ -122,20 +95,22 @@ export default function Messages({ params }) {
                 .single();
             if (profileError) throw profileError;
 
+            // Optimistically add the new message to the UI
+            const newMessageObj = {
+                sender_id: senderInfo.id,
+                recipient_id: profileData?.id,
+                content: newMessage,
+                created_at: new Date().toISOString(), // Assume current time for optimistic UI
+            };
+
+            setMessages(prevMessages => [...prevMessages, newMessageObj].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
+
             const { data: messageInfo, error } = await supabase
                 .from('messages')
-                .insert([{
-                    sender_id: senderInfo.id,
-                    recipient_id: profileData?.id,
-                    content: newMessage
-                }])
+                .insert([newMessageObj])
                 .select();
 
             if (error) throw error;
-
-            if (messageInfo) {
-                setMessages(prevMessages => [...prevMessages, messageInfo[0]].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
-            }
 
             setNewMessage({
                 message: '',
@@ -160,16 +135,14 @@ export default function Messages({ params }) {
         if (senderInfo.id && recipientInfo.id) {
             getMessages();
 
-            // Initialize Realtime channel
             const channelName = `chat_${senderInfo.id}_${recipientInfo.id}`;
             channel.current = supabase
                 .channel(channelName)
-                .on('INSERT', { schema: 'public', table: 'messages' }, debounce((payload) => {
+                .on('INSERT', { schema: 'public', table: 'messages' }, (payload) => {
                     setMessages(prevMessages => [...prevMessages, payload.new].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
-                }, 300)) // Debounce updates
+                })
                 .subscribe();
 
-            // Cleanup subscription on unmount
             return () => {
                 channel.current?.unsubscribe();
                 channel.current = null;
