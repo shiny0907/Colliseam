@@ -12,17 +12,6 @@ import Google from "../../../../public/icons/accounts-google.png";
 import { FaGithub, FaChevronLeft } from "react-icons/fa";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
-const Label = ({ htmlFor, children }) => {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="absolute left-5 top-0 z-10 -translate-y-1/2 bg-black px-2 text-sm font-bold text-[#ffffffbb] duration-300 group-focus-within:text-white"
-    >
-      {children}
-    </label>
-  );
-};
-
 export default function LoginPage() {
   const [error, setError] = useState({
     email: "",

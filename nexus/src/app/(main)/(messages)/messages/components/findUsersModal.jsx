@@ -1,6 +1,6 @@
 'use client' 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import {Autocomplete, AutocompleteItem, Avatar, Button} from "@nextui-org/react";
 import {useInfiniteScroll} from "@nextui-org/use-infinite-scroll";

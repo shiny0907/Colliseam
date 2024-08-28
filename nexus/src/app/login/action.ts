@@ -35,7 +35,7 @@ export async function signup(formData: FormData) {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
   };
-  console.log(data);
+  // console.log(data);
 
   const { error } = await supabase.auth.signUp(data);
   console.log("Error with sign up: " + error?.message, "Error code: " + error?.code);
