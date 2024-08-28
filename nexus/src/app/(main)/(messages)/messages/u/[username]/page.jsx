@@ -6,8 +6,8 @@ import Image from 'next/image';
 
 export default function Messages({ params }) {
     const supabase = createClient();
-    const [senderInfo, setSenderInfo] = useState([]);
-    const [recipientInfo, setRecipientInfo] = useState([]);
+    const [senderInfo, setSenderInfo] = useState({});
+    const [recipientInfo, setRecipientInfo] = useState({});
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState({
         message: '',
@@ -21,7 +21,9 @@ export default function Messages({ params }) {
     });
 
     const chatEndRef = useRef(null);
+    const channel = useRef(null);
 
+    // Fetch user and recipient information
     const getUsersInfo = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -44,7 +46,8 @@ export default function Messages({ params }) {
             const { data: recipientData, error: recipientError } = await supabase
                 .from('profiles')
                 .select('*')
-                .eq('username', params.username);
+                .eq('username', params.username)
+                .single();
 
             if (recipientError) {
                 console.error(recipientError);
@@ -53,12 +56,14 @@ export default function Messages({ params }) {
 
             setSenderInfo(senderData);
             setRecipientInfo(recipientData);
+            
         } catch (error) {
             console.error(error);
             throw error;
         }
     };
 
+    // Fetch messages between sender and recipient
     const getMessages = async () => {
         try {
             const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -80,8 +85,7 @@ export default function Messages({ params }) {
             const { data: messagesData, error: messagesError } = await supabase
                 .from('messages')
                 .select('*')
-                .eq('sender_id', user.id)
-                .eq('recipient_id', profileData?.id);
+                .or(`sender_id.eq.${user.id},recipient_id.eq.${profileData?.id}`);
             
             if (messagesError) {
                 console.error(messagesError);
@@ -95,6 +99,7 @@ export default function Messages({ params }) {
         }
     };
 
+    // Send a new message
     const sendMessage = async () => {
         if (state.disabled || state.loading || newMessage.message.trim() === '') return;
 
@@ -152,11 +157,28 @@ export default function Messages({ params }) {
     useEffect(() => {
         getUsersInfo();
         getMessages();
+
+        // Initialize Realtime channel
+        channel.current = supabase
+            .channel('realtime:messages')
+            .on('INSERT', { schema: 'public', table: 'messages' }, payload => {
+                // Update messages when a new message is inserted
+                setMessages(prevMessages => [...prevMessages, payload.new]);
+            })
+            .subscribe();
+
+        // Cleanup subscription on unmount --> for memory leaks
+        return () => {
+            channel.current?.unsubscribe();
+            channel.current = null;
+        };
     }, []);
 
     useEffect(() => {
         chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
+    // console.log('Recipient Info:', recipientInfo);
+    // console.log('Sender Info:', senderInfo);
 
     return (
         <div className="h-screen sticky top-0">
@@ -164,7 +186,7 @@ export default function Messages({ params }) {
                 <div className="row-start-1 text-white py-4 px-5 border-b border-blackLighter">
                     <h1 className="text-base font-bold">{params.username}</h1>
                     <p className="text-sm font-semibold text-gray2">
-                        {recipientInfo[0]?.aboutme?.title || '...'}
+                        {recipientInfo?.aboutme?.title || '...'}
                     </p>
                 </div>
                 <div className="row-start-2 p-5 overflow-y-auto">
@@ -175,22 +197,24 @@ export default function Messages({ params }) {
                                 new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || 
                                 message.sender_id !== prevMessage.sender_id;
 
+                            const isSender = message.sender_id === senderInfo.id;
+
                             return (
-                                <div key={index} className={`flex ${message.sender_id === senderInfo.id ? 'justify-end' : 'justify-start'} w-full`}>
-                                    <div className={`flex items-start space-x-2 ${message.sender_id === senderInfo.id ? 'ml-auto' : ''} max-w-full`}>
+                                <div key={index} className={`flex ${isSender ? 'justify-end' : 'justify-start'} w-full`}>
+                                    <div className={`flex items-start space-x-2 ${isSender ? 'ml-auto' : ''} max-w-full`}>
                                         {showAvatarAndTime && (
                                             <Image
                                                 width={40}
                                                 height={40}
-                                                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message.sender_id === senderInfo.id ? senderInfo.avatar_url : recipientInfo.avatar_url}`}
-                                                alt={message.sender_id === senderInfo.id ? senderInfo.username : recipientInfo.username}
+                                                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${isSender ? senderInfo?.avatar_url : recipientInfo?.avatar_url}`}
+                                                alt={isSender ? senderInfo.username : recipientInfo.username}
                                                 className="rounded-full"
                                             />
                                         )}
-                                        <div className={`flex flex-col ${message.sender_id === senderInfo.id ? 'ml-4' : ''} max-w-full`}>
+                                        <div className={`flex flex-col ${isSender ? 'ml-4' : ''} max-w-full`}>
                                             {showAvatarAndTime && (
                                                 <div className="flex space-x-2 items-center">
-                                                    <p className="text-white font-semibold">{message.sender_id === senderInfo.id ? senderInfo.username : recipientInfo.username}</p>
+                                                    <p className="text-white font-semibold">{isSender ? senderInfo.username : recipientInfo.username}</p>
                                                     <p className="text-white text-xs">{message.created_at.split('T')[1].split('.')[0]}</p>
                                                     <TimeAgo className="text-xs text-gray2" date={message.created_at} />
                                                 </div>
