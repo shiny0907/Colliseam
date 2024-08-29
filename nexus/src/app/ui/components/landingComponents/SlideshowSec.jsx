@@ -15,6 +15,7 @@ import GlobeFilled from "../../../../../public/icons/home-exploreFilled.svg";
 import Project from "../../../../../public/icons/home-Project.svg";
 import ProjectFilled from "../../../../../public/icons/home-ProjectFilled.svg";
 import Messages from "../../../../../public/icons/home-messages.svg";
+import MessagesFilled from "../../../../../public/icons/home-messagesFilled.svg";
 import Bell from "../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../public/icons/home-bellFilled.svg";
 
@@ -24,7 +25,7 @@ const icons = {
   Home: { default: Home, filled: HomeFilled, text: "Home" },
   Explore: { default: Globe, filled: GlobeFilled, text: "Explore" },
   Project: { default: Project, filled: ProjectFilled, text: "Project" },
-  Messages: { default: Messages, filled: Messages, text: "Messages" },
+  Messages: { default: Messages, filled: MessagesFilled, text: "Messages" },
   Notification: { default: Bell, filled: BellFilled, text: "Notification" },
 };
 
