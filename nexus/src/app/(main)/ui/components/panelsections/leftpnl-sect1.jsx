@@ -18,7 +18,7 @@ import Notifications from "@/app/(main)/ui/components/Notifications/Notification
 // import Messages from "../../../../../../public/icons/home-messages.svg";
 // import Bell from "../../../../../../public/icons/home-bell.svg";
 // import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
-import { Home, HomeFilled, Explore, ExploreFilled, Project, ProjectFilled, Messages, Bell, BellFilled } from "./icons";
+import { Home, HomeFilled, Explore, ExploreFilled, Project, ProjectFilled, Messages, MessagesFilled, Bell, BellFilled } from "./icons";
 import CreatePost from "../../functionality/createpost/CreatePost";
 // import CreatePost from "../../functionality/createpost";
 
@@ -62,7 +62,7 @@ export default function LeftPnlSect1() {
             url: "/messages",
             name: "Messages",
             image: <Messages />,
-            filledImage: <Messages />,
+            filledImage: <MessagesFilled />,
           },
           // {
           //   url: "/notifications",
