@@ -94,15 +94,15 @@ export default function PostFooter({
         {/* VOTING GROUP */}
         <div className="flex items-center">
           {/* UPVOTE */}
-          <button onClick={registerUpvote} className="group flex h-9 w-9 items-center justify-center rounded-full duration-100 hover:bg-primary/10">
+          <button onClick={registerUpvote} className="group flex h-9 w-9 items-center justify-center rounded-full duration-100 hover:opacity-100 hover:bg-primary/10">
             <Upvote upvoteState={upvoteState} />
           </button>
           {/* STATS */}
-          <data className="mx-0.5 duration-100 group-hover:text-primary">{voteCount}</data>
+          <data className="mx-0.5 duration-100 hover:opacity-100 group-hover:text-primary">{voteCount}</data>
           {/* DOWNVOTE */}
           <button
             onClick={registerDownvote}
-            className="group flex h-9 w-9 items-center justify-center rounded-full text-xl duration-100 hover:bg-primary/10"
+            className="group flex h-9 w-9 items-center justify-center rounded-full text-xl duration-100 hover:opacity-100 hover:bg-danger/10"
           >
             <Downvote downvoteState={downvoteState} />
           </button>

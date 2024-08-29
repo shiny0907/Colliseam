@@ -28,7 +28,7 @@ export function Upvote({ upvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up group-hover:stoke-white fill-white stroke-white duration-100"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up group-hover:stoke-white fill-primary stroke-primary duration-100"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -54,7 +54,7 @@ export function Downvote({ downvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down stroke-white duration-100 group-hover:stroke-primary"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down stroke-white duration-100 group-hover:stroke-danger "
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -71,7 +71,7 @@ export function Downvote({ downvoteState, size = "20px" }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down fill-white stroke-white duration-100 group-hover:stroke-white"
+          className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-down fill-danger stroke-danger duration-100 group-hover:stroke-danger"
         >
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <path
@@ -145,7 +145,7 @@ export function Bookmark({ bookmarkState, size = "20px" }) {
           />
         </svg>
       ) : (
-        <svg width={size} height={size} viewBox="0 0 28 28" fill="black" xmlns="http://www.w3.org/2000/svg">
+        <svg width={size} height={size} viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M5.6001 3.80005C5.6001 3.24776 6.04781 2.80005 6.6001 2.80005H21.4001C21.9524 2.80005 22.4001 3.24776 22.4001 3.80005V24.1325C22.4001 24.5564 21.9057 24.788 21.58 24.5166L14.0001 18.2L6.42019 24.5166C6.09453 24.788 5.6001 24.5564 5.6001 24.1325V3.80005Z"
             // stroke={color}
@@ -153,6 +153,7 @@ export function Bookmark({ bookmarkState, size = "20px" }) {
             strokeWidth="2"
             strokeLinejoin="round"
             transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"
+            className="stroke-primary fill-primary duration-100 group-hover:stroke-primary"
           />
         </svg>
       )}
