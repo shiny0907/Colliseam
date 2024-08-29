@@ -74,6 +74,11 @@ export async function middleware(request) {
     return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
   }
 
+  if(userLoggedIn && username === 'NULL' && request.nextUrl.pathname.startsWith("/home")){
+    console.log(`User does not have a username and is trying to go to /home. Redirecting to /accounts/setup`);
+    return NextResponse.redirect(new URL("/accounts/setup", request.url));
+  }
+
   if (userLoggedIn && request.nextUrl.pathname === "/accounts/logout") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
