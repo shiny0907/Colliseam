@@ -134,7 +134,7 @@ export default function ActiveMessages() {
                                         width={40} 
                                         height={40} 
                                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
-                                        className='rounded-full' 
+                                        className='size-10 rounded-full' 
                                     />
                                     <div className='grid grid-cols-3'>
                                         <div className='flex flex-col col-span-2'>
@@ -155,7 +155,7 @@ export default function ActiveMessages() {
                                         width={40} 
                                         height={40} 
                                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
-                                        className='rounded-full' 
+                                        className='size-10 rounded-full' 
                                     />
                                     <div className='grid grid-cols-3'>
                                         <div className='flex flex-col col-span-2'>

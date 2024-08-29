@@ -180,14 +180,14 @@ export default function Messages({ params }) {
 
                             return (
                                 <div key={index} className={`flex ${isSender ? 'justify-start' : 'justify-end'} w-full`}>
-                                    <div className={`flex items-start space-x-2 ${isSender ? 'ml-auto' : 'mr-auto'} max-w-full`}>
+                                    <div className={`flex items-start space-x-2 ${isSender ? '' : 'mr-auto'} max-w-full`}>
                                         {isSender && showAvatarAndTime && (
                                             <Image
                                                 width={40}
                                                 height={40}
                                                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo?.avatar_url}`}
                                                 alt={senderInfo.username}
-                                                className="rounded-full"
+                                                className="size-10 rounded-full"
                                             />
                                         )}
                                         {!isSender && showAvatarAndTime && (
@@ -196,7 +196,7 @@ export default function Messages({ params }) {
                                                 height={40}
                                                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${recipientInfo?.avatar_url}`}
                                                 alt={recipientInfo.username}
-                                                className="rounded-full"
+                                                className="size-10 rounded-full"
                                             />
                                         )}
                                         <div className={`flex flex-col ${isSender ? 'ml-4' : 'mr-4'} max-w-full`}>
@@ -211,7 +211,7 @@ export default function Messages({ params }) {
                                                     <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} />
                                                 </div>
                                             )}
-                                            <div className={`bg-blackLight rounded-3xl py-2 px-3 ${isSender ? 'ml-auto' : 'mr-auto'}`}>
+                                            <div className={`bg-blackLight rounded-3xl py-2 px-3 ${isSender ? 'bg-primary' : 'mr-auto'}`}>
                                                 <p className="text-white">{message?.content?.message}</p>
                                             </div>
                                         </div>
