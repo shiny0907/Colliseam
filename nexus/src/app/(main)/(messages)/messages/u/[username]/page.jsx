@@ -169,7 +169,7 @@ export default function Messages({ params }) {
                     </p>
                 </div>
                 <div className="row-start-2 p-5 overflow-y-auto">
-                    <div className="flex flex-col space-y-1 h-full py-12">
+                    <div className="flex flex-col space-y-1 h-full">
                         {Array.isArray(messages) && messages.map((message, index) => {
                             const prevMessage = messages[index - 1];
                             const showAvatarAndTime = !prevMessage || 
@@ -199,9 +199,9 @@ export default function Messages({ params }) {
                                                 className="size-10 rounded-full"
                                             />
                                         )}
-                                        <div className={`flex flex-col ${isSender ? 'ml-4' : 'mr-4'} max-w-full`}>
+                                        <div className={`flex flex-col ${isSender ? 'ml-12' : 'ml-12'} max-w-full`}>
                                             {showAvatarAndTime && (
-                                                <div className="flex space-x-2 items-center">
+                                                <div className="flex space-x-2 mt-3 items-center">
                                                     <p className="text-white font-semibold">
                                                         {isSender ? senderInfo.username : recipientInfo.username}
                                                     </p>
