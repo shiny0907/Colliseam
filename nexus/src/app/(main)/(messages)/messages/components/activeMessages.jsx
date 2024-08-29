@@ -113,10 +113,10 @@ export default function ActiveMessages() {
     return (<>
         <nav className="z-0 w-72 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
             <div className='flex flex-col text-white w-full'>
-                <div className='w-full flex items-center border-b border-blackLighter py-5 '>
+                <div className='w-full flex items-center justify-center border-b border-white/10 p-5 '>
                     <Search />
                 </div>
-                <div className='p-5 border-b border-blackLighter'>
+                <div className='p-5 border-b border-white/10'>
                     <h1 className='text-xl font-bold'>Active</h1>
                 </div>
                 <div className='flex flex-col p-5'>
