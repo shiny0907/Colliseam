@@ -89,7 +89,7 @@ export default function PostFooter({
   }
 
   return (
-    <div className="flex w-full items-center justify-between opacity-75">
+    <div className="flex w-full items-center justify-between ">
       <div className="flex">
         {/* VOTING GROUP */}
         <div className="flex items-center">
@@ -98,7 +98,7 @@ export default function PostFooter({
             <Upvote upvoteState={upvoteState} />
           </button>
           {/* STATS */}
-          <data className="mx-0.5 duration-100 hover:opacity-100 group-hover:text-primary">{voteCount}</data>
+          <data className="mx-0.5 duration-100 hover:opacity-100 text-white/75 group-hover:text-primary">{voteCount}</data>
           {/* DOWNVOTE */}
           <button
             onClick={registerDownvote}
@@ -111,13 +111,13 @@ export default function PostFooter({
         {/* COMMENT BUTTON */}
         <div className="group ml-3 flex items-center gap-1 rounded-full px-3 duration-100 hover:bg-primary/10">
           <Comment />
-          <data className="flex items-center duration-100 group-hover:text-primary">{numberOfComments}</data>
+          <data className="flex items-center text-white/75 duration-100 group-hover:text-primary">{numberOfComments}</data>
         </div>
 
         {/* VIEWS STATS */}
         <div className="group ml-3 flex items-center gap-[0.1rem] rounded-full px-3 duration-100 hover:bg-primary/10">
           <Stats />
-          <data className="ml-1 duration-100 group-hover:text-primary">{numberOfViews}</data>
+          <data className="ml-1 duration-100 text-white/75 group-hover:text-primary">{numberOfViews}</data>
         </div>
       </div>
 
