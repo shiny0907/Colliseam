@@ -129,7 +129,7 @@ export default function ActiveMessages() {
                     <div className='flex flex-col space-y-2 mt-2'>
                         {usersData.map((user, index) => ( // if you are the sender
                             <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-2 text-white hover:bg-blackLight p-3 rounded-xl'>
+                                <div className='flex items-center space-x-3 text-white hover:bg-blackLight p-3 rounded-xl'>
                                     <Image 
                                         width={40} 
                                         height={40} 
@@ -150,7 +150,7 @@ export default function ActiveMessages() {
                         ))}
                         {usersData2.map((user, index) => ( // if you are the receiver
                             <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-2 text-white hover:bg-blackLight p-3 rounded-xl'>
+                                <div className='flex items-center space-x-3 text-white hover:bg-blackLight p-3 rounded-xl'>
                                     <Image 
                                         width={40} 
                                         height={40} 

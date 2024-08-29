@@ -168,7 +168,7 @@ export default function Messages({ params }) {
                         {recipientInfo?.aboutme?.title || '...'}
                     </p>
                 </div>
-                <div className="row-start-2 p-5 overflow-y-auto">
+                <div className="row-start-2 px-5 pr-2 pb-5 overflow-y-auto">
                     <div className="flex flex-col space-y-1 h-full">
                         {Array.isArray(messages) && messages.map((message, index) => {
                             const prevMessage = messages[index - 1];
