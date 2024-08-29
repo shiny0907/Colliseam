@@ -211,7 +211,7 @@ export default function Messages({ params }) {
                                                     <TimeAgo className="text-xs text-gray2" date={message.created_at} />
                                                 </div>
                                             )}
-                                            <div className={`bg-blackLighter rounded-3xl py-2 px-3 ${isSender ? '' : 'ml-auto'}`}>
+                                            <div className={`bg-blackLighter rounded-3xl py-2 px-3 ${isSender ? 'ml-auto' : 'mr-auto'}`}>
                                                 <p className="text-white">{message?.content?.message}</p>
                                             </div>
                                         </div>
