@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import TimeAgo from 'react-timeago';
 import Image from 'next/image';
-import debounce from 'lodash/debounce';
 
 export default function Messages({ params }) {
     const supabase = createClient();
@@ -20,13 +19,10 @@ export default function Messages({ params }) {
         disabled: false,
         error: undefined,
     });
-    const refreshTime = 2000 //How frequently you want to refresh the data, in ms
-    // https://stackoverflow.com/questions/67337501/how-do-you-constantly-refresh-a-react-component-every-certain-amount-of-time
-
-
 
     const chatEndRef = useRef(null);
-    const channel = useRef(null);
+    const intervalRef = useRef(null);
+    const connectionSpeedRef = useRef(3000); // Initial interval is set to 3 seconds
 
     const getUsersInfo = async () => {
         try {
@@ -56,6 +52,7 @@ export default function Messages({ params }) {
 
     const getMessages = async () => {
         try {
+            const start = Date.now(); // Start time for measuring fetch duration
             const { data: { user }, error: userError } = await supabase.auth.getUser();
             if (userError) throw userError;
 
@@ -78,9 +75,24 @@ export default function Messages({ params }) {
             const allMessages = [...(senderMessagesData || []), ...(recipientMessagesData || [])]
                 .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
             setMessages(allMessages);
+
+            const end = Date.now(); // End time for measuring fetch duration
+            const fetchDuration = end - start;
+
+            // Adjust interval based on fetch duration
+            connectionSpeedRef.current = Math.min(Math.max(fetchDuration * 2, 1000), 10000); // Between 1 and 10 seconds
+            updateFetchInterval(); // Update the interval with the new duration
+
         } catch (error) {
             console.error(error);
         }
+    };
+
+    const updateFetchInterval = () => {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        intervalRef.current = setInterval(() => {
+            getMessages();
+        }, connectionSpeedRef.current);
     };
 
     const sendMessage = async () => {
@@ -99,12 +111,11 @@ export default function Messages({ params }) {
                 .single();
             if (profileError) throw profileError;
 
-            // Optimistically add the new message to the UI
             const newMessageObj = {
                 sender_id: senderInfo.id,
                 recipient_id: profileData?.id,
                 content: newMessage,
-                created_at: new Date().toISOString(), // Assume current time for optimistic UI
+                created_at: new Date().toISOString(),
             };
 
             setMessages(prevMessages => [...prevMessages, newMessageObj].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
@@ -133,26 +144,14 @@ export default function Messages({ params }) {
 
     useEffect(() => {
         getUsersInfo();
-        const loadInvertal = setInterval(getMessages(), refreshTime); //This will refresh the data at regularIntervals of refreshTime
-        return () => clearInterval(loadInvertal) //Clear interval on component unmount to avoid memory leak
     }, []);
 
     useEffect(() => {
         if (senderInfo.id && recipientInfo.id) {
             getMessages();
+            updateFetchInterval();
 
-            const channelName = `chat_${senderInfo.id}_${recipientInfo.id}`;
-            channel.current = supabase
-                .channel(channelName)
-                .on('INSERT', { schema: 'public', table: 'messages' }, (payload) => {
-                    setMessages(prevMessages => [...prevMessages, payload.new].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
-                })
-                .subscribe();
-
-            return () => {
-                channel.current?.unsubscribe();
-                channel.current = null;
-            };
+            return () => clearInterval(intervalRef.current);
         }
     }, [senderInfo.id, recipientInfo.id]);
 
