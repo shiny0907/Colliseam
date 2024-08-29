@@ -180,7 +180,7 @@ export default function Messages({ params }) {
 
                             return (
                                 <div key={index} className={`flex ${isSender ? 'justify-start' : 'justify-end'} w-full`}>
-                                    <div className={`flex items-start space-x-2 ${isSender ? 'mr-auto' : 'mr-auto'} max-w-full`}>
+                                    <div className={`flex items-start items-end space-x-2 ${isSender ? 'mr-auto' : 'mr-auto'} max-w-full`}>
                                         {isSender && showAvatarAndTime && (
                                             <Image
                                                 width={40}
