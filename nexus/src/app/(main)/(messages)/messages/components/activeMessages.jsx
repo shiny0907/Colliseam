@@ -129,7 +129,7 @@ export default function ActiveMessages() {
                     <div className='flex flex-col space-y-2 mt-2'>
                         {usersData.map((user, index) => ( // if you are the sender
                             <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-2 text-white hover:bg-white/30 px-5 py-4 rounded-xl'>
+                                <div className='flex items-center space-x-2 text-white hover:bg-blackLight p-3 rounded-xl'>
                                     <Image 
                                         width={40} 
                                         height={40} 
@@ -138,7 +138,7 @@ export default function ActiveMessages() {
                                     />
                                     <div className='grid grid-cols-3'>
                                         <div className='flex flex-col col-span-2'>
-                                            <h1 className='text-lg font-bold'>{user.username}</h1>
+                                            <h1 className='text-base font-bold'>{user.username}</h1>
                                             <p>{/*Last message sent*/}</p>
                                         </div>
                                         <div className='col-span-1'>
@@ -150,7 +150,7 @@ export default function ActiveMessages() {
                         ))}
                         {usersData2.map((user, index) => ( // if you are the receiver
                             <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-2 text-white hover:bg-white/30 px-5 py-4 rounded-xl'>
+                                <div className='flex items-center space-x-2 text-white hover:bg-blackLight p-3 rounded-xl'>
                                     <Image 
                                         width={40} 
                                         height={40} 
@@ -159,7 +159,7 @@ export default function ActiveMessages() {
                                     />
                                     <div className='grid grid-cols-3'>
                                         <div className='flex flex-col col-span-2'>
-                                            <h1 className='text-lg font-bold'>{user.username}</h1>
+                                            <h1 className='text-base font-bold'>{user.username}</h1>
                                             <p>{/*Last message sent*/}</p>
                                         </div>
                                         <div className='col-span-1'>

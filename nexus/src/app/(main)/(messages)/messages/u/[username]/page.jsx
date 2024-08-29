@@ -162,14 +162,14 @@ export default function Messages({ params }) {
     return (
         <div className="h-screen sticky top-0">
             <div className="grid grid-rows-[auto_1fr_auto] h-full">
-                <div className="row-start-1 text-white py-4 px-5 border-b border-blackLighter">
+                <div className="row-start-1 text-white py-4 px-5 border-b border-white/10">
                     <h1 className="text-base font-bold">{params.username}</h1>
-                    <p className="text-sm font-semibold text-gray2">
+                    <p className="text-sm font-semibold opacity-75">
                         {recipientInfo?.aboutme?.title || '...'}
                     </p>
                 </div>
                 <div className="row-start-2 p-5 overflow-y-auto">
-                    <div className="flex flex-col space-y-2 h-full py-12">
+                    <div className="flex flex-col space-y-1 h-full py-12">
                         {Array.isArray(messages) && messages.map((message, index) => {
                             const prevMessage = messages[index - 1];
                             const showAvatarAndTime = !prevMessage || 
@@ -205,13 +205,13 @@ export default function Messages({ params }) {
                                                     <p className="text-white font-semibold">
                                                         {isSender ? senderInfo.username : recipientInfo.username}
                                                     </p>
-                                                    <p className="text-white text-xs">
+                                                    {/* <p className="text-white text-xs">
                                                         {message.created_at.split('T')[1].split('.')[0]}
-                                                    </p>
-                                                    <TimeAgo className="text-xs text-gray2" date={message.created_at} />
+                                                    </p> */}
+                                                    <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} />
                                                 </div>
                                             )}
-                                            <div className={`bg-blackLighter rounded-3xl py-2 px-3 ${isSender ? 'ml-auto' : 'mr-auto'}`}>
+                                            <div className={`bg-blackLight rounded-3xl py-2 px-3 ${isSender ? 'ml-auto' : 'mr-auto'}`}>
                                                 <p className="text-white">{message?.content?.message}</p>
                                             </div>
                                         </div>
@@ -222,7 +222,7 @@ export default function Messages({ params }) {
                         <div ref={chatEndRef}></div>
                     </div>
                 </div>
-                <div className="row-start-3 px-5 py-3 flex items-center">
+                <div className="row-start-3 p-5 flex items-center">
                     <input 
                         type="text"
                         value={newMessage.message}
@@ -231,7 +231,7 @@ export default function Messages({ params }) {
                             message: e.target.value
                         }))}
                         onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
-                        className="w-full h-12 text-white bg-black border border-blackLighter rounded-3xl px-5 focus:outline-none" 
+                        className="w-full py-2 text-white bg-blackLight rounded-full px-3 border border-transparent focus:outline-none focus:border focus:border-white/50" 
                         placeholder="Type a message..." 
                     />
                 </div>
