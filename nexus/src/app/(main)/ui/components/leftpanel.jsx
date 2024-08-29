@@ -6,7 +6,7 @@ import LeftPnlPFP from "./panelsections/leftpnl-pfp";
 import Notifications from "@/app/(main)/ui/components/Notifications/Notifications";
 import styles from "@/app/ui/styles.module.css";
 
-import NexusIcon from "../../../../../public/nexusbrand/iconTransparentbg.svg";
+import { NexusIcon } from "./panelsections/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useContext } from "react";
@@ -29,7 +29,9 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       <div className="sticky top-0 z-[60] flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
         <div className={`flex flex-grow flex-col items-center overflow-y-scroll bg-black pb-8 pl-1.5 ${styles.scroll}`}>
           <Link href="/home" className="my-5 px-2.5">
-            <Image className="size-12" src={NexusIcon} alt="Nexus Logo" />
+            <div className="flex size-12 items-center justify-center">
+              <NexusIcon />
+            </div>
           </Link>
           <LeftPnlSect1 />
           <LeftPnlProjects uid={uuid} />
@@ -39,11 +41,8 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
           <LeftPnlPFP avatar_urll={avatarUrl} username={username} fullName={fullName} />
         </div>
       </div>
-      {/* </div> */}
+
       <Drawer open={isToggled} onClose={toggleState} direction="left" className="ml-[5.3rem] bg-black" size={350} zIndex={30} customIdSuffix="drawer">
-        {/* <div className="bg-black text-white h-full">
-            Hello World
-          </div> */}
         <Notifications />
       </Drawer>
     </>

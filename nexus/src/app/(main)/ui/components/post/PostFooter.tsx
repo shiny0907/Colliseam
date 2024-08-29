@@ -89,37 +89,40 @@ export default function PostFooter({
   }
 
   return (
-    <div className="flex w-full items-center justify-between opacity-75">
+    <div className="flex w-full items-center justify-between ">
       <div className="flex">
         {/* VOTING GROUP */}
         <div className="flex items-center">
           {/* UPVOTE */}
-          <button onClick={registerUpvote} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
+          <button onClick={registerUpvote} className="group flex h-9 w-9 items-center justify-center rounded-full duration-100 hover:opacity-100 hover:bg-primary/10">
             <Upvote upvoteState={upvoteState} />
           </button>
           {/* STATS */}
-          <data className="mx-0.5">{voteCount}</data>
+          <data className="mx-0.5 duration-100 hover:opacity-100 text-white/75 group-hover:text-primary">{voteCount}</data>
           {/* DOWNVOTE */}
-          <button onClick={registerDownvote} className="flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
+          <button
+            onClick={registerDownvote}
+            className="group flex h-9 w-9 items-center justify-center rounded-full text-xl duration-100 hover:opacity-100 hover:bg-danger/10"
+          >
             <Downvote downvoteState={downvoteState} />
           </button>
         </div>
 
         {/* COMMENT BUTTON */}
-        <div className="ml-3 flex items-center gap-1 rounded-full px-3 hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
+        <div className="group ml-3 flex items-center gap-1 rounded-full px-3 duration-100 hover:bg-primary/10">
           <Comment />
-          <data className="flex items-center">{numberOfComments}</data>
+          <data className="flex items-center text-white/75 duration-100 group-hover:text-primary">{numberOfComments}</data>
         </div>
 
         {/* VIEWS STATS */}
-        <div className="ml-3 flex items-center gap-[0.1rem] rounded-full px-3 hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
+        <div className="group ml-3 flex items-center gap-[0.1rem] rounded-full px-3 duration-100 hover:bg-primary/10">
           <Stats />
-          <data className="ml-1">{numberOfViews}</data>
+          <data className="ml-1 duration-100 text-white/75 group-hover:text-primary">{numberOfViews}</data>
         </div>
       </div>
 
       {/* BOOKMARK BUTTON */}
-      <button onClick={registerBookmark} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-primary/10 hover:fill-primary hover:stroke-primary">
+      <button onClick={registerBookmark} className="group flex h-9 w-9 items-center justify-center rounded-full duration-100 hover:bg-primary/10">
         <Bookmark bookmarkState={bookmarkState} />
       </button>
     </div>

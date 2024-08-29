@@ -1,26 +1,14 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useContext } from "react";
 
 import { usePathname } from "next/navigation";
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
-import Notifications from "@/app/(main)/ui/components/Notifications/Notifications";
 
-// import Home from "../../../../../../public/icons/home-home.svg";
-// import HomeFilled from "../../../../../../public/icons/home-homeFilled.svg";
-// import Globe from "../../../../../../public/icons/home-explore.svg";
-// import GlobeFilled from "../../../../../../public/icons/home-exploreFilled.svg";
-// import Project from "../../../../../../public/icons/home-Project.svg";
-// import ProjectFilled from "../../../../../../public/icons/home-ProjectFilled.svg";
-// import Messages from "../../../../../../public/icons/home-messages.svg";
-// import Bell from "../../../../../../public/icons/home-bell.svg";
-// import BellFilled from "../../../../../../public/icons/home-bellFilled.svg";
 import { Home, HomeFilled, Explore, ExploreFilled, Project, ProjectFilled, Messages, MessagesFilled, Bell, BellFilled } from "./icons";
 import CreatePost from "../../functionality/createpost/CreatePost";
-// import CreatePost from "../../functionality/createpost";
 
 import { Tooltip } from "@nextui-org/tooltip";
 
@@ -29,12 +17,6 @@ export default function LeftPnlSect1() {
   const { isToggled, toggleState } = useContext(GlobalStateContext);
 
   const pathname = usePathname();
-
-  const [isOpened, setIsOpened] = useState(true);
-
-  const toggleDrawer = () => {
-    setIsOpened((prevState) => !prevState);
-  };
 
   return (
     <>
@@ -64,17 +46,11 @@ export default function LeftPnlSect1() {
             image: <Messages />,
             filledImage: <MessagesFilled />,
           },
-          // {
-          //   url: "/notifications",
-          //   name: "Notifications",
-          //   image: Bell,
-          //   filledImage: BellFilled,
-          // },
         ].map((linkData) => (
           <Link
             key={linkData.url}
             href={linkData.url}
-            className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${pathname.includes(linkData.url) ? "bg-blackLight hover:bg-blackLight" : "hover:bg-blackLight/50"}`}
+            className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${pathname.includes(linkData.url) && !isToggled ? "bg-blackLight hover:bg-blackLight" : "hover:bg-blackLight/50"}`}
           >
             <Tooltip
               offset={35}
@@ -89,34 +65,36 @@ export default function LeftPnlSect1() {
               }}
               content={linkData.name}
             >
-              <div className="flex size-8 items-center justify-center">{pathname.includes(linkData.url) ? linkData.filledImage : linkData.image}</div>
+              <div className="flex size-8 items-center justify-center">
+                {pathname.includes(linkData.url) && !isToggled ? linkData.filledImage : linkData.image}
+              </div>
             </Tooltip>
           </Link>
         ))}
 
-        <Tooltip
-          offset={25}
-          placement="right"
-          showArrow={true}
-          classNames={{
-            base: [
-              // arrow styles
-              "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
-            ],
-            content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
-          }}
-          content={"Notifications"}
+        {/* Notification Drawer */}
+        <button
+          onClick={toggleState}
+          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-blackLight hover:bg-blackLight" : "hover:bg-blackLight/50"}`}
         >
-          <button
-            className={`flex cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out hover:bg-blackLight`}
-            onClick={toggleState}
-            // () => setIsOpened(!isOpened)
+          <Tooltip
+            offset={35}
+            placement="right"
+            showArrow={true}
+            classNames={{
+              base: [
+                // arrow styles
+                "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+              ],
+              content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+            }}
+            content={"Notifications"}
           >
-            <div className="size-8">
-              <Bell />
+            <div className="flex size-8 items-center justify-center">
+              {isToggled ? <BellFilled className={!isToggled ? "hidden" : ""} /> : <Bell className={isToggled ? "hidden" : ""} />}
             </div>
-          </button>
-        </Tooltip>
+          </Tooltip>
+        </button>
 
         <Tooltip
           offset={25}

@@ -102,8 +102,8 @@ export default function PersonalizedFeed({
 
         footerData: {
           voteStat: item.vote_stat,
-          initialUpvote: userData.posts_upvoted.includes(item.post_id),
-          initialDownvote: userData.posts_downvoted.includes(item.post_id),
+          initialUpvote: userData?.posts_upvoted.includes(item.post_id) ?? false,
+          initialDownvote: userData?.posts_downvoted?.includes(item.post_id) ?? false,
           initialFavorite: userData.posts_saved.includes(item.post_id),
           numberOfComments: item.number_of_comments.toString(),
           numberOfViews: item.number_of_views.toString(),

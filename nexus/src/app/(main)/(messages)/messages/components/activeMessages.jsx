@@ -38,7 +38,7 @@ export default function ActiveMessages() {
 
         if (data && data.length > 0) {
             user_ids = data.map((message) => message.recipient_id);
-            console.log('User_ids are: ' + user_ids);
+            // console.log('User_ids are: ' + user_ids);
         }
 
         for (const memb of user_ids) {
@@ -113,10 +113,10 @@ export default function ActiveMessages() {
     return (<>
         <nav className="z-0 w-72 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
             <div className='flex flex-col text-white w-full'>
-                <div className='w-full flex items-center border-b border-blackLighter py-5 '>
+                <div className='w-full flex items-center justify-center border-b border-white/10 p-5 '>
                     <Search />
                 </div>
-                <div className='p-5 border-b border-blackLighter'>
+                <div className='p-5 border-b border-white/10'>
                     <h1 className='text-xl font-bold'>Active</h1>
                 </div>
                 <div className='flex flex-col p-5'>
@@ -129,16 +129,16 @@ export default function ActiveMessages() {
                     <div className='flex flex-col space-y-2 mt-2'>
                         {usersData.map((user, index) => ( // if you are the sender
                             <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-2 text-white hover:bg-white/30 px-5 py-4 rounded-xl'>
+                                <div className='flex items-center space-x-3 text-white hover:bg-blackLight p-3 rounded-xl'>
                                     <Image 
                                         width={40} 
                                         height={40} 
                                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
-                                        className='rounded-full' 
+                                        className='size-10 rounded-full' 
                                     />
                                     <div className='grid grid-cols-3'>
                                         <div className='flex flex-col col-span-2'>
-                                            <h1 className='text-lg font-bold'>{user.username}</h1>
+                                            <h1 className='text-base font-bold'>{user.username}</h1>
                                             <p>{/*Last message sent*/}</p>
                                         </div>
                                         <div className='col-span-1'>
@@ -150,16 +150,16 @@ export default function ActiveMessages() {
                         ))}
                         {usersData2.map((user, index) => ( // if you are the receiver
                             <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-2 text-white hover:bg-white/30 px-5 py-4 rounded-xl'>
+                                <div className='flex items-center space-x-3 text-white hover:bg-blackLight p-3 rounded-xl'>
                                     <Image 
                                         width={40} 
                                         height={40} 
                                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
-                                        className='rounded-full' 
+                                        className='size-10 rounded-full' 
                                     />
                                     <div className='grid grid-cols-3'>
                                         <div className='flex flex-col col-span-2'>
-                                            <h1 className='text-lg font-bold'>{user.username}</h1>
+                                            <h1 className='text-base font-bold'>{user.username}</h1>
                                             <p>{/*Last message sent*/}</p>
                                         </div>
                                         <div className='col-span-1'>

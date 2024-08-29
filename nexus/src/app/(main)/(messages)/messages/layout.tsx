@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ActiveMessages from "@/app/(main)/(messages)/messages/components/activeMessages";
 
 export const metadata: Metadata = {
-  title: "Nexus | Project Settings",
+  title: "Nexus | Messages",
   description:
     "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
 };

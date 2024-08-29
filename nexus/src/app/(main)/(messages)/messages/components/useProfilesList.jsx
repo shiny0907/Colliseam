@@ -37,7 +37,7 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
       }
 
       // Filter out profiles with username 'NULL'
-      console.log('The current profile id is:', user.id);
+      // console.log('The current profile id is:', user.id);
       let filteredData = profileData.filter((profile) => profile.id !== user.id && profile.username !== 'NULL');
 
       // Filter out users that are already in message list
@@ -53,7 +53,7 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
 
       if (data && data.length > 0) {
         const user_ids = data.map((message) => message.recipient_id);
-        console.log('User_ids are: ' + user_ids);
+        // console.log('User_ids are: ' + user_ids);
 
         filteredData = filteredData.filter((profile) => !user_ids.includes(profile.id));
       }
