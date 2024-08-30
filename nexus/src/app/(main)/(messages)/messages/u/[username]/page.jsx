@@ -111,7 +111,7 @@ export default function Messages({ params }) {
         recipient_id: profileData?.id,
         content: newMessage,
         created_at: new Date().toISOString(),
-        hearted: false,
+        hearted : false,
         thumbs_up: false,
         thumbs_down: false,
       };
@@ -119,17 +119,12 @@ export default function Messages({ params }) {
       setMessages((prevMessages) => [...prevMessages, newMessageObj].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
 
       const { data: messageInfo, error } = await supabase.from("messages").insert([newMessageObj]).select();
-      const { data: userMessages, error: userMessagesError } = await supabase
-        .from("user_messages")
-        .insert([
-          {
-            message_id: messageInfo[0].id,
-            is_read: false,
-            sender_id: senderInfo.id,
-            recipient_id: profileData.id,
-          },
-        ])
-        .select();
+      const { data: userMessages, error: userMessagesError } = await supabase.from('user_messages').insert([{
+        message_id: messageInfo[0].id,
+        is_read: false,
+        sender_id: senderInfo.id,
+        recipient_id: profileData.id,
+      }]).select();
       if (userMessagesError) throw userMessagesError;
 
       if (error) throw error;
@@ -187,7 +182,7 @@ export default function Messages({ params }) {
 
                 return (
                   <div key={index} className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}>
-                    <div className={`flex items-end gap-3 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} max-w-full`}>
+                    <div className={`flex items-end space-x-2 ${isSender ? "ml-auto" : "mr-auto"} max-w-full`}>
                       {isSender && showAvatarAndTime && (
                         <Image
                           width={40}
@@ -206,10 +201,13 @@ export default function Messages({ params }) {
                           className="size-10 rounded-full"
                         />
                       )}
-                      <div className={`flex max-w-full flex-col`}>
+                      <div className={`flex flex-col ${isSender ? "ml-12" : "ml-12"} max-w-full`}>
                         {showAvatarAndTime && (
-                          <div className="mt-3 flex flex-row-reverse items-center gap-2">
+                          <div className="mt-3 flex items-center space-x-2">
                             <p className="font-semibold text-white">{isSender ? senderInfo.username : recipientInfo.username}</p>
+                            {/* <p className="text-white text-xs">
+                                                        {message.created_at.split('T')[1].split('.')[0]}
+                                                    </p> */}
                             <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} />
                           </div>
                         )}
@@ -224,7 +222,6 @@ export default function Messages({ params }) {
             <div ref={chatEndRef}></div>
           </div>
         </div>
-
         <div className="row-start-3 flex items-center p-5">
           <input
             type="text"
