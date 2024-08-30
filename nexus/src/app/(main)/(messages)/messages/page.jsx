@@ -1,12 +1,29 @@
+'use client'
+import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import FindUsersModal from '../messages/components/findUsersModal'
+
 export default function Messages() {
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   return (
-    <div className="grid h-full grid-cols-4">
-      <div className="p-5">
-        <div className="col-span-1 flex flex-col">{/* insert profiles */}</div>
-        <div className="flex w-full flex-col items-center justify-center">
-          <div className="text-2xl font-bold text-white">Your Messages</div>
-        </div>
+  <>
+    <div className="h-full">
+      <div className="p-5 w-full h-full flex flex-col items-center justify-center">
+        {/* <div className="text-white"> */}
+          {/* <h1 className="text-2xl font-bold">Your Messages</h1> */}
+          <div className=" text-white flex flex-col items-center">
+            <h1 className="font-bold text-xl">No Messages</h1>
+            <p className="text-sm font-semibold text-gray2">Start a conversation with someone!</p>
+            <button onClick={onOpen} className=" bg-primary font-semibold text-sm px-4 py-2 mt-4 rounded-full">Message</button>
+          </div>
+        {/* </div> */}
       </div>
     </div>
+    <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
+        <ModalContent>{(onClose) => 
+            <FindUsersModal />
+            }
+        </ModalContent>
+    </Modal>
+  </>
   );
 }

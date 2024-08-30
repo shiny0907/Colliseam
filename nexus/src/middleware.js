@@ -24,6 +24,20 @@ async function checkUserLoggedIn() {
   return !!data.user;
 }
 
+async function getUID( username ) {
+  const supabase = createClient();
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id")
+    .eq("username", username)
+    .single();
+  if (error) {
+    console.error("Error getting user:", error);
+    return false;
+  }
+  return data.id;
+}
+
 export async function middleware(request) {
   const supabase = createClient();
   const userLoggedIn = await checkUserLoggedIn();
@@ -46,6 +60,11 @@ export async function middleware(request) {
     }
     username = userData.username;
     console.log("Found username is this: ", username);
+  }
+  const { data: messageList, error: messageListError } = await supabase.from("messages_list").select("*").eq("id", user.id);
+  if (messageListError) {
+    console.error("Error getting message list:", messageListError);
+    return NextResponse.error();
   }
 
   if (isProtectedRoute && !userLoggedIn) {
@@ -85,6 +104,28 @@ export async function middleware(request) {
 
   if(!userLoggedIn && request.nextUrl.pathname.startsWith("/messages")){
     return NextResponse.redirect(new URL("/accounts/login", request.url));
+  }
+
+  let uidd = await getUID(request.nextUrl.pathname.split("/")[3]);
+  console.log("UID is: ", uidd);
+
+  
+  if (userLoggedIn && request.nextUrl.pathname.startsWith("/messages/u")) {
+    if (messageList.length === 0) {
+      console.log("User is logged in but has no messages. Redirecting to /messages");
+      return NextResponse.redirect(new URL(`/messages`, request.url));
+    } else {
+      let unauthorizedAccess = false;
+      messageList.forEach((message) => {
+        if (uidd !== message.recipient_id || user.id !== message.id) {
+          unauthorizedAccess = true;
+        }
+      });
+      if (unauthorizedAccess) {
+        console.log("User is trying to access a message that does not belong to them. Redirecting to /messages");
+        return NextResponse.redirect(new URL("/messages", request.url));
+      }
+    }
   }
 
   if (request.nextUrl.pathname.startsWith("/api") && request.method === "GET") {

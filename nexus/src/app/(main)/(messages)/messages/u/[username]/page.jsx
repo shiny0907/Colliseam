@@ -111,11 +111,21 @@ export default function Messages({ params }) {
         recipient_id: profileData?.id,
         content: newMessage,
         created_at: new Date().toISOString(),
+        hearted : false,
+        thumbs_up: false,
+        thumbs_down: false,
       };
 
       setMessages((prevMessages) => [...prevMessages, newMessageObj].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
 
       const { data: messageInfo, error } = await supabase.from("messages").insert([newMessageObj]).select();
+      const { data: userMessages, error: userMessagesError } = await supabase.from('user_messages').insert([{
+        message_id: messageInfo[0].id,
+        is_read: false,
+        sender_id: senderInfo.id,
+        recipient_id: profileData.id,
+      }]).select();
+      if (userMessagesError) throw userMessagesError;
 
       if (error) throw error;
 

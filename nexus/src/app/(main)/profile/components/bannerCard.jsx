@@ -58,18 +58,20 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
     } = await supabase.auth.getUser();
     try {
       const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
+      if (profileError) throw profileError;
+
       const { data, error } = await supabase
-        .from("active_messages")
+        .from("messages_list")
         .insert([
           {
-            user_id: user.id,
+            id: user.id,
             recipient_id: profileData[0].id,
+            blocked: false
           },
         ])
         .select();
 
       if (error) throw error;
-      if (profileError) throw profileError;
 
       disableBtn();
       router.push(`/messages/u/${username}`);

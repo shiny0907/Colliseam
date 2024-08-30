@@ -42,9 +42,9 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
 
       // Filter out users that are already in message list
       const { data, error } = await supabase
-        .from('active_messages')
+        .from('messages_list')
         .select('*')
-        .eq('user_id', user.id);
+        .eq('id', user.id);
       
       if (error) {
         console.error(error);

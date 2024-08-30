@@ -23,11 +23,12 @@ export default function FindUsersModal({ onClose }) {
         try {
           const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
           const { data, error } = await supabase
-            .from("active_messages")
+            .from("messages_list")
             .insert([
               {
-                user_id: user.id,
+                id: user.id,
                 recipient_id: profileData[0].id,
+                blocked: false
               },
             ])
             .select();

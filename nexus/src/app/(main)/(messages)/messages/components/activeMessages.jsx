@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react';
 import { createClient } from '@/utils/supabase/client';
+import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import Search from "@/app/(main)/home/components/search";
@@ -11,6 +12,9 @@ import MessagePlus from '../../../../../../public/icons/messages-square_plus.svg
 
 export default function ActiveMessages() {
     const supabase = createClient();
+    const router = useRouter();
+    let pathname = usePathname();
+    // console.log(pathname);
     const [usersData, setUsersData] = useState([]);
     const [usersData2, setUsersData2] = useState([]);
 
@@ -28,9 +32,9 @@ export default function ActiveMessages() {
         }
 
         const { data, error } = await supabase
-            .from('active_messages')
+            .from('messages_list')
             .select('*')
-            .eq('user_id', user.id);
+            .eq('id', user.id);
         if (error) {
             console.error(error);
             return;
@@ -56,7 +60,7 @@ export default function ActiveMessages() {
             } catch (error) {
                 console.error(error);
             }
-        }
+        }        
         setUsersData(users);
     };
 
@@ -72,7 +76,7 @@ export default function ActiveMessages() {
         }
 
         const { data, error } = await supabase
-            .from('active_messages')
+            .from('messages_list')
             .select('*')
             .eq('recipient_id', user.id);
         if (error) {
@@ -81,7 +85,7 @@ export default function ActiveMessages() {
         }
 
         if (data && data.length > 0) {
-            user_ids = data.map((message) => message.user_id);
+            user_ids = data.map((message) => message.id);
             console.log('User_ids are: ' + user_ids);
         }
 
