@@ -70,8 +70,20 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
           },
         ])
         .select();
-
       if (error) throw error;
+        
+      const { data: data2, error: error2 } = await supabase
+        .from("messages_list")
+        .insert([
+          {
+            id: profileData[0].id,
+            recipient_id: user.id,
+            blocked: false
+          }
+        ])
+        .select();
+
+      if (error2) throw error2;
 
       disableBtn();
       router.push(`/messages/u/${username}`);

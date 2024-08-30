@@ -21,23 +21,37 @@ export default function FindUsersModal({ onClose }) {
     async function goToCreateMessages(username) {
         const { data: { user }, error: userError} = await supabase.auth.getUser();
         try {
-          const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
-          const { data, error } = await supabase
+            const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
+            if (profileError) throw profileError;
+
+            const { data, error } = await supabase
             .from("messages_list")
             .insert([
-              {
-                id: user.id,
-                recipient_id: profileData[0].id,
-                blocked: false
-              },
+                {
+                    id: user.id,
+                    recipient_id: profileData[0].id,
+                    blocked: false
+                },
             ])
             .select();
-    
-          if (error) throw error;
-          if (profileError) throw profileError;
+            if (error) throw error;
 
-          router.push(`/messages/u/${username}`);
-          router.refresh()
+            const { data: data2, error: error2 } = await supabase
+            .from("messages_list")
+            .insert([
+                {
+                    id: profileData[0].id,
+                    recipient_id: user.id,
+                    blocked: false
+                }
+            ])
+            .select();
+            if (error2) throw error2;
+
+
+
+            router.push(`/messages/u/${username}`);
+            router.refresh()
         } catch (error) {
           console.log(error);
         }

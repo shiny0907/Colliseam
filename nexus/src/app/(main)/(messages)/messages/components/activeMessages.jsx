@@ -111,7 +111,7 @@ export default function ActiveMessages() {
     
     useEffect(() => {
         getDMs1(); // if you are the sender
-        getDMs2(); // if you are the receiver
+        // getDMs2(); // if you are the receiver
     }, []);
 
     return (<>
@@ -152,27 +152,7 @@ export default function ActiveMessages() {
                                 </div>
                             </Link>
                         ))}
-                        {usersData2.map((user, index) => ( // if you are the receiver
-                            <Link key={index} href={`/messages/u/${user.username}`}>
-                                <div className='flex items-center space-x-3 text-white hover:bg-blackLight p-3 rounded-xl'>
-                                    <Image 
-                                        width={40} 
-                                        height={40} 
-                                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
-                                        className='size-10 rounded-full' 
-                                    />
-                                    <div className='grid grid-cols-3'>
-                                        <div className='flex flex-col col-span-2'>
-                                            <h1 className='text-base font-bold'>{user.username}</h1>
-                                            <p>{/*Last message sent*/}</p>
-                                        </div>
-                                        <div className='col-span-1'>
-                                            {/* Messages unread */}
-                                        </div>
-                                    </div>
-                                </div>
-                            </Link>
-                        ))}
+                        
                     </div>
                 </div>
             </div>
