@@ -2,8 +2,13 @@
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import CharacterCounter from "@/app/ui/components/CharacterCounter";
-import { HiPlusSmall } from "react-icons/hi2";
+
+import Image from "next/image";
+import Logo from "../../../../public/nexusbrand/newLogo.png";
+
+import { motion } from "framer-motion";
+import { MdModeEdit } from "react-icons/md";
+import { FastAverageColor } from "fast-average-color";
 
 // Profile example
 const Profile = {
@@ -34,6 +39,21 @@ export default function SetupProfile() {
 
   const avatarEntry = useRef(null);
   const [avatar, setAvatar] = useState(null);
+  const [bannerBackground, setBannerBackground] = useState("#222");
+
+  const fac = new FastAverageColor();
+
+  const imgElementRef = useRef(null);
+
+  useEffect(() => {
+    if (avatar) {
+      fac.getColorAsync(imgElementRef.current).then((color) => {
+        setBannerBackground(color.hex);
+      });
+    }
+  }, [avatar]);
+
+  const sideScreenRef = useRef(null);
 
   const [user, setUser] = useState({
     id: "",
@@ -42,8 +62,8 @@ export default function SetupProfile() {
     avatar_url: "",
     website: "",
     aboutme: {
-      bio: "Hi! I'm an alt account, and currently testing the accounts setup to see how well it works.",
-      title: "Alt Account",
+      bio: "",
+      title: "",
       subtitle: "",
     },
     skills: [],
@@ -172,23 +192,23 @@ export default function SetupProfile() {
   };
 
   const advanceQuestion = () => {
-    if (questionNumber === 1) {
-      if (validateQuestion() === false) {
-        console.log("Validation failed. Not advancing.");
-        return;
-      } else {
-        console.log("Validation passed. Advancing.");
-        setTimeout(() => {
-          setQuestionNumber((prev) => prev + 1);
-        }, 300);
-      }
-    } else {
-      if (!validateQuestion()) {
-        console.log("Validation failed. Not advancing.");
-        return;
-      }
-      setQuestionNumber((prev) => prev + 1);
-    }
+    // if (questionNumber === 1) {
+    //   if (validateQuestion() === false) {
+    //     console.log("Validation failed. Not advancing.");
+    //     return;
+    //   } else {
+    //     console.log("Validation passed. Advancing.");
+    //     setTimeout(() => {
+    //       setQuestionNumber((prev) => prev + 1);
+    //     }, 300);
+    //   }
+    // } else {
+    //   if (!validateQuestion()) {
+    //     console.log("Validation failed. Not advancing.");
+    //     return;
+    //   }
+    // }
+    setQuestionNumber((prev) => prev + 1);
   };
 
   const gobackQuestion = () => {
@@ -256,242 +276,309 @@ export default function SetupProfile() {
   }, []);
 
   return (
-    <div className="h-screen w-screen overflow-hidden">
-      <div className="grid h-full grid-cols-3 pt-12">
-        <div className={`col-span-2 flex h-full w-full flex-col items-center justify-center p-5 text-white`}>
-          <div className={`${questionNumber === 0 ? `visible` : `hidden`} flex h-full flex-col items-center justify-center text-center`}>
-            <h1 className="text-3xl font-bold">Welcome!</h1>
-            <h2 className="text-base font-medium">Let's get you set up.</h2>
-            <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-              Get Started
+    <section className="flex h-screen w-full justify-between overflow-hidden">
+      <Image src={Logo} className="absolute left-10 top-10 w-40" alt="nexusLogo" />
+
+      {/* Form - Left side */}
+      <div className={`flex h-full w-3/5 flex-col items-center justify-center text-white`}>
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className={`relative flex h-2/3 w-1/2 flex-col justify-between rounded-3xl border border-blackLighter p-5 duration-300`}
+        >
+          <h1 className="text-3xl font-bold 3xl:text-4xl">Welcome{user.username && <span>, {user.username}!</span>}</h1>
+
+          {/* each question is one <article /> */}
+          {/* Question 1 -- Username and Display name */}
+          <article className={`${questionNumber === 1 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
+            <div>
+              <label htmlFor="name" className="mb-2 block font-bold">
+                Display Name
+                <sup className="ml-px text-xs text-red-500">*</sup>
+              </label>
+
+              <input
+                id="name"
+                type="text"
+                className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                onChange={(e) => {
+                  setUser({ ...user, full_name: e.target.value });
+                }}
+                maxLength={15}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="username" className="mb-2 block font-bold">
+                Username <span className="ml-2 text-xs text-white/75">Cannot be Changed</span>
+              </label>
+
+              <input
+                id="username"
+                type="text"
+                className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                onChange={(e) => {
+                  setUser({ ...user, username: e.target.value });
+                }}
+                maxLength={15}
+              />
+            </div>
+          </article>
+
+          {/* Question 2 -- Biography */}
+          <article className={`${questionNumber === 2 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
+            <div>
+              <label htmlFor="bio" className="mb-2 block font-bold">
+                Your Biography <span className="ml-2 text-xs text-white/75">Optional</span>
+              </label>
+
+              <textarea
+                id="bio"
+                type="text"
+                className="no-scrollbar w-full resize-none rounded-xl border border-transparent bg-blackLight px-4 py-2 text-white outline-none duration-300 focus:border-white/50"
+                rows={5}
+                onChange={(e) =>
+                  setUser((prevUser) => ({
+                    ...prevUser,
+                    aboutme: {
+                      ...prevUser.aboutme,
+                      bio: e.target.value,
+                    },
+                  }))
+                }
+                maxLength={200}
+              />
+            </div>
+          </article>
+
+          {/* Question 3 -- Profession and Years of Experience */}
+          <article className={`${questionNumber === 3 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
+            <div>
+              <label htmlFor="profession" className="mb-2 block font-bold">
+                Your Profession <sup className="ml-px text-xs text-red-500">*</sup>
+              </label>
+
+              <input
+                name="profession"
+                type="text"
+                className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                onChange={(e) =>
+                  setUser((prevUser) => ({
+                    ...prevUser,
+                    aboutme: {
+                      ...prevUser.aboutme,
+                      title: e.target.value,
+                    },
+                  }))
+                }
+              />
+            </div>
+
+            <div>
+              <label htmlFor="experience" className="mb-2 block font-bold">
+                Years Of Experience <sup className="ml-px text-xs text-red-500">*</sup>
+              </label>
+
+              <input
+                name="experience"
+                type="text"
+                className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                onChange={(e) =>
+                  setUser((prevUser) => ({
+                    ...prevUser,
+                    aboutme: {
+                      ...prevUser.aboutme,
+                      subtitle: e.target.value + " years",
+                    },
+                  }))
+                }
+              />
+            </div>
+          </article>
+
+          {/* Question 4 -- Skills/Tag selecter */}
+          <article className={`${questionNumber === 4 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
+            <div>
+              <label htmlFor="skills" className="mb-2 block font-bold">
+                Your Skills <span className="ml-2 text-xs text-white/75">Optional</span>
+              </label>
+
+              <input
+                name="skills"
+                type="text"
+                className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+              />
+            </div>
+          </article>
+
+          {/* Question 5 -- Profile Pic Selector */}
+          <article className={`${questionNumber === 5 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
+            <div className="flex flex-col items-center justify-center gap-4">
+              <label className="group relative size-32 cursor-pointer rounded-full bg-blackLight">
+                <MdModeEdit className="pointer-events-none absolute left-0 top-0 z-20 size-32 rounded-full bg-black/50 p-12 opacity-0 duration-300 group-hover:opacity-100" />
+
+                {avatar && typeof avatar === "object" && (
+                  <img
+                    src={URL.createObjectURL(avatar)}
+                    alt="Uploaded Cover Page"
+                    className="absolute left-0 top-0 z-10 size-32 rounded-full"
+                    onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
+                  />
+                )}
+                <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
+              </label>
+              <h1 className="mb-2 font-bold">
+                Add Profile Picture <span className="ml-2 text-xs text-white/75">Optional</span>
+              </h1>
+            </div>
+          </article>
+
+          {/* Only one set of buttons and error message instead of buttons and error msg for each question */}
+          <p className="absolute bottom-28 h-0 text-sm text-red-500">{error}</p>
+
+          <div className="flex justify-between">
+            <button onClick={gobackQuestion} className="button bg-blackLight">
+              Back
+            </button>
+            <button onClick={advanceQuestion} className="button bg-primary/70 hover:bg-primary">
+              Next
             </button>
           </div>
 
-          {/* Question 1 */}
-          <div className="mb-2 w-1/2 text-white">
-            {user.username && questionNumber !== 0 && <h1 className="text-4xl font-bold">Welcome, {user.username}!</h1>}
+          {/* Dot Step Indicaters */}
+          <div className="absolute -bottom-6 left-1/2 flex -translate-x-1/2 gap-1.5">
+            {[1, 2, 3, 4, 5].map((index) => (
+              <span className={`block size-[10px] rounded-full bg-white duration-300 ${index === questionNumber ? "w-6 !bg-primary" : ""}`} />
+            ))}
           </div>
-          <div
-            className={`${questionNumber === 1 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
-          >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">Set your username!</h1>
-            </div>
-            {/* <h2 className='text-sm text-gray2 font-medium'>If you can't pick, we have some options.</h2> */}
-            <input
-              type="text"
-              className="mt-2 w-1/2 rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white focus:outline-none"
-              placeholder="e.g. realSynced"
-              onChange={(e) => {
-                setUser({ ...user, username: e.target.value });
-                // checkUsername();
-              }}
-              maxLength={15}
-            />
-            <CharacterCounter value={user.username} maxLength={15} textColor={"white"} size={"sm"} className={`ml-52`} />
-            <div className="w-2/3 text-center">
-              <p className="text-sm text-red-500">{error}</p>
-            </div>
-            <div className="flex space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Continue
-              </button>
-            </div>
-          </div>
+        </form>
+      </div>
 
-          {/* Question 2 */}
-          <div
-            className={`${questionNumber === 2 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
-          >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">Now tell us your Full Name.</h1>
-            </div>
-            <p className="text-sm font-medium text-gray2">Don't worry, your information is not sold to other companies!</p>
-            <input
-              type="text"
-              className="mt-2 w-1/2 rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white focus:outline-none"
-              placeholder="e.g. John Doe"
-              onChange={(e) => setUser({ ...user, full_name: e.target.value })}
-            />
-            <div className="w-2/3 text-center">
-              <p className="text-sm text-red-500">{error}</p>
-            </div>
-            <div className="flex space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                Continue
-              </button>
-            </div>
-          </div>
+      {/* ---------- */}
 
-          {/* Question 3 */}
-          <div
-            className={`${questionNumber === 3 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
+      {/* ---------- */}
+
+      {/* ---------- */}
+
+      {/* Right side -- Display the information added in the form */}
+
+      <div className="mt-10 h-full w-2/5">
+        <motion.main
+          ref={sideScreenRef}
+          animate={questionNumber === 4 ? "bottom" : "top"}
+          variants={{
+            bottom: {
+              y: "-30%",
+            },
+            top: {
+              y: 0,
+            },
+          }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="flex flex-col gap-5"
+        >
+          {/* Top banner and profile sec */}
+          <section
+            style={{
+              background: bannerBackground,
+            }}
+            className="flex h-72 w-full rounded-l-2xl"
           >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">Now let's get a profile picture</h1>
-              <p className="text-sm font-medium text-gray2">
-                Choose something that represents <span className="font-bold underline">you!</span>
-              </p>
-            </div>
-            <div className="flex flex-col">
-              <label className="group inset-0 flex h-24 w-32 cursor-pointer items-center justify-center p-2">
-                <div className="z-50 flex items-center justify-center rounded-full bg-primary p-1 transition-colors duration-300 ease-in-out hover:bg-gray2">
-                  <HiPlusSmall className="text-3xl text-white" />
-                </div>
-                <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
-              </label>
-              <div className="w-2/3 text-center">
-                <p className="text-sm text-red-500">{error}</p>
-              </div>
-            </div>
-            <div className="mb-6 h-20 w-20 rounded-full">
-              {avatar && typeof avatar === "object" && (
+            <div className="flex h-[22.5%] w-full items-center self-end rounded-bl-xl border border-blackLight bg-black px-5 pt-3">
+              {avatar && (
                 <img
+                  ref={imgElementRef}
                   src={URL.createObjectURL(avatar)}
-                  alt="Uploaded Cover Page"
-                  className="inset-0 z-10 h-20 w-20 rounded-full object-cover"
                   onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
+                  alt="Avatar"
+                  className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black"
                 />
               )}
-            </div>
-            <div className="flex w-full justify-center space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                Continue
-              </button>
-            </div>
-          </div>
+              {!avatar && (
+                <img src={"https://placehold.co/200"} alt="Avatar" className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black" />
+              )}
 
-          {/* Question 4 */}
-          <div
-            className={`${questionNumber === 4 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
-          >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">Do you have a Website? </h1>
+              <div className="ml-4 pb-2">
+                <h1 className="text-2xl font-bold text-white">
+                  {user.full_name ? user.full_name : <span className="my-1 block h-6 w-40 animate-pulse rounded-xl bg-blackLight" />}
+                </h1>
+                <h2 className="pb-3 text-sm font-medium text-white opacity-75">
+                  {user.username ? "@" + user.username : <span className="block h-5 w-28 animate-pulse rounded-xl bg-blackLight" />}
+                </h2>
+              </div>
             </div>
-            <p className="text-sm font-medium text-gray2">It's fine if you don't have one. We'll make one for you :)</p>
-            <input
-              type="text"
-              className="mt-2 w-1/2 rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white focus:outline-none"
-              placeholder="e.g. nexdev.org"
-              onChange={(e) => setUser({ ...user, website: e.target.value })}
-            />
-            <div className="w-2/3 text-center">
-              <p className="text-sm text-red-500">{error}</p>
-            </div>
-            <div className="flex space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                Continue
-              </button>
-            </div>
-          </div>
+          </section>
 
-          <div
-            className={`${questionNumber === 5 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
-          >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">What do you want to be known as? </h1>
-            </div>
-            <p className="text-sm font-medium text-gray2">This will be your title (e.g. Full-stack Developer, Frontend Developer)</p>
-            <input
-              type="text"
-              className="mt-2 w-1/2 rounded-full bg-blackLighter px-4 py-2 text-sm font-semibold text-white focus:outline-none"
-              placeholder="e.g. nexdev.org"
-              onChange={(e) =>
-                setUser((prevUser) => ({
-                  ...prevUser,
-                  aboutme: {
-                    ...prevUser.aboutme,
-                    title: e.target.value,
-                  },
-                }))
-              }
-            />
-            <div className="w-2/3 text-center">
-              <p className="text-sm text-red-500">{error}</p>
-            </div>
-            <div className="flex space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                Continue
-              </button>
-            </div>
-          </div>
+          <section className="flex gap-5 text-white">
+            {/* Bottom section -- Left Side */}
+            <div className="flex h-min w-2/3 flex-col gap-5 rounded-2xl border border-blackLight bg-black py-5 pl-5 pr-3.5">
+              <div className="flex flex-col">
+                <h1 className="text-2xl font-bold">
+                  {user.aboutme.title ? user.aboutme.title : <span className="w-42 block h-8 animate-pulse rounded-xl bg-blackLight" />}
+                </h1>
+                <p className="text-sm font-semibold opacity-75">
+                  {user.aboutme.subtitle ? user.aboutme.subtitle : <span className="mt-1 block h-4 w-28 animate-pulse rounded-xl bg-blackLight" />}
+                </p>
+              </div>
 
-          {/* Question 5 */}
-          <div
-            className={`${questionNumber === 6 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
-          >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">Help us get to know you better.</h1>
-            </div>
-            <p className="text-sm font-medium text-gray2">Who are you? What are your hobbies?</p>
-            <textarea
-              type="text"
-              className="no-scrollbar mt-2 w-2/3 resize-none rounded-xl border-blackLighter bg-blackLight px-4 py-2 text-white outline-none"
-              rows={5}
-              placeholder="e.g. I am a software developer who loves to code and build things. By night I am a musician who plays the guitar and sings. I also enjoy watching cat videos while eating pizza."
-              onChange={(e) =>
-                setUser((prevUser) => ({
-                  ...prevUser,
-                  aboutme: {
-                    ...prevUser.aboutme,
-                    bio: e.target.value,
-                  },
-                }))
-              }
-              maxLength={200}
-            />
-            <CharacterCounter value={user.aboutme} maxLength={200} textColor={"white"} size={"sm"} className={`ml-[17rem]`} />
-            <div className="w-2/3 text-center">
-              <p className="text-sm text-red-500">{error}</p>
-            </div>
-            <div className="flex space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={advanceQuestion} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                Continue
-              </button>
-            </div>
-          </div>
+              <div className="flex gap-4 text-sm">
+                <p className="font-semibold text-white">
+                  0 <span className="opacity-75">Followers</span>
+                </p>
+                <p className="font-semibold text-white">
+                  0 <span className="opacity-75">Following</span>
+                </p>
+              </div>
 
-          {/* Confirmation */}
-          <div
-            className={`${questionNumber === 7 ? `visible` : `hidden`} flex h-2/3 w-1/2 flex-col items-center justify-center rounded-3xl border border-blackLighter`}
-          >
-            <div className="w-1/2 text-center">
-              <h1 className="text-3xl font-bold">Happy with your responses?</h1>
+              <div>
+                <h2 className="mb-2 font-semibold">Biography</h2>
+                <p className="min-h-16 text-sm font-medium opacity-75">
+                  {user.aboutme.bio ? user.aboutme.bio : <span className="block h-16 w-full animate-pulse rounded-xl bg-blackLight" />}
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div className="flex justify-between">
+                  <p className="text-sm font-semibold">NexPoints</p>
+                  <p className="text-sm font-semibold">0</p>
+                </div>
+                <div className="flex justify-between">
+                  <p className="text-sm font-semibold">Profile Views</p>
+                  <p className="text-sm font-semibold">0</p>
+                </div>
+                <div className="flex justify-between">
+                  <p className="text-sm font-semibold">Reached</p>
+                  <p className="text-sm font-semibold">0</p>
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-2 font-semibold">Skills</p>
+                <div className="flex flex-wrap gap-2">
+                  {/* No skills selected */}
+                  {["20", "24", "20", "28", "40", "32"].map((size, index) => (
+                    <span key={index} className={`w-${size} block h-7 animate-pulse rounded-full bg-blackLight`} />
+                  ))}
+
+                  {user?.skills?.map((skill, index) => (
+                    <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold">
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <time className="mx-auto text-center text-xs font-medium opacity-75">
+                {"Joined " +
+                  new Date(user.dateCreated).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+              </time>
             </div>
-            <p className="text-sm font-medium text-gray2">Submit so we can begin creating your profile!</p>
-            <div className="w-2/3 text-center">
-              <p className="text-sm text-red-500">{error}</p>
-            </div>
-            <div className="flex space-x-2">
-              <button onClick={gobackQuestion} className="mt-2 w-max rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                Go back
-              </button>
-              <button onClick={createProfile} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                Submit
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="col-span-1 h-full rounded-l-3xl bg-neutral-400">{/* Placeholder for additional content */}</div>
+          </section>
+        </motion.main>
       </div>
-    </div>
+    </section>
   );
 }
