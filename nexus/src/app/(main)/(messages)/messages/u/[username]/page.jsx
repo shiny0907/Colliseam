@@ -182,7 +182,7 @@ export default function Messages({ params }) {
 
                 return (
                   <div key={index} className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}>
-                    <div className={`flex items-end space-x-2 ${isSender ? "mr-auto" : "mr-auto"} max-w-full`}>
+                    <div className={`flex items-end space-x-2 ${isSender ? "ml-auto" : "mr-auto"} max-w-full`}>
                       {isSender && showAvatarAndTime && (
                         <Image
                           width={40}
@@ -211,7 +211,7 @@ export default function Messages({ params }) {
                             <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} />
                           </div>
                         )}
-                        <div className={`rounded-3xl bg-blackLight px-3 py-2 ${isSender ? "mr-auto bg-primary" : "mr-auto"}`}>
+                        <div className={`rounded-3xl bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}>
                           <p className="text-white">{message?.content?.message}</p>
                         </div>
                       </div>

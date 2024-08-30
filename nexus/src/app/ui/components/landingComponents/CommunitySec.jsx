@@ -19,7 +19,7 @@ const CommunitySec = () => {
           </p>
           <SpecialButton>Start Posting</SpecialButton>
         </div>
-        <div className="w-2/4 self-end overflow-hidden">
+        <div className="w-2/4 translate-y-8 self-end overflow-hidden">
           <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />
         </div>
       </div>
