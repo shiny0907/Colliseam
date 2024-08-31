@@ -179,7 +179,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
                   className="h-8 w-8 rounded-full"
                 />
                 <div className="ml-2 flex flex-col text-sm">
-                  <p className="leading-none">{data.full_name}</p>
+                  <p className="text-sm">{data.full_name}</p>
                   <p className="text-xs font-medium opacity-75">@{data.username}</p>
                 </div>
               </div>

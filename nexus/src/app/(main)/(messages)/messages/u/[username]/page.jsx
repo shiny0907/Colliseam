@@ -5,6 +5,8 @@ import { createClient } from "@/utils/supabase/client";
 import TimeAgo from "react-timeago";
 import Image from "next/image";
 
+import styles from "@/app/ui/styles.module.css";
+
 export default function Messages({ params }) {
   const supabase = createClient();
   const [senderInfo, setSenderInfo] = useState({});
@@ -169,11 +171,11 @@ export default function Messages({ params }) {
   return (
     <div className="sticky top-0 h-screen">
       <div className="grid h-full grid-rows-[auto_1fr_auto]">
-        <div className="row-start-1 border-b border-white/10 px-5 py-4 text-white">
-          <h1 className="2 text-base font-bold">{params.username}</h1>
+        <div className="row-start-1 border-b border-white/10 px-5 py-[1.13rem] text-white">
+          <h1 className="text-base font-bold">{params.username}</h1>
           <p className="text-sm font-semibold opacity-75">{recipientInfo?.aboutme?.title || "..."}</p>
         </div>
-        <div className="row-start-2 overflow-y-auto px-5 pb-5 pr-2">
+        <div className={`row-start-2 overflow-y-auto px-5 pb-5 pr-2 ${styles.scroll}`}>
           <div className="flex h-full flex-col space-y-1">
             {Array.isArray(messages) &&
               messages.map((message, index) => {
