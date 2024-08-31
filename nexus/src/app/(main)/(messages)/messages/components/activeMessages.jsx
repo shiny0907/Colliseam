@@ -115,16 +115,16 @@ export default function ActiveMessages() {
     }, []);
 
     return (<>
-        <nav className="z-0 w-72 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
+        <nav className="z-0 w-96 sticky top-0 flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
             <div className='flex flex-col text-white w-full'>
-                <div className='w-full flex items-center justify-center border-b border-white/10 p-5 '>
+                <div className='w-full border-b border-white/10 py-5 '>
                     <Search />
                 </div>
                 <div className='p-5 border-b border-white/10'>
-                    <h1 className='text-xl font-bold'>Active</h1>
+                    <h1 className='text-xl font-bold px-3'>Active</h1>
                 </div>
                 <div className='flex flex-col p-5'>
-                    <div className='w-full flex'>
+                    <div className='w-full flex pb-5 px-3'>
                         <h1 className='text-xl font-bold '>Messages</h1>
                         <button className='ml-auto' onClick={onOpen}>
                             <Image src={MessagePlus} width={20} height={20} className='ml-auto' />

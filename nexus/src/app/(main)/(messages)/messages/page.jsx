@@ -11,9 +11,9 @@ export default function Messages() {
         {/* <div className="text-white"> */}
           {/* <h1 className="text-2xl font-bold">Your Messages</h1> */}
           <div className=" text-white flex flex-col items-center">
-            <h1 className="font-bold text-xl">No Messages</h1>
-            <p className="text-sm font-semibold text-gray2">Start a conversation with someone!</p>
-            <button onClick={onOpen} className=" bg-primary font-semibold text-sm px-4 py-2 mt-4 rounded-full">Message</button>
+            <h1 className="font-bold text-3xl">No Messages</h1>
+            <p className="text-lg font-semibold text-white/75">Start a conversation with someone!</p>
+            <button onClick={onOpen} className=" bg-primary font-bold text-sm px-4 py-2 mt-5 rounded-full">Message</button>
           </div>
         {/* </div> */}
       </div>
