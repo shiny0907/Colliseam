@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -6,7 +6,6 @@ import { createClient } from "@/utils/supabase/client";
 
 import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@nextui-org/react";
-
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -32,10 +31,7 @@ export default function LeftPnlProjects() {
 
   const getProjects = async (userId) => {
     try {
-      const { data: projectData, error: projectError } = await supabase
-        .from("projects")
-        .select("name, avatar_url, id")
-        .eq("owner", userId);
+      const { data: projectData, error: projectError } = await supabase.from("projects").select("name, avatar_url, id").eq("owner", userId);
 
       if (projectError) {
         console.log("Error fetching projects: ", projectError.message);
@@ -55,7 +51,7 @@ export default function LeftPnlProjects() {
   }, []);
 
   // useEffect(() => {
-    // console.log('Projects:', projects);
+  // console.log('Projects:', projects);
   // }, [projects]);
 
   const svgRef = useRef(null);
@@ -63,9 +59,23 @@ export default function LeftPnlProjects() {
   return (
     <div className="mt-4 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-4">
       {projects.map((prj) => (
-        <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
+        <Tooltip
+          offset={25}
+          placement="right"
+          showArrow={true}
+          classNames={{
+            base: [
+              // arrow styles
+              "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+            ],
+            content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+          }}
+          content={prj.name}
+        >
+          <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
+        </Tooltip>
       ))}
-      {/* {projects.length === 0 && <h1 className="w-min text-sm">No projects to show</h1>} */}
+
       <Tooltip
         offset={25}
         placement="right"

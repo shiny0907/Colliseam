@@ -132,7 +132,7 @@ export default function ActiveMessages() {
                   <Link key={index} href={`/messages/u/${user.username}`}>
                     <div
                       className={`flex items-center space-x-3 rounded-xl p-3 text-white duration-200 hover:bg-blackLight/50 ${
-                        pathname.split("/")[3] === user.username ? "bg-blackLight" : ""
+                        pathname.split("/")[3] === user.username ? "bg-blackLight hover:!bg-blackLight" : ""
                       }`}
                     >
                       <Image

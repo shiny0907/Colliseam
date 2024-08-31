@@ -20,7 +20,7 @@ export default function BioCard({
   dateCreated,
 }) {
   return (
-    <div className="sticky top-5 h-min w-1/3 overflow-hidden rounded-2xl border border-blackLight">
+    <div className="no-scrollbar sticky top-5 h-min w-1/3 overflow-hidden rounded-2xl border border-blackLight">
       <div
         className={`${styles.scroll} flex max-h-[calc(100vh-2.5rem)] w-full flex-col gap-5 overflow-y-scroll bg-black py-5 pl-5 pr-3.5 text-white`}
       >
