@@ -206,10 +206,12 @@ export default function Messages({ params }) {
                           className="size-10 rounded-full"
                         />
                       )}
-                      <div className={`flex flex-col ${isSender && !showAvatarAndTime ? "mr-12" : "ml-12"} max-w-full`}>
+                      <div
+                        className={`flex max-w-full flex-col ${isSender && !showAvatarAndTime ? "mr-12" : ""} ${!isSender && !showAvatarAndTime ? "ml-12" : ""}`}
+                      >
                         {showAvatarAndTime && (
                           <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
-                            <p className="mb-2 text-xs font-medium text-white/75">{isSender ? senderInfo.username : recipientInfo.username}</p>
+                            <p className="mb-1 text-xs font-medium text-white/75">{isSender ? senderInfo.username : recipientInfo.username}</p>
                             {/* <p className="font-semibold text-white">{isSender ? senderInfo.username : recipientInfo.username}</p> */}
                             {/* <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} /> */}
                           </div>
