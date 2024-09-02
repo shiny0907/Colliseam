@@ -81,6 +81,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       images: postData.images,
       displayMode: postData.display_mode,
       postID: postData.post_id,
+      showEntirePost: true,
     },
 
     footerData: {

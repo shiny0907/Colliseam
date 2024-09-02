@@ -4,7 +4,7 @@ import Carousel from "./Carousel";
 import ImageGrid from "./ImageGrid";
 import MiniThumbnail from "./MiniThumbnail";
 
-export default function PostBody({ title, content, images, displayMode = "Big", postID }: bodyData) {
+export default function PostBody({ title, content, images, displayMode = "Big", postID, showEntirePost }: bodyData) {
   const numberOfImages = images.length;
   const firstImage = postID + "/" + images[0];
 
@@ -26,7 +26,7 @@ export default function PostBody({ title, content, images, displayMode = "Big", 
       return (
         <div className="grid grid-cols-4">
           <div className="col-start-1 col-end-4 mr-4">
-            <h2 className="font-semibold">{title}</h2>
+            <h2 className={`font-semibold ${showEntirePost ? "break-words" : "truncate"}`}>{title}</h2>
             {formattedContent}
           </div>
           <div className="col-start-4 col-end-5">{images.length > 0 && <MiniThumbnail {...miniThumbnailData} />}</div>
@@ -36,7 +36,7 @@ export default function PostBody({ title, content, images, displayMode = "Big", 
     case "Big":
       return (
         <div className="flex flex-col">
-          <h2 className="font-semibold">{title}</h2>
+          <h2 className={`font-semibold ${showEntirePost ? "break-words" : "truncate"}`}>{title}</h2>
           {formattedContent}
           {images.length > 4 ? <Carousel images={images} postID={postID} /> : <ImageGrid images={images} postID={postID} />}
         </div>

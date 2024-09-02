@@ -27,6 +27,7 @@ export interface bodyData {
   images: string[];
   displayMode: string;
   postID: number;
+  showEntirePost?: boolean;
 }
 export interface footerData {
   voteStat: number;
