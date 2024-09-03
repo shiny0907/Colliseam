@@ -5,8 +5,8 @@ export default function Spinner({ className = "" }) {
   return (
     <div className={className} suppressHydrationWarning>
       <svg className="containerr" viewBox="0 0 40 40">
-        <circle cx={20} cy={20} r={17.5} fill="none" className="track" />
-        <circle cx={20} cy={20} r={17.5} fill="none" className="car" />
+        <circle cx={20} cy={20} r={17.5} fill="none" strokeWidth={3} className="track" />
+        <circle cx={20} cy={20} r={17.5} fill="none" strokeWidth={3} className="car" />
       </svg>
       <style>
         {`
