@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
+import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
 import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
@@ -146,7 +147,7 @@ export default function PersonalizedFeed({
   };
 
   return (
-    <div className={`flex w-full flex-col ${loading && "opacity-40"}`}>
+    <div className={`flex w-full flex-col`}>
       {feed.map((post) => (
         <Post
           key={post.bodyData.postID}
@@ -156,10 +157,14 @@ export default function PersonalizedFeed({
           styleOverrides={styleOverrides}
         />
       ))}
-      <div ref={sentinelRef} className="w-full py-2 text-center text-xl text-blackLighter">
-        {hasMore ? "Loading more posts..." : "No more posts to load"}
+      <div ref={sentinelRef} className="w-full">
+        {hasMore ? (
+          <DotPulseSpinner className="flex h-12 w-full items-center justify-center" />
+        ) : (
+          <h1 className="w-full py-5 text-center text-2xl font-semibold text-white">No more posts to load</h1>
+        )}
       </div>
-      {feed.length === 0 && <p className="text-center text-2xl font-normal">No posts found</p>}
+      {/* {feed.length === 0 && <p className="text-center text-2xl font-normal">No posts found</p>} */}
     </div>
   );
 }
