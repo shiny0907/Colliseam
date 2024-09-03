@@ -1,7 +1,11 @@
+import { useLenis } from "@studio-freight/react-lenis";
+
 import Link from "next/link";
 import SpecialButton from "./SpecialButton";
 
 const CTASec = () => {
+  const lenis = useLenis();
+
   return (
     <section className="mx-auto flex h-screen flex-col items-center justify-center gap-16">
       <h1 className="font-fira whitespace-nowrap text-center text-5xl font-extrabold leading-tight">
@@ -17,7 +21,9 @@ const CTASec = () => {
         <Link href="/accounts/login">
           <SpecialButton>Join Now</SpecialButton>
         </Link>
-        <SpecialButton darkBtn>Back To Top</SpecialButton>
+        <div onClick={() => lenis.scrollTo(0)}>
+          <SpecialButton darkBtn>Back To Top</SpecialButton>
+        </div>
       </div>
     </section>
   );
