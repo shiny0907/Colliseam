@@ -39,7 +39,6 @@ export default function LeftPnlProjects() {
 
       if (projectData) {
         setProjects(projectData || []);
-        // console.log(projectData);
       }
     } catch (error) {
       console.error(error);
@@ -49,10 +48,6 @@ export default function LeftPnlProjects() {
   useEffect(() => {
     checkSignedIn();
   }, []);
-
-  // useEffect(() => {
-  // console.log('Projects:', projects);
-  // }, [projects]);
 
   const svgRef = useRef(null);
 
