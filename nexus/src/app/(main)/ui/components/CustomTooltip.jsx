@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import LinesEllipsis from "react-lines-ellipsis";
 import { Message } from "./profileIcons";
-import { Spinner } from "@nextui-org/react";
+import Spinner from "@/app/(main)/ui/components/spinner";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { Tooltip } from "@nextui-org/react";
@@ -136,8 +136,8 @@ export function ProfileTooltip({
               <div className="flex gap-1">
                 {!isSelf &&
                   (loading ? (
-                    <div className="flex items-center rounded-full border border-white bg-black p-2">
-                      <Spinner size="sm" color="default" /> {/* doesnt spin for some reason */}
+                    <div className="flex items-center rounded-full border border-white bg-none p-2">
+                      <Spinner className="size-6" /> {/* doesnt spin for some reason */}
                     </div>
                   ) : isFollowing ? (
                     <button

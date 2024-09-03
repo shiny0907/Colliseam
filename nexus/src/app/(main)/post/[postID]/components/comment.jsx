@@ -18,7 +18,7 @@ export default function Comment({ comment, userAvatar }) {
 
   async function registerVote(vote) {
     const { error } = await supabase.rpc("toggle_comment_vote", {
-      comment_id: comment.id,
+      target_comment: comment.id,
       is_upvote: vote === "up",
     });
 
