@@ -45,7 +45,7 @@ export default function ProfileActivity({ userInfo }) {
       </nav>
       {viewingPosts ? (
         <>
-          <nav className="flex items-center justify-between border-b border-blackLight px-5">
+          <nav className="flex items-center justify-around border-b border-blackLight">
             {postTypes.map((type) => (
               <button
                 key={type}
