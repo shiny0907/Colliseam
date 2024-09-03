@@ -94,16 +94,24 @@ export default function ProjectExplore() {
           <div className="border-b border-blackLight p-5">
             <h1 className="mb-4 text-2xl font-bold">Popular Tags</h1>
             <div className="grid grid-cols-4 grid-rows-3 gap-2">
-              {tags.map((tag) => (
-                <button
-                  key={tag.name}
-                  className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-4 py-12 font-semibold hover:border-white/50"
-                  onClick={() => handleTagResultClick(tag.name)}
-                >
-                  <p className="w-28 overflow-hidden text-ellipsis whitespace-nowrap text-nowrap">{tag.name}</p>
-                  <p className="text-xs font-medium text-white/75">{tag.num_posts} Posts</p>
-                </button>
-              ))}
+              {tags.length > 0 ? (
+                tags.map((tag) => (
+                  <button
+                    key={tag.name}
+                    className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-4 py-12 font-semibold hover:border-white/50"
+                    onClick={() => handleTagResultClick(tag.name)}
+                  >
+                    <p className="w-28 overflow-hidden text-ellipsis whitespace-nowrap text-nowrap">{tag.name}</p>
+                    <p className="text-xs font-medium text-white/75">{tag.num_posts} Posts</p>
+                  </button>
+                ))
+              ) : (
+                <>
+                  {Array.from({ length: 12 }).map((_, i) => (
+                    <div key={i} className="shimmer flex h-[8.5rem] flex-col items-center rounded-lg border border-blackLight bg-blackLight"></div>
+                  ))}
+                </>
+              )}
             </div>
           </div>
         )}
