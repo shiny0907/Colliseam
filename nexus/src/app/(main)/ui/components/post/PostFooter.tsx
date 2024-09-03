@@ -2,9 +2,6 @@
 import type { footerData } from "./types";
 import { useState } from "react";
 
-import { FaRegCommentAlt } from "react-icons/fa";
-import { IoChatboxOutline } from "react-icons/io5";
-import { FaRegEye } from "react-icons/fa";
 import { createClient } from "@/utils/supabase/client";
 import { Upvote, Downvote, Comment, Stats, Bookmark } from "@/app/(main)/ui/components/postIcons";
 
@@ -89,20 +86,23 @@ export default function PostFooter({
   }
 
   return (
-    <div className="flex w-full items-center justify-between ">
+    <div className="flex w-full items-center justify-between">
       <div className="flex">
         {/* VOTING GROUP */}
         <div className="flex items-center">
           {/* UPVOTE */}
-          <button onClick={registerUpvote} className="group flex h-9 w-9 items-center justify-center rounded-full duration-100 hover:opacity-100 hover:bg-primary/10">
+          <button
+            onClick={registerUpvote}
+            className="group flex h-9 w-9 items-center justify-center rounded-full duration-100 hover:bg-primary/10 hover:opacity-100"
+          >
             <Upvote upvoteState={upvoteState} />
           </button>
           {/* STATS */}
-          <data className="mx-0.5 duration-100 hover:opacity-100 text-white/75 group-hover:text-primary">{voteCount}</data>
+          <data className="mx-0.5 text-white/75 duration-100 hover:opacity-100 group-hover:text-primary">{voteCount}</data>
           {/* DOWNVOTE */}
           <button
             onClick={registerDownvote}
-            className="group flex h-9 w-9 items-center justify-center rounded-full text-xl duration-100 hover:opacity-100 hover:bg-danger/10"
+            className="group flex h-9 w-9 items-center justify-center rounded-full text-xl duration-100 hover:bg-danger/10 hover:opacity-100"
           >
             <Downvote downvoteState={downvoteState} />
           </button>
@@ -117,7 +117,7 @@ export default function PostFooter({
         {/* VIEWS STATS */}
         <div className="group ml-3 flex items-center gap-[0.1rem] rounded-full px-3 duration-100 hover:bg-primary/10">
           <Stats />
-          <data className="ml-1 duration-100 text-white/75 group-hover:text-primary">{numberOfViews}</data>
+          <data className="ml-1 text-white/75 duration-100 group-hover:text-primary">{numberOfViews}</data>
         </div>
       </div>
 

@@ -10,6 +10,8 @@ import { motion } from "framer-motion";
 import { MdModeEdit } from "react-icons/md";
 import { FastAverageColor } from "fast-average-color";
 
+import DummyPost from "./DummyPost";
+
 // Profile example
 const Profile = {
   username: "",
@@ -37,12 +39,11 @@ export default function SetupProfile() {
   const router = useRouter();
   const supabase = createClient();
 
+  // Banner and Image background
   const avatarEntry = useRef(null);
   const [avatar, setAvatar] = useState(null);
   const [bannerBackground, setBannerBackground] = useState("#222");
-
   const fac = new FastAverageColor();
-
   const imgElementRef = useRef(null);
 
   useEffect(() => {
@@ -54,6 +55,31 @@ export default function SetupProfile() {
   }, [avatar]);
 
   const sideScreenRef = useRef(null);
+
+  const [questionNumber, setQuestionNumber] = useState(1);
+  const [error, setError] = useState(null);
+
+  const [cutOffMetrics, setCutOffMetrics] = useState({});
+
+  useEffect(() => {
+    const calculateAndLogMetrics = () => {
+      if (sideScreenRef.current) {
+        const rect = sideScreenRef.current.getBoundingClientRect();
+        const metrics = {
+          topCutOff: Math.max(0, -rect.top),
+          bottomCutOff: Math.max(0, rect.bottom - window.innerHeight),
+        };
+
+        setCutOffMetrics(metrics);
+      }
+    };
+
+    calculateAndLogMetrics();
+    window.addEventListener("resize", calculateAndLogMetrics);
+
+    // Clean up event listener on component unmount
+    return () => window.removeEventListener("resize", calculateAndLogMetrics);
+  }, []);
 
   const [user, setUser] = useState({
     id: "",
@@ -73,8 +99,6 @@ export default function SetupProfile() {
     availability: "",
     dateCreated: new Date(),
   });
-  const [questionNumber, setQuestionNumber] = useState(1);
-  const [error, setError] = useState(null);
 
   const validateQuestion = () => {
     setError(null);
@@ -192,6 +216,8 @@ export default function SetupProfile() {
   };
 
   const advanceQuestion = () => {
+    if (questionNumber === 5) return;
+
     // if (questionNumber === 1) {
     //   if (validateQuestion() === false) {
     //     console.log("Validation failed. Not advancing.");
@@ -212,6 +238,7 @@ export default function SetupProfile() {
   };
 
   const gobackQuestion = () => {
+    if (questionNumber === 1) return;
     setQuestionNumber((prev) => prev - 1);
   };
 
@@ -436,7 +463,11 @@ export default function SetupProfile() {
           <p className="absolute bottom-28 h-0 text-sm text-red-500">{error}</p>
 
           <div className="flex justify-between">
-            <button onClick={gobackQuestion} className="button bg-blackLight">
+            <button
+              disabled={questionNumber === 1 ? true : false}
+              onClick={gobackQuestion}
+              className="button bg-blackLight duration-200 disabled:opacity-40"
+            >
               Back
             </button>
             <button onClick={advanceQuestion} className="button bg-primary/70 hover:bg-primary">
@@ -467,7 +498,7 @@ export default function SetupProfile() {
           animate={questionNumber === 4 ? "bottom" : "top"}
           variants={{
             bottom: {
-              y: "-30%",
+              y: cutOffMetrics.bottomCutOff > 5 ? -cutOffMetrics.bottomCutOff - 40 : 0,
             },
             top: {
               y: 0,
@@ -508,8 +539,8 @@ export default function SetupProfile() {
             </div>
           </section>
 
-          <section className="flex gap-5 text-white">
-            {/* Bottom section -- Left Side */}
+          <section className="relative flex gap-5 text-white">
+            {/* Biocard Section -- Left Side */}
             <div className="flex h-min w-2/3 flex-col gap-5 rounded-2xl border border-blackLight bg-black py-5 pl-5 pr-3.5">
               <div className="flex flex-col">
                 <h1 className="text-2xl font-bold">
@@ -554,7 +585,6 @@ export default function SetupProfile() {
               <div>
                 <p className="mb-2 font-semibold">Skills</p>
                 <div className="flex flex-wrap gap-2">
-                  {/* No skills selected */}
                   {["20", "24", "20", "28", "40", "32"].map((size, index) => (
                     <span key={index} className={`w-${size} block h-7 animate-pulse rounded-full bg-blackLight`} />
                   ))}
@@ -575,6 +605,28 @@ export default function SetupProfile() {
                     day: "numeric",
                   })}
               </time>
+            </div>
+
+            {/* Profile Activity Section -- Right Side */}
+            <div className="absolute left-2/3 top-0 ml-5 flex w-full flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
+              <nav className="flex items-center justify-evenly border-b border-blackLight py-5">
+                <button className={`h-full w-1/2 text-2xl font-bold text-white`}>Feed</button>
+                <button className={`h-full w-1/2 text-2xl font-bold text-white/50`}>Projects</button>
+              </nav>
+
+              <nav className="flex items-center justify-around border-b border-blackLight">
+                {["Posted", "Upvoted", "Downvoted", "Saved"].map((type, i) => (
+                  <button key={type} className={`h-full items-center py-3 font-semibold ${i === 0 ? "border-b-[3px] text-white" : "text-white/50"}`}>
+                    {type}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex cursor-pointer flex-col gap-3 border-b border-blackLight py-3 text-white duration-200 hover:bg-[#222]/40">
+                <DummyPost imgElementRef={imgElementRef} avatar={avatar} user={user} />
+                <div className="my-2 w-full border-t border-blackLight" />
+                <DummyPost postTitle="I finally found a great Project to work on!!!" imgElementRef={imgElementRef} avatar={avatar} user={user} />
+              </div>
             </div>
           </section>
         </motion.main>
