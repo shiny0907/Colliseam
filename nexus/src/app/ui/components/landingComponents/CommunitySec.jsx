@@ -12,14 +12,14 @@ const CommunitySec = () => {
 
       <div className="flex items-center justify-between">
         <div className="ml-[5vw] w-2/5">
-          <h3 className="font-fira text-4xl font-semibold">Join the Conversation</h3>
-          <p className="my-8 text-xl text-white/75">
+          <h3 className="font-fira text-2xl font-semibold xl:text-3xl 2xl:text-4xl">Join the Conversation</h3>
+          <p className="my-8 text-base text-white/75 xl:text-lg 2xl:text-xl">
             Navigate our feed with ease using a robust tag system. Tags ensure your question and contributions reach the right audience. Whether
             you're seeking advice or sharing knowledge, Nexus makes it easy.
           </p>
           <SpecialButton>Start Posting</SpecialButton>
         </div>
-        <div className="w-2/4 translate-y-8 self-end overflow-hidden">
+        <div className="w-2/4 self-end overflow-hidden 2xl:translate-y-8">
           <Image src={CommunitySectionPic} alt="3dlaptop" className="w-full" />
         </div>
       </div>

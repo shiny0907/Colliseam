@@ -11,7 +11,14 @@ const config: Config = {
   theme: {
     extend: {
       screens: {
+        xs: "480px",
+        "2xl": "1400px",
         "3xl": "1800px",
+
+        // sm: "640px",
+        // md: "768px",
+        // lg: "1024px",
+        // xl: "1280px",
       },
 
       colors: {

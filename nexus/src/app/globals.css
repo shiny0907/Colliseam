@@ -390,14 +390,7 @@ input:-internal-autofill-selected {
 }
 
 .button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-weight: 600;
-
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
+  @apply flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold xl:px-5 xl:py-3 xl:text-base;
 }
 
 .embla__container {

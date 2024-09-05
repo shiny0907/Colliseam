@@ -25,7 +25,7 @@ import Chat from "../../public/icons/landing-chat.svg";
 import Workflow from "../../public/icons/landing-workflow.svg";
 import Sync from "../../public/icons/landing-sync.svg";
 
-import CollaboratePic from "../../public/images/collaborate.png";
+import CollaboratePic from "../../public/images/community.jpg";
 import UserDefaultPic from "../../public/images/default-jobs.jpg";
 import AboutUsPic from "../../public/images/AboutUsPic.png";
 
@@ -86,13 +86,13 @@ export default function Home() {
         <section className="flex h-screen flex-col justify-between pt-[8vh]">
           <SectionTitle sectionName={"Collaborate"} heading={"Collaborate with Ease"} subHeading={"Work Together, Smarter"} />
 
-          <div className="mx-auto flex w-[90vw] items-center justify-between">
+          <div className="flex w-[95vw] items-center justify-between">
             <div className="flex w-1/2 flex-col justify-center self-end overflow-hidden">
-              <Image src={CollaboratePic} className="w-[90%]" alt="Collaborate Section Image" />
+              <Image src={CollaboratePic} alt="collabSectionPic" className="w-full" />
             </div>
 
             <div className="w-[45%]">
-              <h1 className="font-futura mb-10 text-2xl text-white/90">
+              <h1 className="font-futura mb-10 text-lg text-white/90 xl:text-xl 2xl:text-2xl">
                 Once you find the perfect project, it's time to get to work-and Nexus makes collaboration effortless
               </h1>
 
@@ -118,13 +118,14 @@ export default function Home() {
                     key={title}
                     aria-label={title}
                     title={title}
-                    indicator={<BiPlus className="size-6 rotate-180" />}
-                    startContent={<Image src={image} className="size-8" alt={`${title}'s icon`} />}
+                    indicator={<BiPlus className="size-5 rotate-180 xl:size-6" />}
+                    startContent={<Image src={image} className="size-6 xl:size-7 2xl:size-8" alt={`${title}'s icon`} />}
                     className="my-2 rounded-xl border border-white/10 bg-[#151515] py-3"
                     classNames={{
-                      content: "p-0 pt-3",
+                      content: "p-0 pt-3 text-xs",
                       trigger: "p-0",
-                      indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                      heading: "xl:text-base text-sm 2xl:text-lg",
+                      indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
                     {content}
@@ -136,12 +137,12 @@ export default function Home() {
         </section>
 
         {/* Testimonial Section */}
-        <section id="testimonial" className="flex h-screen flex-col items-center justify-center bg-[#151515] pt-[8vh]">
+        <section id="testimonial" className="flex h-screen flex-col items-center justify-center bg-[#151515]">
           <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Nexus"} />
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
             <button className="embla__prev rounded-full bg-blackLight p-4" onClick={scrollPrev}>
-              <BiArrowBack className="size-6" />
+              <BiArrowBack className="size-4 xl:size-5 2xl:size-6" />
             </button>
 
             <main className="flex w-full flex-col items-center gap-8">
@@ -179,17 +180,21 @@ export default function Home() {
                     },
                   ].map(({ message, image, name, job }, i) => (
                     <div key={i} className="embla__slide flex select-none flex-col items-center gap-8">
-                      <p className="relative w-[60vw] text-center text-2xl font-semibold leading-relaxed">
+                      <p className="relative w-[60vw] text-center text-lg font-semibold leading-relaxed xl:text-xl 2xl:text-2xl">
                         {message}
-                        <span className="absolute -left-16 -top-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
-                        <span className="absolute -bottom-16 -right-16 block h-full rotate-[16deg] text-[100px] font-extrabold text-primary">"</span>
+                        <span className="absolute -left-12 -top-10 block h-full rotate-[16deg] text-7xl font-extrabold text-primary 2xl:-left-16 2xl:-top-16 2xl:text-[100px]">
+                          "
+                        </span>
+                        <span className="absolute -bottom-10 -right-12 block h-full rotate-[16deg] text-7xl font-extrabold text-primary 2xl:-bottom-16 2xl:-right-16 2xl:text-[100px]">
+                          "
+                        </span>
                       </p>
 
                       <div className="flex items-center gap-3">
                         <Image src={image} className="size-12 rounded-full" alt={`${name}'s avatar`} />
                         <div className="flex flex-col gap-0">
-                          <h2 className="text-lg font-medium leading-snug">{name}</h2>
-                          <p className="text-md font-semibold text-white/70">{job}</p>
+                          <h2 className="text-base font-medium leading-snug 2xl:text-lg">{name}</h2>
+                          <p className="text-sm font-semibold text-white/70 2xl:text-base">{job}</p>
                         </div>
                       </div>
                     </div>
@@ -201,14 +206,14 @@ export default function Home() {
                   <DotButton
                     key={index}
                     onClick={() => onDotButtonClick(index)}
-                    className={`size-[10px] rounded-full bg-white duration-300 ${selectedIndex === index ? "w-6 !bg-primary" : ""}`}
+                    className={`size-2 rounded-full bg-white duration-300 xl:size-[10px] ${selectedIndex === index ? "w-6 !bg-primary" : ""}`}
                   />
                 ))}
               </div>
             </main>
 
             <button className="embla__next rounded-full bg-blackLight p-4" onClick={scrollNext}>
-              <BiArrowBack className="size-6 rotate-180" />
+              <BiArrowBack className="size-4 rotate-180 xl:size-5 2xl:size-6" />
             </button>
           </div>
         </section>
@@ -237,12 +242,13 @@ export default function Home() {
                   <AccordionItem
                     key={title}
                     aria-label={`Accordion ${i}`}
-                    indicator={<BiPlus className="size-6" />}
+                    indicator={<BiPlus className="size-5 xl:size-6" />}
                     title={title}
                     className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] py-3 text-white duration-300`}
                     classNames={{
-                      content: "p-0 pt-3",
+                      content: "p-0 pt-3 text-xs",
                       trigger: "p-0",
+                      heading: "xl:text-base text-sm 2xl:text-lg",
                       indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
@@ -282,12 +288,13 @@ export default function Home() {
                   <AccordionItem
                     key={title}
                     aria-label={`Accordion ${i}`}
-                    indicator={<BiPlus className="size-6" />}
+                    indicator={<BiPlus className="size-5 2xl:size-6" />}
                     title={title}
                     className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] py-3 text-white duration-300`}
                     classNames={{
-                      content: "p-0 pt-3",
+                      content: "p-0 pt-3 text-xs",
                       trigger: "p-0",
+                      heading: "xl:text-base text-sm 2xl:text-lg",
                       indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >

@@ -12,7 +12,7 @@ const FeatureSec = () => {
       <SectionTitle sectionName={"Projects"} heading={"Seamless Project Discovery"} subHeading={"Find Your Next Big Project"} />
 
       <div className="flex flex-grow items-center justify-center">
-        <div className="mx-auto grid w-[90vw] grid-cols-3 gap-20 2xl:gap-24">
+        <div className="mx-auto grid w-[90vw] grid-cols-3 gap-16 xl:gap-20 2xl:gap-24">
           {[
             {
               title: "Tailored to Your Interests",
@@ -31,11 +31,13 @@ const FeatureSec = () => {
             },
           ].map(({ title, content, image }) => (
             <div key={title} className="text-center">
-              <div className="mx-auto mb-2 flex size-20 items-center justify-center rounded-full bg-[#cedeff]">
+              <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-[#cedeff] xl:size-16 2xl:size-20">
                 <Image src={image} className="w-3/5" alt={title + " Icon"} />
               </div>
-              <h1 className="font-fira my-8 whitespace-nowrap font-bold text-primary lg:text-xl 2xl:text-3xl">{title}</h1>
-              <p className="text-md text-pretty font-semibold leading-normal text-white/75 lg:text-xl">{content}</p>
+              <h1 className="font-fira my-4 whitespace-nowrap font-bold text-primary lg:text-xl xl:my-6 xl:text-2xl 2xl:my-8 2xl:text-3xl">
+                {title}
+              </h1>
+              <p className="text-pretty text-base font-semibold leading-normal text-white/75 xl:text-lg 2xl:text-xl">{content}</p>
             </div>
           ))}
         </div>

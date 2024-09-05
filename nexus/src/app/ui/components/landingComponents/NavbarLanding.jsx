@@ -31,9 +31,9 @@ const NavbarLanding = () => {
       transition={{ duration: 0.3, ease: "linear" }}
       className={`fixed left-1/2 top-3 z-[200] -translate-x-1/2 duration-300`}
     >
-      <nav className="flex w-[58vw] items-center justify-between rounded-full bg-[#222]/50 p-3 pl-5 shadow-2xl backdrop-blur-lg duration-300">
-        <Image className="h-[35px] w-auto" src={Logo} alt="logo" />
-        <ul className="flex gap-8 text-lg">
+      <nav className="flex w-[62vw] items-center justify-between rounded-full bg-[#222]/50 p-2 pl-3 shadow-2xl backdrop-blur-lg duration-300 xl:w-[58vw] xl:p-3 xl:pl-5">
+        <Image className="h-[30px] w-auto 2xl:h-[35px]" src={Logo} alt="logo" />
+        <ul className="flex gap-8 text-xs xl:text-base 2xl:text-lg">
           {["Home", "Features", "Testimonial", "About Us", "Contact"].map((link) => (
             <li
               key={link}

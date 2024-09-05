@@ -89,7 +89,7 @@ const SlideshowSec = () => {
         className="relative mx-auto h-[85vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight ease-out"
       >
         {/* Timer Slider */}
-        <div className="absolute bottom-4 left-1/2 z-20 h-2 w-40 -translate-x-1/2 rounded-xl bg-blackLight">
+        <div className="absolute bottom-4 left-1/2 z-20 h-1 w-28 -translate-x-1/2 rounded-xl bg-blackLight xl:h-2 xl:w-36 2xl:w-40">
           <motion.span style={{ width: timerWidth }} className="block h-full rounded-xl bg-primary duration-[100ms]" />
         </div>
 
@@ -122,8 +122,8 @@ const SlideshowSec = () => {
             className={`button slideBtn flex items-center gap-2 bg-blackLight ${index === currentSlideIndex ? "active" : ""}`}
             disabled={isTransitioning || index === currentSlideIndex}
           >
-            <Image src={index === currentSlideIndex ? iconFilled : iconDefault} alt={`${key} Icon`} className="h-6 w-6" />
-            <h2 className="text-sm">{text}</h2>
+            <Image src={index === currentSlideIndex ? iconFilled : iconDefault} alt={`${key} Icon`} className="size-5 xl:size-6" />
+            <h2 className="text-xs xl:text-sm">{text}</h2>
           </button>
         ))}
       </div>

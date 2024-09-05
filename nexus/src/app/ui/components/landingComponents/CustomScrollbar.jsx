@@ -38,12 +38,15 @@ const CustomScrollbar = () => {
 
   return (
     <motion.div
-      className="fixed right-3 top-1/2 z-[9999999] h-[30vh] w-2 -translate-y-1/2 rounded-lg bg-blackLight"
+      className="fixed right-3 top-1/2 z-[9999999] h-[30vh] w-1 -translate-y-1/2 rounded-lg bg-blackLight xl:w-2"
       initial={{ opacity: 0 }}
       animate={{ opacity: hideScrollbar ? 0 : 1 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
     >
-      <motion.div className="absolute left-0 h-12 w-full rounded-lg bg-primary ease-out" style={{ top: thumbTop, translateY: thumbTranslate }} />
+      <motion.div
+        className="absolute left-0 h-8 w-full rounded-lg bg-primary ease-out xl:h-12"
+        style={{ top: thumbTop, translateY: thumbTranslate }}
+      />
     </motion.div>
   );
 };
