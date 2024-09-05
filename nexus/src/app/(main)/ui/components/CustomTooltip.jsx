@@ -34,6 +34,7 @@ export function ProfileTooltip({
   const supabase = createClient();
 
   async function checkFollowing() {
+    setLoading(true);
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -87,7 +88,7 @@ export function ProfileTooltip({
   }
 
   const handleOpenChange = (isOpen) => {
-    if (isOpen && loading) {
+    if (isOpen) {
       checkFollowing();
     }
   };
