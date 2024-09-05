@@ -1,11 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
+import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
 import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
   searchQuery = "",
   sortBy = "created_at",
+  sortDirection = "next",
   includesAllTags = [],
   includesAnyTags = [],
   project = null,
@@ -14,61 +16,92 @@ export default function PersonalizedFeed({
   styleOverrides = "",
 }) {
   const [feed, setFeed] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [limit, setLimit] = useState(initialLimit);
+  const [loading, setLoading] = useState(false);
+  const [cursor, setCursor] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
+
+  const observerRef = useRef();
+  const sentinelRef = useRef(null);
 
   const supabase = createClient();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      console.log("fetching data");
-      setLoading(true);
-      const uid = (await supabase.auth.getUser()).data.user.id;
+  const fetchData = useCallback(async () => {
+    console.log("fetching data");
+    setLoading(true);
 
-      let { data: includeAllTagsData, error: includeAllTagsError } = await supabase.from("tags").select("name").in("slug", includesAllTags);
-      if (includeAllTagsError) {
-        console.error(includeAllTagsError);
-        setLoading(false);
-        return;
-      }
+    const uid = (await supabase.auth.getUser()).data.user.id;
 
-      if (!includeAllTagsData) includeAllTagsData = [];
-
-      const {
-        data: [userData],
-        error: userDataError,
-      } = await supabase.rpc("get_personal_post_ids", {
-        target_user: uid,
-        result_limit: 1000,
-      });
-
-      const { data, error } = await supabase.rpc("get_posts", {
-        search_query: searchQuery,
-        sort_by: sortBy,
-        includes_all_tags: includeAllTagsData.map((tag) => tag.name),
-        project_id: project,
-        result_limit: limit,
-      });
-      if (error) {
-        console.error(error);
-        setLoading(false);
-        return;
-      }
-      console.log(data);
-      setFeed(translateData(data, userData));
+    // Fetch tags data
+    let { data: includeAllTagsData, error: includeAllTagsError } = await supabase.from("tags").select("name").in("slug", includesAllTags);
+    if (includeAllTagsError) {
+      console.error(includeAllTagsError);
       setLoading(false);
+      return;
+    }
+
+    if (!includeAllTagsData) includeAllTagsData = [];
+
+    // Fetch posts data using cursor
+    const { data, error } = await supabase.rpc("get_posts", {
+      search_query: searchQuery,
+      includes_all_tags: includeAllTagsData.map((tag) => tag.name),
+      sort_by: sortBy,
+      cursor: cursor,
+      direction: sortDirection,
+      result_limit: initialLimit,
+    });
+
+    console.log(data);
+
+    if (error) {
+      console.error(error);
+      setLoading(false);
+      return;
+    }
+
+    // Fetch user data for upvotes, downvotes, saved posts
+    const {
+      data: [userData],
+      error: userDataError,
+    } = await supabase.rpc("get_personal_post_ids", {
+      target_user: uid,
+      result_limit: 1000,
+    });
+
+    if (data.length === 0) {
+      setHasMore(false);
+    } else {
+      setCursor(data[data.length - 1].date_created);
+      setFeed((prevFeed) => [...prevFeed, ...translateData(data, userData)]);
+    }
+
+    setLoading(false);
+  }, [supabase, searchQuery, sortBy, cursor, includesAllTags]);
+
+  useEffect(() => {
+    if (loading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          fetchData();
+        }
+      },
+      { threshold: 1.0 },
+    );
+
+    observerRef.current = observer;
+
+    if (sentinelRef.current) {
+      observer.observe(sentinelRef.current);
+    }
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
     };
-
-    fetchData();
-
-    const handleScroll = () => {
-      if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight || loading) return;
-      setLimit((prev) => prev + 10);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [searchQuery, sortBy, JSON.stringify(includesAllTags), limit]);
+  }, [fetchData, hasMore, loading]);
 
   const translateData = (data, userData) => {
     return data.map((item) => {
@@ -114,7 +147,7 @@ export default function PersonalizedFeed({
   };
 
   return (
-    <div className={`flex w-full flex-col ${loading && "opacity-40"}`}>
+    <div className={`flex w-full flex-col`}>
       {feed.map((post) => (
         <Post
           key={post.bodyData.postID}
@@ -124,7 +157,14 @@ export default function PersonalizedFeed({
           styleOverrides={styleOverrides}
         />
       ))}
-      {feed.length === 0 && <p className="text-center text-2xl font-normal">No posts found</p>}
+      <div ref={sentinelRef} className="w-full">
+        {hasMore ? (
+          <DotPulseSpinner className="flex h-12 w-full items-center justify-center" />
+        ) : (
+          <h1 className="w-full py-5 text-center text-2xl font-semibold text-white">No more posts to load</h1>
+        )}
+      </div>
+      {/* {feed.length === 0 && <p className="text-center text-2xl font-normal">No posts found</p>} */}
     </div>
   );
 }
