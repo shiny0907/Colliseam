@@ -6,6 +6,9 @@ import TimeAgo from "react-timeago";
 import Image from "next/image";
 
 import styles from "@/app/ui/styles.module.css";
+import { CallIcon, EmojiIcon, UserIcon } from "../../components/MessagesIcons";
+import { BiPlus } from "react-icons/bi";
+import { IoMdArrowRoundForward } from "react-icons/io";
 
 export default function Messages({ params }) {
   const supabase = createClient();
@@ -151,8 +154,22 @@ export default function Messages({ params }) {
     }
   };
 
+  const inputRef = useRef(null);
+
   useEffect(() => {
     getUsersInfo();
+
+    const handleKeyDown = (e) => {
+      if (document.activeElement !== inputRef.current) {
+        inputRef.current.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -171,9 +188,20 @@ export default function Messages({ params }) {
   return (
     <div className="sticky top-0 h-screen">
       <div className="grid h-full grid-rows-[auto_1fr_auto]">
-        <div className="row-start-1 border-b border-white/10 px-5 py-[1.13rem] text-white">
-          <h1 className="text-base font-bold">{params.username}</h1>
-          <p className="text-sm font-semibold opacity-75">{recipientInfo?.aboutme?.title || "..."}</p>
+        <div className="row-start-1 flex justify-between border-b border-white/10 px-5 py-[1.13rem] text-white">
+          <div>
+            <h1 className="text-base font-bold">{params.username}</h1>
+            <p className="text-sm font-semibold opacity-75">{recipientInfo?.aboutme?.title || "..."}</p>
+          </div>
+          <div className="flex items-center gap-4">
+            <button>
+              <CallIcon />
+            </button>
+
+            <button>
+              <UserIcon />
+            </button>
+          </div>
         </div>
         <div className={`row-start-2 overflow-y-auto px-5 pb-5 pr-2 ${styles.scroll}`}>
           <div className="flex h-full flex-col space-y-1">
@@ -229,20 +257,52 @@ export default function Messages({ params }) {
             <div ref={chatEndRef}></div>
           </div>
         </div>
-        <div className="row-start-3 flex items-center p-5">
-          <input
-            type="text"
-            value={newMessage.message}
-            onChange={(e) =>
-              setNewMessage((prevMessages) => ({
-                ...prevMessages,
-                message: e.target.value,
-              }))
-            }
-            onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-            className="w-full rounded-full border border-transparent bg-blackLight px-3 py-2 text-white focus:border focus:border-white/50 focus:outline-none"
-            placeholder="Type a message..."
-          />
+        <div className="row-start-3 p-3 px-5">
+          <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-1 focus-within:border-white/20">
+            <div className="flex gap-2">
+              <button>
+                <BiPlus className="h-[24px] w-[24px] text-white opacity-50" />
+              </button>
+              <button>
+                <EmojiIcon />
+              </button>
+
+              <div className="mx-1 w-[1px] rounded-lg bg-white/10"></div>
+            </div>
+
+            <input
+              type="text"
+              value={newMessage.message}
+              onChange={(e) =>
+                setNewMessage((prevMessages) => ({
+                  ...prevMessages,
+                  message: e.target.value,
+                }))
+              }
+              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+              className="w-full rounded-r-full bg-blackLight px-3 py-2 text-white placeholder:text-white/50 focus:outline-none"
+              placeholder="Message..."
+              ref={inputRef}
+            />
+
+            <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151580]"}`}>
+              <svg
+                className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
+                width="37"
+                height="37"
+                viewBox="0 0 35 35"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M13.8855 12.0006L23.5493 12.2363M23.5493 12.2363L23.785 21.9001M23.5493 12.2363L12.2356 23.5501"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
