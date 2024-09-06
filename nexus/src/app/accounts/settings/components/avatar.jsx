@@ -59,7 +59,7 @@ export default function Avatar({ uid, url, size, onUpload }) {
   };
 
   return (
-    <div className="flex flex-col space-y-4 items-center w-full">
+    <div className="flex flex-col items-center space-y-4">
       {avatarUrl ? (
         <Image
           loader={supabaseLoader !== null ? supabaseLoader : ""}
@@ -67,21 +67,17 @@ export default function Avatar({ uid, url, size, onUpload }) {
           height={size}
           src={avatarUrl}
           alt="Avatar"
-          className="avatar image rounded-full
-          
-          "
+          className="avatar image rounded-full"
           style={{ height: size, width: size }}
         />
       ) : (
-        <div className="avatar no-image bg-blue-400 rounded-full" style={{ height: size, width: size }} />
+        <div className="avatar no-image rounded-full bg-blue-400" style={{ height: size, width: size }} />
       )}
-      <div style={{ width: size }} className="flex items-center justify-center">
-        <label
-          className="ml-8 bg-gray-200 py-2 px-4 cursor-pointer transition-all ease-in-out duration-100 hover:scale-105 rounded-lg"
-          htmlFor="single"
-        >
+
+      <div className="flex items-center justify-center text-center">
+        <span className="bg-gray-200 cursor-pointer rounded-lg transition-all duration-100 ease-in-out" htmlFor="single">
           {uploading ? "Uploading ..." : "Upload"}
-        </label>
+        </span>
         <input
           style={{
             visibility: "hidden",

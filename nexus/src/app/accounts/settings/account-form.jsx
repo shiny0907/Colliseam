@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import Avatar from "./components/avatar";
+import Avatar from "./components/Avatar";
 
 export default function AccountForm({ user }) {
   const supabase = createClient();
@@ -65,13 +65,9 @@ export default function AccountForm({ user }) {
   }
 
   return (
-    <div className="flex flex-col justify-center ">
-      <div className="mb-4">
-        <h1 className="font-bold text-4xl">Settings</h1>
-        <h1 className="font-semibold text-2xl">Welcome back!</h1>
-      </div>
-      <div className="flex flex-row space-x-12">
-        <div className="w-max ">
+    <div className="flex grow flex-col border border-red-500 p-5">
+      <div className="flex gap-12">
+        <div className="w-max">
           <Avatar
             uid={user?.id ?? null}
             url={avatar_url}
@@ -83,16 +79,10 @@ export default function AccountForm({ user }) {
           />
         </div>
 
-        <div className="flex flex-col items-center space-y-4 border-2 p-2 rounded-xl">
+        <div className="flex flex-col items-center space-y-4 rounded-xl border-2 p-2">
           <div>
             <label htmlFor="email">Email: </label>
-            <input
-              id="email"
-              type="text"
-              value={user?.email}
-              disabled
-              className=" outline-none bg-none border border-blue-300 rounded-md p-1 w-max"
-            />
+            <input id="email" type="text" value={user?.email} disabled className="w-max rounded-md border border-blue-300 bg-none p-1 outline-none" />
           </div>
           <div>
             <label htmlFor="fullName">Full Name: </label>
@@ -101,7 +91,7 @@ export default function AccountForm({ user }) {
               type="text"
               value={fullname || ""}
               onChange={(e) => setFullname(e.target.value)}
-              className=" outline-none border border-gray-200 rounded-md p-1 w-40"
+              className="border-gray-200 w-40 rounded-md border p-1 outline-none"
             />
           </div>
           <div>
@@ -111,7 +101,7 @@ export default function AccountForm({ user }) {
               type="text"
               value={username || ""}
               onChange={(e) => setUsername(e.target.value)}
-              className=" outline-none border border-gray-200 rounded-md p-1 w-40"
+              className="border-gray-200 w-40 rounded-md border p-1 outline-none"
             />
           </div>
           <div>
@@ -121,12 +111,12 @@ export default function AccountForm({ user }) {
               type="url"
               value={website || ""}
               onChange={(e) => setWebsite(e.target.value)}
-              className=" outline-none border border-gray-200 rounded-md p-1 w-40"
+              className="border-gray-200 w-40 rounded-md border p-1 outline-none"
             />
           </div>
           <div>
             <button
-              className="button primary block bg-gray-200 rounded-lg py-2 px-4 text-sm mb-4"
+              className="button primary bg-gray-200 mb-4 block rounded-lg px-4 py-2 text-sm"
               onClick={() => updateProfile({ fullname, username, website, avatar_url })}
               disabled={loading}
             >
@@ -135,9 +125,6 @@ export default function AccountForm({ user }) {
           </div>
         </div>
       </div>
-      {/* <div>
-        {errorr && <p className="text-red-500">{errorr}</p>}
-      </div> */}
     </div>
   );
 }

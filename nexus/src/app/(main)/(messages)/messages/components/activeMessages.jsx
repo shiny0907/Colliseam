@@ -120,7 +120,7 @@ export default function ActiveMessages() {
             <div className="flex w-full px-3 pb-5">
               <h1 className="text-xl font-bold">Messages</h1>
               <button className="ml-auto" onClick={onOpen}>
-                <Image src={MessagePlus} width={20} height={20} className="ml-auto" />
+                <Image src={MessagePlus} width={23} height={23} className="ml-auto" />
               </button>
             </div>
             <div className="mt-2 flex flex-col space-y-2">

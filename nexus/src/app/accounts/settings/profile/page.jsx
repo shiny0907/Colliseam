@@ -1,10 +1,5 @@
-"use client";
-import { useState, useEffect } from "react";
-// import {setProfileData} from '@/global/functionality/storing';
+const page = () => {
+  return <h1 className="text-5xl underline">PROFILE</h1>;
+};
 
-export default function ProfileSettings() {
-  return (
-    // <ImageForm />
-    <div>xyz</div>
-  );
-}
+export default page;

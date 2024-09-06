@@ -195,11 +195,11 @@ export default function Messages({ params }) {
           </div>
           <div className="flex items-center gap-4">
             <button>
-              <CallIcon />
+              <CallIcon size={25} />
             </button>
 
             <button>
-              <UserIcon />
+              <UserIcon size={25} />
             </button>
           </div>
         </div>
@@ -258,7 +258,7 @@ export default function Messages({ params }) {
           </div>
         </div>
         <div className="row-start-3 p-3 px-5">
-          <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-1 focus-within:border-white/20">
+          <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-2 focus-within:border-white/20">
             <div className="flex gap-2">
               <button>
                 <BiPlus className="h-[24px] w-[24px] text-white opacity-50" />
@@ -288,8 +288,8 @@ export default function Messages({ params }) {
             <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151580]"}`}>
               <svg
                 className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
-                width="37"
-                height="37"
+                width="35"
+                height="35"
                 viewBox="0 0 35 35"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
