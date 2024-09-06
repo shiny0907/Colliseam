@@ -49,16 +49,13 @@ export default async function ProfileDetails({ params }) {
       .eq("username", params.userprofile)
       .single();
 
-    const { data: userFollowData, error: userFollowError } = await supabase.from("user_follows").select("followed_id").eq("follower_id", data.id);
+    const { data: followedUsers, error: userFollowError } = await supabase.from("user_follows").select("followed_id").eq("follower_id", data.id);
 
     if (userFollowError) {
       console.log("Error fetching follow data: ", userFollowError.message);
     }
 
-    const { data: userFollowedByData, error: userFollowedByError } = await supabase
-      .from("user_follows")
-      .select("follower_id")
-      .eq("followed_id", data.id);
+    const { data: followerUsers, error: userFollowedByError } = await supabase.from("user_follows").select("follower_id").eq("followed_id", data.id);
 
     if (userFollowedByError) {
       console.log("Error fetching followed by data: ", userFollowedByError.message);
@@ -89,8 +86,8 @@ export default async function ProfileDetails({ params }) {
       userInfo.connections = data.connections;
       userInfo.postIDs = data.list_posts;
       userInfo.skills = data.skills;
-      userInfo.usersFollowing = userFollowData;
-      userInfo.followedBy = userFollowedByData;
+      userInfo.usersFollowing = followedUsers;
+      userInfo.followedBy = followerUsers;
       userInfo.points = data.points;
       userInfo.postsUpvoted = personalPostData.posts_upvoted;
       userInfo.postsDownvoted = personalPostData.posts_downvoted;
@@ -140,8 +137,8 @@ export default async function ProfileDetails({ params }) {
             username={userInfo.username}
             fullname={userInfo.fullname}
             avatarUrl={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${userInfo.avatarUrl}`}
-            initialFollowing={userInfo.followedBy.includes(user.id)}
-            isFollowedBy={userInfo.usersFollowing.includes(user.id)}
+            initialFollowing={userInfo.followedBy.some((follower) => follower.follower_id === user.id)}
+            isFollowedBy={userInfo.usersFollowing.some((followed) => followed.followed_id === user.id)}
             isSelf={userInfo.id === user.id}
           />
           <section className="flex gap-5">
