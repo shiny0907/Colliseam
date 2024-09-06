@@ -91,7 +91,7 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
         </div>
         <div className='flex flex-col text-sm flex-grow'>
           <p className='text-white opacity-75 pt-3'>{description}</p>
-          <div className='flex flex-wrap pt-3 gap-2'>
+          <div className='flex flex-wrap pt-3 gap-1'>
               {tags?.map((tag, index) => (
               <Tag key={index} backgroundColor='blackLight' textColor='white' name={tag} link={'/'} className={''} />
               ))}
