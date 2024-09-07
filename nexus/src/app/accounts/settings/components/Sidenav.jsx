@@ -10,7 +10,7 @@ export default function Sidenav() {
     "User Settings": [
       {
         name: "My Account",
-        href: "/accounts/settings",
+        href: "/accounts/settings/myaccount",
         disabled: false,
       },
       {

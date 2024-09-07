@@ -75,7 +75,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           </svg>
           My Profile
         </a>
-        <a href="/settings" className="flex rounded-xl px-4 py-2 text-left text-sm duration-300 hover:bg-blackLight">
+        <a href="/accounts/settings" className="flex rounded-xl px-4 py-2 text-left text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               fillRule="evenodd"
