@@ -14,6 +14,7 @@ export interface Area {
   //fix this any
   content: any;
   text: JSON | null;
+  rawtext: string;
   files: File[];
 }
 
@@ -22,7 +23,8 @@ export interface PostEntries {
   type: string;
   tags: string[];
   files: File[];
-  content: Object[];
+  richContent: Object[];
+  rawContent: string
 }
 export interface AreaContextValue {
   areaDispatch: Function;

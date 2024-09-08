@@ -42,7 +42,7 @@ export default function WritingArea({ id }: { id: string }) {
       },
     },
     onUpdate({ editor }) {
-      areaDispatch({ type: "UPDATE_TEXT", id: id, text: editor.getJSON() });
+      areaDispatch({ type: "UPDATE_TEXT", id: id, text: editor.getJSON(), rawtext: editor.getText()});
     },
   });
 
