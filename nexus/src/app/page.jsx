@@ -17,7 +17,7 @@ import Footer from "./ui/components/landingComponents/Footer";
 import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
 import SectionTitle from "./ui/components/landingComponents/SectionTitle";
 import { Accordion, AccordionItem } from "@nextui-org/accordion";
-
+ 
 // Images/Icons
 import { BiPlus, BiArrowBack } from "react-icons/bi";
 
