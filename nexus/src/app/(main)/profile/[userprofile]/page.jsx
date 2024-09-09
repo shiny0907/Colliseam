@@ -131,7 +131,7 @@ export default async function ProfileDetails({ params }) {
   return (
     <>
       {profileExists ? (
-        <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-5 px-5 py-5 md:px-8">
+        <div className="mx-auto flex flex-col gap-5 px-5 py-5 md:px-8">
           <BannerCard
             bannerUrl={userInfo.bannerUrl}
             username={userInfo.username}
