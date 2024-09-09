@@ -403,7 +403,7 @@ input[type="number"] {
 }
 
 .button {
-  @apply flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold xl:px-5 xl:py-3 xl:text-base;
+  @apply flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold xl:px-5 xl:py-3 xl:text-base 2xl:text-lg 3xl:text-2xl 4xl:text-4xl;
 }
 
 .embla__container {

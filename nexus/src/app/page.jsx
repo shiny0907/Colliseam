@@ -17,7 +17,7 @@ import Footer from "./ui/components/landingComponents/Footer";
 import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
 import SectionTitle from "./ui/components/landingComponents/SectionTitle";
 import { Accordion, AccordionItem } from "@nextui-org/accordion";
- 
+
 // Images/Icons
 import { BiPlus, BiArrowBack } from "react-icons/bi";
 
@@ -57,7 +57,7 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <Leva collapsed={true} flat={true} />
+      <Leva hidden collapsed={true} flat={true} />
       <CustomScrollbar />
       <main className="font-futura relative bg-black text-white">
         <div id="home" className="absolute left-0 top-0 h-screen w-full">
@@ -92,7 +92,7 @@ export default function Home() {
             </div>
 
             <div className="w-[45%]">
-              <h1 className="font-futura mb-10 text-lg text-white/90 xl:text-xl 2xl:text-2xl">
+              <h1 className="font-futura mb-10 text-lg text-white/90 xl:text-xl 2xl:mb-12 2xl:text-2xl 3xl:mb-16 3xl:text-3xl 4xl:mb-24 4xl:text-4xl">
                 Once you find the perfect project, it's time to get to work-and Nexus makes collaboration effortless
               </h1>
 
@@ -118,13 +118,13 @@ export default function Home() {
                     key={title}
                     aria-label={title}
                     title={title}
-                    indicator={<BiPlus className="size-5 rotate-180 xl:size-6" />}
-                    startContent={<Image src={image} className="size-6 xl:size-7 2xl:size-8" alt={`${title}'s icon`} />}
-                    className="my-2 rounded-xl border border-white/10 bg-[#151515] py-3"
+                    indicator={<BiPlus className="size-5 rotate-180 xl:size-6 2xl:size-7 3xl:size-8 4xl:size-9" />}
+                    startContent={<Image src={image} className="size-6 xl:size-7 2xl:size-8 3xl:size-9 4xl:size-10" alt={`${title}'s icon`} />}
+                    className="my-2 rounded-xl border border-white/10 bg-[#151515] py-3 text-xs xl:text-sm 2xl:text-lg 3xl:text-xl 4xl:text-4xl"
                     classNames={{
-                      content: "p-0 pt-3 text-xs",
+                      content: "p-0 pt-3 opacity-80",
                       trigger: "p-0",
-                      heading: "xl:text-base text-sm 2xl:text-lg",
+                      heading: "xl:text-base text-sm 2xl:text-lg 3xl:text-2xl 4xl:text-3xl",
                       indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
@@ -142,7 +142,7 @@ export default function Home() {
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
             <button className="embla__prev rounded-full bg-blackLight p-4" onClick={scrollPrev}>
-              <BiArrowBack className="size-4 xl:size-5 2xl:size-6" />
+              <BiArrowBack className="size-4 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />
             </button>
 
             <main className="flex w-full flex-col items-center gap-8">
@@ -180,7 +180,7 @@ export default function Home() {
                     },
                   ].map(({ message, image, name, job }, i) => (
                     <div key={i} className="embla__slide flex select-none flex-col items-center gap-8">
-                      <p className="relative w-[60vw] text-center text-lg font-semibold leading-relaxed xl:text-xl 2xl:text-2xl">
+                      <p className="relative w-[60vw] text-center text-lg font-semibold leading-relaxed xl:text-xl 2xl:text-2xl 3xl:text-3xl">
                         {message}
                         <span className="absolute -left-12 -top-10 block h-full rotate-[16deg] text-7xl font-extrabold text-primary 2xl:-left-16 2xl:-top-16 2xl:text-[100px]">
                           "
@@ -191,29 +191,29 @@ export default function Home() {
                       </p>
 
                       <div className="flex items-center gap-3">
-                        <Image src={image} className="size-12 rounded-full" alt={`${name}'s avatar`} />
+                        <Image src={image} className="size-12 rounded-full 2xl:size-14 3xl:size-20 4xl:size-24" alt={`${name}'s avatar`} />
                         <div className="flex flex-col gap-0">
-                          <h2 className="text-base font-medium leading-snug 2xl:text-lg">{name}</h2>
-                          <p className="text-sm font-semibold text-white/70 2xl:text-base">{job}</p>
+                          <h2 className="text-base font-medium leading-snug xl:text-lg 2xl:text-xl 3xl:text-3xl 4xl:text-4xl">{name}</h2>
+                          <p className="text-sm font-semibold text-white/70 2xl:text-base 3xl:text-xl 4xl:text-2xl">{job}</p>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 2xl:gap-3 3xl:gap-4">
                 {scrollSnaps.map((_, index) => (
                   <DotButton
                     key={index}
                     onClick={() => onDotButtonClick(index)}
-                    className={`size-2 rounded-full bg-white duration-300 xl:size-[10px] ${selectedIndex === index ? "w-6 !bg-primary" : ""}`}
+                    className={`size-2 rounded-full duration-300 xl:size-[10px] 2xl:size-3 3xl:size-4 4xl:size-5 ${selectedIndex === index ? "w-3 bg-primary 2xl:w-6 3xl:w-8 4xl:w-12" : "bg-white"}`}
                   />
                 ))}
               </div>
             </main>
 
             <button className="embla__next rounded-full bg-blackLight p-4" onClick={scrollNext}>
-              <BiArrowBack className="size-4 rotate-180 xl:size-5 2xl:size-6" />
+              <BiArrowBack className="size-4 rotate-180 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />
             </button>
           </div>
         </section>
@@ -244,12 +244,12 @@ export default function Home() {
                     aria-label={`Accordion ${i}`}
                     indicator={<BiPlus className="size-5 xl:size-6" />}
                     title={title}
-                    className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] py-3 text-white duration-300`}
+                    className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] py-3 text-xs text-white duration-300 xl:text-sm 2xl:text-lg 3xl:text-xl 4xl:text-4xl`}
                     classNames={{
-                      content: "p-0 pt-3 text-xs",
+                      content: "p-0 pt-3 opacity-80",
                       trigger: "p-0",
-                      heading: "xl:text-base text-sm 2xl:text-lg",
-                      indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                      heading: "xl:text-base text-sm 2xl:text-lg 3xl:text-2xl 4xl:text-3xl",
+                      indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
                     {message}
@@ -290,12 +290,12 @@ export default function Home() {
                     aria-label={`Accordion ${i}`}
                     indicator={<BiPlus className="size-5 2xl:size-6" />}
                     title={title}
-                    className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] py-3 text-white duration-300`}
+                    className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] py-3 text-xs text-white duration-300 xl:text-sm 2xl:text-lg 3xl:text-xl 4xl:text-4xl`}
                     classNames={{
-                      content: "p-0 pt-3 text-xs",
+                      content: "p-0 pt-3 opacity-80",
                       trigger: "p-0",
-                      heading: "xl:text-base text-sm 2xl:text-lg",
-                      indicator: "data-[open=true]:rotate-45 duration-300 rtl:data-[open=true]:rotate-45",
+                      heading: "xl:text-base text-sm 2xl:text-lg 3xl:text-2xl 4xl:text-3xl",
+                      indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
                     }}
                   >
                     {message}

@@ -10,7 +10,7 @@ const HeroText = () => {
           A Place Where<span className="gra-blueToCyan"> Developers</span>
           <br /> and <span className="gra-blueToCyan">Designers</span> Unite
         </h1>
-        <p className="my-10 text-lg font-semibold text-white/75 xl:text-xl 2xl:text-2xl">
+        <p className="my-10 text-lg font-semibold text-white/75 xl:text-xl 2xl:text-2xl 3xl:text-4xl">
           Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
         </p>
         <Link href="/accounts/login" className="pointer-events-auto">

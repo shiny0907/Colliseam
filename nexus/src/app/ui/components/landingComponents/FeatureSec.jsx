@@ -31,13 +31,15 @@ const FeatureSec = () => {
             },
           ].map(({ title, content, image }) => (
             <div key={title} className="text-center">
-              <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-[#cedeff] xl:size-16 2xl:size-20">
+              <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-[#cedeff] xl:size-16 2xl:size-20 3xl:size-28 4xl:size-32">
                 <Image src={image} className="w-3/5" alt={title + " Icon"} />
               </div>
-              <h1 className="font-fira my-4 whitespace-nowrap font-bold text-primary lg:text-xl xl:my-6 xl:text-2xl 2xl:my-8 2xl:text-3xl">
+              <h1 className="font-fira my-4 whitespace-nowrap font-bold text-primary lg:text-xl xl:my-6 xl:text-2xl 2xl:my-8 2xl:text-3xl 3xl:text-4xl 4xl:text-5xl">
                 {title}
               </h1>
-              <p className="text-pretty text-base font-semibold leading-normal text-white/75 xl:text-lg 2xl:text-xl">{content}</p>
+              <p className="text-pretty text-base font-semibold leading-normal text-white/75 xl:text-lg 2xl:text-xl 3xl:text-2xl 4xl:text-3xl">
+                {content}
+              </p>
             </div>
           ))}
         </div>
