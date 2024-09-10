@@ -142,7 +142,7 @@ export function ProfileTooltip({
                     </div>
                   ) : isFollowedBySelf ? (
                     <button
-                      className={`flex items-center rounded-full border px-4 py-2 text-sm font-bold text-white ${isFollowHovered ? "hover:border-danger hover:bg-danger" : "border-white/50"}`}
+                      className={`flex items-center rounded-full border px-4 py-2 text-sm font-bold text-white ${isFollowHovered ? "hover:border-danger/50 hover:text-danger" : "border-white/50"}`}
                       onClick={handleFollow}
                       onMouseEnter={() => setIsFollowHovered(true)}
                       onMouseLeave={() => setIsFollowHovered(false)}
