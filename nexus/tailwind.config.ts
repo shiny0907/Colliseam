@@ -33,8 +33,6 @@ const config: Config = {
         blackLighter: "rgb(var(--blackLighter) / <alpha-value>)",
 
         white: "rgb(var(--white) / <alpha-value>)",
-        gray: "rgb(var(--gray) / <alpha-value>)",
-        gray2: "rgb(var(--gray2) / <alpha-value>)",
 
         danger: "rgb(var(--danger) / <alpha-value>)",
 
