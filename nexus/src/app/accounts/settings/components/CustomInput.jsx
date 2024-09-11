@@ -22,7 +22,7 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
           {isTextarea && (
             <textarea
               value={value}
-              className="w-60 resize-none rounded-xl border border-transparent bg-blackLight px-4 py-2 outline-none duration-200 placeholder:text-white/50 focus:border-white/20"
+              className="w-60 resize-none rounded-xl border border-transparent bg-blackLight px-4 py-2 outline-none duration-200 placeholder:text-white/50 focus:border-white/50"
               onChange={(e) => setValue(!readOnly ? e.target.value : "")}
               type="text"
               ref={inputRef}
@@ -34,7 +34,7 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
           {!isTextarea && (
             <input
               value={value}
-              className="w-60 rounded-full border border-transparent bg-blackLight px-4 py-2 outline-none duration-200 placeholder:text-white/50 focus:border-white/20"
+              className="w-60 rounded-full border border-transparent bg-blackLight px-4 py-2 outline-none duration-200 placeholder:text-white/50 focus:border-white/50"
               onChange={(e) => setValue(!readOnly ? e.target.value : "")}
               type={type}
               ref={inputRef}

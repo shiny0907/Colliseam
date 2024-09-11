@@ -98,7 +98,7 @@ export default function ProjectExplore() {
                 tags.map((tag) => (
                   <button
                     key={tag.name}
-                    className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight px-4 py-12 font-semibold hover:border-white/50"
+                    className="flex flex-col items-center text-base rounded-lg border border-blackLight bg-blackLight py-12 font-semibold hover:border-white/50"
                     onClick={() => handleTagResultClick(tag.name)}
                   >
                     <p className="w-28 overflow-hidden text-ellipsis whitespace-nowrap text-nowrap">{tag.name}</p>
