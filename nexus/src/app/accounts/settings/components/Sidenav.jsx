@@ -53,13 +53,13 @@ export default function Sidenav() {
   return (
     <aside className="w-80 border-r border-blackLight">
       <nav className="border-b border-blackLight p-5">
-        <button className="pl-3">{"<- Back"}</button>
+        <button className="pl-3 text-lg font-bold">{"<- Back"}</button>
       </nav>
 
-      <div className="mt-7 px-5">
+      <div className="p-5">
         {Object.keys(links).map((category) => (
           <div key={category} className="mb-7">
-            <h3 className="mb-1 px-3 text-sm font-semibold text-white/75">{category}</h3>
+            <h3 className="mb-2 px-3 text-sm font-semibold text-white/75">{category}</h3>
 
             <div className="flex flex-col gap-2">
               {links[category].map((link) => {
@@ -68,7 +68,7 @@ export default function Sidenav() {
                 return link.disabled ? (
                   <div
                     key={link.name}
-                    className={`block w-full cursor-not-allowed rounded-lg p-3 font-bold duration-200 ${isActive ? "bg-blackLight" : "hover:bg-[#151515]"}`}
+                    className={`block w-full cursor-not-allowed rounded-xl p-3 text-base font-bold duration-200 ${isActive ? "bg-blackLight" : "hover:bg-[#151515]"}`}
                   >
                     {link.name} {/* Disabled look */}
                   </div>
@@ -77,7 +77,7 @@ export default function Sidenav() {
                     key={link.name}
                     disabled={link.disabled}
                     href={link.href}
-                    className={`block w-full rounded-lg p-3 font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-blackLight" : "hover:bg-[#151515]"}`}
+                    className={`block w-full rounded-xl text-base p-3 font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-blackLight" : "hover:bg-[#151515]"}`}
                   >
                     {link.name}
                   </Link>
@@ -87,8 +87,8 @@ export default function Sidenav() {
           </div>
         ))}
 
-        <form action="/auth/signout" method="post" className="text-[#D64141]">
-          <button className="flex w-full items-center gap-2 rounded-lg p-3 font-bold hover:bg-[#D64141]/5" type="submit">
+        <form action="/auth/signout" method="post" className="text-danger">
+          <button className="flex w-full items-center gap-2 rounded-xl p-3 font-bold hover:bg-[#D64141]/5" type="submit">
             <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M12.4706 21.6V24.4C12.4706 25.1427 12.7681 25.8548 13.2976 26.3799C13.8271 26.9051 14.5453 27.2 15.2941 27.2L25.1765 27.2001C25.9253 27.2001 26.6435 26.9051 27.173 26.3799C27.7025 25.8548 28 25.1427 28 24.4001L28 7.60005C28 6.85744 27.7025 6.14525 27.173 5.62015C26.6435 5.09505 25.9253 4.80005 25.1765 4.80005L15.2941 4.80005C14.5453 4.80005 13.8271 5.09505 13.2976 5.62015C12.7681 6.14525 12.4706 6.85744 12.4706 7.60005V10.4M20.9412 16L4 16M4 16L8.23529 20.2M4 16L8.23529 11.8"

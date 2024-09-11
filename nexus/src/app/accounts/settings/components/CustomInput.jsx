@@ -9,8 +9,8 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
   return (
     <div className="flex">
       <div className="w-96">
-        <h1 className="font-semibold">{title}</h1>
-        <p className="text-sm text-white/75">{desc}</p>
+        <h1 className="font-semibold text-base">{title}</h1>
+        <p className="text-xs font-medium text-white/75">{desc}</p>
       </div>
 
       {/* For custom inputs -- banner, avatar etc */}

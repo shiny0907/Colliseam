@@ -56,7 +56,7 @@ export default function BioCard({
           <p className="mb-2 font-semibold">Skills</p>
           <div className="flex flex-wrap gap-2">
             {skills.map((skill, index) => (
-              <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold">
+              <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-bold">
                 {skill}
               </div>
             ))}
