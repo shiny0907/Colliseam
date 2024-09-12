@@ -458,3 +458,7 @@ input[type="number"] {
 .slideBtn.active:hover {
   transform: scale(1.1) translateY(-3px);
 }
+
+.Checkbox ::before {
+  display: none;
+}
