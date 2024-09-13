@@ -29,6 +29,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
               content: item.content,
               // type + undefined
               text: action.text,
+              rawtext: action.rawtext,
               files: item.files,
             };
           } else {
@@ -42,6 +43,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
               id: item.id,
               content: item.content,
               text: item.text,
+              rawtext: item.rawtext,
               files: action.files,
             };
           } else {
@@ -54,6 +56,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
           id: id,
           content: <WritingArea id={id} />,
           text: null,
+          rawtext: "",
           files: [],
         };
         return [...state, area];
@@ -71,6 +74,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
       id: initialId,
       content: <WritingArea id={initialId} />,
       text: null,
+      rawtext:"",
       files: [],
     },
   ]);
@@ -115,14 +119,16 @@ export default function createPost({ onClose }: { onClose: Function }) {
   }, [postTags, postType]);
 
   function fetchEntries(): PostEntries {
-    // future update: more precise type than object[]
-    let content: Object[] = [];
+    // future update: more precise type than object[] rich and raw 
+    let richContent: Object[] = [];
+    let rawContent: string[] = [];
     let files: File[] = [];
     areas.forEach((area) => {
-      content.push({ type: "text", content: area.text });
+      richContent.push({ type: "text", content: area.text });
+      rawContent.push(area.rawtext)
       if (area.files.length > 0) {
         const areaFilesNames = area.files.map((file) => file.name);
-        content.push({ type: "files", content: areaFilesNames });
+        richContent.push({ type: "files", content: areaFilesNames });
         files = files.concat(area.files);
       }
     });
@@ -131,7 +137,8 @@ export default function createPost({ onClose }: { onClose: Function }) {
       type: postType,
       tags: postTags,
       files: files,
-      content: content,
+      richContent: richContent,
+      rawContent: rawContent.toString()
     };
   }
 
@@ -145,20 +152,26 @@ export default function createPost({ onClose }: { onClose: Function }) {
       data: { user },
     } = await supabase.auth.getUser();
     if (user) {
-      const { data, error } = await supabase.rpc("write_new_post", {
+      const { data:postId, error:postError } = await supabase.rpc("write_new_post", {
         title: post.title,
         type: post.type,
-        content: post.content,
+        // rawcontent: post.rawContent,
+        content: post.richContent,
         tags: post.tags,
         images: post.files.map((file) => file.name),
       });
 
-      if (error) {
-        throw new Error("Could not post: " + error.message);
+      if (postError) {
+        throw new Error("Could not post: " + postError.message);
       }
+      
+      // Integrate this in the rpc 
+      const {error:contentErorr} = await supabase
+        .from("posts")
+        .update({content:post.rawContent})
+        .eq("id", postId)
 
       if (post.files.length > 0) {
-        const postId = data[0].id;
         for (let file of post.files) {
           console.log(file.name);
           const { error } = await supabase.storage.from("posts").upload(`${postId}/${file.name}`, file);

@@ -104,7 +104,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
       style={{
         background: bannerBackground && bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground,
       }}
-      className="flex h-72 w-full rounded-2xl"
+      className="flex h-80 w-full rounded-2xl"
     >
       {!bannerBackground ? (
         <Loading />

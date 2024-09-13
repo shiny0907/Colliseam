@@ -89,7 +89,7 @@ const SlideshowSec = () => {
         className="relative mx-auto h-[85vh] w-[70%] overflow-hidden rounded-3xl bg-blackLight ease-out"
       >
         {/* Timer Slider */}
-        <div className="absolute bottom-4 left-1/2 z-20 h-2 w-40 -translate-x-1/2 rounded-xl bg-blackLight">
+        <div className="absolute bottom-4 left-1/2 z-20 h-1 w-28 -translate-x-1/2 rounded-xl bg-blackLight xl:h-2 xl:w-36 2xl:w-40">
           <motion.span style={{ width: timerWidth }} className="block h-full rounded-xl bg-primary duration-[100ms]" />
         </div>
 
@@ -114,16 +114,20 @@ const SlideshowSec = () => {
       </motion.div>
 
       {/* Buttons */}
-      <div className="mt-6 flex items-center justify-center gap-6 text-white">
+      <div className="mt-6 flex items-center justify-center gap-6 text-white 2xl:mt-8 2xl:gap-8 4xl:mt-12">
         {Object.entries(icons).map(([key, { default: iconDefault, filled: iconFilled, text }], index) => (
           <button
             key={key}
             onClick={() => handleButtonClick(index)}
-            className={`button slideBtn flex items-center gap-2 bg-blackLight ${index === currentSlideIndex ? "active" : ""}`}
+            className={`button slideBtn flex items-center gap-2 bg-blackLight 2xl:gap-3 4xl:gap-4 ${index === currentSlideIndex ? "active" : ""}`}
             disabled={isTransitioning || index === currentSlideIndex}
           >
-            <Image src={index === currentSlideIndex ? iconFilled : iconDefault} alt={`${key} Icon`} className="h-6 w-6" />
-            <h2 className="text-sm">{text}</h2>
+            <Image
+              src={index === currentSlideIndex ? iconFilled : iconDefault}
+              alt={`${key} Icon`}
+              className="size-5 xl:size-6 2xl:size-7 3xl:size-9 4xl:size-11"
+            />
+            <h2 className="text-xs xl:text-sm 2xl:text-lg 3xl:text-2xl">{text}</h2>
           </button>
         ))}
       </div>

@@ -11,7 +11,16 @@ const config: Config = {
   theme: {
     extend: {
       screens: {
+        xs: "480px",
+        "2xl": "1400px",
         "3xl": "1800px",
+        "4xl": "2500px",
+
+        // These already exist
+        // sm: "640px",
+        // md: "768px",
+        // lg: "1024px",
+        // xl: "1280px",
       },
 
       colors: {
@@ -24,8 +33,6 @@ const config: Config = {
         blackLighter: "rgb(var(--blackLighter) / <alpha-value>)",
 
         white: "rgb(var(--white) / <alpha-value>)",
-        gray: "rgb(var(--gray) / <alpha-value>)",
-        gray2: "rgb(var(--gray2) / <alpha-value>)",
 
         danger: "rgb(var(--danger) / <alpha-value>)",
 

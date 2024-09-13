@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Autocomplete, AutocompleteItem, Avatar, Button } from "@nextui-org/react";
 import { useInfiniteScroll } from "@nextui-org/use-infinite-scroll";
-import { SearchIcon } from "./SearchIcon";
+import { SearchIcon } from "./MessagesIcons";
 import { useProfilesList } from "./useProfilesList";
 
 export default function FindUsersModal({ onClose }) {

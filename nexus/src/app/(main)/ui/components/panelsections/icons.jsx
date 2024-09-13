@@ -1,7 +1,7 @@
 export function NexusIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 142 142">
-      <circle cx={70.616} cy={70.616} r={58} transform="rotate(14.42 70.616 70.616)" className="fill-blackLight" />
+      <circle cx={70.616} cy={70.616} r={58} transform="rotate(14.42 70.616 70.616)" />
       <path
         className="stroke-white"
         strokeWidth={4}

@@ -11,7 +11,7 @@ const TextReveal = ({ message }) => {
   let words = message.split(" ");
 
   return (
-    <section className="font-futura flex h-[105vh] items-center justify-center text-3xl">
+    <section className="font-futura flex h-[105vh] items-center justify-center text-lg lg:text-xl xl:text-2xl 2xl:text-3xl 3xl:text-4xl 4xl:text-5xl">
       <div className="relative">
         <p ref={paraRef} className="z-2 mx-auto flex w-[65vw] flex-wrap justify-center">
           {words.map((word, i) => {

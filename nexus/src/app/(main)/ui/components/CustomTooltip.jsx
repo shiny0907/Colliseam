@@ -25,8 +25,8 @@ export function ProfileTooltip({
   userPoints,
   userSkills,
 }) {
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [isFollowed, setIsFollowed] = useState(false);
+  const [isFollowedBySelf, setIsFollowedBySelf] = useState(false);
+  const [isFollowingSelf, setIsFollowingSelf] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isFollowHovered, setIsFollowHovered] = useState(false);
   const [numFollowers, setNumFollowers] = useState(userFollowers || 0);
@@ -34,43 +34,46 @@ export function ProfileTooltip({
   const supabase = createClient();
 
   async function checkFollowing() {
+    setLoading(true);
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
-    const {
-      data: followers,
-      count: numFollowers,
-      error: numFollowersError,
-    } = await supabase
+    const { data: targetUserData, error: targetUserError } = await supabase.from("profiles").select("id").eq("username", username).single();
+
+    const { data: selfFollowers, error: selfFollowersError } = await supabase
       .from("user_follows")
       .select(
         `
         follower_id,
         profiles!user_follows_follower_id_fkey (username)
         `,
-        { count: "estimated" },
       )
       .eq("followed_id", user.id);
-    const {
-      data: following,
-      count: numFollowing,
-      error: numFollowingError,
-    } = await supabase
+    const { data: selfFollowing, error: selfFollowingError } = await supabase
       .from("user_follows")
       .select(
         `
       followed_id,
       profiles!user_follows_followed_id_fkey (username)
       `,
-        { count: "estimated" },
       )
       .eq("follower_id", user.id);
 
-    if (numFollowersError || numFollowingError) {
-      console.error(numFollowersError || numFollowingError);
+    if (selfFollowersError || selfFollowingError) {
+      console.error(selfFollowersError || selfFollowingError);
       return;
     }
+
+    const { count: numFollowers } = await supabase
+      .from("user_follows")
+      .select("follower_id", { count: "estimated", head: true })
+      .eq("followed_id", targetUserData.id);
+
+    const { count: numFollowing } = await supabase
+      .from("user_follows")
+      .select("followed_id", { count: "estimated", head: true })
+      .eq("follower_id", targetUserData.id);
 
     if (isSelf) {
       setNumFollowers(numFollowers);
@@ -79,15 +82,13 @@ export function ProfileTooltip({
       return;
     }
 
-    setNumFollowers(numFollowers);
-    setNumFollowing(numFollowing);
-    setIsFollowing(following.some((followed) => followed.profiles.username === username));
-    setIsFollowed(followers.some((follower) => follower.profiles.username === username));
+    setIsFollowedBySelf(selfFollowing.some((followed) => followed.profiles.username === username));
+    setIsFollowingSelf(selfFollowers.some((follower) => follower.profiles.username === username));
     setLoading(false);
   }
 
   const handleOpenChange = (isOpen) => {
-    if (isOpen && loading) {
+    if (isOpen) {
       checkFollowing();
     }
   };
@@ -101,7 +102,7 @@ export function ProfileTooltip({
       console.error(error);
       return;
     }
-    setIsFollowing(data);
+    setIsFollowedBySelf(data);
 
     if (data) {
       setNumFollowers(numFollowers + 1);
@@ -139,9 +140,9 @@ export function ProfileTooltip({
                     <div className="flex items-center rounded-full border border-white bg-none p-2">
                       <Spinner className="size-6" /> {/* doesnt spin for some reason */}
                     </div>
-                  ) : isFollowing ? (
+                  ) : isFollowedBySelf ? (
                     <button
-                      className={`flex items-center rounded-full border px-4 py-2 text-sm font-bold text-white ${isFollowHovered ? "hover:border-danger hover:bg-danger" : "border-white/50"}`}
+                      className={`flex items-center rounded-full border px-4 py-2 text-sm font-bold text-white ${isFollowHovered ? "hover:border-danger/50 hover:text-danger" : "border-white/50"}`}
                       onClick={handleFollow}
                       onMouseEnter={() => setIsFollowHovered(true)}
                       onMouseLeave={() => setIsFollowHovered(false)}
@@ -153,7 +154,7 @@ export function ProfileTooltip({
                       className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-black hover:bg-primary hover:text-white"
                       onClick={handleFollow}
                     >
-                      {isFollowed ? "Follow Back" : "Follow"}
+                      {isFollowingSelf ? "Follow Back" : "Follow"}
                     </button>
                   ))}
               </div>

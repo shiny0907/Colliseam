@@ -20,8 +20,8 @@ export default function BioCard({
   dateCreated,
 }) {
   return (
-    <div className="h-min w-1/3 rounded-2xl border border-blackLight">
-      <div className={`flex w-full flex-col gap-5 bg-black p-5 text-white`}>
+    <div className="h-min w-96 rounded-2xl border border-blackLight">
+      <div className={`flex w-96 flex-col gap-5 bg-black p-5 text-white`}>
         <div className="flex flex-col">
           <h1 className="text-2xl font-bold">{title}</h1>
           <p className="text-sm font-semibold opacity-75">{subtitle}</p>
@@ -56,7 +56,7 @@ export default function BioCard({
           <p className="mb-2 font-semibold">Skills</p>
           <div className="flex flex-wrap gap-2">
             {skills.map((skill, index) => (
-              <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-semibold">
+              <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-bold">
                 {skill}
               </div>
             ))}

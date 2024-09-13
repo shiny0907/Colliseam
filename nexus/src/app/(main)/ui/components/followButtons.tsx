@@ -37,7 +37,7 @@ export function UserFollowButton({
   const mergedClassNames = {
     base: twMerge("flex items-center rounded-full border px-4 py-2 text-sm font-bold disabled:opacity-75", classNames?.base ?? ""),
     follow: twMerge("bg-white text-black border-white hover:bg-primary hover:border-primary hover:text-white", classNames?.follow ?? ""),
-    followed: twMerge("bg-inherit text-white border-white/50 hover:bg-danger hover:border-danger hover:text-white", classNames?.followed ?? ""),
+    followed: twMerge("bg-inherit text-white border-white/50 hover:border-danger/50 hover:text-danger", classNames?.followed ?? ""),
   };
 
   return (
@@ -85,7 +85,7 @@ export function TagFollowButton({
   const mergedClassNames = {
     base: twMerge("flex items-center rounded-full border px-4 py-2 text-sm font-bold", classNames?.base ?? ""),
     follow: twMerge("bg-white text-black border-white hover:bg-primary hover:border-primary hover:text-white", classNames?.follow ?? ""),
-    followed: twMerge("bg-inherit text-white border-white/50 hover:bg-danger hover:border-danger hover:text-white", classNames?.followed ?? ""),
+    followed: twMerge("bg-inherit text-white border-white/50 hover:border-danger/50 hover:text-danger", classNames?.followed ?? ""),
   };
 
   return (

@@ -24,7 +24,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      <div className="flex flex-col items-center gap-2 border-b border-blackLight px-8 py-6">
+      <div className="flex flex-col items-center gap-2 border-b border-blackLight p-5">
         <Image
           className="rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
@@ -40,7 +40,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           Edit Your Profile
         </button>
       </div>
-      <div className="flex flex-col gap-1.5 px-8 py-6 font-bold">
+      <div className="flex flex-col gap-1.5 p-5 font-bold">
         <div className="flex cursor-pointer items-center rounded-xl px-4 py-2 text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
@@ -75,7 +75,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           </svg>
           My Profile
         </a>
-        <a href="/settings" className="flex rounded-xl px-4 py-2 text-left text-sm duration-300 hover:bg-blackLight">
+        <a href="/accounts/settings" className="flex rounded-xl px-4 py-2 text-left text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               fillRule="evenodd"

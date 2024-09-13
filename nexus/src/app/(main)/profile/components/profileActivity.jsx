@@ -31,7 +31,7 @@ export default function ProfileActivity({ userInfo }) {
   const postTypes = ["Posted", "Upvoted", "Downvoted", "Saved"];
 
   return (
-    <div className="flex w-2/3 flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
+    <div className="flex w-[750px] flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
       <nav className="flex items-center justify-evenly border-b border-blackLight py-5">
         <button className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-white/50"}`} onClick={() => setViewingPosts(true)}>
           Feed

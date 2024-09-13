@@ -2,19 +2,20 @@
 
 import { createClient } from "@/utils/supabase/client";
 
-import Image from "next/image";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/dropdown";
+
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-import { HiPlusSmall } from "react-icons/hi2";
 import { FaXmark } from "react-icons/fa6";
-import { RadioGroup, Radio } from "@nextui-org/react";
+import { Checkbox } from "@nextui-org/react";
 
 import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";
-import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 
+import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 import { replaceSpaces } from "@/utils/importantfunctions2";
+import { BiChevronDown } from "react-icons/bi";
 
 export default function CreateProject() {
   const router = useRouter();
@@ -27,13 +28,15 @@ export default function CreateProject() {
   const [chosenTags, setChosenTags] = useState(["Github"]);
   const [availableTags, setAvailableTags] = useState([]);
   const [maxTagError, setMaxTagError] = useState("");
-  const [budgetOrNone, setBudgetOrNone] = useState("none");
+  const [isPayNone, setIsPayNone] = useState(false);
 
-  const [projectIDD, setProjectIDD] = useState("")
+  const [projectIDD, setProjectIDD] = useState("");
   const [projectName, setProjectName] = useState("");
   const [about, setAbout] = useState("");
   const [lookingFor, setLookingFor] = useState("");
   const [budget, setBudget] = useState("");
+
+  const [selectedPayType, setSelectedPayType] = useState("Hr");
 
   const [creatingProject, setCreatingProject] = useState(false);
 
@@ -57,10 +60,7 @@ export default function CreateProject() {
     tags: "",
   };
 
-  const [roles, setRoles] = useState([
-    { title: "Back-End Developer", description: "" },
-    { title: "UI/UX Designer", description: "" },
-  ]);
+  const [roles, setRoles] = useState([]);
 
   useEffect(() => {
     setAvailableTags(availableTagsJson.tags);
@@ -208,7 +208,7 @@ export default function CreateProject() {
           },
         ])
         .select();
-      
+
       // setProjectIDD(createProjectData.id)
       // console.log('' + createProjectData[0].id)
 
@@ -217,8 +217,8 @@ export default function CreateProject() {
         setCreatingProject(false);
         throw createProjectError;
       }
-      console.log('Create Questionaire reached')
-      await createQuestionaire()
+      console.log("Create Questionaire reached");
+      await createQuestionaire();
       // createFolder(projectName)
 
       let filePath = `${projectName}/thumbnail.png`;
@@ -239,58 +239,68 @@ export default function CreateProject() {
     } catch (error) {
       console.error(error);
     }
-    
+
     router.push(`/project/${projectName}`);
-    
   };
 
   const createQuestionaire = async () => {
-    console.log('Create Questionaire Function called.')
-    try{
+    console.log("Create Questionaire Function called.");
+    try {
       const { error: createProjectQuestionaireError } = await supabase
-        .from('project_questionaire')
+        .from("project_questionaire")
         .insert([
           {
             created_at: new Date(),
             // requestor: 0,
             questions: ["", "", ""],
             answers: ["", "", ""],
-            msg_from_owner: '',
+            msg_from_owner: "",
             // question_titles: ["", "", ""],
             project_name: projectName,
-          }
+          },
         ])
-        .select()
+        .select();
 
-      if(createProjectQuestionaireError){
-        console.log('Project Questionaire not created.')
-        setCreatingProject(false)
-        console.log('Error in createProjectQuestionaire:', createProjectQuestionaireError.message)
-        throw createProjectQuestionaireError
+      if (createProjectQuestionaireError) {
+        console.log("Project Questionaire not created.");
+        setCreatingProject(false);
+        console.log("Error in createProjectQuestionaire:", createProjectQuestionaireError.message);
+        throw createProjectQuestionaireError;
       } else {
-        console.log('Project Questionaire created.')
+        console.log("Project Questionaire created.");
       }
-      console.log('Project Questionaire outline created.')
-    } catch (error){
-      console.error('Error in createQuestionaire:', error);
+      console.log("Project Questionaire outline created.");
+    } catch (error) {
+      console.error("Error in createQuestionaire:", error);
     }
-  }
+  };
 
   return (
     <div className="w-full p-8">
       <div className="flex w-full flex-col items-center justify-center">
-        <h1 className="text-2xl font-bold text-white">Create Your Project</h1>
+        <h1 className="text-3xl font-bold text-white">Create Your Project</h1>
 
         {/* File upload section */}
-        <div className="mt-24 flex flex-col space-y-5 text-white">
-          <div className="flex flex-col space-y-5">
+        <div className="mt-20 flex flex-col gap-8 text-white">
+          <div className="flex flex-col gap-3">
             <h1 className="text-xl font-bold">Add Project Avatar</h1>
-            <div className="relative h-24 w-24 p-1">
-              {/* Plus sign and avatar input */}
-              <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-full border-2 border-blackLight p-2">
-                <div className="z-50 flex items-center justify-center rounded-full bg-primary p-1 transition-colors duration-300 ease-in-out hover:bg-gray2">
-                  <HiPlusSmall className="text-3xl text-white" />
-                </div>
+            <div className="relative size-24 p-1">
+              <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-blackLight duration-200 hover:bg-blackLight/75">
+                <svg
+                  className="size-6 rounded-full stroke-white/75 duration-200 group-hover:stroke-white"
+                  width="26"
+                  height="26"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20.173 10.4274L25.573 15.8274M6.6731 29.3274L13.2221 28.0078C13.5697 27.9378 13.889 27.7666 14.1397 27.5157L28.8002 12.8472C29.5031 12.1439 29.5026 11.0039 28.7991 10.3012L25.6935 7.1991C24.9903 6.49669 23.8509 6.49717 23.1483 7.20016L8.48624 21.8702C8.23602 22.1206 8.06517 22.4392 7.99505 22.7861L6.6731 29.3274Z"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
                 <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
               </label>
 
@@ -308,14 +318,25 @@ export default function CreateProject() {
             {error.coverPage && <label className="ml-2 text-sm font-medium text-red-500">{error.coverPage}</label>}
           </div>
 
-          <div className="flex flex-col space-y-4">
+          <div className="flex flex-col gap-3">
             <h1 className="text-xl font-bold">Add Thumbnail</h1>
             <div className="relative h-[16rem] w-[35rem]">
-              {/* Plus sign and file input */}
-              <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-3xl border-2 border-blackLight p-2">
-                <div className="z-50 flex items-center justify-center rounded-full bg-primary p-1 transition-colors duration-300 ease-in-out hover:bg-gray2">
-                  <HiPlusSmall className="text-3xl text-white" />
-                </div>
+              <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-2xl bg-blackLight duration-200 hover:bg-blackLight/75">
+                <svg
+                  className="size-6 rounded-full stroke-white duration-200 group-hover:stroke-white"
+                  width="26"
+                  height="26"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20.173 10.4274L25.573 15.8274M6.6731 29.3274L13.2221 28.0078C13.5697 27.9378 13.889 27.7666 14.1397 27.5157L28.8002 12.8472C29.5031 12.1439 29.5026 11.0039 28.7991 10.3012L25.6935 7.1991C24.9903 6.49669 23.8509 6.49717 23.1483 7.20016L8.48624 21.8702C8.23602 22.1206 8.06517 22.4392 7.99505 22.7861L6.6731 29.3274Z"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
                 <input name="thumbnail" type="file" ref={filesEntry} className="hidden" onChange={newFileEntry} />
               </label>
 
@@ -334,20 +355,21 @@ export default function CreateProject() {
           </div>
 
           {/* Project details section */}
-          <div className="flex flex-col space-y-5">
-            <div className="flex flex-col space-y-1">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <label className="text-xl font-bold">Project Name</label>
-                <label className="text-white opacity-75">
+                <label className="scale-90 text-white/75">
                   <CharacterCounter value={projectName} maxLength={20} />
                 </label>
               </div>
+
               <input
                 name="project_name"
                 type="text"
                 placeholder="Type Here"
                 required
-                className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 focus:border-[#ffffff50] focus:outline-none"
+                className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                 onChange={(e) => {
                   setProjectName(e.target.value);
                   setError({ ...error, projectName: "" });
@@ -356,17 +378,19 @@ export default function CreateProject() {
               />
               {error.projectName && <label className="ml-2 text-sm font-medium text-red-500">{error.projectName}</label>}
             </div>
+
             <div className="flex flex-col space-y-1">
               <div className="flex items-center justify-between">
                 <label className="text-xl font-bold">About</label>
-                <label className="text-white opacity-75">
+                <label className="scale-90 text-white/75">
                   <CharacterCounter value={about} maxLength={150} />
                 </label>
               </div>
+
               <input
                 name="about"
                 placeholder="Type Here"
-                className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 focus:border-[#ffffff50] focus:outline-none"
+                className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                 onChange={(e) => {
                   setAbout(e.target.value);
                   setError({ ...error, about: "" });
@@ -375,138 +399,181 @@ export default function CreateProject() {
               />
               {error.about && <label className="ml-2 text-sm font-medium text-red-500">{error.about}</label>}
             </div>
-            <div className="flex flex-col space-y-5">
+
+            {/* Tag selection section */}
+            <div className="mt-5 gap-5">
+              <div className="mb-2 flex gap-2">
+                <h1 className="text-xl font-bold">Add Tags</h1>
+
+                <div className="flex items-end gap-2">
+                  <p className="text-xs text-white/75">3 minimum | {chosenTags.length}/10</p>
+                </div>
+              </div>
+
+              <button onClick={displayTags} className="flex items-center gap-2 rounded-full bg-blackLight p-2 px-4 hover:bg-blackLight/75">
+                <svg className="stroke-white" width="24" height="24" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+                <h1 className="text-base font-semibold">Add Tag</h1>
+              </button>
+
+              <div className="mt-3 flex w-[35rem] flex-wrap gap-2">
+                {chosenTags.map((tag, tagIndex) => (
+                  <div key={tagIndex} className="flex gap-2 rounded-full bg-blackLight px-3 py-1">
+                    <p className="text-sm font-medium">{tag}</p>
+                    <button onClick={() => toggleTag(tag)} className="ml-auto">
+                      <FaXmark className="text-sm text-white" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              {error.tags && <label className="ml-2 text-sm font-medium text-red-500">{error.tags}</label>}
+            </div>
+
+            {/* Tags selection modal */}
+            <div
+              className={`${tagsVisibility ? "opacity-100 backdrop-blur-sm" : "pointer-events-none opacity-0 backdrop-blur-none"} fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center rounded-xl bg-[#00000050] duration-300`}
+            >
+              <div className={`h-4/5 w-1/2 overflow-hidden overflow-y-scroll rounded-3xl bg-blackLight p-6 ${styles.scroll}`}>
+                <div className="flex w-full items-center">
+                  <h1 className="text-xl font-bold">Choose Tags:</h1>
+                  <h1 className="ml-2 mt-1 text-red-500">{maxTagError}</h1>
+                  <FaXmark onClick={displayTags} className="ml-auto text-xl hover:cursor-pointer" />
+                </div>
+
+                <div className="mt-8 grid grid-flow-row grid-cols-4 gap-5">
+                  {availableTags.map((tag, tagIndex) => (
+                    <button
+                      key={tagIndex}
+                      onClick={() => toggleTag(tag)}
+                      className={`rounded-full px-4 py-2 text-sm ${chosenTags.includes(tag) ? "bg-primary text-white" : "bg-blackLighter text-white"}`}
+                    >
+                      {tag}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
               <h1 className="text-xl font-bold">Roles That You Are Looking For</h1>
 
               {roles.map((role, index) => (
                 <div key={index} className="flex flex-col">
+                  <label htmlFor={`${index} role name`} className="mb-1 text-base font-semibold text-white/75">
+                    Role Name:
+                  </label>
                   <input
+                    id={`${index} role name`}
                     type="text"
-                    placeholder={`Role ${index + 1} Title`}
                     value={role.title}
                     onChange={(e) => handleRoleChange(index, "title", e.target.value)}
-                    className="h-10 w-[30rem] rounded-3xl bg-transparent text-base font-bold focus:outline-none"
+                    className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                   />
+
+                  <label htmlFor={`${index} role desc`} className="mb-1 mt-2 text-base font-semibold text-white/75">
+                    Role Description:
+                  </label>
                   <textarea
-                    placeholder={`${role.title === "Back-End Developer" ? "Eg. we are looking for someone proficient in backend, like superbase and SQL" : ""} ${role.title === "UI/UX Designer" ? "Eg. we are looking for someone proficient in Designing and organizing" : ""}
-                                        `}
+                    id={`${index} role desc`}
                     value={role.description}
                     onChange={(e) => handleRoleChange(index, "description", e.target.value)}
-                    className="scrollbar-none h-full w-full resize-none rounded-3xl bg-blackLight p-4 font-normal text-white focus:border-none focus:outline-none focus:ring-primary focus:ring-opacity-50"
+                    rows={5}
+                    className="scrollbar-none w-full resize-none rounded-2xl bg-blackLight p-4 font-normal text-white placeholder:text-white/50 focus:border-none focus:border-white/50 focus:outline-none focus:ring-primary focus:ring-opacity-50"
                   />
+
+                  <div className="mt-2 flex justify-end gap-3">
+                    <button className="button bg-blackLight">Cancel</button>
+                    <button className="button bg-primary">Done</button>
+                  </div>
                 </div>
               ))}
-              <button onClick={addRole} className="flex w-max items-center space-x-2 rounded-full border border-gray2 p-2 px-4">
-                <HiPlusSmall className="text-2xl" />
-                <h1 className="text-lg font-bold">Add Another Role</h1>
+              <button
+                onClick={addRole}
+                className="flex w-[35rem] items-center justify-center gap-2 rounded-full bg-blackLight py-2 hover:bg-blackLight/75"
+              >
+                <svg className="stroke-white" width="24" height="24" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+                <h1 className="text-base font-bold">Add Role</h1>
               </button>
 
               {error.lookingFor && <label className="ml-2 text-sm font-medium text-red-500">{error.lookingFor}</label>}
             </div>
           </div>
 
-          {/* Tag selection section */}
-          <div className="mt-5 space-y-5">
-            <button onClick={displayTags} className="flex items-center space-x-2 rounded-full border border-gray2 p-2 px-4">
-              <HiPlusSmall className="text-2xl font-bold text-white" />
-              <h1 className="text-lg font-bold">Add Tags</h1>
-            </button>
-            <div className="flex flex-col">
-              <p className="text-gray">3 minimum</p>
-              <p className="text-gray">{chosenTags.length}/10 tags selected</p>
-            </div>
-            <div className="grid grid-flow-row grid-cols-5 space-x-2">
-              {chosenTags.map((tag, tagIndex) => (
-                <div key={tagIndex} className="flex w-max flex-row space-x-2 rounded-full border-blackLighter bg-blackLight bg-opacity-80 px-2 py-1">
-                  <p className="text-sm font-medium">{tag}</p>
-                  <button onClick={() => toggleTag(tag)} className="ml-auto">
-                    <FaXmark className="text-lg text-white hover:text-gray2" />
-                  </button>
-                </div>
-              ))}
-            </div>
-            {error.tags && <label className="ml-2 text-sm font-medium text-red-500">{error.tags}</label>}
-          </div>
-
-          {/* Tags selection modal */}
-          <div
-            className={`${tagsVisibility ? "opacity-100 backdrop-blur-sm" : "pointer-events-none opacity-0 backdrop-blur-none"} fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center rounded-xl bg-[#00000050] transition-all duration-700`}
-          >
-            <div className={`h-3/4 w-1/2 overflow-y-scroll rounded-3xl bg-blackLight p-6 ${styles.scroll}`}>
-              <div className="fixed flex w-[48%] items-center rounded-full bg-blackLighter/80 px-4 py-1 shadow-lg backdrop-blur-lg">
-                <div className="flex w-full items-center">
-                  <div className="">
-                    <h1 className="text-2xl font-bold">Choose Tags</h1>
-                  </div>
-                  <div className="">
-                    <h1 className="ml-20 text-xl font-bold text-red-500">{maxTagError}</h1>
-                  </div>
-                  <div className="ml-auto rounded-full p-2">
-                    <FaXmark onClick={displayTags} className="text-3xl hover:cursor-pointer hover:text-gray2" />
-                  </div>
-                </div>
-              </div>
-              <div className="mt-[5.1rem] grid grid-flow-row grid-cols-4 gap-4">
-                {availableTags.map((tag, tagIndex) => (
-                  <button
-                    key={tagIndex}
-                    onClick={() => toggleTag(tag)}
-                    className={`rounded-full px-4 py-2 text-sm ${chosenTags.includes(tag) ? "bg-primary text-white" : "bg-gray2 text-black"}`}
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
           {/* Budget section */}
-          <div className="mt-4">
-            <h1 className="text-xl font-bold">Budget</h1>
-            <div className="flex -translate-x-4 flex-col">
-              <div className="flex items-center space-x-4">
-                <div className="absolute translate-x-8">$</div>
-                <input
-                  type="number"
-                  min={5}
-                  max={5000}
-                  name="budget"
-                  placeholder="0"
-                  disabled={budgetOrNone !== "budget"}
-                  className="h-10 w-1/3 rounded-3xl bg-blackLight p-3 pl-8 focus:outline-none"
-                  required
-                  value={budgetOrNone === "budget" ? budget : ""}
-                  onChange={(e) => {
-                    setBudget(e.target.value);
-                    setError({ ...error, budget: "" });
-                  }}
-                />
-                <RadioGroup
-                  className="ml-4 flex h-full w-max rounded-3xl bg-blackLight p-3 px-4"
-                  color="primary"
-                  orientation="horizontal"
-                  required
-                  value={budgetOrNone}
-                  onValueChange={setBudgetOrNone}
+          <div>
+            <h1 className="mb-2 text-xl font-bold">Pay</h1>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-4">
+                <label
+                  style={isPayNone ? { opacity: 0.4 } : {}}
+                  htmlFor="budget"
+                  className="flex w-[15rem] items-center rounded-full bg-blackLight pl-3 pr-1 duration-200"
                 >
-                  <Radio name="none" value="none">
-                    None
-                  </Radio>
-                  <Radio name="budget" value="budget">
-                    Budget
-                  </Radio>
-                </RadioGroup>
+                  <div>$</div>
+                  <input
+                    id="budget"
+                    type="number"
+                    min={5}
+                    max={5000}
+                    name="budget"
+                    placeholder="Type Here"
+                    disabled={isPayNone}
+                    className="mx-2 h-10 flex-1 bg-transparent focus:outline-none"
+                    required
+                    value={isPayNone ? "" : budget}
+                    onChange={(e) => {
+                      setBudget(e.target.value);
+                      setError({ ...error, budget: "" });
+                    }}
+                  />
+
+                  <Dropdown
+                    classNames={{
+                      base: ["bg-blackLight", "border", "border-white/20", "rounded-lg"],
+                    }}
+                  >
+                    <DropdownTrigger>
+                      <span className="flex gap-2 rounded-full bg-blackLighter px-2 py-1">
+                        {selectedPayType}
+                        <BiChevronDown className="text-xl" />
+                      </span>
+                    </DropdownTrigger>
+
+                    <DropdownMenu
+                      onAction={(key) => setSelectedPayType(key)}
+                      itemClasses={{
+                        base: ["text-white", "data-[hover=true]:bg-black", "data-[pressed=true]:bg-blackLighter"],
+                      }}
+                      aria-label="Static Actions"
+                    >
+                      <DropdownItem key="Hr">Hourly</DropdownItem>
+                      <DropdownItem key="We">Weekly</DropdownItem>
+                      <DropdownItem key="Mo">Monthly</DropdownItem>
+                    </DropdownMenu>
+                  </Dropdown>
+                </label>
+
+                <Checkbox
+                  className="Checkbox"
+                  classNames={{
+                    wrapper: "bg-blackLight border-none outline-none",
+                  }}
+                  value={isPayNone}
+                  onValueChange={setIsPayNone}
+                  radius="full"
+                >
+                  None
+                </Checkbox>
               </div>
               {error.budget && <label className="ml-2 text-sm font-medium text-red-500">{error.budget}</label>}
             </div>
           </div>
 
-          <div className="mt-4">
-            
-          </div>
-
           {/* Submit button */}
-          <div className="mt-16 flex w-full justify-center">
+          <div className="flex w-full justify-center">
             <button
               onClick={createProject}
               className="button h-10 w-full bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"

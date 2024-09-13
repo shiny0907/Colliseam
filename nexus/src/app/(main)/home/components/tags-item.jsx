@@ -12,7 +12,7 @@ export default function TagItem({ name, slug, numPosts }) {
         <span className="text-xs font-medium opacity-75">{numPosts} posts</span>
       </Link>
       <button
-        className={`rounded-full border px-4 py-2 text-sm font-bold ${isHovered ? "hover:border-danger hover:bg-danger" : "border-white/50"}`}
+        className={`rounded-full border px-4 py-2 text-sm font-bold ${isHovered ? "hover:border-danger/50 hover:text-danger" : "border-white/50"}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

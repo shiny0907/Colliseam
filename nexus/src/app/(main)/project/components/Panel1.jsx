@@ -105,7 +105,7 @@ export default async function Panel1({ prjName }) {
       <div className="w-full border-t border-t-blackLight" />
       <div className="w-full flex flex-col px-5 pt-5">
         <div className="flex flex-col space-y-2">
-          <h1 className="text-lg font-semibold text-white">
+          <h1 className="font-semibold text-white">
             Members <span className="text-white/75">{project.list_members.length}</span>{" "}
           </h1>
           <div className="flex flex-wrap gap-2">

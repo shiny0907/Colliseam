@@ -12,7 +12,7 @@ const supabaseLoader = ({ src, width, quality }) => {
 export default function Avatar({ uid, url, size, onUpload }) {
   const supabase = createClient();
   const [avatarUrl, setAvatarUrl] = useState(url);
-  const [uploading, setUploading] = useState(<span className="loading loading-spinner text-neutral"></span>);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     async function downloadImage(path) {
@@ -59,20 +59,36 @@ export default function Avatar({ uid, url, size, onUpload }) {
   };
 
   return (
-      <div className="flex flex-col space-y-4 items-center w-full">
-        {avatarUrl ? (
-          <Image
-            loader={supabaseLoader !== null ? supabaseLoader : ""}
-            width={size}
-            height={size}
-            src={avatarUrl}
-            alt="Avatar"
-            className="avatar image rounded-full select-none"
-            style={{ height: size, width: size }}
-          />
-        ) : (
-          <div className="avatar no-image" style={{ height: size, width: size }} />
-        )}
+    <div className="flex flex-col items-center space-y-4">
+      {avatarUrl ? (
+        <Image
+          loader={supabaseLoader !== null ? supabaseLoader : ""}
+          width={size}
+          height={size}
+          src={avatarUrl}
+          alt="Avatar"
+          className="avatar image rounded-full"
+          style={{ height: size, width: size }}
+        />
+      ) : (
+        <div className="avatar no-image rounded-full bg-blue-400" style={{ height: size, width: size }} />
+      )}
+
+      <div className="flex items-center justify-center text-center">
+        <span className="bg-gray-200 cursor-pointer rounded-lg transition-all duration-100 ease-in-out" htmlFor="single">
+          {uploading ? "Uploading ..." : "Upload"}
+        </span>
+        <input
+          style={{
+            visibility: "hidden",
+          }}
+          type="file"
+          id="single"
+          accept="image/*"
+          onChange={uploadAvatar}
+          disabled={uploading}
+        />
       </div>
+    </div>
   );
 }

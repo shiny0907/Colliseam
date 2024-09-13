@@ -7,7 +7,6 @@ import Image from "next/image";
 import Logo from "../../../../public/nexusbrand/newLogo.png";
 
 import { motion } from "framer-motion";
-import { MdModeEdit } from "react-icons/md";
 import { FastAverageColor } from "fast-average-color";
 
 import DummyPost from "./DummyPost";
@@ -441,7 +440,21 @@ export default function SetupProfile() {
           <article className={`${questionNumber === 5 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
             <div className="flex flex-col items-center justify-center gap-4">
               <label className="group relative size-32 cursor-pointer rounded-full bg-blackLight">
-                <MdModeEdit className="pointer-events-none absolute left-0 top-0 z-20 size-32 rounded-full bg-black/50 p-12 opacity-0 duration-300 group-hover:opacity-100" />
+                <svg
+                  className="absolute left-0 top-0 z-20 size-32 rounded-full bg-black/50 stroke-white p-12 opacity-0 duration-200 group-hover:opacity-100"
+                  width="26"
+                  height="26"
+                  viewBox="0 0 36 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20.173 10.4274L25.573 15.8274M6.6731 29.3274L13.2221 28.0078C13.5697 27.9378 13.889 27.7666 14.1397 27.5157L28.8002 12.8472C29.5031 12.1439 29.5026 11.0039 28.7991 10.3012L25.6935 7.1991C24.9903 6.49669 23.8509 6.49717 23.1483 7.20016L8.48624 21.8702C8.23602 22.1206 8.06517 22.4392 7.99505 22.7861L6.6731 29.3274Z"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
 
                 {avatar && typeof avatar === "object" && (
                   <img

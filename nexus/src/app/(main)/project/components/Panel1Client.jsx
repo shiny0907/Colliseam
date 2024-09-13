@@ -94,7 +94,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
             href={`/messages/p/${prjName}`}
             className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
           >
-            <h1 className="font-bold text-sm">Go to Chat</h1>
+            <h1 className="font-bold text-sm">Enter Project</h1>
           </Link>
         )}
         <Dropdown

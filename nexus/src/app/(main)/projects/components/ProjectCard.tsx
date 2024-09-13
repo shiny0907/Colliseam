@@ -60,7 +60,7 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
   
   
   return (
-    <div className="flex flex-col text-white rounded-3xl max-w-[20rem] max-h-[30.2rem] border-blackLight border-2 shrink-0 select-none">
+    <div className="flex flex-col text-white rounded-3xl max-w-[20rem] max-h-[30.2rem] border-blackLight border shrink-0 select-none">
       <div className='w-full max-w-full'>
         {thumbnail_url && (
           <Link href={`/project/${name}`} className='hover:cursor-pointer'>
@@ -91,7 +91,7 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
         </div>
         <div className='flex flex-col text-sm flex-grow'>
           <p className='text-white opacity-75 pt-3'>{description}</p>
-          <div className='flex flex-wrap pt-3 gap-2'>
+          <div className='flex flex-wrap pt-3 gap-1'>
               {tags?.map((tag, index) => (
               <Tag key={index} backgroundColor='blackLight' textColor='white' name={tag} link={'/'} className={''} />
               ))}
