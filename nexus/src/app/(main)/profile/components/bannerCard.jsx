@@ -16,7 +16,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
 
   const [bannerBackground, setBannerBackground] = useState(null);
   const [disableButton, setDisableButton] = useState(false);
-  const [dmCreated, setDmCreated] = useState(true);
+  // const [dmCreated, setDmCreated] = useState(true);
 
   useEffect(() => {
     if (!bannerUrl) {

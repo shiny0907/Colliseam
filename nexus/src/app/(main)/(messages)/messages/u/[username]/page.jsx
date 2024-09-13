@@ -167,6 +167,8 @@ export default function Messages({ params }) {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+  // chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+
 
   return (
     <div className="sticky top-0 h-screen">
