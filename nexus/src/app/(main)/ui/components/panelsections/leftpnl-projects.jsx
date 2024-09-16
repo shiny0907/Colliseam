@@ -52,7 +52,7 @@ export default function LeftPnlProjects() {
   const svgRef = useRef(null);
 
   return (
-    <div className="mt-4 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-5">
+    <div className="mt-5 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-3">
       {projects.map((prj) => (
         <Tooltip
           offset={25}
