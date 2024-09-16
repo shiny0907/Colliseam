@@ -98,7 +98,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
   return (
     <div className="flex flex-grow justify-center text-white">
       <div className="w-full max-w-[750px] border-blackLight pb-3 md:w-4/5 md:border-x">
-        <Link className="sticky top-0 z-20 flex w-full items-center border-b border-blackLight bg-black px-5 py-4" href="/home">
+        <Link className="sticky top-0 z-20 flex w-full items-center border-b border-blackLight bg-black p-5" href="/home">
           <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
             <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
