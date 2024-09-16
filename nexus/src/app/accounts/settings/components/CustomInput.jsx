@@ -9,7 +9,7 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
   return (
     <div className="flex">
       <div className="w-96">
-        <h1 className="font-semibold text-base">{title}</h1>
+        <h1 className="text-base font-semibold">{title}</h1>
         <p className="text-xs font-medium text-white/75">{desc}</p>
       </div>
 
@@ -19,6 +19,7 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
       {/* For normal inputs/textareas */}
       {!children && (
         <div className="flex gap-3">
+          {/* If isTextarea */}
           {isTextarea && (
             <textarea
               value={value}
@@ -31,6 +32,7 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
             />
           )}
 
+          {/* If it is not isTextarea / for normal inputs */}
           {!isTextarea && (
             <input
               value={value}
@@ -46,7 +48,7 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
             {/* If we want somethin custom instead of edit icon */}
             {edit}
 
-            {/* Edit icon */}
+            {/* Default Edit Icon */}
             {!edit && (
               <svg
                 className="box-content cursor-pointer rounded-full stroke-white/75 p-2 duration-200 hover:bg-blackLight hover:stroke-white"

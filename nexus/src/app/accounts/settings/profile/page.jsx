@@ -18,11 +18,11 @@ const page = () => {
 
   return (
     <main className="flex-1">
-      <nav className="sticky top-0 z-50 flex h-[64.5px] items-center border-b border-blackLight bg-black px-5">
+      <nav className="sticky top-0 z-50 flex h-[69px] items-center border-b border-blackLight bg-black px-5">
         <h2 className="text-xl font-bold">Profile</h2>
       </nav>
 
-      <section style={{ height: "calc(100vh - 65px)" }} className="scrollbar-thin flex flex-col gap-12 overflow-y-scroll px-5 pt-5">
+      <section style={{ height: "calc(100vh - 70px)" }} className="scrollbar-thin flex flex-col gap-12 overflow-y-scroll px-5 pt-5">
         <CustomInput title={"Profile Picture"} desc={"Profile Picture that appears on your profile"}>
           <label className="group relative size-32 cursor-pointer overflow-hidden rounded-full bg-blackLight">
             {/* Avatar on hover edit button */}

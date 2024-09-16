@@ -53,7 +53,12 @@ export default function Sidenav() {
   return (
     <aside className="w-80 border-r border-blackLight">
       <nav className="border-b border-blackLight p-5">
-        <button className="pl-3 text-lg font-bold">{"<- Back"}</button>
+        <button className="flex items-center gap-2 pl-3 text-lg font-bold">
+          <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+            <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Back
+        </button>
       </nav>
 
       <div className="p-5">
@@ -77,7 +82,7 @@ export default function Sidenav() {
                     key={link.name}
                     disabled={link.disabled}
                     href={link.href}
-                    className={`block w-full rounded-xl text-base p-3 font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-blackLight" : "hover:bg-[#151515]"}`}
+                    className={`block w-full rounded-xl p-3 text-base font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-blackLight" : "hover:bg-[#151515]"}`}
                   >
                     {link.name}
                   </Link>
