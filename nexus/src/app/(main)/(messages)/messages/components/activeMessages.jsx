@@ -117,10 +117,10 @@ export default function ActiveMessages() {
             <Search />
           </div>
           <div className="border-b border-white/10 p-5">
-            <h1 className="px-3 text-xl font-bold">Active</h1>
+            <h1 className="px-3 text-xl font-bold">Friends</h1>
           </div>
 
-          <div className="flex w-full border-b border-white/10 p-5 px-8">
+          <div className="flex w-full p-5 px-8">
             <h1 className="text-xl font-bold">Messages</h1>
             <button className="ml-auto" onClick={onOpen}>
               <Image src={MessagePlus} width={23} height={23} alt="messageIcon" className="ml-auto" />
@@ -129,12 +129,12 @@ export default function ActiveMessages() {
 
           <div className="flex flex-col px-5">
             {/* Filter Messages */}
-            <div className="flex gap-2 px-3 py-3">
+            <div className="flex gap-2 px-3 pb-5">
               {["All", "Unread", "Groups", "Users"].map((item, i) => (
                 <button
                   key={item}
                   onClick={() => setSelectedFilter(i)}
-                  className={`rounded-full px-2 py-1 text-sm ${i === selectedFilter ? "bg-primary" : "bg-blackLight"}`}
+                  className={`rounded-full px-4 py-2 text-sm font-bold ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-white hover:text-black"}`}
                 >
                   {item}
                 </button>
