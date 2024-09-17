@@ -43,13 +43,13 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
   return (
     <div
       ref={tagsMenuRef}
-      className={`${styles.scroll} fixed z-10 mt-16 flex max-h-52 w-[39.5rem] flex-col overflow-y-hidden rounded-3xl border border-white/10 bg-[#111111] p-3 text-white hover:overflow-y-auto`}
+      className={`${styles.scroll} fixed z-10 mt-16 flex max-h-60 w-[39.5rem] flex-col overflow-y-hidden rounded-2xl border border-white/10 bg-black p-5 text-white hover:overflow-y-auto`}
     >
       <input
         type="text"
         value={searchQuery}
         placeholder="Search tag"
-        className="mb-2 rounded-3xl bg-[#222222] px-4 py-2 text-sm focus:border focus:border-white/50 focus:outline-none"
+        className="rounded-full bg-blackLight px-4 py-2 focus:border focus:border-white/50 focus:outline-none"
         onChange={(e) => setSearchQuery(e.target.value)}
       />
       {availableTags.map((tag, tagIndex) => {
@@ -57,7 +57,7 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
           <button
             key={tagIndex}
             type="button"
-            className="w-full rounded-2xl p-1 text-left hover:bg-[#222222]"
+            className="w-full rounded-xl px-3 py-1 text-left hover:bg-blackLight"
             onClick={() => {
               if (!postTags.includes(tag.name) && postTags.length < 5) {
                 setPostTags([...postTags, tag.name]);
@@ -65,8 +65,8 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
               }
             }}
           >
-            <h1 className="ml-3 text-sm text-white">{tag.name}</h1>
-            <p className="ml-3 text-xs text-white/50">{tag.num_posts + (tag.num_posts > 1 ? " posts" : " post")}</p>
+            <h1 className="font-semibold text-white">{tag.name}</h1>
+            <p className="text-xs font-medium text-white/75">{tag.num_posts + (tag.num_posts > 1 ? " posts" : " post")}</p>
           </button>
         );
       })}

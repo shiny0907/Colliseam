@@ -207,7 +207,7 @@ export default function createPost({ onClose }: { onClose: Function }) {
   }, []);
 
   return (
-    <form className="no-scrollbar flex w-full flex-col overflow-x-hidden rounded-3xl border border-white/10 bg-black p-5 text-white">
+    <form className="no-scrollbar flex w-full flex-col overflow-x-hidden rounded-2xl border border-white/10 bg-black p-5 text-white">
       <TagsContext.Provider value={tagsContextValue}>
         <Header {...headerData} />
       </TagsContext.Provider>
