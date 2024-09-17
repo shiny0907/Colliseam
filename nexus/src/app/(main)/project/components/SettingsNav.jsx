@@ -103,7 +103,7 @@ export default function SettingsNav() {
                 <button className="flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={onClose}>
                   Cancel
                 </button>
-                <button className="flex w-full justify-center gap-1.5 rounded-full bg-danger py-2 hover: bg-[##FF3729]" onClick={deleteProject}>
+                <button className="flex w-full justify-center gap-1.5 rounded-full bg-danger py-2 hover:bg-[##FF3729]" onClick={deleteProject}>
                   Delete
                 </button>
               </div>

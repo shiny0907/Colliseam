@@ -95,7 +95,7 @@ export default function Sidenav() {
         ))}
 
         <form action="/auth/signout" method="post" className="text-danger">
-          <button className="flex w-full items-center gap-2 rounded-xl p-3 font-bold duration-200 hover:bg-danger/5" type="submit">
+          <button className="flex w-full items-center gap-2 rounded-xl p-3 font-bold duration-200 hover:bg-blackLight" type="submit">
             <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2 stroke-danger">
               <path
                 d="M13.3909 5.8001V3.7001C13.3909 3.14314 13.1591 2.609 12.7465 2.21517C12.334 1.82135 11.7744 1.6001 11.191 1.6001H3.49139C2.90794 1.6001 2.34839 1.82135 1.93584 2.21517C1.52328 2.609 1.2915 3.14314 1.2915 3.7001V16.3001C1.2915 16.8571 1.52328 17.3912 1.93584 17.785C2.34839 18.1788 2.90794 18.4001 3.49139 18.4001H11.191C11.7744 18.4001 12.334 18.1788 12.7465 17.785C13.1591 17.3912 13.3909 16.8571 13.3909 16.3001V14.2001M6.79122 10.0001H19.9905M19.9905 10.0001L16.6907 6.8501M19.9905 10.0001L16.6907 13.1501"
