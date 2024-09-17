@@ -53,12 +53,14 @@ export default function Sidenav() {
   return (
     <aside className="w-80 border-r border-blackLight">
       <nav className="border-b border-blackLight p-5">
-        <button className="flex items-center gap-2 pl-3 text-lg font-bold">
-          <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
-            <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          Back
-        </button>
+        <Link href="/">
+          <button className="flex items-center gap-2 pl-3 text-lg font-bold">
+            <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+              <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Back
+          </button>
+        </Link>
       </nav>
 
       <div className="p-5">
@@ -93,11 +95,10 @@ export default function Sidenav() {
         ))}
 
         <form action="/auth/signout" method="post" className="text-danger">
-          <button className="flex w-full items-center gap-2 rounded-xl p-3 font-bold hover:bg-[#D64141]/5" type="submit">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <button className="flex w-full items-center gap-2 rounded-xl p-3 font-bold duration-200 hover:bg-danger/5" type="submit">
+            <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2 stroke-danger">
               <path
-                d="M12.4706 21.6V24.4C12.4706 25.1427 12.7681 25.8548 13.2976 26.3799C13.8271 26.9051 14.5453 27.2 15.2941 27.2L25.1765 27.2001C25.9253 27.2001 26.6435 26.9051 27.173 26.3799C27.7025 25.8548 28 25.1427 28 24.4001L28 7.60005C28 6.85744 27.7025 6.14525 27.173 5.62015C26.6435 5.09505 25.9253 4.80005 25.1765 4.80005L15.2941 4.80005C14.5453 4.80005 13.8271 5.09505 13.2976 5.62015C12.7681 6.14525 12.4706 6.85744 12.4706 7.60005V10.4M20.9412 16L4 16M4 16L8.23529 20.2M4 16L8.23529 11.8"
-                stroke="#D64141"
+                d="M13.3909 5.8001V3.7001C13.3909 3.14314 13.1591 2.609 12.7465 2.21517C12.334 1.82135 11.7744 1.6001 11.191 1.6001H3.49139C2.90794 1.6001 2.34839 1.82135 1.93584 2.21517C1.52328 2.609 1.2915 3.14314 1.2915 3.7001V16.3001C1.2915 16.8571 1.52328 17.3912 1.93584 17.785C2.34839 18.1788 2.90794 18.4001 3.49139 18.4001H11.191C11.7744 18.4001 12.334 18.1788 12.7465 17.785C13.1591 17.3912 13.3909 16.8571 13.3909 16.3001V14.2001M6.79122 10.0001H19.9905M19.9905 10.0001L16.6907 6.8501M19.9905 10.0001L16.6907 13.1501"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"

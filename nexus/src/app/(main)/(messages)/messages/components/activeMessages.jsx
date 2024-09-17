@@ -5,7 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Search from "@/app/(main)/home/components/search";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { button, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import FindUsersModal from "./findUsersModal";
 
 // Icons
@@ -16,6 +16,9 @@ export default function ActiveMessages() {
   const router = useRouter();
   let pathname = usePathname();
   // console.log(pathname);
+
+  const [selectedFilter, setSelectedFilter] = useState(0);
+
   const [usersData, setUsersData] = useState([]);
   const [usersData2, setUsersData2] = useState([]);
 
@@ -116,14 +119,29 @@ export default function ActiveMessages() {
           <div className="border-b border-white/10 p-5">
             <h1 className="px-3 text-xl font-bold">Active</h1>
           </div>
-          <div className="flex flex-col p-5">
-            <div className="flex w-full px-3 pb-5">
-              <h1 className="text-xl font-bold">Messages</h1>
-              <button className="ml-auto" onClick={onOpen}>
-                <Image src={MessagePlus} width={23} height={23} className="ml-auto" />
-              </button>
+
+          <div className="flex w-full border-b border-white/10 p-5 px-8">
+            <h1 className="text-xl font-bold">Messages</h1>
+            <button className="ml-auto" onClick={onOpen}>
+              <Image src={MessagePlus} width={23} height={23} alt="messageIcon" className="ml-auto" />
+            </button>
+          </div>
+
+          <div className="flex flex-col px-5">
+            {/* Filter Messages */}
+            <div className="flex gap-2 px-3 py-3">
+              {["All", "Unread", "Groups", "Users"].map((item, i) => (
+                <button
+                  key={item}
+                  onClick={() => setSelectedFilter(i)}
+                  className={`rounded-full px-2 py-1 text-sm ${i === selectedFilter ? "bg-primary" : "bg-blackLight"}`}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
-            <div className="mt-2 flex flex-col space-y-2">
+
+            <div className="flex flex-col space-y-2">
               {usersData.map(
                 (
                   user,
@@ -139,6 +157,7 @@ export default function ActiveMessages() {
                         width={40}
                         height={40}
                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
+                        alt={user.username + "pfp"}
                         className="size-10 rounded-full"
                       />
                       <div className="grid grid-cols-3">

@@ -2,13 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
-import TimeAgo from "react-timeago";
 import Image from "next/image";
 
 import styles from "@/app/ui/styles.module.css";
 import { CallIcon, EmojiIcon, UserIcon } from "../../components/MessagesIcons";
 import { BiPlus } from "react-icons/bi";
-import { IoMdArrowRoundForward } from "react-icons/io";
 
 export default function Messages({ params }) {
   const supabase = createClient();
@@ -185,7 +183,6 @@ export default function Messages({ params }) {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
   // chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-
 
   return (
     <div className="sticky top-0 h-screen">
