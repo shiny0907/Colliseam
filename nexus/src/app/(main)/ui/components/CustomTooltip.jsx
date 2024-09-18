@@ -147,7 +147,7 @@ export function ProfileTooltip({
                       onMouseEnter={() => setIsFollowHovered(true)}
                       onMouseLeave={() => setIsFollowHovered(false)}
                     >
-                      {isFollowHovered ? "Unfollow" : "Followed"}
+                      {isFollowHovered ? "Unfollow" : "Following"}
                     </button>
                   ) : (
                     <button

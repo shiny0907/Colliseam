@@ -16,7 +16,7 @@ export default function TagItem({ name, slug, numPosts }) {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {isHovered ? "Unfollow" : "Followed"}
+        {isHovered ? "Unfollow" : "Following"}
       </button>
     </div>
   );
