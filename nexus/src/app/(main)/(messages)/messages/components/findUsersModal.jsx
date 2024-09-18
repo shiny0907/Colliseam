@@ -68,7 +68,7 @@ export default function FindUsersModal({ onClose }) {
   return (
     <>
       <div className={`no-scrollbar top-0 flex h-full w-full items-center justify-center overflow-hidden`}>
-        <div className="h-[23.5rem] w-80 overflow-hidden rounded-3xl border border-blackLight bg-black p-5">
+        <div className="h-[23.5rem] w-80 overflow-hidden rounded-2xl border border-blackLight bg-black p-5">
           <div className="h-full w-full overflow-y-clip">
             {/* <input type="text" 
                             className="h-5 w-full text-white rounded-3xl bg-blackLight focus:outline-none border border-gray2  p-4 "
@@ -87,14 +87,13 @@ export default function FindUsersModal({ onClose }) {
               defaultItems={items}
               inputProps={{
                 color: "white",
-                className: "text-white bg-blackLight rounded-3xl",
+                className: "text-white bg-blackLight rounded-full",
               }}
               listboxProps={{
                 hideSelectedIcon: true,
               }}
               aria-label="Select a username"
               placeholder="Search for a user"
-              startContent={<SearchIcon className="text-white" strokeWidth={2.5} size={20} />}
               radius="full"
               variant="bordered"
             >
