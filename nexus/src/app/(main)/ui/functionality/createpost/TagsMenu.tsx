@@ -42,13 +42,13 @@ export default function TagsMenu({ setDisplayMenu }: { setDisplayMenu: Function 
   return (
     <div
       ref={tagsMenuRef}
-      className={`${styles.scroll} fixed z-10 mt-16 flex max-h-60 w-[39.5rem] flex-col overflow-y-hidden rounded-2xl border border-white/10 bg-black p-5 text-white hover:overflow-y-auto`}
+      className={`${styles.scroll} fixed z-10 mt-16 flex max-h-60 w-[39.5rem] flex-col overflow-y-hidden rounded-2xl border border-white/10 bg-black px-5 pt-5 text-white hover:overflow-y-auto`}
     >
       <input
         type="text"
         value={searchQuery}
         placeholder="Search tag"
-        className="mb-2 rounded-full bg-blackLight px-4 py-2 placeholder:text-white/50 focus:border focus:border-white/50 focus:outline-none"
+        className="mb-5 rounded-full bg-blackLight px-4 py-2 placeholder:text-white/50 focus:border focus:border-white/50 focus:outline-none"
         onChange={(e) => setSearchQuery(e.target.value)}
       />
       {availableTags.map((tag, tagIndex) => {

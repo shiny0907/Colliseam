@@ -273,11 +273,11 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
 
                 <h2 className="text-xl font-bold">Are you sure?</h2>
                 <p className="w-2/3 text-center text-sm font-semibold text-white/75">
-                  The post will delete immediately. This action cannot be undone.
+                  The draft will delete immediately. This action cannot be undone.
                 </p>
               </div>
               <div className="flex gap-2.5 font-semibold">
-                <button className="flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={() => setIsConfirmationOpen(false)}>
+                <button className="hover:bg-white hover:text-black flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={() => setIsConfirmationOpen(false)}>
                   Cancel
                 </button>
                 <button
@@ -287,7 +287,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
                   }}
                   className="hover:bg-dangerHover flex w-full justify-center gap-1.5 rounded-full bg-danger py-2"
                 >
-                  Delete
+                  Discard
                 </button>
               </div>
             </div>

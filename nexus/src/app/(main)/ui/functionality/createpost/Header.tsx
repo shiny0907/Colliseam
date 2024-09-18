@@ -87,7 +87,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
 
           {postTags.map((tagName, tagIndex) => {
             return (
-              <div key={tagIndex} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+              <div key={tagIndex} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs flex items-center">
                 {tagName}
                 <button
                   type="button"
