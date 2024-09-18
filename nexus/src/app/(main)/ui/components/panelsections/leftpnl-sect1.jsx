@@ -121,12 +121,14 @@ export default function LeftPnlSect1() {
           onOpenChange={onOpenChange}
           size="2xl"
           hideCloseButton
+          isDismissable={false}
           scrollBehavior="inside"
           classNames={{
-            backdrop: "bg-black/60",
+            backdrop: "bg-black/60 pointer-events-none",
+            body: "pointer-events-none",
           }}
         >
-          <ModalContent>{(onClose) => <CreatePost onClose={onClose} />}</ModalContent>
+          <ModalContent>{(onClose) => <CreatePost closeCreatePost={onClose} />}</ModalContent>
         </Modal>
       </div>
     </>

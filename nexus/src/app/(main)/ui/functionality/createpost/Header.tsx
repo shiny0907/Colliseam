@@ -1,15 +1,40 @@
 "use client";
 import type { HeaderData, TagsContextValue } from "./types";
 import { TagsContext } from "./Contexts";
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { useState } from "react";
 import TagsMenu from "./TagsMenu";
 import Image from "next/image";
 
 export default function Header({ username, time, profilePicture, postTypes, postType, setPostType }: HeaderData) {
-  const [displayTypes, toggleTypes] = useState(false);
-  const [displayMenu, toggleMenu] = useState(false);
+  const [displayTypes, setDisplayTypes] = useState(false);
+  const [displayMenu, setDisplayMenu] = useState(false);
   const { postTags, setPostTags } = useContext<TagsContextValue>(TagsContext);
+
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  // Function to handle clicks outside the dropdown
+  const handleClickOutside = (e: any) => {
+    console.log("RUNNNING");
+
+    if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+      setDisplayTypes(false);
+    }
+  };
+
+  useEffect(() => {
+    if (displayTypes) {
+      // Add event listener to handle clicks outside when dropdown is open
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      // Clean up the event listener when dropdown is closed
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [displayTypes]);
 
   return (
     <div className="relative flex w-full">
@@ -25,8 +50,8 @@ export default function Header({ username, time, profilePicture, postTypes, post
           <div className="relative">
             <button
               type="button"
-              className="mt-1 flex items-center rounded-full bg-primary p-1 px-3 text-sm"
-              onClick={() => toggleTypes(!displayTypes)}
+              className="mt-1 flex items-center rounded-full bg-primary px-2 py-1 text-xs"
+              onClick={() => setDisplayTypes(!displayTypes)}
             >
               {postType === "" ? (
                 <>
@@ -40,7 +65,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
               )}
             </button>
             {displayTypes && (
-              <div className="fixed z-10 mt-2 w-40 gap-2 rounded-xl border border-white/10 bg-black p-2 text-white">
+              <div ref={dropdownRef} className="fixed z-10 mt-2 w-40 gap-2 rounded-xl border border-white/10 bg-black p-2 text-white">
                 {postTypes.map((typeName, typeIndex) => {
                   return (
                     <button
@@ -49,7 +74,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
                       className="w-full text-nowrap rounded-lg px-2 py-1.5 text-left text-sm font-semibold hover:bg-blackLight"
                       onClick={() => {
                         setPostType(typeName);
-                        toggleTypes(false);
+                        setDisplayTypes(false);
                       }}
                     >
                       {typeName}
@@ -62,7 +87,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
 
           {postTags.map((tagName, tagIndex) => {
             return (
-              <div key={tagIndex} className="mt-1 flex flex-none items-center rounded-full bg-blackLight p-1 px-3 text-sm">
+              <div key={tagIndex} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
                 {tagName}
                 <button
                   type="button"
@@ -78,10 +103,11 @@ export default function Header({ username, time, profilePicture, postTypes, post
               </div>
             );
           })}
+
           <button
             type="button"
-            className="mt-1 flex items-center rounded-full bg-blackLight p-1 px-3 text-sm"
-            onClick={() => toggleMenu(!displayMenu)}
+            className="mt-1 flex items-center rounded-full bg-blackLight px-2 py-1 text-xs"
+            onClick={() => setDisplayMenu(!displayMenu)}
           >
             <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg" className="size-3">
               <path d="M6.0002 1.7L6.0002 11.3M10.8002 6.5L1.2002 6.5" stroke="white" strokeWidth="2" strokeLinecap="round" />
@@ -91,7 +117,7 @@ export default function Header({ username, time, profilePicture, postTypes, post
           {postTags.length < 1 && <p className="mt-1 text-xs text-white/75">Maximum 5 tags</p>}
         </div>
       </div>
-      {displayMenu && <TagsMenu toggleMenu={toggleMenu} />}
+      {displayMenu && <TagsMenu setDisplayMenu={setDisplayMenu} />}
     </div>
   );
 }

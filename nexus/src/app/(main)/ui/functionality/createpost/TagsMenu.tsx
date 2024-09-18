@@ -6,7 +6,7 @@ import { createClient } from "@/utils/supabase/client";
 
 import styles from "@/app/ui/styles.module.css";
 
-export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
+export default function TagsMenu({ setDisplayMenu }: { setDisplayMenu: Function }) {
   const { postTags, setPostTags } = useContext<TagsContextValue>(TagsContext);
   const [availableTags, setAvailableTags] = useState<AvailableTag[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -27,18 +27,17 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
     fetchTags();
   }, [searchQuery]);
 
-  //FIXEME: breaks +tagButton (sets false, then button sets back true)
-  // useEffect(() => {
-  //   function clikedOutside(event:MouseEvent) {
-  //     if (tagsMenuRef.current && !tagsMenuRef.current.contains(event.target)) {
-  //       toggleMenu(false);
-  //     }
-  //   }
-  //   document.addEventListener("mousedown", clikedOutside);
-  //   return () => {
-  //     document.removeEventListener("mousedown", clikedOutside);
-  //   };
-  // }, [tagsMenuRef]);
+  useEffect(() => {
+    function clikedOutside(e: any) {
+      if (tagsMenuRef.current && !tagsMenuRef.current.contains(e.target)) {
+        setDisplayMenu(false);
+      }
+    }
+    document.addEventListener("mousedown", clikedOutside);
+    return () => {
+      document.removeEventListener("mousedown", clikedOutside);
+    };
+  }, [tagsMenuRef]);
 
   return (
     <div
@@ -49,7 +48,7 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
         type="text"
         value={searchQuery}
         placeholder="Search tag"
-        className="rounded-full bg-blackLight px-4 py-2 focus:border focus:border-white/50 focus:outline-none"
+        className="mb-2 rounded-full bg-blackLight px-4 py-2 placeholder:text-white/50 focus:border focus:border-white/50 focus:outline-none"
         onChange={(e) => setSearchQuery(e.target.value)}
       />
       {availableTags.map((tag, tagIndex) => {
@@ -61,7 +60,7 @@ export default function TagsMenu({ toggleMenu }: { toggleMenu: Function }) {
             onClick={() => {
               if (!postTags.includes(tag.name) && postTags.length < 5) {
                 setPostTags([...postTags, tag.name]);
-                toggleMenu(false);
+                setDisplayMenu(false);
               }
             }}
           >

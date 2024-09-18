@@ -25,6 +25,7 @@ const config: Config = {
 
       colors: {
         primary: "rgb(var(--primary) / <alpha-value>)",
+        primaryHover: "rgb(var(--primaryHover) / <alpha-value>)",
         cyan: "rgb(var(--cyan) / <alpha-value>)",
         purple: "rgb(var(--purple) / <alpha-value>)",
 
@@ -35,6 +36,7 @@ const config: Config = {
         white: "rgb(var(--white) / <alpha-value>)",
 
         danger: "rgb(var(--danger) / <alpha-value>)",
+        dangerHover: "rgb(var(--dangerHover) / <alpha-value>)",
 
         bodybg: "rgb(var(--bodybg) / <alpha-value>)",
       },
