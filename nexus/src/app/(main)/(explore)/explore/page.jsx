@@ -102,7 +102,7 @@ export default function ProjectExplore() {
                     onClick={() => handleTagResultClick(tag.name)}
                   >
                     <p className="w-28 overflow-hidden text-ellipsis whitespace-nowrap text-nowrap">{tag.name}</p>
-                    <p className="text-xs font-medium text-white/75">{tag.num_posts} Posts</p>
+                    <p className="text-sm font-semibold opacity-75">{tag.num_posts} Posts</p>
                   </button>
                 ))
               ) : (

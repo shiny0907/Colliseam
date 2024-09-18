@@ -56,7 +56,7 @@ export default function TagsMenu({ setDisplayMenu }: { setDisplayMenu: Function 
           <button
             key={tagIndex}
             type="button"
-            className="w-full rounded-xl px-3 py-1 text-left hover:bg-blackLight"
+            className="w-full rounded-xl px-3 py-1.5 text-left hover:bg-blackLight"
             onClick={() => {
               if (!postTags.includes(tag.name) && postTags.length < 5) {
                 setPostTags([...postTags, tag.name]);
@@ -65,7 +65,7 @@ export default function TagsMenu({ setDisplayMenu }: { setDisplayMenu: Function 
             }}
           >
             <h1 className="font-semibold text-white">{tag.name}</h1>
-            <p className="text-xs font-medium text-white/75">{tag.num_posts + (tag.num_posts > 1 ? " posts" : " post")}</p>
+            <p className="text-sm font-semibold opacity-75">{tag.num_posts + (tag.num_posts > 1 ? " posts" : " post")}</p>
           </button>
         );
       })}

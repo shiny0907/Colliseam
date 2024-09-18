@@ -27,7 +27,7 @@ export default function SearchResults({ searchResults, onTagResultClick }) {
                     <div key={data.slug} className="flex w-full items-center hover:bg-blackLight">
                       <button className="flex-grow py-3 pl-8 text-start font-semibold" onClick={() => onTagResultClick(data.name)}>
                         <p>{data.name}</p>
-                        <p className="text-xs font-medium text-white/75">{data.num_posts} posts</p>
+                        <p className="text-sm font-semibold opacity-75">{data.num_posts} posts</p>
                       </button>
                       <TagFollowButton
                         targetTag={data.slug}
@@ -54,7 +54,7 @@ export default function SearchResults({ searchResults, onTagResultClick }) {
                     <div key={data.id} className="flex w-full items-center hover:bg-blackLight">
                       <Link href={`/projects/${data.name.toLowerCase().replace(/ /g, "-")}`} className="flex-grow py-3 pl-8 text-start font-semibold">
                         <p>{data.name}</p>
-                        <p className="text-xs font-medium text-white/75">{data.full_name}</p>
+                        <p className="text-sm font-semibold opacity-75">{data.full_name}</p>
                       </Link>
                     </div>
                   ))
@@ -75,7 +75,7 @@ export default function SearchResults({ searchResults, onTagResultClick }) {
                     <div key={data.username} className="flex w-full items-center hover:bg-blackLight">
                       <Link href={`/profile/${data.username}`} className="flex-grow py-3 pl-8 text-start font-semibold">
                         <p>{data.full_name}</p>
-                        <p className="text-xs font-medium text-white/75">{data.num_followers} followers</p>
+                        <p className="text-sm font-semibold opacity-75">{data.num_followers} followers</p>
                       </Link>
                       <UserFollowButton
                         targetUsername={data.username}
