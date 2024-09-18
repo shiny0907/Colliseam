@@ -48,7 +48,7 @@ export function UserFollowButton({
       onMouseLeave={() => setIsHovered(false)}
       disabled={isLoading}
     >
-      {isFollowing && isHovered ? "Unfollow" : isFollowing ? "Followed" : initialIsFollowed ? "Follow back" : "Follow"}
+      {isFollowing && isHovered ? "Unfollow" : isFollowing ? "Following" : initialIsFollowed ? "Follow back" : "Follow"}
     </button>
   );
 }
@@ -96,7 +96,7 @@ export function TagFollowButton({
       onMouseLeave={() => setIsHovered(false)}
       disabled={isLoading}
     >
-      {isFollowing && isHovered ? "Unfollow" : isFollowing ? "Followed" : "Follow"}
+      {isFollowing && isHovered ? "Unfollow" : isFollowing ? "Following" : "Follow"}
     </button>
   );
 }
