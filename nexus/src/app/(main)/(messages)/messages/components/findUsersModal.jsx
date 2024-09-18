@@ -68,7 +68,7 @@ export default function FindUsersModal({ onClose }) {
   return (
     <>
       <div className={`no-scrollbar top-0 flex h-full w-full items-center justify-center overflow-hidden`}>
-        <div className="h-[23.5rem] w-80 overflow-hidden rounded-3xl border border-blackLight bg-black p-3">
+        <div className="h-[23.5rem] w-80 overflow-hidden rounded-3xl border border-blackLight bg-black p-5">
           <div className="h-full w-full overflow-y-clip">
             {/* <input type="text" 
                             className="h-5 w-full text-white rounded-3xl bg-blackLight focus:outline-none border border-gray2  p-4 "
@@ -104,18 +104,17 @@ export default function FindUsersModal({ onClose }) {
                     <div className="flex items-center gap-2">
                       <Avatar
                         alt={item.username}
-                        className="flex-shrink-0"
-                        size="sm"
+                        className="size-10 rounded-full flex-shrink-0"
                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${item.avatar_url}`}
                       />
                       <div className="flex flex-col">
-                        <span className="text-small text-white">{item.username}</span>
-                        <span className="text-sm text-gray2">{item.aboutme.title}</span>
+                        <span className="text-base font-bold">{item.username}</span>
+                        <span className="text-sm font-semibold opacity-75">{item.aboutme.title}</span>
                       </div>
                     </div>
                     <Button
                       onPress={() => messageUser(item.username)}
-                      className="shadow-small mr-0.5 rounded-full border-2 border-blackLight text-sm font-medium text-white hover:bg-blackLight"
+                      className="mr-0.5 rounded-full border-2 border-blackLight text-sm font-medium text-white hover:bg-blackLight"
                     >
                       Message
                     </Button>
