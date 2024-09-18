@@ -77,7 +77,7 @@ export default function WritingArea({ id }: { id: string }) {
             strokeLinejoin="round"
           />
         </svg>
-        <p className="text-sm font-semibold">{files.length ? "Add more" : "Add"}</p>
+        <p className="text-sm text-white/50 hover:text-white font-medium">{files.length ? "Add more" : "Add"}</p>
         <input type="file" className="hidden" onChange={fileHandler} multiple />
       </label>
     </div>
