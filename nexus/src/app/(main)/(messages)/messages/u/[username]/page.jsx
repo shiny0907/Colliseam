@@ -256,7 +256,7 @@ export default function Messages({ params }) {
             <div ref={chatEndRef}></div>
           </div>
         </div>
-        <div className="row-start-3 p-3 px-5">
+        <div className="row-start-3 p-5">
           <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-2 focus-within:border-white/50">
             <div className="flex gap-2">
               <button>
