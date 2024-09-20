@@ -212,11 +212,12 @@ export default function Messages({ params }) {
                   new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 ||
                   message.sender_id !== prevMessage.sender_id;
 
+                // const isSender = index >= 3 && index <= 6 ? false : true; // For checking both receiver and sender messages
                 const isSender = message.sender_id === senderInfo.id;
 
                 return (
                   <div key={index} className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}>
-                    <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} max-w-full`}>
+                    <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} w-3/4`}>
                       {isSender && showAvatarAndTime && (
                         <Image
                           width={40}
@@ -245,7 +246,10 @@ export default function Messages({ params }) {
                             {/* <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} /> */}
                           </div>
                         )}
-                        <div className={`rounded-3xl bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}>
+                        <div
+                          className={`rounded-3xl bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
+                          style={{ wordBreak: "break-word" }}
+                        >
                           <p className="text-white">{message?.content?.message}</p>
                         </div>
                       </div>
