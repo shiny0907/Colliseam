@@ -5,8 +5,10 @@ import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 
 import styles from "@/app/ui/styles.module.css";
-import { CallIcon, EmojiIcon, UserIcon } from "../../components/MessagesIcons";
 import { BiPlus } from "react-icons/bi";
+
+import { CallIcon, UserIcon } from "../../components/MessagesIcons";
+import EmojiPicker from "../../components/EmojiPicker";
 
 export default function Messages({ params }) {
   const supabase = createClient();
@@ -24,7 +26,6 @@ export default function Messages({ params }) {
     error: undefined,
   });
 
-  const chatEndRef = useRef(null);
   const intervalRef = useRef(null);
   const connectionSpeedRef = useRef(3000); // Initial interval is set to 3 seconds
 
@@ -179,11 +180,6 @@ export default function Messages({ params }) {
     }
   }, [senderInfo.id, recipientInfo.id]);
 
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-  // chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-
   return (
     <div className="sticky top-0 h-screen">
       <div className="grid h-full grid-rows-[auto_1fr_auto]">
@@ -242,8 +238,6 @@ export default function Messages({ params }) {
                         {showAvatarAndTime && (
                           <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
                             <p className="mb-1 text-xs font-medium text-white/75">{isSender ? senderInfo.username : recipientInfo.username}</p>
-                            {/* <p className="font-semibold text-white">{isSender ? senderInfo.username : recipientInfo.username}</p> */}
-                            {/* <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} /> */}
                           </div>
                         )}
                         <div
@@ -257,7 +251,6 @@ export default function Messages({ params }) {
                   </div>
                 );
               })}
-            <div ref={chatEndRef}></div>
           </div>
         </div>
         <div className="row-start-3 p-5">
@@ -266,9 +259,7 @@ export default function Messages({ params }) {
               <button>
                 <BiPlus className="h-[24px] w-[24px] text-white opacity-50" />
               </button>
-              <button>
-                <EmojiIcon />
-              </button>
+              <EmojiPicker inputRef={inputRef} />
 
               <div className="mx-1 w-[1px] rounded-lg bg-white/10"></div>
             </div>
