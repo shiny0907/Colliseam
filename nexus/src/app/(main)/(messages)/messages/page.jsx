@@ -13,7 +13,7 @@ export default function Messages() {
           <div className=" text-white flex flex-col items-center">
             <h1 className="font-bold text-3xl">Your Messages</h1>
             <p className="text-lg font-semibold text-white/75">Start a conversation with someone!</p>
-            <button onClick={onOpen} className=" bg-primary font-bold text-sm px-4 py-2 mt-5 rounded-full hover:bg-[#2D4FFF]">Message</button>
+            <button onClick={onOpen} className=" bg-primary font-bold text-sm px-4 py-2 mt-5 rounded-full hover:primaryHover">Message</button>
           </div>
         {/* </div> */}
       </div>

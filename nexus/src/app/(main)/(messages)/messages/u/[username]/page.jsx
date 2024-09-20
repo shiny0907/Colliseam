@@ -241,7 +241,7 @@ export default function Messages({ params }) {
                           </div>
                         )}
                         <div
-                          className={`rounded-3xl bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
+                          className={`rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
                           style={{ wordBreak: "break-word" }}
                         >
                           <p className="text-white">{message?.content?.message}</p>
