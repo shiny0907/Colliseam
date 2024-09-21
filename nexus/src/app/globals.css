@@ -465,3 +465,9 @@ input[type="number"] {
 .Checkbox ::before {
   display: none;
 }
+
+em-emoji-picker {
+  --border-radius: 20px;
+  --rgb-accent: var(--primary);
+  --rgb-background: var(--black);
+}
