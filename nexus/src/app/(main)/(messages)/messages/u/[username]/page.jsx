@@ -193,15 +193,15 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pb-5 pr-2 ${styles.scroll}`}>
+      <section className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pr-2 ${styles.scroll}`}>
         {Array.isArray(messages) &&
           messages.map((message, index) => {
             const prevMessage = messages[index - 1];
             const showAvatarAndTime =
               !prevMessage || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || message.sender_id !== prevMessage.sender_id;
 
-            const isSender = index >= 3 && index <= 6 ? false : true; // For checking both receiver and sender messages
-            // const isSender = message.sender_id === senderInfo.id;
+            // const isSender = index >= 3 && index <= 6 ? false : true; // For checking both receiver and sender messages
+            const isSender = message.sender_id === senderInfo.id;
 
             return (
               <div
@@ -246,14 +246,14 @@ export default function Messages({ params }) {
                         <div
                           className={`absolute top-1/2 flex -translate-y-1/2 gap-2 ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
                         >
-                          <button className="cursor-pointer">
-                            <EmojiIcon />
+                          <button className="cursor-pointer opacity-75 hover:opacity-100">
+                            <EmojiIcon/>
                           </button>
-                          <button className="cursor-pointer">
-                            <ReplyIcon />
+                          <button className="cursor-pointer opacity-75 hover:opacity-100">
+                            <ReplyIcon/>
                           </button>
-                          <button className="cursor-pointer">
-                            <HiDotsHorizontal className="text-2xl text-white" />
+                          <button className="cursor-pointer ">
+                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
                           </button>
                         </div>
                       )}
@@ -272,7 +272,7 @@ export default function Messages({ params }) {
         <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-2 focus-within:border-white/50">
           <div className="flex gap-2">
             <button>
-              <BiPlus className="h-[24px] w-[24px] text-white opacity-50" />
+              <BiPlus className="h-[24px] w-[24px] text-white opacity-75 hover:opacity-100" />
             </button>
             <EmojiPicker
               showPicker={showPicker}
@@ -300,7 +300,7 @@ export default function Messages({ params }) {
             ref={inputRef}
           />
 
-          <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151580]"}`}>
+          <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151575]"}`}>
             <svg
               className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
               width="35"

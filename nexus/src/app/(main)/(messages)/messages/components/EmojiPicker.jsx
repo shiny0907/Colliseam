@@ -42,7 +42,7 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
 
   return (
     <div className="relative flex items-center">
-      <button onClick={() => setShowPicker(!showPicker)} className={showPicker ? "opacity-75" : "opacity-50"}>
+      <button onClick={() => setShowPicker(!showPicker)} className={showPicker ? "opacity-100" : "opacity-75"}>
         <EmojiIcon />
       </button>
       <AnimatePresence>
