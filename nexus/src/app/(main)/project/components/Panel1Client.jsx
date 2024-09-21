@@ -41,7 +41,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
     try {
       const { data: {user}, error: userError } = await supabase.auth.getUser();
       const { data, error } = await supabase.from("project_questionaire").select("*").eq("project_name", prjName);
-      console.log('Data:', data);
+      // console.log('Data:', data);
       if (error) throw error;
       if (data[0].questions[0] !== "") {
         setQuestionaireExists(true);

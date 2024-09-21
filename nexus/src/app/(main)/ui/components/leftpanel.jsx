@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect, useContext } from "react";
 import LeftPnlSect1 from "./panelsections/leftpnl-sect1";
 import LeftPnlProjects from "./panelsections/leftpnl-projects";
 import LeftPnlPFP from "./panelsections/leftpnl-pfp";
@@ -7,9 +8,7 @@ import Notifications from "@/app/(main)/ui/components/Notifications/Notification
 import styles from "@/app/ui/styles.module.css";
 
 import { NexusIcon } from "./panelsections/icons";
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useContext } from "react";
 
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 import Drawer from "react-modern-drawer";
@@ -17,15 +16,18 @@ import Drawer from "react-modern-drawer";
 import "react-modern-drawer/dist/index.css";
 
 export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
+  const [refreshKey, setRefreshKey] = useState(0);
+
   useEffect(() => {
     document.body.classList.remove("no-scrollbar");
+    // Refresh LeftPnlProjects once on page load
+    setRefreshKey(prevKey => prevKey + 1);
   }, []);
 
   const { isToggled, toggleState } = useContext(GlobalStateContext);
 
   return (
     <>
-      {/* <div className=""> */}
       <div className="sticky top-0 z-[60] flex h-screen flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
         <div className={`flex flex-grow flex-col items-center overflow-y-scroll bg-black pb-8 pl-1.5 ${styles.scroll}`}>
           <Link href="/home" className="my-5 px-2.5">
@@ -34,7 +36,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
             </div>
           </Link>
           <LeftPnlSect1 />
-          <LeftPnlProjects uid={uuid} />
+          <LeftPnlProjects key={refreshKey} />
         </div>
 
         <div className="sticky bottom-0 z-[800] w-full">

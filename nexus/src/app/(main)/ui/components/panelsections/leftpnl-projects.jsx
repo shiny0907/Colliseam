@@ -31,7 +31,14 @@ export default function LeftPnlProjects() {
 
   const getProjects = async (userId) => {
     try {
-      const { data: projectData, error: projectError } = await supabase.from("projects").select("name, avatar_url, id").eq("owner", userId);
+      const { data: projectData, error: projectError } = await supabase
+        .from("projects")
+        .select("name, avatar_url, id")
+        .or(`owner.eq.${userId},list_members.cs.{${userId}}`);
+
+      if (projectError) {
+        console.error("Error fetching projects:", projectError);
+      }
 
       if (projectError) {
         console.log("Error fetching projects: ", projectError.message);
