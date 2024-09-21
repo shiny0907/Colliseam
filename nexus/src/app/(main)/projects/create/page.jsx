@@ -35,6 +35,7 @@ export default function CreateProject() {
   const [about, setAbout] = useState("");
   const [lookingFor, setLookingFor] = useState("");
   const [budget, setBudget] = useState("");
+  const [budgetOrNone, setBudgetOrNone] = useState("budget");
 
   const [selectedPayType, setSelectedPayType] = useState("Hr");
 
@@ -116,7 +117,7 @@ export default function CreateProject() {
     formData.append("about", about);
     formData.append("looking_for", JSON.stringify(roles));
     formData.append("tags", JSON.stringify(chosenTags));
-    formData.append("budget", budgetOrNone === "budget" ? budget : "");
+    formData.append("budget", budgetOrNone === "budget" ? budget : "0");
 
     const { data: projectsData, error } = await supabase.from("projects").select("*");
     // console.log('Logging projects data  ' + projectsData)
@@ -173,10 +174,6 @@ export default function CreateProject() {
     }
 
     setError(validationErrors);
-
-    if (budgetOrNone === "none") {
-      setBudget("0");
-    }
 
     if (Object.values(validationErrors).every((error) => error === "")) {
       createProjectFinal();
@@ -482,10 +479,10 @@ export default function CreateProject() {
                     className="scrollbar-none w-full resize-none rounded-2xl bg-blackLight p-4 font-normal text-white placeholder:text-white/50 focus:border-none focus:border-white/50 focus:outline-none focus:ring-primary focus:ring-opacity-50"
                   />
 
-                  <div className="mt-2 flex justify-end gap-3">
+                  {/* <div className="mt-2 flex justify-end gap-3">
                     <button className="button bg-blackLight">Cancel</button>
-                    <button className="button bg-primary">Done</button>
-                  </div>
+                    <button className="button bg-primary" onClick={``}>Done</button>
+                  </div> */}
                 </div>
               ))}
               <button
@@ -508,7 +505,7 @@ export default function CreateProject() {
             <div className="flex flex-col">
               <div className="flex items-center gap-4">
                 <label
-                  style={isPayNone ? { opacity: 0.4 } : {}}
+                  style={budgetOrNone === "none" ? { opacity: 0.4 } : {}}
                   htmlFor="budget"
                   className="flex w-[15rem] items-center rounded-full bg-blackLight pl-3 pr-1 duration-200"
                 >
@@ -520,10 +517,10 @@ export default function CreateProject() {
                     max={5000}
                     name="budget"
                     placeholder="Type Here"
-                    disabled={isPayNone}
+                    disabled={budgetOrNone === "none"}
                     className="mx-2 h-10 flex-1 bg-transparent focus:outline-none"
                     required
-                    value={isPayNone ? "" : budget}
+                    value={budgetOrNone === "none" ? "" : budget}
                     onChange={(e) => {
                       setBudget(e.target.value);
                       setError({ ...error, budget: "" });
@@ -561,8 +558,13 @@ export default function CreateProject() {
                   classNames={{
                     wrapper: "bg-blackLight border-none outline-none",
                   }}
-                  value={isPayNone}
-                  onValueChange={setIsPayNone}
+                  isSelected={budgetOrNone === "none"}
+                  onValueChange={(isChecked) => {
+                    setBudgetOrNone(isChecked ? "none" : "budget");
+                    if (isChecked) {
+                      setBudget("");
+                    }
+                  }}
                   radius="full"
                 >
                   None
