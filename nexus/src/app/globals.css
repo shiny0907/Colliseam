@@ -470,4 +470,11 @@ em-emoji-picker {
   --border-radius: 20px;
   --rgb-accent: var(--primary);
   --rgb-background: var(--black);
+
+  /* Text color */
+  --rgb-color: 222, 222, 222;
+
+  /* --color-border-over: rgba(0, 0, 0, 0.1);
+  --color-border: rgba(0, 0, 0, 0.05);
+  --rgb-input: 255, 235, 235; */
 }
