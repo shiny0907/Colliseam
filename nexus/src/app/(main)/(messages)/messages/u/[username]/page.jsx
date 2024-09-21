@@ -5,8 +5,15 @@ import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 
 import styles from "@/app/ui/styles.module.css";
-import { CallIcon, EmojiIcon, UserIcon } from "../../components/MessagesIcons";
+
+// Icons
 import { BiPlus } from "react-icons/bi";
+import { EmojiIcon, ReplyIcon } from "../../components/MessagesIcons";
+import { HiDotsHorizontal } from "react-icons/hi";
+
+// Components
+import MessagesNav from "../../components/MessagesNav";
+import EmojiPicker from "../../components/EmojiPicker";
 
 export default function Messages({ params }) {
   const supabase = createClient();
@@ -24,7 +31,9 @@ export default function Messages({ params }) {
     error: undefined,
   });
 
-  const chatEndRef = useRef(null);
+  const [showMessageHover, setShowMessageHover] = useState(false);
+  const [showPicker, setShowPicker] = useState(false);
+
   const intervalRef = useRef(null);
   const connectionSpeedRef = useRef(3000); // Initial interval is set to 3 seconds
 
@@ -179,131 +188,137 @@ export default function Messages({ params }) {
     }
   }, [senderInfo.id, recipientInfo.id]);
 
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-  // chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-
   return (
-    <div className="sticky top-0 h-screen">
-      <div className="grid h-full grid-rows-[auto_1fr_auto]">
-        <div className="row-start-1 flex justify-between border-b border-white/10 px-5 py-[1.13rem] text-white">
-          <div>
-            <h1 className="text-base font-bold">{params.username}</h1>
-            <p className="text-sm font-semibold opacity-75">{recipientInfo?.aboutme?.title || "..."}</p>
-          </div>
-          <div className="flex items-center gap-4">
-            <button>
-              <CallIcon size={25} />
-            </button>
+    <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
+      <MessagesNav params={params} recipientInfo={recipientInfo} />
 
-            <button>
-              <UserIcon size={25} />
-            </button>
-          </div>
-        </div>
-        <div className={`row-start-2 overflow-y-auto px-5 pb-5 pr-2 ${styles.scroll}`}>
-          <div className="flex h-full flex-col space-y-1">
-            {Array.isArray(messages) &&
-              messages.map((message, index) => {
-                const prevMessage = messages[index - 1];
-                const showAvatarAndTime =
-                  !prevMessage ||
-                  new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 ||
-                  message.sender_id !== prevMessage.sender_id;
+      {/* Chat Section */}
+      <section className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pr-2 ${styles.scroll}`}>
+        {Array.isArray(messages) &&
+          messages.map((message, index) => {
+            const prevMessage = messages[index - 1];
+            const showAvatarAndTime =
+              !prevMessage || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || message.sender_id !== prevMessage.sender_id;
 
-                const isSender = message.sender_id === senderInfo.id;
+            // const isSender = index >= 3 && index <= 6 ? false : true; // For checking both receiver and sender messages
+            const isSender = message.sender_id === senderInfo.id;
 
-                return (
-                  <div key={index} className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}>
-                    <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} max-w-full`}>
-                      {isSender && showAvatarAndTime && (
-                        <Image
-                          width={40}
-                          height={40}
-                          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo?.avatar_url}`}
-                          alt={senderInfo.username}
-                          className="size-10 rounded-full"
-                        />
-                      )}
-                      {!isSender && showAvatarAndTime && (
-                        <Image
-                          width={40}
-                          height={40}
-                          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${recipientInfo?.avatar_url}`}
-                          alt={recipientInfo.username}
-                          className="size-10 rounded-full"
-                        />
-                      )}
-                      <div
-                        className={`flex max-w-full flex-col ${isSender && !showAvatarAndTime ? "mr-12" : ""} ${!isSender && !showAvatarAndTime ? "ml-12" : ""}`}
-                      >
-                        {showAvatarAndTime && (
-                          <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
-                            <p className="mb-1 text-xs font-medium text-white/75">{isSender ? senderInfo.username : recipientInfo.username}</p>
-                            {/* <p className="font-semibold text-white">{isSender ? senderInfo.username : recipientInfo.username}</p> */}
-                            {/* <TimeAgo className="text-xs font-medium text-white/75" date={message.created_at} /> */}
-                          </div>
-                        )}
-                        <div className={`rounded-3xl bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}>
-                          <p className="text-white">{message?.content?.message}</p>
-                        </div>
+            return (
+              <div
+                onPointerEnter={() => setShowMessageHover(index)}
+                onPointerLeave={() => setShowMessageHover(null)}
+                key={index}
+                className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}
+              >
+                <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} w-3/4`}>
+                  {isSender && showAvatarAndTime && (
+                    <Image
+                      width={40}
+                      height={40}
+                      src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo?.avatar_url}`}
+                      alt={senderInfo.username}
+                      className="size-10 rounded-full"
+                    />
+                  )}
+                  {!isSender && showAvatarAndTime && (
+                    <Image
+                      width={40}
+                      height={40}
+                      src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${recipientInfo?.avatar_url}`}
+                      alt={recipientInfo.username}
+                      className="size-10 rounded-full"
+                    />
+                  )}
+                  <div
+                    className={`flex max-w-full flex-col ${isSender && !showAvatarAndTime ? "mr-12" : ""} ${!isSender && !showAvatarAndTime ? "ml-12" : ""}`}
+                  >
+                    {showAvatarAndTime && (
+                      <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
+                        <p className="mb-1 text-xs font-medium text-white/75">{isSender ? senderInfo.username : recipientInfo.username}</p>
                       </div>
+                    )}
+                    <div
+                      className={`relative rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
+                      style={{ wordBreak: "break-word" }}
+                    >
+                      {/* Hover */}
+                      {showMessageHover === index && (
+                        <div
+                          className={`absolute top-1/2 flex -translate-y-1/2 gap-2 px-2 ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                        >
+                          <button className="cursor-pointer opacity-75 hover:opacity-100">
+                            <EmojiIcon />
+                          </button>
+                          <button className="cursor-pointer opacity-75 hover:opacity-100">
+                            <ReplyIcon />
+                          </button>
+                          <button className="cursor-pointer">
+                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                          </button>
+                        </div>
+                      )}
+
+                      <p className="text-white">{message?.content?.message}</p>
                     </div>
                   </div>
-                );
-              })}
-            <div ref={chatEndRef}></div>
-          </div>
-        </div>
-        <div className="row-start-3 p-5">
-          <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-2 focus-within:border-white/50">
-            <div className="flex gap-2">
-              <button>
-                <BiPlus className="h-[24px] w-[24px] text-white opacity-50" />
-              </button>
-              <button>
-                <EmojiIcon />
-              </button>
+                </div>
+              </div>
+            );
+          })}
+      </section>
 
-              <div className="mx-1 w-[1px] rounded-lg bg-white/10"></div>
-            </div>
-
-            <input
-              type="text"
-              value={newMessage.message}
-              onChange={(e) =>
-                setNewMessage((prevMessages) => ({
-                  ...prevMessages,
-                  message: e.target.value,
-                }))
-              }
-              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-              className="w-full rounded-r-full bg-blackLight px-3 py-2 text-white placeholder:text-white/50 focus:outline-none"
-              placeholder="Message..."
-              ref={inputRef}
+      {/* Input Section */}
+      <section className="row-start-3 p-5">
+        <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-2 focus-within:border-white/50">
+          <div className="flex gap-2">
+            <button>
+              <BiPlus className="h-[24px] w-[24px] text-white opacity-75 hover:opacity-100" />
+            </button>
+            <EmojiPicker
+              showPicker={showPicker}
+              setShowPicker={setShowPicker}
+              newMessage={newMessage}
+              setNewMessage={setNewMessage}
+              inputRef={inputRef}
             />
 
-            <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151580]"}`}>
-              <svg
-                className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
-                width="35"
-                height="35"
-                viewBox="0 0 35 35"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M13.8855 12.0006L23.5493 12.2363M23.5493 12.2363L23.785 21.9001M23.5493 12.2363L12.2356 23.5501"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+            <div className="mx-1 w-[1px] rounded-lg bg-white/10"></div>
           </div>
+
+          <input
+            type="text"
+            value={newMessage.message}
+            onChange={(e) =>
+              setNewMessage((prevMessages) => ({
+                ...prevMessages,
+                message: e.target.value,
+              }))
+            }
+            onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+            className="w-full rounded-r-full bg-blackLight px-3 py-2 text-white placeholder:text-white/50 focus:outline-none"
+            placeholder="Message..."
+            ref={inputRef}
+          />
+
+          <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151575]"}`}>
+            <svg
+              className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
+              width="35"
+              height="35"
+              viewBox="0 0 35 35"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M13.8855 12.0006L23.5493 12.2363M23.5493 12.2363L23.785 21.9001M23.5493 12.2363L12.2356 23.5501"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

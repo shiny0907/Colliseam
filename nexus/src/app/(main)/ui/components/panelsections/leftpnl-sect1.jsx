@@ -109,7 +109,7 @@ export default function LeftPnlSect1() {
           }}
           content={"Create Post"}
         >
-          <button className="mt-2 rounded-full border border-transparent bg-primary p-2.5 hover:bg-[#2D4FFF]" onClick={onOpen}>
+          <button className="mt-2 rounded-full border border-transparent bg-primary p-2.5 hover:bg-primaryHover" onClick={onOpen}>
             <svg className="stroke-white" width="29" height="29" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
             </svg>

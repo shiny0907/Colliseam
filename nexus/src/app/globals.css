@@ -13,8 +13,8 @@
 }
 
 :root {
-  --primary: 39 70 230;
-  --primaryHover: 45 79 255;
+  --primary: 65 120 230;
+  --primaryHover: 52 111 229;
 
   --cyan: 0 194 255;
   --purple: 143 90 255;
@@ -25,8 +25,8 @@
 
   --white: 255 255 255;
 
-  --danger: 255 56 56;
-  --dangerHover: 255 42 26;
+  --danger: 255 0 0;
+  --dangerHover: 235 0 0;
 
   --bodybg: 17 17 17;
 }
@@ -464,4 +464,17 @@ input[type="number"] {
 
 .Checkbox ::before {
   display: none;
+}
+
+em-emoji-picker {
+  --border-radius: 20px;
+  --rgb-accent: var(--primary);
+  --rgb-background: var(--black);
+
+  /* Text color */
+  --rgb-color: 222, 222, 222;
+
+  /* --color-border-over: rgba(0, 0, 0, 0.1);
+  --color-border: rgba(0, 0, 0, 0.05);
+  --rgb-input: 255, 235, 235; */
 }
