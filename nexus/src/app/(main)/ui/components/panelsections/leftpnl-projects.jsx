@@ -73,8 +73,9 @@ export default function LeftPnlProjects() {
             content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
           }}
           content={prj.name}
+          key={prj.id}
         >
-          <ProjectItem key={prj.id} name={prj.name} title={prj.name} image={prj.avatar_url} />
+          <ProjectItem name={prj.name} title={prj.name} image={prj.avatar_url} />
         </Tooltip>
       ))}
 

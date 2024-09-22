@@ -7,7 +7,7 @@ import Image from "next/image";
 import styles from "@/app/ui/styles.module.css";
 
 // Icons
-import { BiPlus } from "react-icons/bi";
+import { BiChevronDown, BiPlus } from "react-icons/bi";
 import { EmojiIcon, ReplyIcon } from "../../components/MessagesIcons";
 import { HiDotsHorizontal } from "react-icons/hi";
 
@@ -33,6 +33,16 @@ export default function Messages({ params }) {
 
   const [showMessageHover, setShowMessageHover] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
+  const [showScrollButton, setShowScrollButton] = useState(false);
+
+  const scrollToBottom = () => {
+    chatEndRef.current?.scrollIntoView({ behavior: "instant" });
+  };
+
+  const inputRef = useRef(null);
+  const chatContainerRef = useRef(null);
+  const chatEndRef = useRef(null);
+  const isFirstMessageLoadCompleted = useRef(false);
 
   const intervalRef = useRef(null);
   const connectionSpeedRef = useRef(3000); // Initial interval is set to 3 seconds
@@ -96,6 +106,14 @@ export default function Messages({ params }) {
       updateFetchInterval(); // Update the interval with the new duration
     } catch (error) {
       console.error(error);
+    } finally {
+      // After messages load the first time... Scroll to bottom
+      if (!isFirstMessageLoadCompleted.current) {
+        isFirstMessageLoadCompleted.current = true;
+        setTimeout(() => {
+          scrollToBottom();
+        }, 100);
+      }
     }
   };
 
@@ -161,21 +179,41 @@ export default function Messages({ params }) {
     }
   };
 
-  const inputRef = useRef(null);
-
   useEffect(() => {
     getUsersInfo();
 
+    // Focus input field on keydown
     const handleKeyDown = (e) => {
       if (document.activeElement !== inputRef.current) {
         inputRef.current.focus();
       }
     };
 
+    const handleScroll = () => {
+      if (chatContainerRef.current) {
+        const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+        const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+
+        if (scrolledFromBottom > 500) {
+          setShowScrollButton(true);
+        } else {
+          setShowScrollButton(false);
+        }
+      }
+    };
+
+    if (chatContainerRef.current) {
+      chatContainerRef.current.addEventListener("scroll", handleScroll);
+    }
+
     document.addEventListener("keydown", handleKeyDown);
 
+    // Cleanup event listeners on unmount
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      if (chatContainerRef.current) {
+        chatContainerRef.current.removeEventListener("scroll", handleScroll);
+      }
     };
   }, []);
 
@@ -190,10 +228,18 @@ export default function Messages({ params }) {
 
   return (
     <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
+      {/* scroll back down btn */}
+      <div
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-3 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+      >
+        <BiChevronDown />
+      </div>
+
+      {/* Navbar */}
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pr-2 ${styles.scroll}`}>
+      <section ref={chatContainerRef} className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pr-2 ${styles.scroll}`}>
         {Array.isArray(messages) &&
           messages.map((message, index) => {
             const prevMessage = messages[index - 1];
@@ -265,6 +311,7 @@ export default function Messages({ params }) {
               </div>
             );
           })}
+        <div ref={chatEndRef}></div>
       </section>
 
       {/* Input Section */}
