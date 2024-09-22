@@ -6,6 +6,7 @@ import { createClient } from "@/utils/supabase/client";
 
 import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@nextui-org/react";
+import { usePathname } from "next/navigation.js";
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -58,26 +59,37 @@ export default function LeftPnlProjects() {
 
   const svgRef = useRef(null);
 
+  const pathname = usePathname();
+
   return (
     <div className="mt-5 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-3">
-      {projects.map((prj) => (
-        <Tooltip
-          offset={25}
-          placement="right"
-          showArrow={true}
-          classNames={{
-            base: [
-              // arrow styles
-              "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
-            ],
-            content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
-          }}
-          content={prj.name}
-          key={prj.id}
-        >
-          <ProjectItem name={prj.name} title={prj.name} image={prj.avatar_url} />
-        </Tooltip>
-      ))}
+      {projects.map((prj) => {
+        const isActive = pathname === `/project/${prj.name}`;
+
+        return (
+          <Tooltip
+            offset={25}
+            placement="right"
+            showArrow={true}
+            classNames={{
+              base: [
+                // arrow styles
+                "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+              ],
+              content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+            }}
+            content={prj.name}
+            key={prj.id}
+          >
+            <div className="group relative w-12">
+              <div
+                className={`${isActive ? "h-[70%] scale-x-100 bg-primary" : "bg-white"} absolute -left-[17px] top-1/2 h-3 w-[6px] origin-left -translate-y-1/2 scale-x-0 rounded-r-full duration-100 group-hover:scale-100 group-hover:scale-x-100`}
+              ></div>
+              <ProjectItem name={prj.name} title={prj.name} image={prj.avatar_url} />
+            </div>
+          </Tooltip>
+        );
+      })}
 
       <Tooltip
         offset={25}
