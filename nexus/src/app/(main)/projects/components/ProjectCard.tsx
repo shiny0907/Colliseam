@@ -60,7 +60,7 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
   
   
   return (
-    <div className="flex flex-col text-white rounded-3xl max-w-[20rem] max-h-[30.2rem] border-blackLight border shrink-0 select-none">
+    <div className="flex flex-col text-white rounded-2xl max-w-[20rem] max-h-[30.2rem] border-blackLight border shrink-0 select-none">
       <div className='w-full max-w-full'>
         {thumbnail_url && (
           <Link href={`/project/${name}`} className='hover:cursor-pointer'>
@@ -71,7 +71,7 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
               height={400} 
               layout="responsive" 
               objectFit="contain" 
-              className='rounded-t-3xl' 
+              className='rounded-t-2xl' 
             />
           </Link>
         )}

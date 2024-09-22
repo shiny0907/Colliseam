@@ -84,7 +84,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
           </div>
 
           <div 
-            className={`flex space-x-2 overflow-x-hidden ${styles.projectsGrid}`} 
+            className={`flex space-x-5 overflow-x-hidden ${styles.projectsGrid}`} 
             ref={(el) => (scrollRefs.current[tag] = el)}
             onMouseDown={(e) => handleMouseDown(e, tag)}
             onMouseLeave={handleMouseLeave}
