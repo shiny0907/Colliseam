@@ -298,7 +298,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
           type="button"
           disabled={!submitable}
           onClick={() => submitPost()}
-          className={"rounded-full px-4 py-2 text-sm font-bold " + (submitable ? "bg-primary" : "bg-primary/50")}
+          className={"rounded-full px-4 py-2 text-sm font-bold " + (submitable ? "bg-primary text-white" : "bg-primary/50 text-white/50")}
         >
           Post
         </button>

@@ -107,7 +107,7 @@ export default function CreateProjectPost({ onClose, projectID }) {
             placeholder="Type Here"
             aria-label="Tag Input"
             id="tagInput"
-            className="flex-grow bg-blackLight font-normal text-white placeholder-[#ffffff77] outline-none"
+            className="flex-grow bg-blackLight font-normal text-white placeholder-white/75 outline-none"
             isLoading={availableTags.isLoading}
             inputValue={availableTags.filterText}
             onInputChange={availableTags.setFilterText}
@@ -186,7 +186,7 @@ export default function CreateProjectPost({ onClose, projectID }) {
               <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             {/* Divider */}
-            <span className="h-full w-[1.5px] bg-[#ffffff77]"></span>
+            <span className="h-full w-[1.5px] bg-white/75"></span>
             <label>
               <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
             </label>
@@ -209,7 +209,7 @@ export default function CreateProjectPost({ onClose, projectID }) {
               <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             {/* Divider */}
-            <span className="h-full w-[1.5px] bg-[#ffffff77]"></span>
+            <span className="h-full w-[1.5px] bg-white/75"></span>
             <label>
               <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
             </label>
@@ -242,7 +242,7 @@ export default function CreateProjectPost({ onClose, projectID }) {
             placeholder="Type Here"
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            className="scrollbar-none w-full resize-none border border-transparent bg-blackLight text-white placeholder-[#ffffff77] focus:outline-none"
+            className="scrollbar-none w-full resize-none border border-transparent bg-blackLight text-white placeholder-white/75focus:outline-none"
           />
         </article>
       </div>
