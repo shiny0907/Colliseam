@@ -70,13 +70,13 @@ export default function ProjectsGrid({ projects, availableTags }) {
             <div className="w-full flex space-x-6 items-center">
               <div className="w-max ml-auto rounded-full p-2 bg-blackLight hover:bg-white hover:text-black cursor-pointer" onClick={() => scrollProjectsLeft(tag)}>
                 {/* <FaArrowLeft className="text-xl" /> */}
-                <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+                <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
             <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
               </div>
               <div className="w-max rounded-full p-2 bg-blackLight hover:bg-white hover:text-black cursor-pointer" onClick={() => scrollProjectsRight(tag)}>
                 {/* <FaArrowRight className="text-xl" /> */}
-                <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white rotate-180">
+                <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white rotate-180">
             <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
               </div>

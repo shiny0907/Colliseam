@@ -129,7 +129,7 @@ export default function LoginPage() {
         <nav className="absolute left-0 top-0 flex w-full items-center justify-between p-[2vw]">
           <Link href="/" className="flex items-center gap-2 font-bold">
             {/* <FaChevronLeft />*/}
-            <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+            <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
               <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>{" "}
             Back
