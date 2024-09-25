@@ -17,7 +17,12 @@ import Placeholder from "@tiptap/extension-placeholder";
 import ToolBar from "./ToolBar";
 import type { AreaContextValue } from "./types";
 
-const EXTENSIONS = [Document, Paragraph, Text, Bold, Code, Link, Italic, Strike, Placeholder, Underline];
+const EXTENSIONS = [Document, Paragraph, Text, Bold, Code, Link, Italic, Strike, Placeholder.configure(
+{
+  placeholder: 'Write Something...',
+}
+)
+  , Underline];
 
 export default function WritingArea({ id }: { id: string }) {
   const { areaDispatch, areas } = useContext<AreaContextValue>(AreaContext);
