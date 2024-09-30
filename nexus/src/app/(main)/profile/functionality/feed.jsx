@@ -96,7 +96,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
           footerData: {
             voteStat: postData.num_upvotes - postData.num_downvotes,
             initialUpvote: postsUpvoted.includes(postData.id),
-            initialDownvote: postsDownvoted.includes(postData.id),
+            initialDownvote: postsDownvoted?.includes(postData.id),
             initialFavorite: postsSaved.includes(postData.id),
             numberOfComments: postData.num_comments,
             numberOfViews: postData.num_views,
