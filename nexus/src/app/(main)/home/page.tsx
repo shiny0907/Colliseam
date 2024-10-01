@@ -2,6 +2,13 @@ import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed
 import RightPanel from "./components/rightpanel";
 import { Metadata } from "next";
 
+// Images
+import Image from "next/image";
+import img1bar from "./images/bar-chart-square-03.png";
+import img2add from "./images/image-add.png";
+import img3smiley from "./images/smiley-happy.png";
+import shinyAvtr from "./images/shinyAvtr.webp";
+
 export const metadata: Metadata = {
   title: "Nexus | Home",
   description:
@@ -9,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+
   return (
     <div className="flex flex-grow justify-center">
       <div className="w-full max-w-[750px] border-blackLight md:w-4/5 md:border-x md:px-0">
@@ -16,6 +24,28 @@ export default function Home() {
           <button className="text-bold flex w-1/2 items-center justify-center py-5 duration-200 hover:text-white/75">For you</button>
           <button className="flex w-1/2 items-center justify-center py-5 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
+        <div className="w-full p-4 border-b border-blackLight flex-col gap-2">
+          <div className="w-full h-[48px] flex gap-2">
+          <Image src={shinyAvtr} className="w-[48px] h-[48px] rounded-[500px]" alt="Avtr"/>
+            <div className=" w-full">
+              <h2 className="text-white font-semibold text-base">Shiny0907</h2>
+              <div className="flex gap-2">
+                <h2 className="text-white font-normal rounded-full text-xs px-2 py-[3px] bg-primary">Type of Post</h2>
+                <h2 className="text-white font-normal rounded-full text-xs px-2 py-[3px] bg-blackLighter">+ Add Tags</h2>
+                <h2 className="text-white/60 font-normal rounded-full text-xs py-[3px]">Max 5 Tags</h2>
+              </div>
+            </div>
+          </div>
+          <div className="flex-col gap-5 w-full py-2">
+            <h2 className="text-white/60 font-semibold text-sm mb-3 cursor-pointer">Title (Optional)</h2>
+            <h2 className="text-white/60 font-normal text-sm cursor-pointer">Write Something...</h2>
+          </div>
+          <div className="flex gap-5 w-full">
+            <Image src={img2add} className="w-[25px] h-[25px]" alt="img2"/>
+            <Image src={img3smiley} className="w-[25px] h-[25px]" alt="img3"/>
+            <Image src={img1bar} className="w-[25px] h-[25px]" alt="img1"/>
+          </div>
+        </div>
         <PersonalizedFeed />
       </div>
       <div className="w-96">
