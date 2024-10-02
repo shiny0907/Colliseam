@@ -33,6 +33,7 @@ export default function SignUpPage() {
   });
 
   const [showPassword, setShowPassword] = useState(false);
+  const [isSigningUp, setIsSigningUp] = useState(false); // Added state to track if the sign up process is ongoing
 
   function containsNumbersAndUppercase(str) {
     let containsNumber = false;
@@ -60,6 +61,7 @@ export default function SignUpPage() {
   const handleSubmitStep1 = async (event) => {
     event.preventDefault();
     console.log('Submit button clicked')
+    setIsSigningUp(true); // Set isSigningUp to true when the sign up process starts
 
     const formData = new FormData(event.target);
     const email = formData.get("email");
@@ -115,6 +117,8 @@ export default function SignUpPage() {
     if (validationErrors.email === "" && validationErrors.password === "" && validationErrors.all === "") {
       // If no errors, proceed with signup
       await signup(formData);
+    } else {
+      setIsSigningUp(false); // If there are errors, set isSigningUp back to false
     }
   };
 
@@ -241,8 +245,8 @@ export default function SignUpPage() {
               </div>
             </div>
 
-            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]">
-              Sign Up
+            <button type="submit" className={`w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]`} disabled={isSigningUp}>
+              {isSigningUp ? "Signing Up..." : "Sign Up"}
             </button>
           </form>
 

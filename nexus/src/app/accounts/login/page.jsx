@@ -19,9 +19,11 @@ export default function LoginPage() {
   });
 
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false); // State to track if the login process is ongoing
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsLoggingIn(true); // Disable login button
 
     const formData = new FormData(event.target);
     const email = formData.get("email");
@@ -61,6 +63,8 @@ export default function LoginPage() {
 
     if (validationErrors.email === "" && validationErrors.password === "") {
       await login(formData);
+    } else {
+      setIsLoggingIn(false); // Re-enable login button if there's an error
     }
   };
 
@@ -184,8 +188,8 @@ export default function LoginPage() {
               <button className="w-full text-right text-xs text-primary">Forgot Password?</button>
             </div>
 
-            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]">
-              Login
+            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]" disabled={isLoggingIn}>
+              {isLoggingIn ? "Logging In..." : "Login"}
             </button>
           </form>
 
