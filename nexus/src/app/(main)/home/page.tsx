@@ -4,7 +4,7 @@ import { Metadata } from "next";
 
 // Images
 import Image from "next/image";
-import Image1Bar from "./../../../../public/icons/post-chartsqr.png";
+import Image1Bar from "../../../../../public/icons/post-chartsqr.png";
 import Image2Add from "../../../../public/icons/post-imgadd.png";
 import Image3Smily from "../../../../public/icons/post-smileyface.png";
 import ShinyAvatar from "../../../../public/icons/post-shinyavtr.webp";
