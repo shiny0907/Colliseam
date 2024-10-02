@@ -4,10 +4,10 @@ import { Metadata } from "next";
 
 // Images
 import Image from "next/image";
-import img1bar from "./images/bar-chart-square-03.png";
-import img2add from "./images/image-add.png";
-import img3smiley from "./images/smiley-happy.png";
-import shinyAvtr from "./images/shinyAvtr.webp";
+import Image1Bar from "./../../../../public/icons/post-chartsqr.png";
+import Image2Add from "../../../../public/icons/post-imgadd.png";
+import Image3Smily from "../../../../public/icons/post-smileyface.png";
+import ShinyAvatar from "../../../../public/icons/post-shinyavtr.webp";
 
 export const metadata: Metadata = {
   title: "Nexus | Home",
@@ -26,7 +26,8 @@ export default function Home() {
         </nav>
         <div className="w-full p-4 border-b border-blackLight flex-col gap-2">
           <div className="w-full h-[48px] flex gap-2">
-          <Image src={shinyAvtr} className="w-[48px] h-[48px] rounded-[500px]" alt="Avtr"/>
+            {/* later get the avatar from the user's profile */}
+          <Image src={ShinyAvatar} className="w-[48px] h-[48px] rounded-[500px]" alt="Avtr"/>
             <div className=" w-full">
               <h2 className="text-white font-semibold text-base">Shiny0907</h2>
               <div className="flex gap-2">
@@ -41,9 +42,9 @@ export default function Home() {
             <h2 className="text-white/60 font-normal text-sm cursor-pointer">Write Something...</h2>
           </div>
           <div className="flex gap-5 w-full">
-            <Image src={img2add} className="w-[25px] h-[25px]" alt="img2"/>
-            <Image src={img3smiley} className="w-[25px] h-[25px]" alt="img3"/>
-            <Image src={img1bar} className="w-[25px] h-[25px]" alt="img1"/>
+            <Image src={Image2Add} className="w-[25px] h-[25px]" alt="img2"/>
+            <Image src={Image3Smily} className="w-[25px] h-[25px]" alt="img3"/>
+            <Image src={Image1Bar} className="w-[25px] h-[25px]" alt="img1"/>
           </div>
         </div>
         <PersonalizedFeed />
