@@ -346,7 +346,7 @@ export default function SetupProfile() {
                   setUser({ ...user, username: e.target.value });
                 }}
                 maxLength={15}
-              />
+              /> 
             </div>
           </article>
 
