@@ -1,10 +1,9 @@
-import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
-import RightPanel from "./components/rightpanel";
 import { Metadata } from "next";
 
-// Images
+import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
+import RightPanel from "./components/rightpanel";
+
 import Image from "next/image";
-// import TestImage from '../../../../public/images/test.png';
 import Image1Bar from "../../../../public/images/post-chartsqr.png";
 import Image2Add from "../../../../public/images/post-imgadd.png";
 import Image3Smily from "../../../../public/images/post-smileyface.png";
@@ -43,9 +42,9 @@ export default function Home() {
             <h2 className="text-white/60 font-normal text-sm cursor-pointer">Write Something...</h2>
           </div>
           <div className="flex gap-5 w-full">
-            <Image src={Image2Add} className="w-[25px] h-[25px]" alt="img2"/>
-            <Image src={Image3Smily} className="w-[25px] h-[25px]" alt="img3"/>
-            <Image src={Image1Bar} className="w-[25px] h-[25px]" alt="img1"/>
+            <Image src={Image2Add} width={25} height={25} className="w-[25px] h-[25px]" alt="Add Icon"/>
+            <Image src={Image3Smily} width={25} height={25} className="w-[25px] h-[25px]" alt="Smiley Face Icon"/>
+            <Image src={Image1Bar} width={25} height={25} className="w-[25px] h-[25px]" alt="Chart Icon"/>
           </div>
         </div>
         <PersonalizedFeed />
