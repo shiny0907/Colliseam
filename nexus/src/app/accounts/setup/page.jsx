@@ -276,7 +276,7 @@ export default function SetupProfile() {
             avatar_url: filePath,
             website: user.website,
             aboutme: user.aboutme,
-            skills: user.skills,
+            skills: user.skills.split(","),
             uemail: user.uemail,
             banner_url: user.banner_url,
             connections: user.connections,
@@ -329,13 +329,13 @@ export default function SetupProfile() {
                 onChange={(e) => {
                   setUser({ ...user, full_name: e.target.value });
                 }}
-                maxLength={15}
+                maxLength={20}
               />
             </div>
 
             <div>
               <label htmlFor="username" className="mb-2 block font-bold">
-                Username <span className="ml-2 text-xs text-white/75">Cannot be Changed</span>
+                Username <span className="ml-2 text-xs text-white/75">Cannot be Changed - max 15 characters.</span>
               </label>
 
               <input
@@ -425,7 +425,7 @@ export default function SetupProfile() {
           <article className={`${questionNumber === 4 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
             <div>
               <label htmlFor="skills" className="mb-2 block font-bold">
-                Your Skills <span className="ml-2 text-xs text-white/75">Optional</span>
+                Your Skills <span className="ml-2 text-xs text-white/75">Optional - Seperate by comma.</span>
               </label>
 
               <input
@@ -483,8 +483,8 @@ export default function SetupProfile() {
             >
               Back
             </button>
-            <button onClick={advanceQuestion} className="button bg-primary/70 hover:bg-primary">
-              Next
+            <button onClick={questionNumber === 5 ? createProfile : advanceQuestion} className={`button bg-primary/70 hover:bg-primary`}>
+              {questionNumber === 5 ? "Create Profile" : "Next"}
             </button>
           </div>
 
