@@ -26,7 +26,7 @@ const Profile = {
   postsUpvoted: [],
   postsDownvoted: [],
   postsSaved: [],
-  skills: [],
+  skills: "",
   availability: "",
   usersFollowing: [],
   followedBy: [],
@@ -91,7 +91,7 @@ export default function SetupProfile() {
       title: "",
       subtitle: "",
     },
-    skills: [],
+    skills: "",
     uemail: "",
     banner_url: "",
     connections: [],
@@ -432,6 +432,9 @@ export default function SetupProfile() {
                 name="skills"
                 type="text"
                 className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                onChange={(e) => {
+                  setUser({ ...user, skills: e.target.value });
+                }}
               />
             </div>
           </article>
