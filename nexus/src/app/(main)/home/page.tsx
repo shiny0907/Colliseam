@@ -30,14 +30,14 @@ export default function Home() {
           {/* <Image src={ShinyAvatar} className="w-[48px] h-[48px] rounded-[500px]" alt="Avtr"/> */}
             <div className=" w-full">
               <h2 className="text-white font-semibold text-base">Shiny0907</h2>
-              <div className="flex gap-2">
+              <div className="flex gap-1">
                 <h2 className="text-white font-normal rounded-full text-xs px-2 py-[3px] bg-primary">Type of Post</h2>
                 <h2 className="text-white font-normal rounded-full text-xs px-2 py-[3px] bg-blackLighter">+ Add Tags</h2>
                 <h2 className="text-white/60 font-normal rounded-full text-xs py-[3px]">Max 5 Tags</h2>
               </div>
             </div>
           </div>
-          <div className="flex-col gap-5 w-full py-2">
+          <div className="flex-col gap-y-2 w-full pt-5">
             <h2 className="text-white/60 font-semibold text-sm mb-3 cursor-pointer">Title (Optional)</h2>
             <h2 className="text-white/60 font-normal text-sm cursor-pointer">Write Something...</h2>
           </div>
