@@ -598,7 +598,7 @@ export default function SetupProfile() {
                 </div>
               </div>
 
-              <div>
+              {/* <div>
                 <p className="mb-2 font-semibold">Skills</p>
                 <div className="flex flex-wrap gap-2">
                   {["20", "24", "20", "28", "40", "32"].map((size, index) => (
@@ -611,16 +611,16 @@ export default function SetupProfile() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
-              <time className="mx-auto text-center text-xs font-medium opacity-75">
+              {/* <time className="mx-auto text-center text-xs font-medium opacity-75">
                 {"Joined " +
                   new Date(user.dateCreated).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
                   })}
-              </time>
+              </time> */}
             </div>
 
             {/* Profile Activity Section -- Right Side */}
