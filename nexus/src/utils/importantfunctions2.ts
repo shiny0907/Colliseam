@@ -1,6 +1,12 @@
 'use client'
 import { createClient } from "./supabase/client";
 // Replace spaces with underscores
+/**
+ * This function takes a string as input and replaces all the spaces in the string with underscores.
+ * It first strips any white space from the left and right of the input string, then replaces all spaces in between words or characters with underscores.
+ * @param {string} inputString - The string in which spaces are to be replaced.
+ * @returns {string} - The input string with spaces replaced by underscores.
+ */
 export function replaceSpaces(inputString: string) {
     // Strip white space from the left and right
     let strippedString = inputString.trim();
@@ -10,6 +16,11 @@ export function replaceSpaces(inputString: string) {
   }
   
 // Replace underscores with spaces
+/**
+ * This function takes a string as input and replaces all the underscores in the string with spaces.
+ * @param {string} inputString - The string in which underscores are to be replaced.
+ * @returns {string} - The input string with underscores replaced by spaces.
+ */
 export function replaceUnderscores(inputString: string) {
   // Replace underscores with spaces
   let replacedString = inputString.replace(/_/g, ' ');

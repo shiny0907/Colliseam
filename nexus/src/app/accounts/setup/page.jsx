@@ -26,7 +26,7 @@ const Profile = {
   postsUpvoted: [],
   postsDownvoted: [],
   postsSaved: [],
-  skills: [],
+  skills: "",
   availability: "",
   usersFollowing: [],
   followedBy: [],
@@ -91,7 +91,7 @@ export default function SetupProfile() {
       title: "",
       subtitle: "",
     },
-    skills: [],
+    skills: "",
     uemail: "",
     banner_url: "",
     connections: [],
@@ -432,6 +432,9 @@ export default function SetupProfile() {
                 name="skills"
                 type="text"
                 className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                onChange={(e) => {
+                  setUser({ ...user, skills: e.target.value });
+                }}
               />
             </div>
           </article>
@@ -595,7 +598,7 @@ export default function SetupProfile() {
                 </div>
               </div>
 
-              <div>
+              {/* <div>
                 <p className="mb-2 font-semibold">Skills</p>
                 <div className="flex flex-wrap gap-2">
                   {["20", "24", "20", "28", "40", "32"].map((size, index) => (
@@ -608,16 +611,16 @@ export default function SetupProfile() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
-              <time className="mx-auto text-center text-xs font-medium opacity-75">
+              {/* <time className="mx-auto text-center text-xs font-medium opacity-75">
                 {"Joined " +
                   new Date(user.dateCreated).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
                   })}
-              </time>
+              </time> */}
             </div>
 
             {/* Profile Activity Section -- Right Side */}
