@@ -1,10 +1,7 @@
 "use client";
 import { FiPlus } from "react-icons/fi";
-
-import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
-
-import Tag from "@/app/ui/components/Tag";
 import Search from "@/app/(main)/home/components/search";
+import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
@@ -35,7 +32,7 @@ export default function Panel2Client({ project = [], userID }) {
         )}
       </div>
       <div className="w-full border-t border-t-blackLight py-4" />
-      <div className="mt-4 flex h-full w-full flex-col space-y-4 px-4 text-white">
+      <div className="mt-4 flex h-screen w-full flex-col space-y-4 px-4 text-white overflow-auto pb-32">
         <PersonalizedFeed project={project.id} initialLimit={5} />
       </div>
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
