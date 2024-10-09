@@ -1,15 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
-import { createClient } from "@/utils/supabase/client";
-import { useRouter, usePathname } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
-import Search from "@/app/(main)/home/components/search";
-import { button, Modal, ModalContent, useDisclosure } from "@nextui-org/react";
-import FindUsersModal from "./findUsersModal";
-import RegularMessages from './regularMessages'
+import { usePathname } from "next/navigation";
+import RegularMessages from '@/app/(main)/(messages)/messages/components/regularMessages';
 // Icons
-import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg";
 
 export default function ActiveMessages() {
   let pathname = usePathname();
