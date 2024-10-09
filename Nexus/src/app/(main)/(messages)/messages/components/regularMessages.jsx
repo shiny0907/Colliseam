@@ -38,26 +38,28 @@ export default function RegularMessages() {
       return;
     }
 
-    const { data, error } = await supabase.from("messages_list").select("*").eq("id", user.id);
+    const { data, error } = await supabase.from("messages_list").select("*").eq("id", user.id).single();
+    console.log(data);
     if (error) {
       console.error(error);
       return;
     }
 
-    if (data && data.length > 0) {
-        function getIDS(data){
-            let ids = [];
-            data.map( (message) => {
-                message.msg_list.map((msg) => {
-                    if (msg !== user.id){
-                        ids.push(msg);
-                    }
-                })
-            })
-            return ids;
+    if (data !== null) {
+        function getIDS(data) {
+          let ids = [];
+          // Iterate over the array of objects
+          data.msg_list.forEach((msg) => {
+            // Extract the keys from the object
+            const userIds = Object.keys(msg);
+            userIds.forEach(userId => {
+              console.log("User ID: " + userId);
+              ids.push(userId);
+            });
+          });
+          return ids;
         }
         user_ids = getIDS(data);
-      // console.log('User_ids are: ' + user_ids);
     }
 
     for (const memb of user_ids) {
