@@ -38,13 +38,14 @@ export default function FindUsersModal({ onClose }) {
   }
 
   async function addMessageList(userID, recipientID) {
-    try{
-      const { data, error } = await supabase.rpc('append_to_msg_list', {
-        user_id: userID,
-        new_value: { [recipientID]: { blocked: false, created_At: new Date() } }
-      });
+    try {
+      const newValue = JSON.stringify({ [recipientID.toString()]: { blocked: false, created_At: new Date().toISOString() } });
+      const { data, error } = await supabase.rpc("append_to_msg_list", {
+        user_id: userID.toString(),
+        new_value: newValue // Ensure this is the correct type
+      }); // Ensure the types match the expected RPC signature
       if (error) throw error;
-    } catch (error){
+    } catch (error) {
       console.log(error);
       throw error;
     }
@@ -52,7 +53,7 @@ export default function FindUsersModal({ onClose }) {
 
   async function createMessageList(userID, recipientID) {
     try {
-        const { data, error } = await supabase.rpc('create_message_list', {
+        const { data, error } = await supabase.rpc("create_message_list", {
           user_id: userID,
           recipient_id: recipientID
         });
@@ -82,19 +83,20 @@ export default function FindUsersModal({ onClose }) {
 
           if(checkMessagesList(user.id) === false) {
               // Creating a new message list for the user because they haven't made one yet.
-              createMessageList(user.id, profileData[0].id);
+              await createMessageList(user.id, profileData[0].id);
           } else {
             // Adding the recipient to the user's message list
-            addMessageList(user.id, profileData[0].id);
+            await addMessageList(user.id, profileData[0].id);
           }
 
           if(checkMessagesList(profileData[0].id) === false) {
             // Creating a new message list for the recipient because they haven't made one yet.
-            createMessageList(profileData[0].id, user.id);
+            await createMessageList(profileData[0].id, user.id);
           } else {
             // Adding the user to the recipient's message list
-            addMessageList(profileData[0].id, user.id);
+            await addMessageList(profileData[0].id, user.id);
           }
+          console.log('Username', username);
           // router.push(`/messages/${username}`);
           // router.refresh();
       } catch (error) {
