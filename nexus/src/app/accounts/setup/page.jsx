@@ -102,7 +102,7 @@ export default function SetupProfile() {
   const validateQuestion = () => {
     setError(null);
     console.log("Validating question number:", questionNumber);
-
+ 
     switch (questionNumber) {
       case 0:
         return true;
