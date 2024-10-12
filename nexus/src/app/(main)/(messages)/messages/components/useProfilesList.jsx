@@ -40,7 +40,24 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
       // console.log('The current profile id is:', user.id);
       let filteredData = profileData.filter((profile) => profile.id !== user.id && profile.username !== 'NULL');
 
-      // Filter out users that are already in message list
+      function getIDS(data) { // Get the IDS of the recipients
+        let ids = [];
+        // Check if msg_list is an array
+        if (Array.isArray(data.msg_list)) {
+          // Iterate over the array of objects
+          data.msg_list.forEach((msg) => {
+            // Extract the keys from the object
+            const userIds = Object.keys(msg);
+            userIds.forEach(userId => {
+              console.log("User ID: " + userId);
+              ids.push(userId);
+            });
+          });
+        } else {
+          console.warn("msg_list is not an array:", data.msg_list);
+        }
+        return ids;
+      }
       const { data, error } = await supabase
         .from('messages_list')
         .select('*')
@@ -51,11 +68,20 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
         throw error;
       }
 
-      if (data && data.length > 0) {
-        const user_ids = data.map((message) => message.recipient_id);
+      if (data !== null && data.length > 0) {
+        // const user_ids = data.map((message) => message.recipient_id);
+        const user_ids = getIDS(data[0]);
         // console.log('User_ids are: ' + user_ids);
 
-        filteredData = filteredData.filter((profile) => !user_ids.includes(profile.id));
+        // Debugging: Log the user_ids before filtering
+        console.log('User IDs to filter out:', user_ids);
+
+        filteredData = filteredData.filter((profile) => {
+          const isExcluded = user_ids.includes(profile.id);
+          // Debugging: Log each profile being checked
+          console.log(`Checking profile ID: ${profile.id}, Excluded: ${isExcluded}`);
+          return !isExcluded;
+        });
       }
 
       // Append new results to existing ones, ensuring no duplicates

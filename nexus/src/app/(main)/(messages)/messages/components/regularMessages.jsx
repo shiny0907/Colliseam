@@ -48,18 +48,21 @@ export default function RegularMessages() {
     if (data !== null) {
         function getIDS(data) {
           let ids = [];
-          // Iterate over the array of objects
-          data.msg_list.forEach((msg) => {
+          // Check if msg_list exists and is an object
+          if (data.msg_list && typeof data.msg_list === 'object' && !Array.isArray(data.msg_list)) {
             // Extract the keys from the object
-            const userIds = Object.keys(msg);
+            const userIds = Object.keys(data.msg_list);
             userIds.forEach(userId => {
               console.log("User ID: " + userId);
               ids.push(userId);
             });
-          });
-          return ids;
+          } else {
+            console.error("msg_list is not an object or is undefined:", data.msg_list);
+          }
+          console.log("Extracted IDs:", ids); // Log the extracted IDs
+          return ids; // Ensure IDs are returned
         }
-        user_ids = getIDS(data);
+        user_ids = getIDS(data); // Call the function to get IDs
     }
 
     for (const memb of user_ids) {
