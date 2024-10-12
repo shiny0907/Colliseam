@@ -4,7 +4,6 @@ import { useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Autocomplete, AutocompleteItem, Avatar, Button } from "@nextui-org/react";
 import { useInfiniteScroll } from "@nextui-org/use-infinite-scroll";
-import { SearchIcon } from "./MessagesIcons";
 import { useProfilesList } from "./useProfilesList";
 
 export default function FindUsersModal({ onClose }) {
@@ -18,44 +17,83 @@ export default function FindUsersModal({ onClose }) {
     goToCreateMessages(user);
   };
 
-  async function goToCreateMessages(username) {
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
+  async function checkMessagesList(userID) {
+    const { data: messageInfos, error } = await supabase
+      .from("messages_list")
+      .select("id");
+    if (error) {
+      throw error;
+    }
+    
+    const hasMessageList = messageInfos.some(messageInfo => messageInfo.id === userID);
+    console.log(hasMessageList ? "User has message list" : "User does not have message list");
+    return hasMessageList;
+  }
+
+  async function addMessageList(userID, recipientID) {
     try {
-      const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
-      if (profileError) throw profileError;
-
-      const { data, error } = await supabase
-        .from("messages_list")
-        .insert([
-          {
-            id: user.id,
-            recipient_id: profileData[0].id,
-            blocked: false,
-          },
-        ])
-        .select();
+      // const newValue = JSON.stringify({ [recipientID.toString()]: { blocked: false, created_At: new Date().toISOString() } });
+      const { data, error } = await supabase.rpc("append_to_message_list", {
+        sender_id: userID.toString(),
+        recipient_id: recipientID.toString() // Ensure this is the correct type
+      }); // Ensure the types match the expected RPC signature
       if (error) throw error;
-
-      const { data: data2, error: error2 } = await supabase
-        .from("messages_list")
-        .insert([
-          {
-            id: profileData[0].id,
-            recipient_id: user.id,
-            blocked: false,
-          },
-        ])
-        .select();
-      if (error2) throw error2;
-
-      router.push(`/messages/u/${username}`);
-      router.refresh();
     } catch (error) {
       console.log(error);
+      throw error;
     }
+  }
+
+  async function createMessageList(userID, recipientID) {
+    try {
+        const { data, error } = await supabase.rpc("insert_message_list", {
+          sender_id: userID.toString(),
+          recipient_id: recipientID.toString()
+        });
+        if (error) throw error;
+      } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+  async function goToCreateMessages(username) {
+    try { 
+          const { data: profileData, error: profileError } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("username", username);
+          if (profileError) throw profileError;
+          // let listExists = checkMessagesList(user.id);
+          const { data: {user}, error: userError } = await supabase.auth.getUser();
+          console.log('UserID from findUsersModal', user?.id)
+          console.log('ProfileData UserID from findUsersModal', profileData[0].id)
+
+          if (await checkMessagesList(profileData[0].id) === false) {
+            // Creating a new message list for the recipient because they haven't made one yet.
+            console.log('Creating a new message list for the recipient because they haven\'t made one yet.');
+            await createMessageList(profileData[0].id, user.id);
+          } else if (await checkMessagesList(profileData[0].id) === true) {
+            // Adding the user to the recipient's message list
+            console.log('Adding the user to the recipient\'s message list');
+            await addMessageList(profileData[0].id, user.id);
+          }
+
+          if (await checkMessagesList(user.id) === false) {
+              // Creating a new message list for the user because they haven't made one yet.
+              console.log('Creating a new message list for the user because they haven\'t made one yet.');
+              await createMessageList(user.id, profileData[0].id);
+          } else if (await checkMessagesList(user.id) === true) {
+            // Adding the recipient to the user's message list
+            console.log('Adding the recipient to the user\'s message list');
+            await addMessageList(user.id, profileData[0].id);
+          }
+          console.log('Username', username);
+          router.push(`/messages/u/${username}`);
+          router.refresh();
+      } catch (error) {
+        console.log(error);
+      }
   }
 
   const [, scrollerRef] = useInfiniteScroll({

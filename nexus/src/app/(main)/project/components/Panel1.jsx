@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/server";
-import Panel1Client from './Panel1Client';
+import Panel1Client from "./Panel1Client";
 import Image from "next/image";
 
 import Tag from "@/app/ui/components/Tag";
@@ -9,7 +9,7 @@ import { Avatar, AvatarGroup } from "@nextui-org/react";
 
 export default async function Panel1({ prjName }) {
   const supabase = createClient();
-  const {data: user, error: userError} = await supabase.auth.getUser();
+  const { data: user, error: userError } = await supabase.auth.getUser();
   let project = {
     id: "",
     created_at: "",
@@ -26,10 +26,6 @@ export default async function Panel1({ prjName }) {
   let avatarUrls = [];
 
   let isMember = false;
-  
-  
-
-  
 
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
@@ -37,23 +33,19 @@ export default async function Panel1({ prjName }) {
     if (projectError) throw projectError;
 
     project = projectData[0];
-    project.name = (project.name);
-    console.log('Project ID:', project.id);
-    
+    project.name = project.name;
+    console.log("Project ID:", project.id);
+
     if (project.list_members?.includes(user?.user.id)) {
       isMember = true;
     }
-    console.log('User is a member of the Project:', isMember);
+    console.log("User is a member of the Project:", isMember);
 
     const fetchAvatarUrls = async (list_members) => {
       const urls = [];
       for (const userID of list_members) {
         try {
-          const { data, error } = await 
-          supabase.from("profiles")
-          .select("avatar_url")
-          .eq("id", userID)
-          .single();
+          const { data, error } = await supabase.from("profiles").select("avatar_url").eq("id", userID).single();
 
           if (error) throw error;
 
@@ -73,7 +65,7 @@ export default async function Panel1({ prjName }) {
   }
 
   return (
-    <div className="top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l text-white border-blackLight">
+    <div className="top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLight text-white">
       <div className="flex items-center px-5 pt-5">
         <Image
           width={`80`}
@@ -85,25 +77,25 @@ export default async function Panel1({ prjName }) {
       </div>
       <div className="flex max-w-96 flex-col gap-5 p-5">
         <div className="flex flex-col">
-          <h2 className="font-semibold mb-2">About</h2>
+          <h2 className="mb-2 font-semibold">About</h2>
           <p className="text-sm font-medium leading-tight text-white/75">{project.description}</p>
         </div>
 
         <div className="flex flex-col">
-          <h1 className="font-semibold mb-2">Tags</h1>
-          <div className="flex flex-wrap gap-2">
+          <h1 className="mb-2 font-semibold">Tags</h1>
+          <div className="mb-2 flex flex-wrap gap-2">
             {project.tags.map((tag, index) => (
-              <Tag key={index} name={tag} backgroundColor="blackLight" textColor="white" className={`font-semibold`} />
+              <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-bold">
+                {tag}
+              </div>
             ))}
           </div>
-          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectID={project.id}/>
+          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectID={project.id} />
         </div>
-
-        
       </div>
       {/* </div> */}
       <div className="w-full border-t border-t-blackLight" />
-      <div className="w-full flex flex-col px-5 pt-5">
+      <div className="flex w-full flex-col px-5 pt-5">
         <div className="flex flex-col space-y-2">
           <h1 className="font-semibold text-white">
             Members <span className="text-white/75">{project.list_members.length}</span>{" "}

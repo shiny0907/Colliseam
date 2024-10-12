@@ -2,6 +2,13 @@ import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import Panel1 from "@/app/(main)/project/components/Panel1";
 import Panel2 from "@/app/(main)/project/components/Panel2";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: `Nexus | Project`,
+  description:
+    "One of the many projects on Nexus. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+};
 
 export default async function ProjectPage({ params }: { params: any }) {
   const supabase = createClient();
@@ -15,11 +22,12 @@ export default async function ProjectPage({ params }: { params: any }) {
       }
     });
   }
+  
 
   return (
     <>
       {projectExists && (
-        <div className={`flex w-full items-center justify-center`}>
+        <div className={`max-h-screen flex w-full items-center justify-center overflow-hidden`}>
           <Panel1 prjName={params.projectname} />
           <Panel2 prjName={params.projectname} />
         </div>

@@ -1,6 +1,7 @@
 import Trending from "./trending";
 import Tags from "./tags";
-import Projects from "./projects";
+import Friends from "./friends";
+
 import Search from "./search";
 import styles from "@/app/ui/styles.module.css";
 
@@ -11,7 +12,7 @@ export default function RightPanel() {
       <div className={`flex w-full flex-grow flex-col gap-5 overflow-y-scroll ${styles.scroll} border-t border-t-blackLight pb-5 pl-5 pr-3.5`}>
         <Trending />
         <Tags />
-        <Projects />
+        <Friends />
       </div>
     </aside>
   );

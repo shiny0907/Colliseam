@@ -105,7 +105,7 @@ export default function LoginPage() {
     <main className="flex h-screen overflow-hidden text-white">
       <section className="h-full w-[42%] p-[1vw]">
         <article className="gradient-bg h-full overflow-hidden rounded-3xl p-[2vw]">
-          <h1 className="font-fira font-extraBold relative z-10 mb-4 text-6xl leading-snug text-black">
+          <h1 className="font-head font-extraBold relative z-10 mb-4 text-6xl leading-snug text-black">
             Login and Resume <br />
             Your Journey!
           </h1>
@@ -143,7 +143,7 @@ export default function LoginPage() {
 
         <div className="mx-auto w-[60%]">
           <div className="mb-10 w-full font-semibold">
-            <h1 className="font-fira mb-2 text-5xl font-bold">Welcome</h1>
+            <h1 className="font-head mb-2 text-5xl font-bold">Welcome</h1>
             <p className="opacity-90">
               Don't have an account?{" "}
               <Link href="/accounts/signup" className="text-primary">
@@ -164,7 +164,7 @@ export default function LoginPage() {
                 placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
               />
             </div>
 
@@ -182,20 +182,24 @@ export default function LoginPage() {
                   placeholder="Password"
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
                 />
               </div>
               <button className="w-full text-right text-xs text-primary">Forgot Password?</button>
             </div>
 
-            <button type="submit" className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]" disabled={isLoggingIn}>
+            <button
+              type="submit"
+              className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]"
+              disabled={isLoggingIn}
+            >
               {isLoggingIn ? "Logging In..." : "Login"}
             </button>
           </form>
 
           <div className="relative my-6 flex w-full justify-center">
             <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-white/25"></div>
-            <h1 className="font-fira z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h1>
+            <h1 className="font-head z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h1>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">

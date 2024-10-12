@@ -6,7 +6,7 @@ const HeroText = () => {
   return (
     <header className="pointer-events-none relative flex min-h-[90vh] select-none items-center justify-center">
       <div className="relative mt-24 flex w-[60%] flex-col items-center text-center">
-        <h1 className="font-fira whitespace-nowrap text-5xl font-extrabold leading-tight xl:text-6xl 2xl:text-7xl 3xl:text-8xl">
+        <h1 className="font-head whitespace-nowrap text-5xl font-extrabold leading-tight xl:text-6xl 2xl:text-7xl 3xl:text-8xl">
           A Place Where<span className="gra-blueToCyan"> Developers</span>
           <br /> and <span className="gra-blueToCyan">Designers</span> Unite
         </h1>

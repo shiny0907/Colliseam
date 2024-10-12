@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Tag from '@/app/ui/components/Tag';
 import ProjectMembers from '@/app/(main)/projects/components/ProjectMembersAvatars';
+import LinesEllipsis from "react-lines-ellipsis";
 
 
 export default function ProjectCard({ name, owner, description, userMembers, tags, thumbnail_url, budget }: 
@@ -90,7 +91,9 @@ export default function ProjectCard({ name, owner, description, userMembers, tag
           <p className='text-base text-white opacity-75 font-medium'>{ownerUsername}</p>
         </div>
         <div className='flex flex-col text-sm flex-grow'>
-          <p className='text-white opacity-75 pt-3'>{description}</p>
+          <div className='text-white opacity-75 pt-3'>
+            <LinesEllipsis text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
+          </div>
           <div className='flex flex-wrap pt-3 gap-1'>
               {tags?.map((tag, index) => (
               <Tag key={index} backgroundColor='blackLight' textColor='white' name={tag} link={'/'} className={''} />
