@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import RegularMessages from './RegularMessages'; // Adjust the path as necessary
+import RegularMessages from './regularMessages'; // Adjust the path as necessary
 // Icons
 
 export default function ActiveMessages() {
