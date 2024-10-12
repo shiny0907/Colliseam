@@ -60,7 +60,7 @@ export default function SignUpPage() {
 
   const handleSubmitStep1 = async (event) => {
     event.preventDefault();
-    console.log('Submit button clicked')
+    console.log("Submit button clicked");
     setIsSigningUp(true); // Set isSigningUp to true when the sign up process starts
 
     const formData = new FormData(event.target);
@@ -159,7 +159,7 @@ export default function SignUpPage() {
     <main className="flex h-screen overflow-hidden text-white">
       <section className="h-full w-[42%] p-[1vw]">
         <article className="gradient-bg h-full overflow-hidden rounded-3xl p-[2vw]">
-          <h1 className="font-fira font-extraBold relative z-10 mb-4 text-6xl leading-snug text-black">
+          <h1 className="font-head font-extraBold relative z-10 mb-4 text-6xl leading-snug text-black">
             Sign Up and <br /> Get Started!
           </h1>
           <svg xmlns="http://www.w3.org/2000/svg">
@@ -185,16 +185,18 @@ export default function SignUpPage() {
       <section className="relative flex h-full flex-1 items-center justify-center bg-black">
         <nav className="absolute left-0 top-0 flex w-full items-center justify-between p-[2vw]">
           <Link href="/" className="flex items-center gap-2 font-bold">
-            {/* <FaChevronLeft />*/} <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
-            <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg> Back 
+            {/* <FaChevronLeft />*/}{" "}
+            <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+              <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>{" "}
+            Back
           </Link>
           <Image src={NexusLogoWebp} width={150} />
         </nav>
 
         <div className="mx-auto w-[60%]">
           <div className="mb-10 w-full font-semibold">
-            <h1 className="font-fira mb-2 text-5xl font-bold">Join Us</h1>
+            <h1 className="font-head mb-2 text-5xl font-bold">Join Us</h1>
             <p className="opacity-90">
               Already have an account?{" "}
               <Link href="/accounts/login" className="text-primary">
@@ -204,18 +206,14 @@ export default function SignUpPage() {
           </div>
 
           <form className="w-full" onSubmit={handleSubmitStep1}>
-            {error && (
-              <label className="text-sm font-medium text-red-500">
-                {error.email}
-              </label>
-            )}
+            {error && <label className="text-sm font-medium text-red-500">{error.email}</label>}
 
             <div className="group relative mb-6 mt-2">
               <input
                 placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
                 onChange={() => setError({ ...error, email: "" })}
               />
             </div>
@@ -234,25 +232,25 @@ export default function SignUpPage() {
                   placeholder="Password"
                   type={`${showPassword ? "text" : "password"}`}
                   name="password"
-                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 autofill:text-white focus:border-white/50"
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
                   onChange={() => setError({ ...error, password: "" })}
                 />
-                {error && (
-                  <label className="text-sm font-medium text-red-500 mt-4">
-                    {error.password}
-                  </label>
-                )}
+                {error && <label className="mt-4 text-sm font-medium text-red-500">{error.password}</label>}
               </div>
             </div>
 
-            <button type="submit" className={`w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]`} disabled={isSigningUp}>
+            <button
+              type="submit"
+              className={`w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]`}
+              disabled={isSigningUp}
+            >
               {isSigningUp ? "Signing Up..." : "Sign Up"}
             </button>
           </form>
 
           <div className="relative my-6 flex w-full justify-center">
             <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-white/25"></div>
-            <h2 className="font-fira z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h2>
+            <h2 className="font-head z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h2>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">

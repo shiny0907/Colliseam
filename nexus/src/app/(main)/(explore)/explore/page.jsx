@@ -1,8 +1,11 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useState } from "react";
+
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
+// import Projects from "../components/projects";
+
 import TagDescriptionSection from "../components/tagDescriptionSection";
 import SearchResults from "../components/searchResults";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
@@ -98,7 +101,7 @@ export default function ProjectExplore() {
                 tags.map((tag) => (
                   <button
                     key={tag.name}
-                    className="flex flex-col items-center text-base rounded-lg border border-blackLight bg-blackLight py-12 font-semibold hover:border-white/50"
+                    className="flex flex-col items-center rounded-lg border border-blackLight bg-blackLight py-12 text-base font-semibold hover:border-white/50"
                     onClick={() => handleTagResultClick(tag.name)}
                   >
                     <p className="w-28 overflow-hidden text-ellipsis whitespace-nowrap text-nowrap">{tag.name}</p>
@@ -120,9 +123,7 @@ export default function ProjectExplore() {
           <PersonalizedFeed searchQuery={searchQuery} includesAllTags={selectedTags} />
         </div>
       </section>
-      <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
-        projects projects projectsprojects projects projects projects projects projectsprojects
-      </section>
+      <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">{/* <Projects /> */}</section>
     </div>
   );
 }

@@ -83,9 +83,15 @@ export function TagFollowButton({
   }
 
   const mergedClassNames = {
-    base: twMerge("flex items-center rounded-full border px-4 py-2 text-sm font-bold", classNames?.base ?? ""),
-    follow: twMerge("bg-white text-black border-white hover:bg-primary hover:border-primary hover:text-white", classNames?.follow ?? ""),
-    followed: twMerge("bg-inherit text-white border-white/50 hover:border-danger/50 hover:text-danger", classNames?.followed ?? ""),
+    base: twMerge("flex items-center w-[100px] justify-center rounded-full border px-4 py-2 text-sm font-bold", classNames?.base ?? ""),
+    follow: twMerge(
+      "bg-white text-black w-[100px] justify-center border-white hover:bg-primary hover:border-primary hover:text-white",
+      classNames?.follow ?? "",
+    ),
+    followed: twMerge(
+      "bg-inherit text-white w-[100px] justify-center border-white/50 hover:border-danger/50 hover:text-danger",
+      classNames?.followed ?? "",
+    ),
   };
 
   return (

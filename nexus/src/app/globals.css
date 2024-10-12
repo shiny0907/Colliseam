@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: "Fira Sans Condensed";
-  src: url("../../public/fonts/FiraSansCondensed-Bold.ttf") format("truetype");
+  font-family: "Futura PT";
+  src: url("../../public/fonts/futuraptdemi.otf") format("opentype");
 }
 
 @font-face {
-  font-family: "Futura PT";
-  src: url("../../public/fonts/futuraptdemi.otf") format("opentype");
+  font-family: "Blinker";
+  src: url("../../public/fonts/Blinker-ExtraBold.ttf") format("truetype");
 }
 
 :root {
@@ -50,9 +50,10 @@
 }
 
 /* Utility Classes */
-.font-fira {
-  font-family: "Fira Sans Condensed";
+.font-head {
+  font-family: "Blinker";
 }
+
 .font-futura {
   font-family: "Futura PT";
 }

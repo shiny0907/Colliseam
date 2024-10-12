@@ -8,7 +8,7 @@ const CTASec = () => {
 
   return (
     <section className="mx-auto flex h-screen flex-col items-center justify-center gap-8 xl:gap-12 2xl:gap-16">
-      <h1 className="font-fira whitespace-nowrap text-center text-3xl font-extrabold leading-tight xl:text-4xl 2xl:text-5xl 3xl:text-7xl 4xl:text-8xl">
+      <h1 className="font-head whitespace-nowrap text-center text-3xl font-extrabold leading-tight xl:text-4xl 2xl:text-5xl 3xl:text-7xl 4xl:text-8xl">
         Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
       </h1>
 
