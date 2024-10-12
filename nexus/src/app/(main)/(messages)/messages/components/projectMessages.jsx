@@ -14,7 +14,7 @@ export default function ProjectMessages() {
   let projectName = pathname.split("/")[3];
   console.log("Project Name: " + projectName);
 
-  const [projectInfo, setProjectInfo] = useState([]);
+  const [projectInfo, setProjectInfo] = useState([]); 
   
   const getProjectInfo = async () => {
     const { data, error } = await supabase.from("projects").select("*").eq("name", projectName).single();
