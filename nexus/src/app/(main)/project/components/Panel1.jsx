@@ -83,7 +83,7 @@ export default async function Panel1({ prjName }) {
 
         <div className="flex flex-col">
           <h1 className="mb-2 font-semibold">Tags</h1>
-          <div className="mb-2 flex flex-wrap gap-2">
+          <div className="mb-5 flex flex-wrap gap-2">
             {project.tags.map((tag, index) => (
               <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-bold">
                 {tag}

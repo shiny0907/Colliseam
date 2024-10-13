@@ -190,7 +190,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-[#2D4FFF]"
+              className="w-full cursor-pointer justify-center rounded-full bg-primary py-2.5 font-semibold hover:bg-primaryHover"
               disabled={isLoggingIn}
             >
               {isLoggingIn ? "Logging In..." : "Login"}
