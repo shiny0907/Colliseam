@@ -59,7 +59,10 @@ export default function ProjectCard({
   }, [owner]);
 
   return (
-    <Link href={`/project/${name}`} className="flex max-w-[20rem] shrink-0 select-none flex-col rounded-2xl border border-blackLight text-white">
+    <Link
+      href={`/project/${name}`}
+      className="flex max-w-[20rem] shrink-0 select-none flex-col rounded-2xl border border-blackLight text-white hover:bg-blackLight/40"
+    >
       <div className="w-full max-w-full">
         {thumbnail_url && (
           <Image
