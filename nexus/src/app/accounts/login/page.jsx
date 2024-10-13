@@ -164,7 +164,7 @@ export default function LoginPage() {
                 placeholder="Email"
                 type="email"
                 name="email"
-                className="w-full rounded-full border border-blackLight bg-blackLight px-4.9 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
               />
             </div>
 
