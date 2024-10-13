@@ -67,7 +67,24 @@ export default function Home() {
             </Suspense>
           </Canvas>
         </div>
-        <Loader containerStyles={{ position: "fixed", top: 0, left: 0, background: "#111", scale: 2, height: "100vh" }} />
+        <Loader
+          dataInterpolation={(p) => `Loading ${Math.round(p)}%`}
+          initialState={(active) => console.log(active)}
+          dataStyles={{ fontFamily: "Blinker", fontSize: "3rem" }}
+          barStyles={{ position: "fixed", top: "0px", left: "0px", width: "100vw" }}
+          containerStyles={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            background: "#111",
+            scale: 2,
+            height: "100vh",
+            textAlign: "center",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        />
 
         <NavbarLanding />
         <HeroText />
