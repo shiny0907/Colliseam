@@ -31,7 +31,7 @@ export default function Panel2Client({ project = [], userID }) {
           </button>
         )}
       </div>
-      <div className="w-full border-t border-t-blackLight py-1" />
+      <div className="w-full border-t border-t-blackLight" />
       <div className="flex h-screen w-full flex-col space-y-4 text-white overflow-auto pb-32">
         <PersonalizedFeed project={project.id} initialLimit={5} />
       </div>
