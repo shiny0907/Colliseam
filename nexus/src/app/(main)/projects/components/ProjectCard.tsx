@@ -7,7 +7,6 @@ import { useState, useEffect } from "react";
 
 import Image from "next/image";
 import Tag from "@/app/ui/components/Tag";
-import ProjectMembers from "@/app/(main)/projects/components/ProjectMembersAvatars";
 import LinesEllipsis from "react-lines-ellipsis";
 
 export default function ProjectCard({
@@ -59,11 +58,8 @@ export default function ProjectCard({
   }, [owner]);
 
   return (
-    <Link
-      href={`/project/${name}`}
-      className="flex max-w-[20rem] shrink-0 select-none flex-col rounded-2xl border border-blackLight text-white hover:bg-blackLight/40"
-    >
-      <div className="w-full max-w-full">
+    <Link href={`/project/${name}`} className="select-none rounded-2xl border border-blackLight hover:bg-blackLight/40">
+      <div>
         {thumbnail_url && (
           <Image
             src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/${thumbnail_url}`}
@@ -80,26 +76,14 @@ export default function ProjectCard({
         )}
       </div>
 
-      <div className="flex max-w-full flex-grow flex-col p-5">
-        <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-white">{name}</h1>
-          <p className="text-base font-medium text-white opacity-75">{ownerUsername}</p>
+      <div className="p-5">
+        <h1 className="text-xl font-bold text-white">{name}</h1>
+        <p className="text-base font-medium text-white opacity-75">{ownerUsername}</p>
+        <div className="py-3 text-sm opacity-75">
+          <LinesEllipsis text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
         </div>
-        <div className="flex flex-grow flex-col text-sm">
-          <div className="pt-3 text-white opacity-75">
-            <LinesEllipsis text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
-          </div>
-          <div className="flex flex-wrap gap-1 pt-3">
-            {tags?.map((tag, index) => <Tag key={index} backgroundColor="blackLight" textColor="white" name={tag} link={"/"} className={""} />)}
-          </div>
-        </div>
-        <div className="mt-auto flex w-full items-center pt-3">
-          <div className="flex">
-            <ProjectMembers memberUsernames={userMembers} />
-          </div>
-          <div className="ml-auto">
-            <p>${budget}</p>
-          </div>
+        <div className="flex flex-wrap gap-1">
+          {tags?.map((tag, index) => <Tag key={index} backgroundColor="blackLight" textColor="white" name={tag} link={"/"} className={""} />)}
         </div>
       </div>
     </Link>

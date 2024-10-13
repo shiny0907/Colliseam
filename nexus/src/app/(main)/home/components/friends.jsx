@@ -11,7 +11,7 @@ const friends = () => {
       </nav>
 
       <div className="flex flex-col gap-1">
-        {[1, 2, 3, 4, 5].map((data) => (
+        {[1, 2, 3, 4].map((data) => (
           <div className="flex w-full items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight">
             <div className="flex items-center gap-2">
               <Image src={defualtAvatar} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
