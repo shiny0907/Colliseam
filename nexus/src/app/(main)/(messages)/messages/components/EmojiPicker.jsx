@@ -42,7 +42,10 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
 
   return (
     <div className="relative flex items-center">
-      <button onClick={() => setShowPicker(!showPicker)} className={`hover:opacity-100 ${showPicker ? "opacity-100" : "opacity-75"}`}>
+      <button
+        onClick={() => setShowPicker(!showPicker)}
+        className={`box-content rounded-full p-1 hover:bg-blackLighter hover:opacity-100 ${showPicker ? "opacity-100" : "opacity-75"}`}
+      >
         <EmojiIcon />
       </button>
       <AnimatePresence>

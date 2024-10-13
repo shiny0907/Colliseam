@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: "Futura PT";
+  font-family: "Futura";
   src: url("../../public/fonts/futuraptdemi.otf") format("opentype");
 }
 
@@ -55,7 +55,7 @@
 }
 
 .font-futura {
-  font-family: "Futura PT";
+  font-family: "Futura";
 }
 
 .gra-blueToCyan {
