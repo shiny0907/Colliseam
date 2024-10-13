@@ -40,7 +40,7 @@ export default function ProjectMembers({ memberUsernames }) {
         )}
       >
         {avatarUrls.map((url, index) => (
-          <Avatar size="sm" key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
+          <Avatar size="m" key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
         ))}
       </AvatarGroup>
     </div>
