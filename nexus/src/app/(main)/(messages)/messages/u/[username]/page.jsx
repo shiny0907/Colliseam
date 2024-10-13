@@ -14,6 +14,7 @@ import { MdOutlineGifBox } from "react-icons/md";
 
 // Components
 import MessagesNav from "../../components/MessagesNav";
+import MessageWithReadMore from "../../components/MessageWithReadMore";
 import EmojiPicker from "../../components/EmojiPicker";
 
 export default function Messages({ params }) {
@@ -297,7 +298,7 @@ export default function Messages({ params }) {
                       </div>
                     )}
                     <div
-                      className={`relative rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
+                      className={`group relative rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
                       style={{ wordBreak: "break-word" }}
                     >
                       {/* Hover */}
@@ -317,7 +318,9 @@ export default function Messages({ params }) {
                         </div>
                       )}
 
-                      <p className="whitespace-pre-wrap text-white">{message?.content?.message}</p>
+                      <div className="whitespace-pre-wrap text-white">
+                        {message.content && <MessageWithReadMore text={message.content.message} />}
+                      </div>
                     </div>
                   </div>
                 </div>

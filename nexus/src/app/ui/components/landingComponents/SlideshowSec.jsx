@@ -29,7 +29,7 @@ const icons = {
   Notification: { default: Bell, filled: BellFilled, text: "Notification" },
 };
 
-let timeBeforeSlideChange = 5000;
+let timeBeforeSlideChange = 5500;
 
 const SlideshowSec = () => {
   const slideShowContainerRef = useRef(null);
