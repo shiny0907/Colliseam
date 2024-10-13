@@ -139,7 +139,6 @@ export default function Messages({ params }) {
       const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", params.username).single();
       if (profileError) throw profileError;
 
-      // Remove leading line breaks before sending the message
       const trimmedMessage = newMessage.message.replace(/^\n+/, "");
 
       const newMessageObj = {
@@ -147,7 +146,7 @@ export default function Messages({ params }) {
         recipient_id: profileData?.id,
         content: {
           ...newMessage,
-          message: trimmedMessage, // Use trimmed message without leading line breaks
+          message: trimmedMessage,
         },
         created_at: new Date().toISOString(),
         hearted: false,
@@ -243,9 +242,8 @@ export default function Messages({ params }) {
 
   return (
     <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
-      {/* scroll back down btn */}
       <div
-        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-3 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >
         <BiChevronDown />
       </div>
@@ -330,7 +328,7 @@ export default function Messages({ params }) {
       </section>
 
       {/* Input Section */}
-      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-transparent bg-blackLight px-2 py-[6px]">
+      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-end border border-transparent bg-blackLight px-2 py-[6px]">
         <div className="flex gap-2">
           <button>
             <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
