@@ -10,6 +10,7 @@ import styles from "@/app/ui/styles.module.css";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 import { EmojiIcon, ReplyIcon } from "../../components/MessagesIcons";
 import { HiDotsHorizontal } from "react-icons/hi";
+import { MdOutlineGifBox } from "react-icons/md";
 
 // Components
 import MessagesNav from "../../components/MessagesNav";
@@ -70,7 +71,7 @@ export default function Messages({ params }) {
 
   const getMessages = async () => {
     try {
-      const start = Date.now(); // Start time for measuring fetch duration
+      const start = Date.now();
       const {
         data: { user },
         error: userError,
@@ -125,6 +126,8 @@ export default function Messages({ params }) {
   };
 
   const sendMessage = async () => {
+    inputRef.current.style.height = "24px";
+
     if (state.disabled || state.loading || newMessage.message.trim() === "") return;
 
     try {
@@ -136,10 +139,15 @@ export default function Messages({ params }) {
       const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", params.username).single();
       if (profileError) throw profileError;
 
+      const trimmedMessage = newMessage.message.replace(/^\n+/, "");
+
       const newMessageObj = {
         sender_id: senderInfo.id,
         recipient_id: profileData?.id,
-        content: newMessage,
+        content: {
+          ...newMessage,
+          message: trimmedMessage,
+        },
         created_at: new Date().toISOString(),
         hearted: false,
         thumbs_up: false,
@@ -149,6 +157,7 @@ export default function Messages({ params }) {
       setMessages((prevMessages) => [...prevMessages, newMessageObj].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
 
       const { data: messageInfo, error } = await supabase.from("messages").insert([newMessageObj]).select();
+
       const { data: userMessages, error: userMessagesError } = await supabase
         .from("user_messages")
         .insert([
@@ -161,9 +170,9 @@ export default function Messages({ params }) {
         ])
         .select();
       if (userMessagesError) throw userMessagesError;
-
       if (error) throw error;
 
+      // Reset the input after sending
       setNewMessage({
         message: "",
         images: [],
@@ -226,11 +235,15 @@ export default function Messages({ params }) {
     }
   }, [senderInfo.id, recipientInfo.id]);
 
+  const adjustHeight = (textarea) => {
+    textarea.style.height = "auto";
+    textarea.style.height = textarea.scrollHeight + "px";
+  };
+
   return (
     <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
-      {/* scroll back down btn */}
       <div
-        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-3 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >
         <BiChevronDown />
       </div>
@@ -239,14 +252,14 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section ref={chatContainerRef} className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pr-2 ${styles.scroll}`}>
+      <section ref={chatContainerRef} className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}>
         {Array.isArray(messages) &&
           messages.map((message, index) => {
             const prevMessage = messages[index - 1];
             const showAvatarAndTime =
               !prevMessage || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || message.sender_id !== prevMessage.sender_id;
 
-            // const isSender = index >= 3 && index <= 6 ? false : true; // For checking both receiver and sender messages
+            // const isSender = index >= 2 && index <= 5 ? false : true; // For checking both receiver and sender messages
             const isSender = message.sender_id === senderInfo.id;
 
             return (
@@ -304,7 +317,7 @@ export default function Messages({ params }) {
                         </div>
                       )}
 
-                      <p className="text-white">{message?.content?.message}</p>
+                      <p className="whitespace-pre-wrap text-white">{message?.content?.message}</p>
                     </div>
                   </div>
                 </div>
@@ -315,57 +328,71 @@ export default function Messages({ params }) {
       </section>
 
       {/* Input Section */}
-      <section className="row-start-3 p-5">
-        <div className="flex items-center rounded-full border border-transparent bg-blackLight py-1 pl-3 pr-2 focus-within:border-white/50">
-          <div className="flex gap-2">
-            <button>
-              <BiPlus className="h-[24px] w-[24px] text-white opacity-75 hover:opacity-100" />
-            </button>
-            <EmojiPicker
-              showPicker={showPicker}
-              setShowPicker={setShowPicker}
-              newMessage={newMessage}
-              setNewMessage={setNewMessage}
-              inputRef={inputRef}
-            />
-
-            <div className="mx-1 w-[1px] rounded-lg bg-white/10"></div>
-          </div>
-
-          <input
-            type="text"
-            value={newMessage.message}
-            onChange={(e) =>
-              setNewMessage((prevMessages) => ({
-                ...prevMessages,
-                message: e.target.value,
-              }))
-            }
-            onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-            className="w-full rounded-r-full bg-blackLight px-3 py-2 text-white placeholder:text-white/50 focus:outline-none"
-            placeholder="Message..."
-            ref={inputRef}
-          />
-
-          <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151575]"}`}>
-            <svg
-              className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
-              width="35"
-              height="35"
-              viewBox="0 0 35 35"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M13.8855 12.0006L23.5493 12.2363M23.5493 12.2363L23.785 21.9001M23.5493 12.2363L12.2356 23.5501"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-end border border-transparent bg-blackLight px-2 py-[6px]">
+        <div className="flex gap-2">
+          <button>
+            <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
           </button>
+          <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+        </div>
+
+        <textarea
+          value={newMessage.message}
+          onChange={(e) => {
+            setNewMessage((prevMessages) => ({
+              ...prevMessages,
+              message: e.target.value,
+            }));
+            adjustHeight(e.target);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              sendMessage();
+            }
+          }}
+          rows={1}
+          className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
+          placeholder="Message..."
+          ref={inputRef}
+        />
+
+        <div className="flex gap-2">
+          <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+          <button>
+            <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+          </button>
+          <EmojiPicker
+            showPicker={showPicker}
+            setShowPicker={setShowPicker}
+            newMessage={newMessage}
+            setNewMessage={setNewMessage}
+            inputRef={inputRef}
+          />
         </div>
       </section>
     </div>
   );
+}
+
+{
+  /* -------- SEND BUTTON ---------
+  <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151575]"}`}>
+    <svg
+      className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
+      width="35"
+      height="35"
+      viewBox="0 0 35 35"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M13.8855 12.0006L23.5493 12.2363M23.5493 12.2363L23.785 21.9001M23.5493 12.2363L12.2356 23.5501"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </button>
+*/
 }

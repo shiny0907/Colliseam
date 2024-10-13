@@ -2,11 +2,11 @@ import { useRef, useState, useEffect } from "react";
 import { useScroll, useTransform, motion, AnimatePresence, useMotionValue } from "framer-motion";
 import Image from "next/image";
 
-import Test1 from "../../../../../public/images/tailwindcssprojectbanner.jpg";
-import Test2 from "../../../../../public/images/default-jobs.jpg";
-import Test3 from "../../../../../public/images/tailwindcssprojectbanner.jpg";
-import Test4 from "../../../../../public/images/default-jobs.jpg";
-import Test5 from "../../../../../public/images/tailwindcssprojectbanner.jpg";
+import Slide1 from "../../../../../public/images/slide1.webp";
+import Slide2 from "../../../../../public/images/slide2.webp";
+import Slide3 from "../../../../../public/images/slide3.webp";
+import Slide4 from "../../../../../public/images/slide1.webp";
+import Slide5 from "../../../../../public/images/slide2.webp";
 
 import Home from "../../../../../public/icons/home-home.svg";
 import HomeFilled from "../../../../../public/icons/home-homeFilled.svg";
@@ -19,7 +19,7 @@ import MessagesFilled from "../../../../../public/icons/home-messagesFilled.svg"
 import Bell from "../../../../../public/icons/home-bell.svg";
 import BellFilled from "../../../../../public/icons/home-bellFilled.svg";
 
-const images = [Test1, Test2, Test3, Test4, Test5];
+const images = [Slide1, Slide2, Slide3, Slide4, Slide5];
 
 const icons = {
   Home: { default: Home, filled: HomeFilled, text: "Home" },
@@ -46,7 +46,7 @@ const SlideshowSec = () => {
     const slideInterval = setInterval(() => {
       setIsTransitioning(true);
       setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % images.length);
-      elapsedTime.set(0); // Reset elapsed time on slide change
+      elapsedTime.set(0);
     }, timeBeforeSlideChange);
 
     const timeInterval = setInterval(() => {
@@ -106,7 +106,7 @@ const SlideshowSec = () => {
                   className="absolute bottom-0 left-0 z-10 w-full overflow-hidden"
                   onAnimationComplete={() => setIsTransitioning(false)} // Set transition to false after animation completes
                 >
-                  <Image src={image} className="h-full w-full object-cover object-center" alt={`SlideshowPic-${index}`} />
+                  <Image src={image} className="h-full w-full object-cover object-left-top" alt={`SlideshowPic-${index}`} />
                 </motion.div>
               ),
           )}

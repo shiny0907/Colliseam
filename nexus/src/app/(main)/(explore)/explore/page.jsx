@@ -123,7 +123,9 @@ export default function ProjectExplore() {
           <PersonalizedFeed searchQuery={searchQuery} includesAllTags={selectedTags} />
         </div>
       </section>
-      <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">{/* <Projects /> */}</section>
+      <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
+        projects projects projects projects projects projects projects{/* <Projects /> */}
+      </section>
     </div>
   );
 }
