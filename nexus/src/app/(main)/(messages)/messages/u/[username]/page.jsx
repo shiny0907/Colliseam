@@ -377,25 +377,3 @@ export default function Messages({ params }) {
     </div>
   );
 }
-
-{
-  /* -------- SEND BUTTON ---------
-  <button className={`group rounded-full duration-200 ${newMessage.message ? "-rotate-45 bg-white hover:!bg-primary" : "bg-[#15151575]"}`}>
-    <svg
-      className={`duration-150 ${newMessage.message ? "stroke-black group-hover:stroke-white" : "stroke-white/50 group-hover:stroke-white/50"}`}
-      width="35"
-      height="35"
-      viewBox="0 0 35 35"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M13.8855 12.0006L23.5493 12.2363M23.5493 12.2363L23.785 21.9001M23.5493 12.2363L12.2356 23.5501"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  </button>
-*/
-}

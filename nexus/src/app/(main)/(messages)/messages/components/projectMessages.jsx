@@ -3,11 +3,11 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
-
+import Link from 'next/link'
 
 import { FaArrowLeft } from "react-icons/fa6";
 
-export default function ProjectMessages() {
+export default function ProjectChat() {
   const supabase = createClient();
   const router = useRouter();
 
@@ -65,10 +65,10 @@ export default function ProjectMessages() {
 
               <div className="flex flex-col space-y-2">
                 {/* Different tabs */}
-                {["Home", "Messages", "Members", "Tasks", "Files"].map( (item, i) => (
-                  <button key={item} onClick={ () => router.push(`/messages/p/${projectInfo?.name}/${item}`)} className={`w-full rounded-full px-4 py-2 text-sm text-white text-left hover:bg-white/10 ${i === 0 ? `font-bold` : `font-normal`}`}>
+                {["Home", "Chat", "Tasks", "Files", "Members", "Settings"].map( (item, i) => (
+                  <Link key={item} href={`/messages/p/${projectInfo?.name}/${item}`} className={`w-full rounded-full px-4 py-2 text-sm text-white text-left hover:bg-white/10 ${i === 0 ? `font-bold` : `font-normal`}`}>
                     {item}
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
