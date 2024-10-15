@@ -164,7 +164,6 @@ export default function PersonalizedFeed({
           <h1 className="w-full py-5 text-center text-2xl font-semibold text-white">No more posts to load</h1>
         )}
       </div>
-      {/* {feed.length === 0 && <p className="text-center text-2xl font-normal">No posts found</p>} */}
     </div>
   );
 }

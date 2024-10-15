@@ -1,9 +1,8 @@
-'use client'
+"use client";
 
 import ProjectCard from "./ProjectCard";
 import styles from "@/app/ui/styles.module.css";
-import { useRef, useState } from 'react';
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { useRef, useState } from "react";
 
 export default function ProjectsGrid({ projects, availableTags }) {
   const scrollRefs = useRef({});
@@ -37,7 +36,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
     if (scrollRefs.current[tag]) {
       scrollRefs.current[tag].scrollBy({
         left: -300, // Adjust scroll distance as needed
-        behavior: 'smooth',
+        behavior: "smooth",
       });
     }
   };
@@ -46,7 +45,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
     if (scrollRefs.current[tag]) {
       scrollRefs.current[tag].scrollBy({
         left: 300, // Adjust scroll distance as needed
-        behavior: 'smooth',
+        behavior: "smooth",
       });
     }
   };
@@ -62,36 +61,12 @@ export default function ProjectsGrid({ projects, availableTags }) {
   const tagsWithProjects = Object.keys(filteredProjectsByTag);
 
   return (
-    <div className="text-white grid grid-cols-1 grid-flow-row gap-y-6 p-12">
+    <div className="flex flex-col gap-6 px-12 py-5 text-white">
       {tagsWithProjects.map((tag) => (
-        <section key={tag} className={`${tag}-projects flex flex-col space-y-4 w-[60rem]`}>
-          <div className="flex w-full items-center">
-            <h1 className="text-2xl font-bold w-full capitalize">{tag} Projects</h1>
-            <div className="w-full flex space-x-6 items-center">
-              <div className="w-max ml-auto rounded-full p-2 bg-blackLight stroke-white hover:bg-white hover:text-black hover:stroke-black cursor-pointer duration-150" onClick={() => scrollProjectsLeft(tag)}>
-                {/* <FaArrowLeft className="text-xl" /> */}
-                <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="">
-            <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-              </div>
-              <div className="w-max rounded-full p-2 bg-blackLight stroke-white rotate-180 hover:bg-white hover:text-black hover:stroke-black cursor-pointer duration-150" onClick={() => scrollProjectsRight(tag)}>
-                {/* <FaArrowRight className="text-xl" /> */}
-                <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="">
-            <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-              </div>
-            </div>
-          </div>
+        <section key={tag} className={`${tag}-projects flex flex-col gap-4`}>
+          <h1 className="w-full text-3xl font-bold capitalize">{tag} Projects</h1>
 
-          <div 
-            className={`flex space-x-5 overflow-x-hidden ${styles.projectsGrid}`} 
-            ref={(el) => (scrollRefs.current[tag] = el)}
-            onMouseDown={(e) => handleMouseDown(e, tag)}
-            onMouseLeave={handleMouseLeave}
-            onMouseUp={handleMouseUp}
-            onMouseMove={(e) => handleMouseMove(e, tag)}
-            // style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
-          >
+          <div class="grid w-full grid-cols-2 gap-4 lg:grid-cols-3 2xl:grid-cols-4 2xl:gap-5 3xl:grid-cols-5">
             {filteredProjectsByTag[tag].map((project) => (
               <ProjectCard
                 key={project.id}
@@ -101,7 +76,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
                 numMembers={project.list_members.length}
                 userMembers={project.list_members}
                 tags={project.tags}
-                budget={project.budget || '0.00'}
+                budget={project.budget || "0.00"}
                 createdAt={project.created_at}
                 thumbnail_url={project.thumbnail_url}
               />

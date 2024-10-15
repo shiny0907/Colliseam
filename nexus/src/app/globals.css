@@ -479,3 +479,18 @@ em-emoji-picker {
   --color-border: rgba(0, 0, 0, 0.05);
   --rgb-input: 255, 235, 235; */
 }
+
+.AvatarGroup span {
+  width: 47px !important;
+  height: 47px !important;
+}
+.AvatarGroup span:last-of-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(var(--blackLight));
+  border: 1px solid rgb(var(--blackLighter));
+
+  width: 48px !important;
+  height: 48px !important;
+}

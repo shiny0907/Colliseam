@@ -83,9 +83,9 @@ export function TagFollowButton({
   }
 
   const mergedClassNames = {
-    base: twMerge("flex items-center w-[100px] justify-center rounded-full border px-4 py-2 text-sm font-bold", classNames?.base ?? ""),
+    base: twMerge("flex items-center justify-center rounded-full border px-4 py-2 text-sm font-bold", classNames?.base ?? ""),
     follow: twMerge(
-      "bg-white text-black w-[100px] justify-center border-white hover:bg-primary hover:border-primary hover:text-white",
+      "bg-white text-black justify-center border-white hover:bg-primary hover:border-primary hover:text-white",
       classNames?.follow ?? "",
     ),
     followed: twMerge(
