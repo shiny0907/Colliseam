@@ -6,8 +6,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: `Nexus | Project`,
-  description:
-    "One of the many projects on Nexus. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+  description: "One of the many projects on Nexus. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
 };
 
 export default async function ProjectPage({ params }: { params: any }) {
@@ -22,12 +21,11 @@ export default async function ProjectPage({ params }: { params: any }) {
       }
     });
   }
-  
 
   return (
     <>
       {projectExists && (
-        <div className={`max-h-screen flex w-full items-center justify-center overflow-hidden`}>
+        <div className={`sticky top-0 flex w-full justify-center`}>
           <Panel1 prjName={params.projectname} />
           <Panel2 prjName={params.projectname} />
         </div>

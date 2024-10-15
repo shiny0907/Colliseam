@@ -65,7 +65,7 @@ export default async function Panel1({ prjName }) {
   }
 
   return (
-    <div className="top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLight text-white">
+    <div className="sticky top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLight text-white">
       <div className="flex items-center px-5 pt-5">
         <Image
           width={`80`}

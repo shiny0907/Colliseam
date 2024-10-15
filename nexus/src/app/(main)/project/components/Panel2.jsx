@@ -1,10 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
 
-import Image from "next/image";
-
 import Panel2Client from "@/app/(main)/project/components/Panel2Client";
-
-import styles from "@/app/ui/styles.module.css";
 
 export default async function Panel2({ prjName }) {
   const supabase = createClient();
@@ -61,8 +57,8 @@ export default async function Panel2({ prjName }) {
   }
 
   return (
-    <div className="top-0 flex h-screen w-full max-w-[750px] flex-shrink-0 flex-col border border-blackLight no-scrollbar">
-      <div className={`flex w-full flex-shrink flex-grow flex-col ${styles.scroll}`}>
+    <div className="flex w-full max-w-[750px] flex-shrink-0 flex-col border border-blackLight">
+      <div className={`flex w-full flex-shrink flex-grow flex-col`}>
         <Panel2Client project={project} userID={userid} />
       </div>
     </div>
