@@ -11,7 +11,7 @@ export default function InternalPage({params}) {
                 <h1 className="text-2xl">{capitalTabname}</h1>
                 <Search />
                 <button className='px-3 py-1 font-bold border-2 border-blackLighter rounded-full hover:bg-white/10'>Start Meeting</button>
-            </div>
+            </div> 
             <div className="w-full border border-blackLight" />
         </div>
     )
