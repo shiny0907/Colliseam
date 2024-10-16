@@ -158,7 +158,7 @@ export default function ProjectMessaging() {
   
       setMessages((prevMessages) => [...prevMessages, newMessageObj]);
   
-      await supabase.from("messages").insert([newMessageObj]);
+      await supabase.from("project_messages").insert([newMessageObj]);
   
       // Reset the input after sending
       setNewMessage({
