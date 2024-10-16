@@ -36,7 +36,7 @@ export default function InternalPage({params}) {
                 <div className="">
                     <div className="w-full flex items-center space-x-4 p-5 text-white font-bold">
                         <h1 className="text-2xl">{capitalTabname}</h1>
-                        <Search />
+                        {/* <Search /> */}
                     </div> 
                     <div className="w-full border border-blackLight" />
 

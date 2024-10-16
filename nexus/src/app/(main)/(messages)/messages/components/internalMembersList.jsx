@@ -12,9 +12,6 @@ export default function MembersList() {
     console.log("Pathname: " + pathname);
     let projectName = pathname.split("/")[3];
 
-    const [usernames, setUsernames] = useState([]);
-    const [avatars, setAvatars] = useState([]);
-    const [members, setMembers] = useState([]);
     const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
 
     const fetchAvatarUrls = async (list_members) => {
@@ -58,7 +55,7 @@ export default function MembersList() {
             
         
             let avatarUrls = await fetchAvatarUrls(project.list_members);
-            setAvatars(avatarUrls);
+            // setAvatars(avatarUrls);
 
             const fetchUsernames = async (list_members) => {
                 const usernames = [];
@@ -76,12 +73,10 @@ export default function MembersList() {
                 return usernames;
             };
             const usernames = await fetchUsernames(project.list_members);
-            setUsernames(usernames);
+            // setUsernames(usernames);
             
             // Pair usernames with avatars
             pairUsernamesWithAvatars(usernames, avatarUrls);
-
-            setMembers(data);
         } catch (error){
             console.error(error);
         }

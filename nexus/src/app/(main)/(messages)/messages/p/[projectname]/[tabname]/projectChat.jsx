@@ -25,6 +25,8 @@ export default function ProjectMessaging() {
   const [senderInfo, setSenderInfo] = useState({});
   const [recipientInfo, setRecipientInfo] = useState({});
   const [messages, setMessages] = useState([]);
+  const [usersInRoom, setUsersInRoom] = useState([]); // State for users in the room
+  let uInRoom =[]
   const [newMessage, setNewMessage] = useState({
     message: "",
     images: [],
@@ -54,24 +56,70 @@ export default function ProjectMessaging() {
 
   const getUsersInfo = async () => {
     try {
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
+      // Fetch logged-in user info
+      const { data: {user}, error: userError } = await supabase.auth.getUser();
       if (userError) throw userError;
+  
+      // Fetch all users in the room by project name
+      const { data: roomUsers, error: roomUsersError } = await supabase
+        .from("projects")
+        .select("list_members")
+        .eq("name", projectName);  // Assuming projectName is defined
+  
+      if (roomUsersError) throw roomUsersError;
+  
+      // Map each member's UUID to their individual profile
+      const usersInfoPromises = roomUsers[0].list_members.map(async (memberUUID) => {
+        const { data: memberProfile, error: memberProfileError } = await supabase
+          .from("profiles")
+          .select("*")
+          .eq("id", memberUUID);
+  
+        if (memberProfileError) throw memberProfileError;
+        return memberProfile[0];  // Since the query returns an array
+      });
+  
+      // Resolve all user profile promises
+      const usersInfo = await Promise.all(usersInfoPromises);
+  
+      // Set the users in the room
+      setUsersInRoom(usersInfo);
+      uInRoom = usersInfo;
+      // console.log('UsersInRoom',uInRoom);
+  
+      // Set the sender's info (the logged-in user)
+      let sender = [];
 
-      const { data: senderData, error: senderError } = await supabase.from("profiles").select("*").eq("id", user.id).single();
-      if (senderError) throw senderError;
+      // console.log('Users in Room:', uInRoom);
+      // console.log('Current User ID:', user.id);
 
-      const { data: recipientData, error: recipientError } = await supabase.from("profiles").select("*").eq("username", params.username).single();
-      if (recipientError) throw recipientError;
+      uInRoom.forEach(u => {
+        if (u.id === user.id) {
+          sender = user;
+          // console.log(u);
+        }
+      });
 
-      setSenderInfo(senderData);
-      setRecipientInfo(recipientData);
+
+      // const sender = usersInfo.find((userInfo) => userInfo.id === user.id) || {}; // Default to an empty object if not found
+      const { data: profileData, error: profileError } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', sender.id)
+        .single();
+      
+      
+        if (profileError) throw profileError;
+
+
+      setSenderInfo(profileData);
+      // console.log('SenderInfo',profileData);
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching users info: ", error);
     }
   };
+  
+  
 
   const getMessages = async () => {
     try {
@@ -142,23 +190,31 @@ export default function ProjectMessaging() {
       }));
   
       // Fetch or create the room before sending the message
-      const roomId = await getOrCreateRoom();
+      const roomId = await getOrCreateRoom(); // Ensure you get the correct room
   
-      const trimmedMessage = newMessage.message.replace(/^\n+/, "");
+      const trimmedMessage = newMessage.message.trim(); // Ensure message is trimmed
   
       const newMessageObj = {
-        sender_id: senderInfo.id,
-        room_id: roomId,  // Use the room ID here
+        sender_id: senderInfo.id,  // Your ID as the sender
+        room_id: roomId,           // Room ID for the group chat
         content: {
-          ...newMessage,
           message: trimmedMessage,
+          images: newMessage.images,
+          videos: newMessage.videos,
         },
         created_at: new Date().toISOString(),
       };
   
+      // Optimistically update UI with new message
       setMessages((prevMessages) => [...prevMessages, newMessageObj]);
   
-      await supabase.from("project_messages").insert([newMessageObj]);
+      // Insert message into Supabase
+      const { error } = await supabase.from("project_messages").insert([newMessageObj]);
+  
+      if (error) {
+        console.error("Error inserting message: ", error);
+        throw new Error("Message could not be sent. Please try again.");
+      }
   
       // Reset the input after sending
       setNewMessage({
@@ -166,8 +222,13 @@ export default function ProjectMessaging() {
         images: [],
         videos: [],
       });
+
+      // Optionally, fetch messages again after a short delay
+      setTimeout(() => {
+        getMessages(); // Fetch messages again to ensure the latest state
+      }, 300); // Adjust the delay as necessary
     } catch (error) {
-      console.error(error);
+      console.error("Error sending message: ", error);
     } finally {
       setState((prevState) => ({
         ...prevState,
@@ -175,6 +236,7 @@ export default function ProjectMessaging() {
       }));
     }
   };
+  
   
   
 
@@ -217,13 +279,18 @@ export default function ProjectMessaging() {
   }, []);
 
   useEffect(() => {
-    if (senderInfo.id && recipientInfo.id) {
+    console.log('useEffect triggered', { senderId: senderInfo.id, usersInRoomLength: usersInRoom.length });
+    
+    if (senderInfo.id && usersInRoom.length > 0) {
       getMessages();
       updateFetchInterval();
-
-      return () => clearInterval(intervalRef.current);
+      console.log('Messages fetched and interval updated');
     }
-  }, [senderInfo.id, recipientInfo.id]);
+
+    // Cleanup interval on component unmount or when dependencies change
+    return () => clearInterval(intervalRef.current);
+  }, [senderInfo.id, usersInRoom]); // Ensure these dependencies are correct
+  
 
   const adjustHeight = (textarea) => {
     textarea.style.height = "auto";
@@ -231,7 +298,7 @@ export default function ProjectMessaging() {
   };
 
   return (
-    <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
+    <div className="sticky grid h-full grid-rows-[auto_1fr_auto]">
       <div
         className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >

@@ -24,7 +24,7 @@ export default function ProjectChat() {
       console.error(error);
       return;
     }
-    console.log(data);
+    // console.log(data);
     setProjectInfo(data);
   }
 
