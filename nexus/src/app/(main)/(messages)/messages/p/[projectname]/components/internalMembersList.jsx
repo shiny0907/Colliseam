@@ -79,7 +79,7 @@ export default function MembersList() {
 
   return (
     <>
-      <h1 className="mb-3 text-xl font-bold">Active Members</h1>
+      <h1 className="mb-5 text-xl font-bold">Active Members</h1>
       <div className="flex w-full flex-col space-y-3">
         {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
           <div key={index} className="flex items-center space-x-3">
