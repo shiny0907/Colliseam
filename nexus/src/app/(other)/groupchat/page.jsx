@@ -35,11 +35,16 @@ export default function Home() {
       setUser(session?.user ?? null);
     });
 
+    // Set up interval to fetch messages every 1 second
+    const intervalId = setInterval(fetchMessages, 1000);
+
     return () => {
       supabase.removeChannel(channel);
       if (authListener && authListener.subscription) {
         authListener.subscription.unsubscribe();
       }
+      // Clear the interval when the component unmounts
+      clearInterval(intervalId);
     };
   }, []);
 
@@ -49,8 +54,17 @@ export default function Home() {
       .select('*')
       .order('created_at', { ascending: true });
 
-    if (error) console.error('Error fetching messages:', error);
-    else setMessages(data);
+    if (error) {
+      console.error('Error fetching messages:', error);
+    } else {
+      // Update messages only if there are new ones
+      setMessages(currentMessages => {
+        if (data.length !== currentMessages.length) {
+          return data;
+        }
+        return currentMessages;
+      });
+    }
   }
 
   async function handleSubmit(e) {
