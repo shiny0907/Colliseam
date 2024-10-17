@@ -79,19 +79,19 @@ export default function MembersList() {
 
   return (
     <>
-      <h1 className="mb-3 text-xl font-semibold">Active Members</h1>
-      <div className="flex w-full flex-col space-y-2">
+      <h1 className="mb-3 text-xl font-bold">Active Members</h1>
+      <div className="flex w-full flex-col space-y-3">
         {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
-          <div key={index} className="flex items-center space-x-2">
+          <div key={index} className="flex items-center space-x-3">
             {avatarUrl && (
               <Image
                 width={`40`}
                 height={`40`}
-                className="rounded-full border-4 border-black"
+                className="rounded-full size-10"
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
               />
             )}
-            <Link href={`/profile/${username}`} className="text-sm font-semibold">
+            <Link href={`/profile/${username}`} className="text-base font-semibold">
               {username} {index == 0 && "- Owner"}
             </Link>
           </div>

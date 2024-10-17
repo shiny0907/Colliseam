@@ -91,8 +91,8 @@ export default function ProjectChat() {
             link: "/Dashboard",
           },
           {
-            name: "Accouncement",
-            link: "/Accouncement",
+            name: "Announcement",
+            link: "/Announcement",
           },
           {
             name: "Project Feed",
