@@ -11,7 +11,7 @@ const DashboardRightPanel = () => {
       <h1 className="my-3 text-xl font-bold">Activity</h1>
       <nav className="flex items-center gap-2">
         {["All", "Media", "Tasks", "Reply"].map((filterName) => (
-          <span className={`rounded-lg px-2 py-1 text-sm ${selectedFilter === filterName ? "bg-primary" : "bg-blackLight"}`}>{filterName}</span>
+          <span className={`rounded-lg px-4 py-2 text-sm font-bold overflow-hidden ${selectedFilter === filterName ? "bg-primary" : "bg-blackLight"}`}>{filterName}</span>
         ))}
       </nav>
       <div className="flex w-full flex-col gap-2"></div>
