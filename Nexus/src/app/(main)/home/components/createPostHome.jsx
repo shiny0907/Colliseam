@@ -9,7 +9,7 @@ export default function createPostHome()
             {/* <Image src={ShinyAvatar} className="w-[48px] h-[48px] rounded-[500px]" alt="Avtr"/> */}
             <div className="w-full">
               <h2 className="text-base font-semibold text-white">Shiny0907</h2>
-              <div className="flex gap-1">
+              <div className="flex gap-2">
                 <h2 className="rounded-full bg-primary px-2 py-[3px] text-xs font-normal text-white">Type of Post</h2>
                 <h2 className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">+ Add Tags</h2>
                 <h2 className="rounded-full py-[3px] text-xs font-normal text-white/60">Max 5 Tags</h2>
