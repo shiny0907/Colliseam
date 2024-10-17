@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
-import RegularMessages from './regularMessages'; // Adjust the path as necessary
-import ProjectMessages from './projectMessages'
+import RegularMessages from "./regularMessages"; // Adjust the path as necessary
+import ProjectMessages from "../p/[projectname]/components/projectLeftPanel";
 // Icons
 
 export default function ActiveMessages() {
@@ -12,14 +12,8 @@ export default function ActiveMessages() {
 
   return (
     <>
-      {!isProjectPath && 
-        <RegularMessages/>
-      }
-      {isProjectPath && 
-        <ProjectMessages/>
-      }
-
-      
+      {!isProjectPath && <RegularMessages />}
+      {isProjectPath && <ProjectMessages />}
     </>
   );
 }
