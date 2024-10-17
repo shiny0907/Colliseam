@@ -8,16 +8,16 @@ import Image from "next/image";
 import styles from "@/app/ui/styles.module.css";
 
 // Icons
-import { BiChevronDown, BiPlus } from "react-icons/bi";
-import { EmojiIcon, ReplyIcon } from "../../../components/MessagesIcons";
-import { HiDotsHorizontal } from "react-icons/hi";
-import { MdOutlineGifBox } from "react-icons/md";
+// import { BiChevronDown, BiPlus } from "react-icons/bi";
+// import { EmojiIcon, ReplyIcon } from "@/app/(main)/components/MessagesIcons";
+// import { HiDotsHorizontal } from "react-icons/hi";
+// import { MdOutlineGifBox } from "react-icons/md";
 
 // Components
-import MessagesNav from "../../../components/MessagesNav";
-import MessageWithReadMore from "../../../components/MessageWithReadMore";
-import EmojiPicker from "../../../components/EmojiPicker";
-import ConvertUserInfo from '../components/convertUserInfo'
+// import MessagesNav from "@/app/(main)/components/MessagesNav";
+// import MessageWithReadMore from "@/app/(main)/components/MessageWithReadMore";
+// import EmojiPicker from "@/app/(main)/components/EmojiPicker";
+import ConvertUserInfo from "@/app/(main)/project/[projectname]/[tabname]/components/convertUserInfo";
 
 export default function ProjectMessaging() {
   const supabase = createClient();
