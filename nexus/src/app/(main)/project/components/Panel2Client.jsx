@@ -19,7 +19,7 @@ export default function Panel2Client({ project = [], userID }) {
 
   return (
     <>
-      <div className="no-scrollbar flex w-full place-items-center justify-center gap-3 px-3 py-5">
+      <div className="no-scrollbar flex w-full place-items-center justify-center gap-5 px-5 py-5">
         <Search />
         {isMember && (
           <button
