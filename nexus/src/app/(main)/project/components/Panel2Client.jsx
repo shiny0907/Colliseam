@@ -21,7 +21,7 @@ export default function Panel2Client({ project = [], userID }) {
 
   return (
     <>
-      <div className="sticky top-0 z-50 flex w-full place-items-center justify-center gap-3 bg-black px-3 py-5">
+      <div className="sticky top-0 z-50 flex w-full place-items-center justify-center gap-3 bg-black p-5">
         <Search />
         {isMember && (
           <button
