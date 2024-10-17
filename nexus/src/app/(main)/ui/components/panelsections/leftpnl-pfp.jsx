@@ -126,7 +126,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
         onClick={() => setExpanded(!expanded)}
       >
         <Image
-          className="rounded-full"
+          className="size-[45px] rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
           alt="profile picture"
           width={45}

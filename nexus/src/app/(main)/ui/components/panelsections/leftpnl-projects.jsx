@@ -81,7 +81,7 @@ export default function LeftPnlProjects() {
             content={prj.name}
             key={prj.id}
           >
-            <div className="group relative w-12">
+            <div className="group relative">
               <div
                 className={`${isActive ? "h-[70%] scale-100 bg-primary" : "bg-white"} absolute -left-[17px] top-1/2 h-3 w-[6px] origin-left -translate-y-1/2 scale-0 rounded-r-full duration-100 group-hover:scale-100 group-hover:scale-x-100`}
               ></div>

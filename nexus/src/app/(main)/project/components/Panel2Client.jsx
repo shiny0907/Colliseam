@@ -19,7 +19,7 @@ export default function Panel2Client({ project = [], userID }) {
 
   return (
     <>
-      <div className="no-scrollbar flex w-full place-items-center justify-center gap-3 px-3 py-5">
+      <div className="sticky top-0 z-50 flex w-full place-items-center justify-center gap-3 bg-black px-3 py-5">
         <Search />
         {isMember && (
           <button
@@ -32,7 +32,7 @@ export default function Panel2Client({ project = [], userID }) {
         )}
       </div>
       <div className="w-full border-t border-t-blackLight" />
-      <div className="flex h-screen w-full flex-col space-y-4 text-white overflow-auto pb-32">
+      <div className="flex w-full flex-col space-y-4 pb-32 text-white">
         <PersonalizedFeed project={project.id} initialLimit={5} />
       </div>
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
