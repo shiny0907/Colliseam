@@ -16,6 +16,7 @@ import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 import { replaceSpaces } from "@/utils/importantfunctions2";
 import { BiChevronDown } from "react-icons/bi";
+import { create } from "domain";
 
 export default function CreateProject() {
   const router = useRouter();
@@ -180,6 +181,18 @@ export default function CreateProject() {
     }
   };
 
+  async function createProjectMessageTable(tableName) {
+    try {
+      const { data, error } = await supabase.rpc("create_project_msg_table", {
+        table_name: tableName.toString(),
+      }); 
+      if (error) throw error;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
   const createProjectFinal = async () => {
     setCreatingProject(true);
 
@@ -238,6 +251,7 @@ export default function CreateProject() {
     }
 
     router.push(`/project/${projectName}`);
+    createProjectMessageTable(projectName+"_project_groupchat");
   };
 
   const createQuestionaire = async () => {

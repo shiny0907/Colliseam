@@ -40,7 +40,7 @@ export default function InternalPage({params}) {
                     </div> 
                     <div className="w-full border border-blackLight" />
 
-                    <div className="w-full h-full bg-red-500 mt-auto">
+                    <div className="w-full flex flex-grow mt-auto">
                         <ProjectChat />
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 'use client'
 
 // pages/index.js
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 
 // Initialize Supabase client
@@ -14,6 +14,7 @@ export default function Home() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authMode, setAuthMode] = useState('signin'); // 'signin' or 'signup'
+  const messagesRef = useRef(null); // Added to reference the messages container for scrolling
 
   useEffect(() => {
     fetchMessages();
@@ -24,6 +25,10 @@ export default function Home() {
           { event: 'INSERT', schema: 'public', table: 'groupchattest' }, 
           payload => {
             setMessages(current => [...current, payload.new]);
+            // Scroll to the bottom of the messages container after a new message is received
+            if (messagesRef.current) {
+              messagesRef.current.scrollTop += 1000; // Assuming a height of 1000px for the container
+            }
           })
       .subscribe();
 
@@ -76,7 +81,13 @@ export default function Home() {
       .insert({ content: newMessage, user_id: user.id });
 
     if (error) console.error('Error inserting message:', error);
-    else setNewMessage('');
+    else {
+      setNewMessage('');
+      // Scroll to the bottom of the messages container after sending a message
+      if (messagesRef.current) {
+        messagesRef.current.scrollTop += 1000; // Assuming a height of 1000px for the container
+      }
+    }
   }
 
   async function handleAuth(e) {
@@ -131,11 +142,11 @@ export default function Home() {
 
   return (
     <div className="container mx-auto p-4 max-w-2xl">
-      <h1 className="text-3xl font-bold mb-4">Real-time Group Chat</h1>
+      <h1 className="text-3xl font-bold mb-4 text-white">Real-time Group Chat</h1>
       {user ? (
         <>
           <div className="flex justify-between items-center mb-4">
-            <span>Logged in as: {user.email}</span>
+            <span className="text-white">Logged in as: {user.email}</span>
             <button
               onClick={handleLogout}
               className="bg-red-500 text-white px-4 py-2 rounded"
@@ -143,7 +154,7 @@ export default function Home() {
               Logout
             </button>
           </div>
-          <div className="bg-gray-100 p-4 h-96 overflow-y-auto mb-4 rounded">
+          <div className="bg-gray-100 p-4 h-96 overflow-y-auto mb-4 rounded" ref={messagesRef}>
             {messages.map((message) => (
               <div key={message.id} className="mb-2">
                 <span className="font-bold">{message.user_id === user.id ? 'You' : message.user_id}: </span>
