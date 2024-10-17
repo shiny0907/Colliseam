@@ -24,9 +24,9 @@ export default function Panel2Client({ project = [], userID }) {
         {isMember && (
           <button
             onClick={onOpen}
-            className="flex w-[35%] items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
+            className="flex justify-center place-items-center w-[35%] items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
           >
-            <FiPlus className="mr-2 text-sm font-bold" />
+            <FiPlus className="mr-2 text-sm font-bold w-[24px] h-[24px]" />
             New Project Post
           </button>
         )}

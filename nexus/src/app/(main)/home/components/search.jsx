@@ -7,7 +7,7 @@ export default function Search() {
         <label className="cursor-pointer" htmlFor="searchInput">
           <IoIosSearch className="ml-3 text-2xl opacity-75 text-white" />
         </label>
-        <input id="searchInput" placeholder="Search" type="text" className="flex-1 border-none bg-transparent py-2 outline-none" />
+        <input id="searchInput" placeholder="Search" type="text" className="flex-1 border-none text-white bg-transparent py-2 outline-none" />
       </div>
     </nav>
   );
