@@ -8,7 +8,7 @@ import styles from "@/app/ui/styles.module.css";
 export default function RightPanel() {
   return (
     <aside className={`sticky top-0 flex h-screen w-full flex-col gap-5 border-r border-r-blackLight pt-5 text-white`}>
-      <div className="pr-10">
+      <div className="px-5">
         <Search className='w-full' />
       </div>
       

@@ -51,7 +51,7 @@ export default function MembersList() {
                 console.error(error);
                 throw error;
             }
-            console.log(project);
+            // console.log(project);
             
         
             let avatarUrls = await fetchAvatarUrls(project.list_members);
