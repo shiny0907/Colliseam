@@ -50,7 +50,7 @@ export default function LeftPnlSect1() {
           <Link
             key={linkData.url}
             href={linkData.url}
-            className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${pathname.includes(linkData.url) && !isToggled ? "bg-blackLight hover:bg-blackLight" : "hover:bg-blackLight/50"}`}
+            className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${pathname.includes(linkData.url) && !isToggled ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
           >
             <Tooltip
               offset={35}
@@ -75,7 +75,7 @@ export default function LeftPnlSect1() {
         {/* Notification Drawer */}
         <button
           onClick={toggleState}
-          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-blackLight hover:bg-blackLight" : "hover:bg-blackLight/50"}`}
+          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
         >
           <Tooltip
             offset={35}

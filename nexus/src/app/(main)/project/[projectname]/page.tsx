@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: { params: any }) {
   return (
     <>
       {projectExists && (
-        <div className={`sticky top-0 flex w-full justify-center`}>
+        <div className={`flex w-full justify-center`}>
           <Panel1 prjName={params.projectname} />
           <Panel2 prjName={params.projectname} />
         </div>

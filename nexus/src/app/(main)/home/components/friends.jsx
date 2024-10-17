@@ -16,8 +16,8 @@ const friends = () => {
             <div className="flex items-center gap-2">
               <Image src={defualtAvatar} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
               <div className="flex flex-col gap-1">
-                <h1 className="text-base font-bold leading-tight">Ayannagorimsn</h1>
-                <h2 className="text-xs leading-tight opacity-75">Online 5 mins ago</h2>
+                <h1 className="text-base font-semibold leading-tight">Ayannagorimsn</h1>
+                <h2 className="text-xs font-medium opacity-75">Online 5 mins ago</h2>
               </div>
             </div>
 
