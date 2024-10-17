@@ -102,7 +102,7 @@ export default function ProjectChat() {
           {
             name: "Calendar",
             icon: Calender,
-            link: "/Calender",
+            link: "/Calendar",
           },
         ].map(({ name, icon, link }) => (
           <Link
@@ -119,10 +119,10 @@ export default function ProjectChat() {
       <div className="flex w-full items-center justify-self-end px-5">
         <button
           onClick={() => router.push(`/project/${projectInfo?.name}`)}
-          className="flex w-full items-center justify-center space-x-4 rounded-full border-2 border-white/15 px-3 hover:bg-white/10"
+          className="flex w-full items-center justify-center space-x-2 rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
         >
-          <FaArrowLeft className="text-xl text-white" />
-          <h1 className="p4-3 py-2 text-sm font-bold">Back to Project Home</h1>
+          <FaArrowLeft className="text-xl hover:text-black" />
+          <h1 className="text-sm font-bold">Back to Project Home</h1>
         </button>
       </div>
     </aside>
