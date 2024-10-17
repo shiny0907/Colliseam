@@ -75,7 +75,7 @@ export default function Sidenav() {
                 return link.disabled ? (
                   <div
                     key={link.name}
-                    className={`block w-full cursor-not-allowed rounded-xl p-3 text-base font-bold duration-200 ${isActive ? "bg-blackLighter" : "hover:bg-blackLight"}`}
+                    className={`block w-full cursor-not-allowed rounded-xl p-3 text-base font-bold duration-200 ${isActive ? "bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
                   >
                     {link.name} {/* Disabled look */}
                   </div>
@@ -84,7 +84,7 @@ export default function Sidenav() {
                     key={link.name}
                     disabled={link.disabled}
                     href={link.href}
-                    className={`block w-full rounded-xl p-3 text-base font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-blackLighter" : "hover:bg-blackLight"}`}
+                    className={`block w-full rounded-xl p-3 text-base font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
                   >
                     {link.name}
                   </Link>

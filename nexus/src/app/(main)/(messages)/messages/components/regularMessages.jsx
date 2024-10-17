@@ -124,8 +124,8 @@ export default function RegularMessages() {
                   ) => (
                     <Link key={index} href={`/messages/u/${user.username}`}>
                       <div
-                        className={`flex items-center space-x-3 rounded-xl p-3 text-white duration-200 hover:bg-blackLight/50 ${
-                          pathname.split("/")[3] === user.username ? "bg-blackLight hover:!bg-blackLight" : ""
+                        className={`flex items-center space-x-3 rounded-xl p-3 text-white duration-200 hover:bg-blackLight ${
+                          pathname.split("/")[3] === user.username ? "bg-[#2B2B2B] hover:!bg-[#2B2B2B]" : ""
                         }`}
                       >
                         <Image
