@@ -10,7 +10,7 @@ export default function MembersList() {
 
   let pathname = usePathname();
   console.log("Pathname: " + pathname);
-  let projectName = pathname.split("/")[3];
+  let projectName = pathname.split("/")[2];
 
   const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
 

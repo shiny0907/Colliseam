@@ -1,9 +1,11 @@
-import Dashboard from "../components/Dashboard";
+import Dashboard from "@/app/(main)/project/[projectname]/[tabname]/internal/projectDashboard";
+import ProjectAnnouncements from '@/app/(main)/project/[projectname]/[tabname]/internal/projectAnnouncements';
 
 export default function InternalPage({ params }) {
+
   let capitalTabname = params.tabname.charAt(0).toUpperCase() + params.tabname.slice(1);
 
-  const specialTabs = ["Dashboard", "Accouncement", "Feed", "Calendar"];
+  const specialTabs = ["Dashboard", "Announcement", "Feed", "Calendar"];
 
   return (
     <>
@@ -13,12 +15,13 @@ export default function InternalPage({ params }) {
         </div>
       )}
       {specialTabs.includes(capitalTabname) && specialTabs[0] === capitalTabname && <Dashboard />}
-      {specialTabs.includes(capitalTabname) && specialTabs[1] === capitalTabname && (
+      {specialTabs.includes(capitalTabname) && specialTabs[1] === capitalTabname && <ProjectAnnouncements />}
+      {specialTabs.includes(capitalTabname) && specialTabs[2] === capitalTabname && (
         <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
           <h1 className="text-2xl">{capitalTabname}</h1>
         </div>
       )}
-      {specialTabs.includes(capitalTabname) && specialTabs[2] === capitalTabname && (
+      {specialTabs.includes(capitalTabname) && specialTabs[3] === capitalTabname && (
         <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
           <h1 className="text-2xl">{capitalTabname}</h1>
         </div>

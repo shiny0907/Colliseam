@@ -2,14 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { usePathname } from "next/navigation";
 
 import ConvertUserInfo from "../components/convertUserInfo";
 
 export default function ProjectMessaging() {
   const supabase = createClient();
-  const pathname = usePathname();
-  const projectName = pathname.split("/")[3];
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
@@ -86,7 +83,7 @@ export default function ProjectMessaging() {
     } = await supabase.auth.getUser();
     if (userError) throw userError;
     if (!newMessage.trim() || !user) return;
-    console.log("UserID");
+    // console.log("UserID");
     const { data, error } = await supabase.from("groupchattest").insert({ content: newMessage, user_id: user.id });
 
     if (error) console.error("Error inserting message:", error);
@@ -107,8 +104,8 @@ export default function ProjectMessaging() {
           const userID = user?.id; // Use optional chaining
           const messageUserID = message.user_id;
           const isSender = userID === messageUserID;
-          console.log("UserID:", userID);
-          console.log("MessageUserID:", messageUserID);
+          // console.log("UserID:", userID);
+          // console.log("MessageUserID:", messageUserID);
           return (
             <div key={message.id} className={`mb-2 flex text-white ${isSender ? "" : ""} w-full`}>
               <div className={`flex items-center ${isSender ? "ml-auto" : ""} flex-grow-0 px-2`}>
