@@ -3,8 +3,55 @@ import Link from "next/link";
 
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
 
+import Chip from "./Chip";
+
 export default function TaskTable() {
-  return <h1>TABLE HERE</h1>;
+  return (
+    <div className="w-full">
+      <table className="w-full">
+        <thead className="text-xs font-bold text-white/50">
+          <tr>
+            <td>NAME</td>
+            <td>TIME</td>
+            <td>PRIORITY</td>
+            <td>ACTION</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>App Design and Development</td>
+            <td className="rounded-full bg-blackLight py-1 text-center text-sm">Thurs 9:00PM</td>
+            <td>
+              <Chip priority="high" />
+            </td>
+            <td>
+              <DropdownMoreIcon />
+            </td>
+          </tr>
+          <tr>
+            <td>Chat System</td>
+            <td className="rounded-full bg-blackLight py-1 text-center text-sm">Thurs 9:00PM</td>
+            <td>
+              <Chip priority="mid" />
+            </td>
+            <td>
+              <DropdownMoreIcon />
+            </td>
+          </tr>
+          <tr>
+            <td>Landing Page and SEO</td>
+            <td className="rounded-full bg-blackLight text-center text-sm">Thurs 9:00PM</td>
+            <td>
+              <Chip />
+            </td>
+            <td>
+              <DropdownMoreIcon />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 const DropdownMoreIcon = () => {
@@ -18,7 +65,7 @@ const DropdownMoreIcon = () => {
       offset={0}
     >
       <DropdownTrigger>
-        <button className="flex items-center justify-center rounded-full p-2 text-2xl font-semibold text-white hover:bg-blackLight">
+        <button className="flex -translate-x-2 items-center justify-center rounded-full p-2 text-2xl font-semibold text-white hover:bg-blackLight">
           <HiDotsHorizontal />
         </button>
       </DropdownTrigger>

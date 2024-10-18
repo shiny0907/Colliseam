@@ -65,7 +65,6 @@ const Dashboard = () => {
 
         {/* Progress Charts */}
         <h1 className="my-5 text-2xl font-bold">Progress</h1>
-
         <div className="flex gap-5">
           <RingChart percentage={percentage} primaryColor="#007BFF">
             <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center">
@@ -81,8 +80,6 @@ const Dashboard = () => {
             </div>
           </RingChart>
         </div>
-        {/* TEMPRARY INPUT TO CHECK ANIMATION */}
-        <input type="range" min="0" max="100" value={percentage} onChange={(e) => setPercentage(Number(e.target.value))} />
 
         {/* Tasks */}
         <nav className="mt-5 flex items-center justify-between">
