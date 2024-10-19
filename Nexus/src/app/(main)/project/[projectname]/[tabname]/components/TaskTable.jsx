@@ -93,7 +93,7 @@ export default function TaskTable() {
   }, []);
 
   return (
-    <Table aria-label="Example table with custom cells">
+    <Table removeWrapper aria-label="Example table with custom cells">
       <TableHeader columns={columns}>
         {(column) => (
           <TableColumn key={column.key}>

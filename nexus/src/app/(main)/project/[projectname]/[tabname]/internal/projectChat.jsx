@@ -33,9 +33,6 @@ export default function ProjectMessaging() {
 
   useEffect(() => {
     fetchMessages();
-
-    // console.log('User ID:', user?.id); // Use optional chaining to avoid errors
-
     const channel = supabase
       .channel("public:groupchattest")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "groupchattest" }, (payload) => {
@@ -47,13 +44,9 @@ export default function ProjectMessaging() {
       })
       .subscribe();
 
-    // Set up interval to fetch messages every 1 second
     const intervalId = setInterval(fetchMessages, 1000);
-
     return () => {
       supabase.removeChannel(channel);
-
-      // Clear the interval when the component unmounts
       clearInterval(intervalId);
     };
   }, []);
