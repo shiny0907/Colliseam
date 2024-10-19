@@ -16,7 +16,6 @@ import {
   DropdownItem,
   DropdownTrigger,
 } from "@nextui-org/react";
-import LinesEllipsis from "react-lines-ellipsis";
 
 const columns = [
   {
@@ -85,7 +84,7 @@ export default function TaskTable() {
       case "time":
         return <h2 className="w-fit rounded-full bg-blackLight px-4 py-2 text-center text-xs font-semibold">{cellValue}</h2>;
       case "priority":
-        return <Chip priority={cellValue} className="font-semibold" />;
+        return <Chip priority={cellValue} />;
       case "actions":
         return (
           <div className="flex w-full justify-end">

@@ -202,10 +202,10 @@ export default function ProjectChat() {
           </div>
         </div>
 
-        <div className="border-t border-blackLight px-5 py-2.5">
+        <div className="border-t border-blackLight">
           <button
             onClick={() => router.push(`/project/${projectInfo?.name}`)}
-            className="flex h-[45px] w-full items-center justify-center space-x-2 rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
+            className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-[#222]/40"
           >
             <FaArrowLeft className="text-xl hover:text-black" />
             <h1 className="text-sm font-bold">Back to Project Home</h1>
