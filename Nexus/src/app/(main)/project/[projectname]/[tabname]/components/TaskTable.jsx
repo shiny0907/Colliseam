@@ -94,7 +94,7 @@ export default function TaskTable() {
                 }}
                 content={cellValue}
               >
-                <h1 className="overflow-hidden whitespace-nowrap font-semibold">{cellValue.slice(0, 12) + "..."}</h1>
+                <h1 className="overflow-hidden whitespace-nowrap font-semibold">{`${cellValue.slice(0, 16)}...`}</h1>
               </Tooltip>
             ) : (
               <h1 className="overflow-hidden whitespace-nowrap font-semibold">{cellValue}</h1>
