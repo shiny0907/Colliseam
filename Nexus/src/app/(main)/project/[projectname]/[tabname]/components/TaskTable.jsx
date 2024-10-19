@@ -16,6 +16,7 @@ import {
   DropdownItem,
   DropdownTrigger,
 } from "@nextui-org/react";
+import LinesEllipsis from "react-lines-ellipsis";
 
 const columns = [
   {
@@ -31,7 +32,7 @@ const columns = [
     key: "priority",
   },
   {
-    label: "ACTIONS",
+    label: " ",
     key: "actions",
   },
 ];
@@ -39,35 +40,35 @@ const columns = [
 const Tasks = [
   {
     id: 1,
-    name: "Landing Page UI",
+    name: "Landing",
     time: "Thurs 9:00PM",
     priority: "low",
     actions: "action",
   },
   {
     id: 2,
-    name: "SEO improvement",
+    name: "Landing",
     time: "Thurs 9:00PM",
     priority: "low",
     actions: "action",
   },
   {
     id: 3,
-    name: "Chat Backend Performance",
+    name: "App development ",
     time: "Thurs 9:00PM",
     priority: "high",
     actions: "action",
   },
   {
     id: 4,
-    name: "App development and design",
+    name: "Landing",
     time: "Thurs 9:00PM",
     priority: "mid",
     actions: "action",
   },
   {
     id: 5,
-    name: "User status",
+    name: "Landing",
     time: "Thurs 9:00PM",
     priority: "high",
     actions: "action",
@@ -80,23 +81,27 @@ export default function TaskTable() {
 
     switch (columnKey) {
       case "name":
-        return <h1 className="font-semibold">{cellValue}</h1>;
+        return <h1 className="overflow-hidden whitespace-nowrap font-semibold">{cellValue}</h1>;
       case "time":
-        return <h2 className="rounded-full bg-blackLight py-2 text-center font-semibold text-sm">{cellValue}</h2>;
+        return <h2 className="w-fit rounded-full bg-blackLight px-4 py-2 text-center text-xs font-semibold">{cellValue}</h2>;
       case "priority":
-        return <Chip priority={cellValue} className="font-semibold"/>;
+        return <Chip priority={cellValue} className="font-semibold" />;
       case "actions":
-        return <DropdownMoreIcon />;
+        return (
+          <div className="flex w-full justify-end">
+            <DropdownMoreIcon />
+          </div>
+        );
       default:
         return cellValue;
     }
   }, []);
 
   return (
-    <Table removeWrapper aria-label="Example table with custom cells">
+    <Table classNames={{ td: "p-0 py-1" }} removeWrapper aria-label="Individual User Tasks">
       <TableHeader columns={columns}>
         {(column) => (
-          <TableColumn key={column.key}>
+          <TableColumn className="h-fit p-0" width={column.key !== 3 ? `${99 / 3}%` : `1%`} key={column.key}>
             <span className="text-xs font-bold text-white/50">{column.label}</span>
           </TableColumn>
         )}
@@ -119,7 +124,7 @@ const DropdownMoreIcon = () => {
       offset={0}
     >
       <DropdownTrigger>
-        <button className="flex -translate-x-2 items-center justify-center rounded-full p-2 text-2xl font-semibold text-white hover:bg-blackLight">
+        <button className="flex translate-x-2 items-center justify-center rounded-full p-2 text-2xl font-semibold text-white hover:bg-blackLight">
           <HiDotsHorizontal />
         </button>
       </DropdownTrigger>

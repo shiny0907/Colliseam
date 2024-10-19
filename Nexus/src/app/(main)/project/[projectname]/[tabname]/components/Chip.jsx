@@ -9,7 +9,7 @@ const Chip = ({ priority = "low", size = 7 }) => {
       {priority === "low" && <Image className={`size-${size} rounded-full`} src={LowPriority} />}
       {priority === "mid" && <Image className={`size-${size} rounded-full`} src={MidPriority} />}
       {priority === "high" && <Image className={`size-${size} rounded-full`} src={HighPriority} />}
-      <h2 className="capitalize text-white/90">{priority} </h2>
+      <h2 className="font-semibold capitalize text-white/90">{priority} </h2>
     </div>
   );
 };
