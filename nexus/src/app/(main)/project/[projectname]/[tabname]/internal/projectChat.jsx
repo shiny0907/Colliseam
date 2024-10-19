@@ -4,6 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 
 import ConvertUserInfo from "../components/convertUserInfo";
+import { MdOutlineGifBox } from "react-icons/md";
+import { BiPlus } from "react-icons/bi";
+
+import styles from "@/app/ui/styles.module.css";
 
 export default function ProjectMessaging() {
   const supabase = createClient();
@@ -12,8 +16,9 @@ export default function ProjectMessaging() {
   const [newMessage, setNewMessage] = useState("");
   const [user, setUser] = useState(null); // Changed to use state for user
 
-  // let user = [];
   const messagesRef = useRef(null); // Added to reference the messages container for scrolling
+
+  const inputRef = useRef(null);
 
   const getUser = async () => {
     const {
@@ -82,28 +87,22 @@ export default function ProjectMessaging() {
     if (error) console.error("Error inserting message:", error);
     else {
       setNewMessage("");
-      // Scroll to the bottom of the messages container after sending a message
-      if (messagesRef.current) {
-        messagesRef.current.scrollTop = messagesRef.current.scrollHeight; // Scroll to the bottom
-      }
     }
   }
 
   return (
-    <div className="mx-auto h-full w-full p-4">
+    <div className="relative mx-auto h-full w-full p-4">
       <h1 className="mb-4 text-3xl font-bold text-white"></h1>
-      <div className="mb-4 h-[30rem] w-full overflow-y-auto rounded bg-transparent p-4" ref={messagesRef}>
+      <div className="mb-4 w-full overflow-y-auto rounded bg-transparent p-4 pb-12" ref={messagesRef}>
         {messages.map((message) => {
-          const userID = user?.id; // Use optional chaining
+          const userID = user?.id;
           const messageUserID = message.user_id;
           const isSender = userID === messageUserID;
-          // console.log("UserID:", userID);
-          // console.log("MessageUserID:", messageUserID);
+          console.log("UserID:", userID);
+          console.log("MessageUserID:", messageUserID);
           return (
             <div key={message.id} className={`mb-2 flex text-white ${isSender ? "" : ""} w-full`}>
               <div className={`flex items-center ${isSender ? "ml-auto" : ""} flex-grow-0 px-2`}>
-                {" "}
-                {/* Added padding */}
                 <span className="font-bold text-white">
                   <ConvertUserInfo user_id={message.user_id} />
                 </span>
@@ -113,18 +112,60 @@ export default function ProjectMessaging() {
           );
         })}
       </div>
-      <form onSubmit={handleSubmit} className="flex">
-        <input
-          type="text"
+
+      {/* Input Section */}
+      <section
+        style={{ borderRadius: "25px" }}
+        className="fixed bottom-0 mx-5 mb-5 flex w-[62%] items-start border border-transparent bg-blackLight px-2 py-[6px]"
+      >
+        <div className="flex gap-2">
+          <button>
+            <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+          </button>
+          <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+        </div>
+
+        <textarea
           value={newMessage}
-          onChange={(e) => setNewMessage(e.target.value)}
-          className="flex-grow rounded-l border px-4 py-2"
-          placeholder="Type a message..."
+          onChange={(e) => {
+            setNewMessage((prevMessage) => e.target.value);
+            // Adjust height
+            e.target.style.height = "auto";
+            e.target.style.height = e.target.scrollHeight + "px";
+
+            // // Scroll down as we enter if user is at the bottom
+            // if (chatContainerRef.current) {
+            //   const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+            //   const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+
+            //   if (scrolledFromBottom < 200) {
+            //     scrollToBottom();
+            //   }
+            // }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              if (newMessage.trim()) {
+                e.preventDefault();
+                handleSubmit(e);
+              } else {
+                e.preventDefault();
+              }
+            }
+          }}
+          rows={1}
+          className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
+          placeholder="Message..."
+          ref={inputRef}
         />
-        <button type="submit" className="rounded-r bg-blue-500 px-4 py-2 text-white">
-          Send
-        </button>
-      </form>
+
+        <div className="flex gap-2">
+          <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+          <button>
+            <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
