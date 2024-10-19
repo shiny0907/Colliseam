@@ -1,6 +1,6 @@
 "use client";
-
 import { useState, useEffect } from "react";
+import styles from "@/app/ui/styles.module.css";
 
 import RingChart from "../components/RingChart";
 import DashboardRightPanel from "../components/DashboardRightPanel";
@@ -40,7 +40,7 @@ const Dashboard = () => {
 
   return (
     <div className="flex text-white">
-      <div className="flex-grow p-5">
+      <div className={`${styles.scroll} h-screen flex-grow overflow-y-scroll p-5`}>
         <div className="flex justify-between">
           <h1 className="text-2xl font-bold">{greeting}, User</h1>
           <span className="text-sm font-medium text-white/75">{currentDate}</span>

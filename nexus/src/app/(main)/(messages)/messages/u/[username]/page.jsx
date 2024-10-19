@@ -4,8 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 
-import styles from "@/app/ui/styles.module.css";
-
 // Icons
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 import { EmojiIcon, ReplyIcon } from "../../components/MessagesIcons";

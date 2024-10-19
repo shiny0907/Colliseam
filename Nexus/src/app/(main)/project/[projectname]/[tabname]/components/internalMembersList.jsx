@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { BiChevronDown } from "react-icons/bi";
 
 export default function MembersList() {
   const supabase = createClient();
@@ -77,17 +78,40 @@ export default function MembersList() {
     getMembers();
   }, [projectName]);
 
+  const [isExpanded, setIsExpanded] = useState(true);
+
   return (
     <>
-      <h1 className="mb-5 text-xl font-bold">Active Members</h1>
-      <div className="flex w-full flex-col space-y-3">
+      <h1 className="flex items-center gap-2 text-xl font-bold">
+        Active Members
+        <BiChevronDown
+          onClick={() => setIsExpanded((prev) => !prev)}
+          className={`cursor-pointer text-2xl duration-200 ${isExpanded ? "" : "rotate-180"}`}
+        />
+      </h1>
+      <div className={`flex w-full flex-col gap-2 overflow-hidden duration-200 ${!isExpanded ? "h-0 opacity-0" : "mt-5 h-max opacity-100"}`}>
         {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
           <div key={index} className="flex items-center space-x-3">
             {avatarUrl && (
               <Image
                 width={`40`}
                 height={`40`}
-                className="rounded-full size-10"
+                className="size-10 rounded-full"
+                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
+              />
+            )}
+            <Link href={`/profile/${username}`} className="text-base font-semibold">
+              {username} {index == 0 && "- Owner"}
+            </Link>
+          </div>
+        ))}
+        {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
+          <div key={index} className="flex items-center space-x-3">
+            {avatarUrl && (
+              <Image
+                width={`40`}
+                height={`40`}
+                className="size-10 rounded-full"
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
               />
             )}
