@@ -139,7 +139,7 @@ export default function CreateChannelModal({prjName, onClose}) {
                         <div className="ml-auto">
                             <button onClick={() => onClose()} className='text-white bg-blackLighter px-3 py-2 rounded-full w-max font-semibold hover:bg-blackLight'>Create</button>
                         </div>
-                    </div>
+                    </div> 
                 </div>
 
             </div>
