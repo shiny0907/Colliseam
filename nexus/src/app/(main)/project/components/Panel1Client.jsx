@@ -61,7 +61,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
 
   return (
     <>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         {(!isMember && !submitted && questionaireExists) && (
           <>
               <button
@@ -91,7 +91,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
         )}
         {isMember && (
           <Link
-            href={`/messages/p/${prjName}/home`}
+            href={`/project/${prjName}/dashboard`}
             className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
           >
             <h1 className="font-bold text-sm">Enter Project</h1>
