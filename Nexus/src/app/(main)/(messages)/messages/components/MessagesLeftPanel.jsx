@@ -109,7 +109,7 @@ export default function MessagesLeftPanel() {
                 <button
                   key={item}
                   onClick={() => setSelectedFilter(i)}
-                  className={`rounded-lg px-4 py-2 text-sm font-bold ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-white hover:text-black"}`}
+                  className={`rounded-full px-4 py-2 text-sm font-bold ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-white hover:text-black"}`}
                 >
                   {item}
                 </button>
