@@ -84,7 +84,7 @@ export default function TaskTable() {
       case "time":
         return <h2 className="rounded-full bg-blackLight py-2 text-center font-semibold text-sm">{cellValue}</h2>;
       case "priority":
-        return <Chip priority={cellValue} className="font-semibold"/>;
+        return <Chip priority={cellValue}/>;
       case "actions":
         return <DropdownMoreIcon />;
       default:
