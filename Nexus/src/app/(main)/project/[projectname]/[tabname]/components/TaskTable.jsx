@@ -80,11 +80,11 @@ export default function TaskTable() {
 
     switch (columnKey) {
       case "name":
-        return <h1>{cellValue}</h1>;
+        return <h1 className="font-semibold">{cellValue}</h1>;
       case "time":
-        return <h2 className="rounded-full bg-blackLight py-2 text-center text-sm">{cellValue}</h2>;
+        return <h2 className="rounded-full bg-blackLight py-2 text-center font-semibold text-sm">{cellValue}</h2>;
       case "priority":
-        return <Chip priority={cellValue} />;
+        return <Chip priority={cellValue} className="font-semibold"/>;
       case "actions":
         return <DropdownMoreIcon />;
       default:

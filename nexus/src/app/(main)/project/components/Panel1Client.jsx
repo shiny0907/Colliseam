@@ -61,7 +61,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
 
   return (
     <>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         {(!isMember && !submitted && questionaireExists) && (
           <>
               <button

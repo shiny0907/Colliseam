@@ -10,7 +10,7 @@ const DashboardRightPanel = () => {
       <MembersList />
 
       {/* Border -- give -translate-x-5 to counter the padding */}
-      <div className="mb-2.5 mt-3 w-72 -translate-x-5 border-t border-blackLight" />
+      <div className="my-5 w-72 -translate-x-5 border-t border-blackLight" />
 
       <h1 className="mb-5 text-xl font-bold">Activity</h1>
       <nav className="flex items-center gap-2">
