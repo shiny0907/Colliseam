@@ -9,7 +9,7 @@ const MessageWithReadMore = ({ text }) => {
       {!expanded ? (
         <LinesEllipsis
           text={text}
-          maxLine="12"
+          maxLine="16"
           ellipsis={
             <>
               {"... "}

@@ -37,8 +37,8 @@ export default function Messages({ params }) {
   const [showPicker, setShowPicker] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
 
-  const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: "instant" });
+  const scrollToBottom = (behavior = "instant") => {
+    chatEndRef.current?.scrollIntoView({ behavior });
   };
 
   const inputRef = useRef(null);
@@ -127,8 +127,6 @@ export default function Messages({ params }) {
   };
 
   const sendMessage = async () => {
-    inputRef.current.style.height = "24px";
-
     if (state.disabled || state.loading || newMessage.message.trim() === "") return;
 
     try {
@@ -186,6 +184,7 @@ export default function Messages({ params }) {
         ...prevState,
         loading: false,
       }));
+      scrollToBottom();
     }
   };
 
@@ -193,13 +192,13 @@ export default function Messages({ params }) {
     getUsersInfo();
 
     // Focus input field on keydown
-    const handleKeyDown = (e) => {
+    const handleKeyDown = () => {
       if (document.activeElement !== inputRef.current) {
         inputRef.current.focus();
       }
     };
 
-    const handleScroll = () => {
+    const handleScrollBackDownBtn = () => {
       if (chatContainerRef.current) {
         const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
         const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
@@ -213,7 +212,7 @@ export default function Messages({ params }) {
     };
 
     if (chatContainerRef.current) {
-      chatContainerRef.current.addEventListener("scroll", handleScroll);
+      chatContainerRef.current.addEventListener("scroll", handleScrollBackDownBtn);
     }
 
     document.addEventListener("keydown", handleKeyDown);
@@ -222,7 +221,7 @@ export default function Messages({ params }) {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       if (chatContainerRef.current) {
-        chatContainerRef.current.removeEventListener("scroll", handleScroll);
+        chatContainerRef.current.removeEventListener("scroll", handleScrollBackDownBtn);
       }
     };
   }, []);
@@ -236,15 +235,11 @@ export default function Messages({ params }) {
     }
   }, [senderInfo.id, recipientInfo.id]);
 
-  const adjustHeight = (textarea) => {
-    textarea.style.height = "auto";
-    textarea.style.height = textarea.scrollHeight + "px";
-  };
-
   return (
     <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
       <div
-        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+        onClick={() => scrollToBottom("smooth")}
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >
         <BiChevronDown />
       </div>
@@ -253,14 +248,16 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section ref={chatContainerRef} className={`row-start-2 flex h-full flex-col space-y-1 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}>
+      <section
+        ref={chatContainerRef}
+        className={`row-start-2 flex flex-shrink flex-col space-y-1 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}
+      >
         {Array.isArray(messages) &&
           messages.map((message, index) => {
             const prevMessage = messages[index - 1];
             const showAvatarAndTime =
               !prevMessage || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || message.sender_id !== prevMessage.sender_id;
 
-            // const isSender = index >= 2 && index <= 5 ? false : true; // For checking both receiver and sender messages
             const isSender = message.sender_id === senderInfo.id;
 
             return (
@@ -331,7 +328,7 @@ export default function Messages({ params }) {
       </section>
 
       {/* Input Section */}
-      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-end border border-transparent bg-blackLight px-2 py-[6px]">
+      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-transparent bg-blackLight px-2 py-[6px]">
         <div className="flex gap-2">
           <button>
             <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
@@ -346,12 +343,29 @@ export default function Messages({ params }) {
               ...prevMessages,
               message: e.target.value,
             }));
-            adjustHeight(e.target);
+
+            // Adjust height
+            e.target.style.height = "auto";
+            e.target.style.height = e.target.scrollHeight + "px";
+
+            // Scroll down as we enter if user is at the bottom
+            if (chatContainerRef.current) {
+              const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+              const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+
+              if (scrolledFromBottom < 200) {
+                scrollToBottom();
+              }
+            }
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              sendMessage();
+              if (newMessage.message.trim()) {
+                e.preventDefault();
+                sendMessage();
+              } else {
+                e.preventDefault();
+              }
             }
           }}
           rows={1}
