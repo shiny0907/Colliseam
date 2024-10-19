@@ -7,11 +7,12 @@ import Link from "next/link";
 
 import { FaArrowLeft } from "react-icons/fa6";
 import { HiDotsHorizontal } from "react-icons/hi";
-import { RiMegaphoneLine } from "react-icons/ri";
 
 import Calender from "../../../../../../../public/icons/project-calendar.svg";
 import Feed from "../../../../../../../public/icons/project-Feed.svg";
 import Dashboard from "../../../../../../../public/icons/project-Dashboard.svg";
+import Announcement from "../../../../../../../public/icons/project-announcements.svg";
+
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/functions/createChannel";
 
 import chat from "../../../../../../../public/icons/project-chat.svg";
@@ -131,6 +132,7 @@ export default function ProjectChat() {
               },
               {
                 name: "Announcement",
+                icon: Announcement,
                 link: "/Announcement",
               },
               {
@@ -149,7 +151,6 @@ export default function ProjectChat() {
                 className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium text-white/75 hover:bg-[#222]`}
               >
                 {icon && <Image src={icon} className="size-6 opacity-75" />}
-                {!icon && <RiMegaphoneLine className="size-6" />}
                 {name}
               </Link>
             ))}

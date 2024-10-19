@@ -1,56 +1,110 @@
-import { HiDotsHorizontal } from "react-icons/hi";
+import React from "react";
 import Link from "next/link";
 
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
-
+import { HiDotsHorizontal } from "react-icons/hi";
 import Chip from "./Chip";
 
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableColumn,
+  TableRow,
+  TableCell,
+  Dropdown,
+  DropdownMenu,
+  DropdownItem,
+  DropdownTrigger,
+} from "@nextui-org/react";
+
+const columns = [
+  {
+    label: "NAME",
+    key: "name",
+  },
+  {
+    label: "TIME",
+    key: "time",
+  },
+  {
+    label: "PRIORITY",
+    key: "priority",
+  },
+  {
+    label: "ACTIONS",
+    key: "actions",
+  },
+];
+
+const Tasks = [
+  {
+    id: 1,
+    name: "Landing Page UI",
+    time: "Thurs 9:00PM",
+    priority: "low",
+    actions: "action",
+  },
+  {
+    id: 2,
+    name: "SEO improvement",
+    time: "Thurs 9:00PM",
+    priority: "low",
+    actions: "action",
+  },
+  {
+    id: 3,
+    name: "Chat Backend Performance",
+    time: "Thurs 9:00PM",
+    priority: "high",
+    actions: "action",
+  },
+  {
+    id: 4,
+    name: "App development and design",
+    time: "Thurs 9:00PM",
+    priority: "mid",
+    actions: "action",
+  },
+  {
+    id: 5,
+    name: "User status",
+    time: "Thurs 9:00PM",
+    priority: "high",
+    actions: "action",
+  },
+];
+
 export default function TaskTable() {
+  const renderCell = React.useCallback((task, columnKey) => {
+    const cellValue = task[columnKey];
+
+    switch (columnKey) {
+      case "name":
+        return <h1>{cellValue}</h1>;
+      case "time":
+        return <h2 className="rounded-full bg-blackLight py-2 text-center text-sm">{cellValue}</h2>;
+      case "priority":
+        return <Chip priority={cellValue} />;
+      case "actions":
+        return <DropdownMoreIcon />;
+      default:
+        return cellValue;
+    }
+  }, []);
+
   return (
-    <div className="w-full">
-      <table className="w-full">
-        <thead className="text-xs font-bold text-white/50">
-          <tr>
-            <td>NAME</td>
-            <td>TIME</td>
-            <td>PRIORITY</td>
-            <td>ACTION</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>App Design and Development</td>
-            <td className="rounded-full bg-blackLight py-1 text-center text-sm">Thurs 9:00PM</td>
-            <td>
-              <Chip priority="high" />
-            </td>
-            <td>
-              <DropdownMoreIcon />
-            </td>
-          </tr>
-          <tr>
-            <td>Chat System</td>
-            <td className="rounded-full bg-blackLight py-1 text-center text-sm">Thurs 9:00PM</td>
-            <td>
-              <Chip priority="mid" />
-            </td>
-            <td>
-              <DropdownMoreIcon />
-            </td>
-          </tr>
-          <tr>
-            <td>Landing Page and SEO</td>
-            <td className="rounded-full bg-blackLight text-center text-sm">Thurs 9:00PM</td>
-            <td>
-              <Chip />
-            </td>
-            <td>
-              <DropdownMoreIcon />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <Table aria-label="Example table with custom cells">
+      <TableHeader columns={columns}>
+        {(column) => (
+          <TableColumn key={column.key}>
+            <span className="text-xs font-bold text-white/50">{column.label}</span>
+          </TableColumn>
+        )}
+      </TableHeader>
+      <TableBody items={Tasks}>
+        {(item) => <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>}
+      </TableBody>
+    </Table>
   );
 }
 
