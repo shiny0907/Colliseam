@@ -180,10 +180,10 @@ export default function ProjectChat() {
                       href={`/project/${projectInfo?.name}/${info.categoryTitle}/${channel.name}`} // Access channel properties directly
                       className={`mx-2.5 flex items-center gap-2 rounded-lg p-1 px-3 text-base font-medium text-white/75 hover:bg-[#222]`}
                     >
-                      {channel.type === "Chat" ? <Image className="size-5" src={chat} /> : ""}
-                      {channel.type === "Kanban Board" ? <Image className="size-5" src={kanban} /> : ""}
-                      {channel.type === "Discussion" ? <Image className="size-5" src={discussion} /> : ""}
-                      {channel.type === "Voice Chat" ? <Image className="size-5" src={speaker} /> : ""}
+                      {channel.type === "Chat" ? <Image className="size-6 opacity-75" src={chat} /> : ""}
+                      {channel.type === "Kanban Board" ? <Image className="size-6 opacity-75" src={kanban} /> : ""}
+                      {channel.type === "Discussion" ? <Image className="size-6 opacity-75" src={discussion} /> : ""}
+                      {channel.type === "Voice Chat" ? <Image className="size-6 opacity-75" src={speaker} /> : ""}
 
                       {channel.name}
                     </Link>
