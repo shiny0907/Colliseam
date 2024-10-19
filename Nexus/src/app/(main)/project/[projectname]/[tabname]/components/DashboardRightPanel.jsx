@@ -12,11 +12,14 @@ const DashboardRightPanel = () => {
       <MembersList />
       {/* Border -- give -translate-x-5 to counter the padding */}
       <div className="my-5 w-72 -translate-x-5 border-t border-blackLight" />
-      <h1 className="mb-5 text-xl font-bold">Activity</h1>
-      <button className="flex w-fit translate-x-2 items-center gap-2 rounded-full px-2 py-1 text-sm hover:bg-blackLight">
-        All
-        <FaChevronDown />
-      </button>
+      <div className="flex h-fit place-items-center justify-between">
+        <h1 className="mb-5 text-xl font-bold">Activity</h1>
+        <button className="flex h-fit w-fit translate-x-2 items-center gap-2 rounded-full px-2 py-1 text-sm hover:bg-blackLight">
+          All
+          <FaChevronDown />
+        </button>
+      </div>
+
       {/* <nav className="flex items-center gap-2">
         {["All", "Media", "Tasks", "Reply"].map((filterName) => (
           <span className={`rounded-lg px-4 py-2 text-sm font-bold ${selectedFilter === filterName ? "bg-primary" : "bg-blackLight"}`}>
