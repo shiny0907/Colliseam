@@ -1,8 +1,8 @@
 import { Metadata } from "next";
-import RegularMessages from "./components/regularMessages";
+import MessagesLeftPanel from "./components/MessagesLeftPanel";
 
 export const metadata: Metadata = {
-  title: "Nexus | Dashboard",
+  title: "Nexus | Messages",
   description:
     "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
 };
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default async function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-full w-full">
-      <RegularMessages />
+      <MessagesLeftPanel />
       <div className="flex-grow">{children}</div>
     </div>
   );

@@ -11,7 +11,7 @@ import FindUsersModal from "./findUsersModal";
 // Icons
 import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg";
 
-export default function RegularMessages() {
+export default function MessagesLeftPanel() {
   const supabase = createClient();
   const router = useRouter();
   let pathname = usePathname();
