@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
-import ProjectItem from "./project-item";
+import ProjectItem from "../components/project-item";
 // import Projects from "../components/projects";
 
 import TagDescriptionSection from "../components/tagDescriptionSection";
