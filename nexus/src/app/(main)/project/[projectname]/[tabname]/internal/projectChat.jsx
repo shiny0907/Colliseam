@@ -93,20 +93,22 @@ export default function ProjectMessaging() {
     <div className="mx-auto h-full w-full p-4">
       <h1 className="mb-4 text-3xl font-bold text-white"></h1>
       <div className="mb-4 h-[30rem] w-full overflow-y-auto rounded bg-transparent p-4" ref={messagesRef}>
-        {messages.map((message) => {
+        {messages.map((message, index) => {
           const userID = user?.id; // Use optional chaining
           const messageUserID = message.user_id;
           const isSender = userID === messageUserID;
-          // console.log("UserID:", userID);
-          // console.log("MessageUserID:", messageUserID);
+
+          // Check if the last message sent by the user was within 5 minutes
+          const showProfilePicture = index === 0 || (isSender && (new Date(message.created_at) - new Date(messages[index - 1]?.created_at)) > 5 * 60 * 1000);
+
           return (
             <div key={message.id} className={`mb-2 flex text-white ${isSender ? "" : ""} w-full`}>
               <div className={`flex items-center ${isSender ? "ml-auto" : ""} flex-grow-0 px-2`}>
-                {" "}
-                {/* Added padding */}
-                <span className="font-bold text-white">
-                  <ConvertUserInfo user_id={message.user_id} />
-                </span>
+                {showProfilePicture && ( // Conditionally render the profile picture
+                  <span className="font-bold text-white">
+                    <ConvertUserInfo user_id={message.user_id} />
+                  </span>
+                )}
                 <p className="">: {message.content}</p>
               </div>
             </div>
