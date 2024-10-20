@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
 import ProjectItem from "./project-item";
-import { createClient } from "@/utils/supabase/server";
 // import Projects from "../components/projects";
 
 import TagDescriptionSection from "../components/tagDescriptionSection";
