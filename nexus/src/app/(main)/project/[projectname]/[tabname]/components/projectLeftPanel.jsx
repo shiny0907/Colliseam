@@ -9,8 +9,8 @@ import { FaArrowLeft } from "react-icons/fa6";
 import { HiDotsHorizontal } from "react-icons/hi";
 
 import Calender from "../../../../../../../public/icons/project-calendar.svg";
-import Feed from "../../../../../../../public/icons/project-Feed.svg";
-import Dashboard from "../../../../../../../public/icons/project-Dashboard.svg";
+import Feed from "../../../../../../../public/icons/project-feed.svg";
+import Dashboard from "../../../../../../../public/icons/project-dashboard.svg";
 import Announcement from "../../../../../../../public/icons/project-announcements.svg";
 
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/functions/createChannel";
