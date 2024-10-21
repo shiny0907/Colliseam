@@ -38,7 +38,7 @@ export default function Messages({ params }) {
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   const scrollToBottom = (behavior = "instant") => {
-    chatEndRef.current?.scrollIntoView({ behavior });
+    chatEndRef.current?.scrollIntoView({ behavior }); 
   };
 
   const inputRef = useRef(null);
