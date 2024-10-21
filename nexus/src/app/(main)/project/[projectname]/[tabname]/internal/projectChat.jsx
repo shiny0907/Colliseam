@@ -143,8 +143,8 @@ export default function ProjectMessaging() {
       </div>
 
       {/* Navbar */}
-      <nav className="row-start-1 flex justify-between border-b border-white/10 px-5 py-[1.13rem] text-white">
-        <h1 className="text-base font-bold">CHANNEL NAME</h1>
+      <nav className="row-start-1 flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
+        <h1 className="text-lg font-bold">Chat</h1>
         <div className="flex items-center gap-4">
           <button>
             <CallIcon size={25} />
