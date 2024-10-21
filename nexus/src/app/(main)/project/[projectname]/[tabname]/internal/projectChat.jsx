@@ -5,54 +5,98 @@ import { createClient } from "@/utils/supabase/client";
 
 import ConvertUserInfo from "../components/convertUserInfo";
 import { MdOutlineGifBox } from "react-icons/md";
-import { BiPlus } from "react-icons/bi";
+import { BiChevronDown, BiPlus } from "react-icons/bi";
 
 import styles from "@/app/ui/styles.module.css";
+import { CallIcon, EmojiIcon, ReplyIcon, UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
+import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
+import { HiDotsHorizontal } from "react-icons/hi";
+import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 
 export default function ProjectMessaging() {
   const supabase = createClient();
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
-  const [user, setUser] = useState(null); // Changed to use state for user
+  const [user, setUser] = useState(null);
 
-  const messagesRef = useRef(null); // Added to reference the messages container for scrolling
+  const [showMessageHover, setShowMessageHover] = useState(false);
+  const [showPicker, setShowPicker] = useState(false);
+  const [showScrollButton, setShowScrollButton] = useState(false);
 
+  const chatContainerRef = useRef(null);
+  const chatEndRef = useRef(null);
   const inputRef = useRef(null);
 
-  const getUser = async () => {
-    const {
-      data: { user: userr },
-      error: userError,
-    } = await supabase.auth.getUser();
-    if (userError) throw userError;
-    setUser(userr); // Set user state
+  const scrollToBottom = (behavior = "instant") => {
+    chatEndRef.current?.scrollIntoView({ behavior });
   };
 
   useEffect(() => {
-    async function getUserData() {
-      await getUser();
+    const initialize = async () => {
+      try {
+        // Fetch user data
+        const {
+          data: { user: userr },
+          error: userError,
+        } = await supabase.auth.getUser();
+        if (userError) throw userError;
+        setUser(userr);
+
+        // Fetch messages and subscribe to real-time updates
+        fetchMessages();
+        const channel = supabase
+          .channel("public:groupchattest")
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "groupchattest" }, (payload) => {
+            setMessages((current) => [...current, payload.new]);
+          })
+          .subscribe();
+
+        // Set up periodic message fetching
+        const intervalId = setInterval(fetchMessages, 1000);
+
+        // Cleanup function for channel and interval
+        return () => {
+          supabase.removeChannel(channel);
+          clearInterval(intervalId);
+        };
+      } catch (error) {
+        console.error("Error fetching user or subscribing to messages:", error);
+      }
+    };
+
+    // Focus input field on keydown
+    const handleKeyDown = () => {
+      if (document.activeElement !== inputRef.current) {
+        inputRef.current.focus();
+      }
+    };
+
+    // Show/hide scroll back down button
+    const handleScrollBackDownBtn = () => {
+      if (chatContainerRef.current) {
+        const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+        const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+
+        setShowScrollButton(scrolledFromBottom > 500);
+      }
+    };
+
+    // Initialize user, messages, and subscriptions
+    initialize();
+
+    // Add event listeners for keyboard and scroll
+    document.addEventListener("keydown", handleKeyDown);
+    if (chatContainerRef.current) {
+      chatContainerRef.current.addEventListener("scroll", handleScrollBackDownBtn);
     }
-    getUserData();
-  }, []);
 
-  useEffect(() => {
-    fetchMessages();
-    const channel = supabase
-      .channel("public:groupchattest")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "groupchattest" }, (payload) => {
-        setMessages((current) => [...current, payload.new]);
-        // Scroll to the bottom of the messages container after a new message is received
-        if (messagesRef.current) {
-          messagesRef.current.scrollTop += 1000; // Assuming a height of 1000px for the container
-        }
-      })
-      .subscribe();
-
-    const intervalId = setInterval(fetchMessages, 1000);
+    // Cleanup event listeners and subscriptions
     return () => {
-      supabase.removeChannel(channel);
-      clearInterval(intervalId);
+      document.removeEventListener("keydown", handleKeyDown);
+      if (chatContainerRef.current) {
+        chatContainerRef.current.removeEventListener("scroll", handleScrollBackDownBtn);
+      }
     };
   }, []);
 
@@ -72,8 +116,9 @@ export default function ProjectMessaging() {
     }
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function sendMessage(e) {
+    inputRef.current.style.height = "25px";
+    setNewMessage("");
 
     const {
       data: { user },
@@ -81,48 +126,103 @@ export default function ProjectMessaging() {
     } = await supabase.auth.getUser();
     if (userError) throw userError;
     if (!newMessage.trim() || !user) return;
-    // console.log("UserID");
     const { data, error } = await supabase.from("groupchattest").insert({ content: newMessage, user_id: user.id });
 
-    if (error) console.error("Error inserting message:", error);
-    else {
-      setNewMessage("");
+    if (error) {
+      console.error("Error inserting message:", error);
     }
   }
 
   return (
-    <div className="relative mx-auto h-full w-full p-4">
-      <h1 className="mb-4 text-3xl font-bold text-white"></h1>
-      <div className="mb-4 h-[30rem] w-full overflow-y-auto rounded bg-transparent p-4" ref={messagesRef}>
-        {messages.map((message, index) => {
-          const userID = user?.id; // Use optional chaining
-          const messageUserID = message.user_id;
-          const isSender = userID === messageUserID;
-
-          // Check if the last message sent by the user was within 5 minutes
-          const showProfilePicture =
-            index === 0 || (isSender && new Date(message.created_at) - new Date(messages[index - 1]?.created_at) > 5 * 60 * 1000);
-
-          return (
-            <div key={message.id} className={`mb-2 flex text-white ${isSender ? "" : ""} w-full`}>
-              <div className={`flex items-center ${isSender ? "ml-auto" : ""} flex-grow-0 px-2`}>
-                {showProfilePicture && ( // Conditionally render the profile picture
-                  <span className="font-bold text-white">
-                    <ConvertUserInfo user_id={message.user_id} />
-                  </span>
-                )}
-                <p className="">: {message.content}</p>
-              </div>
-            </div>
-          );
-        })}
+    <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
+      <div
+        onClick={() => scrollToBottom("smooth")}
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+      >
+        <BiChevronDown />
       </div>
 
-      {/* Input Section */}
+      {/* Navbar */}
+      <nav className="row-start-1 flex justify-between border-b border-white/10 px-5 py-[1.13rem] text-white">
+        <h1 className="text-base font-bold">CHANNEL NAME</h1>
+        <div className="flex items-center gap-4">
+          <button>
+            <CallIcon size={25} />
+          </button>
+
+          <button>
+            <UserIcon size={25} />
+          </button>
+        </div>
+      </nav>
+
+      {/* Chat Section */}
       <section
-        style={{ borderRadius: "25px" }}
-        className="fixed bottom-0 mx-5 mb-5 flex w-[62%] items-start border border-transparent bg-blackLight px-2 py-[6px]"
+        ref={chatContainerRef}
+        className={`row-start-2 flex flex-shrink flex-col space-y-1 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}
       >
+        {Array.isArray(messages) &&
+          messages.map((message, index) => {
+            const userID = user?.id;
+            const messageUserID = message.user_id;
+            const isSender = userID === messageUserID;
+
+            const prevMessage = messages[index - 1];
+            const showAvatarAndTime =
+              !prevMessage || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || message.sender_id !== prevMessage.sender_id;
+
+            return (
+              <div
+                key={index}
+                onPointerEnter={() => setShowMessageHover(index)}
+                onPointerLeave={() => setShowMessageHover(null)}
+                className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}
+              >
+                <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} w-3/4`}>
+                  {showAvatarAndTime && <ConvertUserInfo user_id={messageUserID} />}
+
+                  <div
+                    className={`flex max-w-full flex-col ${isSender && !showAvatarAndTime ? "mr-12" : ""} ${!isSender && !showAvatarAndTime ? "ml-12" : ""}`}
+                  >
+                    {showAvatarAndTime && (
+                      <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
+                        <p className="mb-1 text-xs font-medium text-white/75">
+                          <ConvertUserInfo getNameOnly user_id={messageUserID} />
+                        </p>
+                      </div>
+                    )}
+                    <div
+                      className={`group relative rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
+                      style={{ wordBreak: "break-word" }}
+                    >
+                      {showMessageHover === index && (
+                        <div
+                          className={`absolute top-1/2 flex -translate-y-1/2 gap-2 px-2 ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                        >
+                          <button className="cursor-pointer opacity-75 hover:opacity-100">
+                            <EmojiIcon />
+                          </button>
+                          <button className="cursor-pointer opacity-75 hover:opacity-100">
+                            <ReplyIcon />
+                          </button>
+                          <button className="cursor-pointer">
+                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="whitespace-pre-wrap text-white">{message.content && <MessageWithReadMore text={message.content} />}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        <div ref={chatEndRef}></div>
+      </section>
+
+      {/* Input Section */}
+      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-black bg-blackLight px-2 py-[6px]">
         <div className="flex gap-2">
           <button>
             <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
@@ -133,26 +233,27 @@ export default function ProjectMessaging() {
         <textarea
           value={newMessage}
           onChange={(e) => {
-            setNewMessage((prevMessage) => e.target.value);
+            setNewMessage(e.target.value);
+
             // Adjust height
             e.target.style.height = "auto";
             e.target.style.height = e.target.scrollHeight + "px";
 
-            // // Scroll down as we enter if user is at the bottom
-            // if (chatContainerRef.current) {
-            //   const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
-            //   const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+            // Scroll down as we enter if user is at the bottom
+            if (chatContainerRef.current) {
+              const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+              const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
 
-            //   if (scrolledFromBottom < 200) {
-            //     scrollToBottom();
-            //   }
-            // }
+              if (scrolledFromBottom < 200) {
+                scrollToBottom();
+              }
+            }
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               if (newMessage.trim()) {
                 e.preventDefault();
-                handleSubmit(e);
+                sendMessage(e);
               } else {
                 e.preventDefault();
               }
@@ -169,6 +270,13 @@ export default function ProjectMessaging() {
           <button>
             <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
           </button>
+          <EmojiPicker
+            showPicker={showPicker}
+            setShowPicker={setShowPicker}
+            newMessage={newMessage}
+            setNewMessage={setNewMessage}
+            inputRef={inputRef}
+          />
         </div>
       </section>
     </div>
