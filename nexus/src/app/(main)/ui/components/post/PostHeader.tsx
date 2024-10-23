@@ -74,7 +74,7 @@ export default function PostHeader({
               userPoints={userPoints}
               userSkills={userSkills}
             >
-              <Link href={href} className="text-base font-bold leading-tight">
+              <Link href={href} className="text-base font-bold leading-tight hover:underline">
                 {displayName}
               </Link>
             </ProfileTooltip>
