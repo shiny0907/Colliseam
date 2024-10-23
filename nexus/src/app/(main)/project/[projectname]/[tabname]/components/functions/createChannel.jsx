@@ -35,11 +35,11 @@ export default function CreateChannelModal({prjName, onClose}) {
     const addProjectChannel = async () => {
         try{
             const { data, error } = await supabase.rpc("append_to_channels", { 
-                prjName: prjName, 
-                name: channelName,
-                type: channelType,
-                visibility: channelVisibility,
-                tabName: tabName
+                prjname: prjName, 
+                channelname: channelName,
+                channeltype: channelType,
+                channelvisibility: channelVisibility,
+                tabname: tabName
             });
             if (error) {
                 console.error(error);
@@ -68,9 +68,9 @@ export default function CreateChannelModal({prjName, onClose}) {
             if (!error) {
                 // channels exist
                 await addProjectChannel();
+                onClose();
             }
-            
-            onClose();
+
             router.refresh();
         } catch (error) {
             console.error(error);
@@ -99,7 +99,7 @@ export default function CreateChannelModal({prjName, onClose}) {
                                     type="text" 
                                     className="bg-blackLighter px-3 py-2 rounded-full w-full focus:outline-none mt-2" 
                                     placeholder="Category Name"
-                                    onChange={(e) => setTabName(e.target.value)} />
+                                    onChange={(e) => setChannelName(e.target.value)} />
                             </>
                         )}
                     
@@ -137,7 +137,7 @@ export default function CreateChannelModal({prjName, onClose}) {
                             <button onClick={() => onClose()} className='text-white bg-blackLighter px-3 py-2 rounded-full w-max font-semibold hover:bg-blackLight'>Cancel</button>
                         </div>
                         <div className="ml-auto">
-                            <button onClick={() => onClose()} className='text-white bg-blackLighter px-3 py-2 rounded-full w-max font-semibold hover:bg-blackLight'>Create</button>
+                            <button onClick={createProjectChannel} className='text-white bg-blackLighter px-3 py-2 rounded-full w-max font-semibold hover:bg-blackLight'>Create</button>
                         </div>
                     </div>
                 </div>
