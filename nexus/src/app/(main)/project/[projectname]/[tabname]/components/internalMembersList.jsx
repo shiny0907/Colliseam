@@ -105,21 +105,6 @@ export default function MembersList() {
             </Link>
           </div>
         ))}
-        {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
-          <div key={index} className="flex items-center space-x-3">
-            {avatarUrl && (
-              <Image
-                width={`40`}
-                height={`40`}
-                className="size-10 rounded-full"
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
-              />
-            )}
-            <Link href={`/profile/${username}`} className="text-base font-semibold">
-              {username} {index == 0 && "- Owner"}
-            </Link>
-          </div>
-        ))}
       </div>
     </>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
+import ProjectItem from "../components/project-item";
 // import Projects from "../components/projects";
 
 import TagDescriptionSection from "../components/tagDescriptionSection";
@@ -124,7 +125,27 @@ export default function ProjectExplore() {
         </div>
       </section>
       <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
-        projects projects projects projects projects projects projects{/* <Projects /> */}
+      <>
+        <nav className="flex items-center justify-between border-t-[1px] border-t-blackLight px-3 pt-5">
+          <h1 className={`text-xl font-bold`}>Projects for You</h1>
+          <button className="text-sm opacity-50">View More</button>
+        </nav>
+        <div className={`flex flex-col`}>
+          {projectsData.map((project) => {
+            return (
+              <ProjectItem
+                key={project.id}
+                title={project.name}
+                description={project.description}
+                image={project.image}
+                link={`/project/${project.name}`}
+                source={project.owner}
+                date={project.created_at}
+              />
+            );
+          })}
+        </div>
+      </>
       </section>
     </div>
   );

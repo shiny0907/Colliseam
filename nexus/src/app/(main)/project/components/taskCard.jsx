@@ -4,11 +4,10 @@ import shinypic from "../../../../../public/images/shinypic.jpg"
 import hasanpic from "../../../../../public/images/hasanpic.webp"
 import arrowupgreen from "../../../../../public/images/arrowupgreen.png"
 
-export default function taskCard()
-{
+export default function taskCard() {
     return(
-        <>
-            <div className="w-80 px-4 py-3 flex flex-col gap-2 rounded-2xl border border-blackLight">
+        
+      <div className="w-80 px-4 py-3 flex flex-col gap-2 rounded-2xl border border-blackLight">
         <h3 className="text-white font-semibold text-base">asdjkadjhasdhsajha...</h3>
         <p className="text-white/70 font-medium text-semibold">Lorem ipsum dolor sit amet consectetur</p>
         <div className="flex gap-2">
@@ -31,6 +30,5 @@ export default function taskCard()
           </div>
         </div>
       </div>
-        </>
     );
 }

@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 
+import styles from "@/app/ui/styles.module.css";
+
 // Icons
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 import { EmojiIcon, ReplyIcon } from "../../components/MessagesIcons";
@@ -36,7 +38,7 @@ export default function Messages({ params }) {
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   const scrollToBottom = (behavior = "instant") => {
-    chatEndRef.current?.scrollIntoView({ behavior });
+    chatEndRef.current?.scrollIntoView({ behavior }); 
   };
 
   const inputRef = useRef(null);
@@ -125,6 +127,8 @@ export default function Messages({ params }) {
   };
 
   const sendMessage = async () => {
+    inputRef.current.style.height = "25px";
+
     if (state.disabled || state.loading || newMessage.message.trim() === "") return;
 
     try {
@@ -326,7 +330,7 @@ export default function Messages({ params }) {
       </section>
 
       {/* Input Section */}
-      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-transparent bg-blackLight px-2 py-[6px]">
+      <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-black bg-blackLight px-2 py-[6px]">
         <div className="flex gap-2">
           <button>
             <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
