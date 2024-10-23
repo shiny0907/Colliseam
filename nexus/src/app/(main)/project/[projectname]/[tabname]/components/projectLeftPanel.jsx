@@ -163,9 +163,7 @@ export default function ProjectChat() {
                   <button className="flex items-center">
                     <h3 className="font-medium">{info.categoryTitle}</h3>
                     <BiChevronDown className="ml-1 text-xl" />
-                    {/* Access other data from channelsInfo */}
                   </button>
-
                   <button>
                     <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
@@ -174,20 +172,23 @@ export default function ProjectChat() {
                 </nav>
 
                 {info.channels &&
-                  info.channels.map((channel) => (
-                    <Link
-                      key={channel.id}
-                      href={`/project/${projectInfo?.name}/${info.categoryTitle}/${channel.name}`} // Access channel properties directly
-                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-1 px-3 text-base font-medium text-white/75 hover:bg-[#222]`}
-                    >
-                      {channel.type === "Chat" ? <Image className="size-6 opacity-75" src={chat} /> : ""}
-                      {channel.type === "Kanban Board" ? <Image className="size-6 opacity-75" src={kanban} /> : ""}
-                      {channel.type === "Discussion" ? <Image className="size-6 opacity-75" src={discussion} /> : ""}
-                      {channel.type === "Voice Chat" ? <Image className="size-6 opacity-75" src={speaker} /> : ""}
-
-                      {channel.name}
-                    </Link>
-                  ))}
+                  info.channels.flatMap((channel) => {
+                    // Flatten the structure to access channels directly
+                    const channelData = channel.Nexus || channel; // Check if it's wrapped in an object
+                    return (
+                      <Link
+                        key={channelData.id}
+                        href={`/project/${projectInfo?.name}/${info.categoryTitle}/${channelData.name}`} // Access channel properties directly
+                        className={`mx-2.5 flex items-center gap-2 rounded-lg p-1 px-3 text-base font-medium text-white/75 hover:bg-[#222]`}
+                      >
+                        {channelData.type === "Chat" ? <Image className="size-6 opacity-75" src={chat} /> : ""}
+                        {channelData.type === "Kanban Board" ? <Image className="size-6 opacity-75" src={kanban} /> : ""}
+                        {channelData.type === "Discussion" ? <Image className="size-6 opacity-75" src={discussion} /> : ""}
+                        {channelData.type === "Voice Chat" ? <Image className="size-6 opacity-75" src={speaker} /> : ""}
+                        {channelData.name}
+                      </Link>
+                    );
+                  })}
               </div>
             ))}
           </div>

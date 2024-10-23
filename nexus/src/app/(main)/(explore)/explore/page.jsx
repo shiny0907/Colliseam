@@ -21,12 +21,22 @@ export default function ProjectExplore() {
   const [selectedTags, setSelectedTags] = useState(searchParams.get("t") ? searchParams.get("t").split("_") : []);
   const [searchResults, setSearchResults] = useState([]);
   const [newTag, setNewTag] = useState(null);
+  const [projectsData, setProjectsData] = useState([]);
 
   useEffect(() => {
     fetchTags();
 
     if (searchQuery) fetchSearchResults(searchQuery);
   }, []);
+
+  async function fetchProjects() {
+    const { data, error } = await supabase
+      .from("projects")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) console.error(error);
+    else setProjectsData(data); 
+  }
 
   async function fetchTags() {
     const { data, error } = await supabase.from("tags").select("*").limit(12).order("num_posts", { ascending: false });

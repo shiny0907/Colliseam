@@ -13,7 +13,7 @@ import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker
 import { HiDotsHorizontal } from "react-icons/hi";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 
-export default function ProjectMessaging() {
+export default function ProjectMessaging({prjName}) {
   const supabase = createClient();
 
   const [messages, setMessages] = useState([]);
@@ -44,6 +44,7 @@ export default function ProjectMessaging() {
         setUser(userr);
 
         // Fetch messages and subscribe to real-time updates
+        // {projectName}_project_groupchat
         fetchMessages();
         const channel = supabase
           .channel("public:groupchattest")

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { createClient } from "@/utils/supabase/client";
 import styles from "@/app/ui/styles.module.css";
 
 import RingChart from "../components/RingChart";
@@ -8,6 +9,8 @@ import TaskTable from "../components/TaskTable";
 import { FaChevronDown } from "react-icons/fa6";
 
 const Dashboard = () => {
+  const supabase = createClient();
+  const [username, setUsername] = useState("");
   const getGreeting = () => {
     const currentHour = new Date().getHours();
 
@@ -32,7 +35,28 @@ const Dashboard = () => {
   const [greeting, setGreeting] = useState("");
   const currentDate = getFormattedDate();
 
+  const getUsername = async () => {
+    try{
+      const { data: {user}, error: userError } = await supabase.auth.getUser();
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("username")
+        .eq("id", user.id)
+        .single();
+      if (error) {
+        console.error(error);
+        throw error;
+      }
+
+      setUsername(data.username);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   useEffect(() => {
+    const getUser = async () => { await getUsername(); };
+    getUser();
     setGreeting(getGreeting());
   }, []);
 
@@ -42,7 +66,7 @@ const Dashboard = () => {
     <div className="flex text-white">
       <div className={`${styles.scroll} h-screen flex-grow overflow-y-scroll p-5`}>
         <div className="flex justify-between">
-          <h1 className="text-2xl font-bold">{greeting}, User</h1>
+          <h1 className="text-2xl font-bold">{greeting}, {username}</h1>
           <span className="text-sm font-medium text-white/75">{currentDate}</span>
         </div>
         <h2 className="mt-1 text-sm font-medium text-white/75">Welcome to your dashboard</h2>
