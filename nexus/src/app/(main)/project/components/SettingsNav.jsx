@@ -12,7 +12,6 @@ export default function SettingsNav() {
   let pathname = usePathname();
   let path = pathname.split("/");
   pathname = path[2];
-  console.log(pathname);
 
   let links = [
     { name: "General", path: `/project/${pathname}/settings` },

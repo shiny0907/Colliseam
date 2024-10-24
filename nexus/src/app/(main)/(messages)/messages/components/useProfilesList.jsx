@@ -1,6 +1,6 @@
-'use client'
+"use client";
 import { useState, useEffect } from "react";
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from "@/utils/supabase/client";
 
 export function useProfilesList({ fetchDelay = 0 } = {}) {
   const [items, setItems] = useState([]);
@@ -19,7 +19,10 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
       }
 
       const supabase = createClient();
-      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
       if (userError) {
         console.error(userError);
         throw userError;
@@ -38,9 +41,10 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
 
       // Filter out profiles with username 'NULL'
       // console.log('The current profile id is:', user.id);
-      let filteredData = profileData.filter((profile) => profile.id !== user.id && profile.username !== 'NULL');
+      let filteredData = profileData.filter((profile) => profile.id !== user.id && profile.username !== "NULL");
 
-      function getIDS(data) { // Get the IDS of the recipients
+      function getIDS(data) {
+        // Get the IDS of the recipients
         let ids = [];
         // Check if msg_list is an array
         if (Array.isArray(data.msg_list)) {
@@ -48,8 +52,7 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
           data.msg_list.forEach((msg) => {
             // Extract the keys from the object
             const userIds = Object.keys(msg);
-            userIds.forEach(userId => {
-              console.log("User ID: " + userId);
+            userIds.forEach((userId) => {
               ids.push(userId);
             });
           });
@@ -58,11 +61,8 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
         }
         return ids;
       }
-      const { data, error } = await supabase
-        .from('messages_list')
-        .select('*')
-        .eq('id', user.id);
-      
+      const { data, error } = await supabase.from("messages_list").select("*").eq("id", user.id);
+
       if (error) {
         console.error(error);
         throw error;
@@ -71,32 +71,25 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
       if (data !== null && data.length > 0) {
         // const user_ids = data.map((message) => message.recipient_id);
         const user_ids = getIDS(data[0]);
-        // console.log('User_ids are: ' + user_ids);
 
         // Debugging: Log the user_ids before filtering
-        console.log('User IDs to filter out:', user_ids);
 
         filteredData = filteredData.filter((profile) => {
           const isExcluded = user_ids.includes(profile.id);
           // Debugging: Log each profile being checked
-          console.log(`Checking profile ID: ${profile.id}, Excluded: ${isExcluded}`);
           return !isExcluded;
         });
       }
 
       // Append new results to existing ones, ensuring no duplicates
-      setItems(prevItems => [...prevItems, ...filteredData.filter(item => !prevItems.some(prevItem => prevItem.id === item.id))]);
+      setItems((prevItems) => [...prevItems, ...filteredData.filter((item) => !prevItems.some((prevItem) => prevItem.id === item.id))]);
 
       // Check if there are more profiles to fetch
-      const { count } = await supabase
-        .from('profiles')
-        .select('*', { count: 'exact' })
-        .not("id", "eq", user.id); // Exclude the current user's profile from the count
+      const { count } = await supabase.from("profiles").select("*", { count: "exact" }).not("id", "eq", user.id); // Exclude the current user's profile from the count
 
       if (count !== null) {
         setHasMore(currentOffset + limit < count);
       }
-
     } catch (error) {
       if (error.name === "AbortError") {
         console.log("Fetch aborted");
@@ -113,7 +106,7 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
   }, [offset]);
 
   const onLoadMore = () => {
-    setOffset(prevOffset => prevOffset + limit);
+    setOffset((prevOffset) => prevOffset + limit);
   };
 
   return {

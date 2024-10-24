@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -39,10 +38,6 @@ export default function Messages({ params }) {
 
   const scrollToBottom = (behavior = "instant") => {
     chatEndRef.current?.scrollIntoView({ behavior });
-  };
-
-  const handleMessageHover = ({ target }) => {
-    console.log(target);
   };
 
   const inputRef = useRef(null);
@@ -280,7 +275,7 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section ref={chatContainerRef} className={`row-start-2 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}>
+      <section ref={chatContainerRef} className={`row-start-2 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-5 pr-[14px] ${styles.scroll}`}>
         {Array.isArray(messages) &&
           messages.map((messageGroup, groupIndex) => {
             const isSender = messageGroup[0].sender_id === senderInfo.id;
@@ -292,7 +287,7 @@ export default function Messages({ params }) {
                   width={40}
                   height={40}
                   src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${isSender ? senderInfo?.avatar_url : recipientInfo?.avatar_url}`}
-                  alt={isSender ? senderInfo?.username : recipientInfo?.username}
+                  alt={isSender ? senderInfo?.username + "prf" : recipientInfo?.username + "prf"}
                   className="size-10 rounded-full"
                 />
 
@@ -303,7 +298,7 @@ export default function Messages({ params }) {
                   </p>
 
                   {/* Messages */}
-                  <div className={`flex w-full flex-col gap-[2px]`}>
+                  <div className={`flex w-full flex-col`}>
                     {messageGroup.map((message, index) => {
                       const isFirstMessage = index === 0;
                       const isLastMessage = index === messageGroup.length - 1;
@@ -334,7 +329,7 @@ export default function Messages({ params }) {
                       })();
 
                       return (
-                        <div className="group w-full" key={index}>
+                        <div className="group mt-1 w-full" key={index}>
                           <div
                             className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                             style={{ wordBreak: "break-word" }}
@@ -365,7 +360,7 @@ export default function Messages({ params }) {
               </article>
             );
           })}
-        <div ref={chatEndRef}></div>
+        <div className="-mt-2" ref={chatEndRef}></div>
       </section>
 
       {/* Input Section */}

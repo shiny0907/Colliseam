@@ -23,12 +23,12 @@ const MessageWithReadMore = ({ text }) => {
           component="p"
         />
       ) : (
-        <p>
+        <div>
           {text}{" "}
           <span className="cursor-pointer underline" onClick={() => setExpanded(false)}>
             Read less
           </span>
-        </p>
+        </div>
       )}
     </div>
   );

@@ -31,13 +31,13 @@ export default function ConvertUserInfo({ user_id, username, getNameOnly, classN
       {user_id && user && !getNameOnly && (
         <Image
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
-          alt={user.username}
+          alt={user.username || user.avatar_url}
           width={40}
           height={40}
           className="size-10 rounded-full"
         />
       )}
-      {user_id && user && getNameOnly && <p className={`${className} text-white`}>{user.username}</p>}
+      {user_id && user && getNameOnly && <div className={`${className} text-white`}>{user.username}</div>}
     </>
   );
 }

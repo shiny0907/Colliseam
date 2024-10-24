@@ -21,13 +21,13 @@ export default function ProjectMessaging({ prjName }) {
   const [newMessage, setNewMessage] = useState("");
   const [user, setUser] = useState(null);
 
-  const [showMessageHover, setShowMessageHover] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   const chatContainerRef = useRef(null);
   const chatEndRef = useRef(null);
   const inputRef = useRef(null);
+  const isFirstMessageLoadCompleted = useRef(false);
 
   const scrollToBottom = (behavior = "instant") => {
     chatEndRef.current?.scrollIntoView({ behavior });
@@ -108,10 +108,43 @@ export default function ProjectMessaging({ prjName }) {
     if (error) {
       console.error("Error fetching messages:", error);
     } else {
+      // Group messages based on user_id and time difference
+      const groupedMessages = [];
+      let currentGroup = [];
+
+      data.forEach((message, index) => {
+        const prevMessage = data[index - 1];
+        const timeDifference = prevMessage ? new Date(message.created_at) - new Date(prevMessage.created_at) : 0;
+        const isDifferentSender = !prevMessage || message.user_id !== prevMessage.user_id;
+        const isTimeGapExceeded = timeDifference > 300000;
+
+        // If sender changes or time gap is exceeded, push the current group and start a new one
+        if (isDifferentSender || isTimeGapExceeded) {
+          if (currentGroup.length > 0) {
+            groupedMessages.push(currentGroup);
+          }
+          currentGroup = [message]; // Start new group
+        } else {
+          currentGroup.push(message); // Add message to the current group
+        }
+
+        // If it's the last message, push the remaining group
+        if (index === data.length - 1 && currentGroup.length > 0) {
+          groupedMessages.push(currentGroup);
+        }
+      });
+
       // Update messages only if there are new ones
       setMessages((currentMessages) => {
-        if (data.length !== currentMessages.length) {
-          return data;
+        if (groupedMessages.flat().length !== currentMessages.length) {
+          return groupedMessages;
+        }
+        console.log("fetched");
+        if (!isFirstMessageLoadCompleted.current) {
+          isFirstMessageLoadCompleted.current = true;
+          setTimeout(() => {
+            scrollToBottom();
+          }, 200);
         }
         return currentMessages;
       });
@@ -157,64 +190,87 @@ export default function ProjectMessaging({ prjName }) {
       {/* Chat Section */}
       <div className="flex">
         <main style={{ height: "calc(100vh - 68px)" }} className={`relative flex-1 overflow-y-auto ${styles.scroll}`}>
-          <section ref={chatContainerRef} className={`row-start-2 flex flex-col gap-1 px-5 pb-2 pr-[14px]`}>
+          <section ref={chatContainerRef} className={`row-start-2 flex flex-col gap-1 px-5 pb-5 pr-[14px]`}>
             {Array.isArray(messages) &&
-              messages.map((message, index) => {
+              messages.map((messageGroup, groupIndex) => {
                 const userID = user?.id;
-                const messageUserID = message.user_id;
+                const messageUserID = messageGroup[0].user_id;
                 const isSender = userID === messageUserID;
 
-                const prevMessage = messages[index - 1];
-                const showAvatarAndTime =
-                  !prevMessage ||
-                  new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 ||
-                  message.sender_id !== prevMessage.sender_id;
-
                 return (
-                  <div
-                    key={index}
-                    onPointerEnter={() => setShowMessageHover(index)}
-                    onPointerLeave={() => setShowMessageHover(null)}
-                    className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}
+                  <article
+                    className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                    key={groupIndex}
                   >
-                    <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} w-3/4`}>
-                      {showAvatarAndTime && <ConvertUserInfo user_id={messageUserID} />}
+                    <ConvertUserInfo user_id={messageUserID} />
 
-                      <div
-                        className={`flex max-w-full flex-col ${isSender && !showAvatarAndTime ? "mr-12" : ""} ${!isSender && !showAvatarAndTime ? "ml-12" : ""}`}
-                      >
-                        {showAvatarAndTime && (
-                          <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
-                            <p className="mb-1 text-xs font-medium text-white/75">
-                              <ConvertUserInfo getNameOnly user_id={messageUserID} />
-                            </p>
-                          </div>
-                        )}
-                        <div
-                          className={`group relative rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
-                          style={{ wordBreak: "break-word" }}
-                        >
-                          {showMessageHover === index && (
-                            <div
-                              className={`absolute top-1/2 flex -translate-y-1/2 gap-2 px-2 ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
-                            >
-                              <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                <EmojiIcon />
-                              </button>
-                              <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                <ReplyIcon />
-                              </button>
-                              <button className="cursor-pointer">
-                                <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                              </button>
+                    {/* Username */}
+                    <div className="flex w-full flex-col">
+                      <div className="my-1 text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
+                        <ConvertUserInfo getNameOnly user_id={messageUserID} />
+                      </div>
+
+                      {/* Messages */}
+                      <div className={`flex w-full flex-col`}>
+                        {messageGroup.map((message, index) => {
+                          const isFirstMessage = index === 0;
+                          const isLastMessage = index === messageGroup.length - 1;
+                          const isMiddleMessage = !isFirstMessage && !isLastMessage;
+
+                          const borderRadiusClass = (() => {
+                            if (messageGroup.length === 1) {
+                              // Single message - normal round all sides
+                              return "rounded-[1.25rem]";
+                            }
+
+                            if (isFirstMessage) {
+                              // First message in the group
+                              return "rounded-t-[1.25rem] rounded-b-[4px]";
+                            }
+
+                            if (isLastMessage) {
+                              // Last message in the group
+                              return "rounded-t-[4px] rounded-b-[1.25rem]";
+                            }
+
+                            if (isMiddleMessage) {
+                              // Middle message(s)
+                              return "rounded-[4px]";
+                            }
+
+                            return "";
+                          })();
+
+                          return (
+                            <div className="group mt-1 w-full" key={index}>
+                              <div
+                                className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
+                                style={{ wordBreak: "break-word" }}
+                              >
+                                <div
+                                  className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                                >
+                                  <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                    <EmojiIcon />
+                                  </button>
+                                  <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                    <ReplyIcon />
+                                  </button>
+                                  <button className="cursor-pointer">
+                                    <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                                  </button>
+                                </div>
+
+                                <div className="whitespace-pre-wrap text-white">
+                                  {message.content && <MessageWithReadMore text={message.content} />}
+                                </div>
+                              </div>
                             </div>
-                          )}
-
-                          <div className="whitespace-pre-wrap text-white">{message.content && <MessageWithReadMore text={message.content} />}</div>
-                        </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
 
@@ -222,7 +278,7 @@ export default function ProjectMessaging({ prjName }) {
           </section>
 
           {/* Input Section */}
-          <div className="sticky bottom-0 flex justify-center bg-black py-[10px]">
+          <div className="sticky bottom-0 flex justify-center bg-black pb-5">
             <section
               style={{ borderRadius: "25px", width: "calc(100% - 40px)" }}
               className="flex items-start border border-black bg-blackLight px-2 py-[6px]"

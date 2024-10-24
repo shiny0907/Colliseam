@@ -10,7 +10,6 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
   const supabase = createClient();
 
   let pathname = usePathname();
-  console.log("Pathname: " + pathname);
   let projectName = pathname.split("/")[2];
 
   const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
@@ -48,10 +47,8 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
         console.error(error);
         throw error;
       }
-      // console.log(project);
 
       let avatarUrls = await fetchAvatarUrls(project.list_members);
-      // setAvatars(avatarUrls);
 
       const fetchUsernames = async (list_members) => {
         const usernames = [];
@@ -105,6 +102,7 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
                 height={`40`}
                 className="size-10 rounded-full"
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
+                alt={username + "prf"}
               />
             )}
             <Link href={`/profile/${username}`} className="text-base font-semibold">

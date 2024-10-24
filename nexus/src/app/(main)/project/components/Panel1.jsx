@@ -34,7 +34,6 @@ export default async function Panel1({ prjName }) {
 
     project = projectData[0];
     project.name = project.name;
-    console.log("Project ID:", project.id);
 
     if (project.list_members?.includes(user?.user.id)) {
       isMember = true;

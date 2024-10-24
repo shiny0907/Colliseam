@@ -37,9 +37,11 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
 
   const checkQuestionaire = async () => {
     const supabase = createClient();
-    console.log('Project name: ', prjName);
     try {
-      const { data: {user}, error: userError } = await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
       const { data, error } = await supabase.from("project_questionaire").select("*").eq("project_name", prjName);
       // console.log('Data:', data);
       if (error) throw error;
@@ -62,31 +64,28 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   return (
     <>
       <div className="flex items-center gap-3">
-        {(!isMember && !submitted && questionaireExists) && (
+        {!isMember && !submitted && questionaireExists && (
           <>
-              <button
-                onClick={onOpen}
-                className="w-full rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out hover:bg-gray2"
-              >
-                <h1 className="font-bold text-sm">Request to Join</h1>
-              </button>
+            <button
+              onClick={onOpen}
+              className="hover:bg-gray2 w-full rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out"
+            >
+              <h1 className="text-sm font-bold">Request to Join</h1>
+            </button>
           </>
         )}
-        {(!submitted && !questionaireExists && !isMember && !isOwner) && (
-              <button
-                onClick={changeVisibility}
-                className="w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
-              >
-                <h1 className="font-bold text-sm">Requests Unavailable</h1>
-              </button>
+        {!submitted && !questionaireExists && !isMember && !isOwner && (
+          <button onClick={changeVisibility} className="w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black">
+            <h1 className="text-sm font-bold">Requests Unavailable</h1>
+          </button>
         )}
-        {(submitted && !isMember) && (
+        {submitted && !isMember && (
           <button
             // onClick={changeVisibility}
-            className="disabled w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-blackhover:bg-white hover:text-black hover:cursor-default"
+            className="disabled hover:text-blackhover:bg-white w-full rounded-full border border-white/50 px-4 py-2 hover:cursor-default hover:bg-white hover:text-black"
             title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
-            <h1 className="font-bold text-sm">Application Submitted</h1>
+            <h1 className="text-sm font-bold">Application Submitted</h1>
           </button>
         )}
         {isMember && (
@@ -94,7 +93,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
             href={`/project/${prjName}/dashboard`}
             className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
           >
-            <h1 className="font-bold text-sm">Enter Project</h1>
+            <h1 className="text-sm font-bold">Enter Project</h1>
           </Link>
         )}
         <Dropdown
@@ -107,7 +106,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
         >
           <DropdownTrigger>
             <button className="flex items-center justify-center rounded-full border border-white/50 p-2 font-semibold text-white hover:bg-white hover:text-black">
-              <HiDotsHorizontal className="text-2xl hover:text-black " />
+              <HiDotsHorizontal className="text-2xl hover:text-black" />
             </button>
           </DropdownTrigger>
           <DropdownMenu
@@ -146,7 +145,11 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
       </div>
       {questionaireExists && (
         <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-          <ModalContent>{(onClose) => <RequestPanel prjName={prjName} prjOwner={projectOwner} ownerID={owner} tags={tags} submited={submitted} onClose={onClose} />}</ModalContent>
+          <ModalContent>
+            {(onClose) => (
+              <RequestPanel prjName={prjName} prjOwner={projectOwner} ownerID={owner} tags={tags} submited={submitted} onClose={onClose} />
+            )}
+          </ModalContent>
         </Modal>
       )}
       {!questionaireExists && (
