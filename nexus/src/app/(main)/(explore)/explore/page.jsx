@@ -32,7 +32,7 @@ export default function ProjectExplore() {
   async function fetchProjects() {
     const { data, error } = await supabase
       .from("projects")
-      .select("*")
+      .select("*") 
       .order("created_at", { ascending: false });
     if (error) console.error(error);
     else setProjectsData(data); 
