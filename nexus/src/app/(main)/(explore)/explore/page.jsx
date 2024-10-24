@@ -35,7 +35,7 @@ export default function ProjectExplore() {
       .select("*") 
       .order("created_at", { ascending: false });
     if (error) console.error(error);
-    else setProjectsData(data); 
+    else setProjectsData(data);  
   }
 
   async function fetchTags() {
