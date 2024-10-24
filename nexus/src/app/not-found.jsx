@@ -11,7 +11,7 @@ export default function Error() {
         <p className="my-5 text-lg font-semibold w-3/5 text-white/75">The page you were looking for was not found.</p>
         <Link
           href="/"
-          className="bg-primary px-4 py-2 rounded-full font-bold text-sm text-white hover:bg-[#2D4FFF]"
+          className="bg-primary px-4 py-2 rounded-full font-bold text-sm text-white hover:bg-primaryHover"
         >
           Go Home
         </Link>

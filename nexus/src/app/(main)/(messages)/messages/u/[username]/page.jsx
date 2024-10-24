@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -33,12 +34,15 @@ export default function Messages({ params }) {
     error: undefined,
   });
 
-  const [showMessageHover, setShowMessageHover] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   const scrollToBottom = (behavior = "instant") => {
-    chatEndRef.current?.scrollIntoView({ behavior }); 
+    chatEndRef.current?.scrollIntoView({ behavior });
+  };
+
+  const handleMessageHover = ({ target }) => {
+    console.log(target);
   };
 
   const inputRef = useRef(null);
@@ -79,6 +83,7 @@ export default function Messages({ params }) {
       } = await supabase.auth.getUser();
       if (userError) throw userError;
 
+      // Fetch sender and recipient messages
       const { data: senderMessagesData, error: senderMessagesError } = await supabase
         .from("messages")
         .select("*")
@@ -98,18 +103,43 @@ export default function Messages({ params }) {
       const allMessages = [...(senderMessagesData || []), ...(recipientMessagesData || [])].sort(
         (a, b) => new Date(a.created_at) - new Date(b.created_at),
       );
-      setMessages(allMessages);
 
-      const end = Date.now(); // End time for measuring fetch duration
+      // Grouping logic
+      const groupedMessages = [];
+      let currentGroup = [];
+
+      allMessages.forEach((message, index) => {
+        const prevMessage = allMessages[index - 1];
+
+        // Conditions for a new group:
+        // 1. If there is no previous message, start a new group.
+        // 2. If the sender changes.
+        // 3. If the time gap between the current and previous message is greater than 300,000ms.
+        if (!prevMessage || message.sender_id !== prevMessage.sender_id || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000) {
+          if (currentGroup.length > 0) {
+            groupedMessages.push(currentGroup);
+          }
+          currentGroup = [message]; // Start a new group
+        } else {
+          currentGroup.push(message); // Add message to the current group
+        }
+
+        // If this is the last message, push the remaining group
+        if (index === allMessages.length - 1 && currentGroup.length > 0) {
+          groupedMessages.push(currentGroup);
+        }
+      });
+
+      setMessages(groupedMessages);
+
+      const end = Date.now();
       const fetchDuration = end - start;
 
-      // Adjust interval based on fetch duration
-      connectionSpeedRef.current = Math.min(Math.max(fetchDuration * 2, 1000), 10000); // Between 1 and 10 seconds
+      connectionSpeedRef.current = Math.min(Math.max(fetchDuration * 2, 1000), 10000);
       updateFetchInterval(); // Update the interval with the new duration
     } catch (error) {
       console.error(error);
     } finally {
-      // After messages load the first time... Scroll to bottom
       if (!isFirstMessageLoadCompleted.current) {
         isFirstMessageLoadCompleted.current = true;
         setTimeout(() => {
@@ -250,80 +280,89 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section
-        ref={chatContainerRef}
-        className={`row-start-2 flex flex-shrink flex-col space-y-1 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}
-      >
+      <section ref={chatContainerRef} className={`row-start-2 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-2 pr-[14px] ${styles.scroll}`}>
         {Array.isArray(messages) &&
-          messages.map((message, index) => {
-            const prevMessage = messages[index - 1];
-            const showAvatarAndTime =
-              !prevMessage || new Date(message.created_at) - new Date(prevMessage.created_at) > 300000 || message.sender_id !== prevMessage.sender_id;
-
-            const isSender = message.sender_id === senderInfo.id;
+          messages.map((messageGroup, groupIndex) => {
+            const isSender = messageGroup[0].sender_id === senderInfo.id;
 
             return (
-              <div
-                onPointerEnter={() => setShowMessageHover(index)}
-                onPointerLeave={() => setShowMessageHover(null)}
-                key={index}
-                className={`flex ${isSender ? "justify-start" : "justify-end"} w-full`}
-              >
-                <div className={`flex items-end gap-2 ${isSender ? "ml-auto flex-row-reverse" : "mr-auto"} w-3/4`}>
-                  {isSender && showAvatarAndTime && (
-                    <Image
-                      width={40}
-                      height={40}
-                      src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo?.avatar_url}`}
-                      alt={senderInfo.username}
-                      className="size-10 rounded-full"
-                    />
-                  )}
-                  {!isSender && showAvatarAndTime && (
-                    <Image
-                      width={40}
-                      height={40}
-                      src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${recipientInfo?.avatar_url}`}
-                      alt={recipientInfo.username}
-                      className="size-10 rounded-full"
-                    />
-                  )}
-                  <div
-                    className={`flex max-w-full flex-col ${isSender && !showAvatarAndTime ? "mr-12" : ""} ${!isSender && !showAvatarAndTime ? "ml-12" : ""}`}
-                  >
-                    {showAvatarAndTime && (
-                      <div className={`mt-3 flex max-w-full items-center gap-2 ${isSender ? "flex-row-reverse" : ""}`}>
-                        <p className="mb-1 text-xs font-medium text-white/75">{isSender ? senderInfo.username : recipientInfo.username}</p>
-                      </div>
-                    )}
-                    <div
-                      className={`group relative rounded-[1.25rem] bg-blackLight px-3 py-2 ${isSender ? "ml-auto bg-primary" : "mr-auto"}`}
-                      style={{ wordBreak: "break-word" }}
-                    >
-                      {/* Hover */}
-                      {showMessageHover === index && (
-                        <div
-                          className={`absolute top-1/2 flex -translate-y-1/2 gap-2 px-2 ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
-                        >
-                          <button className="cursor-pointer opacity-75 hover:opacity-100">
-                            <EmojiIcon />
-                          </button>
-                          <button className="cursor-pointer opacity-75 hover:opacity-100">
-                            <ReplyIcon />
-                          </button>
-                          <button className="cursor-pointer">
-                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                          </button>
-                        </div>
-                      )}
+              <article className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`} key={groupIndex}>
+                {/* Avatar */}
+                <Image
+                  width={40}
+                  height={40}
+                  src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${isSender ? senderInfo?.avatar_url : recipientInfo?.avatar_url}`}
+                  alt={isSender ? senderInfo?.username : recipientInfo?.username}
+                  className="size-10 rounded-full"
+                />
 
-                      <div className="whitespace-pre-wrap text-white">
-                        {message.content && <MessageWithReadMore text={message.content.message} />}
-                      </div>
-                    </div>
+                {/* Username */}
+                <div className="flex w-full flex-col">
+                  <p className="my-1 text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
+                    {isSender ? senderInfo.username : recipientInfo.username}
+                  </p>
+
+                  {/* Messages */}
+                  <div className={`flex w-full flex-col gap-[2px]`}>
+                    {messageGroup.map((message, index) => {
+                      const isFirstMessage = index === 0;
+                      const isLastMessage = index === messageGroup.length - 1;
+                      const isMiddleMessage = !isFirstMessage && !isLastMessage;
+
+                      const borderRadiusClass = (() => {
+                        if (messageGroup.length === 1) {
+                          // Single message - normal round all sides
+                          return "rounded-[1.25rem]";
+                        }
+
+                        if (isFirstMessage) {
+                          // First message in the group
+                          return "rounded-t-[1.25rem] rounded-b-[4px]";
+                        }
+
+                        if (isLastMessage) {
+                          // Last message in the group
+                          return "rounded-t-[4px] rounded-b-[1.25rem]";
+                        }
+
+                        if (isMiddleMessage) {
+                          // Middle message(s)
+                          return "rounded-[4px]";
+                        }
+
+                        return "";
+                      })();
+
+                      return (
+                        <div className="group w-full" key={index}>
+                          <div
+                            className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
+                            style={{ wordBreak: "break-word" }}
+                          >
+                            <div
+                              className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                            >
+                              <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                <EmojiIcon />
+                              </button>
+                              <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                <ReplyIcon />
+                              </button>
+                              <button className="cursor-pointer">
+                                <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                              </button>
+                            </div>
+
+                            <div className="whitespace-pre-wrap text-white">
+                              {message.content && <MessageWithReadMore text={message.content.message} />}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         <div ref={chatEndRef}></div>
