@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
 
-export default function MembersList() {
+export default function MembersList({ isExpandable = true, showTitle = true }) {
   const supabase = createClient();
 
   let pathname = usePathname();
@@ -82,14 +82,21 @@ export default function MembersList() {
 
   return (
     <>
-      <h1 className="flex items-center gap-2 text-xl font-bold">
-        Active Members
-        <BiChevronDown
-          onClick={() => setIsExpanded((prev) => !prev)}
-          className={`cursor-pointer text-2xl duration-200 ${isExpanded ? "" : "rotate-180"}`}
-        />
-      </h1>
-      <div className={`flex w-full flex-col gap-2 overflow-hidden duration-200 ${!isExpanded ? "h-0 opacity-0" : "mt-5 h-max opacity-100"}`}>
+      {showTitle && (
+        <h1 className="flex items-center gap-2 text-xl font-bold">
+          Active Members
+          {isExpandable && (
+            <BiChevronDown
+              onClick={() => setIsExpanded((prev) => !prev)}
+              className={`cursor-pointer text-2xl duration-200 ${isExpanded ? "" : "rotate-180"}`}
+            />
+          )}
+        </h1>
+      )}
+
+      <div
+        className={`flex w-full flex-col gap-2 overflow-hidden duration-200 ${!isExpanded ? "h-0 opacity-0" : `${showTitle ? "mt-5" : ""} h-max opacity-100`}`}
+      >
         {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
           <div key={index} className="flex items-center space-x-3">
             {avatarUrl && (
