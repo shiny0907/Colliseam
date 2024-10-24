@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicker, setShowPicker, newMessage, setNewMessage }) => {
   function addEmojiToInput(emoji) {
-    console.log("add");
-
     if (inputRef && inputRef.current) {
       const input = inputRef.current;
       const start = input.selectionStart ?? newMessage.message.length;

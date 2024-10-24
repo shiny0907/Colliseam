@@ -13,14 +13,11 @@ import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg
 
 export default function MessagesLeftPanel() {
   const supabase = createClient();
-  const router = useRouter();
   let pathname = usePathname();
-  console.log("Pathname: " + pathname);
 
   const [selectedFilter, setSelectedFilter] = useState(0);
 
   const [usersData, setUsersData] = useState([]);
-  const [usersData2, setUsersData2] = useState([]);
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
@@ -53,13 +50,11 @@ export default function MessagesLeftPanel() {
           // Extract the keys from the object
           const userIds = Object.keys(data.msg_list);
           userIds.forEach((userId) => {
-            console.log("User ID: " + userId);
             ids.push(userId);
           });
         } else {
           console.error("msg_list is not an object or is undefined:", data.msg_list);
         }
-        console.log("Extracted IDs:", ids); // Log the extracted IDs
         return ids; // Ensure IDs are returned
       }
       user_ids = getIDS(data); // Call the function to get IDs

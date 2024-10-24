@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
 import ProjectItem from "../components/project-item";
-// import Projects from "../components/projects";
+//import Projects from "../components/projects";
 
 import TagDescriptionSection from "../components/tagDescriptionSection";
 import SearchResults from "../components/searchResults";
@@ -21,12 +21,22 @@ export default function ProjectExplore() {
   const [selectedTags, setSelectedTags] = useState(searchParams.get("t") ? searchParams.get("t").split("_") : []);
   const [searchResults, setSearchResults] = useState([]);
   const [newTag, setNewTag] = useState(null);
+  const [projectsData, setProjectsData] = useState([]);
 
   useEffect(() => {
     fetchTags();
 
     if (searchQuery) fetchSearchResults(searchQuery);
   }, []);
+
+  async function fetchProjects() {
+    const { data, error } = await supabase
+      .from("projects")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) console.error(error);
+    else setProjectsData(data); 
+  }
 
   async function fetchTags() {
     const { data, error } = await supabase.from("tags").select("*").limit(12).order("num_posts", { ascending: false });
@@ -128,7 +138,6 @@ export default function ProjectExplore() {
       <>
         <nav className="flex items-center justify-between border-t-[1px] border-t-blackLight px-3 pt-5">
           <h1 className={`text-xl font-bold`}>Projects for You</h1>
-          <button className="text-sm opacity-50">View More</button>
         </nav>
         <div className={`flex flex-col`}>
           {projectsData.map((project) => {
