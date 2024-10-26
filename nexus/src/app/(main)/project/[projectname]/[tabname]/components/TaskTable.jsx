@@ -88,7 +88,6 @@ export default function TaskTable() {
                 offset={8}
                 placement="top"
                 showArrow={true}
-                openDelay={500}
                 classNames={{
                   content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
                 }}
