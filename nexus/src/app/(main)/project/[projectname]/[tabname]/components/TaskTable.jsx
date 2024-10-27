@@ -15,7 +15,6 @@ import {
   DropdownMenu,
   DropdownItem,
   DropdownTrigger,
-  Tooltip,
 } from "@nextui-org/react";
 
 const columns = [
@@ -81,25 +80,7 @@ export default function TaskTable() {
 
     switch (columnKey) {
       case "name":
-        return (
-          <>
-            {cellValue.length > 18 ? (
-              <Tooltip
-                offset={8}
-                placement="top"
-                showArrow={true}
-                classNames={{
-                  content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
-                }}
-                content={cellValue}
-              >
-                <h1 className="overflow-hidden whitespace-nowrap font-semibold">{`${cellValue.slice(0, 16)}...`}</h1>
-              </Tooltip>
-            ) : (
-              <h1 className="overflow-hidden whitespace-nowrap font-semibold">{cellValue}</h1>
-            )}
-          </>
-        );
+        return <h1 className="whitespace-nowrap font-semibold">{cellValue}</h1>;
       case "time":
         return <h2 className="w-fit rounded-full bg-blackLight px-4 py-2 text-center text-xs font-semibold">{cellValue}</h2>;
       case "priority":
@@ -116,7 +97,7 @@ export default function TaskTable() {
   }, []);
 
   return (
-    <Table classNames={{ td: "p-0 py-1" }} removeWrapper aria-label="Individual User Tasks">
+    <Table classNames={{ td: "p-0 py-1 " }} removeWrapper aria-label="Individual User Tasks">
       <TableHeader columns={columns}>
         {(column) => (
           <TableColumn className="h-fit p-0" width={column.key !== 3 ? `${99 / 3}%` : `1%`} key={column.key}>

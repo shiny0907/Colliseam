@@ -31,6 +31,8 @@ export default function ProjectChat() {
   const [channels, setChannels] = useState([]);
 
   let pathname = usePathname();
+  const currentTabRoute = pathname.split("/").slice(-1)[0];
+
   let projectName = pathname.split("/")[2];
   const [projectInfo, setProjectInfo] = useState([]);
 
@@ -148,7 +150,7 @@ export default function ProjectChat() {
               <Link
                 key={name}
                 href={`/project/${projectInfo?.name}${link}`}
-                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium text-white/75 hover:bg-[#222]`}
+                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium text-white/75 hover:bg-blackLight ${currentTabRoute === link.slice(1) ? "bg-blackLighter hover:bg-blackLighter" : console.log(link.slice(1))}`}
               >
                 {icon && <Image alt={name} src={icon} className="size-6 opacity-75" />}
                 {name}
@@ -177,7 +179,7 @@ export default function ProjectChat() {
                     <Link
                       key={name}
                       href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}`} // Access channel properties directly
-                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium text-white/75 hover:bg-[#222]`}
+                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium text-white/75 hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : ""}`}
                     >
                       {type === "Chat" ? <Image alt="Chat Icon" className="size-6 opacity-75" src={chat} /> : ""}
                       {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6 opacity-75" src={kanban} /> : ""}

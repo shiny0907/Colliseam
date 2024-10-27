@@ -64,7 +64,7 @@ export default function LeftPnlProjects() {
   return (
     <div className="mt-5 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-3">
       {projects.map((prj) => {
-        const isActive = pathname === `/project/${prj.name}`;
+        const isActive = pathname.includes(prj.name);
 
         return (
           <Tooltip
