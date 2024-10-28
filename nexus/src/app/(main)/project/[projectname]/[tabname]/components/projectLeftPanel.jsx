@@ -129,28 +129,24 @@ export default function ProjectChat() {
               {
                 name: "Dashboard",
                 icon: Dashboard,
-                link: "/Dashboard",
               },
               {
                 name: "Announcement",
                 icon: Announcement,
-                link: "/Announcement",
               },
               {
                 name: "Project Feed",
                 icon: Feed,
-                link: "/Feed",
               },
               {
                 name: "Calendar",
                 icon: Calender,
-                link: "/Calendar",
               },
-            ].map(({ name, icon, link }) => (
+            ].map(({ name, icon }) => (
               <Link
                 key={name}
-                href={`/project/${projectInfo?.name}${link}`}
-                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === link.slice(1) ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
+                href={`/project/${projectInfo?.name}/${name}`}
+                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
               >
                 {icon && <Image alt={name} src={icon} className={`size-6 ${currentTabRoute === name ? "" : "opacity-75"}`} />}
                 {name}
