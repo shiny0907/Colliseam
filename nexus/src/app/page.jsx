@@ -1,7 +1,7 @@
 "use client";
 
 // Next/React
-import { useEffect, useState, Suspense, useCallback } from "react";
+import { useEffect, useState, Suspense, useCallback, useRef } from "react";
 import Image from "next/image";
 
 // Components/Sections/Functions
@@ -36,6 +36,7 @@ import { Loader } from "@react-three/drei";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
+import { AnimatePresence } from "framer-motion";
 
 export default function Home() {
   //embla Slider
@@ -55,10 +56,32 @@ export default function Home() {
     document.body.classList.add("no-scrollbar");
   }, []);
 
+  const [isActive, setIsActive] = useState(false);
+  const [showContent, setShowContent] = useState(false);
+  const previousState = useRef(isActive);
+  const headingRef = useRef(null);
+
+  useEffect(() => {
+    if (previousState.current === true && isActive === false) {
+      setShowContent(true);
+    }
+    previousState.current = isActive;
+  }, [isActive]);
+
   return (
     <SmoothScroll>
       <Leva hidden collapsed={true} flat={true} />
       <CustomScrollbar />
+
+      {/* Transition Cover */}
+      {!showContent && (
+        <div className="fixed left-0 top-0 z-[500] flex h-screen w-full items-center justify-center bg-black">
+          <h1 ref={headingRef} className="font-head text-5xl text-white">
+            Loading 0%
+          </h1>
+        </div>
+      )}
+
       <main className="font-futura relative bg-black text-white">
         <div id="home" className="absolute left-0 top-0 h-screen w-full">
           <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
@@ -69,20 +92,29 @@ export default function Home() {
         </div>
         <Loader
           dataInterpolation={(p) => `Loading ${Math.round(p)}%`}
-          initialState={(active) => console.log(active)}
-          dataStyles={{ fontFamily: "Blinker", fontSize: "3rem" }}
-          barStyles={{ position: "fixed", top: "0px", left: "0px", width: "100vw" }}
+          initialState={(active) => {
+            setIsActive(active);
+          }}
+          dataStyles={{ fontFamily: "Blinker", fontSize: "3rem", marginTop: "0px" }}
+          barStyles={{ position: "fixed", height: "10px", top: "0px", left: "0px", width: "100vw" }}
+          innerStyles={{
+            height: "100vh",
+            display: "flex",
+            textAlign: "center",
+            justifyContent: "center",
+            alignItems: "center",
+            background: "#111",
+          }}
           containerStyles={{
             position: "fixed",
             top: 0,
             left: 0,
-            background: "#111",
-            scale: 2,
             height: "100vh",
-            textAlign: "center",
             display: "flex",
+            textAlign: "center",
             justifyContent: "center",
             alignItems: "center",
+            background: "#111",
           }}
         />
 
