@@ -181,7 +181,7 @@ export default function ProjectChat() {
                       href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}`} // Access channel properties directly
                       className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
                     >
-                      <div className={`${currentTabRoute === name ? "" : "opacity-75"}`}>
+                      <div className={`${currentTabRoute === name ? "opacity-100" : "opacity-75"}`}>
                         {type === "Chat" ? <Image alt="Chat Icon" className="size-6" src={chat} /> : ""}
                         {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6" src={kanban} /> : ""}
                         {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6" src={discussion} /> : ""}
