@@ -31,8 +31,9 @@ export default function ProjectChat() {
   const [channels, setChannels] = useState([]);
 
   let pathname = usePathname();
+  const currentTabRoute = pathname.split("/").slice(-1)[0];
+
   let projectName = pathname.split("/")[2];
-  console.log("Project Name: " + projectName);
   const [projectInfo, setProjectInfo] = useState([]);
 
   const getProjectInfo = async () => {
@@ -147,26 +148,26 @@ export default function ProjectChat() {
               },
             ].map(({ name, icon, link }) => (
               <Link
+                key={name}
                 href={`/project/${projectInfo?.name}${link}`}
-                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium text-white/75 hover:bg-[#222]`}
+                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium text-white/75 hover:bg-blackLight ${currentTabRoute === link.slice(1) ? "bg-blackLighter hover:bg-blackLighter" : console.log(link.slice(1))}`}
               >
-                {icon && <Image src={icon} className="size-6 opacity-75" />}
+                {icon && <Image alt={name} src={icon} className="size-6 opacity-75" />}
                 {name}
               </Link>
             ))}
           </div>
 
           <div className="border-b border-blackLight py-2.5">
-            {channelsInfo.map((info, index) => (
-              <div key={index}>
+            {channelsInfo.map((info) => (
+              <div key={info.created_at}>
                 <nav className="mx-2.5 mb-2.5 flex items-center justify-between text-white/50">
                   <button className="flex items-center">
                     <h3 className="font-medium">{info.categoryTitle}</h3>
                     <BiChevronDown className="ml-1 text-xl" />
-                    {/* Access other data from channelsInfo */}
                   </button>
 
-                  <button>
+                  <button onClick={onOpen}>
                     <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                     </svg>
@@ -174,31 +175,22 @@ export default function ProjectChat() {
                 </nav>
 
                 {info.channels &&
-                  info.channels.map((channel) => (
+                  info.channels.map(({ name, type, id }) => (
                     <Link
-                      key={channel.id}
-                      href={`/project/${projectInfo?.name}/${info.categoryTitle}/${channel.name}`} // Access channel properties directly
-                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium text-white/75 hover:bg-[#222]`}
+                      key={name}
+                      href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}`} // Access channel properties directly
+                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium text-white/75 hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : ""}`}
                     >
-                      {channel.type === "Chat" ? <Image className="size-6 opacity-75" src={chat} /> : ""}
-                      {channel.type === "Kanban Board" ? <Image className="size-6 opacity-75" src={kanban} /> : ""}
-                      {channel.type === "Discussion" ? <Image className="size-6 opacity-75" src={discussion} /> : ""}
-                      {channel.type === "Voice Chat" ? <Image className="size-6 opacity-75" src={speaker} /> : ""}
+                      {type === "Chat" ? <Image alt="Chat Icon" className="size-6 opacity-75" src={chat} /> : ""}
+                      {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6 opacity-75" src={kanban} /> : ""}
+                      {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6 opacity-75" src={discussion} /> : ""}
+                      {type === "Voice Chat" ? <Image alt="Voice Icon" className="size-6 opacity-75" src={speaker} /> : ""}
 
-                      {channel.name}
+                      {name}
                     </Link>
                   ))}
               </div>
             ))}
-          </div>
-
-          <div className="mx-5 my-5">
-            <button
-              onClick={onOpen}
-              className="flex w-full items-center justify-center space-x-2 rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
-            >
-              Create Channel
-            </button>
           </div>
         </div>
 

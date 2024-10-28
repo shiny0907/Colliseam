@@ -52,7 +52,7 @@ export default function ProjectsGrid({ projects, availableTags }) {
 
   const filteredProjectsByTag = availableTags.reduce((acc, tag) => {
     const filteredProjects = projects.filter((project) => project.tags.includes(tag));
-    if (filteredProjects.length >= 0) {
+    if (filteredProjects.length >= 3) {
       acc[tag] = filteredProjects;
     }
     return acc;
