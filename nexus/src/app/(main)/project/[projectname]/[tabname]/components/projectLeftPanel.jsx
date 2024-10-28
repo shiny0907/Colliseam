@@ -150,9 +150,9 @@ export default function ProjectChat() {
               <Link
                 key={name}
                 href={`/project/${projectInfo?.name}${link}`}
-                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium text-white/75 hover:bg-blackLight ${currentTabRoute === link.slice(1) ? "bg-blackLighter hover:bg-blackLighter" : console.log(link.slice(1))}`}
+                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === link.slice(1) ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
               >
-                {icon && <Image alt={name} src={icon} className="size-6 opacity-75" />}
+                {icon && <Image alt={name} src={icon} className={`size-6 ${currentTabRoute === name ? "" : "opacity-75"}`} />}
                 {name}
               </Link>
             ))}
@@ -161,17 +161,17 @@ export default function ProjectChat() {
           <div className="border-b border-blackLight py-2.5">
             {channelsInfo.map((info) => (
               <div key={info.created_at}>
-                <nav className="mx-2.5 mb-2.5 flex items-center justify-between text-white/50">
-                  <button className="flex items-center">
-                    <h3 className="font-medium">{info.categoryTitle}</h3>
-                    <BiChevronDown className="ml-1 text-xl" />
-                  </button>
+                <nav className="mx-5 mb-2.5 flex items-center justify-between text-white/50">
+                  <h3 className="font-medium">{info.categoryTitle}</h3>
 
-                  <button onClick={onOpen}>
-                    <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button onClick={onOpen}>
+                      <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                      </svg>
+                    </button>
+                    <BiChevronDown className="text-2xl" />
+                  </div>
                 </nav>
 
                 {info.channels &&
@@ -179,12 +179,14 @@ export default function ProjectChat() {
                     <Link
                       key={name}
                       href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}`} // Access channel properties directly
-                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium text-white/75 hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : ""}`}
+                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
                     >
-                      {type === "Chat" ? <Image alt="Chat Icon" className="size-6 opacity-75" src={chat} /> : ""}
-                      {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6 opacity-75" src={kanban} /> : ""}
-                      {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6 opacity-75" src={discussion} /> : ""}
-                      {type === "Voice Chat" ? <Image alt="Voice Icon" className="size-6 opacity-75" src={speaker} /> : ""}
+                      <div className={`${currentTabRoute === name ? "" : "opacity-75"}`}>
+                        {type === "Chat" ? <Image alt="Chat Icon" className="size-6" src={chat} /> : ""}
+                        {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6" src={kanban} /> : ""}
+                        {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6" src={discussion} /> : ""}
+                        {type === "Voice Chat" ? <Image alt="Voice Icon" className="size-6" src={speaker} /> : ""}
+                      </div>
 
                       {name}
                     </Link>
