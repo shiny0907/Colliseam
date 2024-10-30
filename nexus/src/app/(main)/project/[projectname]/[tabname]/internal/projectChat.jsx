@@ -199,7 +199,7 @@ export default function ProjectMessaging({ prjName }) {
 
                 return (
                   <article
-                    className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                    className={`mt-5 flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                     key={groupIndex}
                   >
                     <ConvertUserInfo user_id={messageUserID} />
