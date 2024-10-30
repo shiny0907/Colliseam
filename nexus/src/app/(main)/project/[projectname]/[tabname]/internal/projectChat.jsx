@@ -206,7 +206,7 @@ export default function ProjectMessaging({ prjName }) {
 
                     {/* Username */}
                     <div className="flex w-full flex-col">
-                      <div className="my-1 text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
+                      <div className="text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
                         <ConvertUserInfo getNameOnly user_id={messageUserID} className={"text-white/75"} />
                       </div>
 
