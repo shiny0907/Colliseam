@@ -292,8 +292,8 @@ export default function Messages({ params }) {
                 />
 
                 {/* Username */}
-                <div className="flex w-full flex-col">
-                  <p className="my-1 text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
+                <div className="flex w-full flex-col border border-red-600">
+                  <p className="text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
                     {isSender ? senderInfo.username : recipientInfo.username}
                   </p>
 
