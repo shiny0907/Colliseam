@@ -2,7 +2,6 @@
 
 import { createClient } from "@/utils/supabase/client";
 
-import Link from "next/link";
 import { useState, useEffect } from "react";
 
 import Image from "next/image";
@@ -30,11 +29,8 @@ export default function ProjectCard({
     description = description.slice(0, 130) + "...";
   }
 
-  console.log("Logs " + name, owner, description, userMembers, tags, thumbnail_url, budget);
-
   const supabase = createClient();
   let [ownerUsername, setOwnerUsername] = useState("...");
-  // let memberUsernames = []
 
   useEffect(() => {
     async function fetchUsers() {
@@ -44,12 +40,8 @@ export default function ProjectCard({
           console.error(error);
           throw error;
         }
-        // console.log('ownerData: ', ownerData)
-        // console.log('ownerData.username: ', ownerData[0]?.username)
-
         ownerUsername = ownerData[0]?.username;
         setOwnerUsername(ownerData[0]?.username);
-        // console.log('ownerUsername: ', ownerUsername)
       } catch (error) {
         console.error(error);
       }
@@ -58,7 +50,7 @@ export default function ProjectCard({
   }, [owner]);
 
   return (
-    <Link href={`/project/${name}`} className="select-none rounded-2xl border border-blackLight hover:bg-blackLight/40">
+    <div className="select-none overflow-hidden rounded-xl border border-blackLight hover:bg-blackLight/40">
       <div>
         {thumbnail_url && (
           <Image
@@ -66,11 +58,11 @@ export default function ProjectCard({
             alt={name}
             width={400}
             height={220}
-            className="h-[180px] w-full rounded-t-2xl object-cover object-center"
+            className="h-[180px] w-full object-cover object-center"
           />
         )}
         {!thumbnail_url && (
-          <div className="shimmer h-40 w-full rounded-t-3xl bg-blackLight">
+          <div className="shimmer h-40 w-full bg-blackLight">
             <p className="p-5 text-center text-white">No Thumbnail</p>
           </div>
         )}
@@ -78,14 +70,14 @@ export default function ProjectCard({
 
       <div className="p-5">
         <h1 className="text-xl font-bold text-white">{name}</h1>
-        <p className="text-base font-medium text-white opacity-75">{ownerUsername}</p>
-        <div className="py-3 text-sm opacity-75">
+        <p className="text-base text-white/75">{ownerUsername}</p>
+        <div className="py-3 text-sm text-white/75">
           <LinesEllipsis text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
         </div>
         <div className="flex flex-wrap gap-1">
           {tags?.map((tag, index) => <Tag key={index} backgroundColor="blackLight" textColor="white" name={tag} link={"/"} className={""} />)}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
