@@ -190,7 +190,7 @@ export default function ProjectMessaging({ prjName }) {
       {/* Chat Section */}
       <div className="flex">
         <main style={{ height: "calc(100vh - 68px)" }} className={`relative flex-1 overflow-y-auto ${styles.scroll}`}>
-          <section ref={chatContainerRef} className={`row-start-2 flex flex-col gap-1 px-5 pb-5 pr-[14px]`}>
+          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 px-5 pb-5 pr-[14px]`}>
             {Array.isArray(messages) &&
               messages.map((messageGroup, groupIndex) => {
                 const userID = user?.id;
@@ -199,7 +199,7 @@ export default function ProjectMessaging({ prjName }) {
 
                 return (
                   <article
-                    className={`mt-5 flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                    className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                     key={groupIndex}
                   >
                     <ConvertUserInfo user_id={messageUserID} />
