@@ -7,12 +7,13 @@ import ConvertUserInfo from "../components/convertUserInfo";
 import { MdOutlineGifBox } from "react-icons/md";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 
-import styles from "@/app/ui/styles.module.css";
 import { EmojiIcon, ReplyIcon, UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
-import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import { HiDotsHorizontal } from "react-icons/hi";
+import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MembersList from "../components/internalMembersList";
+
+import styles from "@/app/ui/styles.module.css";
 
 export default function ProjectMessaging({ prjName }) {
   const supabase = createClient();
@@ -189,7 +190,7 @@ export default function ProjectMessaging({ prjName }) {
 
       {/* Chat Section */}
       <div className="flex">
-        <main style={{ height: "calc(100vh - 68px)" }} className={`relative flex-1 overflow-y-auto ${styles.scroll}`}>
+        <main style={{ height: "calc(100vh - 69px)" }} className={`relative flex-1 overflow-y-auto ${styles.scroll}`}>
           <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 px-5 pb-5 pr-[14px]`}>
             {Array.isArray(messages) &&
               messages.map((messageGroup, groupIndex) => {
@@ -342,13 +343,7 @@ export default function ProjectMessaging({ prjName }) {
           </div>
         </main>
 
-        {showMemberList && (
-          <aside
-            className={`sticky top-0 z-0 ml-auto h-full w-72 overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black p-5 text-white ${styles.scroll}`}
-          >
-            <MembersList isExpandable={false} showTitle={false} />
-          </aside>
-        )}
+        {showMemberList && <MembersList isExpandable={false} showTitle={false} />}
       </div>
     </div>
   );

@@ -5,23 +5,25 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
+import { motion } from "framer-motion";
+import styles from "@/app/ui/styles.module.css";
 
-export default function MembersList({ isExpandable = true, showTitle = true }) {
+export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = false }) {
   const supabase = createClient();
-
   let pathname = usePathname();
   let projectName = pathname.split("/")[2];
-
   const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
+
+  // Tabs State
+  const tabs = ["Members", "Pins", "Files", "Links"];
+  const [selected, setSelected] = useState(tabs[0]);
 
   const fetchAvatarUrls = async (list_members) => {
     const urls = [];
     for (const userID of list_members) {
       try {
         const { data, error } = await supabase.from("profiles").select("avatar_url").eq("id", userID).single();
-
         if (error) throw error;
-
         if (data?.avatar_url) {
           urls.push(data.avatar_url);
         }
@@ -35,7 +37,7 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
   const pairUsernamesWithAvatars = (usernames, avatars) => {
     const pairedData = usernames.map((username, index) => ({
       username,
-      avatarUrl: avatars[index] || null, // Handle case where avatar might not exist
+      avatarUrl: avatars[index] || null,
     }));
     setUsernameAvatarUrl(pairedData);
   };
@@ -47,7 +49,6 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
         console.error(error);
         throw error;
       }
-
       let avatarUrls = await fetchAvatarUrls(project.list_members);
 
       const fetchUsernames = async (list_members) => {
@@ -62,9 +63,6 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
         return usernames;
       };
       const usernames = await fetchUsernames(project.list_members);
-      // setUsernames(usernames);
-
-      // Pair usernames with avatars
       pairUsernamesWithAvatars(usernames, avatarUrls);
     } catch (error) {
       console.error(error);
@@ -78,7 +76,31 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
   const [isExpanded, setIsExpanded] = useState(true);
 
   return (
-    <>
+    <aside
+      style={{ height: "calc(100vh - 70px)" }}
+      className={`sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 pl-5 pr-3 text-white ${styles.scroll}`}
+    >
+      {!hideTabs && (
+        <div className="mb-5 flex items-center gap-2 rounded-full bg-blackLight">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setSelected(tab)}
+              className={`${selected === tab ? "text-white" : "text-white/75"} relative rounded-full px-4 py-2 text-sm transition-colors`}
+            >
+              <span className="relative z-10">{tab}</span>
+              {selected === tab && (
+                <motion.span
+                  layoutId="pill-tab"
+                  transition={{ type: "spring", duration: 0.5 }}
+                  className="absolute inset-0 z-0 rounded-full bg-primary"
+                ></motion.span>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+
       {showTitle && (
         <h1 className="flex items-center gap-2 text-xl font-bold">
           Active Members
@@ -106,11 +128,11 @@ export default function MembersList({ isExpandable = true, showTitle = true }) {
               />
             )}
             <Link href={`/profile/${username}`} className="text-base font-semibold">
-              {username} {index == 0 && "- Owner"}
+              {username} {index === 0 && "- Owner"}
             </Link>
           </div>
         ))}
       </div>
-    </>
+    </aside>
   );
 }
