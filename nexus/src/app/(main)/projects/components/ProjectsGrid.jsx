@@ -4,7 +4,7 @@ export default function ProjectsGrid({ projects }) {
   return (
     <div className="grid w-full gap-8 px-12 pb-5 text-white md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       {projects.map((project) => (
-        <ProjectCard
+        <ProjectCard 
           key={project.id}
           name={project.name}
           owner={project.owner}
