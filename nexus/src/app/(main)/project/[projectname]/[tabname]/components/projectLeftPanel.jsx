@@ -154,7 +154,7 @@ export default function ProjectChat() {
             ))}
           </div>
 
-          <div className="border-b border-blackLight py-2.5">
+          <div className="py-2.5">
             {channelsInfo.map((info) => (
               <div key={info.created_at}>
                 <nav className="mx-5 mb-2.5 flex items-center justify-between text-white/50">

@@ -36,13 +36,12 @@ const Dashboard = () => {
   const currentDate = getFormattedDate();
 
   const getUsername = async () => {
-    try{
-      const { data: {user}, error: userError } = await supabase.auth.getUser();
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("username")
-        .eq("id", user.id)
-        .single();
+    try {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+      const { data, error } = await supabase.from("profiles").select("username").eq("id", user.id).single();
       if (error) {
         console.error(error);
         throw error;
@@ -52,10 +51,12 @@ const Dashboard = () => {
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   useEffect(() => {
-    const getUser = async () => { await getUsername(); };
+    const getUser = async () => {
+      await getUsername();
+    };
     getUser();
     setGreeting(getGreeting());
   }, []);
@@ -66,29 +67,31 @@ const Dashboard = () => {
     <div className="flex text-white">
       <div className={`${styles.scroll} h-screen flex-grow overflow-y-scroll p-5`}>
         <div className="flex justify-between">
-          <h1 className="text-2xl font-bold">{greeting}, {username}</h1>
+          <h1 className="text-2xl font-bold">
+            {greeting}, {username}
+          </h1>
           <span className="text-sm font-medium text-white/75">{currentDate}</span>
         </div>
         <h2 className="mt-1 text-sm font-medium text-white/75">Welcome to your dashboard</h2>
 
         {/* Stats */}
         <div className="mt-5 flex gap-5">
-          <div className="basis-1/3 rounded-xl bg-blackLight py-6 text-center font-semibold">
+          <div className="w-1/3 rounded-xl bg-blackLight py-10 text-center font-semibold">
             <h1 className="mb-2 text-3xl">18</h1>
             <h2 className="text-lg">Tasks Completed</h2>
           </div>
-          <div className="basis-1/3 rounded-xl bg-blackLight py-6 text-center font-semibold">
+          <div className="w-1/3 rounded-xl bg-blackLight py-10 text-center font-semibold">
             <h1 className="mb-2 text-3xl">2</h1>
             <h2 className="text-lg">Milestones</h2>
           </div>
-          <div className="basis-1/3 rounded-xl bg-blackLight py-6 text-center font-semibold">
+          <div className="w-1/3 rounded-xl bg-blackLight py-10 text-center font-semibold">
             <h1 className="mb-2 text-3xl">450</h1>
             <h2 className="text-lg">Nexpoints</h2>
           </div>
         </div>
 
         {/* Progress Charts */}
-        <h1 className="my-5 text-2xl font-bold">Progress</h1>
+        {/* <h1 className="my-5 text-2xl font-bold">Progress</h1>
         <div className="flex gap-5">
           <RingChart percentage={percentage} primaryColor="#007BFF">
             <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center">
@@ -103,7 +106,7 @@ const Dashboard = () => {
               <p>{percentage}%</p>
             </div>
           </RingChart>
-        </div>
+        </div> */}
 
         {/* Tasks */}
         <nav className="mt-5 flex items-center justify-between">

@@ -8,14 +8,13 @@ import { FaChevronDown } from "react-icons/fa6";
 import { BiChevronDown } from "react-icons/bi";
 
 const DashboardRightPanel = () => {
-  const [selectedFilter, setselectedFilter] = useState("All");
   const [isExpanded, setIsExpanded] = useState(true);
 
   return (
     <aside
       className={`sticky top-0 z-0 ml-auto h-screen w-72 overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black p-5 text-white ${styles.scroll}`}
     >
-      <MembersList />
+      <MembersList hideTabs />
       {/* Border -- give -translate-x-5 to counter the padding */}
       <div className="my-5 w-72 -translate-x-5 border-t border-blackLight" />
 
