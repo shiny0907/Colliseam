@@ -14,7 +14,7 @@ const DashboardRightPanel = () => {
     <aside
       className={`sticky top-0 z-0 ml-auto h-screen w-72 overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black p-5 text-white ${styles.scroll}`}
     >
-      <MembersList hideTabs />
+      <MembersList hideTabs hideWrapper />
       {/* Border -- give -translate-x-5 to counter the padding */}
       <div className="my-5 w-72 -translate-x-5 border-t border-blackLight" />
 

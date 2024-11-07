@@ -28,8 +28,6 @@ export default function ProjectChat() {
   const router = useRouter();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
-  const [channels, setChannels] = useState([]);
-
   let pathname = usePathname();
   const currentTabRoute = pathname.split("/").slice(-1)[0];
 
@@ -55,7 +53,7 @@ export default function ProjectChat() {
         console.error(error);
         return;
       }
-      setChannelsInfo(data); // Store the entire channelsInfo array
+      setChannelsInfo(data);
       console.log("ChannelsInfo: ", data);
     } catch (error) {
       console.error(error);
@@ -70,10 +68,9 @@ export default function ProjectChat() {
     fetchData();
   }, [projectName]);
 
-  // New useEffect to log channels when they change
   useEffect(() => {
-    console.log("Updated Channels:", channels);
-  }, [channels]); // Log channels whenever they change
+    console.log("Updated Channels:", channelsInfo);
+  }, [channelsInfo]); // Log channels whenever they change
 
   return (
     <>

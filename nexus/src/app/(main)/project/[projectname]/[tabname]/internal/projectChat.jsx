@@ -190,8 +190,8 @@ export default function ProjectMessaging({ prjName }) {
 
       {/* Chat Section */}
       <div className="flex">
-        <main style={{ height: "calc(100vh - 69px)" }} className={`relative flex-1 overflow-y-auto ${styles.scroll}`}>
-          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 px-5 pb-5 pr-[14px]`}>
+        <main style={{ height: "calc(100vh - 69px)" }} className={`relative flex-1 overflow-y-auto px-5 ${styles.scroll}`}>
+          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 pb-5`}>
             {Array.isArray(messages) &&
               messages.map((messageGroup, groupIndex) => {
                 const userID = user?.id;
@@ -280,10 +280,7 @@ export default function ProjectMessaging({ prjName }) {
 
           {/* Input Section */}
           <div className="sticky bottom-0 flex justify-center bg-black pb-5">
-            <section
-              style={{ borderRadius: "25px", width: "calc(100% - 40px)" }}
-              className="flex items-start border border-black bg-blackLight px-2 py-[6px]"
-            >
+            <section style={{ borderRadius: "25px", width: "100%" }} className="flex items-start border border-black bg-blackLight px-2 py-[6px]">
               <div className="flex gap-2">
                 <button>
                   <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
