@@ -250,13 +250,13 @@ export default function ProjectMessaging({ prjName }) {
                           })();
 
                           return (
-                            <div className="group mt-1 w-full" key={index}>
+                            <div className="group/small mt-1 w-full" key={index}>
                               <div
                                 className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                                 style={{ wordBreak: "break-word" }}
                               >
                                 <div
-                                  className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                                  className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
                                 >
                                   <button className="cursor-pointer opacity-75 hover:opacity-100">
                                     <EmojiIcon />
