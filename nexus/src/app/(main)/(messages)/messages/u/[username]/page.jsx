@@ -276,14 +276,17 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section ref={chatContainerRef} className={`row-start-2 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-5 pr-[14px] ${styles.scroll}`}>
+      <section
+        ref={chatContainerRef}
+        className={`row-start-2 mt-5 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-5 pr-[14px] ${styles.scroll}`}
+      >
         {Array.isArray(messages) &&
           messages.map((messageGroup, groupIndex) => {
             const isSender = messageGroup[0].sender_id === senderInfo.id;
 
             return (
               <article
-                className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                className={`group flex w-full items-end gap-2 border border-blue-600 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                 key={groupIndex}
               >
                 {/* Avatar */}
