@@ -16,6 +16,7 @@ import { MdOutlineGifBox } from "react-icons/md";
 import MessagesNav from "../../components/MessagesNav";
 import MessageWithReadMore from "../../components/MessageWithReadMore";
 import EmojiPicker from "../../components/EmojiPicker";
+import MessageTimestamp from "../../../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
 export default function Messages({ params }) {
   const supabase = createClient();
@@ -293,9 +294,13 @@ export default function Messages({ params }) {
 
                 {/* Username */}
                 <div className="flex w-full flex-col">
-                  <p className="text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
-                    {isSender ? senderInfo.username : recipientInfo.username}
-                  </p>
+                  <div
+                    className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
+                    style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
+                  >
+                    <p>{isSender ? senderInfo.username : recipientInfo.username}</p>
+                    <MessageTimestamp date={messageGroup[0].created_at} />
+                  </div>
 
                   {/* Messages */}
                   <div className={`flex w-full flex-col`}>

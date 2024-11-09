@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 
 import ConvertUserInfo from "../components/convertUserInfo";
+import MessageTimestamp from "../components/MessageTimestamp";
 import { MdOutlineGifBox } from "react-icons/md";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 
@@ -207,8 +208,12 @@ export default function ProjectMessaging({ prjName }) {
 
                     {/* Username */}
                     <div className="flex w-full flex-col">
-                      <div className="mt-1 text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
+                      <div
+                        className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
+                        style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
+                      >
                         <ConvertUserInfo getNameOnly user_id={messageUserID} className={"text-white/75"} />
+                        <MessageTimestamp date={messageGroup[0].created_at} />
                       </div>
 
                       {/* Messages */}
