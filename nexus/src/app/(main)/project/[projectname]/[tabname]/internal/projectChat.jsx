@@ -201,7 +201,7 @@ export default function ProjectMessaging({ prjName }) {
 
                 return (
                   <article
-                    className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                    className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                     key={groupIndex}
                   >
                     <ConvertUserInfo user_id={messageUserID} />
@@ -213,7 +213,9 @@ export default function ProjectMessaging({ prjName }) {
                         style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
                       >
                         <ConvertUserInfo getNameOnly user_id={messageUserID} className={"text-white/75"} />
-                        <MessageTimestamp date={messageGroup[0].created_at} />
+                        <div className="hidden group-hover:block">
+                          <MessageTimestamp date={messageGroup[0].created_at} />
+                        </div>
                       </div>
 
                       {/* Messages */}

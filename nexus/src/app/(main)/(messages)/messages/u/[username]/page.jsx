@@ -282,7 +282,10 @@ export default function Messages({ params }) {
             const isSender = messageGroup[0].sender_id === senderInfo.id;
 
             return (
-              <article className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`} key={groupIndex}>
+              <article
+                className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                key={groupIndex}
+              >
                 {/* Avatar */}
                 <Image
                   width={40}
@@ -299,7 +302,9 @@ export default function Messages({ params }) {
                     style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
                   >
                     <p>{isSender ? senderInfo.username : recipientInfo.username}</p>
-                    <MessageTimestamp date={messageGroup[0].created_at} />
+                    <div className="hidden group-hover:block">
+                      <MessageTimestamp date={messageGroup[0].created_at} />
+                    </div>
                   </div>
 
                   {/* Messages */}
@@ -334,13 +339,13 @@ export default function Messages({ params }) {
                       })();
 
                       return (
-                        <div className="group mt-1 w-full" key={index}>
+                        <div className="group/small mt-1 w-full" key={index}>
                           <div
                             className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                             style={{ wordBreak: "break-word" }}
                           >
                             <div
-                              className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                              className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
                             >
                               <button className="cursor-pointer opacity-75 hover:opacity-100">
                                 <EmojiIcon />
