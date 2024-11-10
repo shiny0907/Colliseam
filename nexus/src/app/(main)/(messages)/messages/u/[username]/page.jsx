@@ -286,7 +286,7 @@ export default function Messages({ params }) {
 
             return (
               <article
-                className={`group flex w-full items-end gap-2 border border-blue-600 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                 key={groupIndex}
               >
                 {/* Avatar */}
