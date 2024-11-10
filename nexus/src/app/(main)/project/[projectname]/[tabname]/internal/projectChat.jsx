@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 
 import ConvertUserInfo from "../components/convertUserInfo";
+import MessageTimestamp from "../components/MessageTimestamp";
 import { MdOutlineGifBox } from "react-icons/md";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 
@@ -190,8 +191,8 @@ export default function ProjectMessaging({ prjName }) {
 
       {/* Chat Section */}
       <div className="flex">
-        <main style={{ height: "calc(100vh - 69px)" }} className={`relative flex-1 overflow-y-auto ${styles.scroll}`}>
-          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 px-5 pb-5 pr-[14px]`}>
+        <main style={{ height: "calc(100vh - 69px)" }} className={`relative flex-1 overflow-y-auto px-5 ${styles.scroll}`}>
+          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 pb-5`}>
             {Array.isArray(messages) &&
               messages.map((messageGroup, groupIndex) => {
                 const userID = user?.id;
@@ -200,15 +201,21 @@ export default function ProjectMessaging({ prjName }) {
 
                 return (
                   <article
-                    className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                    className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                     key={groupIndex}
                   >
                     <ConvertUserInfo user_id={messageUserID} />
 
                     {/* Username */}
                     <div className="flex w-full flex-col">
-                      <div className="mt-1 text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
+                      <div
+                        className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
+                        style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
+                      >
                         <ConvertUserInfo getNameOnly user_id={messageUserID} className={"text-white/75"} />
+                        <div className="hidden group-hover:block">
+                          <MessageTimestamp date={messageGroup[0].created_at} />
+                        </div>
                       </div>
 
                       {/* Messages */}
@@ -243,13 +250,13 @@ export default function ProjectMessaging({ prjName }) {
                           })();
 
                           return (
-                            <div className="group mt-1 w-full" key={index}>
+                            <div className="group/small mt-1 w-full" key={index}>
                               <div
                                 className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                                 style={{ wordBreak: "break-word" }}
                               >
                                 <div
-                                  className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                                  className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
                                 >
                                   <button className="cursor-pointer opacity-75 hover:opacity-100">
                                     <EmojiIcon />
@@ -280,10 +287,7 @@ export default function ProjectMessaging({ prjName }) {
 
           {/* Input Section */}
           <div className="sticky bottom-0 flex justify-center bg-black pb-5">
-            <section
-              style={{ borderRadius: "25px", width: "calc(100% - 40px)" }}
-              className="flex items-start border border-black bg-blackLight px-2 py-[6px]"
-            >
+            <section style={{ borderRadius: "25px", width: "100%" }} className="flex items-start border border-black bg-blackLight px-2 py-[6px]">
               <div className="flex gap-2">
                 <button>
                   <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />

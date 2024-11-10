@@ -16,6 +16,7 @@ import { MdOutlineGifBox } from "react-icons/md";
 import MessagesNav from "../../components/MessagesNav";
 import MessageWithReadMore from "../../components/MessageWithReadMore";
 import EmojiPicker from "../../components/EmojiPicker";
+import MessageTimestamp from "../../../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
 export default function Messages({ params }) {
   const supabase = createClient();
@@ -275,13 +276,19 @@ export default function Messages({ params }) {
       <MessagesNav params={params} recipientInfo={recipientInfo} />
 
       {/* Chat Section */}
-      <section ref={chatContainerRef} className={`row-start-2 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-5 pr-[14px] ${styles.scroll}`}>
+      <section
+        ref={chatContainerRef}
+        className={`row-start-2 mt-5 flex flex-shrink flex-col gap-2 overflow-y-auto px-5 pb-5 pr-[14px] ${styles.scroll}`}
+      >
         {Array.isArray(messages) &&
           messages.map((messageGroup, groupIndex) => {
             const isSender = messageGroup[0].sender_id === senderInfo.id;
 
             return (
-              <article className={`flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`} key={groupIndex}>
+              <article
+                className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                key={groupIndex}
+              >
                 {/* Avatar */}
                 <Image
                   width={40}
@@ -293,9 +300,15 @@ export default function Messages({ params }) {
 
                 {/* Username */}
                 <div className="flex w-full flex-col">
-                  <p className="text-xs font-medium text-white/75" style={isSender ? { marginLeft: "auto" } : {}}>
-                    {isSender ? senderInfo.username : recipientInfo.username}
-                  </p>
+                  <div
+                    className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
+                    style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
+                  >
+                    <p>{isSender ? senderInfo.username : recipientInfo.username}</p>
+                    <div className="hidden group-hover:block">
+                      <MessageTimestamp date={messageGroup[0].created_at} />
+                    </div>
+                  </div>
 
                   {/* Messages */}
                   <div className={`flex w-full flex-col`}>
@@ -329,13 +342,13 @@ export default function Messages({ params }) {
                       })();
 
                       return (
-                        <div className="group mt-1 w-full" key={index}>
+                        <div className="group/small mt-1 w-full" key={index}>
                           <div
                             className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                             style={{ wordBreak: "break-word" }}
                           >
                             <div
-                              className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                              className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
                             >
                               <button className="cursor-pointer opacity-75 hover:opacity-100">
                                 <EmojiIcon />

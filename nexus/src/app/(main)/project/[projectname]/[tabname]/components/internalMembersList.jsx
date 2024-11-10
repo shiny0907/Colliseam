@@ -8,7 +8,7 @@ import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
 
-export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = false }) {
+export default function MembersList({ isExpandable = true, showTitle = true, hideTabs, hideWrapper }) {
   const supabase = createClient();
   let pathname = usePathname();
   let projectName = pathname.split("/")[2];
@@ -77,8 +77,12 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
 
   return (
     <aside
-      style={{ height: "calc(100vh - 70px)" }}
-      className={`sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 pl-5 pr-3 text-white ${styles.scroll}`}
+      style={!hideWrapper ? { height: "calc(100vh - 70px)" } : {}}
+      className={
+        !hideWrapper
+          ? `sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 pl-5 pr-3 text-white ${styles.scroll}`
+          : ""
+      }
     >
       {!hideTabs && (
         <div className="mb-5 flex items-center gap-2 rounded-full bg-blackLight">
