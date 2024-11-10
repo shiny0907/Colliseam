@@ -18,12 +18,12 @@ export default function InternalPage({ params }) {
       )}
       {specialTabs.includes(capitalTabname) && specialTabs[0] === capitalTabname && <Dashboard />}
       {specialTabs.includes(capitalTabname) && specialTabs[1] === capitalTabname && <ProjectAnnouncements />}
-      {specialTabs.includes(capitalTabname) && specialTabs[2] === capitalTabname && (
+      {specialTabs.includes(capitalTabname) && specialTabs[2] === capitalTabname && <ProjectFeed />}
+      {specialTabs.includes(capitalTabname) && specialTabs[3] === capitalTabname && (
         <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
           <h1 className="text-2xl">{capitalTabname}</h1>
         </div>
       )}
-      {specialTabs.includes(capitalTabname) && specialTabs[3] === capitalTabname && <ProjectFeed />}
     </>
   );
 }
