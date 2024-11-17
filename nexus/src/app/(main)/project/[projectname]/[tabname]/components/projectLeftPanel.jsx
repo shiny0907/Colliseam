@@ -23,7 +23,7 @@ import speaker from "../../../../../../../public/icons/project-speaker.svg";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 import { BiChevronDown } from "react-icons/bi";
 
-export default function ProjectChat() {
+export default function ProjectLeftPanel() {
   const supabase = createClient();
   const router = useRouter();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -33,6 +33,7 @@ export default function ProjectChat() {
 
   let projectName = pathname.split("/")[2];
   const [projectInfo, setProjectInfo] = useState([]);
+  const [categoryChosen, setCategoryChosen] = useState("");
 
   const getProjectInfo = async () => {
     const { data, error } = await supabase.from("projects").select("*").eq("name", projectName).single();
@@ -71,6 +72,11 @@ export default function ProjectChat() {
   useEffect(() => {
     console.log("Updated Channels:", channelsInfo);
   }, [channelsInfo]); // Log channels whenever they change
+
+  const openCreateChannelModal = ({channel}) => {
+    setCategoryChosen(channel);
+    onOpen();
+  }
 
   return (
     <>
@@ -158,7 +164,8 @@ export default function ProjectChat() {
                   <h3 className="font-medium">{info.categoryTitle}</h3>
 
                   <div className="flex items-center gap-1">
-                    <button onClick={onOpen}>
+                    <button onClick={openCreateChannelModal(info.categoryTitle)}>
+                      {/* Plus */}
                       <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                       </svg>
@@ -200,7 +207,7 @@ export default function ProjectChat() {
         </div>
       </aside>
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-        <ModalContent>{(onClose) => <CreateChannelModal prjName={projectName} onClose={onClose} />}</ModalContent>
+        <ModalContent>{(onClose) => <CreateChannelModal prjName={projectName} category={categoryChosen} onClose={onClose} />}</ModalContent>
       </Modal>
     </>
   );

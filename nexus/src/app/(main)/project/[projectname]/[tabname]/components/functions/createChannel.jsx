@@ -4,7 +4,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-export default function CreateChannelModal({ prjName, onClose }) {
+export default function CreateChannelModal({ prjName, category, onClose }) {
   const supabase = createClient();
   const router = useRouter();
 
@@ -71,6 +71,10 @@ export default function CreateChannelModal({ prjName, onClose }) {
       console.error(error);
     }
   };
+
+  // useEffect(() => {
+    console.log('Category',category)
+  // },[])
 
   return (
     <div className={`no-scrollbar top-0 h-full w-full overflow-hidden`}>
