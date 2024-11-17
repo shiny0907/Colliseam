@@ -83,6 +83,87 @@ export default function ProjectExplore() {
     setNewTag(tag);
   }
 
+  const staticProjectsData = [
+    {
+      id: 1,
+      name: "Project 1",
+      description: "This is the description for Project 1.",
+      image: "https://via.placeholder.com/80", 
+      owner: "Owner 1",
+      created_at: new Date().toISOString(), 
+    },
+    {
+      id: 2,
+      name: "Project 2",
+      description: "This is the description for Project 2.",
+      image: "https://via.placeholder.com/80", 
+      owner: "Owner 2",
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 3,
+      name: "Project 3",
+      description: "This is the description for Project 3.",
+      image: "https://via.placeholder.com/80", 
+      owner: "Owner 3",
+      created_at: new Date().toISOString(), 
+    },
+  ];
+
+  useEffect(() => {
+    fetchTags();
+
+    setProjectsData(staticProjectsData);
+
+    if (searchQuery) fetchSearchResults(searchQuery);
+    // Uncomment the line below to fetch projects from Supabase when not testing
+    // fetchProjects();
+  }, []);
+
+  async function fetchTags() {
+    const { data, error } = await supabase.from("tags").select("*").limit(12).order("num_posts", { ascending: false });
+    if (error) console.error(error);
+    else setTags(data);
+  }
+
+  async function fetchSearchResults(value) {
+    const { data, error } = await supabase.rpc("search_data_strict", { filter_text: value, result_limit: 5 });
+    if (error) console.error(error);
+    else setSearchResults(data);
+  }
+
+  function handleSearch(value) {
+    setSearchQuery(value);
+    const params = new URLSearchParams(searchParams);
+    if (value) params.set("search", value);
+    else params.delete("search");
+
+    replace(`${pathname}?${params.toString()}`);
+
+    if (value) fetchSearchResults(value);
+  }
+
+  function handleTagSelectionChange(selectedTags) {
+    console.log("tag selection change", selectedTags);
+    if (selectedTags.length > 5) selectedTags = selectedTags.slice(0, 5);
+
+    const params = new URLSearchParams(searchParams);
+    if (selectedTags.length) {
+      params.set("t", selectedTags.join("_"));
+    } else {
+      params.delete("t");
+    }
+
+    if (selectedTags.length === 1) {
+      setSearchQuery("");
+      params.delete("search");
+    }
+
+    replace(`${pathname}?${params.toString()}`);
+
+    setSelectedTags(selectedTags);
+  }
+
   return (
     <div className="flex flex-grow justify-center overflow-x-hidden text-white">
       <section className="flex w-[750px] flex-shrink-0 flex-col border-x border-blackLight">
@@ -133,7 +214,7 @@ export default function ProjectExplore() {
       <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
         <>
           <nav className="flex items-center justify-between border-t-[1px] border-t-blackLight px-3 pt-5">
-            {/* <h1 className={`text-xl font-bold`}>Projects for You</h1> */}
+            <h1 className={`text-xl font-bold`}>Projects for You</h1>
           </nav>
           <div className={`flex flex-col`}>
             {projectsData.map((project) => {
