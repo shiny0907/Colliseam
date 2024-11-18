@@ -13,12 +13,12 @@ import Feed from "../../../../../../../public/icons/project-feed.svg";
 import Dashboard from "../../../../../../../public/icons/project-dashboard.svg";
 import Announcement from "../../../../../../../public/icons/project-announcements.svg";
 
-import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/functions/createChannel";
-
 import chat from "../../../../../../../public/icons/project-chat.svg";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 import discussion from "../../../../../../../public/icons/project-discussion.svg";
 import speaker from "../../../../../../../public/icons/project-speaker.svg";
+
+import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/functions/createChannel";
 
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 import { BiChevronDown } from "react-icons/bi";
@@ -62,19 +62,15 @@ export default function ProjectLeftPanel() {
   };
 
   useEffect(() => {
-    getProjectInfo();
-    async function fetchData() {
+    const fetchData = async () => {
+      await getProjectInfo();
       await getChannels();
-    }
+    };
     fetchData();
-  }, [projectName]);
+  }, []);
 
-  useEffect(() => {
-    console.log("Updated Channels:", channelsInfo);
-  }, [channelsInfo]); // Log channels whenever they change
-
-  const openCreateChannelModal = ({channel}) => {
-    setCategoryChosen(channel);
+  function openCreateChannelModal({chosenCategory}){
+    setCategoryChosen(chosenCategory);
     onOpen();
   }
 
@@ -131,24 +127,33 @@ export default function ProjectLeftPanel() {
             {[
               {
                 name: "Dashboard",
+                url: "Dashboard",
                 icon: Dashboard,
               },
               {
                 name: "Announcement",
+                url: "Announcement",
                 icon: Announcement,
               },
               {
                 name: "Project Feed",
+                url: "Feed",
                 icon: Feed,
               },
               {
                 name: "Calendar",
+                url: "Calendar",
                 icon: Calender,
               },
-            ].map(({ name, icon }) => (
+              {
+                name: "Chat",
+                url: "Chat",
+                icon: chat
+              }
+            ].map(({ name, url, icon }) => (
               <Link
                 key={name}
-                href={`/project/${projectInfo?.name}/${name}`}
+                href={`/project/${projectInfo?.name}/${url}`}
                 className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
               >
                 {icon && <Image alt={name} src={icon} className={`size-6 ${currentTabRoute === name ? "" : "opacity-75"}`} />}
@@ -164,8 +169,8 @@ export default function ProjectLeftPanel() {
                   <h3 className="font-medium">{info.categoryTitle}</h3>
 
                   <div className="flex items-center gap-1">
-                    <button onClick={openCreateChannelModal(info.categoryTitle)}>
-                      {/* Plus */}
+                    <button onClick={() => openCreateChannelModal({ chosenCategory: info.categoryTitle })}>
+                      {/* Plus to open the createChannel modal */}
                       <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                       </svg>
@@ -175,7 +180,7 @@ export default function ProjectLeftPanel() {
                 </nav>
 
                 {info.channels &&
-                  info.channels.map(({ name, type, id }) => (
+                  info.channels.map(({ name, type }) => (
                     <Link
                       key={name}
                       href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}`} // Access channel properties directly

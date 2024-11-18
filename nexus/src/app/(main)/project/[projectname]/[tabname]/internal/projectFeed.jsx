@@ -33,7 +33,7 @@ export default function ProjectFeed({ prjName }) {
       await getProjectInfo();
     }
     getPrj();
-    fetchFeed();
+    // fetchFeed();
   }, []);
 
   return (

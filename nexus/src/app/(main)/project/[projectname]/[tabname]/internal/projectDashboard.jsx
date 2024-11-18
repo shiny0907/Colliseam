@@ -8,7 +8,7 @@ import DashboardRightPanel from "../components/DashboardRightPanel";
 import TaskTable from "../components/TaskTable";
 import { FaChevronDown } from "react-icons/fa6";
 
-const Dashboard = () => {
+export default function Dashboard() {
   const supabase = createClient();
   const [username, setUsername] = useState("");
   const getGreeting = () => {
@@ -129,5 +129,3 @@ const Dashboard = () => {
     </div>
   );
 };
-
-export default Dashboard;

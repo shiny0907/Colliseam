@@ -22,6 +22,7 @@ export default function ProjectMessaging({ prjName }) {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const [showPicker, setShowPicker] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
@@ -38,17 +39,17 @@ export default function ProjectMessaging({ prjName }) {
   useEffect(() => {
     const initialize = async () => {
       try {
-        // Fetch user data
-        const {
-          data: { user: userr },
-          error: userError,
-        } = await supabase.auth.getUser();
+        setLoading(true);
+        const { data: { user: userr }, error: userError } = await supabase.auth.getUser();
         if (userError) throw userError;
         setUser(userr);
 
-        // Fetch messages and subscribe to real-time updates
-        // {projectName}_project_groupchat
-        fetchMessages();
+        await fetchMessages();
+        setLoading(false);
+        setTimeout(() => {
+          scrollToBottom();
+        }, 100);
+
         const channel = supabase
           .channel("public:groupchattest")
           .on("postgres_changes", { event: "INSERT", schema: "public", table: "groupchattest" }, (payload) => {
@@ -56,10 +57,8 @@ export default function ProjectMessaging({ prjName }) {
           })
           .subscribe();
 
-        // Set up periodic message fetching
         const intervalId = setInterval(fetchMessages, 1000);
 
-        // Cleanup function for channel and interval
         return () => {
           supabase.removeChannel(channel);
           clearInterval(intervalId);
@@ -69,14 +68,12 @@ export default function ProjectMessaging({ prjName }) {
       }
     };
 
-    // Focus input field on keydown
     const handleKeyDown = () => {
       if (document.activeElement !== inputRef.current) {
         inputRef.current.focus();
       }
     };
 
-    // Show/hide scroll back down button
     const handleScrollBackDownBtn = () => {
       if (chatContainerRef.current) {
         const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
@@ -86,16 +83,13 @@ export default function ProjectMessaging({ prjName }) {
       }
     };
 
-    // Initialize user, messages, and subscriptions
     initialize();
 
-    // Add event listeners for keyboard and scroll
     document.addEventListener("keydown", handleKeyDown);
     if (chatContainerRef.current) {
       chatContainerRef.current.addEventListener("scroll", handleScrollBackDownBtn);
     }
 
-    // Cleanup event listeners and subscriptions
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       if (chatContainerRef.current) {
@@ -110,7 +104,6 @@ export default function ProjectMessaging({ prjName }) {
     if (error) {
       console.error("Error fetching messages:", error);
     } else {
-      // Group messages based on user_id and time difference
       const groupedMessages = [];
       let currentGroup = [];
 
@@ -120,23 +113,20 @@ export default function ProjectMessaging({ prjName }) {
         const isDifferentSender = !prevMessage || message.user_id !== prevMessage.user_id;
         const isTimeGapExceeded = timeDifference > 300000;
 
-        // If sender changes or time gap is exceeded, push the current group and start a new one
         if (isDifferentSender || isTimeGapExceeded) {
           if (currentGroup.length > 0) {
             groupedMessages.push(currentGroup);
           }
-          currentGroup = [message]; // Start new group
+          currentGroup = [message];
         } else {
-          currentGroup.push(message); // Add message to the current group
+          currentGroup.push(message);
         }
 
-        // If it's the last message, push the remaining group
         if (index === data.length - 1 && currentGroup.length > 0) {
           groupedMessages.push(currentGroup);
         }
       });
 
-      // Update messages only if there are new ones
       setMessages((currentMessages) => {
         if (groupedMessages.flat().length !== currentMessages.length) {
           return groupedMessages;
@@ -163,10 +153,15 @@ export default function ProjectMessaging({ prjName }) {
     } = await supabase.auth.getUser();
     if (userError) throw userError;
     if (!newMessage.trim() || !user) return;
+    
     const { data, error } = await supabase.from("groupchattest").insert({ content: newMessage, user_id: user.id });
 
     if (error) {
       console.error("Error inserting message:", error);
+    } else {
+      setTimeout(() => {
+        scrollToBottom("smooth");
+      }, 100);
     }
   }
 
@@ -181,7 +176,6 @@ export default function ProjectMessaging({ prjName }) {
         <BiChevronDown />
       </div>
 
-      {/* Navbar */}
       <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
         <h1 className="text-lg font-bold">Chat</h1>
         <button onClick={() => setShowMemberList((prev) => !prev)}>
@@ -189,11 +183,32 @@ export default function ProjectMessaging({ prjName }) {
         </button>
       </nav>
 
-      {/* Chat Section */}
       <div className="flex">
-        <main style={{ height: "calc(100vh - 69px)" }} className={`relative flex-1 overflow-y-auto px-5 ${styles.scroll}`}>
-          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 pb-5`}>
-            {Array.isArray(messages) &&
+        <main 
+          style={{ height: "calc(100vh - 69px)" }} 
+          className={`relative flex-1 overflow-y-auto px-5 ${loading ? 'overflow-hidden' : styles.scroll}`}
+        >
+          <section 
+            ref={chatContainerRef} 
+            className={`row-start-2 mt-5 flex flex-col gap-1 pb-5`}
+          >
+            {loading ? (
+              <div className="shimmer flex flex-col gap-2">
+                {Array.from({ length: 8 }).map((_, index) => (
+                  <div 
+                    key={index} 
+                    className="skeleton-message flex gap-2"
+                  >
+                    <div className="h-8 w-8 rounded-full bg-blackLight" />
+                    <div className="flex flex-col gap-1">
+                      <div className="h-4 w-24 rounded-full bg-blackLight" />
+                      <div className="h-10 w-64 rounded-[1.25rem] bg-blackLight" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              Array.isArray(messages) &&
               messages.map((messageGroup, groupIndex) => {
                 const userID = user?.id;
                 const messageUserID = messageGroup[0].user_id;
@@ -206,7 +221,6 @@ export default function ProjectMessaging({ prjName }) {
                   >
                     <ConvertUserInfo user_id={messageUserID} />
 
-                    {/* Username */}
                     <div className="flex w-full flex-col">
                       <div
                         className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
@@ -218,7 +232,6 @@ export default function ProjectMessaging({ prjName }) {
                         </div>
                       </div>
 
-                      {/* Messages */}
                       <div className={`flex w-full flex-col`}>
                         {messageGroup.map((message, index) => {
                           const isFirstMessage = index === 0;
@@ -227,22 +240,18 @@ export default function ProjectMessaging({ prjName }) {
 
                           const borderRadiusClass = (() => {
                             if (messageGroup.length === 1) {
-                              // Single message - normal round all sides
                               return "rounded-[1.25rem]";
                             }
 
                             if (isFirstMessage) {
-                              // First message in the group
                               return "rounded-t-[1.25rem] rounded-b-[4px]";
                             }
 
                             if (isLastMessage) {
-                              // Last message in the group
                               return "rounded-t-[4px] rounded-b-[1.25rem]";
                             }
 
                             if (isMiddleMessage) {
-                              // Middle message(s)
                               return "rounded-[4px]";
                             }
 
@@ -280,12 +289,12 @@ export default function ProjectMessaging({ prjName }) {
                     </div>
                   </article>
                 );
-              })}
+              })
+            )}
 
-            <div ref={chatEndRef}></div>
+            <div ref={chatEndRef} />
           </section>
 
-          {/* Input Section */}
           <div className="sticky bottom-0 flex justify-center bg-black pb-5">
             <section style={{ borderRadius: "25px", width: "100%" }} className="flex items-start border border-black bg-blackLight px-2 py-[6px]">
               <div className="flex gap-2">
@@ -299,18 +308,15 @@ export default function ProjectMessaging({ prjName }) {
                 value={newMessage}
                 onChange={(e) => {
                   setNewMessage(e.target.value);
-
-                  // Adjust height
                   e.target.style.height = "auto";
                   e.target.style.height = e.target.scrollHeight + "px";
 
-                  // Scroll down as we enter if user is at the bottom
                   if (chatContainerRef.current) {
                     const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
                     const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
 
                     if (scrolledFromBottom < 200) {
-                      scrollToBottom();
+                      scrollToBottom("smooth");
                     }
                   }
                 }}
@@ -319,6 +325,9 @@ export default function ProjectMessaging({ prjName }) {
                     if (newMessage.trim()) {
                       e.preventDefault();
                       sendMessage(e);
+                      setTimeout(() => {
+                        scrollToBottom("smooth");
+                      }, 100);
                     } else {
                       e.preventDefault();
                     }

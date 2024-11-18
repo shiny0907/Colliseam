@@ -7,7 +7,7 @@ import styles from "@/app/ui/styles.module.css";
 import { FaChevronDown } from "react-icons/fa6";
 import { BiChevronDown } from "react-icons/bi";
 
-const DashboardRightPanel = () => {
+export default function DashboardRightPanel() {
   const [isExpanded, setIsExpanded] = useState(true);
 
   return (
@@ -46,5 +46,3 @@ const DashboardRightPanel = () => {
     </aside>
   );
 };
-
-export default DashboardRightPanel;
