@@ -17,11 +17,7 @@ export default function InternalPage({ params }) {
 
   return (
     <>
-      {!specialTabs.includes(capitalTabname) && (
-        <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
-          <h1 className="text-2xl">Wrong Route</h1>
-        </div>
-      )}
+      
       {specialTabs.includes(capitalTabname) && specialTabs[0] === capitalTabname && <Dashboard />}
       {specialTabs.includes(capitalTabname) && specialTabs[1] === capitalTabname && <ProjectAnnouncements />}
       {specialTabs.includes(capitalTabname) && specialTabs[2] === capitalTabname && <ProjectFeed />}
@@ -33,6 +29,11 @@ export default function InternalPage({ params }) {
       {specialTabs.includes(capitalTabname) && specialTabs[4] === capitalTabname && (
         <ProjectChat prjName={projectName} />
       )}
+      {/* {!specialTabs.includes(capitalTabname) && (
+        <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
+          <h1 className="text-2xl"></h1>
+        </div>
+      )} */}
     </>
   );
 }

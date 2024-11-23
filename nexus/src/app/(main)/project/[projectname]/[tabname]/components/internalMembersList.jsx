@@ -85,7 +85,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       }
     >
       {!hideTabs && (
-        <div className="mb-5 flex items-center gap-2 rounded-full bg-blackLight">
+        <div className="mb-5 flex items-center gap-2 rounded-full bg-blackLight w-max">
           {tabs.map((tab) => (
             <button
               key={tab}

@@ -183,7 +183,7 @@ export default function ProjectLeftPanel() {
                   info.channels.map(({ name, type }) => (
                     <Link
                       key={name}
-                      href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}`} // Access channel properties directly
+                      href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}?type=${type}`} // Access channel properties directly
                       className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
                     >
                       <div className={`${currentTabRoute === name ? "opacity-100" : "opacity-75"}`}>
