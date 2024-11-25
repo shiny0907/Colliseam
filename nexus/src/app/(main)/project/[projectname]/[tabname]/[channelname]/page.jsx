@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createClient } from "@/utils/supabase/client";
-
 import { usePathname } from "next/navigation";
 
 // channel type components
