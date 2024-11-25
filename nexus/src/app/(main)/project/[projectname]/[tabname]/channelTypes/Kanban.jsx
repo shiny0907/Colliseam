@@ -150,7 +150,7 @@ export default function Kanban({ prjName, category, chName }) {
                             <div key={sectionTitle} className="flex flex-col space-y-2 h-auto">
                                 <div className="flex justify-between items-center mb-2">
                                     <h1 className="text-lg font-bold text-white">{sectionTitle}</h1>
-                                    <button onClick={() => {changeOpen; setSectionTitle(sectionTitle)}}>
+                                    <button onClick={() => {changeOpen(); setSectionTitle(sectionTitle)}}>
                                         <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                                         </svg>
@@ -170,6 +170,9 @@ export default function Kanban({ prjName, category, chName }) {
                                 ))}
                             </div>
                         ))}
+                        <div className="w-full h-full flex items-center justify-center">
+                            <button onClick={onOpen} className="bg-primary font-bold text-white px-4 py-2 rounded-full h-max">Create Section</button>
+                        </div>
                         </>
                     }
                 </div>

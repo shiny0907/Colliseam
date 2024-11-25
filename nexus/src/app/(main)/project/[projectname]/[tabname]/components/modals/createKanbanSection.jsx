@@ -6,7 +6,7 @@ import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 
-export default function CreateKanbanSection({projectName, category, chName}) {
+export default function CreateKanbanSection({projectName, category, chName, onClose}) {
     const [sectionTitle, setSectionTitle] = useState("");
 
 

@@ -33,7 +33,7 @@ export default function taskCard({title, description, tags, assignedMembers, pri
           <h2 className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">Tailwind</h2> */}
         </div>
         <div className="flex gap-2 justify-between place-items-center">
-          <div className="flex justify-center place-items-center">
+          <div className="flex justify-center place-items-center -space-x-2">
             {assignedMembers.slice(0, 3).map((member) => (
               <Image 
                 key={member.username}
