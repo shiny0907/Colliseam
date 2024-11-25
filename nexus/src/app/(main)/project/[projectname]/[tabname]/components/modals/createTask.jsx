@@ -2,6 +2,7 @@
 
 import { createClient } from '@/utils/supabase/client'
 import { useState, useEffect } from "react"
+import { usePathname } from 'next/navigation';
 import React from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -11,6 +12,7 @@ import { Modal, ModalContent, useDisclosure, Dropdown, DropdownTrigger, Dropdown
 
 export default function CreateTask({projectName, sectionTitle, category, chName, onClose}) {
     const supabase = createClient()
+    const pathname = usePathname()
     const [taskTitle, setTaskTitle] = useState("");
     const [description, setDescription] = useState("");
     const [tags, setTags] = useState([]);
@@ -20,6 +22,7 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
     const [members, setMembers] = useState([]);
 
     useEffect(() => {
+        // let sectionTitlee = pathname.split("/")[5];
         const fetchMembers = async () => {
             try {
                 const { data: project, error } = await supabase

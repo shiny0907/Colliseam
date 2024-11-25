@@ -34,9 +34,15 @@ export default function taskCard({title, description, tags, assignedMembers, pri
         </div>
         <div className="flex gap-2 justify-between place-items-center">
           <div className="flex justify-center place-items-center">
-            <Image src={shinypic} height={32} width={32} className="rounded-full border-[3px] border-black"/>
-            <Image src={hasanpic} height={32} width={32} className="rounded-full ml-[-10px] border-[3px] border-black"/>
-            <Image src={dricpic} height={32} width={32} className="rounded-full ml-[-10px] border-[3px] border-black"/>
+            {assignedMembers.slice(0, 3).map((member) => (
+              <Image 
+                key={member.username}
+                src={member.avatar_url} 
+                height={32} 
+                width={32} 
+                className="rounded-full border-[3px] border-black"
+              />
+            ))}
           </div>
           <div className="flex gap-2 justify-center place-items-center">
             {/* <h2 className="rounded-full bg-blackLighter px-3 py-[6px] text-sm font-semibold text-white">Thurs 9:00PM</h2> */}

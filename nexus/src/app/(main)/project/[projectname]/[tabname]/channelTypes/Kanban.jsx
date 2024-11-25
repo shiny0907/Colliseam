@@ -36,10 +36,10 @@ export default function Kanban({ prjName, category, chName }) {
         setIsOpen2(!isOpen2)
     }
 
-    const addSection = ({currentSection}) => {
-        setSectionTitle(currentSection)
-        changeOpen();
-    }
+    // const addSection = ({currentSection}) => {
+    //     setSectionTitle(currentSection)
+    //     changeOpen();
+    // }
 
     const getBoards = async () => {
         if (!prjName || !category || !chName) {
@@ -150,7 +150,7 @@ export default function Kanban({ prjName, category, chName }) {
                             <div key={sectionTitle} className="flex flex-col space-y-2 h-auto">
                                 <div className="flex justify-between items-center mb-2">
                                     <h1 className="text-lg font-bold text-white">{sectionTitle}</h1>
-                                    <button onClick={addSection}>
+                                    <button onClick={() => {changeOpen; setSectionTitle(sectionTitle)}}>
                                         <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                                         </svg>
