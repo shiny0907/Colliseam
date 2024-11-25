@@ -17,6 +17,8 @@ export default function taskCard({title, description, tags, assignedMembers, pri
         minute: '2-digit', // e.g., "00"
         hour12: true      // e.g., "PM"
     });
+
+    console.log('Tags', tags)
     return(
         
       <div className="h-max w-80 px-4 py-3 flex flex-col gap-2 rounded-2xl border-2 border-blackLighter">
@@ -24,9 +26,8 @@ export default function taskCard({title, description, tags, assignedMembers, pri
         <p className="text-white/70 font-medium text-semibold">{description}</p>
         <div className="flex gap-2">
           {tags.map( (tag) => {
-            <h2 className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">{tag}</h2>
-          })
-          }
+            <h2 key={tag} className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">{tag}</h2>
+          })}
           {/* <h2 className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">Tailwind</h2>
           <h2 className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">Question</h2>
           <h2 className="rounded-full bg-blackLighter px-2 py-[3px] text-xs font-normal text-white">Tailwind</h2> */}

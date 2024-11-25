@@ -17,11 +17,11 @@ import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 import { UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 
-export default function Kanban({ prjName, chName }) {
+export default function Kanban({ prjName, category, chName }) {
     const pathname = usePathname()
     const supabase = createClient()
     const [numSections, setNumSections] = useState(0);
-    const [category, setCategory] = useState("");
+    // const [category, setCategory] = useState(null);
     const [boards, setBoards] = useState([]);
     const [showMemberList, setShowMemberList] = useState(false);
     
@@ -42,38 +42,38 @@ export default function Kanban({ prjName, chName }) {
     }
 
     const getBoards = async () => {
-        try{
+        if (!prjName || !category || !chName) {
+            console.warn('Missing data for search:', { prjName, category, chName });
+            return;
+        }
+        
+        try {
             const { data, error } = await supabase
                 .from('kanban_board')
                 .select('*')
-                .eq('pairedChannel', chName)
-            if(error){
-                throw error
+                .eq('identifier', `${prjName}_${category}_${chName}`);
+                // .eq('pairedChannel', chName)
+
+            if (error) {
+                console.error('Error fetching boards:', error);
+                throw error;
             }
-            // get number of sections
-            if(!error){
-                setBoards(data)
-                console.log('Boards', boards[0])
-                // const { data: data2, error: error2 } = await supabase
-                //     .from('kanban_board')
-                //     .select('sectionTitle')
-                //     .eq('pairedChannel', chName)
-                // if(!error2){
-                //     console.log('Number of Sections', data.length)
-                // }
-                // setNumSections(data2.length)
+
+            if (data) {
+                console.log('Fetched Boards:', data);
+                setBoards(data);
             }
-        } catch(error) {
-            console.error(error)
+        } catch (error) {
+            console.error('Error in getBoards function:', error);
         }
-    }
+    };
+    
     const getNumSections = async () => {
         try{
-            
             const { data, error } = await supabase
                 .from('kanban_board')
                 .select('sectionTitle')
-                .eq('pairedChannel', chName)
+                .eq('pairedProject', prjName)
             if(error){
                 setNumSections(0)
                 throw error
@@ -89,16 +89,28 @@ export default function Kanban({ prjName, chName }) {
     // getBoards()
 
     useEffect(() => {
-        let category = pathname.split('/')[3]
-        console.log('Category', category)
-        const get = async () => { await getNumSections() }
-        const get2 = async () => { await getBoards() }
-        get()
-        get2()
-    },[])
+        console.log('Project Name', prjName);
+        console.log('Channel Name', chName);
+        // let category = pathname.split('/')[3];
+        // setCategory(category);-
+        console.log('Category', category);
+
+        // Trigger getBoards only when all required data is available
+        if (prjName && category && chName) {
+            getBoards();
+        }
+        
+        const get = async () => { await getNumSections() };
+        get();
+    }, [prjName, pathname, chName]); // Add dependencies to ensure it runs when they change
 
     useEffect(() => {
         console.log('Boards', boards);
+        if (boards.length > 0) {
+            console.log('Boards identifier', boards[0].identifier);
+        } else {
+            console.log('No boards available');
+        }
     }, [boards]);
 
     // Group boards by sectionTitle
@@ -128,13 +140,14 @@ export default function Kanban({ prjName, chName }) {
                             <h1 className="text-neutral-500 text-xl font-bold">Welcome to the Kanban Board!</h1>
                             <h1 className="text-neutral-500 text-xl font-bold">This is where you can manage your tasks.</h1>
                             <h1 className="text-neutral-500 text-xl font-bold text-center">You can start by creating a section title <br/> for your tasks to get started!</h1>
-                            <button onClick={onOpen} className="bg-primary font-bold text-white px-4 py-2 rounded-full">Create Section</button>
+                            {/* <button onClick={} className="bg-primary font-bold text-white px-4 py-2 rounded-full">Create Section</button> */}
+                            <button onClick={() => { onOpen; onOpenChange(false); }} className="bg-primary font-bold text-white px-4 py-2 rounded-full">Create Section</button>
                         </div>
                     }
                     {numSections !== 0 && 
                         <>
                         {Object.entries(groupedBoards).map(([sectionTitle, boards]) => (
-                            <div key={sectionTitle} className="flex flex-col h-auto">
+                            <div key={sectionTitle} className="flex flex-col space-y-2 h-auto">
                                 <div className="flex justify-between items-center mb-2">
                                     <h1 className="text-lg font-bold text-white">{sectionTitle}</h1>
                                     <button onClick={addSection}>

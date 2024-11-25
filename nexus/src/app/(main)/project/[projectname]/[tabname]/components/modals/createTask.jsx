@@ -68,6 +68,7 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
                     description: description,
                     tags: tags,
                     assignedMembers: assignedMembers,
+                    pairedCategory: category,
                     pairedProject: projectName,
                     priorityLevel: priority,
                     dueDate: dueDate
@@ -99,8 +100,8 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
     };
 
     return (<>
-        <div className={`no-scrollbar top-0 flex h-full w-full items-center justify-center overflow-hidden`}>
-            <div className="bg-black p-4 border-2 border-blackLighter flex flex-col space-y-4 rounded-3xl w-full h-max">
+        <div className={`no-scrollbar top-0 flex h-full w-full items-center justify-center`}>
+            <div className=" mb-6 bg-black p-4 border-2 border-blackLighter flex flex-col space-y-4 rounded-3xl w-full h-max">
                 <h1 className="text-white font-bold text-xl">Create a Task</h1>
 
 
@@ -110,7 +111,7 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
                         setTaskTitle(e.target.value);
                     }}
                     placeholder='Task Title'
-                    className="h-10 w-full rounded-3xl border border-transparent bg-blackLight p-4 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    className="h-8 w-full rounded-2xl border border-transparent bg-blackLight p-2 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                 />
                 <h1 className="text-white font-bold text-lg">Description</h1>
                 <textarea
@@ -118,27 +119,27 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
                         setDescription(e.target.value);
                     }}
                     placeholder='Task Description'
-                    className="h-20 w-full rounded-3xl border border-transparent bg-blackLight p-4 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    className="h-16 w-full rounded-2xl border border-transparent bg-blackLight p-2 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                 />
                 <h1 className="text-white font-bold text-lg">Due Date</h1>
                 <DatePicker
                     selected={dueDate}
                     onChange={(date) => setDueDate(date)}
                     placeholderText="Select a due date"
-                    className="z-50 h-10 w-full rounded-3xl border border-transparent bg-blackLight p-4 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    className="z-50 h-8 w-full rounded-2xl border border-transparent bg-blackLight p-2 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                     popperClassName="z-60"
                 />
                 <h1 className="text-white font-bold text-lg">Priority</h1>
                 <Dropdown className='z-0'>
                     <DropdownTrigger>
-                        <button className="z-0 flex items-center h-10 w-full rounded-3xl border border-transparent bg-blackLight p-4 text-white/50 focus:border-white/50 focus:outline-none">
+                        <button className="z-0 flex items-center h-8 w-full rounded-2xl border border-transparent bg-blackLight p-2 text-white/50 focus:border-white/50 focus:outline-none">
                             {priority.charAt(0).toUpperCase() + priority.slice(1)}
                         </button>
                     </DropdownTrigger>
                     <DropdownMenu
                         onAction={(key) => setPriority(key)}
                         aria-label="Priority Selection"
-                        className='z-0 rounded-3xl bg-black border-2 border-blackLighter'
+                        className='z-0 rounded-2xl bg-black border-2 border-blackLighter'
                     >
                         <DropdownItem key="low" className='text-white hover:bg-blackLight'>Low</DropdownItem>
                         <DropdownItem key="medium" className='text-white hover:bg-blackLight'>Medium</DropdownItem>
@@ -149,7 +150,7 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
                 <input
                     onKeyDown={handleTagInput}
                     placeholder='Tags'
-                    className="h-10 w-full rounded-3xl border border-transparent bg-blackLight p-4 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    className="h-8 w-full rounded-2xl border border-transparent bg-blackLight p-2 text-white/50 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
                 />
                 <div className="text-white">
                     {tags.map((tag, index) => (
@@ -194,7 +195,7 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
                     ))}
                 </div>
                 <div className='w-full flex justify-center'>
-                    <button onClick={createSection} className="bg-primary font-bold text-white px-4 py-2 rounded-full w-1/2">Create</button>
+                    <button onClick={createSection} className="bg-primary font-bold text-white px-2 py-1 rounded-full w-1/2">Create</button>
                 </div>
             </div>
         </div>

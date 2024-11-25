@@ -27,7 +27,8 @@ export default function InternalPage({ params }) {
   const [loading, setLoading] = useState(true);
   let projectName = pathname.split("/")[2];
   
-  let capitalTabname = params.tabname.charAt(0).toUpperCase() + params.tabname.slice(1);
+  let categoryName = pathname.split("/")[3];
+  console.log
 
   // Extract the 'type' parameter from the URL
   useEffect(() => {
@@ -46,7 +47,7 @@ export default function InternalPage({ params }) {
 
   return (
     <>
-        {channelType === "Kanban Board" && <Kanban prjName={projectName} chName={channelName}  />}
+        {channelType === "Kanban Board" && <Kanban prjName={projectName} category={categoryName} chName={channelName}  />}
     </>
   );
 }
