@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Tag from "@/app/ui/components/Tag";
 import LinesEllipsis from "react-lines-ellipsis";
+import { useRouter } from "next/navigation";
 
 export default function ProjectCard({
   name,
@@ -30,6 +31,7 @@ export default function ProjectCard({
   }
 
   const supabase = createClient();
+  const router = useRouter();
   let [ownerUsername, setOwnerUsername] = useState("...");
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export default function ProjectCard({
   }, [owner]);
 
   return (
-    <div className="select-none overflow-hidden rounded-xl border border-blackLight hover:bg-blackLight/40">
+    <div onClick={() => router.push(`/project/${name}`)} className="hover:cursor-pointer select-none overflow-hidden rounded-xl border border-blackLight hover:bg-blackLight/40">
       <div>
         {thumbnail_url && (
           <Image
