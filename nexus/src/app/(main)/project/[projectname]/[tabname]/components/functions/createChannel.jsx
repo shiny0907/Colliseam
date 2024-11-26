@@ -8,7 +8,7 @@ export default function CreateChannelModal({ prjName, category, onClose }) {
   const supabase = createClient();
   const router = useRouter();
 
-  const channelTypes = ["Kanban Board", "Chat", "Discussion", "Voice Chat"];
+  const channelTypes = ["Kanban Board", "Chat", "Discussion", "Voice Chat (Coming Soon)"];
   const [channelname, setChannelName] = useState("");
   const [tabname, setTabName] = useState(category);
   const [prjname, setProjectName] = useState(prjName);

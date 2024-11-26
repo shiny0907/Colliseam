@@ -3,8 +3,25 @@ import dricpic from "../../../../../public/images/dricpic.jpg"
 import shinypic from "../../../../../public/images/shinypic.jpg"
 import hasanpic from "../../../../../public/images/hasanpic.webp"
 import arrowupgreen from "../../../../../public/images/arrowupgreen.png"
+import { useState, useRef, useEffect } from "react";
 
 export default function taskCard({title, description, tags, assignedMembers, priorityLevel, dueDate}) {
+    const [isSelected, setIsSelected] = useState(false);
+    const cardRef = useRef(null);
+
+    const handleClickOutside = (event) => {
+        if (cardRef.current && !cardRef.current.contains(event.target)) {
+            setIsSelected(false);
+        }
+    };
+
+    useEffect(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
     const dueDateObj = new Date(dueDate);
     const currentYear = new Date().getFullYear();
     const showYear = dueDateObj.getFullYear() !== currentYear;
@@ -18,10 +35,14 @@ export default function taskCard({title, description, tags, assignedMembers, pri
         hour12: true      // e.g., "PM"
     });
 
-    console.log('Tags', tags)
+    // console.log('Tags', tags)
     return(
         
-      <div className="h-max w-80 px-4 py-3 flex flex-col gap-2 rounded-2xl border-2 border-blackLighter">
+      <div 
+        ref={cardRef}
+        className={`h-max w-80 px-4 py-3 flex flex-col gap-2 rounded-2xl border-2 ${isSelected ? 'border-primary' : 'border-blackLighter'}`}
+        onClick={() => setIsSelected(true)}
+      >
         <h3 className="text-white font-semibold text-base">{title}</h3>
         <p className="text-white/70 font-medium text-semibold">{description}</p>
         <div className="flex gap-2">

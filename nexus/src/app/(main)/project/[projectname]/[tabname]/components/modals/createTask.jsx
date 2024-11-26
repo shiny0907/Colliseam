@@ -82,6 +82,7 @@ export default function CreateTask({projectName, sectionTitle, category, chName,
             }
             if(!error){
                 onClose();
+                {{ edit_1 }} // Refresh the page after creating a task
                 router.refresh();
             }
         } catch (error) {

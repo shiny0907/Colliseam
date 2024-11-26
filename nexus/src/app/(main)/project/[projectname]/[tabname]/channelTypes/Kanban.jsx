@@ -60,7 +60,7 @@ export default function Kanban({ prjName, category, chName }) {
             }
 
             if (data) {
-                console.log('Fetched Boards:', data);
+                // console.log('Fetched Boards:', data);
                 setBoards(data);
             }
         } catch (error) {
@@ -73,13 +73,13 @@ export default function Kanban({ prjName, category, chName }) {
             const { data, error } = await supabase
                 .from('kanban_board')
                 .select('sectionTitle')
-                .eq('pairedProject', prjName)
+                .eq('identifier', `${prjName}_${category}_${chName}`);
             if(error){
                 setNumSections(0)
                 throw error
             }
             if(!error){
-                console.log('Number of Sections', data.length)
+                // console.log('Number of Sections', data.length)
                 setNumSections(data.length)
             }
         } catch(error) {
@@ -89,11 +89,11 @@ export default function Kanban({ prjName, category, chName }) {
     // getBoards()
 
     useEffect(() => {
-        console.log('Project Name', prjName);
-        console.log('Channel Name', chName);
+        // console.log('Project Name', prjName);
+        // console.log('Channel Name', chName);
         // let category = pathname.split('/')[3];
         // setCategory(category);-
-        console.log('Category', category);
+        // console.log('Category', category);
 
         // Trigger getBoards only when all required data is available
         if (prjName && category && chName) {
@@ -105,12 +105,12 @@ export default function Kanban({ prjName, category, chName }) {
     }, [prjName, pathname, chName]); // Add dependencies to ensure it runs when they change
 
     useEffect(() => {
-        console.log('Boards', boards);
-        if (boards.length > 0) {
-            console.log('Boards identifier', boards[0].identifier);
-        } else {
-            console.log('No boards available');
-        }
+        // console.log('Boards', boards);
+        // if (boards.length > 0) {
+        //     console.log('Boards identifier', boards[0].identifier);
+        // } else {
+        //     console.log('No boards available');
+        // }
     }, [boards]);
 
     // Group boards by sectionTitle
@@ -171,7 +171,7 @@ export default function Kanban({ prjName, category, chName }) {
                             </div>
                         ))}
                         <div className="w-full h-full flex items-center justify-center">
-                            <button onClick={onOpen} className="bg-primary font-bold text-white px-4 py-2 rounded-full h-max">Create Section</button>
+                            <button onClick={onOpen} className="bg-primary border-0 border-blackLighter hover:bg-black hover:border-2 hover:border-blackLighter transition-all duration-300 ease-in-out  font-bold text-white px-4 py-2 rounded-full h-max">Create Section</button>
                         </div>
                         </>
                     }

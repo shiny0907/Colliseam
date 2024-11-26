@@ -47,7 +47,7 @@ export default function ProjectLeftPanel() {
   const [channelsInfo, setChannelsInfo] = useState([]); // Store an array of channelsInfo objects
 
   const getChannels = async () => {
-    console.log("Getting channels");
+    // console.log("Getting channels");
     try {
       const { data, error } = await supabase.from("project_channels").select("*").eq("project_name", projectName); // Assuming you want multiple objects
       if (error) {
@@ -55,7 +55,7 @@ export default function ProjectLeftPanel() {
         return;
       }
       setChannelsInfo(data);
-      console.log("ChannelsInfo: ", data);
+      // console.log("ChannelsInfo: ", data);
     } catch (error) {
       console.error(error);
     }
