@@ -282,96 +282,101 @@ export default function Messages({ params }) {
       >
         {Array.isArray(messages) &&
           messages.map((messageGroup, groupIndex) => {
-            const isSender = messageGroup[0].sender_id === senderInfo.id;
+            // Check if messageGroup has elements
+            if (messageGroup.length > 0) {
+              const isSender = messageGroup[0]?.sender_id === senderInfo.id;
 
-            return (
-              <article
-                className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
-                key={groupIndex}
-              >
-                {/* Avatar */}
-                <Image
-                  width={40}
-                  height={40}
-                  src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${isSender ? senderInfo?.avatar_url : recipientInfo?.avatar_url}`}
-                  alt={isSender ? senderInfo?.username + "prf" : recipientInfo?.username + "prf"}
-                  className="size-10 rounded-full"
-                />
+              return (
+                <article
+                  className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"}`}
+                  key={groupIndex}
+                >
+                  {/* Avatar */}
+                  <Image
+                    width={40}
+                    height={40}
+                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${isSender ? senderInfo?.avatar_url : recipientInfo?.avatar_url}`}
+                    alt={isSender ? senderInfo?.username + "prf" : recipientInfo?.username + "prf"}
+                    className="size-10 rounded-full"
+                  />
 
-                {/* Username */}
-                <div className="flex w-full flex-col">
-                  <div
-                    className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
-                    style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
-                  >
-                    <p>{isSender ? senderInfo.username : recipientInfo.username}</p>
-                    <div className="hidden group-hover:block">
-                      <MessageTimestamp date={messageGroup[0].created_at} />
+                  {/* Username */}
+                  <div className="flex w-full flex-col">
+                    <div
+                      className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
+                      style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
+                    >
+                      <p>{isSender ? senderInfo.username : recipientInfo.username}</p>
+                      <div className="hidden group-hover:block">
+                        {/* Check if messageGroup has elements before accessing created_at */}
+                        {messageGroup[0] && <MessageTimestamp date={messageGroup[0].created_at} />}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Messages */}
-                  <div className={`flex w-full flex-col`}>
-                    {messageGroup.map((message, index) => {
-                      const isFirstMessage = index === 0;
-                      const isLastMessage = index === messageGroup.length - 1;
-                      const isMiddleMessage = !isFirstMessage && !isLastMessage;
+                    {/* Messages */}
+                    <div className={`flex w-full flex-col`}>
+                      {messageGroup.map((message, index) => {
+                        const isFirstMessage = index === 0;
+                        const isLastMessage = index === messageGroup.length - 1;
+                        const isMiddleMessage = !isFirstMessage && !isLastMessage;
 
-                      const borderRadiusClass = (() => {
-                        if (messageGroup.length === 1) {
-                          // Single message - normal round all sides
-                          return "rounded-[1.25rem]";
-                        }
+                        const borderRadiusClass = (() => {
+                          if (messageGroup.length === 1) {
+                            // Single message - normal round all sides
+                            return "rounded-[1.25rem]";
+                          }
 
-                        if (isFirstMessage) {
-                          // First message in the group
-                          return "rounded-t-[1.25rem] rounded-b-[4px]";
-                        }
+                          if (isFirstMessage) {
+                            // First message in the group
+                            return "rounded-t-[1.25rem] rounded-b-[4px]";
+                          }
 
-                        if (isLastMessage) {
-                          // Last message in the group
-                          return "rounded-t-[4px] rounded-b-[1.25rem]";
-                        }
+                          if (isLastMessage) {
+                            // Last message in the group
+                            return "rounded-t-[4px] rounded-b-[1.25rem]";
+                          }
 
-                        if (isMiddleMessage) {
-                          // Middle message(s)
-                          return "rounded-[4px]";
-                        }
+                          if (isMiddleMessage) {
+                            // Middle message(s)
+                            return "rounded-[4px]";
+                          }
 
-                        return "";
-                      })();
+                          return "";
+                        })();
 
-                      return (
-                        <div className="group/small mt-1 w-full" key={index}>
-                          <div
-                            className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
-                            style={{ wordBreak: "break-word" }}
-                          >
+                        return (
+                          <div className="group/small mt-1 w-full" key={index}>
                             <div
-                              className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                              className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
+                              style={{ wordBreak: "break-word" }}
                             >
-                              <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                <EmojiIcon />
-                              </button>
-                              <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                <ReplyIcon />
-                              </button>
-                              <button className="cursor-pointer">
-                                <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                              </button>
-                            </div>
+                              <div
+                                className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                              >
+                                <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                  <EmojiIcon />
+                                </button>
+                                <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                  <ReplyIcon />
+                                </button>
+                                <button className="cursor-pointer">
+                                  <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                                </button>
+                              </div>
 
-                            <div className="whitespace-pre-wrap text-white">
-                              {message.content && <MessageWithReadMore text={message.content.message} />}
+                              <div className="whitespace-pre-wrap text-white">
+                                {message.content && <MessageWithReadMore text={message.content.message} />}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
+                </article>
+              );
+            }
+            return null; // or some fallback UI
           })}
         <div className="-mt-2" ref={chatEndRef}></div>
       </section>
