@@ -13,6 +13,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
   let pathname = usePathname();
   let projectName = pathname.split("/")[2];
   const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
+  // const [occupations, setOccupations] = useState([]);
 
   // Tabs State
   const tabs = ["Members", "Pins", "Files", "Links"];
@@ -34,17 +35,22 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     return urls;
   };
 
-  const pairUsernamesWithAvatars = (usernames, avatars) => {
+  const pairUsernamesWithAvatars = (usernames, avatars, occupations) => {
     const pairedData = usernames.map((username, index) => ({
       username,
       avatarUrl: avatars[index] || null,
+      occupation: occupations[index] || null
     }));
     setUsernameAvatarUrl(pairedData);
   };
 
   const getMembers = async () => {
     try {
-      const { data: project, error } = await supabase.from("projects").select("list_members").eq("name", projectName).single();
+      const { data: project, error } = await supabase
+        .from("projects")
+        .select("list_members")
+        .eq("name", projectName)
+        .single();
       if (error) {
         console.error(error);
         throw error;
@@ -54,16 +60,41 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       const fetchUsernames = async (list_members) => {
         const usernames = [];
         for (const userID of list_members) {
-          const { data: profileData, error: profileError } = await supabase.from("profiles").select("username").eq("id", userID).single();
+          const { data: profileData, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", userID)
+            .single();
           if (profileError) throw profileError;
           if (profileData?.username) {
             usernames.push(profileData.username);
           }
         }
+        console.log('Final usernames array', usernames)
         return usernames;
       };
       const usernames = await fetchUsernames(project.list_members);
-      pairUsernamesWithAvatars(usernames, avatarUrls);
+
+      const fetchOccupations = async (list_members) => {
+        const occupation = [];
+        for (const userID of list_members) {
+          const { data: profileData, error: profileError } = await supabase
+            .from("profiles")
+            .select("aboutme")
+            .eq("id", userID)
+            .single();
+          if (profileError) throw profileError;
+
+          if(profileData?.aboutme){
+            occupation.push(profileData.aboutme?.title)
+            console.log('User occupations', profileData.aboutme?.title)
+          }
+        }
+        console.log('Final Occupations Array', occupation)
+        return occupation;
+      };
+      const occupation = await fetchOccupations(project.list_members);
+      pairUsernamesWithAvatars(usernames, avatarUrls, occupation);
     } catch (error) {
       console.error(error);
     }
@@ -120,7 +151,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       <div
         className={`flex w-full flex-col gap-2 overflow-hidden duration-200 ${!isExpanded ? "h-0 opacity-0" : `${showTitle ? "mt-5" : ""} h-max opacity-100`}`}
       >
-        {usernameAvatarUrl.map(({ username, avatarUrl }, index) => (
+        {usernameAvatarUrl.map(({ username, avatarUrl, occupation }, index) => (
           <div key={index} className="flex items-center space-x-3">
             {avatarUrl && (
               <Image
@@ -132,7 +163,8 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
               />
             )}
             <Link href={`/profile/${username}`} className="text-base font-semibold">
-              {username} {index === 0 && "- Owner"}
+              {username} {index === 0 && "- Owner"}<br/>
+              <span className="font-normal text-white/75 text-sm">{occupation}</span>
             </Link>
           </div>
         ))}
