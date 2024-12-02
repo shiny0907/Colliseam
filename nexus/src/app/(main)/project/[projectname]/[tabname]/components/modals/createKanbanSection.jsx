@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 
-import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components//modals/createTask'
+import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask'
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 

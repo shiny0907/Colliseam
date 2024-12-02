@@ -8,8 +8,8 @@ import { usePathname } from "next/navigation";
 // componenets
 import TaskCard from "@/app/(main)/project/components/taskCard";
 import MembersList from "@/app/(main)/project/[projectname]/[tabname]/components/internalMembersList";
-import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/createKanbanSection"
-import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components//modals/createTask'
+import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanSection"
+import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask'
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 

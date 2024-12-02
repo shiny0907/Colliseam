@@ -47,7 +47,9 @@ export default function InternalPage({ params }) {
 
   return (
     <>
+        {channelType === "Chat" && <Chat prjName={projectName} category={categoryName} chName={channelName}  />}
         {channelType === "Kanban Board" && <Kanban prjName={projectName} category={categoryName} chName={channelName}  />}
+        {channelType === "Discussion" && <Discussion prjName={projectName} category={categoryName} chName={channelName}  />}
     </>
   );
 }
