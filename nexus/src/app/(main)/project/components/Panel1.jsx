@@ -67,12 +67,12 @@ export default async function Panel1({ prjName }) {
     <div className="sticky top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLight text-white">
       <div className="flex items-center px-5 pt-5">
         <Image
-          width={`80`}
-          height={`80`}
-          className="rounded-full border-4 border-black"
+          width={80}
+          height={80}
+          className="size-16 rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
         />
-        <h1 className="ml-2 text-2xl font-bold text-white">{project.name}</h1>
+        <h1 className="ml-3 text-2xl font-bold text-white">{project.name}</h1>
       </div>
       <div className="flex max-w-96 flex-col gap-5 p-5">
         <div className="flex flex-col">
