@@ -40,7 +40,10 @@ export default function ProjectMessaging({ prjName }) {
     const initialize = async () => {
       try {
         setLoading(true);
-        const { data: { user: userr }, error: userError } = await supabase.auth.getUser();
+        const {
+          data: { user: userr },
+          error: userError,
+        } = await supabase.auth.getUser();
         if (userError) throw userError;
         setUser(userr);
 
@@ -153,7 +156,7 @@ export default function ProjectMessaging({ prjName }) {
     } = await supabase.auth.getUser();
     if (userError) throw userError;
     if (!newMessage.trim() || !user) return;
-    
+
     const { data, error } = await supabase.from("groupchattest").insert({ content: newMessage, user_id: user.id });
 
     if (error) {
@@ -184,21 +187,15 @@ export default function ProjectMessaging({ prjName }) {
       </nav>
 
       <div className="flex">
-        <main 
-          style={{ height: "calc(100vh - 69px)" }} 
-          className={`relative flex-1 overflow-y-auto px-5 ${loading ? 'overflow-hidden' : styles.scroll}`}
+        <main
+          style={{ height: "calc(100vh - 69px)" }}
+          className={`relative flex-1 overflow-y-auto px-5 ${loading ? "overflow-hidden" : styles.scroll}`}
         >
-          <section 
-            ref={chatContainerRef} 
-            className={`row-start-2 mt-5 flex flex-col gap-1 pb-5`}
-          >
+          <section ref={chatContainerRef} className={`row-start-2 mt-5 flex flex-col gap-1 pb-5`}>
             {loading ? (
               <div className="shimmer flex flex-col gap-2">
                 {Array.from({ length: 8 }).map((_, index) => (
-                  <div 
-                    key={index} 
-                    className="skeleton-message flex gap-2"
-                  >
+                  <div key={index} className="skeleton-message flex gap-2">
                     <div className="h-8 w-8 rounded-full bg-blackLight" />
                     <div className="flex flex-col gap-1">
                       <div className="h-4 w-24 rounded-full bg-blackLight" />
@@ -356,7 +353,7 @@ export default function ProjectMessaging({ prjName }) {
           </div>
         </main>
 
-        {showMemberList && <MembersList isExpandable={false} showTitle={false} />}
+        {showMemberList && <MembersList hideTabs={false} isExpandable={false} showTitle={false} />}
       </div>
     </div>
   );

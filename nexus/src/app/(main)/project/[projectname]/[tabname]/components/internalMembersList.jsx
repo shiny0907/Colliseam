@@ -8,13 +8,11 @@ import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
 
-export default function MembersList({ isExpandable = true, showTitle = true, hideTabs, hideWrapper }) {
+export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
   const supabase = createClient();
   let pathname = usePathname();
   let projectName = pathname.split("/")[2];
   const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
-  // const [occupations, setOccupations] = useState([]);
-
   // Tabs State
   const tabs = ["Members", "Pins", "Files", "Links"];
   const [selected, setSelected] = useState(tabs[0]);
@@ -39,18 +37,14 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     const pairedData = usernames.map((username, index) => ({
       username,
       avatarUrl: avatars[index] || null,
-      occupation: occupations[index] || null
+      occupation: occupations[index] || null,
     }));
     setUsernameAvatarUrl(pairedData);
   };
 
   const getMembers = async () => {
     try {
-      const { data: project, error } = await supabase
-        .from("projects")
-        .select("list_members")
-        .eq("name", projectName)
-        .single();
+      const { data: project, error } = await supabase.from("projects").select("list_members").eq("name", projectName).single();
       if (error) {
         console.error(error);
         throw error;
@@ -60,17 +54,12 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       const fetchUsernames = async (list_members) => {
         const usernames = [];
         for (const userID of list_members) {
-          const { data: profileData, error: profileError } = await supabase
-            .from("profiles")
-            .select("username")
-            .eq("id", userID)
-            .single();
+          const { data: profileData, error: profileError } = await supabase.from("profiles").select("username").eq("id", userID).single();
           if (profileError) throw profileError;
           if (profileData?.username) {
             usernames.push(profileData.username);
           }
         }
-        console.log('Final usernames array', usernames)
         return usernames;
       };
       const usernames = await fetchUsernames(project.list_members);
@@ -78,19 +67,15 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       const fetchOccupations = async (list_members) => {
         const occupation = [];
         for (const userID of list_members) {
-          const { data: profileData, error: profileError } = await supabase
-            .from("profiles")
-            .select("aboutme")
-            .eq("id", userID)
-            .single();
+          const { data: profileData, error: profileError } = await supabase.from("profiles").select("aboutme").eq("id", userID).single();
           if (profileError) throw profileError;
 
-          if(profileData?.aboutme){
-            occupation.push(profileData.aboutme?.title)
-            console.log('User occupations', profileData.aboutme?.title)
+          if (profileData?.aboutme) {
+            occupation.push(profileData.aboutme?.title);
+            console.log("User occupations", profileData.aboutme?.title);
           }
         }
-        console.log('Final Occupations Array', occupation)
+        console.log("Final Occupations Array", occupation);
         return occupation;
       };
       const occupation = await fetchOccupations(project.list_members);
@@ -111,12 +96,12 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       style={!hideWrapper ? { height: "calc(100vh - 70px)" } : {}}
       className={
         !hideWrapper
-          ? `sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 pl-5 pr-3 text-white ${styles.scroll}`
+          ? `sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 text-white ${styles.scroll}`
           : ""
       }
     >
       {!hideTabs && (
-        <div className="mb-5 flex items-center gap-2 rounded-full bg-blackLight w-max">
+        <div className="mb-5 ml-5 mr-3 flex w-max items-center gap-2 rounded-full bg-blackLight">
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -137,7 +122,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       )}
 
       {showTitle && (
-        <h1 className="flex items-center gap-2 text-xl font-bold">
+        <h1 className="ml-5 mr-3 flex items-center gap-2 text-xl font-bold">
           Active Members
           {isExpandable && (
             <BiChevronDown
@@ -149,10 +134,10 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       )}
 
       <div
-        className={`flex w-full flex-col gap-2 overflow-hidden duration-200 ${!isExpanded ? "h-0 opacity-0" : `${showTitle ? "mt-5" : ""} h-max opacity-100`}`}
+        className={`flex w-full flex-col overflow-hidden duration-200 ${!isExpanded ? "h-0 opacity-0" : `${showTitle ? "mt-5" : ""} h-max opacity-100`}`}
       >
         {usernameAvatarUrl.map(({ username, avatarUrl, occupation }, index) => (
-          <div key={index} className="flex items-center space-x-3">
+          <Link href={`/profile/${username}`} key={index} className="flex items-center space-x-3 py-2 pl-5 pr-3 hover:bg-blackLight">
             {avatarUrl && (
               <Image
                 width={`40`}
@@ -162,11 +147,12 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                 alt={username + "prf"}
               />
             )}
-            <Link href={`/profile/${username}`} className="text-base font-semibold">
-              {username} {index === 0 && "- Owner"}<br/>
-              <span className="font-normal text-white/75 text-sm">{occupation}</span>
-            </Link>
-          </div>
+            <h1 className="text-base font-semibold">
+              {username} {index === 0 && "- Owner"}
+              <br />
+              <span className="text-sm font-normal text-white/75">{occupation}</span>
+            </h1>
+          </Link>
         ))}
       </div>
     </aside>

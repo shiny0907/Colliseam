@@ -12,13 +12,13 @@ export default function DashboardRightPanel() {
 
   return (
     <aside
-      className={`sticky top-0 z-0 ml-auto h-screen w-72 overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black p-5 text-white ${styles.scroll}`}
+      className={`sticky top-0 z-0 ml-auto h-screen w-80 overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 text-white ${styles.scroll}`}
     >
-      <MembersList hideTabs hideWrapper />
+      <MembersList hideWrapper />
       {/* Border -- give -translate-x-5 to counter the padding */}
-      <div className="my-5 w-72 -translate-x-5 border-t border-blackLight" />
+      <div className="my-5 w-full border-t border-blackLight" />
 
-      <div>
+      <div className="px-5">
         <nav className="flex items-center justify-between">
           <h1 className="flex items-center gap-2 text-xl font-bold">
             Activity
@@ -45,4 +45,4 @@ export default function DashboardRightPanel() {
       </div>
     </aside>
   );
-};
+}
