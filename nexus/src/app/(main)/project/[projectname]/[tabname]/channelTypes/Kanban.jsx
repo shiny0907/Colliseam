@@ -13,7 +13,7 @@ import KanbanClient from '@/app/(main)/project/[projectname]/[tabname]/channelTy
 import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask'
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
-
+ 
 // svg icons
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 import { UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
