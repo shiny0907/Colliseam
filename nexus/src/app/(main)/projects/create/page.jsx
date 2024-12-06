@@ -185,7 +185,8 @@ export default function CreateProject() {
     try {
       const { data, error } = await supabase.rpc("create_project_msg_table", {
         table_name: tableName.toString(),
-      }); 
+      });
+      console.log("New Message Table Created for", projectName, "With name of", tableName);
       if (error) throw error;
     } catch (error) {
       console.log(error);

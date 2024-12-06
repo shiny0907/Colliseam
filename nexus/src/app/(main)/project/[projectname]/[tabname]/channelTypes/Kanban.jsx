@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import TaskCard from "@/app/(main)/project/components/taskCard";
 import MembersList from "@/app/(main)/project/[projectname]/[tabname]/components/internalMembersList";
 import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanSection"
-import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/modals/'
+import KanbanClient from '@/app/(main)/project/[projectname]/[tabname]/channelTypes/KanbanClient'
 import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask'
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
