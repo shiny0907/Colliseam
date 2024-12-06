@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 
 import { useRouter } from 'next/navigation'
 
-export default function CreateDiscussion({ projectName, category, chName }) {
+export default function CreateDiscussion({ projectName, category, chName, onClose }) {
 
     const [title, setTitle] = useState("")
     const [description, setDescription] = useState("")
@@ -45,7 +45,7 @@ export default function CreateDiscussion({ projectName, category, chName }) {
                     </div>
                 </div>
                 <div className="w-full flex ">
-                    <button className='bg-blackLighter px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                    <button onClick={onClose} className='bg-blackLighter px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
                         Cancel
                     </button>
                     <button className='ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>

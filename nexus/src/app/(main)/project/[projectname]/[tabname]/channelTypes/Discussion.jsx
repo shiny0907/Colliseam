@@ -21,8 +21,6 @@ export default function DiscussionBoard ({ prjName, category, chName}) {
     
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
-    const [showMemberList, setShowMemberList] = useState(true);
-
     return (<>
         <div className="flex h-screen flex-col">
             <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
@@ -80,7 +78,6 @@ export default function DiscussionBoard ({ prjName, category, chName}) {
                 </div>
                 </main>
 
-                {showMemberList && <MembersList isExpandable={false} showTitle={false} />}
             </div>
         </div>
 
