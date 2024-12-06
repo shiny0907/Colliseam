@@ -75,6 +75,7 @@ async function addDiscussionToOrganizer(projectName, category, chName, title, de
                     createdBy: profileData.username, // Change to username later
                     description: description,
                     tableName: tableName,
+                    identifier: projectName + "_" + category + "_" + chName
                 }
             ])
         
@@ -89,6 +90,49 @@ async function addDiscussionToOrganizer(projectName, category, chName, title, de
 
     } catch (error) {
         console.log("Error adding discussion to organizer table:", error.message);
+        return false;
+    }
+}
+
+export async function getDiscussionTable(prjName, category, chName) {
+    try {
+        // PrjName_Category_Chname
+        const { data, error } = await supabase
+            .from("project_discussions")
+            .select("*")
+            .eq("identifier", `${prjName}_${category}_${chName}`)
+            .single();
+        if (error) {
+            console.log("Error getting discussion table:", error.message);
+            throw error;
+        }
+        if(!error) {
+            console.log("Discussion table data:", data);
+            return data;
+        }
+    } catch (error) {
+        console.log("Error getting discussion table:", error.message);
+        return false;
+    }
+}
+
+export async function getAvatarUrlFormatted(username){
+    try {
+        const { data, error } = await supabase
+            .from("profiles")
+            .select("avatar_url")
+            .eq("username", username)
+            .single();
+        if (error) {
+            console.log("Error getting avatar url:", error.message);
+            throw error;
+        }
+        if(!error) {
+            console.log("Avatar url:", data.avatar_url);
+            return `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`;
+        }
+    } catch (error) {
+        console.log("Error getting avatar url:", error.message);
         return false;
     }
 }
