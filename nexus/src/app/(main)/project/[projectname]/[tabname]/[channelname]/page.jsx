@@ -1,7 +1,4 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { headers } from "next/headers";
 
 // channel type components
 import Kanban from '@/app//(main)/project/[projectname]/[tabname]/channelTypes/Kanban'
@@ -12,8 +9,24 @@ import Discussion from '@/app//(main)/project/[projectname]/[tabname]/channelTyp
 
 export default function InternalPage({ params }) {
 
-    const [channelType, setChannelType] = useState(null);
-    const [channelName, setChannelName] = useState(null);
+    // const [channelType, setChannelType] = useState(null);
+    // const [channelName, setChannelName] = useState(null);
+    const headerList = headers();
+    const pathname = headerList.get("x-current-path");
+    const searchParams = headerList.get("x-current-searchparams");
+    const channelName = pathname.split("/")[4];
+    const projectName = pathname.split("/")[2];
+    const categoryName = pathname.split("/")[3];
+    const channelType = searchParams.toString().search("type") !== -1 ? searchParams.toString().split("=")[1] : null;
+
+    // console.log('Channel Type',channelType);
+    // console.log('Pathname',pathname);
+    // console.log('Search Params',searchParams);
+    // console.log('Channel Name',channelName);
+    // console.log('Project Name',projectName);
+    // console.log('Category Name',categoryName);
+
+
 
     let channelTypes = [
         "Kanban Board",
@@ -21,29 +34,8 @@ export default function InternalPage({ params }) {
         "Discussion",
         "Voice Chat"
     ]
-
-  let pathname = usePathname();
-
-  const [loading, setLoading] = useState(true);
-  let projectName = pathname.split("/")[2];
-  
-  let categoryName = pathname.split("/")[3];
-  console.log
-
-  // Extract the 'type' parameter from the URL
-  useEffect(() => {
-    console.log('Channel name',params.channelname);
-    let url = params.channelname
-    let urlStructured = url.split('%20').join(' ');
-    console.log('URL Structured',urlStructured);
-    setChannelName(urlStructured);
-    const urlParams = new URLSearchParams(window.location.search);
-    const type = urlParams.get('type');
-    console.log('Channel Type',type);
-    setChannelType(type);
-  }, []);
-  
-//   const specialTabs = ["Dashboard", "Announcement", "Feed", "Calendar", "Chat"];
+    
+    //   const specialTabs = ["Dashboard", "Announcement", "Feed", "Calendar", "Chat"];
 
   return (
     <>

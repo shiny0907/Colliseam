@@ -18,22 +18,23 @@ export async function createDiscussion(projectName, category, chName, title, des
                     - Like group chat
         */}
         let tableName = projectName + "_" + category + "_" + chName + "_" + title + "_discussion"
-        // Create a new table for the discussion
-        const { data: tableData, error } = await supabase.rpc("create_project_msg_table", {
-            table_name: tableName.toString(),
-        });
-        if (error) {
-            console.log("Error creating new PROJECT message table:", error.message);
-            throw error;
-        }
-        if(!error) {
-            console.log("New Message Table Created for", projectName, "With name of", tableName);
-        }
 
         // Add discussion to organizer table
         let create = await addDiscussionToOrganizer(projectName, category, chName, title, description, tableName);
         if (create) {
             console.log("Discussion added to organizer table");
+
+            // Create a new table for the discussion
+            const { data: tableData, error } = await supabase.rpc("create_project_msg_table", {
+                table_name: tableName.toString(),
+            });
+            if (error) {
+                console.log("Error creating new PROJECT message table:", error.message);
+                throw error;
+            }
+            if(!error) {
+                console.log("New Message Table Created for", projectName, "With name of", tableName);
+            }
             return true;
         }
 
@@ -49,6 +50,7 @@ async function addDiscussionToOrganizer(projectName, category, chName, title, de
     try {
         // Add discussion to organizer table
         const supabase2 = createClient();
+        let creatorAvatarUrl = "";
         const { data: {user}, error: userError } = await supabase2.auth.getUser();
         if (userError) {
             console.log("Error getting user data:", userError.message);
@@ -63,29 +65,36 @@ async function addDiscussionToOrganizer(projectName, category, chName, title, de
             console.log("Error getting profile data:", profileError.message);
             throw profileError;
         }
-        const { data: discussionOrganizer, error: discussionOrganizerError } = await supabase2
-            .from("project_discussions")
-            .insert([
-                {
-                    projectName: projectName,
-                    categoryName: category,
-                    channelName: chName,
-                    discussionName: title,
-                    description: description,
-                    createdBy: profileData.username, // Change to username later
-                    description: description,
-                    tableName: tableName,
-                    identifier: projectName + "_" + category + "_" + chName
-                }
-            ])
-        
-        if (discussionOrganizerError) {
-            console.log("Error adding discussion to organizer table:", discussionOrganizerError.message);
-            throw discussionOrganizerError;
+        if(!profileError) {
+            creatorAvatarUrl = await getAvatarUrlFormatted(profileData.username);
         }
-        if(!discussionOrganizerError) {
-            console.log("Discussion added to organizer table");
-            return true;
+        if(creatorAvatarUrl.toString().length > 0) {
+            const { data: discussionOrganizer, error: discussionOrganizerError } = await supabase2
+                .from("project_discussions")
+                .insert([
+                    {
+                        projectName: projectName,
+                        categoryName: category,
+                        channelName: chName,
+                        discussionName: title,
+                        description: description,
+                        createdBy: profileData.username, // Change to username later
+                        description: description,
+                        tableName: tableName,
+                        identifier: projectName + "_" + category + "_" + chName,
+                        creatorAvatar: profileData.avatar_url,
+                        creatorID: user.id
+                    }
+                ])
+            
+            if (discussionOrganizerError) {
+                console.log("Error adding discussion to organizer table:", discussionOrganizerError.message);
+                throw discussionOrganizerError;
+            }
+            if(!discussionOrganizerError) {
+                console.log("Discussion added to organizer table");
+                return true;
+            }
         }
 
     } catch (error) {
@@ -107,7 +116,7 @@ export async function getDiscussionTable(prjName, category, chName) {
             throw error;
         }
         if(!error) {
-            console.log("Discussion table data:", data);
+            // console.log("Discussion table data:", data);
             return data;
         }
     } catch (error) {
@@ -129,6 +138,7 @@ export async function getAvatarUrlFormatted(username){
         }
         if(!error) {
             console.log("Avatar url:", data.avatar_url);
+            console.log("Formatted Avatar url:", `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`);
             return `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`;
         }
     } catch (error) {

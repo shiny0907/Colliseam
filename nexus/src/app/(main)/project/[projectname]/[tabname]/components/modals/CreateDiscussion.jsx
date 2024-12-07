@@ -1,11 +1,10 @@
 'use client'
 
-import { createClient } from "@/utils/supabase/client"
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 import { useRouter, usePathname } from 'next/navigation'
 
-import { createDiscussion } from "@/utils/supabase/functions"
+import { createDiscussion, getDiscussionTable } from "@/utils/supabase/functions"
 
 export default function CreateDiscussion({ projectName, category, chName, onClose }) {
     // const supabase = createClient()
@@ -13,6 +12,7 @@ export default function CreateDiscussion({ projectName, category, chName, onClos
     const pathname = usePathname()
     const [title, setTitle] = useState("")
     const [description, setDescription] = useState("")
+    // const [isDisabled, setIsDisabled] = useState(false)
 
     // const createDiscussion = async () => {
     //     try{
@@ -67,6 +67,7 @@ export default function CreateDiscussion({ projectName, category, chName, onClos
     // }
 
     const createDiscussionTalk = async () => {
+        // setIsDisabled(true)
         try{
             {/*
                 A Discussion table needs:
@@ -86,6 +87,7 @@ export default function CreateDiscussion({ projectName, category, chName, onClos
                 console.log("Discussion created:", create)
                 if (create) {
                     onClose()
+                    await getDiscussionTable(projectName, category, chName)
                 }
             };
             await createDiscussionTable()
@@ -98,7 +100,7 @@ export default function CreateDiscussion({ projectName, category, chName, onClos
 
     return (
         <div className={`no-scrollbar top-0 flex flex-col h-full w-full items-center justify-center overflow-hidden`}>
-            <div className="bg-black rounded-3xl border border-blackLighter p-5 w-full h-max flex flex-col space-y-2">
+            <div className="bg-black rounded-3xl border border-blackLighter p-5 w-full flex flex-col space-y-2">
 
                 <div className="flex flex-col space-y-2 w-full">
                     <h1 className="font-bold text-lg text-white">Create New Discussion</h1>
@@ -125,7 +127,7 @@ export default function CreateDiscussion({ projectName, category, chName, onClos
                     <button onClick={onClose} className='bg-blackLighter px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
                         Cancel
                     </button>
-                    <button onClick={createDiscussionTalk} className='ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
+                    <button onClick={createDiscussionTalk} className={`ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white`}>
                         Create
                     </button>
                 </div>

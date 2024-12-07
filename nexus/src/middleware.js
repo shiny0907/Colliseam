@@ -1,5 +1,4 @@
-import { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 import { createClient } from "@/utils/supabase/server";
 
@@ -17,17 +16,16 @@ async function checkUserLoggedIn() {
   return !!data.user;
 }
 
-async function getUID(username) {
-  const supabase = createClient();
-  const { data, error } = await supabase.from("profiles").select("id").eq("username", username).single();
-  if (error) {
-    console.error("Error getting user:", error);
-    return false;
-  }
-  return data.id;
-}
-
 export async function middleware(request) {
+
+    // Add a new header x-current-path which passes the path to downstream components
+    const headers = new Headers(request.headers);
+    headers.set("x-current-path", request.nextUrl.pathname);
+    headers.set("x-current-searchparams", request.nextUrl.searchParams);
+    console.log("Current Path", request.nextUrl.pathname);
+
+
+
   const supabase = createClient();
   const userLoggedIn = await checkUserLoggedIn();
   let username = null;
@@ -86,45 +84,12 @@ export async function middleware(request) {
   if (!userLoggedIn && request.nextUrl.pathname.startsWith("/messages")) {
     return NextResponse.redirect(new URL("/accounts/login", request.url));
   }
- 
-  // let uidd = await getUID(request.nextUrl.pathname.split("/")[3]);
-  // console.log("UID is: ", uidd);
-
-  // if (!userLoggedIn && request.nextUrl.pathname.startsWith("/messages/u")) {
-  //   return NextResponse.redirect(new URL("/accounts/login", request.url));
-  // }
-
-  // if (userLoggedIn && request.nextUrl.pathname.startsWith("/messages/u")) {
-  //   const { data: messageList, error: messageListError } = await supabase.from("messages_list").select("*").eq("id", user.id);
-  //   if (messageListError) {
-  //     console.error("Error getting message list:", messageListError);
-  //     return NextResponse.error();
-  //   }
-
-  //   if (userLoggedIn && request.nextUrl.pathname.startsWith("/messages/u")) {
-  //     if (messageList.length === 0) {
-  //       console.log("User is logged in but has no messages. Redirecting to /messages");
-  //       return NextResponse.redirect(new URL(`/messages`, request.url));
-  //     } else {
-  //       let unauthorizedAccess = false;
-  //       messageList.forEach((message) => {
-  //         if (uidd !== message.recipient_id || user.id !== message.id) {
-  //           unauthorizedAccess = true;
-  //         }
-  //       });
-  //       if (unauthorizedAccess) {
-  //         console.log("User is trying to access a message that does not belong to them. Redirecting to /messages");
-  //         return NextResponse.redirect(new URL("/messages", request.url));
-  //       }
-  //     }
-  //   }
-  // }
 
   if (request.nextUrl.pathname.startsWith("/api") && request.method === "GET") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  return await updateSession(request);
+  return await updateSession(request), NextResponse.next({ headers });
 }
 
 export const config = {
