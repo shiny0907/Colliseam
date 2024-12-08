@@ -179,7 +179,7 @@ export async function addMemberToDiscussionTable(prjName, category, chName, user
             // Now update with the combined array
             const { data: discussionOrganizer, error: discussionOrganizerError } = await supabase
                 .from("project_discussions")
-                .upsert([
+                .update([
                     {
                         discussionMembers: updatedMembers,
                     }
