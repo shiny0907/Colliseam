@@ -2,6 +2,27 @@
 import { supabase } from "@/utils/supabase/superclient"
 import { createClient } from "@/utils/supabase/server"
 
+export async function userIDtoUsername(userID) {
+    try {
+        const { data: profileData, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", userID)
+            .single()
+        if (profileError) {
+            console.log("Error getting profile data from userIDtoUsername:", profileError.message);
+            throw profileError;
+        }
+        if(!profileError) {
+            console.log("Profile username:", profileData.username);
+            return profileData.username;
+        }
+    } catch (error) {
+        console.log("Error getting profile data:", error.message);
+        return false;
+    }
+}
+
 export async function createDiscussion(projectName, category, chName, title, description) {
     try{
         {/*
@@ -25,7 +46,7 @@ export async function createDiscussion(projectName, category, chName, title, des
             console.log("Discussion added to organizer table");
 
             // Create a new table for the discussion
-            const { data: tableData, error } = await supabase.rpc("create_project_msg_table", {
+            const { data: tableData, error } = await supabase.rpc("create_discussion_table", {
                 table_name: tableName.toString(),
             });
             if (error) {
@@ -34,8 +55,9 @@ export async function createDiscussion(projectName, category, chName, title, des
             }
             if(!error) {
                 console.log("New Message Table Created for", projectName, "With name of", tableName);
+                return true;
             }
-            return true;
+            
         }
 
         
@@ -66,6 +88,7 @@ async function addDiscussionToOrganizer(projectName, category, chName, title, de
             throw profileError;
         }
         if(!profileError) {
+            console.log("Profile username:", profileData.username);
             creatorAvatarUrl = await getAvatarUrlFormatted(profileData.username);
         }
         if(creatorAvatarUrl.toString().length > 0) {
@@ -82,7 +105,7 @@ async function addDiscussionToOrganizer(projectName, category, chName, title, de
                         description: description,
                         tableName: tableName,
                         identifier: projectName + "_" + category + "_" + chName,
-                        creatorAvatar: profileData.avatar_url,
+                        creatorAvatar: creatorAvatarUrl,
                         creatorID: user.id
                     }
                 ])
@@ -110,7 +133,6 @@ export async function getDiscussionTable(prjName, category, chName) {
             .from("project_discussions")
             .select("*")
             .eq("identifier", `${prjName}_${category}_${chName}`)
-            .single();
         if (error) {
             console.log("Error getting discussion table:", error.message);
             throw error;
@@ -125,8 +147,83 @@ export async function getDiscussionTable(prjName, category, chName) {
     }
 }
 
+export async function addMemberToDiscussionTable(prjName, category, chName, username) {
+    try {
+        const { data: profileData, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("username", username)
+            .single()
+        if (profileError) {
+            console.log("Error getting profile data:", profileError.message);
+            throw profileError;
+        }
+        if(!profileError) {
+            console.log("Profile username:", profileData.username);
+            
+            // First get the current members
+            const { data: currentData, error: fetchError } = await supabase
+                .from("project_discussions")
+                .select("discussionMembers")
+                .eq("identifier", `${prjName}_${category}_${chName}`)
+                .single();
+
+            if (fetchError) {
+                console.log("Error fetching current members:", fetchError.message);
+                throw fetchError;
+            }
+
+            // Combine existing members with new member, avoiding duplicates
+            const updatedMembers = [...new Set([...(currentData.discussionMembers || []), username])];
+
+            // Now update with the combined array
+            const { data: discussionOrganizer, error: discussionOrganizerError } = await supabase
+                .from("project_discussions")
+                .upsert([
+                    {
+                        discussionMembers: updatedMembers,
+                    }
+                ])
+                .eq("identifier", `${prjName}_${category}_${chName}`);
+            
+            if (discussionOrganizerError) {
+                console.log("Error adding member to discussion table:", discussionOrganizerError.message);
+                throw discussionOrganizerError;
+            }
+            if(!discussionOrganizerError) {
+                console.log("Member added to discussion table");
+                return true;
+            }
+        }
+    } catch (error) {
+        console.log("Error adding member to discussion table:", error.message);
+    }
+}
+
+export async function usersInDiscussionAvatarUrls(prjName, category, chName) {
+    try {
+        const { data, error } = await supabase
+            .from("project_discussions")
+            .select("discussionMembers")
+            .eq("identifier", `${prjName}_${category}_${chName}`)
+            .single();
+        if (error) {
+            console.log("Error getting discussion members:", error.message);
+            throw error;
+        }
+
+        const discussionMembers = data?.discussionMembers || [];
+        const avatarUrls = await Promise.all(discussionMembers.map(async (username) => await getAvatarUrlFormatted(username)));
+        return avatarUrls;
+    } catch (error) {
+        console.log("Error getting discussion members:", error.message);
+        return false;
+    }
+}
+
 export async function getAvatarUrlFormatted(username){
     try {
+        console.log("Gotten Username:", username);
         const { data, error } = await supabase
             .from("profiles")
             .select("avatar_url")
@@ -139,7 +236,7 @@ export async function getAvatarUrlFormatted(username){
         if(!error) {
             console.log("Avatar url:", data.avatar_url);
             console.log("Formatted Avatar url:", `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`);
-            return `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`;
+            return data.avatar_url;
         }
     } catch (error) {
         console.log("Error getting avatar url:", error.message);

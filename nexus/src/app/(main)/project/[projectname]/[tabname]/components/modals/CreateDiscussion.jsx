@@ -87,7 +87,7 @@ export default function CreateDiscussion({ projectName, category, chName, onClos
                 console.log("Discussion created:", create)
                 if (create) {
                     onClose()
-                    await getDiscussionTable(projectName, category, chName)
+                    router.refresh()
                 }
             };
             await createDiscussionTable()

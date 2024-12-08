@@ -14,17 +14,21 @@ export default function InternalPage({ params }) {
     const headerList = headers();
     const pathname = headerList.get("x-current-path");
     const searchParams = headerList.get("x-current-searchparams");
-    const channelName = pathname.split("/")[4];
+    
     const projectName = pathname.split("/")[2];
     const categoryName = pathname.split("/")[3];
-    const channelType = searchParams.toString().search("type") !== -1 ? searchParams.toString().split("=")[1] : null;
 
-    // console.log('Channel Type',channelType);
-    // console.log('Pathname',pathname);
-    // console.log('Search Params',searchParams);
-    // console.log('Channel Name',channelName);
-    // console.log('Project Name',projectName);
-    // console.log('Category Name',categoryName);
+    const channelName = pathname.split("/")[4].replace(/%20/g, " ");
+    const channelType = searchParams.toString().search("type") !== -1 ? searchParams.toString().split("=")[1].replace(/\+/g, " ") : null;
+
+    console.log('Pathname',pathname);
+    console.log('Search Params',searchParams);
+
+    // used variables
+    console.log('Channel Type',channelType);
+    console.log('Channel Name',channelName);
+    console.log('Project Name',projectName);
+    console.log('Category Name',categoryName);
 
 
 
