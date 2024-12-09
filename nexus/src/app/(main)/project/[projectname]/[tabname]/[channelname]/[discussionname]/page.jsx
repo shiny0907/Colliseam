@@ -431,26 +431,28 @@ export default function DiscussionChat({ params }) {
                                       <button className="cursor-pointer opacity-75 hover:opacity-100">
                                         <ReplyIcon />
                                       </button>
-                                      <Dropdown>
-                                        <DropdownTrigger>
-                                          <button className="cursor-pointer">
-                                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                                          </button>
-                                        </DropdownTrigger>
-                                        <DropdownMenu 
-                                          aria-label="Message actions"
-                                          className="bg-blackLight border border-white/10 rounded-xl"
-                                        >
-                                          <DropdownItem
-                                            key="delete"
-                                            className="text-danger rounded-xl hover:bg-blackLighter"
-                                            color=""
-                                            onClick={() => deleteMessage(message.id)}
+                                      {isSender && (
+                                        <Dropdown>
+                                          <DropdownTrigger>
+                                            <button className="cursor-pointer">
+                                              <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                                            </button>
+                                          </DropdownTrigger>
+                                          <DropdownMenu 
+                                            aria-label="Message actions"
+                                            className="bg-blackLight border border-white/10 rounded-xl"
                                           >
-                                            Delete Message
-                                          </DropdownItem>
-                                        </DropdownMenu>
-                                      </Dropdown>
+                                            <DropdownItem
+                                              key="delete"
+                                              className="text-danger rounded-xl hover:bg-blackLighter"
+                                              color=""
+                                              onClick={() => deleteMessage(message.id)}
+                                            >
+                                              Delete Message
+                                            </DropdownItem>
+                                          </DropdownMenu>
+                                        </Dropdown>
+                                      )}
                                     </div>
 
                                     <div className="whitespace-pre-wrap text-white">
@@ -465,7 +467,7 @@ export default function DiscussionChat({ params }) {
                       </article>
                     );
                   })}
-                <div className="-mt-2 bg-red-500 h-2" ref={chatEndRef} />
+                <div className="-mt-2" ref={chatEndRef} />
               </div>
             </div>
           </div>

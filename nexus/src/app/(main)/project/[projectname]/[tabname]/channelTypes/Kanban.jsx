@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 
 // componenets
 import TaskCard from "@/app/(main)/project/components/taskCard";
-import MembersList from "@/app/(main)/project/[projectname]/[tabname]/components/internalMembersList";
 import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanSection"
 import KanbanClient from '@/app/(main)/project/[projectname]/[tabname]/channelTypes/KanbanClient'
 import CreateTask from '@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask'
@@ -16,16 +15,12 @@ import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
  
 // svg icons
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
-import { UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 
 export default function Kanban({ prjName, category, chName }) {
     const pathname = usePathname()
     const supabase = createClient()
     const [numSections, setNumSections] = useState(0);
-    // const [category, setCategory] = useState(null);
-    const [boards, setBoards] = useState([]);
-    const [showMemberList, setShowMemberList] = useState(false);
-    
+    const [boards, setBoards] = useState([]);    
     const [sectionTitle, setSectionTitle] = useState('')
 
     

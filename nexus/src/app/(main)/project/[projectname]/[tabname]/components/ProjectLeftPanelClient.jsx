@@ -10,7 +10,7 @@ import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
 
-export default function ClientSidePanel({ projectInfo, channelsInfo, currentTabRoute, staticLinks, icons }) {
+export default function ClientSidePanel({ projectInfo, channelsInfo, currentTabRoute, staticLinks, icons, discussionsInfo }) {
   const router = useRouter();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
@@ -101,19 +101,31 @@ export default function ClientSidePanel({ projectInfo, channelsInfo, currentTabR
 
                 {info.channels &&
                   info.channels.map(({ name, type }) => (
-                    <Link
-                      key={name}
-                      href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}?type=${type}`}
-                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
-                    >
-                      <div className={`${currentTabRoute === name ? "opacity-100" : "opacity-75"}`}>
-                        {type === "Chat" ? <Image alt="Chat Icon" className="size-6" src={icons.chat} /> : ""}
-                        {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6" src={icons.kanban} /> : ""}
-                        {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6" src={icons.discussion} /> : ""}
-                        {type === "Voice Chat" ? <Image alt="Voice Icon" className="size-6" src={icons.speaker} /> : ""}
-                      </div>
-                      {name}
-                    </Link>
+                    <div key={name}>
+                      <Link
+                        href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}?type=${type}`}
+                        className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
+                      >
+                        <div className={`${currentTabRoute === name ? "opacity-100" : "opacity-75"}`}>
+                          {type === "Chat" ? <Image alt="Chat Icon" className="size-6" src={icons.chat} /> : ""}
+                          {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6" src={icons.kanban} /> : ""}
+                          {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6" src={icons.discussion} /> : ""}
+                          {type === "Voice Chat" ? <Image alt="Voice Icon" className="size-6" src={icons.speaker} /> : ""}
+                        </div>
+                        {name}
+                      </Link>
+                      {type === "Discussion" && discussionsInfo
+                        .filter(disc => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`).map((disc) => (
+                          <Link
+                            key={disc.id}
+                            href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}/${disc.discussionName}`}
+                            className={`mt-2.5 mx-2.5 ml-8 flex items-center gap-2 rounded-lg p-2.5 text-white text-sm font-medium hover:bg-[#222] ${currentTabRoute === disc.discussionName ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
+                          >
+                            {disc.discussionName}
+                          </Link>
+                        ))
+                      }
+                    </div>
                   ))}
               </div>
             ))}

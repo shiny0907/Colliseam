@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import ProjectLeftPanel from "@/app/(main)/project/[projectname]/[tabname]/components/projectLeftPanel";
+import ProjectLeftPanel from "@/app/(main)/project/[projectname]/[tabname]/components/ProjectLeftPanel";
 
 export const metadata: Metadata = {
   title: "Nexus | Project",

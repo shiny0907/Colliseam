@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 import { headers } from "next/headers";
 
@@ -12,7 +10,7 @@ import kanban from "../../../../../../../public/icons/project-kanban.svg";
 import discussion from "../../../../../../../public/icons/project-discussion.svg";
 import speaker from "../../../../../../../public/icons/project-speaker.svg";
 
-import ClientSidePanel from "./clientSidePanel";
+import ClientSidePanel from "./ProjectLeftPanelClient";
 
 export default async function ProjectLeftPanel() {
   const supabase = createClient();
@@ -48,6 +46,18 @@ export default async function ProjectLeftPanel() {
     return null;
   }
 
+  const { data: discussionChannels, error: discussionChannelsError } = await supabase
+    .from("project_discussions")
+    .select("*")
+    .eq("projectName", projectName);
+
+  const discussionChannelsData = discussionChannels || [];
+
+  if (discussionChannelsError) {
+    console.error(discussionChannelsError);
+    return null;
+  }
+
   const staticLinks = [
     {
       name: "Dashboard",
@@ -69,11 +79,11 @@ export default async function ProjectLeftPanel() {
       url: "Calendar",
       icon: Calender,
     },
-    {
-      name: "Chat",
-      url: "Chat",
-      icon: chat
-    }
+    // {
+    //   name: "Chat",
+    //   url: "Chat",
+    //   icon: chat
+    // }
   ];
 
   return (
@@ -83,6 +93,7 @@ export default async function ProjectLeftPanel() {
       currentTabRoute={currentTabRoute}
       staticLinks={staticLinks}
       icons={{chat, kanban, discussion, speaker}}
+      discussionsInfo={discussionChannelsData}
     />
   );
 }

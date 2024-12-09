@@ -62,6 +62,7 @@ export default function taskCard({title, description, tags, assignedMembers, pri
                 height={32} 
                 width={32} 
                 className="rounded-full border-[3px] border-black"
+                alt={member.username+"'s avatar"}
               />
             ))}
           </div>
