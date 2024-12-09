@@ -10,7 +10,7 @@ import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
 
-export default function ClientSidePanel({ projectInfo, channelsInfo, currentTabRoute, staticLinks, icons, discussionsInfo }) {
+export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, currentTabRoute, staticLinks, icons, discussionsInfo }) {
   const router = useRouter();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
@@ -116,13 +116,18 @@ export default function ClientSidePanel({ projectInfo, channelsInfo, currentTabR
                       </Link>
                       {type === "Discussion" && discussionsInfo
                         .filter(disc => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`).map((disc) => (
-                          <Link
-                            key={disc.id}
-                            href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}/${disc.discussionName}`}
-                            className={`mt-2.5 mx-2.5 ml-8 flex items-center gap-2 rounded-lg p-2.5 text-white text-sm font-medium hover:bg-[#222] ${currentTabRoute === disc.discussionName ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
-                          >
-                            {disc.discussionName}
-                          </Link>
+                          <div className="flex flex-col border-l-[3px] border-blackLighter ml-8">
+                            {discussionsInfo
+                              .filter(disc => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`).map((disc) => (
+                                <Link
+                                  key={disc.id}
+                                  href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}/${disc.discussionName}`}
+                                  className={`ml-2.5 flex items-center gap-2 rounded-lg p-2.5 text-white text-sm font-medium hover:bg-[#222] ${currentTabRoute === disc.discussionName ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
+                                >
+                                  {disc.discussionName}
+                                </Link>
+                              ))}
+                          </div>
                         ))
                       }
                     </div>

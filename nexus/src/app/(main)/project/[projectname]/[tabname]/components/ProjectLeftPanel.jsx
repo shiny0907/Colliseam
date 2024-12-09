@@ -10,7 +10,7 @@ import kanban from "../../../../../../../public/icons/project-kanban.svg";
 import discussion from "../../../../../../../public/icons/project-discussion.svg";
 import speaker from "../../../../../../../public/icons/project-speaker.svg";
 
-import ClientSidePanel from "./ProjectLeftPanelClient";
+import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 
 export default async function ProjectLeftPanel() {
   const supabase = createClient();
@@ -87,7 +87,7 @@ export default async function ProjectLeftPanel() {
   ];
 
   return (
-    <ClientSidePanel 
+    <ProjectLeftPanelClient 
       projectInfo={projectInfo}
       channelsInfo={channelsInfo}
       currentTabRoute={currentTabRoute}

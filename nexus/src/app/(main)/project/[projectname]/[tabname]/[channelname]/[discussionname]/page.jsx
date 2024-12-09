@@ -365,7 +365,7 @@ export default function DiscussionChat({ params }) {
         <section className="h-full flex grow flex-col">
           <div className="flex-1 overflow-y-auto" >
             <div className="flex h-full flex-col justify-end">
-              <div className="flex flex-col gap-1 py-5 overflow-y-scroll mx-5" ref={chatContainerRef} onScroll={handleScroll}>
+              <div className="flex flex-col gap-1 py-5 overflow-y-scroll mx-5 scroll" ref={chatContainerRef} onScroll={handleScroll}>
                 {Array.isArray(messages) &&
                   messages.map((messageGroup, groupIndex) => {
                     const userID = user?.id;
