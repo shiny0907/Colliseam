@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import ProjectMessages from "@/app/(main)/project/[projectname]/[tabname]/components/projectLeftPanel";
+import ProjectLeftPanel from "@/app/(main)/project/[projectname]/[tabname]/components/projectLeftPanel";
 
 export const metadata: Metadata = {
   title: "Nexus | Project",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default async function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-full w-full">
-      <ProjectMessages />
+      <ProjectLeftPanel />
       <div className="flex-grow">{children}</div>
     </div>
   );

@@ -14,6 +14,7 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MembersList from "@/app/(main)/project/[projectname]/[tabname]/components/internalMembersList";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
 
 import styles from "@/app/ui/styles.module.css";
 import { addMemberToDiscussionTable, userIDtoUsername } from "@/utils/supabase/functions"
@@ -31,13 +32,13 @@ export default function DiscussionChat({ params }) {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [user, setUser] = useState(null);
-  const [showMemberList, setShowMemberList] = useState(true);
+  const [showMemberList, setShowMemberList] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
   const [userAdded, setUserAdded] = useState(false);
 
   const intervalRef = useRef(null);
-  const connectionSpeedRef = useRef(3000); // Initial interval is set to 3 seconds
+  const connectionSpeedRef = useRef(500); // Initial interval is set to 500ms
   const lastFetchTimeRef = useRef(Date.now());
 
   const chatContainerRef = useRef(null);
@@ -46,13 +47,19 @@ export default function DiscussionChat({ params }) {
 
   const adjustFetchInterval = (fetchDuration) => {
     // Base the interval on how long it takes to fetch messages
-    // Minimum 3 seconds, maximum 10 seconds
-    const newInterval = Math.min(Math.max(fetchDuration * 3, 3000), 10000);
+    // Minimum 500ms, maximum 2000ms
+    const newInterval = Math.min(Math.max(fetchDuration * 2, 500), 2000);
     connectionSpeedRef.current = newInterval;
   };
 
-  const scrollToBottom = (behavior = "instant") => {
-    chatEndRef.current?.scrollIntoView({ behavior });
+  const scrollToBottom = (behavior = "smooth") => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTo({
+        top: chatContainerRef.current.scrollHeight+5,
+        behavior,
+      });
+      // console.log('Scroll Height',chatContainerRef.current.scrollHeight);
+    }
   };
 
   async function fetchMessages() {
@@ -151,7 +158,7 @@ export default function DiscussionChat({ params }) {
             lastFetchTimeRef.current = Date.now();
             fetchMessages();
           }
-        }, 1000); // Check every second, but fetch based on connectionSpeedRef
+        }, 100); // Check every 100ms, but fetch based on connectionSpeedRef
 
       } catch (error) {
         console.error("Error fetching user or subscribing to messages:", error);
@@ -173,7 +180,7 @@ export default function DiscussionChat({ params }) {
       clearTimeout(scrollToBottom);
       // Reset all refs
       lastFetchTimeRef.current = 0;
-      connectionSpeedRef.current = 3000;
+      connectionSpeedRef.current = 500;
       // Reset states
       setMessages([]);
       setNewMessage("");
@@ -211,14 +218,16 @@ export default function DiscussionChat({ params }) {
     };
   }, []);
 
+  const handleScroll = () => {
+    if (chatContainerRef.current) {
+      const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+      const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+      setShowScrollButton(scrolledFromBottom > 200);
+    }
+  };
+
   useEffect(() => {
-    const handleScroll = () => {
-      if (chatContainerRef.current) {
-        const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
-        const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
-        setShowScrollButton(scrolledFromBottom > 200);
-      }
-    };
+    
 
     const container = chatContainerRef.current;
     if (container) {
@@ -237,19 +246,19 @@ export default function DiscussionChat({ params }) {
 
     try {
       // Create the message object
-        const messageData = {
-            content: newMessage.trim(),
-            user_id: user.id
-        };
+      const messageData = {
+        content: newMessage.trim(),
+        user_id: user.id
+      };
 
-        const { error } = await supabase
-            .from(`${tableName}`)
-            .insert(messageData);
+      const { error } = await supabase
+        .from(`${tableName}`)
+        .insert(messageData);
 
-        if (error) {
-            console.error("Error inserting message:", error);
-            return;
-        }
+      if (error) {
+        console.error("Error inserting message:", error);
+        return;
+      }
 
       // Add user to the discussion
       if (!userAdded) {
@@ -257,11 +266,13 @@ export default function DiscussionChat({ params }) {
         await handleMemberAddition(username);
       }
       setNewMessage("");
-        setTimeout(() => {
-            scrollToBottom("smooth");
-        }, 100);
+      
+      // Update last fetch time and trigger immediate fetch
+      lastFetchTimeRef.current = Date.now();
+      await fetchMessages();
+      scrollToBottom();
     } catch (error) {
-        console.error("Error in sendMessage:", error);
+      console.error("Error in sendMessage:", error);
     }
   }
 
@@ -315,30 +326,46 @@ export default function DiscussionChat({ params }) {
     }
   }
 
-  return (
+  const deleteMessage = async (messageId) => {
+    try {
+      const { error } = await supabase
+        .from(tableName)
+        .delete()
+        .eq('id', messageId);
+      
+      if (error) {
+        console.error("Error deleting message:", error);
+        return;
+      }
+      
+      // Fetch messages to update the UI
+      await fetchMessages();
+    } catch (error) {
+      console.error("Error in deleteMessage:", error);
+    }
+  };
+
+  return (<>
     <div className="flex h-screen flex-col overflow-hidden">
       <div
-        onClick={() => scrollToBottom("smooth")}
+        onClick={() => scrollToBottom()}
         className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >
         <BiChevronDown />
       </div>
 
-      <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
+      <nav className="flex shrink-0 justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
         <h1 className="text-lg font-bold">{params.discussionname}</h1>
         <button onClick={() => setShowMemberList((prev) => !prev)}>
           <UserIcon size={25} />
         </button>
       </nav>
 
-      <div className="flex flex-1">
-        <main className="flex flex-1 flex-col">
-          <section 
-            ref={chatContainerRef}
-            className={`flex-1 overflow-y-auto px-5 ${styles.scroll}`}
-          >
+      <div className="relative flex-1 overflow-hidden">
+        <section className="h-full flex grow flex-col">
+          <div className="flex-1 overflow-y-auto" >
             <div className="flex h-full flex-col justify-end">
-              <div className="flex flex-col gap-1 py-5">
+              <div className="flex flex-col gap-1 py-5 overflow-y-scroll mx-5" ref={chatContainerRef} onScroll={handleScroll}>
                 {Array.isArray(messages) &&
                   messages.map((messageGroup, groupIndex) => {
                     const userID = user?.id;
@@ -404,9 +431,26 @@ export default function DiscussionChat({ params }) {
                                       <button className="cursor-pointer opacity-75 hover:opacity-100">
                                         <ReplyIcon />
                                       </button>
-                                      <button className="cursor-pointer">
-                                        <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                                      </button>
+                                      <Dropdown>
+                                        <DropdownTrigger>
+                                          <button className="cursor-pointer">
+                                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                                          </button>
+                                        </DropdownTrigger>
+                                        <DropdownMenu 
+                                          aria-label="Message actions"
+                                          className="bg-blackLight border border-white/10 rounded-xl"
+                                        >
+                                          <DropdownItem
+                                            key="delete"
+                                            className="text-danger rounded-xl hover:bg-blackLighter"
+                                            color=""
+                                            onClick={() => deleteMessage(message.id)}
+                                          >
+                                            Delete Message
+                                          </DropdownItem>
+                                        </DropdownMenu>
+                                      </Dropdown>
                                     </div>
 
                                     <div className="whitespace-pre-wrap text-white">
@@ -421,73 +465,81 @@ export default function DiscussionChat({ params }) {
                       </article>
                     );
                   })}
-                <div className="-mt-2" ref={chatEndRef} />
+                <div className="-mt-2 bg-red-500 h-2" ref={chatEndRef} />
               </div>
             </div>
-          </section>
-
-          {/* Input Section */}
-          <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-black bg-blackLight px-2 py-[6px]">
-            <div className="flex gap-2">
-              <button>
-                <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-              </button>
-              <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
-            </div>
-
-            <textarea
-              value={newMessage}
-              onChange={(e) => {
-                setNewMessage(e.target.value);
-                e.target.style.height = "auto";
-                e.target.style.height = e.target.scrollHeight + "px";
-
-                if (chatContainerRef.current) {
-                  const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
-                  const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
-
-                  if (scrolledFromBottom < 200) {
-                    scrollToBottom("smooth");
-                  }
-                }
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  if (newMessage.trim()) {
-                    e.preventDefault();
-                    sendMessage(e);
-                    setTimeout(() => {
-                      scrollToBottom("smooth");
-                    }, 100);
-                  } else {
-                    e.preventDefault();
-                  }
-                }
-              }}
-              rows={1}
-              className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
-              placeholder="Message..."
-              ref={inputRef}
-            />
-
-            <div className="flex gap-2">
-              <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
-              <button>
-                <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-              </button>
-              <EmojiPicker
-                showPicker={showPicker}
-                setShowPicker={setShowPicker}
-                newMessage={newMessage}
-                setNewMessage={setNewMessage}
-                inputRef={inputRef}
-              />
-            </div>
-          </section>
-        </main>
-
-        {showMemberList && <MembersList hideTabs={false} isExpandable={false} showTitle={false} />}
+          </div>
+        </section>
       </div>
+
+      {/* Input Section - Fixed at bottom */}
+      <section style={{ borderRadius: "25px" }} className="shrink-0 mx-5 mb-5 flex items-start border border-black bg-blackLight px-2 py-[6px]">
+        <div className="flex gap-2">
+          <button>
+            <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+          </button>
+          <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+        </div>
+
+        <textarea
+          value={newMessage}
+          onChange={(e) => {
+            setNewMessage(e.target.value);
+            e.target.style.height = "auto";
+            e.target.style.height = e.target.scrollHeight + "px";
+
+            if (chatContainerRef.current) {
+              const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+              const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+
+              if (scrolledFromBottom < 200) {
+                scrollToBottom("smooth");
+              }
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              scrollToBottom("smooth");
+              if (newMessage.trim()) {
+                e.preventDefault();
+                sendMessage(e);
+                // setTimeout(() => {
+                  scrollToBottom("smooth");
+                // }, 100);
+              } else {
+                e.preventDefault();
+              }
+            }
+          }}
+          rows={1}
+          className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
+          placeholder="Message..."
+          ref={inputRef}
+        />
+
+        <div className="flex gap-2">
+          <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+          <button>
+            <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+          </button>
+          <EmojiPicker
+            showPicker={showPicker}
+            setShowPicker={setShowPicker}
+            newMessage={newMessage}
+            setNewMessage={setNewMessage}
+            inputRef={inputRef}
+          />
+        </div>
+      </section>
+      {showMemberList && (
+      <MembersList
+        projectName={projectName}
+        categoryName={categoryName}
+        channelName={channelName}
+        setShowMemberList={setShowMemberList}
+      />
+    )}
     </div>
-  );
+    
+  </>);
 }
