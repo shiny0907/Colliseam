@@ -440,7 +440,7 @@ export default function DiscussionChat({ params }) {
                                           </DropdownTrigger>
                                           <DropdownMenu 
                                             aria-label="Message actions"
-                                            className="bg-blackLight border border-white/10 rounded-xl"
+                                            className="bg-black border border-white/10 rounded-xl"
                                           >
                                             <DropdownItem
                                               key="delete"

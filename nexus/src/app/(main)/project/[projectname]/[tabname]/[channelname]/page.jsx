@@ -7,7 +7,7 @@ import Voice from '@/app//(main)/project/[projectname]/[tabname]/channelTypes/Vo
 import Discussion from '@/app//(main)/project/[projectname]/[tabname]/channelTypes/Discussion'
 
 
-export default function InternalPage({ params }) {
+export default function InternalPage() {
 
     // const [channelType, setChannelType] = useState(null);
     // const [channelName, setChannelName] = useState(null);
