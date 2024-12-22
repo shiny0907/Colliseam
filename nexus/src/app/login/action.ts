@@ -47,3 +47,55 @@ export async function signup(formData: FormData) {
   revalidatePath("/confirmation", "layout");
   redirect("/confirmation");
 }
+
+export async function signInWithGoogle() {
+  const supabase = createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      queryParams: {
+        access_type: "offline",
+        prompt: "consent",
+      },
+      redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`, // Callback route
+    },
+  });
+
+  if (error) {
+    console.log(error);
+    redirect("/error");
+  }
+  redirect(data.url);
+}
+
+export async function signInWithGithub() {
+  const supabase = createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'github',
+    options: {
+      redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`, // Callback route
+    },
+  });
+
+  if (error) {
+    console.log(error);
+    redirect("/error");
+  }
+  redirect(data.url);
+}
+
+
+export async function ResetPassword(email: string) {
+  const supabase = createClient();
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email);
+  console.log("Password Reset",email);
+  // console.log(error?.message);
+
+  if (error?.message && error?.message === "Invalid login credentials") {
+    return error?.message;
+  }
+
+  revalidatePath("/confirmation", "layout");
+  redirect("/confirmation");
+}

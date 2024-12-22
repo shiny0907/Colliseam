@@ -8,9 +8,10 @@ import Link from "next/link";
 import Image from "next/image";
 import NexusLogoWebp from "../../../../public/nexusbrand/newLogo.png";
 
-import Google from "../../../../public/icons/accounts-google.png";
-import { FaGithub, FaChevronLeft } from "react-icons/fa";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import SignInWithGoogleButton from "../login/components/SignInWithGoogleButton";
+import SignInWithGithubButton from "../login/components/SignInWithGithubButton";
+
 
 const Label = ({ htmlFor, children }) => {
   return (
@@ -254,12 +255,8 @@ export default function SignUpPage() {
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 px-2 py-2.5">
-              <Image src={Google} className="size-6" /> Sign In With Google
-            </button>
-            <button className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 px-4 py-2.5">
-              <FaGithub className="size-6" /> Sign In With Github
-            </button>
+            <SignInWithGoogleButton/>
+            <SignInWithGithubButton/>
           </article>
         </div>
       </section>
