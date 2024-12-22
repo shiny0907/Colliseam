@@ -12,7 +12,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const logout = async () => {
     const { data, error } = await supabase.auth.signOut();
     if (error) console.error("Error logging out:", error);
-    window.location.href = "/";
+    window.location.href = "/accounts/login";
   };
 
   const [expanded, setExpanded] = useState(false);
