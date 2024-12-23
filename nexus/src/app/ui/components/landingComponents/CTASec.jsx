@@ -2,6 +2,7 @@ import { useLenis } from "@studio-freight/react-lenis";
 
 import Link from "next/link";
 import SpecialButton from "./SpecialButton";
+import { FaArrowUp } from "react-icons/fa";
 
 const CTASec = () => {
   const lenis = useLenis();
@@ -22,7 +23,7 @@ const CTASec = () => {
           <SpecialButton>Join Now</SpecialButton>
         </Link>
         <div onClick={() => lenis.scrollTo(0)}>
-          <SpecialButton darkBtn>Back To Top</SpecialButton>
+          <SpecialButton darkBtn>Back To Top <FaArrowUp/> </SpecialButton>
         </div>
       </div>
     </section>
