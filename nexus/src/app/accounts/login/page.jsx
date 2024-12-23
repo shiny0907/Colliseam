@@ -185,7 +185,7 @@ export default function LoginPage() {
             <h1 className="font-head mb-2 text-5xl font-bold">Welcome</h1>
             <p className="opacity-90">
               Don't have an account?{" "}
-              <Link href="/accounts/signup" className="text-primary">
+              <Link href="/accounts/signup" className="text-primary hover:underline">
                 Sign Up
               </Link>
             </p>
