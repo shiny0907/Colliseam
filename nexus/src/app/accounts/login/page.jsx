@@ -44,6 +44,7 @@ export default function LoginPage() {
     const exists = await accountExists(email);
     if (!exists) {
       setResetError({ email: "Account does not exist." });
+      setTimeout(() => setResetError({ email: "" }), 3000);
       return;
     }
     setResetEmail(email);
