@@ -17,7 +17,9 @@ import MembersList from "@/app/(main)/project/[projectname]/[tabname]/components
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
 
 import styles from "@/app/ui/styles.module.css";
-import { addMemberToDiscussionTable, userIDtoUsername } from "@/utils/supabase/functions"
+import { addMemberToDiscussionTable } from "@/utils/processes/discussionFunctions"
+import { getUsernameByID } from "@/utils/processes/profilefunctions"
+import { getDiscussionMessageById } from "@/utils/processes/messageFunctions"
 
 export default function DiscussionChat({ params }) {
   const supabase = createClient();
@@ -36,6 +38,13 @@ export default function DiscussionChat({ params }) {
   const [showScrollButton, setShowScrollButton] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
   const [userAdded, setUserAdded] = useState(false);
+  const [replying, setReplying] = useState(false);
+  const [replyingMessage, setReplyingMessage] = useState(null);
+  const [replyingInfo, setReplyingInfo] = useState({
+    messageID: null,
+    senderID: null,
+    recipientID: null
+  });
 
   const intervalRef = useRef(null);
   const connectionSpeedRef = useRef(500); // Initial interval is set to 500ms
@@ -248,7 +257,8 @@ export default function DiscussionChat({ params }) {
       // Create the message object
       const messageData = {
         content: newMessage.trim(),
-        user_id: user.id
+        user_id: user.id,
+        replyingTo: replyingInfo
       };
 
       const { error } = await supabase
@@ -262,10 +272,11 @@ export default function DiscussionChat({ params }) {
 
       // Add user to the discussion
       if (!userAdded) {
-        let username = await userIDtoUsername(user.id);
+        let username = await getUsernameByID(user.id);
         await handleMemberAddition(username);
       }
       setNewMessage("");
+      setReplying(false);
       
       // Update last fetch time and trigger immediate fetch
       lastFetchTimeRef.current = Date.now();
@@ -292,7 +303,7 @@ export default function DiscussionChat({ params }) {
       const { data: { user }, error: userError, } = await supabase.auth.getUser();
       if (userError) throw userError;
 
-      const username = await userIDtoUsername(user.id);
+      const username = await getUsernameByID(user.id);
 
       const { data, error } = await supabase
         .from("project_discussions")
@@ -326,12 +337,12 @@ export default function DiscussionChat({ params }) {
     }
   }
 
-  const deleteMessage = async (messageId) => {
+  const deleteMessage = async (messageID) => {
     try {
       const { error } = await supabase
         .from(tableName)
         .delete()
-        .eq('id', messageId);
+        .eq('id', messageID);
       
       if (error) {
         console.error("Error deleting message:", error);
@@ -344,6 +355,43 @@ export default function DiscussionChat({ params }) {
       console.error("Error in deleteMessage:", error);
     }
   };
+
+  const replyMessage = async (messageID, recipientID) => {
+    try {
+      setReplying(true);
+      // setReplyingMessage(messageID);
+      console.log("Message", replyingMessage)
+      console.log("Starting replyMessage with:", { messageID, recipientID });
+      console.log("Using table name:", tableName);
+
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError) {
+        console.error("Auth error:", userError);
+        setReplying(false);
+        return;
+      }
+      console.log("Got user:", user.id);
+
+      const replyInfo = {
+        messageID: messageID,
+        senderID: user.id,
+        recipientID: recipientID
+      };
+      console.log("Setting reply info:", replyInfo);
+      setReplyingInfo(replyInfo);
+      
+      console.log("Reply state:", { replying, replyInfo });
+    } catch (error) {
+      console.error("Error in replyMessage:", error);
+      setReplying(false);
+    }
+  }
+
+  const cancelReply = () => {
+    setReplying(false);
+    setReplyingMessage("");
+    setReplyingInfo(null);
+  }
 
   return (<>
     <div className="flex h-screen flex-col overflow-hidden">
@@ -428,7 +476,10 @@ export default function DiscussionChat({ params }) {
                                       <button className="cursor-pointer opacity-75 hover:opacity-100">
                                         <EmojiIcon />
                                       </button>
-                                      <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                      <button onClick={() => { 
+                                          replyMessage(message.id, messageUserID);
+                                          setReplyingMessage(messageUserID)
+                                        }} className="cursor-pointer opacity-75 hover:opacity-100">
                                         <ReplyIcon />
                                       </button>
                                       {isSender && (
@@ -475,62 +526,69 @@ export default function DiscussionChat({ params }) {
       </div>
 
       {/* Input Section - Fixed at bottom */}
-      <section style={{ borderRadius: "25px" }} className="shrink-0 mx-5 mb-5 flex items-start border border-black bg-blackLight px-2 py-[6px]">
-        <div className="flex gap-2">
-          <button>
-            <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-          </button>
-          <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+      <section className={`${replying ? `flex-col space-y-2`: ` flex`} rounded-[25px] shrink-0 mx-5 mb-5  items-start border border-black bg-blackLight`}>
+        <div className={`shrink-0 flex items-start px-2 py-[6px] w-full p-4 ${replying ? `flex h-max` : `hidden`}`}>
+            <p className="text-sm text-white">Replying to</p>
+            <ConvertUserInfo getNameOnly={true} user_id={replyingMessage} />
+            <button onClick={cancelReply} className="ml-auto font-bold text-white hover:text-white/80">x</button>
         </div>
+        <div className="shrink-0 flex items-start px-2 py-[6px] w-full">
+          <div className="flex gap-2">
+            <button>
+              <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+            </button>
+            <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+          </div>
 
-        <textarea
-          value={newMessage}
-          onChange={(e) => {
-            setNewMessage(e.target.value);
-            e.target.style.height = "auto";
-            e.target.style.height = e.target.scrollHeight + "px";
+          <textarea
+            value={newMessage}
+            onChange={(e) => {
+              setNewMessage(e.target.value);
+              e.target.style.height = "auto";
+              e.target.style.height = e.target.scrollHeight + "px";
 
-            if (chatContainerRef.current) {
-              const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
-              const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+              if (chatContainerRef.current) {
+                const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+                const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
 
-              if (scrolledFromBottom < 200) {
-                scrollToBottom("smooth");
-              }
-            }
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              scrollToBottom("smooth");
-              if (newMessage.trim()) {
-                e.preventDefault();
-                sendMessage(e);
-                // setTimeout(() => {
+                if (scrolledFromBottom < 200) {
                   scrollToBottom("smooth");
-                // }, 100);
-              } else {
-                e.preventDefault();
+                }
               }
-            }
-          }}
-          rows={1}
-          className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
-          placeholder="Message..."
-          ref={inputRef}
-        />
-
-        <div className="flex gap-2">
-          <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
-          <button>
-            <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-          </button>
-          <EmojiPicker
-            showPicker={showPicker}
-            setShowPicker={setShowPicker}
-            newMessage={newMessage}
-            setNewMessage={setNewMessage}
-            inputRef={inputRef}
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                scrollToBottom("smooth");
+                if (newMessage.trim()) {
+                  e.preventDefault();
+                  sendMessage(e);
+                  // setTimeout(() => {
+                    scrollToBottom("smooth");
+                  // }, 100);
+                } else {
+                  e.preventDefault();
+                }
+              }
+            }}
+            rows={1}
+            className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
+            placeholder="Message..."
+            ref={inputRef}
           />
+
+          <div className="flex gap-2">
+            <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+            <button>
+              <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+            </button>
+            <EmojiPicker
+              showPicker={showPicker}
+              setShowPicker={setShowPicker}
+              newMessage={newMessage}
+              setNewMessage={setNewMessage}
+              inputRef={inputRef}
+            />
+          </div>
         </div>
       </section>
       {showMemberList && (

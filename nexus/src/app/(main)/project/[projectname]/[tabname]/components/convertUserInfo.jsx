@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function ConvertUserInfo({ user_id, username, getNameOnly, className }) {
   const supabase = createClient();
   const [user, setUser] = useState(null);
-
+  // console.log('Convert user info: ', user_id, username, getNameOnly, className);
   const getUser = async () => {
     try {
       if (user_id) {

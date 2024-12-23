@@ -10,7 +10,7 @@ import { FaChevronDown } from "react-icons/fa6";
 
 import { Avatar, AvatarGroup } from "@nextui-org/react";
 
-import { getDiscussionTable, usersInDiscussionAvatarUrls } from "@/utils/supabase/functions";
+import { getDiscussionTable, usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
 import { formatDistanceToNow } from 'date-fns';
 
 // function formatToDistanceNow(date) {
