@@ -8,7 +8,8 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const next = "/accounts/setup";
+  // const next = "/accounts/setup";
+  const next = searchParams.get("next") || "/accounts/setup";
 
   // Create redirect link without the secret token
   const redirectTo = request.nextUrl.clone();
