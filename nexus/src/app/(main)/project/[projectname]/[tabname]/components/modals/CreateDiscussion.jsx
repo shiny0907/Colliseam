@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { useRouter, usePathname } from 'next/navigation'
 
-import { createDiscussion, getDiscussionTable } from "@/utils/supabase/functions"
+import { createDiscussion } from "@/utils/processes/discussionFunctions"
 
 export default function CreateDiscussion({ projectName, category, chName, onClose }) {
     // const supabase = createClient()
