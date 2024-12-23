@@ -12,6 +12,7 @@ import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
 import SignInWithGithubButton from "./components/SignInWithGithubButton";
 import SignInWithGoogleButton from "./components/SignInWithGoogleButton";
+import { motion } from "framer-motion";
 
 export default function LoginPage() {
   const [reset, setReset] = useState(false);
@@ -43,6 +44,7 @@ export default function LoginPage() {
     const exists = await accountExists(email);
     if (!exists) {
       setResetError({ email: "Account does not exist." });
+      setTimeout(() => setResetError({ email: "" }), 3000);
       return;
     }
     setResetEmail(email);
@@ -242,8 +244,14 @@ export default function LoginPage() {
             </button>
 
             {showConfirmationPopup && (
-            <div className="relative my-6 flex w-full ">
-              <div className="bg-black-600 text-white text-sm p-6 rounded-xl border border-[#2F2F2F] max-w-sm">
+            <div className="relative my-6 flex w-full justify-center">
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.5 }}
+                  className="bg-black-600 text-white text-sm p-6 rounded-xl border border-[#2F2F2F] w-full max-w-lg"
+                >
                 <p>Are you sure you want to reset your password?</p>
                 <div className="mt-2 flex gap-2 justify-end">
                   <button
@@ -258,9 +266,9 @@ export default function LoginPage() {
                   >
                     No
                   </button>
-                </div>
+                  </div>
+                  </motion.div>
               </div>
-            </div>
           )}
 
             {
