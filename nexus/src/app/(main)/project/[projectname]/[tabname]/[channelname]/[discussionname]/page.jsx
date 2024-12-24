@@ -358,7 +358,27 @@ export default function DiscussionChat({ params }) {
   const replyMessage = async (messageID, recipientID) => {
     try {
       setReplying(true);
+
+      const { data: profileData, error: profileError } = await supabase 
+            .from("profiles") 
+            .select("username")
+            .eq("id", recipientID)
+            .single()
+        if (profileError) {
+            console.log("Error getting profile data from userIDtoUsername:", profileError.message);
+            throw profileError;
+        }
+        if(!profileError) {
+            console.log("Profile username:", profileData.username);
+            console.log("Username from profile data:", profileData.username);
+        }
+
       // setReplyingMessage(messageID);
+      // const fetchedUsername = await getUsernameByID(recipientID);
+      // console.log("Fetched Username", fetchedUsername);
+      let username = profileData.username;
+      console.log("Username", username)
+      setReplyingMessage(username);
       console.log("Message", replyingMessage)
       console.log("Starting replyMessage with:", { messageID, recipientID });
       console.log("Using table name:", tableName);
@@ -478,7 +498,9 @@ export default function DiscussionChat({ params }) {
                                       </button>
                                       <button onClick={() => { 
                                           replyMessage(message.id, messageUserID);
-                                          setReplyingMessage(messageUserID)
+                                          // setReplyingMessage( getUsernameByID(messageUserID));
+                                          console.log('Message User ID',messageUserID);
+                                          // console.log('Message User ID',replyingMessage);
                                         }} className="cursor-pointer opacity-75 hover:opacity-100">
                                         <ReplyIcon />
                                       </button>
@@ -526,10 +548,9 @@ export default function DiscussionChat({ params }) {
       </div>
 
       {/* Input Section - Fixed at bottom */}
-      <section className={`${replying ? `flex-col space-y-2`: ` flex`} rounded-[25px] shrink-0 mx-5 mb-5  items-start border border-black bg-blackLight`}>
-        <div className={`shrink-0 flex items-start px-2 py-[6px] w-full p-4 ${replying ? `flex h-max` : `hidden`}`}>
-            <p className="text-sm text-white">Replying to</p>
-            <ConvertUserInfo getNameOnly={true} user_id={replyingMessage} />
+      <section className={`${replying ? `flex-col space-y-1`: ` flex`} rounded-[25px] shrink-0 mx-5 mb-5 items-start border border-black bg-blackLight`}>
+        <div className={`shrink-0 flex items-start py-2 px-3 ${replying ? `flex h-5` : `hidden`}`}>
+            <p className="text-sm text-white">Replying to <span className="font-bold">{replyingMessage}</span></p>
             <button onClick={cancelReply} className="ml-auto font-bold text-white hover:text-white/80">x</button>
         </div>
         <div className="shrink-0 flex items-start px-2 py-[6px] w-full">

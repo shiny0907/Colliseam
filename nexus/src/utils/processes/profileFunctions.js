@@ -15,6 +15,7 @@ export async function getUsernameByID(userID) {
         }
         if(!profileError) {
             console.log("Profile username:", profileData.username);
+            console.log("Username from profile data:", profileData.username);
             return profileData.username;
         }
     } catch (error) {
