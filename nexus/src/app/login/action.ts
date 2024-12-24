@@ -103,7 +103,7 @@ export async function ResetPassword(email: string) {
   redirect("/confirmation");
 }
 
-export async function sendResetPassword(formData: FormData, searchParams: {searchParams: { code: string };}) {
+export async function sendResetPassword(formData: FormData, searchParams: any) {
   const supabase = createClient();
   const {
     data: { session },
@@ -112,8 +112,6 @@ export async function sendResetPassword(formData: FormData, searchParams: {searc
   if (session) return redirect('/');
 
   const newPassword = formData.get("reset-password1") as string;
-  // ignore this warning idk why it's there, i couldn't find a way to fix it
-  // the code works fine:)
   const urlCode = searchParams.code;
   console.log(urlCode);
 
