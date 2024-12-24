@@ -45,7 +45,7 @@ export async function signup(formData: FormData) {
   }
 
   revalidatePath("/confirmation", "layout");
-  redirect("/confirmation");
+  redirect(`/confirmation?message=${data.email}`);
 }
 
 export async function signInWithGoogle() {
@@ -100,7 +100,7 @@ export async function ResetPassword(email: string) {
   }
 
   revalidatePath("/confirmation", "layout");
-  redirect("/confirmation");
+  redirect(`/confirmation?message=${email}`);
 }
 
 export async function sendResetPassword(formData: FormData, searchParams: any) {
