@@ -19,7 +19,6 @@ import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-o
 import styles from "@/app/ui/styles.module.css";
 import { addMemberToDiscussionTable } from "@/utils/processes/discussionFunctions"
 import { getUsernameByID } from "@/utils/processes/profileFunctions"
-import { getDiscussionMessageById } from "@/utils/processes/messageFunctions"
 
 export default function DiscussionChat({ params }) {
   const supabase = createClient();
@@ -392,6 +391,7 @@ export default function DiscussionChat({ params }) {
     setReplyingMessage("");
     setReplyingInfo(null);
   }
+  
 
   return (<>
     <div className="flex h-screen flex-col overflow-hidden">
