@@ -5,6 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import { usePathname } from "next/navigation";
 
 import ConvertUserInfo from "@/app/(main)/project/[projectname]/[tabname]/components/convertUserInfo";
+import ConvertIDToMessage from "@/app/(main)/project/[projectname]/[tabname]/components/ConvertIDToMessage";
 import MessageTimestamp from "@/app/(main)/project/[projectname]/[tabname]/components/MessageTimestamp";
 import { MdOutlineGifBox } from "react-icons/md";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
@@ -439,20 +440,25 @@ export default function DiscussionChat({ params }) {
                     const userID = user?.id;
                     const messageUserID = messageGroup[0].user_id;
                     const isSender = userID === messageUserID;
+                    const previousMessagesCount = groupIndex;
+                    // console.log("RecipientID",messageGroup[0].replyingTo?.recipientID);
 
                     return (
                       <article
                         className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
                         key={groupIndex}
                       >
-                        <ConvertUserInfo user_id={messageUserID} />
+                        <div className="flex flex-col items-center justify-center space-y-2">
+                          <div style={{ height: previousMessagesCount * 4}} className={`${messageGroup[0].replyingTo ? "" : "hidden"} bg-translate h-12 w-8  border-blackLighter border-t-2 border-b-0 ${isSender ? "mr-7 rounded-tr-2xl border-r-2 border-l-0" : "ml-7 rounded-tl-2xl border-l-2 border-r-0"}`}/>
+                          <ConvertUserInfo user_id={messageUserID} />
+                        </div>
 
                         <div className="flex w-full flex-col">
                           <div
                             className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
                             style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
                           >
-                            <ConvertUserInfo getNameOnly user_id={messageUserID} className={"text-white/75"} />
+                            <ConvertUserInfo getNameOnly user_id={messageUserID} className={`${messageGroup[0].replyingTo ? "hidden" : ""} text-white/75`} />
                             <div className="hidden group-hover:block">
                               <MessageTimestamp date={messageGroup[0].created_at} />
                             </div>
@@ -486,6 +492,23 @@ export default function DiscussionChat({ params }) {
 
                               return (
                                 <div className="group/small mt-1 w-full" key={index}>
+                                  <div className={`${message.replyingTo ? "" : "hidden"} flex w-full flex-col opacity-70`}>
+                                    <div className={`${isSender ? "ml-auto" : ""} flex items-center space-x-2 mb-2`}>
+                                      <ConvertUserInfo user_id={message.replyingTo?.recipientID} imageSize={15} className={`${isSender ? "ml-auto" : "mr-auto"} text-white/75`} />
+                                      <ConvertUserInfo getNameOnly user_id={message.replyingTo?.recipientID} className={`${isSender ? "mr-auto" : "ml-auto"} text-sm text-white/75`} />
+                                    </div>
+                                    <div // show replied message
+                                      className={`${message.replyingTo ? `flex mb-2` : `hidden`} relative w-fit max-w-[75%] bg-blackLight/75 px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem]" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
+                                      style={{ wordBreak: "break-word" }}
+                                    >
+                                      <ConvertIDToMessage 
+                                        messageTable={tableName} 
+                                        messageID={message.replyingTo?.messageID} 
+                                        className={"bg-blackLight/75"} 
+                                      />
+                                    </div>
+                                    
+                                  </div>
                                   <div
                                     className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                                     style={{ wordBreak: "break-word" }}
@@ -496,7 +519,7 @@ export default function DiscussionChat({ params }) {
                                       <button className="cursor-pointer opacity-75 hover:opacity-100">
                                         <EmojiIcon />
                                       </button>
-                                      <button onClick={() => { 
+                                      <button onClick={() => { // replying
                                           replyMessage(message.id, messageUserID);
                                           // setReplyingMessage( getUsernameByID(messageUserID));
                                           console.log('Message User ID',messageUserID);
