@@ -28,7 +28,7 @@ export default function DiscussionChat({ params }) {
   const projectName = pathname.split("/")[2];
   const categoryName = pathname.split("/")[3];
   const channelName = pathname.split("/")[4].replace(/%20/g, " ");
-//   console.log(tableName);
+//   console.log(tableName); 
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
