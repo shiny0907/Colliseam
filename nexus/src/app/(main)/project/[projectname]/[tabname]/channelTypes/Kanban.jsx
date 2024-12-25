@@ -75,7 +75,7 @@ export default function Kanban({ prjName, category, chName }) {
                 throw error
             }
             if(!error){
-                // console.log('Number of Sections', data.length)
+                console.log('Number of Sections', data.length)
                 setNumSections(data.length)
             }
         } catch(error) {
@@ -114,59 +114,56 @@ export default function Kanban({ prjName, category, chName }) {
     }, {});
 
     return (<>
-        <div className="flex flex-col min-h-screen overflow-x-auto">
+        <div className="flex flex-col min-h-screen w-full pr-20">
             <nav className="p-5 text-white font-bold top-0 w-full flex justify-between items-center">
                 <div className="flex items-center gap-2">
                     <Image alt="Kanban Icon" className="size-6" src={kanban} />
                     <h1 className="text-2xl">{chName}</h1>
                 </div>
             </nav>
-            <div className="flex flex-grow overflow-x-auto">
-                <div className={`flex flex-grow overflow-x-auto ${numSections === 0 ? 'items-center justify-center' : 'space-x-4 p-5 font-bold text-white'}`}>
-                    {numSections === 0 && 
-                        <div className="w-full h-full text-white flex flex-col space-y-4 items-center justify-center">
-                            <h1 className="text-neutral-500 text-xl font-bold">Welcome to the Kanban Board!</h1>
-                            <h1 className="text-neutral-500 text-xl font-bold">This is where you can manage your tasks.</h1>
-                            <h1 className="text-neutral-500 text-xl font-bold text-center">You can start by creating a section title <br/> for your tasks to get started!</h1>
-                            {/* <button onClick={} className="bg-primary font-bold text-white px-4 py-2 rounded-full">Create Section</button> */}
-                            <button onClick={() => { onOpen; onOpenChange(false); }} className="bg-primary font-bold text-white px-4 py-2 rounded-full">Create Section</button>
-                        </div>
-                    }
-                    {numSections !== 0 && 
-                        <>
-                        
-                            {Object.entries(groupedBoards).map(([sectionTitle, boards]) => (
-                                <div key={sectionTitle} className="flex flex-col space-y-2 h-auto">
-                                    <div className="flex justify-between items-center mb-2">
-                                        <h1 className="text-lg font-bold text-white">{sectionTitle}</h1>
-                                        <button onClick={() => {changeOpen(); setSectionTitle(sectionTitle)}}>
-                                            <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-                                            </svg>
-                                        </button>
-                                    </div>
-                                    {boards.map((board) => (
-                                        <div key={board.id} className="flex">
-                                            <TaskCard 
-                                                title={board?.title} 
-                                                description={board?.description} 
-                                                tags={board?.tags} 
-                                                assignedMembers={board?.assignedMembers} 
-                                                priorityLevel={board?.priorityLevel}
-                                                dueDate={board.dueDate}
-                                            />
-                                        </div>
-                                    ))}
+            <div className="flex flex-grow overflow-x-scroll flex-shrink-0 scroll-smooth">
+            <div className={`flex flex-grow flex-shrink-0 ${numSections === 0 ? 'items-center justify-center' : 'space-x-4 p-5 font-bold text-white'}`}>
+                {numSections === 0 && 
+                    <div className="w-full h-full text-white flex flex-col space-y-4 items-center justify-center">
+                        <h1 className="text-neutral-500 text-xl font-bold">Welcome to the Kanban Board!</h1>
+                        <h1 className="text-neutral-500 text-xl font-bold">This is where you can manage your tasks.</h1>
+                        <h1 className="text-neutral-500 text-xl font-bold text-center">You can start by creating a section title <br/> for your tasks to get started!</h1>
+                        <button onClick={() => { onOpen; onOpenChange(false); }} className="bg-primary font-bold text-white px-4 py-2 rounded-full">Create Section</button>
+                    </div>
+                }
+                {numSections !== 0 && 
+                    <>
+                        {Object.entries(groupedBoards).map(([sectionTitle, boards]) => (
+                            <div key={sectionTitle} className={`w-full flex flex-col flex-grow space-y-2 h-auto overflow-x-scroll`}>
+                                <div className="w-full flex justify-between items-center mb-2 ">
+                                    <h1 className="text-lg font-bold text-white">{sectionTitle}</h1>
+                                    <button onClick={() => {changeOpen(); setSectionTitle(sectionTitle)}}>
+                                        <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                                        </svg>
+                                    </button>
                                 </div>
-                            ))}
-                        
-                            <div className="w-full h-full flex items-center justify-center">
-                                <button onClick={onOpen} className="bg-primary border-0 border-blackLighter hover:bg-black hover:border-2 hover:border-blackLighter transition-all duration-300 ease-in-out  font-bold text-white px-4 py-2 rounded-full h-max">Create Section</button>
+                                {boards.map((board) => (
+                                    <div key={board.id} className={`flex space-x-4`}>
+                                        <TaskCard 
+                                            title={board?.title} 
+                                            description={board?.description} 
+                                            tags={board?.tags} 
+                                            assignedMembers={board?.assignedMembers} 
+                                            priorityLevel={board?.priorityLevel}
+                                            dueDate={board.dueDate}
+                                        />
+                                    </div>
+                                ))}
                             </div>
-                        </>
-                    }
-                </div>
+                        ))}
+                        <div className="w-full h-full flex items-center justify-center">
+                            <button onClick={onOpen} className="bg-primary border-0 border-blackLighter hover:bg-black hover:border-2 hover:border-blackLighter transition-all duration-300 ease-in-out font-bold text-white px-4 py-2 rounded-full h-max">Create Section</button>
+                        </div>
+                    </>
+                }
             </div>
+        </div>
         </div>
         
         <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">

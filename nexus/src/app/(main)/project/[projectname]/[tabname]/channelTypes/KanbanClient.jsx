@@ -147,7 +147,7 @@ export default function KanbanClient() {
                                         </button>
                                     </div>
                                     {boards.map((board) => (
-                                        <div key={board.id} className="flex">
+                                        <div key={board.id} className="flex flex-grow w-72 overflow-x-scroll">
                                             <TaskCard 
                                                 title={board?.title} 
                                                 description={board?.description} 

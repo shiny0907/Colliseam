@@ -277,6 +277,7 @@ export default function DiscussionChat({ params }) {
       }
       setNewMessage("");
       setReplying(false);
+      setReplyingInfo(null)
       
       // Update last fetch time and trigger immediate fetch
       lastFetchTimeRef.current = Date.now();
