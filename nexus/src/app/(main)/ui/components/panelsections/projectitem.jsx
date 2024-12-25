@@ -7,16 +7,20 @@ export default function ProjectItem({ isPinned = false, name, title, image }) {
     title = title.slice(0, 10) + "...";
   }
   return (
-    <Link href={`/project/${name}`} className="w-full rounded-full">
-      {image !== `'''default.jpg''::text'::text` && (
-        <Image
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/${image}`}
-          alt={`Project Icon for ${title} project`}
-          width={100}
-          height={100}
-          className="size-[51px] rounded-full border border-blackLight object-cover"
-        />
-      )}
-    </Link>
+    <div className="w-full rounded-full">
+      <Link href={`/project/${name}`} className="pointer-events-auto" draggable="false" onDragStart={(e) => e.preventDefault()}>
+        {image !== `'''default.jpg''::text'::text` && (
+          <Image
+            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/${image}`}
+            alt={`Project Icon for ${title} project`}
+            width={100}
+            height={100}
+            className="pointer-events-none size-[51px] select-none rounded-full border border-blackLight object-cover"
+            draggable="false"
+            onDragStart={(e) => e.preventDefault()}
+          />
+        )}
+      </Link>
+    </div>
   );
 }
