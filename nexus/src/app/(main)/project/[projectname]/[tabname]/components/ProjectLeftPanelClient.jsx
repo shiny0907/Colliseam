@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowLeft } from "react-icons/fa6";
@@ -10,10 +10,15 @@ import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
 
-export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, currentTabRoute, staticLinks, icons, discussionsInfo }) {
+export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
+  console.log("ProjectLeftPanelClient called. Pathname:", pathname);
+
+  let segments = pathname.split('/') || [];
+  let currentTabRoute = segments[segments.length - 1].replace(/%20/g, ' ');
 
   function openCreateChannelModal({chosenCategory}){
     setCategoryChosen(chosenCategory);

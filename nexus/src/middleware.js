@@ -19,7 +19,7 @@ async function checkUserLoggedIn() {
 export async function middleware(request) {
 
     // Add a new header x-current-path which passes the path to downstream components
-    const headers = new Headers(request.headers);
+    let headers = new Headers(request.headers);
     headers.set("x-current-path", request.nextUrl.pathname);
     headers.set("x-current-searchparams", request.nextUrl.searchParams);
     console.log("Current Path", request.nextUrl.pathname);

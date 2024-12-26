@@ -24,7 +24,7 @@ import { formatDistanceToNow } from 'date-fns';
 
 export default async function DiscussionBoard({ prjName, category, chName }) {
     const headerList = headers();
-    const pathname = headerList.get("x-current-path");
+    // const pathname = headerList.get("x-current-path");
     console.log("Parameters",prjName, category, chName);
     let defaultUrl =
       "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
@@ -34,12 +34,12 @@ export default async function DiscussionBoard({ prjName, category, chName }) {
 
     try {
       discussions = (await getDiscussionTable(prjName, category, chName));
-      console.log("Fetched Discussions:", discussions);
+      // console.log("Fetched Discussions:", discussions);
       avatarUrls = await usersInDiscussionAvatarUrls(prjName, category, chName);
 
 
-      console.log("Discussions state:", discussions);
-      console.log('Discussions length:', discussions.length);
+      // console.log("Discussions state:", discussions);
+      // console.log('Discussions length:', discussions.length);
 
     } catch (error) {
       console.error("Error getting discussions:", error.message);

@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { headers } from "next/headers";
-
+import { revalidatePath } from 'next/cache'
+import { getChannelTable, getAllProjectChannels } from "@/utils/processes/channelFunctions";
 import Calender from "../../../../../../../public/icons/project-calendar.svg";
 import Feed from "../../../../../../../public/icons/project-feed.svg";
 import Dashboard from "../../../../../../../public/icons/project-dashboard.svg";
@@ -15,13 +16,13 @@ import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 export default async function ProjectLeftPanel() {
   const supabase = createClient();
   const headerList = headers();
-  const pathname = headerList.get("x-current-path");
+  let pathname = headerList.get("x-current-path");
+  console.log("Pathname", pathname);
+  revalidatePath(`${pathname}`, 'page')
 
   // Get current path segments
-  const segments = pathname.split('/') || [];
-  const projectName = segments[2];
-  const currentTabRoute = segments[segments.length - 1].replace(/%20/g, ' ');
-  console.log("Current tab route:", currentTabRoute);
+  let segments = pathname.split('/') || [];
+  let projectName = segments[2];
 
   // Fetch project info
   const { data: projectInfo, error: projectError } = await supabase
@@ -45,6 +46,8 @@ export default async function ProjectLeftPanel() {
     console.error(channelsError);
     return null;
   }
+
+  
 
   const { data: discussionChannels, error: discussionChannelsError } = await supabase
     .from("project_discussions")
@@ -86,11 +89,27 @@ export default async function ProjectLeftPanel() {
     // }
   ];
 
+  const channelsLastUpdated = channelsInfo?.[channelsInfo.length - 1]?.lastUpdated;
+  console.log("Channel Last Updated:", channelsLastUpdated);
+
+  async function checkIfChannelsUpdated() {
+    "use server";
+    const checkChannel = await getAllProjectChannels(projectName);
+    // console.log("Check channel", checkChannel)
+    const mostRecentUpdate = checkChannel.reduce((prev, current) => {
+      return prev.id > current.id ? prev : current;
+    }).lastUpdated;
+    console.log("Most Recent Update:", mostRecentUpdate);
+
+    const didChange = channelsLastUpdated !== mostRecentUpdate
+
+    console.log("didChange?", didChange)
+  }
+
   return (
     <ProjectLeftPanelClient 
       projectInfo={projectInfo}
       channelsInfo={channelsInfo}
-      currentTabRoute={currentTabRoute}
       staticLinks={staticLinks}
       icons={{chat, kanban, discussion, speaker}}
       discussionsInfo={discussionChannelsData}
