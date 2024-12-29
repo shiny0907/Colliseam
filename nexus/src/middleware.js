@@ -16,6 +16,11 @@ async function checkUserLoggedIn() {
   return !!data.user;
 }
 
+function isMobileDevice(userAgent) {
+  const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
+  return mobileRegex.test(userAgent);
+}
+
 export async function middleware(request) {
 
     // Add a new header x-current-path which passes the path to downstream components
@@ -24,7 +29,13 @@ export async function middleware(request) {
     headers.set("x-current-searchparams", request.nextUrl.searchParams);
     console.log("Current Path", request.nextUrl.pathname);
 
-
+    const userAgent = request.headers.get("user-agent") || "";
+    if (isMobileDevice(userAgent) && !request.nextUrl.pathname.startsWith("/under-construction")) {
+      return NextResponse.redirect(new URL("/under-construction", request.url));
+    }
+    // if (request.nextUrl.pathname.startsWith("/under-construction") && !isMobileDevice(userAgent)) {
+    //   return NextResponse.redirect(new URL("/", request.url));
+    // }
 
   const supabase = createClient();
   const userLoggedIn = await checkUserLoggedIn();
