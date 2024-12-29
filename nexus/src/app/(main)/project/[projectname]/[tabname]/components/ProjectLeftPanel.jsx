@@ -24,7 +24,7 @@ export default async function ProjectLeftPanel() {
   let segments = pathname.split('/') || [];
   let projectName = segments[2];
 
-  // Fetch project info
+  // Fetch project info 
   const { data: projectInfo, error: projectError } = await supabase
     .from("projects")
     .select("*")
