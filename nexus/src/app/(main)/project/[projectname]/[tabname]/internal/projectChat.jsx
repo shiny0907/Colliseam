@@ -8,7 +8,7 @@ import MessageTimestamp from "../components/MessageTimestamp";
 import { MdOutlineGifBox } from "react-icons/md";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 
-import { EmojiIcon, ReplyIcon, UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
+import { EmojiIcon, ReplyIcon, OpenMemberListIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import { HiDotsHorizontal } from "react-icons/hi";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
@@ -174,7 +174,7 @@ export default function ProjectMessaging({ prjName }) {
     <div className="flex h-screen flex-col overflow-hidden">
       <div
         onClick={() => scrollToBottom("smooth")}
-        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-20 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >
         <BiChevronDown />
       </div>
@@ -182,7 +182,7 @@ export default function ProjectMessaging({ prjName }) {
       <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
         <h1 className="text-lg font-bold">Chat</h1>
         <button onClick={() => setShowMemberList((prev) => !prev)}>
-          <UserIcon size={25} />
+          <OpenMemberListIcon size={25} />
         </button>
       </nav>
 

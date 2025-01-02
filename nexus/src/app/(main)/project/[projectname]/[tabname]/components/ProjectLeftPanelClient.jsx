@@ -17,10 +17,10 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
   const [categoryChosen, setCategoryChosen] = useState("");
   console.log("ProjectLeftPanelClient called. Pathname:", pathname);
 
-  let segments = pathname.split('/') || [];
-  let currentTabRoute = segments[segments.length - 1].replace(/%20/g, ' ');
+  let segments = pathname.split("/") || [];
+  let currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");
 
-  function openCreateChannelModal({chosenCategory}){
+  function openCreateChannelModal({ chosenCategory }) {
     setCategoryChosen(chosenCategory);
     onOpen();
   }
@@ -119,22 +119,24 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                         </div>
                         {name}
                       </Link>
-                      {type === "Discussion" && discussionsInfo
-                        .filter(disc => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`).map((disc) => (
-                          <div className="flex flex-col border-l-[3px] border-blackLighter ml-8">
-                            {discussionsInfo
-                              .filter(disc => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`).map((disc) => (
-                                <Link
-                                  key={disc.id}
-                                  href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}/${disc.discussionName}`}
-                                  className={`ml-2.5 flex items-center gap-2 rounded-lg p-2.5 text-white text-sm font-medium hover:bg-[#222] ${currentTabRoute === disc.discussionName ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
-                                >
-                                  {disc.discussionName}
-                                </Link>
-                              ))}
-                          </div>
-                        ))
-                      }
+                      {type === "Discussion" &&
+                        discussionsInfo
+                          .filter((disc) => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`)
+                          .map((disc) => (
+                            <div className="ml-8 flex flex-col border-l-[3px] border-blackLighter">
+                              {discussionsInfo
+                                .filter((disc) => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`)
+                                .map((disc) => (
+                                  <Link
+                                    key={disc.id}
+                                    href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}/${disc.discussionName}`}
+                                    className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-sm font-medium text-white hover:bg-[#222] ${currentTabRoute === disc.discussionName ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
+                                  >
+                                    {disc.discussionName}
+                                  </Link>
+                                ))}
+                            </div>
+                          ))}
                     </div>
                   ))}
               </div>
@@ -147,7 +149,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
             onClick={() => router.push(`/project/${projectInfo?.name}`)}
             className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-[#222]/40"
           >
-            <FaArrowLeft className="text-xl hover:text-black" />
+            <FaArrowLeft className="text-xl" />
             <h1 className="text-sm font-bold">Back to Project Home</h1>
           </button>
         </div>

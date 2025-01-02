@@ -10,7 +10,7 @@ import MessageTimestamp from "@/app/(main)/project/[projectname]/[tabname]/compo
 import { MdOutlineGifBox } from "react-icons/md";
 import { BiChevronDown, BiPlus } from "react-icons/bi";
 
-import { EmojiIcon, ReplyIcon, UserIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
+import { EmojiIcon, ReplyIcon, OpenMemberListIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import { HiDotsHorizontal } from "react-icons/hi";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
@@ -18,18 +18,18 @@ import MembersList from "@/app/(main)/project/[projectname]/[tabname]/components
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
 
 import styles from "@/app/ui/styles.module.css";
-import { addMemberToDiscussionTable } from "@/utils/processes/discussionFunctions"
-import { getUsernameByID } from "@/utils/processes/profileFunctions"
+import { addMemberToDiscussionTable } from "@/utils/processes/discussionFunctions";
+import { getUsernameByID } from "@/utils/processes/profileFunctions";
 
 export default function DiscussionChat({ params }) {
   const supabase = createClient();
   const pathname = usePathname();
   let path = pathname.split("/");
-  let tableName = path[2]+"_" + path[3] + "_"+ path[4].split("?")[0]+"_" + params.discussionname+"_"+"discussion";
+  let tableName = path[2] + "_" + path[3] + "_" + path[4].split("?")[0] + "_" + params.discussionname + "_" + "discussion";
   const projectName = pathname.split("/")[2];
   const categoryName = pathname.split("/")[3];
   const channelName = pathname.split("/")[4].replace(/%20/g, " ");
-//   console.log(tableName); 
+  //   console.log(tableName);
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
@@ -43,7 +43,7 @@ export default function DiscussionChat({ params }) {
   const [replyingInfo, setReplyingInfo] = useState({
     messageID: null,
     senderID: null,
-    recipientID: null
+    recipientID: null,
   });
 
   const intervalRef = useRef(null);
@@ -64,7 +64,7 @@ export default function DiscussionChat({ params }) {
   const scrollToBottom = (behavior = "smooth") => {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTo({
-        top: chatContainerRef.current.scrollHeight+5,
+        top: chatContainerRef.current.scrollHeight + 5,
         behavior,
       });
       // console.log('Scroll Height',chatContainerRef.current.scrollHeight);
@@ -73,12 +73,9 @@ export default function DiscussionChat({ params }) {
 
   async function fetchMessages() {
     const fetchStart = Date.now();
-    
+
     try {
-      const { data, error } = await supabase
-        .from(`${tableName}`)
-        .select("*")
-        .order("created_at", { ascending: true });
+      const { data, error } = await supabase.from(`${tableName}`).select("*").order("created_at", { ascending: true });
 
       if (error) {
         console.error("Error fetching messages:", error);
@@ -149,15 +146,19 @@ export default function DiscussionChat({ params }) {
 
         channel = supabase
           .channel(tableName)
-          .on("postgres_changes", {
-            event: "*",
-            schema: "public",
-            table: tableName,
-          }, () => {
-            if (mounted) {
-              fetchMessages();
-            }
-          })
+          .on(
+            "postgres_changes",
+            {
+              event: "*",
+              schema: "public",
+              table: tableName,
+            },
+            () => {
+              if (mounted) {
+                fetchMessages();
+              }
+            },
+          )
           .subscribe();
 
         // Set up dynamic interval
@@ -168,7 +169,6 @@ export default function DiscussionChat({ params }) {
             fetchMessages();
           }
         }, 100); // Check every 100ms, but fetch based on connectionSpeedRef
-
       } catch (error) {
         console.error("Error fetching user or subscribing to messages:", error);
       }
@@ -236,8 +236,6 @@ export default function DiscussionChat({ params }) {
   };
 
   useEffect(() => {
-    
-
     const container = chatContainerRef.current;
     if (container) {
       container.addEventListener("scroll", handleScroll);
@@ -249,7 +247,10 @@ export default function DiscussionChat({ params }) {
     e.preventDefault(); // Prevent default form submission behavior
     inputRef.current.style.height = "25px"; // Reset input height
 
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
     if (userError) throw userError;
     if (!newMessage.trim() || !user) return;
 
@@ -258,12 +259,10 @@ export default function DiscussionChat({ params }) {
       const messageData = {
         content: newMessage.trim(),
         user_id: user.id,
-        replyingTo: replyingInfo
+        replyingTo: replyingInfo,
       };
 
-      const { error } = await supabase
-        .from(`${tableName}`)
-        .insert(messageData);
+      const { error } = await supabase.from(`${tableName}`).insert(messageData);
 
       if (error) {
         console.error("Error inserting message:", error);
@@ -277,8 +276,8 @@ export default function DiscussionChat({ params }) {
       }
       setNewMessage("");
       setReplying(false);
-      setReplyingInfo(null)
-      
+      setReplyingInfo(null);
+
       // Update last fetch time and trigger immediate fetch
       lastFetchTimeRef.current = Date.now();
       await fetchMessages();
@@ -290,10 +289,11 @@ export default function DiscussionChat({ params }) {
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-        if (Date.now() - lastFetchTimeRef.current >= 1000) { // Fetch every second
-            lastFetchTimeRef.current = Date.now();
-            fetchMessages();
-        }
+      if (Date.now() - lastFetchTimeRef.current >= 1000) {
+        // Fetch every second
+        lastFetchTimeRef.current = Date.now();
+        fetchMessages();
+      }
     }, 1000); // Check every second
 
     return () => clearInterval(intervalId); // Cleanup on unmount
@@ -301,7 +301,10 @@ export default function DiscussionChat({ params }) {
 
   async function checkUserAdded() {
     try {
-      const { data: { user }, error: userError, } = await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
       if (userError) throw userError;
 
       const username = await getUsernameByID(user.id);
@@ -328,7 +331,7 @@ export default function DiscussionChat({ params }) {
 
   async function handleMemberAddition(username) {
     try {
-      if(!userAdded) {
+      if (!userAdded) {
         await addMemberToDiscussionTable(projectName, categoryName, channelName, username);
         setUserAdded(true);
       }
@@ -340,16 +343,13 @@ export default function DiscussionChat({ params }) {
 
   const deleteMessage = async (messageID) => {
     try {
-      const { error } = await supabase
-        .from(tableName)
-        .delete()
-        .eq('id', messageID);
-      
+      const { error } = await supabase.from(tableName).delete().eq("id", messageID);
+
       if (error) {
         console.error("Error deleting message:", error);
         return;
       }
-      
+
       // Fetch messages to update the UI
       await fetchMessages();
     } catch (error) {
@@ -361,31 +361,30 @@ export default function DiscussionChat({ params }) {
     try {
       setReplying(true);
 
-      const { data: profileData, error: profileError } = await supabase 
-            .from("profiles") 
-            .select("username")
-            .eq("id", recipientID)
-            .single()
-        if (profileError) {
-            console.log("Error getting profile data from userIDtoUsername:", profileError.message);
-            throw profileError;
-        }
-        if(!profileError) {
-            console.log("Profile username:", profileData.username);
-            console.log("Username from profile data:", profileData.username);
-        }
+      const { data: profileData, error: profileError } = await supabase.from("profiles").select("username").eq("id", recipientID).single();
+      if (profileError) {
+        console.log("Error getting profile data from userIDtoUsername:", profileError.message);
+        throw profileError;
+      }
+      if (!profileError) {
+        console.log("Profile username:", profileData.username);
+        console.log("Username from profile data:", profileData.username);
+      }
 
       // setReplyingMessage(messageID);
       // const fetchedUsername = await getUsernameByID(recipientID);
       // console.log("Fetched Username", fetchedUsername);
       let username = profileData.username;
-      console.log("Username", username)
+      console.log("Username", username);
       setReplyingMessage(username);
-      console.log("Message", replyingMessage)
+      console.log("Message", replyingMessage);
       console.log("Starting replyMessage with:", { messageID, recipientID });
       console.log("Using table name:", tableName);
 
-      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
       if (userError) {
         console.error("Auth error:", userError);
         setReplying(false);
@@ -396,255 +395,271 @@ export default function DiscussionChat({ params }) {
       const replyInfo = {
         messageID: messageID,
         senderID: user.id,
-        recipientID: recipientID
+        recipientID: recipientID,
       };
       console.log("Setting reply info:", replyInfo);
       setReplyingInfo(replyInfo);
-      
+
       console.log("Reply state:", { replying, replyInfo });
     } catch (error) {
       console.error("Error in replyMessage:", error);
       setReplying(false);
     }
-  }
+  };
 
   const cancelReply = () => {
     setReplying(false);
     setReplyingMessage("");
     setReplyingInfo(null);
-  }
-  
+  };
 
-  return (<>
-    <div className="flex h-screen flex-col overflow-hidden">
-      <div
-        onClick={() => scrollToBottom()}
-        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
-      >
-        <BiChevronDown />
-      </div>
+  return (
+    <>
+      <div className="flex h-screen flex-col overflow-hidden">
+        <div
+          onClick={() => scrollToBottom()}
+          className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-20 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+        >
+          <BiChevronDown />
+        </div>
 
-      <nav className="flex shrink-0 justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
-        <h1 className="text-lg font-bold">{params.discussionname}</h1>
-        <button onClick={() => setShowMemberList((prev) => !prev)}>
-          <UserIcon size={25} />
-        </button>
-      </nav>
+        <nav className="flex shrink-0 justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
+          <h1 className="text-lg font-bold">{params.discussionname}</h1>
+          <button onClick={() => setShowMemberList((prev) => !prev)}>
+            <OpenMemberListIcon size={25} />
+          </button>
+        </nav>
 
-      <div className="relative flex-1 overflow-hidden">
-        <section className="h-full flex grow flex-col">
-          <div className="flex-1 overflow-y-auto" >
-            <div className="flex h-full flex-col justify-end">
-              <div className="flex flex-col gap-1 py-5 overflow-y-scroll mx-5 scroll" ref={chatContainerRef} onScroll={handleScroll}>
-                {Array.isArray(messages) &&
-                  messages.map((messageGroup, groupIndex) => {
-                    const userID = user?.id;
-                    const messageUserID = messageGroup[0].user_id;
-                    const isSender = userID === messageUserID;
-                    const previousMessagesCount = groupIndex;
-                    // console.log("RecipientID",messageGroup[0].replyingTo?.recipientID);
+        <div className="relative flex-1 overflow-hidden">
+          <section className="flex h-full grow flex-col">
+            <div className="flex-1 overflow-y-auto">
+              <div className="flex h-full flex-col justify-end">
+                <div className="scroll mx-5 flex flex-col gap-1 overflow-y-scroll py-5" ref={chatContainerRef} onScroll={handleScroll}>
+                  {Array.isArray(messages) &&
+                    messages.map((messageGroup, groupIndex) => {
+                      const userID = user?.id;
+                      const messageUserID = messageGroup[0].user_id;
+                      const isSender = userID === messageUserID;
+                      const previousMessagesCount = groupIndex;
+                      // console.log("RecipientID",messageGroup[0].replyingTo?.recipientID);
 
-                    return (
-                      <article
-                        className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
-                        key={groupIndex}
-                      >
-                        <div className="flex flex-col items-center justify-center space-y-2">
-                          <div style={{ height: previousMessagesCount * 4}} className={`${messageGroup[0].replyingTo ? "" : "hidden"} bg-translate h-12 w-8  border-blackLighter border-t-2 border-b-0 ${isSender ? "mr-7 rounded-tr-2xl border-r-2 border-l-0" : "ml-7 rounded-tl-2xl border-l-2 border-r-0"}`}/>
-                          <ConvertUserInfo user_id={messageUserID} />
-                        </div>
-
-                        <div className="flex w-full flex-col">
-                          <div
-                            className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
-                            style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
-                          >
-                            <ConvertUserInfo getNameOnly user_id={messageUserID} className={`${messageGroup[0].replyingTo ? "hidden" : ""} text-white/75`} />
-                            <div className="hidden group-hover:block">
-                              <MessageTimestamp date={messageGroup[0].created_at} />
-                            </div>
+                      return (
+                        <article
+                          className={`group flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"} }`}
+                          key={groupIndex}
+                        >
+                          <div className="flex flex-col items-center justify-center space-y-2">
+                            <div
+                              style={{ height: previousMessagesCount * 4 }}
+                              className={`${messageGroup[0].replyingTo ? "" : "hidden"} bg-translate h-12 w-8 border-b-0 border-t-2 border-blackLighter ${isSender ? "mr-7 rounded-tr-2xl border-l-0 border-r-2" : "ml-7 rounded-tl-2xl border-l-2 border-r-0"}`}
+                            />
+                            <ConvertUserInfo user_id={messageUserID} />
                           </div>
 
-                          <div className={`flex w-full flex-col`}>
-                            {messageGroup.map((message, index) => {
-                              const isFirstMessage = index === 0;
-                              const isLastMessage = index === messageGroup.length - 1;
-                              const isMiddleMessage = !isFirstMessage && !isLastMessage;
+                          <div className="flex w-full flex-col">
+                            <div
+                              className="mt-1 flex items-center gap-2 text-sm font-medium text-white/80"
+                              style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
+                            >
+                              <ConvertUserInfo
+                                getNameOnly
+                                user_id={messageUserID}
+                                className={`${messageGroup[0].replyingTo ? "hidden" : ""} text-white/75`}
+                              />
+                              <div className="hidden group-hover:block">
+                                <MessageTimestamp date={messageGroup[0].created_at} />
+                              </div>
+                            </div>
 
-                              const borderRadiusClass = (() => {
-                                if (messageGroup.length === 1) {
-                                  return "rounded-[1.25rem]";
-                                }
+                            <div className={`flex w-full flex-col`}>
+                              {messageGroup.map((message, index) => {
+                                const isFirstMessage = index === 0;
+                                const isLastMessage = index === messageGroup.length - 1;
+                                const isMiddleMessage = !isFirstMessage && !isLastMessage;
 
-                                if (isFirstMessage) {
-                                  return "rounded-t-[1.25rem] rounded-b-[4px]";
-                                }
+                                const borderRadiusClass = (() => {
+                                  if (messageGroup.length === 1) {
+                                    return "rounded-[1.25rem]";
+                                  }
 
-                                if (isLastMessage) {
-                                  return "rounded-t-[4px] rounded-b-[1.25rem]";
-                                }
+                                  if (isFirstMessage) {
+                                    return "rounded-t-[1.25rem] rounded-b-[4px]";
+                                  }
 
-                                if (isMiddleMessage) {
-                                  return "rounded-[4px]";
-                                }
+                                  if (isLastMessage) {
+                                    return "rounded-t-[4px] rounded-b-[1.25rem]";
+                                  }
 
-                                return "";
-                              })();
+                                  if (isMiddleMessage) {
+                                    return "rounded-[4px]";
+                                  }
 
-                              return (
-                                <div className="group/small mt-1 w-full" key={index}>
-                                  <div className={`${message.replyingTo ? "" : "hidden"} flex w-full flex-col opacity-70`}>
-                                    <div className={`${isSender ? "ml-auto" : ""} flex items-center space-x-2 mb-2`}>
-                                      <ConvertUserInfo user_id={message.replyingTo?.recipientID} imageSize={15} className={`${isSender ? "ml-auto" : "mr-auto"} text-white/75`} />
-                                      <ConvertUserInfo getNameOnly user_id={message.replyingTo?.recipientID} className={`${isSender ? "mr-auto" : "ml-auto"} text-sm text-white/75`} />
+                                  return "";
+                                })();
+
+                                return (
+                                  <div className="group/small mt-1 w-full" key={index}>
+                                    <div className={`${message.replyingTo ? "" : "hidden"} flex w-full flex-col opacity-70`}>
+                                      <div className={`${isSender ? "ml-auto" : ""} mb-2 flex items-center space-x-2`}>
+                                        <ConvertUserInfo
+                                          user_id={message.replyingTo?.recipientID}
+                                          imageSize={15}
+                                          className={`${isSender ? "ml-auto" : "mr-auto"} text-white/75`}
+                                        />
+                                        <ConvertUserInfo
+                                          getNameOnly
+                                          user_id={message.replyingTo?.recipientID}
+                                          className={`${isSender ? "mr-auto" : "ml-auto"} text-sm text-white/75`}
+                                        />
+                                      </div>
+                                      <div // show replied message
+                                        className={`${message.replyingTo ? `mb-2 flex` : `hidden`} relative w-fit max-w-[75%] bg-blackLight/75 px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem]" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
+                                        style={{ wordBreak: "break-word" }}
+                                      >
+                                        <ConvertIDToMessage
+                                          messageTable={tableName}
+                                          messageID={message.replyingTo?.messageID}
+                                          className={"bg-blackLight/75"}
+                                        />
+                                      </div>
                                     </div>
-                                    <div // show replied message
-                                      className={`${message.replyingTo ? `flex mb-2` : `hidden`} relative w-fit max-w-[75%] bg-blackLight/75 px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem]" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
+                                    <div
+                                      className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
                                       style={{ wordBreak: "break-word" }}
                                     >
-                                      <ConvertIDToMessage 
-                                        messageTable={tableName} 
-                                        messageID={message.replyingTo?.messageID} 
-                                        className={"bg-blackLight/75"} 
-                                      />
-                                    </div>
-                                    
-                                  </div>
-                                  <div
-                                    className={`relative w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass}`}
-                                    style={{ wordBreak: "break-word" }}
-                                  >
-                                    <div
-                                      className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
-                                    >
-                                      <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                        <EmojiIcon />
-                                      </button>
-                                      <button onClick={() => { // replying
-                                          replyMessage(message.id, messageUserID);
-                                          // setReplyingMessage( getUsernameByID(messageUserID));
-                                          console.log('Message User ID',messageUserID);
-                                          // console.log('Message User ID',replyingMessage);
-                                        }} className="cursor-pointer opacity-75 hover:opacity-100">
-                                        <ReplyIcon />
-                                      </button>
-                                      {isSender && (
-                                        <Dropdown>
-                                          <DropdownTrigger>
-                                            <button className="cursor-pointer">
-                                              <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                                            </button>
-                                          </DropdownTrigger>
-                                          <DropdownMenu 
-                                            aria-label="Message actions"
-                                            className="bg-black border border-white/10 rounded-xl"
-                                          >
-                                            <DropdownItem
-                                              key="delete"
-                                              className="text-danger rounded-xl hover:bg-blackLighter"
-                                              color=""
-                                              onClick={() => deleteMessage(message.id)}
-                                            >
-                                              Delete Message
-                                            </DropdownItem>
-                                          </DropdownMenu>
-                                        </Dropdown>
-                                      )}
-                                    </div>
+                                      <div
+                                        className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                                      >
+                                        <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                          <EmojiIcon />
+                                        </button>
+                                        <button
+                                          onClick={() => {
+                                            // replying
+                                            replyMessage(message.id, messageUserID);
+                                            // setReplyingMessage( getUsernameByID(messageUserID));
+                                            console.log("Message User ID", messageUserID);
+                                            // console.log('Message User ID',replyingMessage);
+                                          }}
+                                          className="cursor-pointer opacity-75 hover:opacity-100"
+                                        >
+                                          <ReplyIcon />
+                                        </button>
+                                        {isSender && (
+                                          <Dropdown>
+                                            <DropdownTrigger>
+                                              <button className="cursor-pointer">
+                                                <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                                              </button>
+                                            </DropdownTrigger>
+                                            <DropdownMenu aria-label="Message actions" className="rounded-xl border border-white/10 bg-black">
+                                              <DropdownItem
+                                                key="delete"
+                                                className="rounded-xl text-danger hover:bg-blackLighter"
+                                                color=""
+                                                onClick={() => deleteMessage(message.id)}
+                                              >
+                                                Delete Message
+                                              </DropdownItem>
+                                            </DropdownMenu>
+                                          </Dropdown>
+                                        )}
+                                      </div>
 
-                                    <div className="whitespace-pre-wrap text-white">
-                                      {message.content && <MessageWithReadMore text={message.content} />}
+                                      <div className="whitespace-pre-wrap text-white">
+                                        {message.content && <MessageWithReadMore text={message.content} />}
+                                      </div>
                                     </div>
                                   </div>
-                                </div>
-                              );
-                            })}
+                                );
+                              })}
+                            </div>
                           </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                <div className="-mt-2" ref={chatEndRef} />
+                        </article>
+                      );
+                    })}
+                  <div className="-mt-2" ref={chatEndRef} />
+                </div>
               </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Input Section - Fixed at bottom */}
+        <section
+          className={`${replying ? `flex-col space-y-1` : `flex`} mx-5 mb-5 shrink-0 items-start rounded-[25px] border border-black bg-blackLight`}
+        >
+          <div className={`flex shrink-0 items-start px-3 py-2 ${replying ? `flex h-5` : `hidden`}`}>
+            <p className="text-sm text-white">
+              Replying to <span className="font-bold">{replyingMessage}</span>
+            </p>
+            <button onClick={cancelReply} className="ml-auto font-bold text-white hover:text-white/80">
+              x
+            </button>
+          </div>
+          <div className="flex w-full shrink-0 items-start px-2 py-[6px]">
+            <div className="flex gap-2">
+              <button>
+                <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+              </button>
+              <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+            </div>
+
+            <textarea
+              value={newMessage}
+              onChange={(e) => {
+                setNewMessage(e.target.value);
+                e.target.style.height = "auto";
+                e.target.style.height = e.target.scrollHeight + "px";
+
+                if (chatContainerRef.current) {
+                  const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
+                  const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
+
+                  if (scrolledFromBottom < 200) {
+                    scrollToBottom("smooth");
+                  }
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  scrollToBottom("smooth");
+                  if (newMessage.trim()) {
+                    e.preventDefault();
+                    sendMessage(e);
+                    // setTimeout(() => {
+                    scrollToBottom("smooth");
+                    // }, 100);
+                  } else {
+                    e.preventDefault();
+                  }
+                }
+              }}
+              rows={1}
+              className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
+              placeholder="Message..."
+              ref={inputRef}
+            />
+
+            <div className="flex gap-2">
+              <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+              <button>
+                <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+              </button>
+              <EmojiPicker
+                showPicker={showPicker}
+                setShowPicker={setShowPicker}
+                newMessage={newMessage}
+                setNewMessage={setNewMessage}
+                inputRef={inputRef}
+              />
             </div>
           </div>
         </section>
+        {showMemberList && (
+          <MembersList projectName={projectName} categoryName={categoryName} channelName={channelName} setShowMemberList={setShowMemberList} />
+        )}
       </div>
-
-      {/* Input Section - Fixed at bottom */}
-      <section className={`${replying ? `flex-col space-y-1`: ` flex`} rounded-[25px] shrink-0 mx-5 mb-5 items-start border border-black bg-blackLight`}>
-        <div className={`shrink-0 flex items-start py-2 px-3 ${replying ? `flex h-5` : `hidden`}`}>
-            <p className="text-sm text-white">Replying to <span className="font-bold">{replyingMessage}</span></p>
-            <button onClick={cancelReply} className="ml-auto font-bold text-white hover:text-white/80">x</button>
-        </div>
-        <div className="shrink-0 flex items-start px-2 py-[6px] w-full">
-          <div className="flex gap-2">
-            <button>
-              <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-            </button>
-            <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
-          </div>
-
-          <textarea
-            value={newMessage}
-            onChange={(e) => {
-              setNewMessage(e.target.value);
-              e.target.style.height = "auto";
-              e.target.style.height = e.target.scrollHeight + "px";
-
-              if (chatContainerRef.current) {
-                const { scrollTop, clientHeight, scrollHeight } = chatContainerRef.current;
-                const scrolledFromBottom = scrollHeight - scrollTop - clientHeight;
-
-                if (scrolledFromBottom < 200) {
-                  scrollToBottom("smooth");
-                }
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                scrollToBottom("smooth");
-                if (newMessage.trim()) {
-                  e.preventDefault();
-                  sendMessage(e);
-                  // setTimeout(() => {
-                    scrollToBottom("smooth");
-                  // }, 100);
-                } else {
-                  e.preventDefault();
-                }
-              }
-            }}
-            rows={1}
-            className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
-            placeholder="Message..."
-            ref={inputRef}
-          />
-
-          <div className="flex gap-2">
-            <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
-            <button>
-              <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-            </button>
-            <EmojiPicker
-              showPicker={showPicker}
-              setShowPicker={setShowPicker}
-              newMessage={newMessage}
-              setNewMessage={setNewMessage}
-              inputRef={inputRef}
-            />
-          </div>
-        </div>
-      </section>
-      {showMemberList && (
-      <MembersList
-        projectName={projectName}
-        categoryName={categoryName}
-        channelName={channelName}
-        setShowMemberList={setShowMemberList}
-      />
-    )}
-    </div>
-    
-  </>);
+    </>
+  );
 }

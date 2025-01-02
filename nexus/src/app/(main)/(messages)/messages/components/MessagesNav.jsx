@@ -1,4 +1,4 @@
-import { CallIcon, UserIcon } from "./MessagesIcons";
+import { CallIcon, OpenMemberListIcon } from "./MessagesIcons";
 
 const MessagesNav = ({ params, recipientInfo }) => {
   return (
@@ -13,7 +13,7 @@ const MessagesNav = ({ params, recipientInfo }) => {
         </button>
 
         <button>
-          <UserIcon size={25} />
+          <OpenMemberListIcon size={25} />
         </button>
       </div>
     </nav>
