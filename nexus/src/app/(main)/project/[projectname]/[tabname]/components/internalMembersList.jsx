@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
+import { getMemberRoles } from "@/utils/processes/projectFunctions";
 import CustomMenu from "./CustomMenu";
 import SkeletonUser from "./SkeletonUser";
 
@@ -68,11 +69,14 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     }
   };
 
+  const pairUsernamesWithAvatars = (usernames, avatars, occupations, roles) => {
+    const pairedData = usernames.map((username, index) => ({
   const pairUsernamesWithAvatars = (usernames, avatars, occupations, groupAccess) => {
     return usernames.map((username, index) => ({
       username,
       avatarUrl: avatars[index] || null,
       occupation: occupations[index] || null,
+      role: roles[index] || null,
       role: groupAccess[index]?.role || null,
     }));
   };
@@ -82,6 +86,45 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       const { data: project } = await supabase.from("projects").select("members").eq("name", projectName).single();
       const members = Object.keys(project.members);
 
+      const roles = [];
+      const fetchUsernames = async (list_members) => {
+        const usernames = [];
+        
+        for (const userID of list_members) {
+          const { data: profileData, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", userID)
+            .single();
+          if (profileError) throw profileError;
+          if (profileData?.username) {
+            roles.push(await getMemberRoles(projectName, userID))
+            usernames.push(profileData.username);
+          }
+
+        }
+        return usernames;
+      };
+      const usernames = await fetchUsernames(project.list_members);
+
+      console.log("Roles:", roles);
+
+      const fetchOccupations = async (list_members) => {
+        const occupation = [];
+        for (const userID of list_members) {
+          const { data: profileData, error: profileError } = await supabase.from("profiles").select("aboutme").eq("id", userID).single();
+          if (profileError) throw profileError;
+
+          if (profileData?.aboutme) {
+            occupation.push(profileData.aboutme?.title);
+            console.log("User occupations", profileData.aboutme?.title);
+          }
+        }
+        console.log("Final Occupations Array", occupation);
+        return occupation;
+      };
+      const occupation = await fetchOccupations(project.list_members);
+      pairUsernamesWithAvatars(usernames, avatarUrls, occupation, roles);
       const [{ data: profiles }, groupAccess] = await Promise.all([
         supabase.from("profiles").select("id, username, avatar_url, aboutme->title").in("id", members),
         fetchGroupAccess(members),
