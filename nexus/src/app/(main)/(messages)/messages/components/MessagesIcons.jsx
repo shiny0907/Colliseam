@@ -32,12 +32,19 @@ export const CallIcon = ({ size = 24 }) => (
   </svg>
 );
 
-export const UserIcon = ({ size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+export const OpenMemberListIcon = ({ size = 24 }) => (
+  <svg
+    onClick={(e) => e.target.classList.toggle("rotate-180")}
+    width={size}
+    height={size}
+    viewBox="0 0 22 22"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     <path
-      d="M33.9989 36L33.9995 30.0005C33.9998 26.6866 31.3134 24 27.9995 24H12.0007C8.68723 24 6.00105 26.6859 6.00067 29.9993L6 36M26 10C26 13.3137 23.3137 16 20 16C16.6863 16 14 13.3137 14 10C14 6.68629 16.6863 4 20 4C23.3137 4 26 6.68629 26 10Z"
+      d="M12.0332 16.9999L6.1999 10.9999M6.1999 10.9999L12.0332 4.9999M6.1999 10.9999H20.5999M1.3999 1.3999V20.5999"
       stroke="white"
-      strokeWidth="3"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />

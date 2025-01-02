@@ -267,7 +267,7 @@ export default function Messages({ params }) {
     <div className="sticky top-0 grid h-screen grid-rows-[auto_1fr_auto]">
       <div
         onClick={() => scrollToBottom("smooth")}
-        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-24 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
+        className={`${!showScrollButton ? "pointer-events-none opacity-0" : "opacity-100"} fixed bottom-20 right-5 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
       >
         <BiChevronDown />
       </div>
