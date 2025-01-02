@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
+import { getMemberRoles } from "@/utils/processes/projectFunctions";
 
 export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
   const supabase = createClient();
@@ -33,11 +34,12 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     return urls;
   };
 
-  const pairUsernamesWithAvatars = (usernames, avatars, occupations) => {
+  const pairUsernamesWithAvatars = (usernames, avatars, occupations, roles) => {
     const pairedData = usernames.map((username, index) => ({
       username,
       avatarUrl: avatars[index] || null,
       occupation: occupations[index] || null,
+      role: roles[index] || null,
     }));
     setUsernameAvatarUrl(pairedData);
   };
@@ -51,18 +53,28 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
       }
       let avatarUrls = await fetchAvatarUrls(project.list_members);
 
+      const roles = [];
       const fetchUsernames = async (list_members) => {
         const usernames = [];
+        
         for (const userID of list_members) {
-          const { data: profileData, error: profileError } = await supabase.from("profiles").select("username").eq("id", userID).single();
+          const { data: profileData, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", userID)
+            .single();
           if (profileError) throw profileError;
           if (profileData?.username) {
+            roles.push(await getMemberRoles(projectName, userID))
             usernames.push(profileData.username);
           }
+
         }
         return usernames;
       };
       const usernames = await fetchUsernames(project.list_members);
+
+      console.log("Roles:", roles);
 
       const fetchOccupations = async (list_members) => {
         const occupation = [];
@@ -79,7 +91,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         return occupation;
       };
       const occupation = await fetchOccupations(project.list_members);
-      pairUsernamesWithAvatars(usernames, avatarUrls, occupation);
+      pairUsernamesWithAvatars(usernames, avatarUrls, occupation, roles);
     } catch (error) {
       console.error(error);
     }

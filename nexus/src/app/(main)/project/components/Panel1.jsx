@@ -17,11 +17,12 @@ export default async function Panel1({ prjName }) {
     description: "",
     thumbnail_url: "thumbnail.png",
     owner: "",
-    list_members: [],
-    looking_for: "",
     budget: 0,
     tags: [],
     avatar_url: "avatar.png",
+    looking_for: "",
+    list_members: [],
+    members: {}
   };
   let avatarUrls = [];
 

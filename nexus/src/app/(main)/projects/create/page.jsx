@@ -263,11 +263,9 @@ export default function CreateProject() {
         .insert([
           {
             created_at: new Date(),
-            // requestor: 0,
             questions: ["", "", ""],
-            answers: ["", "", ""],
+            responses: {},
             msg_from_owner: "",
-            // question_titles: ["", "", ""],
             project_name: projectName,
           },
         ])
