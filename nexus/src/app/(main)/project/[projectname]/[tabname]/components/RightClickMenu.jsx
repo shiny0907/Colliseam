@@ -1,10 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import CustomDropDown from "./CustomDropDown";
 import { useRouter } from "next/navigation";
 
-const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, loggedInUser }) => {
+const RightClickMenuItem = ({ item, method, onClose }) => {
+  return (
+    <button
+      key={item.key}
+      className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-sm font-semibold text-white hover:bg-blackLight"
+      style={{ color: item.color }}
+      onClick={() => {
+        console.log(`Clicked: ${item.label}`);
+        method();
+        onClose();
+      }}
+    >
+      <img src={`/icons/CustomMenu/${item.key}.svg`} alt={item.label} className="size-5" />
+      <span>{item.label}</span>
+    </button>
+  );
+};
+
+const RightClickMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, loggedInUser }) => {
   const menuRef = useRef(null);
   const router = useRouter();
   const [adjustedPosition, setAdjustedPosition] = useState(position);
@@ -92,7 +109,7 @@ const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, logg
       ...reportItem,
     ];
 
-    return items.map((item) => <CustomDropDown key={item.key} item={item} method={item.method} onClose={onClose} />);
+    return items.map((item) => <RightClickMenuItem key={item.key} item={item} method={item.method} onClose={onClose} />);
   };
 
   return (
@@ -118,4 +135,4 @@ const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, logg
   );
 };
 
-export default CustomMenu;
+export default RightClickMenu;

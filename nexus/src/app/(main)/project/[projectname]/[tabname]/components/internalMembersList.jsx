@@ -7,7 +7,7 @@ import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
-import CustomMenu from "./CustomMenu";
+import RightClickMenu from "./RightClickMenu";
 import SkeletonUser from "./SkeletonUser";
 
 export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
@@ -35,17 +35,17 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
           console.error(error);
           return null;
         }
-      })
+      }),
     );
-    return urls.filter(url => url !== null);
+    return urls.filter((url) => url !== null);
   };
 
   const fetchGroupAccess = async (members) => {
     try {
       const { data: projectAccess } = await supabase.from("projects").select("members").eq("name", projectName).single();
-      return members.map(userID => ({
+      return members.map((userID) => ({
         id: userID,
-        role: projectAccess?.members[userID]?.role || 'member'
+        role: projectAccess?.members[userID]?.role || "member",
       }));
     } catch (error) {
       console.error(error);
@@ -55,7 +55,9 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
 
   const fetchLoggedInUserRole = async () => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       if (user) {
         const { data: projectAccess } = await supabase.from("projects").select("members").eq("name", projectName).single();
         const role = projectAccess?.members[user.id]?.role || "member";
@@ -87,11 +89,11 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         fetchGroupAccess(members),
       ]);
 
-      const pairedData = profiles.map(profile => ({
+      const pairedData = profiles.map((profile) => ({
         username: profile.username,
         avatarUrl: profile.avatar_url,
         occupation: profile.title || null,
-        role: groupAccess.find(access => access.id === profile.id)?.role || 'member',
+        role: groupAccess.find((access) => access.id === profile.id)?.role || "member",
       }));
 
       const groupedUsers = groupUsersByRole(pairedData);
@@ -135,7 +137,11 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
   return (
     <aside
       style={!hideWrapper ? { height: "calc(100vh - 70px)" } : {}}
-      className={!hideWrapper ? `sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 text-white ${styles.scroll}` : ""}
+      className={
+        !hideWrapper
+          ? `sticky top-0 z-0 ml-auto overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 text-white ${styles.scroll}`
+          : ""
+      }
     >
       {!hideTabs && (
         <div className="mb-5 ml-5 mr-3 flex w-max items-center gap-2 rounded-full bg-blackLight">
@@ -172,11 +178,11 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
 
       {loading ? (
         <div className={`flex w-full flex-col gap-2 duration-200 ${!isExpanded ? "h-0 opacity-0" : "mt-5 opacity-100"}`}>
-          <div className="relative ml-4 h-5 w-20 rounded-lg bg-[#222222] animate-pulse"></div>
+          <div className="relative ml-4 h-5 w-20 animate-pulse rounded-lg bg-[#222222]"></div>
           <SkeletonUser />
           <SkeletonUser />
           <SkeletonUser />
-          <div className="relative ml-4 h-5 w-20 rounded-lg bg-[#222222] animate-pulse"></div>
+          <div className="relative ml-4 h-5 w-20 animate-pulse rounded-lg bg-[#222222]"></div>
           <SkeletonUser />
           <SkeletonUser />
         </div>
@@ -195,13 +201,13 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                 acc[groupRole] = [];
               }
 
-              acc[groupRole].push(...users.map(user => ({ ...user, originalRole: role })));
+              acc[groupRole].push(...users.map((user) => ({ ...user, originalRole: role })));
 
               return acc;
-            }, {})
+            }, {}),
           ).map(([groupRole, users]) => (
             <div key={groupRole}>
-              <h2 className="ml-5 text-white/75 text-lg font-semibold capitalize">{groupRole}</h2>
+              <h2 className="ml-5 text-lg font-semibold capitalize text-white/75">{groupRole}</h2>
               {users.map(({ username, avatarUrl, occupation, originalRole }, index) => (
                 <div
                   key={index}
@@ -231,7 +237,13 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         </div>
       )}
       {isOpen && (
-        <CustomMenu role={loggedInUserRole} position={menuPosition} setIsOpen={setIsOpen} userData={selectedUserData} loggedInUser={loggedInUser} />
+        <RightClickMenu
+          role={loggedInUserRole}
+          position={menuPosition}
+          setIsOpen={setIsOpen}
+          userData={selectedUserData}
+          loggedInUser={loggedInUser}
+        />
       )}
     </aside>
   );
