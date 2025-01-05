@@ -3,19 +3,24 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 
+import { LuEye } from "react-icons/lu";
+
 const RightClickMenuItem = ({ item, method, onClose }) => {
   return (
     <button
       key={item.key}
-      className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-sm font-semibold text-white hover:bg-blackLight"
+      className="flex w-full cursor-pointer items-center gap-2 rounded-lg p-2 text-sm font-semibold text-white hover:bg-blackLight"
       style={{ color: item.color }}
       onClick={() => {
-        console.log(`Clicked: ${item.label}`);
         method();
         onClose();
       }}
     >
-      <img src={`/icons/CustomMenu/${item.key}.svg`} alt={item.label} className="size-5" />
+      {item.key === "profile" ? (
+        <LuEye className="size-5" />
+      ) : (
+        <img src={`/icons/RightClickMenu/${item.key}.svg`} alt={item.label} className="size-5" />
+      )}
       <span>{item.label}</span>
     </button>
   );
@@ -123,7 +128,7 @@ const RightClickMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, 
           zIndex: 1000,
           transformOrigin: "top left",
         }}
-        className="w-max overflow-hidden rounded-[15px] border border-blackLight bg-black shadow-lg"
+        className="min-w-48 rounded-xl border border-blackLight bg-black p-2 shadow-lg"
         initial={{ scale: 1, opacity: 0, y: -8 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 1, opacity: 0, y: -8 }}
