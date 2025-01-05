@@ -5,7 +5,6 @@ import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 import TaskCard from "./taskCard";
 
-
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 
 export default function Panel2Client({ project = [], userID }) {
@@ -13,7 +12,7 @@ export default function Panel2Client({ project = [], userID }) {
 
   let isMember = false;
 
-  project.list_members.forEach((member) => {
+  project.member_ids.forEach((member) => {
     if (member === userID) {
       isMember = true;
     }
@@ -26,9 +25,9 @@ export default function Panel2Client({ project = [], userID }) {
         {isMember && (
           <button
             onClick={onOpen}
-            className="flex justify-center place-items-center w-[35%] items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
+            className="flex w-[35%] place-items-center items-center justify-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
           >
-            <FiPlus className="mr-2 text-sm font-bold w-[24px] h-[24px]" />
+            <FiPlus className="mr-2 h-[24px] w-[24px] text-sm font-bold" />
             New Project Post
           </button>
         )}

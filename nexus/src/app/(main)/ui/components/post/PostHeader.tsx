@@ -80,7 +80,7 @@ export default function PostHeader({
             </ProfileTooltip>
 
             <time className="pointer-events-none ml-2 text-xs font-medium opacity-75">
-              <TimeAgo date={time} />
+              <TimeAgo minPeriod={5} date={time} />
             </time>
           </div>
           <ScrollShadow className="no-scrollbar flex w-full items-center gap-1" orientation="horizontal" isEnabled={showAllTags} size={80} offset={1}>

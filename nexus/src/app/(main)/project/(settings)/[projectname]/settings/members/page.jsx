@@ -20,29 +20,38 @@ export default function MembersSettingsPage() {
   const [currentUser, setCurrentUser] = useState(null);
 
   const getMembers = async () => {
-    const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", pathname);
+    const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", pathname).single();
+    const { data: projectMembers, error: projectMembersError } = await supabase
+      .from("project_members")
+      .select("user_id")
+      .eq("project_id", projectData.id);
 
     if (projectError) {
       console.error(projectError);
       return;
-    } else {
-      // Get indivudual members data from profiles
-      const users = [];
-      for (const memb of projectData[0].list_members) {
-        try {
-          const { data: userData, error: userError } = await supabase.from("profiles").select("*").eq("id", memb);
-          if (userError) throw userError;
-
-          if (userData) {
-            users.push(userData[0]);
-          }
-        } catch (error) {
-          console.error(error);
-        }
-        setMembersData(users);
-      }
-      setMembers(projectData[0].list_members);
     }
+
+    if (projectMembersError) {
+      console.error(projectMembersError);
+      return;
+    }
+
+    // Get indivudual members data from profiles
+    const users = [];
+    for (const memb of projectMembers.map((m) => m.user_id)) {
+      try {
+        const { data: userData, error: userError } = await supabase.from("profiles").select("*").eq("id", memb).single();
+        if (userError) throw userError;
+
+        if (userData) {
+          users.push(userData);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+      setMembersData(users);
+    }
+    setMembers(projectMembers.map((m) => m.user_id));
 
     //  Get avatarurls
     const urls = [];

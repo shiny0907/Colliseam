@@ -21,8 +21,8 @@ export default async function Panel1({ prjName }) {
     tags: [],
     avatar_url: "avatar.png",
     looking_for: "",
-    list_members: [],
-    members: {}
+    member_ids: [],
+    members: {},
   };
   let avatarUrls = [];
 
@@ -30,36 +30,24 @@ export default async function Panel1({ prjName }) {
 
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
+    const { data: projectMembers, error: projectMembersError } = await supabase
+      .from("project_members")
+      .select("user_id, profiles (id, username, avatar_url)")
+      .eq("project_id", projectData[0].id);
 
     if (projectError) throw projectError;
+    if (projectMembersError) throw projectMembersError;
 
     project = projectData[0];
     project.name = project.name;
+    project.member_ids = projectMembers.map((m) => m.user_id);
 
-    if (project.list_members?.includes(user?.user.id)) {
+    if (project.member_ids?.includes(user?.user.id)) {
       isMember = true;
     }
     console.log("User is a member of the Project:", isMember);
 
-    const fetchAvatarUrls = async (list_members) => {
-      const urls = [];
-      for (const userID of list_members) {
-        try {
-          const { data, error } = await supabase.from("profiles").select("avatar_url").eq("id", userID).single();
-
-          if (error) throw error;
-
-          if (data?.avatar_url) {
-            urls.push(data.avatar_url);
-          }
-        } catch (error) {
-          console.error(error);
-        }
-      }
-      return urls;
-    };
-
-    avatarUrls = await fetchAvatarUrls(project.list_members);
+    avatarUrls = projectMembers.map((m) => m.profiles.avatar_url);
   } catch (error) {
     console.error(error);
   }
@@ -98,7 +86,7 @@ export default async function Panel1({ prjName }) {
       <div className="flex w-full flex-col px-5 pt-5">
         <div className="flex flex-col gap-2">
           <h1 className="font-semibold text-white">
-            Members <span className="text-white/75">{project.list_members.length}</span>{" "}
+            Members <span className="text-white/75">{project.member_ids.length}</span>{" "}
           </h1>
           <AvatarGroup className="AvatarGroup flex w-full flex-wrap justify-start" max={11} isGrid>
             {avatarUrls.map((url, index) => (
