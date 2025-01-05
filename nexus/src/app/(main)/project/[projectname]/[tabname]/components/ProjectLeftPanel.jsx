@@ -23,6 +23,7 @@ export default async function ProjectLeftPanel() {
   // Get current path segments
   let segments = pathname.split("/") || [];
   let projectName = segments[2];
+  let isLoaded = false;
 
   // Fetch project info
   const { data: projectInfo, error: projectError } = await supabase.from("projects").select("*").eq("name", projectName).single();
@@ -51,6 +52,8 @@ export default async function ProjectLeftPanel() {
     console.error(discussionChannelsError);
     return null;
   }
+
+  isLoaded = true;
 
   const staticLinks = [
     {
@@ -99,6 +102,7 @@ export default async function ProjectLeftPanel() {
       staticLinks={staticLinks}
       icons={{ chat, kanban, discussion, speaker }}
       discussionsInfo={discussionChannelsData}
+      loaded={isLoaded}
     />
   );
 }
