@@ -7,7 +7,7 @@ import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
-import CustomMenu from "./CustomMenu";
+import RightClickMenu from "./RightClickMenu";
 import SkeletonUser from "./SkeletonUser";
 
 export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
@@ -207,7 +207,13 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         </div>
       )}
       {isOpen && (
-        <CustomMenu role={loggedInUserRole} position={menuPosition} setIsOpen={setIsOpen} userData={selectedUserData} loggedInUser={loggedInUser} />
+        <RightClickMenu
+          role={loggedInUserRole}
+          position={menuPosition}
+          setIsOpen={setIsOpen}
+          userData={selectedUserData}
+          loggedInUser={loggedInUser}
+        />
       )}
     </aside>
   );

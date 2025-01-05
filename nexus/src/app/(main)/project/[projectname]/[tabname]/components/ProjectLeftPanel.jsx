@@ -1,6 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
 import { headers } from "next/headers";
-import { revalidatePath } from 'next/cache'
+import { revalidatePath } from "next/cache";
 import { getChannelTable, getAllProjectChannels } from "@/utils/processes/channelFunctions";
 import Calender from "../../../../../../../public/icons/project-calendar.svg";
 import Feed from "../../../../../../../public/icons/project-feed.svg";
@@ -18,18 +18,14 @@ export default async function ProjectLeftPanel() {
   const headerList = headers();
   let pathname = headerList.get("x-current-path");
   console.log("Pathname", pathname);
-  revalidatePath(`${pathname}`, 'page')
+  revalidatePath(`${pathname}`, "page");
 
   // Get current path segments
-  let segments = pathname.split('/') || [];
+  let segments = pathname.split("/") || [];
   let projectName = segments[2];
 
-  // Fetch project info 
-  const { data: projectInfo, error: projectError } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("name", projectName)
-    .single();
+  // Fetch project info
+  const { data: projectInfo, error: projectError } = await supabase.from("projects").select("*").eq("name", projectName).single();
 
   if (projectError) {
     console.error(projectError);
@@ -37,17 +33,12 @@ export default async function ProjectLeftPanel() {
   }
 
   // Fetch channels info
-  const { data: channelsInfo, error: channelsError } = await supabase
-    .from("project_channels")
-    .select("*")
-    .eq("project_name", projectName);
+  const { data: channelsInfo, error: channelsError } = await supabase.from("project_channels").select("*").eq("project_name", projectName);
 
   if (channelsError) {
     console.error(channelsError);
     return null;
   }
-
-  
 
   const { data: discussionChannels, error: discussionChannelsError } = await supabase
     .from("project_discussions")
@@ -82,11 +73,6 @@ export default async function ProjectLeftPanel() {
       url: "Calendar",
       icon: Calender,
     },
-    // {
-    //   name: "Chat",
-    //   url: "Chat",
-    //   icon: chat
-    // }
   ];
 
   const channelsLastUpdated = channelsInfo?.[channelsInfo.length - 1]?.lastUpdated;
@@ -101,17 +87,17 @@ export default async function ProjectLeftPanel() {
     }).lastUpdated;
     console.log("Most Recent Update:", mostRecentUpdate);
 
-    const didChange = channelsLastUpdated !== mostRecentUpdate
+    const didChange = channelsLastUpdated !== mostRecentUpdate;
 
-    console.log("didChange?", didChange)
+    console.log("didChange?", didChange);
   }
 
   return (
-    <ProjectLeftPanelClient 
+    <ProjectLeftPanelClient
       projectInfo={projectInfo}
       channelsInfo={channelsInfo}
       staticLinks={staticLinks}
-      icons={{chat, kanban, discussion, speaker}}
+      icons={{ chat, kanban, discussion, speaker }}
       discussionsInfo={discussionChannelsData}
     />
   );
