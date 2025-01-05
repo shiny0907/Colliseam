@@ -8,6 +8,7 @@ import { avatar, Avatar, AvatarGroup } from "@nextui-org/react";
 // import { replaceUnderscores } from "@/utils/importantfunctions2";
 
 export default async function Panel1({ prjName }) {
+<<<<<<< HEAD
     const supabase = createClient();
     const { data: user, error: userError } = await supabase.auth.getUser();
     let project = {
@@ -27,6 +28,51 @@ export default async function Panel1({ prjName }) {
     let avatarUrls = [];
 
     let isMember = false;
+=======
+  const supabase = createClient();
+  const { data: user, error: userError } = await supabase.auth.getUser();
+  let project = {
+    id: "",
+    created_at: "",
+    name: "",
+    description: "",
+    thumbnail_url: "thumbnail.png",
+    owner: "",
+    budget: 0,
+    tags: [],
+    avatar_url: "avatar.png",
+    looking_for: "",
+    member_ids: [],
+    members: {},
+  };
+  let avatarUrls = [];
+
+  let isMember = false;
+
+  try {
+    const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
+    const { data: projectMembers, error: projectMembersError } = await supabase
+      .from("project_members")
+      .select("user_id, profiles (id, username, avatar_url)")
+      .eq("project_id", projectData[0].id);
+
+    if (projectError) throw projectError;
+    if (projectMembersError) throw projectMembersError;
+
+    project = projectData[0];
+    project.name = project.name;
+    project.member_ids = projectMembers.map((m) => m.user_id);
+
+    if (project.member_ids?.includes(user?.user.id)) {
+      isMember = true;
+    }
+    console.log("User is a member of the Project:", isMember);
+
+    avatarUrls = projectMembers.map((m) => m.profiles.avatar_url);
+  } catch (error) {
+    console.error(error);
+  }
+>>>>>>> 534721e284d2b1fe7847a0c39878947167dabfda
 
     try {
         const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
@@ -108,5 +154,25 @@ export default async function Panel1({ prjName }) {
                 </div>
             </div>
         </div>
+<<<<<<< HEAD
     );
+=======
+      </div>
+      {/* </div> */}
+      <div className="w-full border-t border-t-blackLight" />
+      <div className="flex w-full flex-col px-5 pt-5">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-semibold text-white">
+            Members <span className="text-white/75">{project.member_ids.length}</span>{" "}
+          </h1>
+          <AvatarGroup className="AvatarGroup flex w-full flex-wrap justify-start" max={11} isGrid>
+            {avatarUrls.map((url, index) => (
+              <Avatar key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
+            ))}
+          </AvatarGroup>
+        </div>
+      </div>
+    </div>
+  );
+>>>>>>> 534721e284d2b1fe7847a0c39878947167dabfda
 }

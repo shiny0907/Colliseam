@@ -4,7 +4,7 @@ import ProjectItem from "../components/project-item";
 
 export default async function Projects() {
   const supabase = createClient();
-  const { data: projectsData, error } = await supabase.from("projects").select("*").limit(4).order("list_members", { ascending: false });
+  const { data: projectsData, error } = await supabase.rpc("get_projects_by_member_count", { result_limit: 4 });
   if (error) {
     console.error(error);
     return;

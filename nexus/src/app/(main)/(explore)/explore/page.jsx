@@ -22,12 +22,6 @@ export default function ProjectExplore() {
   const [newTag, setNewTag] = useState(null);
   const [projectsData, setProjectsData] = useState([]);
 
-  useEffect(() => {
-    fetchTags();
-
-    if (searchQuery) fetchSearchResults(searchQuery);
-  }, []);
-
   async function fetchProjects() {
     const { data, error } = await supabase.from("projects").select("*").order("created_at", { ascending: false });
     if (error) console.error(error);
@@ -88,15 +82,15 @@ export default function ProjectExplore() {
       id: 1,
       name: "Project 1",
       description: "This is the description for Project 1.",
-      image: "https://via.placeholder.com/80", 
+      image: "https://via.placeholder.com/80",
       owner: "Owner 1",
-      created_at: new Date().toISOString(), 
+      created_at: new Date().toISOString(),
     },
     {
       id: 2,
       name: "Project 2",
       description: "This is the description for Project 2.",
-      image: "https://via.placeholder.com/80", 
+      image: "https://via.placeholder.com/80",
       owner: "Owner 2",
       created_at: new Date().toISOString(),
     },
@@ -104,9 +98,9 @@ export default function ProjectExplore() {
       id: 3,
       name: "Project 3",
       description: "This is the description for Project 3.",
-      image: "https://via.placeholder.com/80", 
+      image: "https://via.placeholder.com/80",
       owner: "Owner 3",
-      created_at: new Date().toISOString(), 
+      created_at: new Date().toISOString(),
     },
   ];
 
@@ -117,7 +111,8 @@ export default function ProjectExplore() {
 
     if (searchQuery) fetchSearchResults(searchQuery);
     // Uncomment the line below to fetch projects from Supabase when not testing
-    // fetchProjects();
+    // Why can't we just fetch them from Supabase even when testing? Uncommenting this for now - Don
+    fetchProjects();
   }, []);
 
   async function fetchTags() {
@@ -223,7 +218,6 @@ export default function ProjectExplore() {
                   key={project.id}
                   title={project.name}
                   description={project.description}
-                  image={project.image}
                   link={`/project/${project.name}`}
                   source={project.owner}
                   date={project.created_at}
