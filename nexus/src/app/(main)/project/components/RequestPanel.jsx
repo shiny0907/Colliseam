@@ -134,37 +134,6 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
         console.log("Number of questions:", counter);
     };
 
-    const createNotification = async () => {
-        const supabase = createClient();
-        try {
-            const { error: notificationError } = await supabase.from("notifications").insert([
-                {
-                    created_at: new Date(),
-                    name: `${creatorInfo.username} requested to join ${prjName}`,
-                    link: `/project/${prjName}/requests`,
-                    image: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${creatorInfo.avatar_url}`,
-                    // ad
-                    creator_id: creatorInfo.id,
-                    receiver_id: ownerID,
-                    follow: false,
-                    reply: false,
-                    like: false,
-                    prj_join_request: true,
-                    read: false,
-                    // post_id
-                    // post_reply
-                    project_id: projectID,
-                },
-            ]);
-            if (notificationError) {
-                throw notificationError;
-            }
-            console.log("Notification created");
-        } catch (error) {
-            console.log(error);
-        }
-    };
-
     const submitAnswers = async () => {
         if (!validate()) return;
         const supabase = createClient();

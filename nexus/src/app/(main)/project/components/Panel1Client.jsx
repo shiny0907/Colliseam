@@ -8,6 +8,7 @@ import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Share, Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
+import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 
 export default function Panel1Client({ isMember, prjName, owner, tags = { tags } }) {
     const supabase = createClient();
@@ -16,6 +17,8 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
     const [projectOwner, setProjectOwner] = useState("");
     const [questionaireExists, setQuestionaireExists] = useState(true); // Boolean for if questionaire exists
     const [submitted, setSubmitted] = useState(false); // Boolean for if user has submitted a request to join
+    const [numRequests, setNumRequests] = useState(0);
+    const { toggleVisibility } = useVisibility();
 
     const [isOpen2, setOpen2] = useState();
 
@@ -59,9 +62,38 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
         }
     };
 
+    const checkActiveQuestionaire = async () => {
+        try {
+            let activeQuestions = false;
+            let count = 0;
+            const { data, error } = await supabase.from("project_questionaire").select("responses, statuses").eq("project_name", prjName).single();
+            if (error) throw error;
+            console.log("Statuses", data.statuses, "Responses", data.responses);
+            if (data) {
+                let userIDS = Object.keys(data.statuses);
+                let statuses = data.statuses;
+                userIDS.forEach((id) => {
+                    if (statuses[id].status === "pending") {
+                        activeQuestions = true;
+                        count++;
+                    }
+                });
+                if (activeQuestions) {
+                    console.log("There are", count, "requests");
+                    setNumRequests(count);
+                    return true;
+                }
+            }
+            return false;
+        } catch (error) {
+            console.log("Error getting project quesitonaires (checkActiveQuestionaire)", error);
+        }
+    };
+
     useEffect(() => {
         getProjectOwner();
         checkQuestionaire();
+        checkActiveQuestionaire();
     });
 
     return (
@@ -149,6 +181,20 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
                         )}
                     </DropdownMenu>
                 </Dropdown>
+            </div>
+            <div className={`${numRequests > 0 ? "" : "hidden"}`}>
+                {numRequests > 0 && (
+                    <>
+                        <br />
+                        <button
+                            // href={`/project/${prjName}/requests`}
+                            onClick={toggleVisibility}
+                            className="flex w-full items-center justify-center border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
+                        >
+                            <h1 className="text-sm font-bold">{numRequests} New Request</h1>
+                        </button>
+                    </>
+                )}
             </div>
             {questionaireExists && (
                 <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">

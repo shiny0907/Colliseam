@@ -7,8 +7,9 @@ import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@nextui-org/react";
 import { usePathname } from "next/navigation.js";
 import { Reorder } from "framer-motion";
+import RefreshCache from "@/app/ui/refresh-cache";
 
-export default function LeftPnlProjects() {
+export default function LeftPnlProjects({ uuid }) {
     const supabase = createClient();
     const [projects, setProjects] = useState([]);
     const containerRef = useRef(null);
@@ -16,12 +17,11 @@ export default function LeftPnlProjects() {
     const checkSignedIn = async () => {
         try {
             const { data, error } = await supabase.auth.getUser();
+            if (error) throw error;
 
             if (data?.user) {
                 getProjects(data.user.id);
             }
-
-            if (error) throw error;
         } catch (error) {
             console.error(error);
         }
@@ -29,20 +29,36 @@ export default function LeftPnlProjects() {
 
     const getProjects = async (userId) => {
         try {
-            const { data: projectData, error: projectError } = await supabase
-                .from("projects")
-                .select("name, avatar_url, id")
-                .or(`owner.eq.${userId},list_members.cs.{${userId}}`);
+            const { data: projectData1, error: projectError1 } = await supabase
+                .from("project_members")
+                .select("project_name")
+                .eq("user_id", userId)
+                .single();
 
-            if (projectError) {
-                console.error("Error fetching projects:", projectError);
+            if (projectError1) {
+                throw projectError1;
+            }
+            let project = [];
+            for (const prj of projectData1) {
+                const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prj.project_name).single();
+                if (projectError) {
+                    throw projectError;
+                }
+                project.push(projectData);
             }
 
-            if (projectData) {
-                setProjects(projectData || []);
+            // const filteredProjects = projectData.filter((prj) => {
+            //     return prj.owner === userId || Object.keys(prj.members).includes(userId);
+            // });
+
+            // setProjects(filteredProjects);
+
+            if (project) {
+                console.log("projects:", project);
+                setProjects(project || []);
             }
         } catch (error) {
-            console.error(error);
+            console.error("Error fetching projects:", error);
         }
     };
 
@@ -54,6 +70,7 @@ export default function LeftPnlProjects() {
 
     return (
         <section ref={containerRef} className="mt-5 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-3">
+            <RefreshCache check={() => getProjects(uuid)} recurr={true} />
             <Reorder.Group axis="y" onReorder={setProjects} values={projects} className="flex flex-col gap-2">
                 {projects.map((prj) => {
                     const isActive = pathname.includes(prj.name);
