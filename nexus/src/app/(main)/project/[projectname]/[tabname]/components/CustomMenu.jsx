@@ -13,7 +13,7 @@ const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, logg
 
   const viewProfile = () => {
     router.push(`/profile/${userData.username}`);
-  }
+  };
 
   useEffect(() => {
     if (menuRef.current) {
@@ -47,21 +47,19 @@ const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, logg
     const isLoggedInUser = userData.username === loggedInUser;
     const isNotOwnerOrAdmin = userData.role !== "owner" && userData.role !== "admin";
 
-    const commonItems = [
-      { key: "profile", label: "Go to Profile", color: "white", method: viewProfile },
-    ];
+    const commonItems = [{ key: "profile", label: "Go to Profile", color: "white", method: viewProfile }];
 
-  if (isLoggedInUser) {
-    commonItems.push({ key: "edit_name", label: "Edit Your Name", color: "white" });
-  } else if (isNotOwnerOrAdmin || (isOwner && userData.role !== "owner")) {
-    if (
-      isOwner ||
-      (isAdmin && userData.role !== "admin" && userData.role !== "owner") || // Admin cannot edit other admins or owners
-      (isModerator && userData.role !== "admin" && userData.role !== "owner") // Moderator cannot edit admins or owners
-    ) {
-      commonItems.push({ key: "edit_username", label: "Edit Username", color: "white" });
+    if (isLoggedInUser) {
+      commonItems.push({ key: "edit_name", label: "Edit Your Name", color: "white" });
+    } else if (isNotOwnerOrAdmin || (isOwner && userData.role !== "owner")) {
+      if (
+        isOwner ||
+        (isAdmin && userData.role !== "admin" && userData.role !== "owner") || // Admin cannot edit other admins or owners
+        (isModerator && userData.role !== "admin" && userData.role !== "owner") // Moderator cannot edit admins or owners
+      ) {
+        commonItems.push({ key: "edit_username", label: "Edit Username", color: "white" });
+      }
     }
-  }
 
     const interactionItems = [
       { key: "message", label: "Message", color: "white" },
@@ -84,19 +82,17 @@ const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, logg
     ];
 
     const reportItem = !isLoggedInUser ? [{ key: "report", label: "Report", color: "red" }] : [];
-    
+
     const items = [
       ...commonItems,
       ...(!isLoggedInUser ? interactionItems : []),
-      ...((isOwner || isAdmin) ? adminModeratorItems : []),
+      ...(isOwner || isAdmin ? adminModeratorItems : []),
       ...(isOwner ? ownerAdminItems : []),
-      ...((isOwner || isAdmin || isModerator) ? actionItems : []),
+      ...(isOwner || isAdmin || isModerator ? actionItems : []),
       ...reportItem,
     ];
 
-    return items.map((item) => (
-      <CustomDropDown key={item.key} item={item} method={item.method} onClose={onClose} />
-    ));
+    return items.map((item) => <CustomDropDown key={item.key} item={item} method={item.method} onClose={onClose} />);
   };
 
   return (
@@ -110,15 +106,13 @@ const CustomMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, logg
           zIndex: 1000,
           transformOrigin: "top left",
         }}
-        className="bg-black border border-blackLight rounded-[15px] shadow-lg w-max"
+        className="w-max overflow-hidden rounded-[15px] border border-blackLight bg-black shadow-lg"
         initial={{ scale: 1, opacity: 0, y: -8 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 1, opacity: 0, y: -8 }}
         transition={{ duration: 0.15, ease: "easeOut" }}
       >
-        <div className="py-1">
-          {renderDropdownItems()}
-        </div>
+        <div>{renderDropdownItems()}</div>
       </motion.div>
     </AnimatePresence>
   );
