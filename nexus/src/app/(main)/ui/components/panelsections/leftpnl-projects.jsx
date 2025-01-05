@@ -38,10 +38,10 @@ export default function LeftPnlProjects() {
       if (projectError) {
         throw projectError;
       }
-      console.log("Projects:", projectData);
+      //   console.log("Projects:", projectData);
       let project = projectData.map((prj) => prj.projects);
 
-      console.log("Individual projects:", project);
+      //   console.log("Individual projects:", project);
       if (projectData) {
         setProjects(project || []);
       }

@@ -18,7 +18,10 @@ export default function RequestPanelDemo({ prjName, prjOwner, tags, msgFromOwner
     // };
 
     const incrementQuestions = () => {
-        if (questionNumber === 3) handleAccept();
+        if (questionNumber === 3) {
+            handleAccept();
+            return;
+        }
         setQuestionNumber(questionNumber + 1);
     };
 
