@@ -17,6 +17,9 @@ import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust t
 import { replaceSpaces } from "@/utils/importantfunctions2";
 import { BiChevronDown } from "react-icons/bi";
 
+import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
+import { addProjectMember } from "@/utils/processes/projectFunctions";
+
 export default function CreateProject() {
   const router = useRouter();
   const supabase = createClient();
@@ -179,18 +182,18 @@ export default function CreateProject() {
     }
   };
 
-  async function createProjectMessageTable(tableName) {
-    try {
-      const { data, error } = await supabase.rpc("create_project_msg_table", {
-        table_name: tableName.toString(),
-      });
-      console.log("New Message Table Created for", projectName, "With name of", tableName);
-      if (error) throw error;
-    } catch (error) {
-      console.log(error);
-      throw error;
-    }
-  }
+  // async function createProjectMessageTable(tableName) {
+  //   try {
+  //     const { data, error } = await supabase.rpc("create_project_msg_table", {
+  //       table_name: tableName.toString(),
+  //     });
+  //     console.log("New Message Table Created for", projectName, "With name of", tableName);
+  //     if (error) throw error;
+  //   } catch (error) {
+  //     console.log(error);
+  //     throw error;
+  //   }
+  // }
 
   const createProjectFinal = async () => {
     setCreatingProject(true);
@@ -243,9 +246,10 @@ export default function CreateProject() {
     } catch (error) {
       console.error(error);
     }
+    await addProjectMember(projectName, null, user?.id, "owner");
 
     router.push(`/project/${projectName}`);
-    createProjectMessageTable(projectName + "_project_groupchat");
+    await createProjectMessageTable(projectName + "_project_groupchat", projectName);
   };
 
   const createQuestionaire = async () => {
@@ -257,7 +261,6 @@ export default function CreateProject() {
           {
             created_at: new Date(),
             questions: ["", "", ""],
-            responses: {},
             msg_from_owner: "",
             project_name: projectName,
           },

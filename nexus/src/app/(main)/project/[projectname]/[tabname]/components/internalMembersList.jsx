@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
 import RightClickMenu from "./RightClickMenu";
 import SkeletonUser from "./SkeletonUser";
+import RefreshCache from "@/app/ui/refresh-cache";
 
 export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
   const supabase = createClient();

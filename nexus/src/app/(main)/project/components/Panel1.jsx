@@ -1,9 +1,9 @@
 import { createClient } from "@/utils/supabase/server";
-import Panel1Client from "./Panel1Client";
+import Panel1Client from "@/app/(main)/project/components/Panel1Client";
 import Image from "next/image";
 
-import Tag from "@/app/ui/components/Tag";
-import { avatar, Avatar, AvatarGroup } from "@nextui-org/react";
+import { Avatar, AvatarGroup, Skeleton } from "@nextui-org/react";
+import AvatarGroupSkeleton from "@/app/(main)/project/components/AvatarGroupSkeleton";
 
 // import { replaceUnderscores } from "@/utils/importantfunctions2";
 
@@ -27,6 +27,8 @@ export default async function Panel1({ prjName }) {
   let avatarUrls = [];
 
   let isMember = false;
+  let isLoaded = false;
+  //   console.log("Pane1 Loaded", isLoaded);
 
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
@@ -46,8 +48,10 @@ export default async function Panel1({ prjName }) {
       isMember = true;
     }
     console.log("User is a member of the Project:", isMember);
-
     avatarUrls = projectMembers.map((m) => m.profiles.avatar_url);
+
+    isLoaded = true;
+    // console.log("Pane1 Loaded", isLoaded);
   } catch (error) {
     console.error(error);
   }
@@ -55,12 +59,14 @@ export default async function Panel1({ prjName }) {
   return (
     <div className="sticky top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLight text-white">
       <div className="flex items-center px-5 pt-5">
-        <Image
-          width={80}
-          height={80}
-          className="size-16 rounded-full"
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
-        />
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "animate-pulse"} size-16 rounded-full bg-blackLighter`}>
+          <Image
+            width={80}
+            height={80}
+            className="size-16 rounded-full"
+            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
+          />
+        </Skeleton>
         <h1 className="ml-3 text-2xl font-bold text-white">{project.name}</h1>
       </div>
       <div className="flex max-w-96 flex-col gap-5 p-5">
@@ -68,12 +74,19 @@ export default async function Panel1({ prjName }) {
           <h2 className="mb-2 font-semibold">About</h2>
           <p className="text-sm font-medium leading-tight text-white/75">{project.description}</p>
         </div>
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible h-10 animate-pulse"} my-2 hidden w-full bg-blackLighter`} />
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible h-10 animate-pulse"} my-2 hidden w-full bg-blackLighter`} />
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible h-10 animate-pulse"} my-2 hidden w-full bg-blackLighter`} />
 
         <div className="flex flex-col">
           <h1 className="mb-2 font-semibold">Tags</h1>
           <div className="mb-5 flex flex-wrap gap-2">
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
             {project.tags.map((tag, index) => (
-              <div key={index} className="rounded-full bg-blackLight px-4 py-2 text-sm font-bold">
+              <div key={index} className={`${!isLoaded && "hidden"} rounded-full bg-blackLight px-4 py-2 text-sm font-bold`}>
                 {tag}
               </div>
             ))}
@@ -83,18 +96,21 @@ export default async function Panel1({ prjName }) {
       </div>
       {/* </div> */}
       <div className="w-full border-t border-t-blackLight" />
-      <div className="flex w-full flex-col px-5 pt-5">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-semibold text-white">
-            Members <span className="text-white/75">{project.member_ids.length}</span>{" "}
-          </h1>
-          <AvatarGroup className="AvatarGroup flex w-full flex-wrap justify-start" max={11} isGrid>
-            {avatarUrls.map((url, index) => (
-              <Avatar key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
-            ))}
-          </AvatarGroup>
+      {!isLoaded && <AvatarGroupSkeleton numAvatars={11} />}
+      {isLoaded && (
+        <div className="flex w-full flex-col px-5 pt-5">
+          <div className="flex flex-col gap-2">
+            <h1 className="font-semibold text-white">
+              Members <span className="text-white/75">{project.member_ids.length}</span>{" "}
+            </h1>
+            <AvatarGroup className="AvatarGroup flex w-full flex-wrap justify-start" max={11} isGrid>
+              {avatarUrls.map((url, index) => (
+                <Avatar key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
+              ))}
+            </AvatarGroup>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

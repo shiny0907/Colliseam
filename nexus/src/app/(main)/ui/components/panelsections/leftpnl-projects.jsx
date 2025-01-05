@@ -7,6 +7,7 @@ import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@nextui-org/react";
 import { usePathname } from "next/navigation.js";
 import { Reorder } from "framer-motion";
+import RefreshCache from "@/app/ui/refresh-cache";
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -31,18 +32,21 @@ export default function LeftPnlProjects() {
     try {
       const { data: projectData, error: projectError } = await supabase
         .from("project_members")
-        .select("project_id, projects (id, name, avatar_url)")
+        .select("project_id, projects!project_members_project_id_fkey (id, name, avatar_url)")
         .eq("user_id", userId);
 
       if (projectError) {
-        console.error("Error fetching projects:", projectError);
+        throw projectError;
       }
+      //   console.log("Projects:", projectData);
+      let project = projectData.map((prj) => prj.projects);
 
+      //   console.log("Individual projects:", project);
       if (projectData) {
-        setProjects(projectData.projects || []);
+        setProjects(project || []);
       }
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching projects:", error.message);
     }
   };
 

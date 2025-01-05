@@ -7,14 +7,15 @@ import Image from "next/image";
 import { FaArrowLeft } from "react-icons/fa6";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { BiChevronDown } from "react-icons/bi";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
 
-export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo }) {
+export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
     const router = useRouter();
     const pathname = usePathname();
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [categoryChosen, setCategoryChosen] = useState("");
+    const [isLoaded, setIsLoaded] = useState(loaded);
     // console.log("ProjectLeftPanelClient called. Pathname:", pathname);
 
     let segments = pathname.split("/") || [];
@@ -46,7 +47,14 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
             <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r border-r-blackLight bg-black text-white">
                 <div>
                     <div className="flex items-center justify-between border-b border-blackLight px-5 py-3 text-xl font-bold">
-                        <h2>{projectInfo?.name}</h2>
+                        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-full bg-blackLight`}>
+                            {/* <div className="flex w-full items-center space-x-4"> */}
+                            {/* <button onClick={() => router.push(`/project/${projectInfo?.name}`)}>
+                                    <FaArrowLeft className="text-xl" />
+                                </button> */}
+                            <h2>{projectInfo?.name}</h2>
+                            {/* </div> */}
+                        </Skeleton>
 
                         <Dropdown
                             placement="bottom-end"
@@ -91,20 +99,38 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                     </div>
 
                     <div className="flex flex-col gap-1 border-b border-blackLight py-2.5">
-                        {staticLinks.map(({ name, url, icon }) => (
-                            <Link
-                                key={name}
-                                // onClick={() => updateLastPressed(name)}
-                                href={`/project/${projectInfo?.name}/${url}`}
-                                className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
-                            >
-                                {icon && <Image alt={name} src={icon} className={`size-6 ${currentTabRoute === name ? "" : "opacity-75"}`} />}
-                                {name}
-                            </Link>
-                        ))}
+                        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `visible animate-pulse`} hidden rounded-lg bg-blackLight`}>
+                            <Skeleton className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5`} />
+                            <Skeleton className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5`} />
+                            <Skeleton className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5`} />
+                        </Skeleton>
+                        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-lg bg-blackLight`}>
+                            {staticLinks.map(({ name, url, icon }) => (
+                                <Link
+                                    key={name}
+                                    // onClick={() => updateLastPressed(name)}
+                                    href={`/project/${projectInfo?.name}/${url}`}
+                                    className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
+                                >
+                                    {icon && <Image alt={name} src={icon} className={`size-6 ${currentTabRoute === name ? "" : "opacity-75"}`} />}
+                                    {name}
+                                </Link>
+                            ))}
+                        </Skeleton>
                     </div>
 
                     <div className="py-2.5">
+                        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `visible animate-pulse`} hidden rounded-lg bg-blackLight`}>
+                            <Skeleton
+                                className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5 text-base font-medium`}
+                            />
+                            <Skeleton
+                                className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5 text-base font-medium`}
+                            />
+                            <Skeleton
+                                className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5 text-base font-medium`}
+                            />
+                        </Skeleton>
                         {channelsInfo.map((info) => (
                             <div key={info.created_at}>
                                 <nav className="mx-5 mb-2.5 flex items-center justify-between text-white/50">
