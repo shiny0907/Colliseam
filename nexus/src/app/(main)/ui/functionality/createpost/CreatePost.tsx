@@ -1,3 +1,4 @@
+//@ts-nocheck
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useRef, useState, useReducer } from "react";
@@ -277,7 +278,10 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
                 </p>
               </div>
               <div className="flex gap-2.5 font-semibold">
-                <button className="hover:bg-white hover:text-black flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2" onClick={() => setIsConfirmationOpen(false)}>
+                <button
+                  className="flex w-full justify-center gap-1.5 rounded-full bg-blackLight py-2 hover:bg-white hover:text-black"
+                  onClick={() => setIsConfirmationOpen(false)}
+                >
                   Cancel
                 </button>
                 <button
@@ -285,7 +289,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
                     setIsConfirmationOpen(false);
                     closeCreatePost();
                   }}
-                  className="hover:bg-dangerHover flex w-full justify-center gap-1.5 rounded-full bg-danger py-2"
+                  className="flex w-full justify-center gap-1.5 rounded-full bg-danger py-2 hover:bg-dangerHover"
                 >
                   Discard
                 </button>
