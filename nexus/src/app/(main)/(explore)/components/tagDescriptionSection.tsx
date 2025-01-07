@@ -9,6 +9,7 @@ export default function TagDescriptionSection({ tag }: { tag: string }) {
   useEffect(() => {
     async function fetchTagData() {
       const {
+        // @ts-expect-error
         data: [tagDetails],
         error,
       } = await supabase.rpc("get_tag_details", { tag_identifier: tag });
