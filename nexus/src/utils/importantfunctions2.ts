@@ -1,4 +1,5 @@
-'use client'
+//@ts-nocheck
+"use client";
 import { createClient } from "./supabase/client";
 // Replace spaces with underscores
 /**
@@ -8,13 +9,13 @@ import { createClient } from "./supabase/client";
  * @returns {string} - The input string with spaces replaced by underscores.
  */
 export function replaceSpaces(inputString: string) {
-    // Strip white space from the left and right
-    let strippedString = inputString.trim();
-    // Replace spaces in between words or characters with underscores
-    let replacedString = strippedString.replace(/\s+/g, '_');
-    return replacedString;
-  }
-  
+  // Strip white space from the left and right
+  let strippedString = inputString.trim();
+  // Replace spaces in between words or characters with underscores
+  let replacedString = strippedString.replace(/\s+/g, "_");
+  return replacedString;
+}
+
 // Replace underscores with spaces
 /**
  * This function takes a string as input and replaces all the underscores in the string with spaces.
@@ -23,26 +24,24 @@ export function replaceSpaces(inputString: string) {
  */
 export function replaceUnderscores(inputString: string) {
   // Replace underscores with spaces
-  let replacedString = inputString.replace(/_/g, ' ');
+  let replacedString = inputString.replace(/_/g, " ");
   return replacedString;
 }
 
-export function openNotifications( open: boolean) {
-  if(open) {
+export function openNotifications(open: boolean) {
+  if (open) {
     let openNotifications = open;
-    return openNotifications
+    return openNotifications;
   }
   return false;
 }
 
-export function getUsername(userId: string){
-  let username = '';
-  const getUsername = async ({userId}: {userId: string}) => {
-    try{
+export function getUsername(userId: string) {
+  let username = "";
+  const getUsername = async ({ userId }: { userId: string }) => {
+    try {
       const supabase = createClient();
-      const {data, error} = await supabase.from('profiles')
-      .select('username')
-      .eq('id', userId)
+      const { data, error } = await supabase.from("profiles").select("username").eq("id", userId);
       if (error) {
         console.error("Error getting username:", error);
         // return error;
@@ -53,22 +52,20 @@ export function getUsername(userId: string){
       }
     } catch (error) {
       console.error("Error getting username:", error);
-      return error
+      return error;
       // return false;
     }
-  }
-  return getUsername({userId});
+  };
+  return getUsername({ userId });
   // return username;
 }
 
 export function getAvatarUrl(userId: string) {
-  let avatarurl = '';
-  const getUrl = async ({userId}: {userId: string}) => {
-    try{
+  let avatarurl = "";
+  const getUrl = async ({ userId }: { userId: string }) => {
+    try {
       const supabase = createClient();
-      const {data, error} = await supabase.from('profiles')
-      .select('avatar_url')
-      .eq('user_id', userId)
+      const { data, error } = await supabase.from("profiles").select("avatar_url").eq("user_id", userId);
       if (error) {
         console.error("Error getting avatar:", error);
         return false;
@@ -80,19 +77,17 @@ export function getAvatarUrl(userId: string) {
       console.error("Error getting avatar:", error);
       return false;
     }
-  }
-  getUrl({userId});
+  };
+  getUrl({ userId });
   return avatarurl;
 }
 
 export function getPostByID(postID: string) {
   let post = {};
-  const getPost = async ({postID}: {postID: string}) => {
-    try{
+  const getPost = async ({ postID }: { postID: string }) => {
+    try {
       const supabase = createClient();
-      const {data, error} = await supabase.from('posts')
-      .select('*')
-      .eq('id', parseInt(postID))
+      const { data, error } = await supabase.from("posts").select("*").eq("id", parseInt(postID));
       if (error) {
         console.error("Error getting post:", error);
         return false;
@@ -104,19 +99,16 @@ export function getPostByID(postID: string) {
       console.error("Error getting post:", error);
       return false;
     }
-  }
-  getPost({postID});
+  };
+  getPost({ postID });
   return post;
 }
 
 export function createNotification(notification: object) {
-  const createNotification = async ({notification}: {notification: object}) => {
-    try{
+  const createNotification = async ({ notification }: { notification: object }) => {
+    try {
       const supabase = createClient();
-      const {data, error} = await supabase.from('notifications')
-      .insert([
-        notification
-      ]);
+      const { data, error } = await supabase.from("notifications").insert([notification]);
       if (error) {
         console.error("Error creating notification:", error);
         return false;
@@ -128,6 +120,6 @@ export function createNotification(notification: object) {
       console.error("Error creating notification:", error);
       return false;
     }
-  }
-  return createNotification({notification});
+  };
+  return createNotification({ notification });
 }
