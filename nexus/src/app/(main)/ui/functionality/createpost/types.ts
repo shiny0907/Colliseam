@@ -1,5 +1,3 @@
-import type { StaticImport } from "next/dist/shared/lib/get-img-props";
-
 export interface HeaderData {
   username: string;
   time: string;
@@ -24,7 +22,7 @@ export interface PostEntries {
   tags: string[];
   files: File[];
   richContent: Object[];
-  rawContent: string
+  rawContent: string;
 }
 export interface AreaContextValue {
   areaDispatch: Function;

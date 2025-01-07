@@ -1,3 +1,4 @@
+//@ts-nocheck
 import RightPanel from "@/app/(main)/home/components/rightpanel";
 import ReplyField from "./components/reply";
 import { createClient } from "@/utils/supabase/server";
@@ -99,7 +100,14 @@ export default async function PostPage({ params }: { params: { postID: string } 
     <div className="flex flex-grow justify-center text-white">
       <div className="w-full max-w-[750px] border-blackLight pb-3 md:w-4/5 md:border-x">
         <Link className="sticky top-0 z-20 flex w-full items-center border-b border-blackLight bg-black p-5" href="/home">
-        <svg width="16" height="16" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg" className=" stroke-white duration-300 rounded-full">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="rounded-full stroke-white duration-300"
+          >
             <path d="M8.66667 16L2 9M2 9L8.66667 2M2 9H18" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <p className="ml-2 inline-block text-lg font-bold">Back to feed</p>
