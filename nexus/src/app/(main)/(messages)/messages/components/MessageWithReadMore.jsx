@@ -1,7 +1,7 @@
 import { useState } from "react";
 import LinesEllipsis from "react-lines-ellipsis";
 
-const MessageWithReadMore = ({ text }) => {
+const MessageWithReadMore = ({ text, isEdit }) => {
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -24,7 +24,7 @@ const MessageWithReadMore = ({ text }) => {
         />
       ) : (
         <div>
-          {text}{" "}
+          {text} {isEdit && <p className="text-xs">(Edited)</p>}
           <span className="cursor-pointer underline" onClick={() => setExpanded(false)}>
             Read less
           </span>

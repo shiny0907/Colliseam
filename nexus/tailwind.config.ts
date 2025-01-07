@@ -2,6 +2,7 @@ import type { Config } from "tailwindcss";
 const { nextui } = require("@nextui-org/react");
 
 const config: Config = {
+  darkMode: ["class"],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -49,6 +50,7 @@ const config: Config = {
       plugins: [nextui()],
     },
   },
-  plugins: [require("autoprefixer")],
+
+  plugins: [require("autoprefixer"), require("tailwindcss-animate")],
 };
 export default config;
