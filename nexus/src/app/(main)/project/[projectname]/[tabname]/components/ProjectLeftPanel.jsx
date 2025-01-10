@@ -88,11 +88,7 @@ export default async function ProjectLeftPanel() {
     const mostRecentUpdate = checkChannel.reduce((prev, current) => {
       return prev.id > current.id ? prev : current;
     }).lastUpdated;
-    console.log("Most Recent Update:", mostRecentUpdate);
-
     const didChange = channelsLastUpdated !== mostRecentUpdate;
-
-    console.log("didChange?", didChange);
   }
 
   return (
