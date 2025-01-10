@@ -176,7 +176,7 @@ export default function ListMessages({
       <section className="flex h-full grow flex-col">
         <div className="flex-1 overflow-y-auto">
           <div className="flex h-full flex-col justify-end">
-            <div className="scroll mx-5 flex flex-col gap-1 overflow-y-scroll">
+            <div className="scroll mx-5 flex flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
               {groupedMessages.map((messageGroup: any, groupIndex: number) => {
                 console.log(messageGroup);
 
@@ -218,7 +218,7 @@ export default function ListMessages({
                       <article className={`group mt-1 w-full`}>
                         {messageGroup.map((individualMessage: any, individualMessageIndex: number) => {
                           const isFirstMessage = individualMessageIndex === 0;
-                          const isLastMessage = individualMessageIndex === individualMessage.length - 1;
+                          const isLastMessage = individualMessageIndex === messageGroup.length - 1;
                           const isMiddleMessage = !isFirstMessage && !isLastMessage;
 
                           console.log(isFirstMessage, isLastMessage, isMiddleMessage);
@@ -250,7 +250,7 @@ export default function ListMessages({
                           return (
                             <div className="group/small">
                               <div
-                                className={`relative my-1 w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${dynamicBorderRadius}`}
+                                className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${dynamicBorderRadius}`}
                                 style={{ wordBreak: "break-word" }}
                               >
                                 <div
