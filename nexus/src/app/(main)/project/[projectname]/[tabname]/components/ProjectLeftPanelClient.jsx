@@ -9,6 +9,7 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
+import { useTransferData } from "@/lib/store/transferprojectdata";
 
 export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
   const router = useRouter();
@@ -16,10 +17,22 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
   const [isLoaded, setIsLoaded] = useState(loaded);
-  // console.log("ProjectLeftPanelClient called. Pathname:", pathname);
+  const { setTransferData } = useTransferData((state) => state);
+
+  // Group channels by category
+  const channelsByCategory = {};
+  channelsInfo?.forEach((channel) => {
+    const categoryName = channel.project_categories?.category_name;
+    if (!channelsByCategory[categoryName]) {
+      channelsByCategory[categoryName] = [];
+    }
+    channelsByCategory[categoryName].push(channel);
+  });
+  console.log("Channels By Category", channelsByCategory);
 
   let segments = pathname.split("/") || [];
   let currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");
+  // console.log("Current Tab Route", currentTabRoute)
 
   function openCreateChannelModal({ chosenCategory }) {
     setCategoryChosen(chosenCategory);
@@ -115,75 +128,62 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
           </div>
 
           <div className="py-2.5">
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `visible animate-pulse`} hidden rounded-lg bg-blackLight`}>
-              <Skeleton
-                className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5 text-base font-medium`}
-              />
-              <Skeleton
-                className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5 text-base font-medium`}
-              />
-              <Skeleton
-                className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5 text-base font-medium`}
-              />
-            </Skeleton>
-            {channelsInfo.map((info) => (
-              <div key={info.created_at}>
+            {Object.entries(channelsByCategory).map(([categoryName, channels]) => (
+              <div key={categoryName}>
                 <nav className="mx-5 mb-2.5 flex items-center justify-between text-white/50">
-                  <h3 className="font-medium">{info.categoryTitle}</h3>
-
+                  <h3 className="font-medium">{categoryName}</h3>
                   <div className="flex items-center gap-1">
-                    <button onClick={() => openCreateChannelModal({ chosenCategory: info.categoryTitle })}>
-                      {/* Plus to open the createChannel modal */}
+                    <button onClick={() => openCreateChannelModal({ chosenCategory: categoryName })}>
                       <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                       </svg>
+                      <span className="sr-only">Create a new channel</span>
                     </button>
                     <BiChevronDown className="text-2xl" />
                   </div>
                 </nav>
 
-                {info.channels &&
-                  info.channels.map(({ name, type }) => (
-                    <div key={name}>
-                      <Link
-                        // onclick={() => updateLastPressed(info.categoryTitle)}
-                        href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}?type=${type}`}
-                        className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${currentTabRoute === name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
-                      >
-                        <div className={`${currentTabRoute === name ? "opacity-100" : "opacity-75"}`}>
-                          {type === "Chat" ? <Image alt="Chat Icon" className="size-6" src={icons.chat} /> : ""}
-                          {type === "Kanban Board" ? <Image alt="Kanban Icon" className="size-6" src={icons.kanban} /> : ""}
-                          {type === "Discussion" ? <Image alt="Discussion Icon" className="size-6" src={icons.discussion} /> : ""}
-                          {type === "Voice Chat" ? <Image alt="Voice Icon" className="size-6" src={icons.speaker} /> : ""}
-                        </div>
-                        {name}
-                      </Link>
-                      {type === "Discussion" &&
-                        discussionsInfo
-                          .filter((disc) => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`)
-                          .map((disc) => (
-                            <div className="ml-8 flex flex-col border-l-[3px] border-blackLighter">
-                              {discussionsInfo
-                                .filter((disc) => disc.identifier === `${projectInfo?.name}_${info.categoryTitle}_${name}`)
-                                .map((disc) => (
-                                  <Link
-                                    // onclick={() => updateLastPressed(info.categoryTitle)}
-                                    key={disc.id}
-                                    href={`/project/${projectInfo?.name}/${info.categoryTitle}/${name}/${disc.discussionName}`}
-                                    className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-sm font-medium text-white hover:bg-[#222] ${currentTabRoute === disc.discussionName ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"}`}
-                                  >
-                                    {disc.discussionName}
-                                  </Link>
-                                ))}
-                            </div>
-                          ))}
-                    </div>
-                  ))}
+                {channels.map((channel) => (
+                  <div key={channel.id}>
+                    <Link
+                      href={`/project/${projectInfo?.name}/${categoryName}/${
+                        channel.type === "discussion"
+                          ? `Discussion?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}`
+                          : `${channel.channel_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}`
+                      }`}
+                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${
+                        currentTabRoute === channel.channel_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
+                      }`}
+                    >
+                      <div className={`${currentTabRoute === channel.channel_name ? "opacity-100" : "opacity-75"}`}>
+                        {channel.channel_type === "Chat" && <Image alt="Chat Icon" className="size-6" src={icons.chat} />}
+                        {channel.channel_type === "Kanban Board" && <Image alt="Kanban Icon" className="size-6" src={icons.kanban} />}
+                        {channel.channel_type === "discussion" && <Image alt="Discussion Icon" className="size-6" src={icons.discussion} />}
+                        {channel.channel_type === "Voice Chat" && <Image alt="Voice Icon" className="size-6" src={icons.speaker} />}
+                      </div>
+                      {channel.channel_type === "discussion" && <>Discussions</>}
+                    </Link>
+
+                    {channel.channel_type === "discussion" &&
+                      discussionsInfo
+                        .filter((disc) => disc.channel_parent === channel.channel_id)
+                        .map((disc) => (
+                          <Link
+                            key={disc.id}
+                            href={`/project/${projectInfo?.name}/${categoryName.replace(/\s+/g, "_")}/Discussion/${channel.channel_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.id)}`}
+                            className={`mx-2.5 ml-8 mt-4 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
+                              currentTabRoute === disc.discussion_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
+                            }`}
+                          >
+                            {disc.discussion_name}
+                          </Link>
+                        ))}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
         </div>
-
         <div className="border-t border-blackLight">
           <button
             onClick={() => router.push(`/project/${projectInfo?.name}`)}

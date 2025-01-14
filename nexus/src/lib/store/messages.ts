@@ -1,40 +1,34 @@
 import { create } from "zustand";
 import { Json } from "../types/supabase";
 
-export type Imessage =
-  | {
-      content: string;
-      created_at: string;
-      discussion: boolean | null;
-      discussion_identifier: string | null;
-      id: number;
-      images: Json | null;
-      message: boolean | null;
-      message_identifier: string | null;
-      project: boolean | null;
-      project_identifier: string | null;
-      read: boolean | null;
-      replyingTo: Json | null;
-      user_id: string | null;
-      videos: Json | null;
-      is_edit: boolean | null;
-      profiles: {
-        id: string;
-        name: string;
-        avatar_url: string;
-      } | null;
-    }[]
-  | null;
+export type ChatMessage = {
+  id: number;
+  content: string;
+  created_at: string;
+  updated_at: string;
+  chat_id: number;
+  sender_id: string;
+  attachments: Json | null;
+  metadata: Json | null;
+  read: boolean | null;
+  reply_to: number | null;
+  is_edit: boolean | null;
+  profiles?: {
+    id: string;
+    username: string;
+    avatar_url: string;
+  } | null;
+};
 
 interface MessageState {
-  messages: Imessage[];
-  actionMessage: Imessage | undefined;
+  messages: ChatMessage[];
+  actionMessage: ChatMessage | undefined;
   optimisticIds: string[];
-  addMessage: (message: Imessage) => void;
+  addMessage: (message: ChatMessage) => void;
   setOptimisticIds: (id: string) => void;
-  setActionMessage: (message: Imessage | undefined) => void;
+  setActionMessage: (message: ChatMessage | undefined) => void;
   optimisticDeleteMessage: (messageId: number) => void;
-  optimisticEditMessage: (message: Imessage) => void;
+  optimisticEditMessage: (message: ChatMessage) => void;
 }
 
 export const useMessage = create<MessageState>()((set) => ({
@@ -42,26 +36,20 @@ export const useMessage = create<MessageState>()((set) => ({
   actionMessage: undefined,
   optimisticIds: [],
   setOptimisticIds: (id) => set((state) => ({ optimisticIds: [...state.optimisticIds, id] })),
-  addMessage: (newMessages) => set((state) => ({ messages: [...state.messages, newMessages] })),
+  addMessage: (newMessage) => set((state) => ({ messages: [...state.messages, newMessage] })),
   setActionMessage: (message) => set((state) => ({ actionMessage: message })),
-  optimisticDeleteMessage: (messageId: number) =>
-    set((state) => {
-      return {
-        // @ts-expect-error
-        messages: state.messages.filter((message) => message?.id !== messageId),
-      };
-    }),
+  optimisticDeleteMessage: (messageId) =>
+    set((state) => ({
+      messages: state.messages.filter((message) => message.id !== messageId),
+    })),
   optimisticEditMessage: (editedMessage) =>
-    set((state) => {
-      return {
-        messages: state.messages.filter((message) => {
-          // @ts-expect-error
-          if (message.id === editedMessage?.id) {
-            // @ts-expect-error
-            (message.content = editedMessage.content), (message.is_edit = editedMessage.is_edit);
-          }
-          return message;
-        }),
-      };
-    }),
+    set((state) => ({
+      messages: state.messages.map((message) => 
+        message.id === editedMessage.id 
+          ? { ...message, content: editedMessage.content, is_edit: true }
+          : message
+      ),
+    })),
 }));
+
+

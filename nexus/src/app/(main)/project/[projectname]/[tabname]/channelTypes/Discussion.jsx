@@ -22,7 +22,7 @@ import { formatDistanceToNow } from "date-fns";
 //   }
 // }
 
-export default async function DiscussionBoard({ prjName, category, chName }) {
+export default async function DiscussionBoard({ channelParent, channelID }) {
   const headerList = headers();
   // const pathname = headerList.get("x-current-path");
   console.log("Parameters", prjName, category, chName);
@@ -70,7 +70,7 @@ export default async function DiscussionBoard({ prjName, category, chName }) {
                 <BiSearch className="text-xl text-white/50 duration-300 group-focus-within:text-white" />
                 <input type="text" name="search" id="search" className="flex-1 bg-transparent py-2 pl-2.5 outline-none placeholder:text-white/50" />
               </label>
-              <CreateDiscussionButton prjName={prjName} category={category} chName={chName} />
+              {/* <CreateDiscussionButton prjName={prjName} category={category} chName={chName} /> */}
             </nav>
 
             {/* Discussions */}

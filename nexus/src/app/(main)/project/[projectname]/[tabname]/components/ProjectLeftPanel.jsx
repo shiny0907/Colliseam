@@ -1,7 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { getChannelTable, getAllProjectChannels } from "@/utils/processes/channelFunctions";
 import Calender from "../../../../../../../public/icons/project-calendar.svg";
 import Feed from "../../../../../../../public/icons/project-feed.svg";
 import Dashboard from "../../../../../../../public/icons/project-dashboard.svg";
@@ -17,10 +16,8 @@ export default async function ProjectLeftPanel() {
   const supabase = createClient();
   const headerList = headers();
   let pathname = headerList.get("x-current-path");
-  console.log("Pathname", pathname);
   revalidatePath(`${pathname}`, "page");
 
-  // Get current path segments
   let segments = pathname.split("/") || [];
   let projectName = segments[2];
   let isLoaded = false;
@@ -33,26 +30,42 @@ export default async function ProjectLeftPanel() {
     return null;
   }
 
-  // Fetch channels info
-  const { data: channelsInfo, error: channelsError } = await supabase.from("project_channels").select("*").eq("project_name", projectName);
+  // Fetch channels info with associated chats
+  const { data: channelsInfo, error: channelsError } = await supabase
+    .from("project_channels")
+    .select(
+      `
+      *,
+      project_categories!project_channels_channel_parent_fkey(*),
+      chats!chats_channel_id_fkey(id)
+    `,
+    )
+    .eq("project_name", projectName);
 
   if (channelsError) {
     console.error(channelsError);
     return null;
   }
+  // console.log("Channels Info:", channelsInfo);
 
+  // Fetch discussions with associated chats
   const { data: discussionChannels, error: discussionChannelsError } = await supabase
     .from("project_discussions")
-    .select("*")
-    .eq("projectName", projectName);
-
-  const discussionChannelsData = discussionChannels || [];
+    .select(
+      `
+      *,
+      chats!chats_discussion_parent_fkey(id)
+    `,
+    )
+    .eq("project_id", projectInfo.id);
 
   if (discussionChannelsError) {
     console.error(discussionChannelsError);
     return null;
   }
 
+  const discussionChannelsData = discussionChannels || [];
+  // console.log("Discussion Channels Data", discussionChannelsData);
   isLoaded = true;
 
   const staticLinks = [
@@ -77,19 +90,6 @@ export default async function ProjectLeftPanel() {
       icon: Calender,
     },
   ];
-
-  const channelsLastUpdated = channelsInfo?.[channelsInfo.length - 1]?.lastUpdated;
-  console.log("Channel Last Updated:", channelsLastUpdated);
-
-  async function checkIfChannelsUpdated() {
-    "use server";
-    const checkChannel = await getAllProjectChannels(projectName);
-    // console.log("Check channel", checkChannel)
-    const mostRecentUpdate = checkChannel.reduce((prev, current) => {
-      return prev.id > current.id ? prev : current;
-    }).lastUpdated;
-    const didChange = channelsLastUpdated !== mostRecentUpdate;
-  }
 
   return (
     <ProjectLeftPanelClient

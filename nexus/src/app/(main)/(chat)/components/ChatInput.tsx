@@ -1,89 +1,74 @@
 "use client";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { BiPlus } from "react-icons/bi";
 import { MdOutlineGifBox } from "react-icons/md";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
-import { sendMessage } from "@/utils/processes/messageFunctions";
-
+import { createClient } from "@/utils/supabase/client";
 import styles from "@/app/ui/styles.module.css";
 import { useUser, useProfile } from "@/lib/store/user";
-import { Imessage, useMessage } from "@/lib/store/messages";
+import { ChatMessage, useMessage } from "@/lib/store/messages";
 
-export default function ChatInput({
-  message_identifier,
-  project_identifier,
-  discussion_identifier,
-  isMessage,
-  isProjectChat,
-  isDiscussion,
-}: {
-  message_identifier: string;
-  project_identifier: string;
-  discussion_identifier: string;
-  isMessage: boolean;
-  isProjectChat: boolean;
-  isDiscussion: boolean;
-}) {
+export default function ChatInput({ chat_id }: { chat_id: number }) {
+  // const [chat_id, setChatId] = useState<number | null>(null);
   const [showPicker, setShowPicker] = useState(false);
   const [newMessage, setNewMessage] = useState("");
-  const [images, setImages] = useState<File[]>([]);
-  const [video, setVideo] = useState<File[] | null>(null);
   const inputRef = useRef<any>(null);
   const user = useUser.getState().user;
   const profile = useProfile.getState().profile;
   const { messages, addMessage, setOptimisticIds } = useMessage((state) => state);
+  const supabase = createClient();
 
-  //@ts-expect-error
-  const mostRecentMessageId: number = messages[messages.length - 1]?.id || null;
+  const mostRecentMessageId: number = messages[messages.length - 1]?.id || 0;
+
+  // useEffect(() => {
+  //   const initChatId = async () => {
+  //     const id = await getChatId();
+  //     setChatId(id);
+  //   };
+  //   initChatId();
+  // }, [getChatId]);
 
   const handleSendMessage = async (e: any) => {
-    setNewMessage("");
-
-    let newMessageTemp = newMessage;
-
     e.preventDefault();
-    if (newMessageTemp.trim()) {
-      const aNewMessage: Imessage = {
-        //@ts-expect-error
-        content: newMessageTemp,
-        created_at: new Date().toISOString(), // Current date-time as a string
-        discussion: false,
-        discussion_identifier: null,
-        id: mostRecentMessageId + 1, // Function to generate a unique ID
-        images: null,
-        message: true,
-        message_identifier: message_identifier,
-        project: isProjectChat,
-        project_identifier: project_identifier,
+    if (!chat_id) return;
+
+    setNewMessage("");
+    if (newMessage.trim()) {
+      const aNewMessage: ChatMessage = {
+        id: mostRecentMessageId + 1,
+        content: newMessage,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        chat_id: chat_id,
+        sender_id: user?.id || "",
+        attachments: null,
+        metadata: null,
         read: false,
-        replyingTo: null,
-        user_id: user?.id, // Current user's ID
-        videos: null,
+        reply_to: null,
+        is_edit: false,
         profiles: {
-          id: user?.id,
-          username: profile?.username,
-          avatar_url: profile?.avatar_url,
+          id: user?.id || "",
+          username: profile?.username || "",
+          avatar_url: profile?.avatar_url || "",
         },
       };
+
       addMessage(aNewMessage);
-      //@ts-expect-error
-      setOptimisticIds(aNewMessage?.id);
-      await sendMessage(
-        user,
-        newMessageTemp, // content string
-        null, // replyingTo json
-        null, // images json
-        null, // videos json
-        project_identifier, // project_identifier
-        isProjectChat, // project boolean
-        isDiscussion, // discussion boolean
-        discussion_identifier, // discussion_identifier string
-        message_identifier, // message_identifier string
-        isMessage, // message boolean
-      );
+      setOptimisticIds(String(aNewMessage.id));
+      // @ts-expect-error
+      const { error } = await supabase.from("chat_messages").insert({
+        content: newMessage,
+        chat_id: chat_id,
+        sender_id: user?.id,
+        is_edit: false,
+      });
+
+      if (error) console.error("Error sending message:", error);
       inputRef?.current?.focus();
     }
   };
+
+  if (!chat_id) return null;
 
   return (
     <section

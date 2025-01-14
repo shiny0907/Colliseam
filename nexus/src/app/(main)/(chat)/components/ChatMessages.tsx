@@ -2,99 +2,49 @@ import React, { Suspense } from "react";
 import { createClient } from "@/utils/supabase/server";
 import ListMessages from "./ListMessages";
 import InitMessages from "@/lib/store/InitMessage";
-import { Imessage } from "@/lib/store/messages";
+import { ChatMessage } from "@/lib/store/messages";
 
 export default async function ChatMessages({
-  identifier,
-  isMessage,
-  isProjectChat,
-  isDiscussion,
+  chat_id,
 }: {
-  identifier: string;
-  isMessage: boolean;
-  isProjectChat: boolean;
-  isDiscussion: boolean;
+  chat_id: number;
 }) {
   const supabase = createClient();
 
-  let theMessages: Imessage[] = [];
+  const { data: messages } = await supabase
+    .from("chat_messages")
+    .select(`
+      *,
+      profiles!chat_messages_sender_id_fkey (
+        id,
+        username,
+        avatar_url
+      )
+    `)
+    .eq("chat_id", chat_id)
+    .order("created_at", { ascending: true });
 
-  if (isMessage) {
-    const { data: messages } = await supabase
-      .from("messages")
-      .select("*, profiles!messages_user_id_fkey (id, username, avatar_url)")
-      .eq("message_identifier", identifier);
-    theMessages = (messages || []).map((msg) => ({
-      content: msg.content,
-      created_at: msg.created_at,
-      discussion: msg.discussion,
-      discussion_identifier: msg.discussion_identifier,
-      id: msg.id,
-      images: msg.images,
-      message: msg.message,
-      message_identifier: msg.message_identifier,
-      project: msg.project,
-      project_identifier: msg.project_identifier,
-      read: msg.read,
-      replyingTo: msg.replyingTo,
-      user_id: msg.user_id,
-      videos: msg.videos,
-      is_edit: msg.is_edit,
-      profiles: msg.profiles,
-    })) as unknown as Imessage[];
-  } else if (isProjectChat) {
-    const { data: messages } = await supabase
-      .from("messages")
-      .select("*, profiles!messages_user_id_fkey (id, username, avatar_url)")
-      .eq("project_identifier", identifier);
-    theMessages = (messages || []).map((msg) => ({
-      content: msg.content,
-      created_at: msg.created_at,
-      discussion: msg.discussion,
-      discussion_identifier: msg.discussion_identifier,
-      id: msg.id,
-      images: msg.images,
-      message: msg.message,
-      message_identifier: msg.message_identifier,
-      project: msg.project,
-      project_identifier: msg.project_identifier,
-      read: msg.read,
-      replyingTo: msg.replyingTo,
-      user_id: msg.user_id,
-      videos: msg.videos,
-      is_edit: msg.is_edit,
-      profiles: msg.profiles,
-    })) as unknown as Imessage[];
-  } else if (isDiscussion) {
-    const { data: messages } = await supabase
-      .from("messages")
-      .select("*, profiles!messages_user_id_fkey (id, username, avatar_url)")
-      .eq("discussion_identifier", identifier);
-    theMessages = (messages || []).map((msg) => ({
-      content: msg.content,
-      created_at: msg.created_at,
-      discussion: msg.discussion,
-      discussion_identifier: msg.discussion_identifier,
-      id: msg.id,
-      images: msg.images,
-      message: msg.message,
-      message_identifier: msg.message_identifier,
-      project: msg.project,
-      project_identifier: msg.project_identifier,
-      read: msg.read,
-      replyingTo: msg.replyingTo,
-      user_id: msg.user_id,
-      videos: msg.videos,
-      is_edit: msg.is_edit,
-      profiles: msg.profiles,
-    })) as unknown as Imessage[];
-  }
+  const formattedMessages = (messages || []).map((msg) => ({
+    id: msg.id,
+    content: msg.content,
+    created_at: msg.created_at,
+    updated_at: msg.updated_at,
+    chat_id: msg.chat_id,
+    sender_id: msg.sender_id,
+    attachments: msg.attachments,
+    metadata: msg.metadata,
+    read: msg.read,
+    reply_to: msg.reply_to,
+    is_edit: msg.is_edit,
+    profiles: msg.profiles,
+  })) as ChatMessage[];
 
-  // console.log(theMessages);
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <ListMessages identifier={identifier} isMessage={isMessage} isProjectChat={isProjectChat} isDiscussion={isDiscussion} />
-      <InitMessages messages={theMessages || []} />
+      <ListMessages chat_id={chat_id} />
+      <InitMessages messages={formattedMessages} />
     </Suspense>
   );
 }
+
+
