@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { createClient } from "@/utils/supabase/server";
 import defualtAvatar from "../../../../../public/images/default-jobs.jpg";
+import Link from "next/link";
 
 export default async function Friends() {
   const supabase = createClient();
@@ -20,7 +21,7 @@ export default async function Friends() {
       <div className="flex flex-col gap-1">
         {friends.map((data) => (
           <div className="flex w-full items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight">
-            <div className="flex items-center gap-2">
+            <Link href={`/profile/${data.username}`} className="flex items-center gap-2">
               <Image
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`}
                 alt="UserProfile"
@@ -32,7 +33,7 @@ export default async function Friends() {
                 <h1 className="text-base font-semibold leading-tight">{data.full_name}</h1>
                 <h2 className="text-xs font-medium opacity-75">Online 5 mins ago</h2>
               </div>
-            </div>
+            </Link>
 
             <button className="h-min rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black">
               Message
