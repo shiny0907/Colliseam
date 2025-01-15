@@ -49,6 +49,7 @@ export default function PersonalizedFeed({
       sort_by: sortBy,
       cursor_oldest: cursorOldest,
       cursor_newest: cursorNewest,
+      project_id: project,
       direction: sortDirection,
       result_limit: initialLimit,
     });
