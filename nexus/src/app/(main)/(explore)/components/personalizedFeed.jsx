@@ -17,7 +17,8 @@ export default function PersonalizedFeed({
 }) {
   const [feed, setFeed] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [cursor, setCursor] = useState(null);
+  const [cursorOldest, setCursorOldest] = useState(null);
+  const [cursorNewest, setCursorNewest] = useState(null);
   const [hasMore, setHasMore] = useState(true);
 
   const observerRef = useRef();
@@ -46,7 +47,8 @@ export default function PersonalizedFeed({
       search_query: searchQuery,
       includes_all_tags: includeAllTagsData.map((tag) => tag.name),
       sort_by: sortBy,
-      cursor: cursor,
+      cursor_oldest: cursorOldest,
+      cursor_newest: cursorNewest,
       direction: sortDirection,
       result_limit: initialLimit,
     });
@@ -71,12 +73,13 @@ export default function PersonalizedFeed({
     if (data.length === 0) {
       setHasMore(false);
     } else {
-      setCursor(data[data.length - 1].date_created);
+      if (!cursorNewest || data[0].date_created > cursorNewest) setCursorNewest(data[0].date_created);
+      setCursorOldest(data[data.length - 1].date_created);
       setFeed((prevFeed) => [...prevFeed, ...translateData(data, userData)]);
     }
 
     setLoading(false);
-  }, [supabase, searchQuery, sortBy, cursor, includesAllTags]);
+  }, [supabase, searchQuery, sortBy, cursorOldest, includesAllTags]);
 
   useEffect(() => {
     if (loading) return;
