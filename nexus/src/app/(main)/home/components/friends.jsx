@@ -1,8 +1,15 @@
 import Image from "next/image";
-
+import { createClient } from "@/utils/supabase/server";
 import defualtAvatar from "../../../../../public/images/default-jobs.jpg";
 
-const friends = () => {
+export default async function Friends() {
+  const supabase = createClient();
+  const { data: friends, error } = await supabase.rpc("get_friends", { result_limit: 10 });
+  if (error) {
+    console.error(error);
+    return <div>Error loading friends</div>;
+  }
+
   return (
     <>
       <nav className="flex items-center justify-between border-t border-blackLight px-3 pt-5">
@@ -11,12 +18,18 @@ const friends = () => {
       </nav>
 
       <div className="flex flex-col gap-1">
-        {[1, 2, 3, 4].map((data) => (
+        {friends.map((data) => (
           <div className="flex w-full items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight">
             <div className="flex items-center gap-2">
-              <Image src={defualtAvatar} alt="UserProfile" width={300} height={300} className="size-12 rounded-full" />
+              <Image
+                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`}
+                alt="UserProfile"
+                width={300}
+                height={300}
+                className="size-12 rounded-full"
+              />
               <div className="flex flex-col gap-1">
-                <h1 className="text-base font-semibold leading-tight">Ayannagorimsn</h1>
+                <h1 className="text-base font-semibold leading-tight">{data.full_name}</h1>
                 <h2 className="text-xs font-medium opacity-75">Online 5 mins ago</h2>
               </div>
             </div>
@@ -29,6 +42,4 @@ const friends = () => {
       </div>
     </>
   );
-};
-
-export default friends;
+}
