@@ -11,11 +11,13 @@ export default async function ChannelPage({ params, searchParams }) {
   const encodedId = searchParams?.id;
   const decodedId = encodedId ? atob(encodedId) : null;
 
+  console.log("Channel Parent:", decodedId);
+
   return (
     <div className="flex h-full flex-col">
       {type === "chat" && <AllChats chat_id={decodedId} />}
       {type === "voice chat" && <Voice prjName={projectName} category={categoryName} chName={channelName} />}
-      {type === "discussion" && <AllChats chat_id={decodedId} />}
+      {type === "discussion" && <Discussion channelParent={decodedId} />}
       {type === "kanban board" && <Kanban prjName={projectName} category={categoryName} chName={channelName} />}
     </div>
   );

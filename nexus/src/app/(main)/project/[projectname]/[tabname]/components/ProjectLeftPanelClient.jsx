@@ -116,7 +116,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
               {staticLinks.map(({ name, url, icon }) => (
                 <Link
                   key={name}
-                  // onClick={() => updateLastPressed(name)}
+                  // () => updateLastPressed(name)}
                   href={`/project/${projectInfo?.name}/${url}`}
                   className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
                 >
@@ -147,9 +147,9 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                   <div key={channel.id}>
                     <Link
                       href={`/project/${projectInfo?.name}/${categoryName}/${
-                        channel.type === "discussion"
-                          ? `Discussion?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}`
-                          : `${channel.channel_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}`
+                        channel.channel_type === "discussion"
+                          ? `Discussion?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.channel_parent)}`
+                          : `${channel.channel_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.channel_parent)}`
                       }`}
                       className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${
                         currentTabRoute === channel.channel_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
@@ -170,7 +170,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                         .map((disc) => (
                           <Link
                             key={disc.id}
-                            href={`/project/${projectInfo?.name}/${categoryName.replace(/\s+/g, "_")}/Discussion/${channel.channel_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.id)}`}
+                            href={`/project/${projectInfo?.name}/${categoryName.replace(/\s+/g, "_")}/${channel.channel_name.replace(/\s+/g, "_")}/${disc.discussion_name}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.id)}`}
                             className={`mx-2.5 ml-8 mt-4 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
                               currentTabRoute === disc.discussion_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
                             }`}

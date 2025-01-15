@@ -1,3 +1,4 @@
+"use client";
 export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...props }) => (
   <svg
     aria-hidden="true"

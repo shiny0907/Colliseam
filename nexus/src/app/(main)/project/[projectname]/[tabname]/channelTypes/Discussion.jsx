@@ -1,16 +1,16 @@
 import styles from "@/app/ui/styles.module.css";
 import Link from "next/link";
-import { headers } from "next/headers";
 
 import defaultPic from "../../../../../../../public/images/default-jobs.jpg";
 import CreateDiscussionButton from "@/app/(main)/project/[projectname]/[tabname]/components/CreateDiscussionButton";
+import { createClient } from "@/utils/supabase/server";
 import { OpenMemberListIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import { BiSearch } from "react-icons/bi";
 import { FaChevronDown } from "react-icons/fa6";
 
 import { Avatar, AvatarGroup } from "@nextui-org/react";
 
-import { getDiscussionTable, usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
+import { usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
 import { formatDistanceToNow } from "date-fns";
 
 // function formatToDistanceNow(date) {
@@ -22,10 +22,10 @@ import { formatDistanceToNow } from "date-fns";
 //   }
 // }
 
-export default async function DiscussionBoard({ channelParent, channelID }) {
-  const headerList = headers();
+export default async function DiscussionBoard({ channelParent }) {
   // const pathname = headerList.get("x-current-path");
-  console.log("Parameters", prjName, category, chName);
+  // console.log("Parameters", prjName, category, chName);
+  console.log("Channel Parent:", channelParent);
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
@@ -33,9 +33,18 @@ export default async function DiscussionBoard({ channelParent, channelID }) {
   let avatarUrls = [];
 
   try {
-    discussions = await getDiscussionTable(prjName, category, chName);
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("project_discussions")
+      .select(
+        "*, projects!project_discussions_project_id_fkey(*), project_channels!project_discussions_channel_parent_fkey(*), project_categories!project_discussions_category_parent_fkey(*), profiles!project_discussions_creator_id_fkey(*)",
+      )
+      .eq("category_parent", channelParent);
+    console.log("Fetched Discussions:", data);
+    if (error) throw error;
+    discussions = data;
     // console.log("Fetched Discussions:", discussions);
-    avatarUrls = await usersInDiscussionAvatarUrls(prjName, category, chName);
+    avatarUrls = await usersInDiscussionAvatarUrls(channelParent);
 
     // console.log("Discussions state:", discussions);
     // console.log('Discussions length:', discussions.length);
@@ -78,34 +87,39 @@ export default async function DiscussionBoard({ channelParent, channelID }) {
               {/* {discussions.length > 0 ? (
                   <> */}
               {discussions?.map((discussion, index) => (
-                <Link key={index} href={`/project/${prjName}/${category}/${chName}/${discussion.discussionName}`}>
+                <Link
+                  key={index}
+                  href={`/project/${discussion.projects.name}/${discussion.project_categories.category_name.replace(/\s+/g, "_")}/${discussion.project_channels.channel_name.replace(/\s+/g, "_")}/${discussion.discussion_name.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion.project_channels.id)}`}
+                >
                   <div
                     key={index}
                     className="flex items-center justify-between rounded-lg border border-blackLight p-5 transition-colors duration-100 ease-in-out hover:cursor-pointer hover:bg-white/15"
                   >
                     <div className="flex gap-5">
                       <Avatar
-                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion.creatorAvatar}` || defaultPic}
+                        src={
+                          `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion.profiles.avatar_url}` || defaultPic
+                        }
                         alt="avatar"
                         // width={16}
                         // height={16}
                         className="size-16 h-16 w-16 rounded-full bg-blackLight"
                       />
                       <div className="pr-5">
-                        <h1 className="text-2xl font-medium">{discussion.discussionName}</h1>
+                        <h1 className="text-2xl font-medium">{discussion.discussion_name}</h1>
                         <h2 className="text-xs text-white/75">
-                          {discussion.createdBy} | created {formatDistanceToNow(new Date(discussion.created_at), { addSuffix: true })}
+                          {discussion.profiles.username} | created {formatDistanceToNow(new Date(discussion.created_at), { addSuffix: true })}
                         </h2>
                         <p className="mt-2 text-sm text-white/75">{discussion.description}</p>
                       </div>
                     </div>
 
                     <div className="flex flex-col items-end gap-2 text-white/75">
-                      <AvatarGroup className="AvatarGroup pointer-events-none" max={4}>
+                      {/* <AvatarGroup className="AvatarGroup pointer-events-none" max={4}>
                         {avatarUrls.slice(0, 3).map((url, index) => (
                           <Avatar key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
                         ))}
-                      </AvatarGroup>
+                      </AvatarGroup> */}
                       <h1 className="w-max">15 messages</h1>
                     </div>
                   </div>
