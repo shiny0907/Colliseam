@@ -2,6 +2,7 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useRef, useState, useReducer } from "react";
+import { usePostUpdate } from "@/app/(main)/utils/postStates";
 import { AreaContext, TagsContext } from "./Contexts";
 import Header from "./Header";
 import WritingArea from "./WritingArea";
@@ -27,6 +28,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
   const [username, setUsername] = useState<string>("");
   const [submitable, setSubmitable] = useState<boolean>(false);
   const titleRef = useRef<HTMLTextAreaElement>(null);
+  const { postUpdated, setPostUpdated } = usePostUpdate();
   const initialId = uuidv4();
 
   const typesData = ["Critique Help", "Discussion", "General", "Tips & Tricks", "Meme", "News", "Poll", "Question", "Update"];
@@ -192,6 +194,8 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
           }
         }
       }
+
+      setPostUpdated(true);
 
       closeCreatePost();
     }

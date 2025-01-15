@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
+import { usePostUpdate } from "@/app/(main)/utils/postStates";
 import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
@@ -20,6 +21,7 @@ export default function PersonalizedFeed({
   const [cursorOldest, setCursorOldest] = useState(null);
   const [cursorNewest, setCursorNewest] = useState(null);
   const [hasMore, setHasMore] = useState(true);
+  const { postUpdated, setPostUpdated } = usePostUpdate();
 
   const observerRef = useRef();
   const sentinelRef = useRef(null);
@@ -106,6 +108,16 @@ export default function PersonalizedFeed({
       }
     };
   }, [fetchData, hasMore, loading]);
+
+  useEffect(() => {
+    if (postUpdated) {
+      setFeed([]);
+      setCursorOldest(null);
+      setCursorNewest(null);
+      setHasMore(true);
+      setPostUpdated(false);
+    }
+  }, [postUpdated]);
 
   const translateData = (data, userData) => {
     return data.map((item) => {
