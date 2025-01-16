@@ -63,12 +63,12 @@ export default function MessagesLeftPanel() {
 
   useEffect(() => {
     getDMs();
-    
+
     // Initialize presence system
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === 'SIGNED_IN' && session?.user) {
+      if (event === "SIGNED_IN" && session?.user) {
         const cleanup = await initializePresence(session.user.id);
         return () => cleanup && cleanup();
       }
@@ -123,7 +123,7 @@ export default function MessagesLeftPanel() {
                       // First priority: last clicked chat
                       if (a.id === lastClickedChatId) return -1;
                       if (b.id === lastClickedChatId) return 1;
-                      
+
                       // Second priority: latest message time
                       const aTime = a.latestMessage?.created_at || a.created_at;
                       const bTime = b.latestMessage?.created_at || b.created_at;
@@ -138,7 +138,7 @@ export default function MessagesLeftPanel() {
                           key={chat.id}
                           href={`/messages/u/${otherParticipant?.username || chat.id}?type=${chat.type}&id=${btoa(chat.id)}`}
                           onClick={() => setLastClickedChatId(chat.id)}
-                          className={`flex items-center gap-3 rounded-lg p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
+                          className={`flex items-center gap-3 rounded-lg p-2 hover:bg-blackLighter dark:hover:bg-zinc-800 ${
                             pathname === `/messages/u/${otherParticipant?.username || chat.id}` ? "bg-blackLighter dark:bg-zinc-800" : ""
                           }`}
                         >
@@ -154,9 +154,11 @@ export default function MessagesLeftPanel() {
                               height={40}
                               className="rounded-full"
                             />
-                            <div className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-900 ${
-                              isUserOnline(otherParticipant?.id) ? 'bg-green-500' : 'bg-gray-500'
-                            }`}></div>
+                            <div
+                              className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-900 ${
+                                isUserOnline(otherParticipant?.id) ? "bg-green-500" : "bg-gray-500"
+                              }`}
+                            ></div>
                           </div>
                           <div className="flex-1">
                             <p className="font-medium">
@@ -164,7 +166,9 @@ export default function MessagesLeftPanel() {
                                 ? otherParticipant?.full_name || otherParticipant?.username
                                 : `Group Chat (${chat.participants.length} members)`}
                             </p>
-                            <p className="line-clamp-1 text-sm text-zinc-500 dark:text-zinc-400">{chat.latestMessage?.content || "No messages yet"}</p>
+                            <p className="line-clamp-1 text-sm text-zinc-500 dark:text-zinc-400">
+                              {chat.latestMessage?.content || "No messages yet"}
+                            </p>
                           </div>
                         </Link>
                       );
