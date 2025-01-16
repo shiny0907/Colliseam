@@ -9,7 +9,13 @@ import { useRef } from "react";
 import Image from "next/image";
 import React from "react";
 
-export function DeleteAlert({ isOpen, onOpen, onOpenChange }: any) {
+interface AlertProps {
+  isOpen: boolean;
+  onOpen: () => void;
+  onOpenChange: () => void;
+}
+
+export function DeleteAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
   const { actionMessage, optimisticDeleteMessage } = useMessage((state) => state);
 
   const handleDeleteMessage = async () => {
@@ -66,7 +72,7 @@ export function DeleteAlert({ isOpen, onOpen, onOpenChange }: any) {
   );
 }
 
-export function EditAlert({ isOpen, onOpen, onOpenChange }: any) {
+export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
   const { actionMessage, optimisticEditMessage } = useMessage((state) => state);
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
   const inputRef = useRef() as React.MutableRefObject<HTMLInputElement>;
@@ -100,30 +106,65 @@ export function EditAlert({ isOpen, onOpen, onOpenChange }: any) {
         <ModalContent className="flex w-1/3 flex-col justify-center space-y-2 rounded-3xl border border-blackLighter bg-black p-6 text-white">
           {(onClose) => (
             <>
-              <ModalBody className="mr-auto flex flex-col space-y-2">
-                <p className="">Edit message</p>
-                <Input
-                  ref={inputRef}
-                  endContent={<FaPencil className="text-default-400 pointer-events-none flex flex-shrink-0 items-center text-xl" />}
-                  placeholder="Edit your message"
-                  defaultValue={actionMessage?.content}
-                  variant="bordered"
-                  className="-mt-4 flex rounded-2xl border border-blackLighter"
-                />
+              <ModalHeader className="text-center">Edit Message</ModalHeader>
+              <ModalBody className="text-center">
+                <p className="-mt-6 mb-2">Edit your message:</p>
+                <div className="bg-rounded-3xl flex items-center space-x-2">
+                  <Image
+                    width={40}
+                    height={40}
+                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${actionMessage?.profiles?.avatar_url}`}
+                    alt={actionMessage?.profiles?.username + "prf"}
+                    className="mt-3 size-10 rounded-full"
+                  />
+                  <div className="w-full flex flex-col">
+                    <p className="-mt-3 mr-auto">{actionMessage?.profiles?.username}</p>
+                    <Input
+                      ref={inputRef}
+                      defaultValue={actionMessage?.content}
+                      className="w-full rounded-[1.25rem]"
+                      variant="bordered"
+                    />
+                  </div>
+                </div>
               </ModalBody>
-              <ModalFooter className="flex w-full items-center justify-center">
-                <Button color="danger" variant="flat" onPress={onClose} className="rounded-2xl">
+              <ModalFooter className="-mt-2">
+                <Button color="danger" className="rounded-2xl" variant="light" onPress={onClose}>
                   Cancel
                 </Button>
-                <Button color="primary" onClick={handleEditMessage} className="rounded-2xl">
-                  Save Changes
+                <Button color="primary" className="rounded-2xl" onClick={handleEditMessage}>
+                  Save
                 </Button>
               </ModalFooter>
             </>
           )}
         </ModalContent>
       </Modal>
-      <DeleteAlert isOpen={isOpen2} onOpen={onOpen2} onOpenChange={onOpenChange2} />
+
+      <Modal isOpen={isOpen2} onOpenChange={onOpenChange2}>
+        <ModalContent className="flex w-1/3 flex-col items-center justify-center space-y-2 rounded-3xl border border-blackLighter bg-black text-white">
+          {(onClose) => (
+            <>
+              <ModalHeader className="text-center">Cannot Edit Message</ModalHeader>
+              <ModalBody className="text-center">
+                <p>Message content cannot be empty.</p>
+              </ModalBody>
+              <ModalFooter>
+                <Button color="primary" className="rounded-2xl" onPress={onClose}>
+                  OK
+                </Button>
+              </ModalFooter>
+            </>
+          )}
+        </ModalContent>
+      </Modal>
     </>
   );
 }
+
+const MessageActions = {
+  DeleteAlert,
+  EditAlert,
+};
+
+export default MessageActions;

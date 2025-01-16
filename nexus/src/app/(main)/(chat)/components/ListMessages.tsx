@@ -319,26 +319,30 @@ export default function ListMessages({
                   </div>
                 )}
 
-                <div
-                  onClick={() => {
-                    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className={`${showBackToBottomBtn ? "" : "pointer-events-none opacity-0"} fixed bottom-20 right-6 z-50 cursor-pointer rounded-full border border-white/20 bg-blackLight p-2 text-2xl text-white duration-150`}
-                >
-                  <BiChevronDown />
-                </div>
-
-                <div className="-mt-2" ref={chatEndRef} />
+                <div ref={chatEndRef} />
               </div>
-
-              <DeleteAlert isOpen={isOpen} onOpenChange={onOpenChange} />
-              <EditAlert isOpen={isOpen2} onOpen={onOpen2} onOpenChange={onOpenChange2} />
             </div>
           </div>
+
+          {showBackToBottomBtn && (
+            <button
+              className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-primary px-3 py-2 text-sm text-white"
+              onClick={() => chatEndRef.current?.scrollIntoView({ behavior: "smooth" })}
+            >
+              <BiChevronDown className="text-xl" />
+              Back to bottom
+            </button>
+          )}
         </section>
       ) : (
-        <div>Loading chat...</div>
+        <div className="flex h-full items-center justify-center">
+          <p className="text-white/50">Select a chat to start messaging</p>
+        </div>
       )}
+
+      {/* Message Action Modals */}
+      <DeleteAlert isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} />
+      <EditAlert isOpen={isOpen2} onOpen={onOpen2} onOpenChange={onOpenChange2} />
     </div>
   );
 }
