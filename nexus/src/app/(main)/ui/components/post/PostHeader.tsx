@@ -8,6 +8,7 @@ import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
+import { usePostUpdate } from "@/app/(main)/utils/postStates";
 
 export default function PostHeader({
   isSelf,
@@ -28,6 +29,7 @@ export default function PostHeader({
   postID,
   showAllTags,
 }: headerData) {
+  const { setPostUpdated } = usePostUpdate();
   const deleteModal = useDisclosure();
   const supabase = createClient();
   const deletePost = async () => {
@@ -35,6 +37,7 @@ export default function PostHeader({
     if (error) {
       console.log("Error deleting post: ", error.message);
     }
+    setPostUpdated(true);
     deleteModal.onClose();
   };
 

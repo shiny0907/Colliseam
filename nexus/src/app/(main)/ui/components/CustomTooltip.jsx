@@ -137,8 +137,8 @@ export function ProfileTooltip({
               <div className="flex gap-1">
                 {!isSelf &&
                   (loading ? (
-                    <div className="flex items-center rounded-full border border-white bg-none p-2">
-                      <Spinner className="size-6" /> {/* doesnt spin for some reason */}
+                    <div className="rounded-full border border-white bg-none p-2">
+                      <Spinner className="flex size-4 items-center" />
                     </div>
                   ) : isFollowedBySelf ? (
                     <button
