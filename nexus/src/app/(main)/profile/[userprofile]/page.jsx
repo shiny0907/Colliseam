@@ -141,7 +141,7 @@ export default async function ProfileDetails({ params }) {
             isFollowedBy={userInfo.usersFollowing.some((followed) => followed.followed_id === user.id)}
             isSelf={userInfo.id === user.id}
           />
-          <section className="flex gap-5">
+          <section className="flex min-h-screen gap-5">
             <BioCard
               name={userInfo.fullname}
               title={userInfo.aboutme.title}
