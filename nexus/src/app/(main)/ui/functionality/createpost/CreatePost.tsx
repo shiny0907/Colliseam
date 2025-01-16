@@ -2,7 +2,7 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useEffect, useRef, useState, useReducer } from "react";
-import { usePostUpdate } from "@/app/(main)/utils/postStates";
+import { usePostUpdate } from "@/app/(main)/utils/globalStates";
 import { AreaContext, TagsContext } from "./Contexts";
 import Header from "./Header";
 import WritingArea from "./WritingArea";
