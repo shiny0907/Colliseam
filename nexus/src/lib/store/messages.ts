@@ -16,6 +16,7 @@ export type ChatMessage = {
   profiles?: {
     id: string;
     username: string;
+    full_name: string;
     avatar_url: string;
   } | null;
   replied_to_message?: ChatMessage | null;
@@ -49,10 +50,8 @@ export const useMessage = create<MessageState>()((set) => ({
     })),
   optimisticEditMessage: (editedMessage) =>
     set((state) => ({
-      messages: state.messages.map((message) => 
-        message.id === editedMessage.id 
-          ? { ...message, content: editedMessage.content, is_edit: true }
-          : message
+      messages: state.messages.map((message) =>
+        message.id === editedMessage.id ? { ...message, content: editedMessage.content, is_edit: true } : message,
       ),
     })),
 }));
