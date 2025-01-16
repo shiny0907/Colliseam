@@ -22,20 +22,11 @@ export default function ListMessages({
 }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
-  // const [chat_id, setChatId] = useState<number | null>(null);
-
-  // useEffect(() => {
-  //   const initChatId = async () => {
-  //     const id = await getChatId();
-  //     setChatId(id);
-  //   };
-  //   initChatId();
-  // }, [getChatId]);
-
   const chatEndRef = useRef() as React.MutableRefObject<HTMLDivElement>;
   const scrollRef = useRef() as React.MutableRefObject<HTMLDivElement>;
   const user = useUser.getState().user;
-  const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage } = useMessage((state) => state);
+  const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage((state) => state);
+  const [deletedMessageIds] = useState(new Set<number>());
 
   const [groupedMessages, setGroupedMessages] = useState([]);
   const [showBackToBottomBtn, setShowBackToBottomBtn] = useState(false);
@@ -90,13 +81,30 @@ export default function ListMessages({
         },
         (payload) => {
           if (payload.eventType === "INSERT" && !optimisticIds.includes(payload.new.id)) {
+            // Find replied to message if exists
+            if (payload.new.reply_to) {
+              const repliedMessage = messages.find(m => m.id === payload.new.reply_to);
+              if (repliedMessage) {
+                payload.new.replied_to_message = repliedMessage;
+              }
+            }
             // @ts-expect-error
             addMessage(payload.new);
           } else if (payload.eventType === "DELETE") {
-            optimisticDeleteMessage(payload.old.id);
+            // Only delete if not already deleted optimistically
+            if (!deletedMessageIds.has(payload.old.id)) {
+              optimisticDeleteMessage(payload.old.id);
+            }
           } else if (payload.eventType === "UPDATE") {
-            // @ts-expect-error
-            optimisticEditMessage(payload.new);
+            // Only update if the content or is_edit status changed
+            const oldMessage = messages.find(m => m.id === payload.new.id);
+            if (oldMessage && (
+              oldMessage.content !== payload.new.content ||
+              oldMessage.is_edit !== payload.new.is_edit
+            )) {
+              // @ts-expect-error
+              optimisticEditMessage(payload.new);
+            }
           }
         },
       )
@@ -115,6 +123,15 @@ export default function ListMessages({
               full_name,
               avatar_url,
               username
+            ),
+            replied_to_message:reply_to (
+              id,
+              content,
+              sender_id (
+                id,
+                username,
+                avatar_url
+              )
             )
           `,
           )
@@ -266,7 +283,10 @@ export default function ListMessages({
                                       <button className="cursor-pointer opacity-75 hover:opacity-100">
                                         <EmojiIcon />
                                       </button>
-                                      <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                      <button 
+                                        className="cursor-pointer opacity-75 hover:opacity-100"
+                                        onClick={() => setReplyToMessage(message)}
+                                      >
                                         <ReplyIcon />
                                       </button>
                                       <Dropdown>
@@ -301,6 +321,24 @@ export default function ListMessages({
                                     </div>
 
                                     <div className="whitespace-pre-wrap text-white">
+                                      {message.reply_to && message.replied_to_message && (
+                                        <div className="mb-1 flex items-center gap-2 text-sm text-white/50">
+                                          <div className="h-3 w-0.5 rounded-full bg-primary" />
+                                          <Image
+                                            width={16}
+                                            height={16}
+                                            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message.replied_to_message.profiles?.avatar_url}`}
+                                            alt={message.replied_to_message.profiles?.username + "prf"}
+                                            className="size-4 rounded-full"
+                                          />
+                                          <span className="font-medium text-primary">
+                                            {message.replied_to_message.profiles?.username}
+                                          </span>
+                                          <span className="line-clamp-1">
+                                            {message.replied_to_message.content}
+                                          </span>
+                                        </div>
+                                      )}
                                       <MessageWithReadMore text={message.content} isEdit={message.is_edit} />
                                       {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
                                     </div>

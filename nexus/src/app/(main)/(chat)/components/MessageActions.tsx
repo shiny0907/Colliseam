@@ -19,12 +19,17 @@ export function DeleteAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
   const { actionMessage, optimisticDeleteMessage } = useMessage((state) => state);
 
   const handleDeleteMessage = async () => {
+    if (!actionMessage?.id) return;
+    
     const supabase = createClient();
-    optimisticDeleteMessage(actionMessage?.id!);
-    const { error } = await supabase.from("chat_messages").delete().eq("id", actionMessage?.id!);
+    // Do optimistic update first
+    optimisticDeleteMessage(actionMessage.id);
+    
+    const { error } = await supabase.from("chat_messages").delete().eq("id", actionMessage.id);
 
     if (error) {
       console.error(error);
+      toast.error("Failed to delete message");
     } else {
       toast.success("Message deleted successfully!");
     }
@@ -76,27 +81,43 @@ export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
   const { actionMessage, optimisticEditMessage } = useMessage((state) => state);
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
   const inputRef = useRef() as React.MutableRefObject<HTMLInputElement>;
+
   const handleEditMessage = async () => {
-    const supabase = createClient();
+    if (!actionMessage?.id) return;
 
     const content = inputRef.current.value.trim();
-    if (content) {
-      optimisticEditMessage({
-        ...actionMessage,
-        content,
-        is_edit: true,
-      } as ChatMessage);
-      const { error } = await supabase.from("chat_messages").update({ content, is_edit: true }).eq("id", actionMessage?.id!);
-
-      if (error) {
-        console.error(error);
-      } else {
-        onOpenChange();
-        toast.success("Message edited successfully!");
-      }
-    } else {
+    if (!content) {
       onOpenChange();
       onOpenChange2();
+      return;
+    }
+
+    const supabase = createClient();
+    
+    // Do optimistic update first
+    optimisticEditMessage({
+      ...actionMessage,
+      content,
+      is_edit: true,
+    } as ChatMessage);
+    
+    const { error } = await supabase
+      .from("chat_messages")
+      .update({ content, is_edit: true })
+      .eq("id", actionMessage.id);
+
+    if (error) {
+      console.error(error);
+      toast.error("Failed to edit message");
+      // Revert optimistic update on error
+      optimisticEditMessage({
+        ...actionMessage,
+        content: actionMessage.content,
+        is_edit: actionMessage.is_edit,
+      } as ChatMessage);
+    } else {
+      onOpenChange();
+      toast.success("Message edited successfully!");
     }
   };
 

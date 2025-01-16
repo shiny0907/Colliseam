@@ -18,15 +18,18 @@ export type ChatMessage = {
     username: string;
     avatar_url: string;
   } | null;
+  replied_to_message?: ChatMessage | null;
 };
 
 interface MessageState {
   messages: ChatMessage[];
   actionMessage: ChatMessage | undefined;
+  replyToMessage: ChatMessage | undefined;
   optimisticIds: string[];
   addMessage: (message: ChatMessage) => void;
   setOptimisticIds: (id: string) => void;
   setActionMessage: (message: ChatMessage | undefined) => void;
+  setReplyToMessage: (message: ChatMessage | undefined) => void;
   optimisticDeleteMessage: (messageId: number) => void;
   optimisticEditMessage: (message: ChatMessage) => void;
 }
@@ -34,10 +37,12 @@ interface MessageState {
 export const useMessage = create<MessageState>()((set) => ({
   messages: [],
   actionMessage: undefined,
+  replyToMessage: undefined,
   optimisticIds: [],
   setOptimisticIds: (id) => set((state) => ({ optimisticIds: [...state.optimisticIds, id] })),
   addMessage: (newMessage) => set((state) => ({ messages: [...state.messages, newMessage] })),
   setActionMessage: (message) => set((state) => ({ actionMessage: message })),
+  setReplyToMessage: (message) => set((state) => ({ replyToMessage: message })),
   optimisticDeleteMessage: (messageId) =>
     set((state) => ({
       messages: state.messages.filter((message) => message.id !== messageId),
@@ -51,5 +56,3 @@ export const useMessage = create<MessageState>()((set) => ({
       ),
     })),
 }));
-
-
