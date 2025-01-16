@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import FindUsersModal from "./findUsersModal";
 import MessagesLeftPanelSkeleton from "./MessagesLeftPanelSkeleton";
 import usePresenceStore from "@/lib/store/usePresenceStore";
+import useChatStore from "@/lib/store/useChatStore";
 
 // Icons
 import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg";
@@ -17,6 +18,7 @@ export default function MessagesLeftPanel() {
   const supabase = createClient();
   let pathname = usePathname();
   const { isUserOnline, initializePresence } = usePresenceStore();
+  const { getTypingUsers, getUnreadCount, incrementUnread, clearUnread, initializeTypingChannel } = useChatStore();
 
   const [selectedFilter, setSelectedFilter] = useState(0);
   const [usersData, setUsersData] = useState([]);
@@ -64,9 +66,8 @@ export default function MessagesLeftPanel() {
   useEffect(() => {
     getDMs();
 
-    // Initialize presence system
     const {
-      data: { subscription },
+      data: { subscription: presenceSubscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === "SIGNED_IN" && session?.user) {
         const cleanup = await initializePresence(session.user.id);
@@ -74,10 +75,82 @@ export default function MessagesLeftPanel() {
       }
     });
 
-    return () => {
-      subscription?.unsubscribe();
+    // Get current user
+    const getCurrentUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      return user;
     };
-  }, []);
+
+    // Subscribe to chat messages changes
+    const channel = supabase
+      .channel('chat_updates')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'chat_messages',
+        },
+        async (payload) => {
+          const user = await getCurrentUser();
+          // Update the latest message for the corresponding chat
+          setUsersData(prevData => {
+            return prevData.map(chat => {
+              if (chat.id === payload.new.chat_id) {
+                // Increment unread count if the message is not from current user
+                if (payload.new.sender_id !== user?.id) {
+                  incrementUnread(chat.id);
+                }
+                return {
+                  ...chat,
+                  latestMessage: payload.new
+                };
+              }
+              return chat;
+            });
+          });
+        }
+      )
+      .subscribe();
+
+    // Initialize typing channels for all chats
+    let typingCleanups = [];
+    const initializeTyping = async () => {
+      const user = await getCurrentUser();
+      if (user) {
+        usersData.forEach(chat => {
+          const cleanup = initializeTypingChannel(chat.id, user.id);
+          typingCleanups.push(cleanup);
+        });
+      }
+    };
+    initializeTyping();
+
+    return () => {
+      presenceSubscription?.unsubscribe();
+      channel.unsubscribe();
+      typingCleanups.forEach(cleanup => cleanup());
+    };
+  }, [usersData.length]);
+
+  const handleChatClick = (chatId) => {
+    setLastClickedChatId(chatId);
+    clearUnread(chatId);
+  };
+
+  // Sort chats whenever usersData or lastClickedChatId changes
+  const sortedChats = useMemo(() => {
+    return [...usersData].sort((a, b) => {
+      // First priority: last clicked chat
+      if (a.id === lastClickedChatId) return -1;
+      if (b.id === lastClickedChatId) return 1;
+
+      // Second priority: latest message time
+      const aTime = a.latestMessage?.created_at || a.created_at;
+      const bTime = b.latestMessage?.created_at || b.created_at;
+      return new Date(bTime) - new Date(aTime);
+    });
+  }, [usersData, lastClickedChatId]);
 
   if (loading) return <MessagesLeftPanelSkeleton />;
 
@@ -118,61 +191,61 @@ export default function MessagesLeftPanel() {
                 {loading ? (
                   <MessagesLeftPanelSkeleton />
                 ) : (
-                  [...usersData]
-                    .sort((a, b) => {
-                      // First priority: last clicked chat
-                      if (a.id === lastClickedChatId) return -1;
-                      if (b.id === lastClickedChatId) return 1;
+                  sortedChats.map((chat) => {
+                    // Get the first participant for direct messages
+                    const otherParticipant = chat.participants[0];
 
-                      // Second priority: latest message time
-                      const aTime = a.latestMessage?.created_at || a.created_at;
-                      const bTime = b.latestMessage?.created_at || b.created_at;
-                      return new Date(bTime) - new Date(aTime);
-                    })
-                    .map((chat) => {
-                      // Get the first participant for direct messages
-                      const otherParticipant = chat.participants[0];
-
-                      return (
-                        <Link
-                          key={chat.id}
-                          href={`/messages/u/${otherParticipant?.username || chat.id}?type=${chat.type}&id=${btoa(chat.id)}`}
-                          onClick={() => setLastClickedChatId(chat.id)}
-                          className={`flex items-center gap-3 rounded-lg p-2 hover:bg-blackLighter dark:hover:bg-zinc-800 ${
-                            pathname === `/messages/u/${otherParticipant?.username || chat.id}` ? "bg-blackLighter dark:bg-zinc-800" : ""
-                          }`}
-                        >
-                          <div className="relative">
-                            <Image
-                              src={
-                                otherParticipant?.avatar_url
-                                  ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${otherParticipant.avatar_url}`
-                                  : "/images/default-avatar.png"
-                              }
-                              alt={otherParticipant ? `${otherParticipant.username}'s avatar` : "Chat avatar"}
-                              width={40}
-                              height={40}
-                              className="rounded-full"
-                            />
-                            <div
-                              className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-900 ${
-                                isUserOnline(otherParticipant?.id) ? "bg-green-500" : "bg-gray-500"
-                              }`}
-                            ></div>
-                          </div>
-                          <div className="flex-1">
+                    return (
+                      <Link
+                        key={chat.id}
+                        href={`/messages/u/${otherParticipant?.username || chat.id}?type=${chat.type}&id=${btoa(chat.id)}`}
+                        onClick={() => handleChatClick(chat.id)}
+                        className={`flex items-center gap-3 rounded-lg p-2 hover:bg-blackLighter dark:hover:bg-zinc-800 ${
+                          pathname === `/messages/u/${otherParticipant?.username || chat.id}` ? "bg-blackLighter dark:bg-zinc-800" : ""
+                        }`}
+                      >
+                        <div className="relative">
+                          <Image
+                            src={
+                              otherParticipant?.avatar_url
+                                ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${otherParticipant.avatar_url}`
+                                : "/images/default-avatar.png"
+                            }
+                            alt={otherParticipant ? `${otherParticipant.username}'s avatar` : "Chat avatar"}
+                            width={40}
+                            height={40}
+                            className="rounded-full"
+                          />
+                          <div
+                            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-900 ${
+                              isUserOnline(otherParticipant?.id) ? "bg-green-500" : "bg-gray-500"
+                            }`}
+                          ></div>
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between">
                             <p className="font-medium">
                               {chat.type === "direct_message"
                                 ? otherParticipant?.full_name || otherParticipant?.username
                                 : `Group Chat (${chat.participants.length} members)`}
                             </p>
-                            <p className="line-clamp-1 text-sm text-zinc-500 dark:text-zinc-400">
-                              {chat.latestMessage?.content || "No messages yet"}
+                            {getUnreadCount(chat.id) > 0 && (
+                              <span className="ml-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold">
+                                {getUnreadCount(chat.id)}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <p className="line-clamp-1 flex-1 text-sm text-zinc-500 dark:text-zinc-400">
+                              {getTypingUsers(chat.id).size > 0 
+                                ? `${Array.from(getTypingUsers(chat.id)).length} typing...`
+                                : chat.latestMessage?.content || "No messages yet"}
                             </p>
                           </div>
-                        </Link>
-                      );
-                    })
+                        </div>
+                      </Link>
+                    );
+                  })
                 )}
               </div>
             </div>

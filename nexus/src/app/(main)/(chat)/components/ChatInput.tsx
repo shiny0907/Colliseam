@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { BiPlus } from "react-icons/bi";
 import { MdOutlineGifBox } from "react-icons/md";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
@@ -7,11 +7,13 @@ import { createClient } from "@/utils/supabase/client";
 import styles from "@/app/ui/styles.module.css";
 import { useUser, useProfile } from "@/lib/store/user";
 import { ChatMessage, useMessage } from "@/lib/store/messages";
+import useChatStore from "@/lib/store/useChatStore";
 
 export default function ChatInput({ chat_id }: { chat_id: number }) {
-  // const [chat_id, setChatId] = useState<number | null>(null);
-  const [showPicker, setShowPicker] = useState(false);
   const [newMessage, setNewMessage] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const { updateTypingStatus } = useChatStore();
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const inputRef = useRef<any>(null);
   const user = useUser.getState().user;
   const profile = useProfile.getState().profile;
@@ -20,13 +22,49 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
 
   const mostRecentMessageId: number = messages[messages.length - 1]?.id || 0;
 
-  // useEffect(() => {
-  //   const initChatId = async () => {
-  //     const id = await getChatId();
-  //     setChatId(id);
-  //   };
-  //   initChatId();
-  // }, [getChatId]);
+  const handleTyping = useCallback(async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+
+    // Clear any existing timeout
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
+    }
+
+    // Set typing status to true
+    await updateTypingStatus(chat_id, user.id, true);
+
+    // Set a timeout to clear the typing status after 2 seconds of no typing
+    typingTimeoutRef.current = setTimeout(async () => {
+      await updateTypingStatus(chat_id, user.id, false);
+    }, 2000);
+  }, [chat_id, updateTypingStatus]);
+
+  const handleMessageChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setNewMessage(e.target.value);
+    handleTyping();
+  };
+
+  useEffect(() => {
+    // Cleanup typing status on unmount
+    return () => {
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+      // Clear typing status when component unmounts
+      const clearTyping = async () => {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          await updateTypingStatus(chat_id, user.id, false);
+        }
+      };
+      clearTyping();
+    };
+  }, [chat_id, updateTypingStatus]);
 
   const handleSendMessage = async (e: any) => {
     e.preventDefault();
@@ -85,7 +123,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
       <textarea
         value={newMessage}
         onChange={(e) => {
-          setNewMessage(e.target.value);
+          handleMessageChange(e);
           e.target.style.height = "auto";
           e.target.style.height = e.target.scrollHeight + "px";
 
@@ -116,8 +154,9 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
           <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
         </button>
         <EmojiPicker
-          showPicker={showPicker}
-          setShowPicker={setShowPicker}
+          showPicker={false}
+          // @ts-expect-error
+          setShowPicker={(showPicker) => console.log(showPicker)}
           newMessage={newMessage}
           setNewMessage={setNewMessage}
           inputRef={inputRef}
