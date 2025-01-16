@@ -39,6 +39,7 @@ export default function ListMessages({
 
   const [groupedMessages, setGroupedMessages] = useState([]);
   const [showBackToBottomBtn, setShowBackToBottomBtn] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const supabase = createClient();
 
@@ -74,75 +75,71 @@ export default function ListMessages({
   };
 
   useEffect(() => {
+    if (!chat_id) return;
+
+    setIsLoading(true);
     const channel = supabase
-      .channel("chat_messages")
+      .channel(`chat:${chat_id}`)
       .on(
         "postgres_changes",
         {
-          event: "INSERT",
+          event: "*",
           schema: "public",
           table: "chat_messages",
           filter: `chat_id=eq.${chat_id}`,
         },
-        async (payload: any) => {
-          if (!optimisticIds.includes(payload.new.id)) {
-            const { error, data } = await supabase.from("profiles").select("id, username, avatar_url").eq("id", payload.new.user_id).single();
-
-            if (error) {
-              console.error(error);
-            } else {
-              const newMessage = {
-                ...payload.new,
-                profiles: data,
-              };
-
-              addMessage(newMessage);
-
-              // Update grouped messages
-              //@ts-expect-error
-              setGroupedMessages(groupMessages([...messages, newMessage]));
-            }
+        (payload) => {
+          if (payload.eventType === "INSERT" && !optimisticIds.includes(payload.new.id)) {
+            // @ts-expect-error
+            addMessage(payload.new);
+          } else if (payload.eventType === "DELETE") {
+            optimisticDeleteMessage(payload.old.id);
+          } else if (payload.eventType === "UPDATE") {
+            // @ts-expect-error
+            optimisticEditMessage(payload.new);
           }
-        },
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "DELETE",
-          schema: "public",
-          table: "chat_messages",
-          filter: `chat_id=eq.${chat_id}`,
-        },
-        async (payload: any) => {
-          optimisticDeleteMessage(payload.old.id);
-
-          // Update grouped messages
-          //@ts-expect-error
-          setGroupedMessages(groupMessages(messages.filter((m) => m.id !== payload.old.id)));
-        },
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "chat_messages",
-          filter: `chat_id=eq.${chat_id}`,
-        },
-        async (payload: any) => {
-          optimisticEditMessage(payload.new);
-
-          // Update grouped messages
-          //@ts-expect-error
-          setGroupedMessages(groupMessages(messages.map((m) => (m.id === payload.new.id ? payload.new : m))));
         },
       )
       .subscribe();
 
+    // Fetch initial messages
+    const fetchMessages = async () => {
+      try {
+        const { data: messages, error } = await supabase
+          .from("chat_messages")
+          .select(
+            `
+            *,
+            profiles:sender_id (
+              id,
+              full_name,
+              avatar_url,
+              username
+            )
+          `,
+          )
+          .eq("chat_id", chat_id)
+          .order("created_at", { ascending: true });
+
+        if (error) throw error;
+
+        if (messages) {
+          // @ts-expect-error
+          messages.forEach((message) => addMessage(message));
+        }
+      } catch (error) {
+        console.error("Error fetching messages:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchMessages();
+
     return () => {
       channel.unsubscribe();
     };
-  }, [messages, chat_id]);
+  }, [chat_id]);
 
   // Whenever `messages` change, recompute groups
   useEffect(() => {
@@ -197,8 +194,8 @@ export default function ListMessages({
         <div key={index} className="flex items-center space-x-4">
           <div className="h-10 w-10 rounded-full bg-blackLighter"></div>
           <div className="flex-1 space-y-2 py-1">
-            <div className="h-4 w-3/4 bg-blackLighter rounded"></div>
-            <div className="h-4 w-1/2 bg-blackLighter rounded"></div>
+            <div className="h-4 w-3/4 rounded bg-blackLighter"></div>
+            <div className="h-4 w-1/2 rounded bg-blackLighter"></div>
           </div>
         </div>
       ))}
@@ -212,7 +209,9 @@ export default function ListMessages({
           <div className="flex-1 overflow-y-auto">
             <div className="flex h-full flex-col justify-end">
               <div className="scroll mx-5 flex flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
-                {groupedMessages.length ? (
+                {isLoading ? (
+                  renderSkeleton()
+                ) : groupedMessages.length ? (
                   groupedMessages.map((messageGroup: ChatMessage[], groupIndex: number) => {
                     const isSender = messageGroup[0]?.sender_id === user?.id;
                     const senderInfo = messageGroup[0]?.profiles;
@@ -256,7 +255,7 @@ export default function ListMessages({
                               };
 
                               return (
-                                <div className="group/small">
+                                <div className="group/small" key={message.id}>
                                   <div
                                     className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass()}`}
                                     style={{ wordBreak: "break-word" }}
@@ -278,7 +277,7 @@ export default function ListMessages({
                                         </DropdownTrigger>
                                         <DropdownMenu aria-label="Message actions" className="rounded-xl border border-white/10 bg-black">
                                           <DropdownItem
-                                            key="delete"
+                                            key="edit"
                                             className="rounded-xl text-white hover:bg-blackLighter"
                                             onClick={() => {
                                               onOpen2();
@@ -315,7 +314,9 @@ export default function ListMessages({
                     );
                   })
                 ) : (
-                  renderSkeleton()
+                  <div className="flex h-full items-center justify-center">
+                    <p className="text-white/50">No messages yet</p>
+                  </div>
                 )}
 
                 <div

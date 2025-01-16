@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useRef } from "react";
-import { Message, useMessage } from "./messages";
+import { ChatMessage, useMessage } from "./messages";
 
-export default function InitMessages({ messages }: { messages: Message[] }) {
+export default function InitMessages({ messages }: { messages: ChatMessage[] }) {
   const initState = useRef(false);
   useEffect(() => {
     if (!initState.current) {

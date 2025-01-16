@@ -28,11 +28,53 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
         throw userError;
       }
 
-      const { data: profileData, error: profileError } = await supabase
+      // First get all chat IDs where the current user is a participant
+      const { data: userChats, error: userChatsError } = await supabase
+        .from("chat_participants")
+        .select(`
+          chat_id,
+          chats!inner(type)
+        `)
+        .eq("user_id", user.id)
+        .eq("chats.type", "direct_message");
+
+      if (userChatsError) {
+        console.error("Error fetching user chats:", userChatsError);
+        throw userChatsError;
+      }
+
+      // Then get all other participants from these chats
+      const chatIds = userChats?.map(chat => chat.chat_id) || [];
+      const { data: otherParticipants, error: participantsError } = await supabase
+        .from("chat_participants")
+        .select("user_id")
+        .in("chat_id", chatIds)
+        .neq("user_id", user.id);
+
+      if (participantsError) {
+        console.error("Error fetching other participants:", participantsError);
+        throw participantsError;
+      }
+
+      // Extract unique user IDs that we're already chatting with
+      const existingUserIds = new Set(
+        otherParticipants?.map(p => p.user_id) || []
+      );
+
+      console.log("[useProfilesList] Existing chat user IDs:", Array.from(existingUserIds));
+
+      // Now fetch profiles excluding the current user and existing chat participants
+      let query = supabase
         .from("profiles")
         .select("id, username, aboutme, avatar_url")
-        .range(currentOffset, currentOffset + limit - 1)
-        .not("id", "eq", user.id); // Exclude the current user's profile
+        .neq("id", user.id);  // Exclude current user
+
+      // Only add the additional filter if there are existing chat users
+      if (existingUserIds.size > 0) {
+        query = query.not("id", "in", `(${Array.from(existingUserIds).join(",")})`);
+      }
+
+      const { data: profileData, error: profileError } = await query.range(currentOffset, currentOffset + limit - 1);
 
       if (profileError) {
         console.error(profileError);
@@ -40,52 +82,22 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
       }
 
       // Filter out profiles with username 'NULL'
-      // console.log('The current profile id is:', user.id);
-      let filteredData = profileData.filter((profile) => profile.id !== user.id && profile.username !== "NULL");
-
-      function getIDS(data) {
-        // Get the IDS of the recipients
-        let ids = [];
-        // Check if msg_list is an array
-        if (Array.isArray(data.msg_list)) {
-          // Iterate over the array of objects
-          data.msg_list.forEach((msg) => {
-            // Extract the keys from the object
-            const userIds = Object.keys(msg);
-            userIds.forEach((userId) => {
-              ids.push(userId);
-            });
-          });
-        } else {
-          console.warn("msg_list is not an array:", data.msg_list);
-        }
-        return ids;
-      }
-      const { data, error } = await supabase.from("messages_list").select("*").eq("id", user.id);
-
-      if (error) {
-        console.error(error);
-        throw error;
-      }
-
-      if (data !== null && data.length > 0) {
-        // const user_ids = data.map((message) => message.recipient_id);
-        const user_ids = getIDS(data[0]);
-
-        // Debugging: Log the user_ids before filtering
-
-        filteredData = filteredData.filter((profile) => {
-          const isExcluded = user_ids.includes(profile.id);
-          // Debugging: Log each profile being checked
-          return !isExcluded;
-        });
-      }
+      let filteredData = profileData.filter(profile => profile.username !== "NULL");
 
       // Append new results to existing ones, ensuring no duplicates
       setItems((prevItems) => [...prevItems, ...filteredData.filter((item) => !prevItems.some((prevItem) => prevItem.id === item.id))]);
 
-      // Check if there are more profiles to fetch
-      const { count } = await supabase.from("profiles").select("*", { count: "exact" }).not("id", "eq", user.id); // Exclude the current user's profile from the count
+      // Check if there are more profiles to fetch (excluding existing chat participants)
+      let countQuery = supabase
+        .from("profiles")
+        .select("*", { count: "exact" })
+        .neq("id", user.id);
+
+      if (existingUserIds.size > 0) {
+        countQuery = countQuery.not("id", "in", `(${Array.from(existingUserIds).join(",")})`);
+      }
+
+      const { count } = await countQuery;
 
       if (count !== null) {
         setHasMore(currentOffset + limit < count);

@@ -9,7 +9,6 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
-import { useTransferData } from "@/lib/store/transferprojectdata";
 
 export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
   const router = useRouter();
@@ -17,7 +16,6 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
   const [isLoaded, setIsLoaded] = useState(loaded);
-  const { setTransferData } = useTransferData((state) => state);
 
   // Group channels by category
   const channelsByCategory = {};

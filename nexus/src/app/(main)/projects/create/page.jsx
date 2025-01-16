@@ -17,7 +17,7 @@ import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust t
 import { replaceSpaces } from "@/utils/importantfunctions2";
 import { BiChevronDown } from "react-icons/bi";
 
-import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
+// import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
 import { addProjectMember } from "@/utils/processes/projectFunctions";
 
 export default function CreateProject() {
@@ -249,7 +249,7 @@ export default function CreateProject() {
     await addProjectMember(projectName, null, user?.id, "owner");
 
     router.push(`/project/${projectName}`);
-    await createProjectMessageTable(projectName + "_project_groupchat", projectName);
+    // await createProjectMessageTable(projectName + "_project_groupchat", projectName);
   };
 
   const createQuestionaire = async () => {
