@@ -6,6 +6,7 @@ const supabase = createClient()
 const useChatStore = create((set, get) => ({
   typingUsers: new Map(), // Map of chat_id -> Set of typing user_ids
   unreadCounts: new Map(), // Map of chat_id -> number of unread messages
+  channels: new Map(), // Store channel instances
   
   setTyping: (chatId, userId, isTyping) => {
     set(state => {
@@ -29,6 +30,11 @@ const useChatStore = create((set, get) => ({
   },
 
   initializeTypingChannel: (chatId, currentUserId) => {
+    const existingChannel = get().channels.get(chatId)
+    if (existingChannel) {
+      return () => existingChannel.unsubscribe()
+    }
+
     const channel = supabase.channel(`typing:${chatId}`)
     
     channel
@@ -54,11 +60,32 @@ const useChatStore = create((set, get) => ({
       })
       .subscribe()
 
-    return () => channel.unsubscribe()
+    // Store the channel instance
+    set(state => ({
+      channels: new Map(state.channels).set(chatId, channel)
+    }))
+
+    return () => {
+      channel.unsubscribe()
+      set(state => {
+        const newChannels = new Map(state.channels)
+        newChannels.delete(chatId)
+        return { channels: newChannels }
+      })
+    }
   },
 
   updateTypingStatus: async (chatId, userId, isTyping) => {
-    const channel = supabase.channel(`typing:${chatId}`)
+    let channel = get().channels.get(chatId)
+    
+    if (!channel) {
+      channel = supabase.channel(`typing:${chatId}`)
+      await channel.subscribe()
+      set(state => ({
+        channels: new Map(state.channels).set(chatId, channel)
+      }))
+    }
+
     await channel.track({
       user_id: userId,
       isTyping

@@ -8,6 +8,7 @@ import styles from "@/app/ui/styles.module.css";
 import { useUser, useProfile } from "@/lib/store/user";
 import { ChatMessage, useMessage } from "@/lib/store/messages";
 import useChatStore from "@/lib/store/useChatStore";
+import debounce from "lodash.debounce";
 
 export default function ChatInput({ chat_id }: { chat_id: number }) {
   const [newMessage, setNewMessage] = useState("");
@@ -28,23 +29,35 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
     } = await supabase.auth.getUser();
     if (!user) return;
 
-    // Clear any existing timeout
-    if (typingTimeoutRef.current) {
-      clearTimeout(typingTimeoutRef.current);
+    try {
+      // Clear any existing timeout
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+
+      // Set typing status to true
+      await updateTypingStatus(chat_id, user.id, true);
+
+      // Set a timeout to clear the typing status after 2 seconds of no typing
+      typingTimeoutRef.current = setTimeout(async () => {
+        await updateTypingStatus(chat_id, user.id, false);
+      }, 2000);
+    } catch (error) {
+      console.error('Error updating typing status:', error);
     }
-
-    // Set typing status to true
-    await updateTypingStatus(chat_id, user.id, true);
-
-    // Set a timeout to clear the typing status after 2 seconds of no typing
-    typingTimeoutRef.current = setTimeout(async () => {
-      await updateTypingStatus(chat_id, user.id, false);
-    }, 2000);
   }, [chat_id, updateTypingStatus]);
+
+  // Debounce the typing handler
+  const debouncedHandleTyping = useCallback(
+    debounce(() => {
+      handleTyping();
+    }, 500),
+    [handleTyping]
+  );
 
   const handleMessageChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setNewMessage(e.target.value);
-    handleTyping();
+    debouncedHandleTyping();
   };
 
   useEffect(() => {
@@ -55,11 +68,15 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
       }
       // Clear typing status when component unmounts
       const clearTyping = async () => {
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
-        if (user) {
-          await updateTypingStatus(chat_id, user.id, false);
+        try {
+          const {
+            data: { user },
+          } = await supabase.auth.getUser();
+          if (user) {
+            await updateTypingStatus(chat_id, user.id, false);
+          }
+        } catch (error) {
+          console.error('Error clearing typing status:', error);
         }
       };
       clearTyping();
