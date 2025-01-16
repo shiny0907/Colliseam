@@ -27,12 +27,19 @@ export default function ListMessages({
   const user = useUser.getState().user;
   const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage((state) => state);
   const [deletedMessageIds] = useState(new Set<number>());
+  const [processedMessageIds, setProcessedMessageIds] = useState(new Set<number>());
 
   const [groupedMessages, setGroupedMessages] = useState([]);
   const [showBackToBottomBtn, setShowBackToBottomBtn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const supabase = createClient();
+
+  // Reset messages when chat_id changes
+  useEffect(() => {
+    useMessage.setState({ messages: [], optimisticIds: [] });
+    setProcessedMessageIds(new Set());
+  }, [chat_id]);
 
   // Function to group messages
   const groupMessages = (messages: ChatMessage[]): ChatMessage[][] => {
@@ -80,20 +87,25 @@ export default function ListMessages({
           filter: `chat_id=eq.${chat_id}`,
         },
         (payload) => {
-          if (payload.eventType === "INSERT" && !optimisticIds.includes(payload.new.id)) {
-            // Find replied to message if exists
-            if (payload.new.reply_to) {
-              const repliedMessage = messages.find(m => m.id === payload.new.reply_to);
-              if (repliedMessage) {
-                payload.new.replied_to_message = repliedMessage;
+          if (payload.eventType === "INSERT") {
+            // Only add message if it hasn't been processed before
+            if (!processedMessageIds.has(payload.new.id) && !optimisticIds.includes(payload.new.id)) {
+              // Find replied to message if exists
+              if (payload.new.reply_to) {
+                const repliedMessage = messages.find(m => m.id === payload.new.reply_to);
+                if (repliedMessage) {
+                  payload.new.replied_to_message = repliedMessage;
+                }
               }
+              setProcessedMessageIds((prev) => new Set(prev).add(payload.new.id));
+              // @ts-expect-error
+              addMessage(payload.new);
             }
-            // @ts-expect-error
-            addMessage(payload.new);
           } else if (payload.eventType === "DELETE") {
             // Only delete if not already deleted optimistically
             if (!deletedMessageIds.has(payload.old.id)) {
               optimisticDeleteMessage(payload.old.id);
+              deletedMessageIds.add(payload.old.id);
             }
           } else if (payload.eventType === "UPDATE") {
             // Only update if the content or is_edit status changed
@@ -141,8 +153,14 @@ export default function ListMessages({
         if (error) throw error;
 
         if (messages) {
-          // @ts-expect-error
-          messages.forEach((message) => addMessage(message));
+          // Add messages to processed set and store
+          messages.forEach((message) => {
+            if (!processedMessageIds.has(message.id)) {
+              setProcessedMessageIds((prev) => new Set(prev).add(message.id));
+              // @ts-expect-error
+              addMessage(message);
+            }
+          });
         }
       } catch (error) {
         console.error("Error fetching messages:", error);
