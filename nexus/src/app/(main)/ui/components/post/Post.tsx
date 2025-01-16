@@ -23,7 +23,7 @@ export default function Post({
     e.preventDefault();
     const targetElement = e.target as Element;
 
-    if (!targetElement.closest(".post-container")) {
+    if (targetElement.closest("button") || targetElement.closest("a") || !targetElement.closest(".post-container")) {
       return;
     }
 
