@@ -19,19 +19,13 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
     try {
       let participants = [user?.id, user_id];
       let messageUser = await createChat(participants, "direct_message");
-      // @ts-expect-error
-      console.log("Message user result:", messageUser?.json());
+      // console.log("Message user result:", messageUser?.json());
 
-      if (messageUser) {
-        console.log("Username", username);
-        // @ts-expect-error
-        router.push(`/messages/u/${username}?type=direct_message&id=${btoa(messageUser)}`);
-        onClose(); // Close the modal after successful navigation
-        router.refresh();
-      } else {
-        console.error("Failed to create or find chat");
-        // You could show an error message to the user here
-      }
+      console.log("Username", username);
+      // @ts-expect-error
+      router.push(`/messages/u/${username}?type=direct_message&id=${btoa(messageUser)}`);
+      onClose(); // Close the modal after successful navigation
+      router.refresh();
     } catch (error) {
       console.error("Error in goToCreateMessages:", error);
       // You could show an error message to the user here

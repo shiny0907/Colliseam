@@ -3,21 +3,20 @@ import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
 
 export async function GET(request: Request) {
-  console.log("[API] GET /api/messages - Starting request");
+  // console.log("[API] GET /api/messages - Starting request");
   const supabase = createClient();
   const { searchParams } = new URL(request.url);
   const userId = searchParams.get("userId");
 
-  console.log("[API] User ID:", userId);
+  // console.log("[API] User ID:", userId);
 
   if (!userId) {
-    console.log("[API] Error: No user ID provided");
+    // console.log("[API] Error: No user ID provided");
     return Response.json({ error: "User ID is required" }, { status: 400 });
   }
 
   try {
-    console.log("[API] Fetching chat participants data...");
-    // Get all chats where the user is a participant
+    // console.log("[API] Fetching chat participants data...");
     const { data: participantData, error: participantError } = await supabase
       .from("chat_participants")
       .select(`
@@ -33,14 +32,13 @@ export async function GET(request: Request) {
       .not("chats.type", "eq", "discussion");
 
     if (participantError) {
-      console.log("[API] Error fetching participants:", participantError);
+      // console.log("[API] Error fetching participants:", participantError);
       throw participantError;
     }
 
-    console.log("[API] Found", participantData?.length, "chats");
-    console.log("[API] Participant data:", participantData);
+    // console.log("[API] Found", participantData?.length, "chats");
+    // console.log("[API] Participant data:", participantData);
 
-    // Get all participants for each chat
     const chatIds = participantData.map((p) => p.chat_id);
     const { data: allParticipants, error: allParticipantsError } = await supabase
       .from("chat_participants")
@@ -57,11 +55,10 @@ export async function GET(request: Request) {
       .in("chat_id", chatIds);
 
     if (allParticipantsError) {
-      console.log("[API] Error fetching all participants:", allParticipantsError);
+      // console.log("[API] Error fetching all participants:", allParticipantsError);
       throw allParticipantsError;
     }
 
-    // Get the latest message for each chat
     const { data: latestMessages, error: messagesError } = await supabase
       .from("chat_messages")
       .select("*")
@@ -69,13 +66,12 @@ export async function GET(request: Request) {
       .order("created_at", { ascending: false });
 
     if (messagesError) {
-      console.log("[API] Error fetching messages:", messagesError);
+      // console.log("[API] Error fetching messages:", messagesError);
       throw messagesError;
     }
 
-    console.log("[API] Latest messages:", latestMessages);
+    // console.log("[API] Latest messages:", latestMessages);
 
-    // Combine the data
     const chatsWithDetails = participantData.map((participant) => {
       const chatParticipants = allParticipants.filter((p) => p.chat_id === participant.chat_id);
       const otherParticipants = chatParticipants.filter((p) => p.user_id !== userId).map((p) => p.profiles);
@@ -88,10 +84,10 @@ export async function GET(request: Request) {
       };
     });
 
-    console.log("[API] Final response data:", chatsWithDetails);
+    // console.log("[API] Final response data:", chatsWithDetails);
     return Response.json({ chats: chatsWithDetails });
   } catch (error) {
-    console.error("[API] Error in GET /api/messages:", error);
+    // console.error("[API] Error in GET /api/messages:", error);
     return Response.json(
       { error: "Failed to fetch messages" },
       { status: 500 }
@@ -112,7 +108,6 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Create new chat
     const { data: chatData, error: chatError } = await supabase
       .from("chats")
       .insert([
@@ -126,7 +121,6 @@ export async function POST(request: Request) {
 
     if (chatError) throw chatError;
 
-    // Add participants to chat_participants table
     const participantPromises = participants.map((userId) =>
       supabase.from("chat_participants").insert([
         {
@@ -140,7 +134,7 @@ export async function POST(request: Request) {
 
     return Response.json({ chat: chatData });
   } catch (error) {
-    console.error("Error creating chat:", error);
+    // console.error("Error creating chat:", error);
     return Response.json(
       { error: "Failed to create chat" },
       { status: 500 }
