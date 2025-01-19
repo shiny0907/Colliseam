@@ -117,17 +117,23 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
       setReplyToMessage(undefined);
 
       try {
-        // @ts-expect-error
-        const { data, error } = await supabase.from("chat_messages").insert([
-          {
-            content: newMessage,
-            chat_id: chat_id,
-            sender_id: user?.id,
-            reply_to: replyToMessage?.id || null,
-          },
-        ]);
+        const { data, error } = await supabase
+          .from("chat_messages") // @ts-expect-error
+
+          .insert([
+            {
+              content: newMessage,
+              chat_id: chat_id,
+              sender_id: user?.id,
+              reply_to: replyToMessage?.id || null,
+            },
+          ])
+          .select()
+          .single();
 
         if (error) throw error;
+
+        console.log("Message sent successfully:", data);
       } catch (error) {
         console.error("Error sending message:", error);
       }

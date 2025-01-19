@@ -19,6 +19,7 @@ export type ChatMessage = {
     avatar_url: string;
   } | null;
   replied_to_message?: ChatMessage | null;
+  reply_to_id?: string | null;
 };
 
 interface MessageState {
@@ -40,7 +41,20 @@ export const useMessage = create<MessageState>()((set) => ({
   replyToMessage: undefined,
   optimisticIds: [],
   setOptimisticIds: (id) => set((state) => ({ optimisticIds: [...state.optimisticIds, id] })),
-  addMessage: (newMessage) => set((state) => ({ messages: [...state.messages, newMessage] })),
+  addMessage: (newMessage) => set((state) => {
+    // If this is a real message (from server) and we have its optimistic version
+    if (state.optimisticIds.includes(newMessage.id.toString())) {
+      // Remove the ID from optimisticIds since we now have the real message
+      return {
+        messages: state.messages,
+        optimisticIds: state.optimisticIds.filter(id => id !== newMessage.id.toString())
+      };
+    }
+    // Otherwise add the new message
+    return {
+      messages: [...state.messages, newMessage]
+    };
+  }),
   setActionMessage: (message) => set((state) => ({ actionMessage: message })),
   setReplyToMessage: (message) => set((state) => ({ replyToMessage: message })),
   optimisticDeleteMessage: (messageId) =>

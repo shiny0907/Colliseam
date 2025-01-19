@@ -15,6 +15,8 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
 
+const DEFAULT_AVATAR = "/default-avatar.png"; // Make sure to add a default avatar image to your public folder
+
 export default function ListMessages({
   chat_id,
 }: {
@@ -25,9 +27,9 @@ export default function ListMessages({
   const chatEndRef = useRef() as React.MutableRefObject<HTMLDivElement>;
   const scrollRef = useRef() as React.MutableRefObject<HTMLDivElement>;
   const user = useUser.getState().user;
-  const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage((state) => state);
-  const [deletedMessageIds] = useState(new Set<number>());
-  const [processedMessageIds, setProcessedMessageIds] = useState(new Set<number>());
+  const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage(
+    (state) => state,
+  );
 
   const [groupedMessages, setGroupedMessages] = useState([]);
   const [showBackToBottomBtn, setShowBackToBottomBtn] = useState(false);
@@ -37,8 +39,7 @@ export default function ListMessages({
 
   // Reset messages when chat_id changes
   useEffect(() => {
-    useMessage.setState({ messages: [], optimisticIds: [] });
-    setProcessedMessageIds(new Set());
+    useMessage.setState({ optimisticIds: [] });
   }, [chat_id]);
 
   // Function to group messages
@@ -72,110 +73,6 @@ export default function ListMessages({
     return grouped;
   };
 
-  useEffect(() => {
-    if (!chat_id) return;
-
-    setIsLoading(true);
-    const channel = supabase
-      .channel(`chat:${chat_id}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "chat_messages",
-          filter: `chat_id=eq.${chat_id}`,
-        },
-        (payload) => {
-          if (payload.eventType === "INSERT") {
-            // Only add message if it hasn't been processed before
-            if (!processedMessageIds.has(payload.new.id) && !optimisticIds.includes(payload.new.id)) {
-              // Find replied to message if exists
-              if (payload.new.reply_to) {
-                const repliedMessage = messages.find(m => m.id === payload.new.reply_to);
-                if (repliedMessage) {
-                  payload.new.replied_to_message = repliedMessage;
-                }
-              }
-              setProcessedMessageIds((prev) => new Set(prev).add(payload.new.id));
-              // @ts-expect-error
-              addMessage(payload.new);
-            }
-          } else if (payload.eventType === "DELETE") {
-            // Only delete if not already deleted optimistically
-            if (!deletedMessageIds.has(payload.old.id)) {
-              optimisticDeleteMessage(payload.old.id);
-              deletedMessageIds.add(payload.old.id);
-            }
-          } else if (payload.eventType === "UPDATE") {
-            // Only update if the content or is_edit status changed
-            const oldMessage = messages.find(m => m.id === payload.new.id);
-            if (oldMessage && (
-              oldMessage.content !== payload.new.content ||
-              oldMessage.is_edit !== payload.new.is_edit
-            )) {
-              // @ts-expect-error
-              optimisticEditMessage(payload.new);
-            }
-          }
-        },
-      )
-      .subscribe();
-
-    // Fetch initial messages
-    const fetchMessages = async () => {
-      try {
-        const { data: messages, error } = await supabase
-          .from("chat_messages")
-          .select(
-            `
-            *,
-            profiles:sender_id (
-              id,
-              full_name,
-              avatar_url,
-              username
-            ),
-            replied_to_message:reply_to (
-              id,
-              content,
-              sender_id (
-                id,
-                username,
-                avatar_url
-              )
-            )
-          `,
-          )
-          .eq("chat_id", chat_id)
-          .order("created_at", { ascending: true });
-
-        if (error) throw error;
-
-        if (messages) {
-          // Add messages to processed set and store
-          messages.forEach((message) => {
-            if (!processedMessageIds.has(message.id)) {
-              setProcessedMessageIds((prev) => new Set(prev).add(message.id));
-              // @ts-expect-error
-              addMessage(message);
-            }
-          });
-        }
-      } catch (error) {
-        console.error("Error fetching messages:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchMessages();
-
-    return () => {
-      channel.unsubscribe();
-    };
-  }, [chat_id]);
-
   // Whenever `messages` change, recompute groups
   useEffect(() => {
     //@ts-expect-error
@@ -183,18 +80,77 @@ export default function ListMessages({
   }, [messages]);
 
   useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    const chatEnd = chatEndRef.current;
+    if (!chat_id) return;
 
-    if (scrollContainer && chatEnd) {
-      const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
-      const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
+    setIsLoading(false);
+    const channel = supabase
+      .channel(`chat:${chat_id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "chat_messages",
+          filter: `chat_id=eq.${chat_id}`,
+        },
+        async (payload) => {
+          console.log("🟢 INSERT Event Received:", {
+            payload,
+            optimisticIds,
+            isOptimistic: optimisticIds.includes(payload.new.id),
+          });
 
-      if (isAtBottom) {
-        chatEnd.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  }, [messages, chatEndRef]);
+          // Skip if this is our own optimistic message
+          if (optimisticIds.includes(payload.new.id.toString())) {
+            return;
+          }
+
+          // Add message from other users
+          if (!messages.some(m => m.id === payload.new.id)) {
+            const { error, data } = await supabase.from("profiles").select("id, username, avatar_url").eq("id", payload.new.sender_id).single();
+            if (error) {
+              console.error(error);
+            } else {
+              const newMessage = {
+                ...payload.new,
+                profiles: data,
+              };
+              addMessage(newMessage as ChatMessage);
+            }
+          }
+        },
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "DELETE",
+          schema: "public",
+          table: "chat_messages",
+        },
+        async (payload) => {
+          console.log("🔴 DELETE Event Received:", payload);
+          optimisticDeleteMessage(payload.old.id);
+        },
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "chat_messages",
+          filter: `chat_id=eq.${chat_id}`,
+        },
+        async (payload) => {
+          console.log("🔄 UPDATE Event Received:", payload);
+          optimisticEditMessage(payload.new as ChatMessage);
+        },
+      )
+      .subscribe();
+
+    return () => {
+      channel.unsubscribe();
+    };
+  }, [chat_id]);
 
   useEffect(() => {
     const scrollContainer = scrollRef.current;
@@ -256,115 +212,122 @@ export default function ListMessages({
                         className={`group mt-4 flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"}`}
                         key={groupIndex}
                       >
-                        <div className="flex w-full flex-col">
-                          <div className="flex items-center gap-2" style={isSender ? { flexDirection: "row-reverse" } : {}}>
-                            <Image
-                              width={40}
-                              height={40}
-                              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo?.avatar_url}`}
-                              alt={senderInfo?.username + "prf"}
-                              className="size-10 rounded-full"
-                            />
+                        <div className="flex w-full flex-row items-end gap-2" style={isSender ? { flexDirection: "row-reverse" } : {}}>
+                          {/* Profile Pic */}
+                          <Image
+                            width={40}
+                            height={40}
+                            src={
+                              senderInfo?.avatar_url
+                                ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo.avatar_url}`
+                                : DEFAULT_AVATAR
+                            }
+                            alt={`${senderInfo?.username || "User"}'s profile`}
+                            className="size-10 rounded-full"
+                          />
 
+                          {/* Username | Date&Time | Messages */}
+                          <div className="flex w-full flex-col">
                             <div
                               className="mt-1 flex w-full items-center gap-2 text-sm font-medium text-white/80"
                               style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
                             >
+                              {/* Add full name later */}
                               <p>{senderInfo?.username}</p>
                               <div className="hidden group-hover:block">{<MessageTimestamp date={messageGroup[0]?.created_at} />}</div>
                             </div>
-                          </div>
 
-                          <article className={`group mt-1 w-full`}>
-                            {messageGroup.map((message: ChatMessage, messageIndex: number) => {
-                              const isFirstMessage = messageIndex === 0;
-                              const isLastMessage = messageIndex === messageGroup.length - 1;
-                              const isMiddleMessage = !isFirstMessage && !isLastMessage;
+                            <article className={`group w-full`}>
+                              {messageGroup.map((message: ChatMessage, messageIndex: number) => {
+                                const isFirstMessage = messageIndex === 0;
+                                const isLastMessage = messageIndex === messageGroup.length - 1;
+                                const isMiddleMessage = !isFirstMessage && !isLastMessage;
 
-                              const borderRadiusClass = () => {
-                                if (messageGroup.length === 1) return "rounded-[1.25rem]";
-                                if (isFirstMessage) return "rounded-t-[1.25rem] rounded-b-[4px]";
-                                if (isLastMessage) return "rounded-t-[4px] rounded-b-[1.25rem]";
-                                if (isMiddleMessage) return "rounded-[4px]";
-                                return "";
-                              };
+                                const borderRadiusClass = () => {
+                                  if (messageGroup.length === 1) return "rounded-[1.25rem]";
+                                  if (isFirstMessage) return "rounded-t-[1.25rem] rounded-b-[4px]";
+                                  if (isLastMessage) return "rounded-t-[4px] rounded-b-[1.25rem]";
+                                  if (isMiddleMessage) return "rounded-[4px]";
+                                  return "";
+                                };
 
-                              return (
-                                <div className="group/small" key={message.id}>
-                                  <div
-                                    className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass()}`}
-                                    style={{ wordBreak: "break-word" }}
-                                  >
+                                return (
+                                  <div className="group/small" key={message.id}>
                                     <div
-                                      className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                                      className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass()}`}
+                                      style={{ wordBreak: "break-word" }}
                                     >
-                                      <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                        <EmojiIcon />
-                                      </button>
-                                      <button 
-                                        className="cursor-pointer opacity-75 hover:opacity-100"
-                                        onClick={() => setReplyToMessage(message)}
+                                      <div
+                                        className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
                                       >
-                                        <ReplyIcon />
-                                      </button>
-                                      <Dropdown>
-                                        <DropdownTrigger>
-                                          <button className="cursor-pointer">
-                                            <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                                          </button>
-                                        </DropdownTrigger>
-                                        <DropdownMenu aria-label="Message actions" className="rounded-xl border border-white/10 bg-black">
-                                          <DropdownItem
-                                            key="edit"
-                                            className="rounded-xl text-white hover:bg-blackLighter"
-                                            onClick={() => {
-                                              onOpen2();
-                                              setActionMessage(message);
-                                            }}
-                                          >
-                                            Edit Message
-                                          </DropdownItem>
-                                          <DropdownItem
-                                            key="delete"
-                                            className="rounded-xl text-danger hover:bg-blackLighter"
-                                            onClick={() => {
-                                              onOpen();
-                                              setActionMessage(message);
-                                            }}
-                                          >
-                                            Delete Message
-                                          </DropdownItem>
-                                        </DropdownMenu>
-                                      </Dropdown>
-                                    </div>
+                                        <button className="cursor-pointer opacity-75 hover:opacity-100">
+                                          <EmojiIcon />
+                                        </button>
+                                        <button className="cursor-pointer opacity-75 hover:opacity-100" onClick={() => setReplyToMessage(message)}>
+                                          <ReplyIcon />
+                                        </button>
+                                        <Dropdown>
+                                          <DropdownTrigger>
+                                            <button className="cursor-pointer">
+                                              <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+                                            </button>
+                                          </DropdownTrigger>
+                                          <DropdownMenu aria-label="Message actions" className="rounded-xl border border-white/10 bg-black">
+                                            <DropdownItem
+                                              key="edit"
+                                              className="rounded-xl text-white hover:bg-blackLighter"
+                                              onClick={() => {
+                                                onOpen2();
+                                                setActionMessage(message);
+                                              }}
+                                            >
+                                              Edit Message
+                                            </DropdownItem>
+                                            <DropdownItem
+                                              key="delete"
+                                              className="rounded-xl text-danger hover:bg-blackLighter"
+                                              onClick={() => {
+                                                onOpen();
+                                                setActionMessage(message);
+                                              }}
+                                            >
+                                              Delete Message
+                                            </DropdownItem>
+                                          </DropdownMenu>
+                                        </Dropdown>
+                                      </div>
 
-                                    <div className="whitespace-pre-wrap text-white">
-                                      {message.reply_to && message.replied_to_message && (
-                                        <div className="mb-1 flex items-center gap-2 text-sm text-white/50">
-                                          <div className="h-3 w-0.5 rounded-full bg-primary" />
-                                          <Image
-                                            width={16}
-                                            height={16}
-                                            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message.replied_to_message.profiles?.avatar_url}`}
-                                            alt={message.replied_to_message.profiles?.username + "prf"}
-                                            className="size-4 rounded-full"
-                                          />
-                                          <span className="font-medium text-primary">
-                                            {message.replied_to_message.profiles?.username}
-                                          </span>
-                                          <span className="line-clamp-1">
-                                            {message.replied_to_message.content}
-                                          </span>
-                                        </div>
-                                      )}
-                                      <MessageWithReadMore text={message.content} isEdit={message.is_edit} />
-                                      {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
+                                      <div className="whitespace-pre-wrap text-white">
+                                        {message.reply_to && message.replied_to_message && (
+                                          <article
+                                            className={`mb-1 flex items-center rounded-lg border-l-4 p-2 pl-0 text-sm text-white/80 ${isSender ? "border-blackLight bg-black/5" : "border-primary bg-black"}`}
+                                          >
+                                            <Image
+                                              width={24}
+                                              height={24}
+                                              src={
+                                                message.replied_to_message.profiles?.avatar_url
+                                                  ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message.replied_to_message.profiles.avatar_url}`
+                                                  : DEFAULT_AVATAR
+                                              }
+                                              alt={`${message.replied_to_message.profiles?.username || "User"}'s profile`}
+                                              className="mx-2 size-6 rounded-full"
+                                            />
+                                            <span className="font-medium text-primary">
+                                              {message.replied_to_message.profiles?.username || "Unknown User"}
+                                            </span>
+                                            <span className="ml-2 line-clamp-1">{message.replied_to_message.content}</span>
+                                          </article>
+                                        )}
+                                        <MessageWithReadMore text={message.content} isEdit={message.is_edit} />
+                                        {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
+                                      </div>
                                     </div>
                                   </div>
-                                </div>
-                              );
-                            })}
-                          </article>
+                                );
+                              })}
+                            </article>
+                          </div>
                         </div>
                       </main>
                     );
@@ -392,7 +355,7 @@ export default function ListMessages({
         </section>
       ) : (
         <div className="flex h-full items-center justify-center">
-          <p className="text-white/50">Select a chat to start messaging</p>
+          <p className="my-4 text-center text-3xl text-white/50">Select a chat to start messaging</p>
         </div>
       )}
 
