@@ -26,7 +26,6 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
     }
     channelsByCategory[categoryName].push(channel);
   });
-  console.log("Channels By Category", channelsByCategory);
 
   let segments = pathname.split("/") || [];
   let currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");

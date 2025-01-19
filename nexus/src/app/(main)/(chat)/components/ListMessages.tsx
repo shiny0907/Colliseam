@@ -106,7 +106,7 @@ export default function ListMessages({
           }
 
           // Add message from other users
-          if (!messages.some(m => m.id === payload.new.id)) {
+          if (!messages.some((m) => m.id === payload.new.id)) {
             const { error, data } = await supabase.from("profiles").select("id, username, avatar_url").eq("id", payload.new.sender_id).single();
             if (error) {
               console.error(error);

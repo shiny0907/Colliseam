@@ -3,7 +3,6 @@ import ChatMessages from "./ChatMessages";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function AllChats({ chat_id, isDiscussion }: { chat_id: number; isDiscussion: boolean }) {
-  console.log("Chat ID:", chat_id);
   const supabase = createClient();
 
   // Get chat details with conditional foreign key selection
@@ -12,10 +11,9 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
     .select(isDiscussion ? "*, project_discussions!chats_discussion_parent_fkey(discussion_name)" : "*")
     .eq("id", chat_id)
     .single();
-  console.log("Chat details:", chat);
 
   if (!chat) {
-    return <div className="text-white">Chat not found</div>;
+    return <div className="my-4 text-center text-3xl text-white/50">Chat not found</div>;
   }
 
   // Get chat name based on type
@@ -23,14 +21,13 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
   // @ts-expect-error
   if (chat.type === "discussion") {
     // @ts-expect-error
-
     chatName = chat.project_discussions?.discussion_name || "Discussion";
   } else {
-    // For direct messages, get participants' usernames
+    // For direct messages, get participants' full_name
     // @ts-expect-error
-    const { data: profiles } = await supabase.from("profiles").select("username").in("id", chat.participants);
+    const { data: profiles } = await supabase.from("profiles").select("full_name").in("id", chat.participants);
 
-    chatName = profiles?.map((p) => p.username).join(", ") || "Chat";
+    chatName = profiles?.map((p) => p.full_name).join("  |  ") || "Chat";
   }
 
   return (

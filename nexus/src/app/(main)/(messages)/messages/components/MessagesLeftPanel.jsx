@@ -77,25 +77,27 @@ export default function MessagesLeftPanel() {
 
     // Get current user
     const getCurrentUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       return user;
     };
 
     // Subscribe to chat messages changes
     const channel = supabase
-      .channel('chat_updates')
+      .channel("chat_updates")
       .on(
-        'postgres_changes',
+        "postgres_changes",
         {
-          event: 'INSERT',
-          schema: 'public',
-          table: 'chat_messages',
+          event: "INSERT",
+          schema: "public",
+          table: "chat_messages",
         },
         async (payload) => {
           const user = await getCurrentUser();
           // Update the latest message for the corresponding chat
-          setUsersData(prevData => {
-            return prevData.map(chat => {
+          setUsersData((prevData) => {
+            return prevData.map((chat) => {
               if (chat.id === payload.new.chat_id) {
                 // Increment unread count if the message is not from current user
                 if (payload.new.sender_id !== user?.id) {
@@ -103,13 +105,13 @@ export default function MessagesLeftPanel() {
                 }
                 return {
                   ...chat,
-                  latestMessage: payload.new
+                  latestMessage: payload.new,
                 };
               }
               return chat;
             });
           });
-        }
+        },
       )
       .subscribe();
 
@@ -118,7 +120,7 @@ export default function MessagesLeftPanel() {
     const initializeTyping = async () => {
       const user = await getCurrentUser();
       if (user) {
-        usersData.forEach(chat => {
+        usersData.forEach((chat) => {
           const cleanup = initializeTypingChannel(chat.id, user.id);
           typingCleanups.push(cleanup);
         });
@@ -129,7 +131,7 @@ export default function MessagesLeftPanel() {
     return () => {
       presenceSubscription?.unsubscribe();
       channel.unsubscribe();
-      typingCleanups.forEach(cleanup => cleanup());
+      typingCleanups.forEach((cleanup) => cleanup());
     };
   }, [usersData.length]);
 
@@ -214,7 +216,7 @@ export default function MessagesLeftPanel() {
                             alt={otherParticipant ? `${otherParticipant.username}'s avatar` : "Chat avatar"}
                             width={40}
                             height={40}
-                            className="rounded-full"
+                            className="size-10 rounded-full"
                           />
                           <div
                             className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-900 ${
@@ -237,7 +239,7 @@ export default function MessagesLeftPanel() {
                           </div>
                           <div className="flex items-center gap-1">
                             <p className="line-clamp-1 flex-1 text-sm text-zinc-500 dark:text-zinc-400">
-                              {getTypingUsers(chat.id).size > 0 
+                              {getTypingUsers(chat.id).size > 0
                                 ? `${Array.from(getTypingUsers(chat.id)).length} typing...`
                                 : chat.latestMessage?.content || "No messages yet"}
                             </p>
