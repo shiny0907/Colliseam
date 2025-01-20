@@ -9,6 +9,7 @@ import { useUser, useProfile } from "@/lib/store/user";
 import { ChatMessage, useMessage } from "@/lib/store/messages";
 import useChatStore from "@/lib/store/useChatStore";
 import debounce from "lodash.debounce";
+import { v4 as uuidv4 } from "uuid";
 
 export default function ChatInput({ chat_id }: { chat_id: number }) {
   const [newMessage, setNewMessage] = useState("");
@@ -21,7 +22,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   const { messages, addMessage, setOptimisticIds, replyToMessage, setReplyToMessage } = useMessage((state) => state);
   const supabase = createClient();
 
-  const mostRecentMessageId: number = messages[messages.length - 1]?.id || 0;
+  // const mostRecentMessageId: number = messages[messages.length - 1]?.id || 0;
 
   const handleTyping = useCallback(async () => {
     const {
@@ -83,59 +84,65 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
     };
   }, [chat_id, updateTypingStatus]);
 
-  const handleSendMessage = async (e: any) => {
+  const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!chat_id) return;
 
     setNewMessage("");
     if (newMessage.trim()) {
+      // Generate a temporary ID using uuidv4
+      const tempId = uuidv4();
+      console.log("tempId", tempId);
+
       const aNewMessage: ChatMessage = {
-        id: mostRecentMessageId + 1,
+        id: tempId,
         content: newMessage,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
         chat_id: chat_id,
         sender_id: user?.id || "",
-        attachments: null,
-        metadata: null,
-        read: false,
-        reply_to: replyToMessage?.id || null,
-        is_edit: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
         profiles: {
-          id: user?.id || "",
           username: profile?.username || "",
           avatar_url: profile?.avatar_url || "",
+          id: user?.id || "",
         },
-        replied_to_message: replyToMessage || null,
+        reply_to: replyToMessage?.id || null,
+        attachments: [],
+        metadata: {},
+        read: false,
+        is_edit: false,
       };
 
-      // Optimistically add message
+      // Add optimistic message and track its ID
       addMessage(aNewMessage);
-      setOptimisticIds(aNewMessage.id.toString());
+      setOptimisticIds(tempId);
 
       // Clear reply state
       setReplyToMessage(undefined);
 
       try {
-        const { data, error } = await supabase
-          .from("chat_messages") // @ts-expect-error
+        if (!user?.id) {
+          throw new Error("User must be logged in to send messages");
+        }
 
-          .insert([
-            {
-              content: newMessage,
-              chat_id: chat_id,
-              sender_id: user?.id,
-              reply_to: replyToMessage?.id || null,
-            },
-          ])
+        const { data, error } = await supabase
+          .from("chat_messages")
+          .insert({
+            id: tempId, // Specify the UUID we want to use
+            content: newMessage,
+            chat_id: chat_id,
+            sender_id: user.id,
+            reply_to: replyToMessage?.id ?? null,
+          })
           .select()
           .single();
 
         if (error) throw error;
 
+        // The real message will be handled by the subscription
         console.log("Message sent successfully:", data);
       } catch (error) {
         console.error("Error sending message:", error);
+        // TODO: Handle error - maybe show error state or retry option
       }
     }
   };

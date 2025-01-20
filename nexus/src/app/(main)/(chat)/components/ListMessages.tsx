@@ -37,9 +37,40 @@ export default function ListMessages({
 
   const supabase = createClient();
 
-  // Reset messages when chat_id changes
+  // Reset optimisticIds when chat_id changes
   useEffect(() => {
-    useMessage.setState({ optimisticIds: [] });
+    if (chat_id) {
+      // Clear previous chat state
+      useMessage.setState((state) => ({
+        ...state,
+        messages: [],
+        optimisticIds: [],
+        replyToMessage: undefined,
+      }));
+
+      // Fetch initial messages for the new chat
+      const fetchMessages = async () => {
+        const { data } = await supabase
+          .from("chat_messages")
+          .select("*, profiles(*), replied_to_message:chat_messages!chat_messages_reply_to_fkey(*)")
+          .eq("chat_id", chat_id)
+          .order("created_at", { ascending: true });
+
+        if (data) {
+          data.forEach((msg) => {
+            // Convert any numeric IDs to strings if they exist in the database
+            const message = {
+              ...msg,
+              id: msg.id.toString(),
+              reply_to: msg.reply_to?.toString() || null,
+            } as ChatMessage;
+            addMessage(message);
+          });
+        }
+      };
+
+      fetchMessages();
+    }
   }, [chat_id]);
 
   // Function to group messages
@@ -73,12 +104,6 @@ export default function ListMessages({
     return grouped;
   };
 
-  // Whenever `messages` change, recompute groups
-  useEffect(() => {
-    //@ts-expect-error
-    setGroupedMessages(groupMessages(messages));
-  }, [messages]);
-
   useEffect(() => {
     if (!chat_id) return;
 
@@ -97,16 +122,16 @@ export default function ListMessages({
           console.log("🟢 INSERT Event Received:", {
             payload,
             optimisticIds,
-            isOptimistic: optimisticIds.includes(payload.new.id),
+            isOptimistic: optimisticIds.includes(payload.new.id?.toString()),
           });
 
           // Skip if this is our own optimistic message
-          if (optimisticIds.includes(payload.new.id.toString())) {
+          if (optimisticIds.includes(payload.new.id?.toString())) {
             return;
           }
 
           // Add message from other users
-          if (!messages.some((m) => m.id === payload.new.id)) {
+          if (!messages.some((m) => m.id?.toString() === payload.new.id?.toString())) {
             const { error, data } = await supabase.from("profiles").select("id, username, avatar_url").eq("id", payload.new.sender_id).single();
             if (error) {
               console.error(error);
@@ -152,30 +177,38 @@ export default function ListMessages({
     };
   }, [chat_id]);
 
+  // Whenever `messages` change, recompute groups
+  useEffect(() => {
+    //@ts-expect-error
+    setGroupedMessages(groupMessages(messages));
+  }, [messages]);
+
   useEffect(() => {
     const scrollContainer = scrollRef.current;
     const chatEnd = chatEndRef.current;
 
     if (scrollContainer && chatEnd) {
+      // Always scroll to bottom when new messages arrive
+      chatEnd.scrollIntoView({ behavior: "smooth" });
+
+      // Update show back to bottom button state
       const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
       const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-
-      if (isAtBottom) {
-        chatEnd.scrollIntoView({ behavior: "smooth" });
-      }
+      setShowBackToBottomBtn(!isAtBottom);
     }
-  }, [messages, chatEndRef]);
+  }, [messages]);
 
   const handleOnScroll = () => {
     const scrollContainer = scrollRef.current;
     const chatEnd = chatEndRef.current;
+
     if (scrollContainer && chatEnd) {
       const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
       const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-      const isScrolled = !isAtBottom;
       if (isAtBottom) {
         chatEnd.scrollIntoView({ behavior: "smooth" });
       }
+      setShowBackToBottomBtn(!isAtBottom);
     }
   };
 
@@ -194,7 +227,7 @@ export default function ListMessages({
   );
 
   return (
-    <div className="relative flex-1 overflow-hidden" ref={scrollRef} onScroll={handleOnScroll}>
+    <div className="relative flex-1 overflow-hidden" onScroll={handleOnScroll}>
       {chat_id ? (
         <section className="flex h-full grow flex-col">
           <div className="flex-1 overflow-y-auto">
@@ -343,7 +376,7 @@ export default function ListMessages({
             </div>
           </div>
 
-          {showBackToBottomBtn && (
+          {/* {showBackToBottomBtn && (
             <button
               className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-primary px-3 py-2 text-sm text-white"
               onClick={() => chatEndRef.current?.scrollIntoView({ behavior: "smooth" })}
@@ -351,7 +384,7 @@ export default function ListMessages({
               <BiChevronDown className="text-xl" />
               Back to bottom
             </button>
-          )}
+          )} */}
         </section>
       ) : (
         <div className="flex h-full items-center justify-center">

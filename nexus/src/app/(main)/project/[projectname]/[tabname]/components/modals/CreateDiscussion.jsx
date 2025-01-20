@@ -1,140 +1,147 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
+import { useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { useProject } from "@/app/(main)/project/context/ProjectContext";
+import { useNavigation } from "@/lib/store/navigation";
+import { toast } from "sonner";
+import { Filter } from "bad-words";
 
-import { useRouter, usePathname } from 'next/navigation'
+export default function CreateDiscussion({ onClose }) {
+  const { project, members, isLoading, error, refreshProject } = useProject();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-import { createDiscussion } from "@/utils/processes/discussionFunctions"
+  const { channelID, channelUUID, categoryID } = useNavigation((state) => state);
+  console.log("Channel ID:", channelID, "Category ID:", categoryID);
 
-export default function CreateDiscussion({ projectName, category, chName, onClose }) {
-    // const supabase = createClient()
-    const router = useRouter()
-    const pathname = usePathname()
-    const [title, setTitle] = useState("")
-    const [description, setDescription] = useState("")
-    // const [isDisabled, setIsDisabled] = useState(false)
+  const filter = new Filter();
 
-    // const createDiscussion = async () => {
-    //     try{
-    //         {/*
-    //             A Discussion table needs:
-    //                 Project Discussion Table:
-    //                     - Name format: projectName_category_chName_discussion# (e.g. "Project1_Main_Frontend_discussion1")
-    //                 Outside:
-    //                     - Name of Discussion
-    //                     - Description
-    //                     - Date Created
-    //                     - Created By
-    //                 Inside:
-    //                     - Name of Discussion at the top instead of "Chat"
-    //                     - Like group chat
-    //         */}
-    //         let tableName = projectName + "_" + category + "_" + chName + "_discussion"
-    //         // Create a new table for the discussion
-    //         const { data: tableData, error } = await supabase.rpc("create_project_msg_table", {
-    //             table_name: tableName.toString(),
-    //         });
-    //         console.log("New Message Table Created for", projectName, "With name of", tableName);
-    //         if (error) throw error;
-    //         if(!error) {
-    //             console.log("New Message Table Created for", projectName, "With name of", tableName);
-    //         }
-
-    //         // Add discussion to organizer table
-    //         const { data: discussionOrganizer, error: discussionOrganizerError } = await supabase
-    //             .from("project_discussions")
-    //             .insert([{
-    //                 discussionID: tableData.id,
-    //                 projectName: projectName,
-    //                 categoryName: category,
-    //                 channelName: chName,
-    //                 discussionName: title,
-    //                 description: description,
-    //                 created_by: supabase.auth.user().email, // Change to username later
-    //                 description: description,
-    //                 tableName: tableName,
-    //             }])
-            
-    //         if (discussionOrganizerError) throw discussionOrganizerError;
-    //         if(!discussionOrganizerError) {
-    //             console.log("Discussion added to organizer table");
-    //             router.push(pathname)
-    //         }
-
-    //     } catch (error) {
-    //         console.log("Error creating new message table:", error.message);
-    //     }
-    // }
-
-    const createDiscussionTalk = async () => {
-        // setIsDisabled(true)
-        try{
-            {/*
-                A Discussion table needs:
-                    Project Discussion Table:
-                        - Name format: projectName_category_chName_discussion# (e.g. "Project1_Main_Frontend_discussion1")
-                    Outside:
-                        - Name of Discussion
-                        - Description
-                        - Date Created
-                        - Created By
-                    Inside:
-                        - Name of Discussion at the top instead of "Chat"
-                        - Like group chat
-            */}
-            const createDiscussionTable = async () => {
-                const create = await createDiscussion(projectName, category, chName, title, description)
-                console.log("Discussion created:", create)
-                if (create) {
-                    onClose()
-                    router.refresh()
-                }
-            };
-            await createDiscussionTable()
-
-        } catch (error) {
-            console.log("Error creating new message table:", error.message);
-        }
+  const validateInput = () => {
+    // Check for empty or whitespace-only title
+    if (!title.trim()) {
+      toast.error("Title is required");
+      return false;
     }
 
+    // Check title length (3-50 characters)
+    if (title.length < 3 || title.length > 50) {
+      toast.error("Title must be between 3 and 50 characters");
+      return false;
+    }
 
-    return (
-        <div className={`no-scrollbar top-0 flex flex-col h-full w-full items-center justify-center overflow-hidden`}>
-            <div className="bg-black rounded-3xl border border-blackLighter p-5 w-full flex flex-col space-y-2">
+    // Check for profanity in title and description
+    try {
+      if (filter.isProfane(title)) {
+        toast.error("Please keep the title appropriate");
+        return false;
+      }
+      if (description && filter.isProfane(description)) {
+        toast.error("Please keep the description appropriate");
+        return false;
+      }
+    } catch (error) {
+      console.error("Profanity filter error:", error);
+    }
 
-                <div className="flex flex-col space-y-2 w-full">
-                    <h1 className="font-bold text-lg text-white">Create New Discussion</h1>
-                    <div className="flex flex-col space-y-3">
-                        <div className="flex flex-col space-y-2">
-                            <h1 className="font-semibold text-white">Title<span className="text-red-500">*</span></h1>
-                            <input
-                                value={title}
-                                onChange={(e) => setTitle(e.target.value)}
-                                className="w-full h-10 p-4 bg-blackLight text-white border-transparent rounded-3xl focus:outline-none "
-                            />
-                        </div>
-                        <div className="flex flex-col space-y-2">
-                            <h1 className="font-semibold text-white">Description<span className="text-red-500">*</span></h1>
-                            <input
-                                value={description}
-                                onChange={(e) => setDescription(e.target.value)}
-                                className="w-full h-10 p-4 bg-blackLight text-white border-transparent rounded-3xl focus:outline-none "
-                            />
-                        </div>
-                    </div>
-                </div>
-                <div className="w-full flex">
-                    <button onClick={onClose} className='bg-blackLighter px-3 py-2 rounded-full h-max w-max font-semibold text-white'>
-                        Cancel
-                    </button>
-                    <button onClick={createDiscussionTalk} className={`ml-auto bg-primary px-3 py-2 rounded-full h-max w-max font-semibold text-white`}>
-                        Create
-                    </button>
-                </div>
+    // Check description length if provided (max 500 characters)
+    if (description && description.length > 500) {
+      toast.error("Description must be less than 500 characters");
+      return false;
+    }
 
-            </div>
-            
-        </div>
-    )
+    // Validate required IDs
+    if (!project?.id) {
+      toast.error("Missing project information");
+      return false;
+    }
+    if (!channelID) {
+      toast.error("Missing channel information");
+      return false;
+    }
+    if (!categoryID) {
+      toast.error("Missing category information");
+      return false;
+    }
 
+    return true;
+  };
+
+  const createNewDiscussion = async () => {
+    if (isSubmitting) return;
+
+    try {
+      setIsSubmitting(true);
+
+      if (!validateInput()) {
+        setIsSubmitting(false);
+        return;
+      }
+
+      const response = await fetch("/api/discussions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          projectId: project.id,
+          discussionName: title.trim(),
+          description: description.trim(),
+          channelId: channelID,
+          channelUUID: channelUUID,
+          categoryId: categoryID,
+        }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || "Failed to create discussion");
+      }
+
+      const data = await response.json();
+      const encodedId = btoa(categoryID.toString());
+      toast.success("Discussion created successfully");
+      router.push(`${pathname}?type=discussion&id=${encodedId}`);
+      onClose();
+    } catch (error) {
+      console.error("Error creating discussion:", error);
+      toast.error(error.message || "Failed to create discussion");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className={`no-scrollbar top-0 flex h-full w-full flex-col items-center justify-center overflow-hidden`}>
+      <div className="flex w-full flex-col gap-4 p-4">
+        <input
+          type="text"
+          placeholder="Discussion Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={50}
+          className="w-full rounded-lg border border-white/10 bg-white/5 p-2 text-white outline-none"
+          disabled={isSubmitting}
+        />
+        <textarea
+          placeholder="Description (optional)"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          maxLength={500}
+          className="h-32 w-full rounded-lg border border-white/10 bg-white/5 p-2 text-white outline-none"
+          disabled={isSubmitting}
+        />
+        <button
+          onClick={createNewDiscussion}
+          disabled={isSubmitting}
+          className="w-full rounded-lg bg-primary p-2 font-semibold text-white disabled:opacity-50"
+        >
+          {isSubmitting ? "Creating..." : "Create Discussion"}
+        </button>
+      </div>
+    </div>
+  );
 }

@@ -13,13 +13,6 @@ import { ProfileState } from "@/lib/store/user";
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
 
-  const userInfo = {
-    email: "",
-    username: "",
-    userId: "",
-    avatarUrl: "",
-  };
-
   const {
     data: { user },
     error: userError,

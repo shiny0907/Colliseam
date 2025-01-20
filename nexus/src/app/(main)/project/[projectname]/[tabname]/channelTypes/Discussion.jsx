@@ -8,7 +8,7 @@ import { OpenMemberListIcon } from "@/app/(main)/(messages)/messages/components/
 import { BiSearch } from "react-icons/bi";
 import { FaChevronDown } from "react-icons/fa6";
 
-import { Avatar, AvatarGroup } from "@nextui-org/react";
+import { Avatar } from "@nextui-org/react";
 
 import { usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
 import { formatDistanceToNow } from "date-fns";
@@ -22,10 +22,10 @@ import { formatDistanceToNow } from "date-fns";
 //   }
 // }
 
-export default async function DiscussionBoard({ channelParent }) {
+export default async function DiscussionBoard({ categoryID }) {
   // const pathname = headerList.get("x-current-path");
   // console.log("Parameters", prjName, category, chName);
-  console.log("Channel Parent:", channelParent);
+  console.log("Category ID:", categoryID);
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
@@ -39,12 +39,12 @@ export default async function DiscussionBoard({ channelParent }) {
       .select(
         "*, projects!project_discussions_project_id_fkey(*), project_channels!project_discussions_channel_parent_fkey(*), project_categories!project_discussions_category_parent_fkey(*), profiles!project_discussions_creator_id_fkey(*)",
       )
-      .eq("category_parent", channelParent);
-    console.log("Fetched Discussions:", data);
+      .eq("category_parent", categoryID);
+    // console.log("Fetched Discussions:", data);
     if (error) throw error;
     discussions = data;
     // console.log("Fetched Discussions:", discussions);
-    avatarUrls = await usersInDiscussionAvatarUrls(channelParent);
+    avatarUrls = await usersInDiscussionAvatarUrls(categoryID);
 
     // console.log("Discussions state:", discussions);
     // console.log('Discussions length:', discussions.length);
@@ -78,6 +78,7 @@ export default async function DiscussionBoard({ channelParent }) {
               >
                 <BiSearch className="text-xl text-white/50 duration-300 group-focus-within:text-white" />
                 <input type="text" name="search" id="search" className="flex-1 bg-transparent py-2 pl-2.5 outline-none placeholder:text-white/50" />
+                <CreateDiscussionButton />
               </label>
               {/* <CreateDiscussionButton prjName={prjName} category={category} chName={chName} /> */}
             </nav>
@@ -89,7 +90,7 @@ export default async function DiscussionBoard({ channelParent }) {
               {discussions?.map((discussion, index) => (
                 <Link
                   key={index}
-                  href={`/project/${discussion.projects.name}/${discussion.project_categories.category_name.replace(/\s+/g, "_")}/${discussion.project_channels.channel_name.replace(/\s+/g, "_")}/${discussion.discussion_name.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion.project_channels.id)}`}
+                  href={`/project/${discussion.projects.name}/${discussion.project_categories.category_name.replace(/\s+/g, "_")}/${discussion.project_channels.channel_name.replace(/\s+/g, "_")}/${discussion.discussion_name.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion.chat_relation)}`}
                 >
                   <div
                     key={index}

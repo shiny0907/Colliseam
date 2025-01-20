@@ -6,7 +6,7 @@ import { ChatMessage } from "@/lib/store/messages";
 
 export default async function ChatMessages({ chat_id }: { chat_id: number }) {
   const supabase = createClient();
-
+  console.log("Chat ID: ", chat_id);
   const { data: messages } = await supabase
     .from("chat_messages")
     .select(
@@ -21,6 +21,8 @@ export default async function ChatMessages({ chat_id }: { chat_id: number }) {
     )
     .eq("chat_id", chat_id)
     .order("created_at", { ascending: true });
+
+  // console.log("Messages: ", messages);
 
   // console.log("Messages: ", messages);
 

@@ -1,15 +1,17 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { ChatMessage, useMessage } from "./messages";
 
-export default function InitMessages({ messages }: { messages: ChatMessage[] }) {
-  const initState = useRef(false);
-  // console.log("Init Messages: ", messages);
+export default function InitMessages({ messages }: { messages: ChatMessage[] | null }) {
   useEffect(() => {
-    if (!initState.current) {
-      useMessage.setState({ messages });
+    if (messages) {
+      // Set messages directly without clearing optimisticIds
+      useMessage.setState((state) => ({
+        ...state,
+        messages: messages
+      }));
     }
-    initState.current = true;
-  });
-  return <></>;
+  }, [messages]);
+
+  return null;
 }

@@ -4,28 +4,36 @@ import { createClient } from "@/utils/supabase/server";
 
 export default async function AllChats({ chat_id, isDiscussion }: { chat_id: number; isDiscussion: boolean }) {
   const supabase = createClient();
-
+  console.log("Chat ID: ", chat_id);
   // Get chat details with conditional foreign key selection
-  const { data: chat } = await supabase
-    .from("chats")
-    .select(isDiscussion ? "*, project_discussions!chats_discussion_parent_fkey(discussion_name)" : "*")
-    .eq("id", chat_id)
-    .single();
+  let theChat: any = [];
+  if (isDiscussion) {
+    const { data: chat } = await supabase
+      .from("chats")
+      .select("*, project_discussions!chats_discussion_parent_fkey(discussion_name)")
+      .eq("id", chat_id)
+      .single();
+    theChat = chat;
+    console.log("Chat: ", theChat);
+  } else {
+    const { data: chat } = await supabase.from("chats").select("*").eq("id", chat_id).single();
+    theChat = chat;
+  }
 
-  if (!chat) {
+  // console.log("Chat: ", chat);
+
+  if (!theChat) {
     return <div className="my-4 text-center text-3xl text-white/50">Chat not found</div>;
   }
 
   // Get chat name based on type
   let chatName = "";
-  // @ts-expect-error
-  if (chat.type === "discussion") {
-    // @ts-expect-error
-    chatName = chat.project_discussions?.discussion_name || "Discussion";
+  if (theChat.type === "discussion") {
+    console.log("Chat name:", theChat.project_discussions?.discussion_name);
+    chatName = theChat.project_discussions?.discussion_name || "Discussion";
   } else {
     // For direct messages, get participants' full_name
-    // @ts-expect-error
-    const { data: profiles } = await supabase.from("profiles").select("full_name").in("id", chat.participants);
+    const { data: profiles } = await supabase.from("profiles").select("full_name").in("id", theChat.participants);
 
     chatName = profiles?.map((p) => p.full_name).join("  |  ") || "Chat";
   }

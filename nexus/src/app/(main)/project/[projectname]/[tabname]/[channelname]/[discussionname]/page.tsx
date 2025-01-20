@@ -13,7 +13,7 @@ export default async function DiscussionChat({ params, searchParams }: { params:
   return (
     <>
       {/* @ts-expect-error */}
-      <AllChats chat_id={decodedId} />
+      <AllChats chat_id={decodedId} isDiscussion={true} />
       {/* @ts-expect-error */}
       <InitUser user={data?.user as User} profile={data2} />
     </>

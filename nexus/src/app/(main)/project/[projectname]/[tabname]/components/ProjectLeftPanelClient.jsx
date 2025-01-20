@@ -9,6 +9,7 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 import CreateChannelModal from "./functions/createChannel";
+import { useNavigation } from "@/lib/store/navigation";
 
 export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
   const router = useRouter();
@@ -16,6 +17,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
   const [isLoaded, setIsLoaded] = useState(loaded);
+  const { setCategoryID, setChannelID, setChannelUUID, clearNavigation } = useNavigation();
 
   // Group channels by category
   const channelsByCategory = {};
@@ -51,6 +53,15 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
   useEffect(() => {
     updateLastPressed();
   }, []);
+
+  useEffect(() => {
+    // Clear navigation state only when route changes (not on page refresh)
+    return () => {
+      if (window.location.pathname !== router.asPath) {
+        clearNavigation();
+      }
+    };
+  }, [router.asPath, clearNavigation]);
 
   return (
     <>
@@ -143,6 +154,13 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                 {channels.map((channel) => (
                   <div key={channel.id}>
                     <Link
+                      onClick={() => {
+                        if (!channel.project_categories?.id || !channel.id || !channel.channel_id) return;
+                        setCategoryID(channel.project_categories.id);
+                        setChannelID(channel.id);
+                        setChannelUUID(channel.channel_id);
+                        updateLastPressed();
+                      }}
                       href={`/project/${projectInfo?.name}/${categoryName}/${
                         channel.channel_type === "discussion"
                           ? `Discussion?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.channel_parent)}`
@@ -161,20 +179,24 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                       {channel.channel_type === "discussion" && <>Discussions</>}
                     </Link>
 
-                    {channel.channel_type === "discussion" &&
-                      discussionsInfo
-                        .filter((disc) => disc.channel_parent === channel.channel_id)
-                        .map((disc) => (
-                          <Link
-                            key={disc.id}
-                            href={`/project/${projectInfo?.name}/${categoryName.replace(/\s+/g, "_")}/${channel.channel_name.replace(/\s+/g, "_")}/${disc.discussion_name}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.id)}`}
-                            className={`mx-2.5 ml-8 mt-4 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
-                              currentTabRoute === disc.discussion_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
-                            }`}
-                          >
-                            {disc.discussion_name}
-                          </Link>
-                        ))}
+                    {channel.channel_type === "discussion" && (
+                      <div className="flex flex-col">
+                        {channel.channel_type === "discussion" &&
+                          discussionsInfo
+                            .filter((disc) => disc.channel_parent === channel.channel_id)
+                            .map((disc) => (
+                              <Link
+                                key={disc.id}
+                                href={`/project/${projectInfo?.name}/${categoryName.replace(/\s+/g, "_")}/${channel.channel_name.replace(/\s+/g, "_")}/${disc.discussion_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(disc.chat_relation)}`}
+                                className={`mx-2.5 ml-8 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
+                                  currentTabRoute === disc.discussion_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
+                                }`}
+                              >
+                                {disc.discussion_name}
+                              </Link>
+                            ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
