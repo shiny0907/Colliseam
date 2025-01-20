@@ -14,7 +14,7 @@ interface Project {
   id: string;
   name: string;
   description: string;
-  owner_id: string;
+  owner: string;
   created_at: string;
   tags: string[];
   budget: string;
