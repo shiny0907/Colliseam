@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
-import { usePostUpdate } from "@/app/(main)/utils/postStates";
+import { usePostUpdate } from "@/app/(main)/utils/globalStates";
 import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
@@ -11,6 +11,7 @@ export default function PersonalizedFeed({
   sortDirection = "next",
   includesAllTags = [],
   includesAnyTags = [],
+  includesAllPosts = null,
   project = null,
   viewMode = "Big",
   initialLimit = 10,
@@ -48,6 +49,7 @@ export default function PersonalizedFeed({
     const { data, error } = await supabase.rpc("get_posts", {
       search_query: searchQuery,
       includes_all_tags: includeAllTagsData.map((tag) => tag.name),
+      includes_all_posts: includesAllPosts,
       sort_by: sortBy,
       cursor_oldest: cursorOldest,
       cursor_newest: cursorNewest,
@@ -117,7 +119,16 @@ export default function PersonalizedFeed({
       setHasMore(true);
       setPostUpdated(false);
     }
-  }, [postUpdated]);
+  }, [
+    postUpdated,
+    sortDirection,
+    sortBy,
+    JSON.stringify(includesAllTags),
+    JSON.stringify(includesAnyTags),
+    JSON.stringify(includesAllPosts),
+    project,
+    searchQuery,
+  ]);
 
   const translateData = (data, userData) => {
     return data.map((item) => {

@@ -8,7 +8,7 @@ import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
-import { usePostUpdate } from "@/app/(main)/utils/postStates";
+import { usePostUpdate } from "@/app/(main)/utils/globalStates";
 
 export default function PostHeader({
   isSelf,
