@@ -78,9 +78,7 @@ export async function GET(request: Request) {
     });
   } catch (error: any) {
     console.error("Error in users API:", error);
-    if (error.message === "Unauthorized access") {
-      return new NextResponse("Unauthorized", { status: 401 });
-    }
+
     return new NextResponse("Internal Server Error", { status: 500 });
   }
 }
