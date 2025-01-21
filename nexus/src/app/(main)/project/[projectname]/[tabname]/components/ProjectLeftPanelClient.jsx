@@ -102,7 +102,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                 </DropdownItem>
 
                 <DropdownItem className="text-white" textValue="Settings">
-                  <Link href={``} className="flex w-full items-center space-x-2">
+                  <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
                     <p className="mr-4">Settings</p>
                   </Link>
                 </DropdownItem>
@@ -142,6 +142,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
                   <h3 className="font-medium">{categoryName}</h3>
                   <div className="flex items-center gap-1">
                     <button onClick={() => openCreateChannelModal({ chosenCategory: categoryName })}>
+                      {/* Plus */}
                       <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
                       </svg>
@@ -213,7 +214,23 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
           </button>
         </div>
       </aside>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
+      <Modal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        backdrop="opaque"
+        size="2xl"
+        hideCloseButton
+        scrollBehavior="inside"
+        isDismissable={true}
+        classNames={{
+          base: "bg-black rounded-3xl",
+          header: "border border-blackLighter",
+          body: "py-6",
+          footer: "border-t border-blackLighter",
+          closeButton: "hover:bg-white/5 active:bg-white/10",
+          backdrop: "bg-black/50",
+        }}
+      >
         <ModalContent>{(onClose) => <CreateChannelModal prjName={projectInfo?.name} category={categoryChosen} onClose={onClose} />}</ModalContent>
       </Modal>
     </>
