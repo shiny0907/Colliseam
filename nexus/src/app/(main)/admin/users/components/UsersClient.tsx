@@ -216,7 +216,7 @@ export default function UsersClient() {
           th: "bg-blackLight text-white",
           td: "text-white",
         }}
-        isLoading={isLoading}
+        // isLoading={isLoading}
       >
         <TableHeader>
           <TableColumn>EMAIL</TableColumn>
