@@ -8,19 +8,21 @@ type RateLimitOptions = {
 };
 
 export default function rateLimit(options?: RateLimitOptions) {
-  const tokenCache = new LRUCache({
+  const tokenCache = new LRUCache<string, number[]>({
     max: options?.uniqueTokenPerInterval || 500,
     ttl: options?.interval || 60000,
   });
 
   return {
     check: (req: NextRequest, limit?: number) => {
-      const token = req.ip;
-      const tokenCount = (tokenCache.get(token) as number[]) || [0];
-      const [currentUsage, timestamp] = tokenCount;
+      const token = req.ip ?? req.headers.get("x-forwarded-for") ?? "unknown";
+      const tokenCount = tokenCache.get(token) ?? [0];
+      const currentUsage = tokenCount[0] ?? 0;
+      const timestamp = tokenCount[1] ?? Date.now();
       const currentTimestamp = Date.now();
+      const interval = options?.interval || 60000;
 
-      if (currentUsage === 0 || currentTimestamp - timestamp > options?.interval!) {
+      if (currentUsage === 0 || currentTimestamp - timestamp > interval) {
         tokenCache.set(token, [1, currentTimestamp]);
         return {
           isLimited: false,
