@@ -43,6 +43,7 @@ export async function validateUserPermissions(userId: string, requiredPermission
 
   const hasAllPermissions = requiredPermissions.every(
     (permission) =>
+      // @ts-expect-error
       roleData.permissions.includes(permission) || roleData.permissions.includes("*")
   );
 
