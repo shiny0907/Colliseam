@@ -1,6 +1,7 @@
 import { validateAdminAccess } from "@/lib/security";
 import { createClient } from "@/utils/supabase/server";
 import { supabase } from "@/utils/supabase/superclient";
+import Error from "next/error";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -76,7 +77,7 @@ export async function GET(request: Request) {
       users: combinedData,
       count: count || 0,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error in users API:", error);
     if (error.message === "Unauthorized access") {
       return new NextResponse("Unauthorized", { status: 401 });
