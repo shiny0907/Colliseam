@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 export async function adminAuthMiddleware(request: NextRequest) {
   try {
     // Bypass auth check in development
-    if (process.env.APP_ENV === "development") {
+    if (process.env.VERCEL_ENV === "development") {
       return NextResponse.next();
     }
 
@@ -63,7 +63,7 @@ export async function adminAuthMiddleware(request: NextRequest) {
     ];
 
     // Add development-specific policies
-    if (process.env.APP_ENV !== "production") {
+    if (process.env.VERCEL_ENV !== "production") {
       cspDirectives.push(
         "connect-src 'self' https://*.supabase.co https://va.vercel-scripts.com ws://localhost:*",
         "script-src-elem 'self' 'unsafe-inline' https://*.vercel-scripts.com http://localhost:*"

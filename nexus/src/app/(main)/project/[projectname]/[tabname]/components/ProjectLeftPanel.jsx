@@ -1,6 +1,5 @@
 import { createClient } from "@/utils/supabase/server";
 import { headers } from "next/headers";
-import { revalidatePath } from "next/cache";
 import Calender from "../../../../../../../public/icons/project-calendar.svg";
 import Feed from "../../../../../../../public/icons/project-feed.svg";
 import Dashboard from "../../../../../../../public/icons/project-dashboard.svg";
@@ -15,11 +14,27 @@ import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 export default async function ProjectLeftPanel() {
   const supabase = createClient();
   const headerList = headers();
-  let pathname = headerList.get("x-current-path");
-  revalidatePath(`${pathname}`, "page");
 
-  let segments = pathname.split("/") || [];
-  let projectName = segments[2];
+  // Debug logs for headers
+  let pathname = headerList.get("x-current-path");
+  console.log("ProjectLeftPanel - Pathname from headers:", pathname);
+
+  if (!pathname) {
+    console.error("ProjectLeftPanel - No pathname found in headers");
+    return null;
+  }
+
+  let segments = pathname.split("/").filter(Boolean) || [];
+  console.log("ProjectLeftPanel - Path segments:", segments);
+
+  if (segments.length < 3) {
+    console.error("ProjectLeftPanel - Invalid path structure:", segments);
+    return null;
+  }
+
+  let projectName = segments[1]; // Adjusted index since we're filtering empty segments
+  console.log("ProjectLeftPanel - Project name:", projectName);
+
   let isLoaded = false;
 
   // Fetch project info

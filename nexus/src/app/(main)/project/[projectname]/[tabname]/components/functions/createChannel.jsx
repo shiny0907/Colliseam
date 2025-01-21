@@ -2,7 +2,7 @@
 import { useState, memo, useCallback, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/user";
-import { ModalHeader, ModalBody, ModalFooter } from "@nextui-org/react";
+import { ModalHeader, ModalContent, ModalBody, ModalFooter } from "@nextui-org/react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";

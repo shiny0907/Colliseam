@@ -23,6 +23,19 @@ function isMobileDevice(userAgent: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+    console.log("Middleware running for path:", request.nextUrl.pathname);
+    
+    // Add global headers at the start
+    let headers = new Headers(request.headers);
+    headers.set("x-current-path", request.nextUrl.pathname);
+    headers.set("x-current-searchparams", request.nextUrl.searchParams as any);
+    // console.log("Headers set in middleware:", {
+    //     path: headers.get("x-current-path"),
+    //     searchParams: headers.get("x-current-searchparams")
+    // });
+
+    console.log("Current Path", request.nextUrl.pathname);
+
     // Skip middleware for static files and images
     const { pathname } = request.nextUrl;
     if (
@@ -39,11 +52,6 @@ export async function middleware(request: NextRequest) {
         return adminAuthMiddleware(request);
     }
 
-    // Add a new header x-current-path which passes the path to downstream components
-    const headers = new Headers(request.headers);
-    headers.set("x-current-path", pathname);
-    headers.set("x-current-searchparams", request.nextUrl.searchParams.toString());
-
     // Mobile device redirection
     const userAgent = request.headers.get("user-agent") || "";
     if (isMobileDevice(userAgent) && !pathname.startsWith("/under-construction")) {
@@ -51,7 +59,7 @@ export async function middleware(request: NextRequest) {
     }
 
     const supabase = createClient();
-    const userLoggedIn = await checkUserLoggedIn();
+    let userLoggedIn = await checkUserLoggedIn();
     let username: string | null = null;
 
     const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
@@ -121,6 +129,10 @@ export async function middleware(request: NextRequest) {
         },
     });
 
+    // Copy headers to the response
+    headers.forEach((value, key) => {
+        response.headers.set(key, value);
+    });
     return response;
 }
 
@@ -132,7 +144,7 @@ export const config = {
         '/accounts/:path*',
         // Protected routes
         '/home/:path*',
-        '/projects/:path*',
+        '/project/:path*',
         '/messages/:path*',
         '/profile/:path*',
         // Root route

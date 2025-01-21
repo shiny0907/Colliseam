@@ -8,8 +8,6 @@ import {
   ModalBody,
   ModalFooter,
   Button,
-  Input,
-  Textarea,
   Checkbox,
 } from "@nextui-org/react";
 import { createClient } from "@/utils/supabase/client";
@@ -102,92 +100,91 @@ export function EditRoleModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      size="2xl"
-      classNames={{
-        base: "bg-black",
-        header: "border-b border-blackLighter",
-        body: "py-6",
-        footer: "border-t border-blackLighter",
-      }}
+      placement="center"
+      backdrop="blur"
     >
-      <ModalContent>
-        <ModalHeader>
-          <h2 className="text-xl font-bold text-white">
-            {role ? "Edit Role" : "Add Role"}
-          </h2>
+      <ModalContent className="rounded-3xl border border-blackLighter bg-black text-white">
+        <ModalHeader className="flex flex-col gap-1">
+          <h1 className="font-head text-3xl font-bold text-white">
+            {role ? "Edit Role" : "Create Role"}
+          </h1>
         </ModalHeader>
-        <ModalBody>
-          <div className="space-y-4">
-            <Input
-              label="Role ID"
-              value={formData.id}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, id: value }))
-              }
-              isDisabled={!!role}
-              classNames={{
-                input: "bg-blackLight text-white",
-                inputWrapper: "border-blackLighter bg-blackLight",
-              }}
-            />
+        <ModalBody className="py-4">
+          <div className="flex flex-col gap-4">
+            {!role && (
+              <div className="group relative">
+                <input
+                  placeholder="Role ID"
+                  type="text"
+                  value={formData.id}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, id: e.target.value }))}
+                  required
+                  className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
+                />
+              </div>
+            )}
+            
+            <div className="group relative">
+              <input
+                placeholder="Role Name"
+                type="text"
+                value={formData.name}
+                onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                required
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
+              />
+            </div>
 
-            <Input
-              label="Name"
-              value={formData.name}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, name: value }))
-              }
-              classNames={{
-                input: "bg-blackLight text-white",
-                inputWrapper: "border-blackLighter bg-blackLight",
-              }}
-            />
+            <div className="group relative">
+              <textarea
+                placeholder="Description"
+                value={formData.description}
+                onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
+                rows={3}
+                className="w-full rounded-2xl border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
+              />
+            </div>
 
-            <Textarea
-              label="Description"
-              value={formData.description}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, description: value }))
-              }
-              className="border-blackLighter bg-blackLight text-white"
-            />
-
-            <div>
-              <label className="mb-2 block text-sm font-medium text-white">
-                Permissions
-              </label>
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-white/90">Permissions</p>
               <div className="space-y-2">
                 {defaultPermissions.map((permission) => (
-                  <Checkbox
-                    key={permission}
-                    isSelected={formData.permissions.includes(permission)}
-                    onValueChange={(isSelected) => {
-                      setFormData((prev) => ({
-                        ...prev,
-                        permissions: isSelected
-                          ? [...prev.permissions, permission]
-                          : prev.permissions.filter((p) => p !== permission),
-                      }));
-                    }}
-                  >
-                    {permission}
-                  </Checkbox>
+                  <div key={permission} className="flex items-center gap-2">
+                    <Checkbox
+                      isSelected={formData.permissions.includes(permission)}
+                      onValueChange={(checked) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          permissions: checked
+                            ? [...prev.permissions, permission]
+                            : prev.permissions.filter((p) => p !== permission),
+                        }))
+                      }
+                    >
+                      {permission}
+                    </Checkbox>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
         </ModalBody>
-        <ModalFooter>
-          <Button variant="ghost" onPress={onClose}>
+        <ModalFooter className="border-t border-blackLighter">
+          <Button
+            color="danger"
+            variant="light"
+            onPress={onClose}
+            className="rounded-full"
+          >
             Cancel
           </Button>
           <Button
             color="primary"
             onPress={handleSubmit}
             isLoading={isLoading}
-            isDisabled={!formData.id || !formData.name}
+            className="rounded-full"
           >
-            {isLoading ? "Saving..." : "Save"}
+            {role ? "Save Changes" : "Create Role"}
           </Button>
         </ModalFooter>
       </ModalContent>

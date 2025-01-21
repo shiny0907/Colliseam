@@ -8,6 +8,22 @@ import { useRouter } from "next/navigation";
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const supabase = createClient();
   const router = useRouter();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const checkAdminStatus = async () => {
+      try {
+        const response = await fetch("/api/admin/validate");
+        const data = await response.json();
+        setIsAdmin(data.isAdmin);
+      } catch (error) {
+        console.error("Error checking admin status:", error);
+        setIsAdmin(false);
+      }
+    };
+
+    checkAdminStatus();
+  }, []);
 
   const logout = async () => {
     const { data, error } = await supabase.auth.signOut();
@@ -26,7 +42,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
       </button>
       <div className="flex flex-col items-center gap-2 border-b border-blackLight p-5">
         <Image
-          className="rounded-full"
+          className="size-20 rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
           alt="profile picture"
           width={80}
@@ -39,6 +55,14 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
         >
           Edit Your Profile
         </button>
+        {isAdmin && (
+          <button
+            onClick={() => router.push("/admin")}
+            className="mx-8 flex w-full justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold hover:bg-primary/80"
+          >
+            Admin Controls
+          </button>
+        )}
       </div>
       <div className="flex flex-col gap-1.5 p-5 font-bold">
         <div className="flex cursor-pointer items-center rounded-xl px-4 py-2 text-sm duration-300 hover:bg-blackLight">

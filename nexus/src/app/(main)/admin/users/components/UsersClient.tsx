@@ -34,6 +34,7 @@ interface UserData {
   role_id: string;
   status: string;
   last_active: string | null;
+  created_at: string;
 }
 
 const statusColorMap: Record<string, "success" | "warning" | "danger"> = {
@@ -237,6 +238,7 @@ export default function UsersClient() {
           <TableColumn>USERNAME</TableColumn>
           <TableColumn>ROLE</TableColumn>
           <TableColumn>STATUS</TableColumn>
+          <TableColumn>CREATED AT</TableColumn>
           <TableColumn>LAST ACTIVE</TableColumn>
           <TableColumn width={65}>ACTIONS</TableColumn>
         </TableHeader>
@@ -256,6 +258,7 @@ export default function UsersClient() {
                   {user.status}
                 </Chip>
               </TableCell>
+              <TableCell>{new Date(user.created_at!).toLocaleDateString()}</TableCell>
               <TableCell>{new Date(user.last_active!).toLocaleDateString()}</TableCell>
               <TableCell>
                 <Dropdown>

@@ -79,105 +79,122 @@ export function EditCategoryModal({ isOpen, onClose, onSave, initialData }: Edit
     <Modal
       isOpen={isOpen}
       onClose={onClose}
+      placement="center"
+      backdrop="blur"
       size="3xl"
       scrollBehavior="inside"
-      classNames={{
-        base: "bg-black rounded-3xl",
-        header: "border-b border-blackLighter",
-        body: "py-6",
-        footer: "border-t border-blackLighter",
-      }}
     >
-      <ModalContent>
-        <ModalHeader>
-          <h2 className="text-xl font-bold text-white">{initialData ? "Edit Category" : "Add Category"}</h2>
+      <ModalContent className="rounded-3xl border border-blackLighter bg-black text-white">
+        <ModalHeader className="flex flex-col gap-1">
+          <h1 className="font-head text-3xl font-bold text-white">
+            {initialData ? "Edit Category" : "Create Category"}
+          </h1>
         </ModalHeader>
-        <ModalBody>
-          <div className="space-y-6">
-            <div>
-              <label className="mb-2 block text-sm font-medium text-white">Category ID</label>
-              <Input
+        <ModalBody className="py-4">
+          <div className="flex flex-col gap-4">
+            <div className="group relative">
+              <input
+                placeholder="Category ID"
+                type="text"
                 value={formData.id}
-                onValueChange={(value) => setFormData((prev) => ({ ...prev, id: value }))}
-                classNames={{
-                  input: "bg-blackLight text-white",
-                  inputWrapper: "border-blackLighter bg-blackLight"
-                }}
-                placeholder="Enter category ID"
-                isDisabled={!!initialData}
+                onChange={(e) => setFormData((prev) => ({ ...prev, id: e.target.value }))}
+                required
+                disabled={!!initialData}
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50 disabled:opacity-50"
               />
             </div>
 
-            <div>
-              <label className="mb-2 block text-sm font-medium text-white">Name</label>
-              <Input
+            <div className="group relative">
+              <input
+                placeholder="Category Name"
+                type="text"
                 value={formData.name}
-                onValueChange={(value) => setFormData((prev) => ({ ...prev, name: value }))}
-                classNames={{
-                  input: "bg-blackLight text-white",
-                  inputWrapper: "border-blackLighter bg-blackLight"
-                }}
-                placeholder="Enter category name"
+                onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                required
+                className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
               />
             </div>
 
-            <div>
-              <label className="mb-2 block text-sm font-medium text-white">Description</label>
-              <Textarea
+            <div className="group relative">
+              <textarea
+                placeholder="Description"
                 value={formData.description}
                 onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
-                className="border-blackLighter bg-blackLight text-white"
-                placeholder="Enter category description"
+                rows={3}
+                className="w-full rounded-2xl border border-blackLight bg-blackLight px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
               />
             </div>
 
-            <div>
-              <div className="mb-4 flex items-center justify-between">
-                <label className="text-sm font-medium text-white">Channel Types</label>
-                <Button onClick={handleAddType} size="sm" className="bg-primary text-white hover:bg-primary/80">
-                  <Plus className="mr-2 h-4 w-4" />
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium text-white/90">Channel Types</p>
+                <Button
+                  color="primary"
+                  size="sm"
+                  onPress={handleAddType}
+                  className="rounded-full"
+                  startContent={<Plus className="size-4" />}
+                >
                   Add Type
                 </Button>
               </div>
 
               <div className="space-y-4">
                 {formData.types.map((type, index) => (
-                  <div key={index} className="flex items-start gap-4 rounded-lg border border-blackLighter bg-blackLight p-4">
-                    <div className="flex-1 space-y-4">
-                      <Input
+                  <div key={index} className="relative space-y-2 rounded-2xl border border-blackLight bg-blackLight p-4">
+                    <Button
+                      isIconOnly
+                      color="danger"
+                      variant="light"
+                      size="sm"
+                      onPress={() => handleRemoveType(index)}
+                      className="absolute right-2 top-2 rounded-full"
+                    >
+                      <X className="size-4" />
+                    </Button>
+
+                    <div className="group relative">
+                      <input
+                        placeholder="Type Name"
+                        type="text"
                         value={type.type}
-                        onValueChange={(value) => handleTypeChange(index, "type", value)}
-                        classNames={{
-                          input: "bg-blackLight text-white",
-                          inputWrapper: "border-blackLighter bg-blackLight"
-                        }}
-                        placeholder="Type name"
-                      />
-                      <Input
-                        value={type.description}
-                        onValueChange={(value) => handleTypeChange(index, "description", value)}
-                        classNames={{
-                          input: "bg-blackLight text-white",
-                          inputWrapper: "border-blackLighter bg-blackLight"
-                        }}
-                        placeholder="Type description"
+                        onChange={(e) => handleTypeChange(index, "type", e.target.value)}
+                        required
+                        className="w-full rounded-full border border-blackLight/50 bg-black px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
                       />
                     </div>
-                    <Button onClick={() => handleRemoveType(index)} size="sm" variant="ghost" className="text-red-500 hover:text-red-600">
-                      <X className="h-4 w-4" />
-                    </Button>
+
+                    <div className="group relative">
+                      <textarea
+                        placeholder="Type Description"
+                        value={type.description}
+                        onChange={(e) => handleTypeChange(index, "description", e.target.value)}
+                        rows={2}
+                        className="w-full rounded-2xl border border-blackLight/50 bg-black px-5 py-2.5 outline-none duration-300 placeholder:text-white/50 focus:border-white/50"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
         </ModalBody>
-        <ModalFooter>
-          <Button variant="ghost" onClick={onClose} className="border-blackLighter text-white">
+        <ModalFooter className="border-t border-blackLighter">
+          <Button
+            color="danger"
+            variant="light"
+            onPress={onClose}
+            className="rounded-full"
+          >
             Cancel
           </Button>
-          <Button onClick={handleSubmit} disabled={isLoading || !formData.name} className="bg-primary text-white hover:bg-primary/80">
-            {isLoading ? "Saving..." : "Save"}
+          <Button
+            color="primary"
+            onPress={handleSubmit}
+            isLoading={isLoading}
+            className="rounded-full"
+          >
+            {initialData ? "Save Changes" : "Create Category"}
           </Button>
         </ModalFooter>
       </ModalContent>
