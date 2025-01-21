@@ -17,8 +17,8 @@ export async function GET() {
     await validateAdminAccess(user.id);
     console.log("User is authenticated!");
     return NextResponse.json({ isAdmin: true });
-  } catch (error) {
-    console.error("Validation error:", error.message);
+  } catch (error: any) {
+    console.error("Validation error:", error);
     return new NextResponse("Unauthorized", { status: 401 });
   }
 }
