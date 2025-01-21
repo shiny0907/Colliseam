@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-screen bg-black">
+    <div className="flex h-screen w-full bg-black">
       <AdminNavigation />
-      <main className="overflow-auto">{children}</main>
+      <main className="scrollbar-thin w-[calc(100%-16rem)] flex-shrink-0 overflow-auto">{children}</main>
     </div>
   );
 }

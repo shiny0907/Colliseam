@@ -82,6 +82,10 @@ export default function UsersClient() {
   }, [page, rowsPerPage, searchQuery]);
 
   useEffect(() => {
+    console.log("Users", users);
+  }, [users]);
+
+  useEffect(() => {
     const initializeComponent = async () => {
       try {
         // Validate admin access through API endpoint
@@ -160,7 +164,7 @@ export default function UsersClient() {
           onValueChange={onSearchChange}
         />
         <div className="flex gap-3">
-          <Dropdown>
+          <Dropdown className="rounded-3xl border-blackLight bg-blackLight text-white">
             <DropdownTrigger className="hidden sm:flex">
               <Button endContent={<ChevronDown className="text-small" />} variant="flat" className="text-white">
                 Rows per page: {rowsPerPage}
@@ -174,11 +178,21 @@ export default function UsersClient() {
               onSelectionChange={(keys) => setRowsPerPage(Number(Array.from(keys)[0]))}
               className="text-white"
             >
-              <DropdownItem key="5">5</DropdownItem>
-              <DropdownItem key="10">10</DropdownItem>
-              <DropdownItem key="15">15</DropdownItem>
-              <DropdownItem key="20">20</DropdownItem>
-              <DropdownItem key="30">30</DropdownItem>
+              <DropdownItem key="5" className="rounded-3xl hover:bg-blackLighter">
+                5
+              </DropdownItem>
+              <DropdownItem key="10" className="rounded-3xl hover:bg-blackLighter">
+                10
+              </DropdownItem>
+              <DropdownItem key="15" className="rounded-3xl hover:bg-blackLighter">
+                15
+              </DropdownItem>
+              <DropdownItem key="20" className="rounded-3xl hover:bg-blackLighter">
+                20
+              </DropdownItem>
+              <DropdownItem key="30" className="rounded-3xl hover:bg-blackLighter">
+                30
+              </DropdownItem>
             </DropdownMenu>
           </Dropdown>
         </div>

@@ -1,7 +1,6 @@
 import { validateAdminAccess } from "@/lib/security";
 import { createClient } from "@/utils/supabase/server";
 import { supabase } from "@/utils/supabase/superclient";
-import Error from "next/error";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
