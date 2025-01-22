@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { ServerMDX } from "@/components/mdx/ServerMDX";
 import { MDXRenderer } from "@/components/mdx/MDXRenderer";
 
 interface UsageHistory {
@@ -62,23 +61,9 @@ export default function AIHistoryPage() {
     <div className="mx-auto w-full px-4 py-8">
       <div className="mb-8">
         <div className="mb-4 flex items-center">
-          <a
-            href="/tools"
-            className="mr-4 flex items-center text-gray-400 hover:text-white"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
+          <a href="/tools" className="mr-4 flex items-center text-gray-400 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span className="ml-2">Back to Studio</span>
           </a>
