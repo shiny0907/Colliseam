@@ -10,4 +10,9 @@ const useFollowUpdate = create((set) => ({
     setFollowUpdated: (value) => set({ followUpdated: value }),
 }));
 
-export { usePostUpdate, useFollowUpdate };
+const useReplyUpdate = create((set) => ({
+    replyUpdated: false,
+    setReplyUpdated: (value) => set({ replyUpdated: value }),
+}));
+
+export { usePostUpdate, useFollowUpdate, useReplyUpdate };

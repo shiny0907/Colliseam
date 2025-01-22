@@ -73,7 +73,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       time: postData.date_created,
       type: postData.type,
       profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${postData.profile_picture}`,
-      postID: postData.post_id,
+      postID: parseInt(params.postID),
     },
 
     bodyData: {
@@ -81,7 +81,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       content: postData.content,
       images: postData.images,
       displayMode: postData.display_mode,
-      postID: postData.post_id,
+      postID: parseInt(params.postID),
       showEntirePost: true,
     },
 
@@ -92,7 +92,7 @@ export default async function PostPage({ params }: { params: { postID: string } 
       initialFavorite: postData.is_saved,
       numberOfComments: postData.number_of_comments.toString(),
       numberOfViews: postData.number_of_views.toString(),
-      postID: postData.post_id,
+      postID: parseInt(params.postID),
     },
   };
 

@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Dropdown, DropdownTrigger, DropdownItem, DropdownMenu } from "@nextui-org/react";
 import { SortBy } from "@/app/(main)/ui/components/miscIcons";
+import { useReplyUpdate } from "@/app/(main)/utils/globalStates";
 import Comment from "./comment";
 
 export default function CommentSection({ postID, profileData }) {
@@ -12,8 +13,10 @@ export default function CommentSection({ postID, profileData }) {
   const [error, setError] = useState(null);
   const [selectedKeys, setSelectedKeys] = useState(new Set(["Top"]));
   const sortBy = useMemo(() => Array.from(selectedKeys)[0], [selectedKeys]);
+  const { replyUpdated, setReplyUpdated } = useReplyUpdate();
 
   useEffect(() => {
+    if (!postID) return;
     const fetchData = async () => {
       setLoading(true);
       const supabase = createClient();
@@ -61,12 +64,13 @@ export default function CommentSection({ postID, profileData }) {
       } catch (err) {
         setError(err.message);
       } finally {
+        setReplyUpdated(false);
         setLoading(false);
       }
     };
 
     fetchData();
-  }, [postID, sortBy]);
+  }, [postID, sortBy, replyUpdated]);
 
   if (error) return <div>Error loading comments: {error}</div>;
 
