@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import AdminNavigation from "./components/AdminNavigation";
+import AdminNavigation from "@/app/(main)/admin/components/AdminNavigation";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard | Nexus",

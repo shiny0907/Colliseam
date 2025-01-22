@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import CreatePostHome from "./components/createPostHome"
+import CreatePostHome from "./components/createPostHome";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 import RightPanel from "./components/rightpanel";
 
@@ -24,7 +24,7 @@ export default function Home() {
           <button className="text-bold flex w-1/2 items-center justify-center py-5 duration-200 hover:text-white/75">For you</button>
           <button className="flex w-1/2 items-center justify-center py-5 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
-        <CreatePostHome />
+        {/* <CreatePostHome /> */}
         <PersonalizedFeed />
       </div>
       <div className="w-96">
