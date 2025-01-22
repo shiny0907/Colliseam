@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState, useContext } from "react";
+import { useContext } from "react";
 
 import { usePathname } from "next/navigation";
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
