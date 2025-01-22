@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Inter } from "next/font/google";
 
-import {NextUIProvider} from "@nextui-org/react";
+import { NextUIProvider } from "@nextui-org/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -13,7 +13,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Nexus",
   description:
-    "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+    "Nexus - A place where developers and designers unite. Create projects, collaborate with others, and find inspiration for your next big idea. Use groundbreaking tools to bring your ideas to life.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -21,9 +21,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en">
       <body className={`${inter.className}`}>
         <main className={`no-scrollbar bg-bodybg`}>
-        <NextUIProvider>
-          {children}
-        </NextUIProvider>
+          <NextUIProvider>{children}</NextUIProvider>
           <Analytics />
           <SpeedInsights />
         </main>
