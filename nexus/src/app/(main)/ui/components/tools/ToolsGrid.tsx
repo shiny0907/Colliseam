@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import * as FiIcons from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent } from "@dnd-kit/core";
@@ -116,6 +117,7 @@ function SortableItem({ tool, onToolClick }: { tool: Tool; onToolClick: (id: str
 }
 
 export default function ToolsGrid({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
   const [tools, setTools] = useState<Tool[]>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("toolsOrder");
@@ -169,6 +171,7 @@ export default function ToolsGrid({ onClose }: { onClose: () => void }) {
 
   const handleToolClick = (toolId: string) => {
     console.log(`Selected tool: ${toolId}`);
+    router.push(`/tools`); // Redirect to the tools page, change this later to /tools/[toolId]
     // TODO: Implement tool selection logic. Redirect to the selected tool
     onClose();
   };
