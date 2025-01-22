@@ -102,7 +102,7 @@ export default function SetupProfile() {
   const validateQuestion = () => {
     setError(null);
     console.log("Validating question number:", questionNumber);
- 
+
     switch (questionNumber) {
       case 0:
         return true;
@@ -346,7 +346,7 @@ export default function SetupProfile() {
                   setUser({ ...user, username: e.target.value });
                 }}
                 maxLength={15}
-              /> 
+              />
             </div>
           </article>
 
@@ -406,14 +406,16 @@ export default function SetupProfile() {
 
               <input
                 name="experience"
-                type="text"
+                type="number"
+                min="0"
+                max="100"
                 className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
                 onChange={(e) =>
                   setUser((prevUser) => ({
                     ...prevUser,
                     aboutme: {
                       ...prevUser.aboutme,
-                      subtitle: e.target.value + " years",
+                      subtitle: e.target.value ? `${e.target.value} years` : "",
                     },
                   }))
                 }

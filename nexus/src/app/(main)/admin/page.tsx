@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import AdminDashboardClient from "./components/AdminDashboardClient";
+import AdminDashboardClient from "@/app/(main)/admin/components/AdminDashboardClient";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard | Nexus",
