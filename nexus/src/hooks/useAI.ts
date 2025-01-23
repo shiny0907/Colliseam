@@ -3,14 +3,10 @@ import {
   UnifiedAIConfig, 
   AIProvider, 
   PROVIDERS,
-  UnifiedAIService 
+  UnifiedAIService,
+  AIResponse 
 } from '@/lib/services/unified-ai';
 import { MarkdownCompletionResponse } from '@/lib/services/mdx-ai';
-
-export interface AIResponse extends MarkdownCompletionResponse {
-  isLoading?: boolean;
-  error?: string | null;
-}
 
 export function useAI() {
   const [isLoading, setIsLoading] = useState(false);
@@ -44,14 +40,11 @@ export function useAI() {
       setError(error);
       return {
         content: '',
-        markdown: '',
         usage: {
           promptTokens: 0,
           completionTokens: 0,
           totalTokens: 0
-        },
-        isLoading: false,
-        error
+        }
       };
     } finally {
       setIsLoading(false);

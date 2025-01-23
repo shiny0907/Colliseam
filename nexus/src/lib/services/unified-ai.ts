@@ -14,6 +14,8 @@ export interface AIResponse {
   content: string;
   model?: string;
   usage?: {
+    promptTokens: number;
+    completionTokens: number;
     totalTokens: number;
   };
 }
@@ -75,6 +77,8 @@ export class UnifiedAIService {
           content,
           model: mergedConfig.model?.toString(),
           usage: {
+            promptTokens: 0, // TODO: Get actual prompt token count from OpenAI response
+            completionTokens: 0, // TODO: Get actual completion token count from OpenAI response
             totalTokens: 0, // TODO: Get actual token count from OpenAI response
           },
         };
@@ -89,6 +93,8 @@ export class UnifiedAIService {
           content,
           model: mergedConfig.model?.toString(),
           usage: {
+            promptTokens: 0, // TODO: Get actual prompt token count from Groq response
+            completionTokens: 0, // TODO: Get actual completion token count from Groq response
             totalTokens: 0, // TODO: Get actual token count from Groq response
           },
         };
