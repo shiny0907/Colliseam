@@ -53,7 +53,8 @@ export default function AIToolsPage() {
 
       // Generate completion
       const result = await generateCompletion(prompt, config);
-      setResponse(result.content || "No response received");
+      // @ts-ignore
+      setResponse(result.markdown.content || "No response received");
     } catch (err) {
       console.error("Error:", err);
       setResponse(err instanceof Error ? err.message : "An error occurred");
@@ -82,11 +83,7 @@ export default function AIToolsPage() {
         <div className="sticky top-0 space-y-6 md:col-span-1">
           <div className="rounded-lg border border-blackLighter bg-blackLight p-6 shadow-lg">
             <h2 className="mb-4 text-xl font-semibold text-white">Model Configuration</h2>
-            <AIModelSelector 
-              onConfigChange={setConfig} 
-              defaultProvider={config.provider} 
-              defaultTemperature={config.temperature} 
-            />
+            <AIModelSelector onConfigChange={setConfig} defaultProvider={config.provider} defaultTemperature={config.temperature} />
           </div>
 
           <div className="rounded-lg border border-blackLighter bg-blackLight p-6 shadow-lg">
