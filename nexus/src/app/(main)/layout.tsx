@@ -8,7 +8,6 @@ import LoginModal from "./ui/components/LoginModal";
 import { Toaster } from "@/components/ui/sonner";
 import InitUser from "@/lib/store/InitUser";
 import { User } from "@supabase/supabase-js";
-import { ProfileState } from "@/lib/store/user";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
