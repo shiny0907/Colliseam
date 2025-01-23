@@ -34,7 +34,16 @@ export class GroqProvider implements AIProviderInterface {
     });
 
     return {
-      content: response.choices[0].message.content || '',
+      id: response.id,
+      object: 'text_completion',
+      created: Date.now(),
+      model: response.model,
+      choices: [{
+        text: response.choices[0].message.content || '',
+        index: 0,
+        logprobs: null,
+        finish_reason: null
+      }],
       usage: {
         promptTokens: response.usage?.prompt_tokens || 0,
         completionTokens: response.usage?.completion_tokens || 0,
