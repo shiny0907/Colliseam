@@ -1,10 +1,12 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { Textarea } from "@nextui-org/react";
-import Image from "next/image";
 import { twMerge } from "tailwind-merge";
+import { useReplyUpdate } from "@/app/(main)/utils/globalStates";
+import Image from "next/image";
 
 export default function ReplyField({ postID, avatarUrl, parentID = null, className = "px-5 py-4 border-y border-blackLight", onCancel = () => {} }) {
+  const { replyUpdated, setReplyUpdated } = useReplyUpdate();
   const supabase = createClient();
 
   const handleSubmit = async (e) => {
@@ -23,6 +25,9 @@ export default function ReplyField({ postID, avatarUrl, parentID = null, classNa
       return;
     }
 
+    setReplyUpdated(true);
+    onCancel();
+
     e.target.reset();
   };
   return (
@@ -38,7 +43,7 @@ export default function ReplyField({ postID, avatarUrl, parentID = null, classNa
         <Textarea
           name="content"
           placeholder="Write a reply..."
-          className="w-full flex-grow self-center rounded-3xl bg-blackLight border border-transparent focus-within:border-[#ffffff50] focus-within:outline-none"
+          className="w-full flex-grow self-center rounded-3xl border border-transparent bg-blackLight focus-within:border-[#ffffff50] focus-within:outline-none"
           minRows={1}
           classNames={{
             input: "no-scrollbar",
