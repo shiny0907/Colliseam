@@ -5,12 +5,18 @@ import {
   PROVIDERS,
   UnifiedAIService 
 } from '@/lib/services/unified-ai';
+import { MarkdownCompletionResponse } from '@/lib/services/mdx-ai';
+
+export interface AIResponse extends MarkdownCompletionResponse {
+  isLoading?: boolean;
+  error?: string | null;
+}
 
 export function useAI() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const generateCompletion = async (prompt: string, config?: UnifiedAIConfig) => {
+  const generateCompletion = async (prompt: string, config?: UnifiedAIConfig): Promise<AIResponse> => {
     try {
       setIsLoading(true);
       setError(null);
@@ -28,10 +34,25 @@ export function useAI() {
       }
 
       const data = await response.json();
-      return data.result;
+      return {
+        ...data.result,
+        isLoading: false,
+        error: null
+      };
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-      throw err;
+      const error = err instanceof Error ? err.message : 'An error occurred';
+      setError(error);
+      return {
+        content: '',
+        markdown: '',
+        usage: {
+          promptTokens: 0,
+          completionTokens: 0,
+          totalTokens: 0
+        },
+        isLoading: false,
+        error
+      };
     } finally {
       setIsLoading(false);
     }
@@ -41,14 +62,9 @@ export function useAI() {
     return PROVIDERS;
   };
 
-  const getAvailableModels = (provider: AIProvider, type: 'chat' | 'embedding' = 'chat') => {
-    return UnifiedAIService.getAvailableModels(provider, type);
-  };
-
   return {
     generateCompletion,
     getProviders,
-    getAvailableModels,
     isLoading,
     error,
   };

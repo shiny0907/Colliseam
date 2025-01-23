@@ -10,6 +10,14 @@ export interface UnifiedAIConfig {
   maxTokens?: number;
 }
 
+export interface AIResponse {
+  content: string;
+  model?: string;
+  usage?: {
+    totalTokens: number;
+  };
+}
+
 export const PROVIDERS = {
   openai: {
     name: 'OpenAI',
@@ -41,13 +49,13 @@ export class UnifiedAIService {
       : GROQ_MODELS[type] || [];
   }
 
-  static async generateCompletion(
+  async generateCompletion(
     prompt: string,
     config: UnifiedAIConfig = {
       provider: 'groq'
     }
-  ) {
-    const mergedConfig = { ...this.defaultConfig, ...config };
+  ): Promise<AIResponse> {
+    const mergedConfig = { ...UnifiedAIService.defaultConfig, ...config };
 
     try {
       if (mergedConfig.provider === 'openai' && !process.env.OPENAI_API_KEY) {
@@ -57,20 +65,36 @@ export class UnifiedAIService {
       }
 
       if (mergedConfig.provider === 'openai') {
-        return await AIService.generateCompletion(prompt, {
+        const content = await AIService.generateCompletion(prompt, {
           model: mergedConfig.model as AIModel,
           temperature: mergedConfig.temperature,
           maxTokens: mergedConfig.maxTokens,
         });
+        
+        return {
+          content,
+          model: mergedConfig.model?.toString(),
+          usage: {
+            totalTokens: 0, // TODO: Get actual token count from OpenAI response
+          },
+        };
       } else {
-        return await GroqService.generateCompletion(prompt, {
+        const content = await GroqService.generateCompletion(prompt, {
           model: mergedConfig.model as GroqModel,
           temperature: mergedConfig.temperature,
           maxTokens: mergedConfig.maxTokens,
         });
+        
+        return { // @ts-expect-error
+          content,
+          model: mergedConfig.model?.toString(),
+          usage: {
+            totalTokens: 0, // TODO: Get actual token count from Groq response
+          },
+        };
       }
     } catch (error) {
-      console.error(`Error generating ${mergedConfig.provider} completion:`, error);
+      console.error('AI Service error:', error);
       throw error;
     }
   }

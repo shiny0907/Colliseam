@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { adminAuthMiddleware } from "./middleware/adminAuth";
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout"];
+const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout", "/chat", "/chat/[id]"];
 
 async function checkUserLoggedIn(): Promise<boolean> {
     const supabase = createClient();
