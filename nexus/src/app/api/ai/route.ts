@@ -101,6 +101,8 @@ Keep responses clear, well-structured, and relevant to the Nexus platform contex
       ], 
     };
 
+    // console.log("Completion Response:", completionResponse.choices[0].text);
+
     // Format the response as Markdown
     const markdownResponse = await formatAIResponseToMarkdown(completionResponse);
 
