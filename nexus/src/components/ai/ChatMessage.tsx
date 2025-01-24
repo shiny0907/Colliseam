@@ -1,4 +1,4 @@
-import { ChatMessage as ChatMessageType } from "@/lib/services/ai-chat";
+import { AIMessage } from "@/lib/services/types";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
 import { User } from "lucide-react";
@@ -7,7 +7,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 interface ChatMessageProps {
-  message: ChatMessageType;
+  message: AIMessage;
   isLoading?: boolean;
   children?: React.ReactNode;
   ref?: React.RefObject<HTMLDivElement>;

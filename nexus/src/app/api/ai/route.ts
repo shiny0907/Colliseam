@@ -1,19 +1,49 @@
 import { NextResponse } from 'next/server';
+import { OpenAIService } from '@/lib/services/openai';
+import { GroqService } from '@/lib/services/groq';
 import { TogetherService } from '@/lib/services/together';
 import { createClient } from '@/utils/supabase/server';
+import { AIModel } from '@/lib/services/types';
 import { formatAIResponseToMarkdown } from '@/lib/services/mdx-ai';
 import { CompletionResponse } from '@/lib/services/providers/base';
 
-const service = new TogetherService();
+// Initialize services
+const openai = new OpenAIService(process.env.OPENAI_API_KEY!);
+const groq = new GroqService(process.env.GROQ_API_KEY!);
+const together = new TogetherService();
 
-// Rough token cost estimation for Together AI models
-const TOKEN_COSTS = {
-  'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K': 0.0001,
-} as const;
+// Token costs per 1k tokens for each model
+const TOKEN_COSTS: Record<AIModel, number> = {
+  // OpenAI
+  'gpt-4-turbo-preview': 0.01,
+  'gpt-4': 0.03,
+  'gpt-3.5-turbo': 0.0015,
+  'gpt-3.5-turbo-16k': 0.003,
+  'dall-e-3': 0.02,
+  'text-embedding-3-small': 0.00002,
+  'text-embedding-3-large': 0.00013,
+  // Groq
+  'mixtral-8x7b-32768': 0.0007,
+  'llama2-70b-4096': 0.0007,
+  'gemma-7b-it': 0.0004,
+  // Together
+  'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K': 0.0003,
+};
 
 // Rough token estimation based on character count
 function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
+}
+
+// Get the appropriate service based on the model
+function getService(model: AIModel) {
+  if (model.startsWith('gpt-') || model.startsWith('text-embedding-') || model === 'dall-e-3') {
+    return openai;
+  }
+  if (model.startsWith('mixtral-') || model.startsWith('llama2-') || model.startsWith('gemma-')) {
+    return groq;
+  }
+  return together;
 }
 
 export async function POST(request: Request) {
@@ -55,27 +85,31 @@ export async function POST(request: Request) {
       );
     }
 
+    // Get the appropriate service
+    const model = (config?.model || 'gpt-4-turbo-preview') as AIModel;
+    const service = getService(model);
+    
     // Generate completion
-    const content = await service.generateCompletion(prompt, config);
+    const content = await service.generateCompletion(prompt, {
+      ...config,
+      model,
+    });
     
     // Estimate token usage and cost
     const promptTokens = estimateTokens(prompt);
     const completionTokens = estimateTokens(content || '');
     const totalTokens = promptTokens + completionTokens;
-    
-    const modelName = config?.model || 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K';
-    const costPerToken = TOKEN_COSTS[modelName as keyof typeof TOKEN_COSTS] || 0.0001;
-    const estimatedCost = (totalTokens / 1000) * costPerToken;
+    const estimatedCost = (totalTokens / 1000) * (TOKEN_COSTS[model] || 0);
 
     // Record usage history
-    const { error: historyError } = await supabase
+    const { error: historyError } = await supabase.schema('ai')
       .from('ai_usage_history')
       .insert({
         user_id: data.user.id,
         prompt,
         response: content || '',
-        model: config.model,
-        provider: config.provider,
+        model,
+        provider: model.split('/')[0], // Extract provider from model name
         estimated_tokens: totalTokens,
         estimated_cost: estimatedCost
       });
@@ -100,22 +134,16 @@ export async function POST(request: Request) {
 
     // Transform AI response to match CompletionResponse interface
     const completionResponse: CompletionResponse = {
-      id: '',
-      object: 'text' as const,
-      created: new Date().getTime(),
-      model: config.model,
-      choices: [
-        {
-          text: content || '',
-          index: 0,
-          logprobs: null,
-          finish_reason: null,
-        },
-      ], 
+      content: content || '',
+      usage: {
+        prompt_tokens: promptTokens,
+        completion_tokens: completionTokens,
+        total_tokens: totalTokens
+      }
     };
 
-    // Format the response as Markdown
-    const markdownResponse = await formatAIResponseToMarkdown(completionResponse.choices[0].text);
+    // Format the response as Markdown 
+    const markdownResponse = await formatAIResponseToMarkdown(completionResponse.content);
 
     return NextResponse.json({ result: markdownResponse });
   } catch (error) {

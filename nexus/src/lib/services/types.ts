@@ -16,3 +16,12 @@ export interface BaseConfig {
   temperature?: number;
   maxTokens?: number;
 }
+
+export type AIMessageRole = 'user' | 'assistant' | 'system';
+
+export interface AIMessage {
+  role: AIMessageRole;
+  content: string;
+  model?: AIModel;
+  name?: string;
+}
