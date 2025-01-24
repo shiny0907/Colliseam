@@ -1,0 +1,9 @@
+"use server";
+export const metadata = {
+  title: "SeamAI",
+  description: "Colliseam | Enter your AI-powered dashboard.",
+};
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

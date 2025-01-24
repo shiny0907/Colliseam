@@ -6,7 +6,7 @@ import { GroqModel, GROQ_MODELS } from "@/lib/services/groq";
 
 interface AIModelSelectorProps {
   className?: string;
-  onConfigChange: (config: { provider: AIProvider; model: AIModel | GroqModel; temperature: number }) => void;
+  onConfigChange: (config: { provider: AIProvider; model: string; temperature: number }) => void;
   defaultProvider?: AIProvider;
   defaultTemperature?: number;
 }
@@ -19,7 +19,7 @@ export function AIModelSelector({
 }: AIModelSelectorProps) {
   const [provider, setProvider] = useState<AIProvider>(defaultProvider);
   const [temperature, setTemperature] = useState(defaultTemperature);
-  const [selectedModel, setSelectedModel] = useState(provider === 'groq' ? GROQ_MODELS.chat[0] : getAvailableModels("chat")[0]);
+  const [selectedModel, setSelectedModel] = useState(provider === 'groq' ? GROQ_MODELS.chat[0].id : getAvailableModels("chat")[0].id);
   const [isOpen, setIsOpen] = useState(false);
   const [isProviderOpen, setIsProviderOpen] = useState(false);
 
@@ -34,6 +34,10 @@ export function AIModelSelector({
     groq: {
       name: 'Groq',
       description: 'Ultra-fast inference'
+    },
+    together: {
+      name: 'Together',
+      description: 'Open source models'
     }
   } as const;
 
@@ -56,11 +60,17 @@ export function AIModelSelector({
 
   useEffect(() => {
     const availableModels = provider === 'groq' ? GROQ_MODELS.chat : getAvailableModels("chat");
-    const newModel = availableModels[0];
+    let newModel = availableModels[0].id;
+    
+    // Automatically select Meta-Llama for Together
+    if (provider === 'together') {
+      newModel = 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K';
+    }
+    
     setSelectedModel(newModel);
     onConfigChange({ 
       provider, 
-      model: newModel.id as AIModel | GroqModel, 
+      model: newModel, 
       temperature 
     });
   }, [provider]);
@@ -73,8 +83,8 @@ export function AIModelSelector({
   const handleModelChange = (modelId: string) => {
     const newModel = models.find((m) => m.id === modelId);
     if (newModel) {
-      setSelectedModel(newModel);
-      onConfigChange({ provider, model: newModel.id as AIModel | GroqModel, temperature });
+      setSelectedModel(modelId);
+      onConfigChange({ provider, model: modelId, temperature });
       setIsOpen(false);
     }
   };
@@ -83,7 +93,7 @@ export function AIModelSelector({
     setTemperature(newTemperature);
     onConfigChange({
       provider,
-      model: selectedModel.id as AIModel | GroqModel,
+      model: selectedModel,
       temperature: newTemperature,
     });
   };
@@ -152,7 +162,7 @@ export function AIModelSelector({
           }}
           className="mt-1 flex w-full items-center justify-between rounded-md bg-blackLight px-3 py-2 text-sm text-white hover:bg-blackLighter-2"
         >
-          <span>{selectedModel.name}</span>
+          <span>{models.find((m) => m.id === selectedModel)?.name}</span>
           <svg
             className={`h-4 w-4 transform transition-transform duration-200 ${
               isOpen ? "rotate-180" : ""
@@ -184,7 +194,7 @@ export function AIModelSelector({
                 key={model.id}
                 onClick={() => handleModelChange(model.id)}
                 className={`block w-full px-4 py-2 text-left text-sm transition-colors duration-150 ${
-                  model.id === selectedModel.id
+                  model.id === selectedModel
                     ? "bg-primary text-white"
                     : "text-gray-300 hover:bg-blackLighter-2"
                 }`}

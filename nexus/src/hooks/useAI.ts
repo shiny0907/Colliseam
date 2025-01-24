@@ -1,65 +1,38 @@
 import { useState } from 'react';
-import { 
-  UnifiedAIConfig, 
-  AIProvider, 
-  PROVIDERS,
-  UnifiedAIService,
-  AIResponse 
-} from '@/lib/services/unified-ai';
-import { MarkdownCompletionResponse } from '@/lib/services/mdx-ai';
+import { TogetherService, TogetherConfig } from '@/lib/services/together';
+
+export type AIResponse = {
+  content: string;
+  error?: string;
+};
 
 export function useAI() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const service = new TogetherService();
 
-  const generateCompletion = async (prompt: string, config?: UnifiedAIConfig): Promise<AIResponse> => {
+  const generateCompletion = async (
+    prompt: string, 
+    config?: Partial<TogetherConfig>
+  ): Promise<AIResponse> => {
     try {
       setIsLoading(true);
       setError(null);
-      
-      const response = await fetch('/api/ai', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ prompt, config }),
-      });
 
-      if (!response.ok) {
-        throw new Error('Failed to generate AI completion');
-      }
-
-      const data = await response.json();
-      console.log('Data: ', data)
-      return {
-        ...data.result,
-        isLoading: false,
-        error: null
-      };
+      const content = await service.generateCompletion(prompt, config);
+      return { content: content || '' };
     } catch (err) {
-      const error = err instanceof Error ? err.message : 'An error occurred';
-      setError(error);
-      return {
-        content: '',
-        usage: {
-          promptTokens: 0,
-          completionTokens: 0,
-          totalTokens: 0
-        }
-      };
+      const errorMessage = err instanceof Error ? err.message : 'An error occurred';
+      setError(errorMessage);
+      return { content: '', error: errorMessage };
     } finally {
       setIsLoading(false);
     }
   };
 
-  const getProviders = () => {
-    return PROVIDERS;
-  };
-
   return {
-    generateCompletion,
-    getProviders,
     isLoading,
     error,
+    generateCompletion,
   };
 }

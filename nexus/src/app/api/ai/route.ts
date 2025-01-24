@@ -1,18 +1,14 @@
 import { NextResponse } from 'next/server';
-import { UnifiedAIService } from '@/lib/services/unified-ai';
+import { TogetherService } from '@/lib/services/together';
 import { createClient } from '@/utils/supabase/server';
 import { formatAIResponseToMarkdown } from '@/lib/services/mdx-ai';
 import { CompletionResponse } from '@/lib/services/providers/base';
 
-// Rough token cost estimation
+const service = new TogetherService();
+
+// Rough token cost estimation for Together AI models
 const TOKEN_COSTS = {
-  'gpt-4-turbo-preview': 0.01,
-  'gpt-4': 0.03,
-  'gpt-3.5-turbo': 0.0015,
-  'gpt-3.5-turbo-16k': 0.003,
-  'mixtral-8x7b-32768': 0.0007,
-  'llama2-70b-4096': 0.0007,
-  'gemma-7b-it': 0.0001,
+  'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K': 0.0001,
 } as const;
 
 // Rough token estimation based on character count
@@ -44,7 +40,7 @@ export async function POST(request: Request) {
     // Check credits
     const { data: user, error: creditError } = await supabase
       .from('users')
-      .select('num_prompts')
+      .select('num_prompts, total_tokens_used, estimated_costs')
       .eq('id', data.user.id)
       .single();
 
@@ -59,58 +55,16 @@ export async function POST(request: Request) {
       );
     }
 
-    // Generate completion with markdown formatting instructions
-    const aiService = new UnifiedAIService();
-    const completion = await aiService.generateCompletion(prompt, {
-      ...config,
-      systemPrompt: `You are a helpful AI assistant for the Nexus platform. Format your responses using Markdown for better readability:
-
-Formatting Guidelines:
-- Use **bold** for emphasis and important terms
-- Use bullet points for lists
-- Use \`inline code\` for short code snippets or technical terms
-- Use code blocks with language specification for longer code:
-  \`\`\`language
-  your code here
-  \`\`\`
-- Use > for important notes or quotes
-- Use ### for section headers
-- Use tables for structured data
-- Use proper spacing between paragraphs
-- Use --- for horizontal rules to separate sections
-
-Current Context:
-${config.context ? JSON.stringify(config.context, null, 2) : 'No specific context provided'}
-
-Keep responses clear, well-structured, and relevant to the Nexus platform context.`
-    });
-
-    // Transform AI response to match CompletionResponse interface
-    const completionResponse: CompletionResponse = {
-      id: '',
-      object: 'text' as const,
-      created: new Date().getTime(),
-      model: config.model,
-      choices: [
-        { // @ts-expect-error
-          text: completion || '',
-          index: 0,
-          logprobs: null,
-          finish_reason: null,
-        },
-      ], 
-    };
-
-    // console.log("Completion Response:", completionResponse.choices[0].text);
-
-    // Format the response as Markdown
-    const markdownResponse = await formatAIResponseToMarkdown(completionResponse);
-
-    // Estimate tokens and cost
+    // Generate completion
+    const content = await service.generateCompletion(prompt, config);
+    
+    // Estimate token usage and cost
     const promptTokens = estimateTokens(prompt);
-    const completionTokens = estimateTokens(completionResponse.choices[0].text);
+    const completionTokens = estimateTokens(content || '');
     const totalTokens = promptTokens + completionTokens;
-    const costPerToken = TOKEN_COSTS[config.model as keyof typeof TOKEN_COSTS] || 0.0007;
+    
+    const modelName = config?.model || 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K';
+    const costPerToken = TOKEN_COSTS[modelName as keyof typeof TOKEN_COSTS] || 0.0001;
     const estimatedCost = (totalTokens / 1000) * costPerToken;
 
     // Record usage history
@@ -119,7 +73,7 @@ Keep responses clear, well-structured, and relevant to the Nexus platform contex
       .insert({
         user_id: data.user.id,
         prompt,
-        response: completionResponse.choices[0].text,
+        response: content || '',
         model: config.model,
         provider: config.provider,
         estimated_tokens: totalTokens,
@@ -135,14 +89,33 @@ Keep responses clear, well-structured, and relevant to the Nexus platform contex
       .from('users')
       .update({ 
         num_prompts: user.num_prompts - 1,
-        // total_tokens_used: (user.total_tokens_used || 0) + totalTokens,
-        // estimated_costs: (user.estimated_costs || 0) + estimatedCost
+        total_tokens_used: (user.total_tokens_used || 0) + totalTokens,
+        estimated_costs: (user.estimated_costs || 0) + estimatedCost
       })
       .eq('id', data.user.id);
 
     if (updateError) {
       console.error('Error updating user credits:', updateError);
     }
+
+    // Transform AI response to match CompletionResponse interface
+    const completionResponse: CompletionResponse = {
+      id: '',
+      object: 'text' as const,
+      created: new Date().getTime(),
+      model: config.model,
+      choices: [
+        {
+          text: content || '',
+          index: 0,
+          logprobs: null,
+          finish_reason: null,
+        },
+      ], 
+    };
+
+    // Format the response as Markdown
+    const markdownResponse = await formatAIResponseToMarkdown(completionResponse.choices[0].text);
 
     return NextResponse.json({ result: markdownResponse });
   } catch (error) {
