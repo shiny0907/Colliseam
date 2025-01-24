@@ -1,4 +1,5 @@
-"use server";
+import { Metadata } from "next";
+
 export const metadata = {
   title: "SeamAI",
   description: "Colliseam | Enter your AI-powered dashboard.",
