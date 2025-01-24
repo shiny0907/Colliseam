@@ -12,8 +12,8 @@ export async function POST(request: Request) {
 
     const { title } = await request.json();
 
-    const { data: newSession, error } = await supabase
-      .from('ai_chat_sessions')
+    const { data: newSession, error } = await supabase.schema('ai')
+      .from('ai_sessions')
       .insert({
         user_id: session.user.id,
         title: title || 'New Chat',
@@ -55,14 +55,14 @@ export async function DELETE(request: Request) {
     }
 
     // Delete messages first due to foreign key constraint
-    await supabase
-      .from('ai_chat_messages')
+    await supabase.schema('ai')
+      .from('ai_interactions')
       .delete()
       .eq('session_id', sessionId);
 
     // Then delete the session
-    const { error } = await supabase
-      .from('ai_chat_sessions')
+    const { error } = await supabase.schema('ai')
+      .from('ai_sessions')
       .delete()
       .eq('id', sessionId)
       .eq('user_id', session.user.id);
