@@ -117,7 +117,7 @@ export default function LeftPnlSect1() {
               ],
               content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
             }}
-            content={"Tools"}
+            content={"SeamAI Dashboard"}
           >
             <div className="flex size-8 items-center justify-center">
               {isOpen2 ? <IoGrid className={!isOpen2 ? "hidden" : ""} /> : <IoGridOutline className={isOpen2 ? "hidden text-xl" : "text-xl"} />}

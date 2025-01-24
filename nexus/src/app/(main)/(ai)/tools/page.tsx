@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useAI } from "@/hooks/useAI";
 import { AIModelSelector } from "@/components/ai/AIModelSelector";
-import { UnifiedAIConfig } from "@/lib/services/unified-ai";
+import { BaseConfig } from "@/lib/services/ai/unified-ai";
 import { Textarea } from "@/components/ui/textarea";
 import { MDXRenderer } from "@/components/mdx/MDXRenderer";
 
@@ -12,7 +12,7 @@ export default function AIToolsPage() {
   const [prompt, setPrompt] = useState("");
   const [response, setResponse] = useState("");
   const [credits, setCredits] = useState<number | null>(null);
-  const [config, setConfig] = useState<UnifiedAIConfig>({
+  const [config, setConfig] = useState<BaseConfig>({
     provider: "groq",
     model: "mixtral-8x7b-32768",
     temperature: 0.7,

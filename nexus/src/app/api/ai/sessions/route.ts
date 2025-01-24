@@ -1,75 +1,82 @@
 import { createClient } from "@/utils/supabase/server";
 import { NextResponse } from 'next/server';
-import { AIChatService } from '@/lib/services/ai-chat';
 
 export async function POST(request: Request) {
   try {
     const supabase = createClient();
-    const {
-      data,
-    } = await supabase.auth.getUser();
+    const { data: { session } } = await supabase.auth.getSession();
 
-    if (!data.user) {
-      return new NextResponse('Unauthorized', { status: 401 });
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const json = await request.json();
-    const { title } = json;
+    const { title } = await request.json();
 
-    const chatService = new AIChatService();
-    const { session: chatSession, error } = await chatService.createSession(title);
+    const { data: newSession, error } = await supabase
+      .from('ai_chat_sessions')
+      .insert({
+        user_id: session.user.id,
+        title: title || 'New Chat',
+      })
+      .select()
+      .single();
 
     if (error) {
-      console.error('Error creating session:', error);
-      return new NextResponse(JSON.stringify({ error: error.message }), {
-        status: 500,
-      });
+      throw error;
     }
 
-    return new NextResponse(JSON.stringify(chatSession));
+    return NextResponse.json({ session: newSession });
   } catch (error) {
-    console.error('Error in sessions route:', error);
-    return new NextResponse(JSON.stringify({ error: 'Internal Server Error' }), {
-      status: 500,
-    });
+    console.error('Error creating chat session:', error);
+    return NextResponse.json(
+      { error: 'Failed to create chat session' },
+      { status: 500 }
+    );
   }
 }
 
 export async function DELETE(request: Request) {
   try {
     const supabase = createClient();
-    const {
-      data,
-    } = await supabase.auth.getUser();
+    const { data: { session } } = await supabase.auth.getSession();
 
-    if (!data.user) {
-      return new NextResponse('Unauthorized', { status: 401 });
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const { searchParams } = new URL(request.url);
     const sessionId = searchParams.get('sessionId');
 
     if (!sessionId) {
-      return new NextResponse(JSON.stringify({ error: 'Session ID required' }), {
-        status: 400,
-      });
+      return NextResponse.json(
+        { error: 'Session ID is required' },
+        { status: 400 }
+      );
     }
 
-    const chatService = new AIChatService();
-    const { error } = await chatService.deleteSession(sessionId);
+    // Delete messages first due to foreign key constraint
+    await supabase
+      .from('ai_chat_messages')
+      .delete()
+      .eq('session_id', sessionId);
+
+    // Then delete the session
+    const { error } = await supabase
+      .from('ai_chat_sessions')
+      .delete()
+      .eq('id', sessionId)
+      .eq('user_id', session.user.id);
 
     if (error) {
-      console.error('Error deleting session:', error);
-      return new NextResponse(JSON.stringify({ error: error.message }), {
-        status: 500,
-      });
+      throw error;
     }
 
-    return new NextResponse(JSON.stringify({ success: true }));
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error in sessions route:', error);
-    return new NextResponse(JSON.stringify({ error: 'Internal Server Error' }), {
-      status: 500,
-    });
+    console.error('Error deleting chat session:', error);
+    return NextResponse.json(
+      { error: 'Failed to delete chat session' },
+      { status: 500 }
+    );
   }
 }

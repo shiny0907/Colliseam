@@ -1,6 +1,8 @@
 import { createClient } from '@/utils/supabase/server';
 import { NextResponse } from 'next/server';
-import { AIChatService } from '@/lib/services/ai-chat';
+import { TogetherService } from '@/lib/services/together';
+
+const service = new TogetherService();
 
 export async function POST(request: Request) {
   try {
@@ -10,32 +12,25 @@ export async function POST(request: Request) {
     } = await supabase.auth.getSession();
 
     if (!session) {
-      return new NextResponse('Unauthorized', { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const json = await request.json();
-    const { sessionId, message, files } = json;
+    const { messages, config } = await request.json();
+    
+    // Format messages into a prompt
+    const prompt = messages
+      .map((msg: any) => `${msg.role}: ${msg.content}`)
+      .join('\n');
 
-    const chatService = new AIChatService();
-    const { response, error } = await chatService.sendMessage(sessionId, {
-      role: 'user',
-      content: message,
-      files,
-    });
+    const response = await service.generateCompletion(prompt, config);
 
-    if (error) {
-      console.error('Error in chat route:', error);
-      return new NextResponse(JSON.stringify({ error: error.message }), {
-        status: 500,
-      });
-    }
-
-    return new NextResponse(JSON.stringify(response));
+    return NextResponse.json({ content: response });
   } catch (error) {
-    console.error('Error in chat route:', error);
-    return new NextResponse(JSON.stringify({ error: 'Internal Server Error' }), {
-      status: 500,
-    });
+    console.error('Chat error:', error);
+    return NextResponse.json(
+      { error: 'Failed to process chat message' },
+      { status: 500 }
+    );
   }
 }
 
@@ -43,31 +38,39 @@ export async function GET(request: Request) {
   try {
     const supabase = createClient();
     const {
-      data: { user },
-    } = await supabase.auth.getUser();
+      data: { session },
+    } = await supabase.auth.getSession();
 
-    if (!user) {
-      return new NextResponse('Unauthorized', { status: 401 });
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const { searchParams } = new URL(request.url);
     const sessionId = searchParams.get('sessionId');
 
-    const chatService = new AIChatService();
-
-    if (sessionId) {
-      const { messages, error } = await chatService.getSessionHistory(sessionId);
-      if (error) throw error;
-      return new NextResponse(JSON.stringify({ messages }));
-    } else {
-      const { sessions, error } = await chatService.listSessions();
-      if (error) throw error;
-      return new NextResponse(JSON.stringify({ sessions }));
+    if (!sessionId) {
+      return NextResponse.json(
+        { error: 'Session ID is required' },
+        { status: 400 }
+      );
     }
+
+    const { data: messages, error } = await supabase
+      .from('ai_chat_messages')
+      .select('*')
+      .eq('session_id', sessionId)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      throw error;
+    }
+
+    return NextResponse.json({ messages });
   } catch (error) {
-    console.error('Error in chat route:', error);
-    return new NextResponse(JSON.stringify({ error: 'Internal Server Error' }), {
-      status: 500,
-    });
+    console.error('Error fetching chat messages:', error);
+    return NextResponse.json(
+      { error: 'Failed to fetch chat messages' },
+      { status: 500 }
+    );
   }
 }
