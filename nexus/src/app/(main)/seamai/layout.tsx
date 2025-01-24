@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "SeamAI",
   description: "Colliseam | Enter your AI-powered dashboard.",
 };
