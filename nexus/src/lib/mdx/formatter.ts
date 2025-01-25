@@ -9,11 +9,15 @@ import type { Root as HastRoot } from 'hast';
 
 export interface MDXFormatterOptions {
   mathSupport?: boolean;
+  codeHighlight?: boolean;
+  gfmSupport?: boolean;
 }
 
 export async function formatToMDX(content: string, options: MDXFormatterOptions = {}): Promise<string> {
   const {
     mathSupport = true,
+    codeHighlight = false,
+    gfmSupport = true,
   } = options;
 
   // Start with markdown processing
