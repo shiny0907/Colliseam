@@ -48,6 +48,7 @@ export class GroqService {
     const finalConfig = { ...GroqService.defaultConfig, ...config };
 
     const response = await this.client.chat.completions.create({
+      // @ts-ignore
       messages: config.messages || [{ role: 'user', content: prompt }],
       model: finalConfig.model!,
       temperature: finalConfig.temperature,
