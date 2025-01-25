@@ -48,7 +48,7 @@ function getService(model: AIModel) {
 
 export async function POST(request: Request) {
   try {
-    const { prompt, config } = await request.json();
+    const { prompt, config, messages } = await request.json();
     
     if (!prompt) {
       return NextResponse.json(
@@ -89,12 +89,25 @@ export async function POST(request: Request) {
     const model = (config?.model || 'gpt-4-turbo-preview') as AIModel;
     const service = getService(model);
     
-    // Generate completion
+    // Format messages for the AI service - exclude files and timestamp
+    const formattedMessages = messages?.map((msg: any) => ({
+      role: msg.role,
+      content: msg.content
+    })) || [];
+    
+    // Add the current prompt
+    formattedMessages.push({
+      role: 'user',
+      content: prompt
+    });
+    
+    // Generate completion with conversation history
     const content = await service.generateCompletion(prompt, {
       ...config,
       model,
+      messages: formattedMessages
     });
-    
+
     // Estimate token usage and cost
     const promptTokens = estimateTokens(prompt);
     const completionTokens = estimateTokens(content || '');
@@ -102,7 +115,7 @@ export async function POST(request: Request) {
     const estimatedCost = (totalTokens / 1000) * (TOKEN_COSTS[model] || 0);
 
     // Record usage history
-    const { error: historyError } = await supabase.schema('ai')
+    const { error: historyError } = await supabase
       .from('ai_usage_history')
       .insert({
         user_id: data.user.id,
@@ -141,9 +154,10 @@ export async function POST(request: Request) {
         total_tokens: totalTokens
       }
     };
-
+    // console.log("Completion Response:", completionResponse)
     // Format the response as Markdown 
     const markdownResponse = await formatAIResponseToMarkdown(completionResponse.content);
+    // console.log("Completion Response Processed:", markdownResponse)
 
     return NextResponse.json({ result: markdownResponse });
   } catch (error) {

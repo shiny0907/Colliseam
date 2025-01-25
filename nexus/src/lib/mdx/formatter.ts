@@ -1,40 +1,41 @@
 import { remark } from 'remark';
-import type { Processor } from 'unified';
-import remarkMdx from 'remark-mdx';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
-import remarkPrism from 'remark-prism';
-import type { Root } from 'mdast';
+import remarkRehype from 'remark-rehype';
+import rehypeStringify from 'rehype-stringify';
+import type { Processor } from 'unified';
+import type { Root as MdastRoot } from 'mdast';
+import type { Root as HastRoot } from 'hast';
 
 export interface MDXFormatterOptions {
-  codeHighlight?: boolean;
   mathSupport?: boolean;
-  gfmSupport?: boolean;
 }
 
 export async function formatToMDX(content: string, options: MDXFormatterOptions = {}): Promise<string> {
   const {
-    codeHighlight = true,
     mathSupport = true,
-    gfmSupport = true,
   } = options;
 
-  let processor = remark()
-    .use(remarkMdx) as unknown as Processor<Root, Root, Root, Root, string>;
-
-  if (gfmSupport) {
-    processor = processor.use(remarkGfm);
-  }
+  // Start with markdown processing
+  // @ts-ignore
+  let processor: Processor<MdastRoot, MdastRoot, string> = remark()
+    .use(remarkGfm);
 
   if (mathSupport) {
+    // @ts-ignore
     processor = processor.use(remarkMath);
   }
 
-  if (codeHighlight) {
-    processor = processor.use(remarkPrism as any);
-  }
+  // Convert to HTML
+  const hastProcessor = processor
+    .use(remarkRehype, { 
+      allowDangerousHtml: true
+    }) as unknown as Processor<MdastRoot, HastRoot>;
 
-  const result = await processor.process(content);
+  const finalProcessor = hastProcessor
+    .use(rehypeStringify, { allowDangerousHtml: true });
+
+  const result = await finalProcessor.process(content);
   return result.toString();
 }
 

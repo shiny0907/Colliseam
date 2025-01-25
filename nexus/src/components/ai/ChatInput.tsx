@@ -18,9 +18,18 @@ export function ChatInput({ onSend, isLoading, className }: ChatInputProps) {
 
   const handleSend = async () => {
     if (!content.trim() && files.length === 0) return;
-    await onSend(content, files.length > 0 ? files : undefined);
+    const messageContent = content;
+    const messageFiles = files.length > 0 ? files : undefined;
+    
+    // Clear input immediately
     setContent("");
     setFiles([]);
+    if (inputRef.current) {
+      inputRef.current.style.height = "auto";
+    }
+
+    // Send message after clearing
+    await onSend(messageContent, messageFiles);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
