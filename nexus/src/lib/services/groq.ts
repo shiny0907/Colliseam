@@ -44,11 +44,11 @@ export class GroqService {
     this.client = new Groq({ apiKey });
   }
 
-  async generateCompletion(prompt: string, config: GroqConfig = {}) {
+  async generateCompletion(prompt: string, config: GroqConfig & { messages?: { role: string; content: string }[] } = {}) {
     const finalConfig = { ...GroqService.defaultConfig, ...config };
 
     const response = await this.client.chat.completions.create({
-      messages: [{ role: 'user', content: prompt }],
+      messages: config.messages || [{ role: 'user', content: prompt }],
       model: finalConfig.model!,
       temperature: finalConfig.temperature,
       max_tokens: finalConfig.maxTokens,

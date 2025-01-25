@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useContext } from "react";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
@@ -20,6 +20,7 @@ export default function LeftPnlSect1() {
   const { isToggled, toggleState } = useContext(GlobalStateContext);
 
   const pathname = usePathname();
+  const router = useRouter();
 
   return (
     <>
@@ -101,7 +102,7 @@ export default function LeftPnlSect1() {
 
         {/* Tools/Navigation */}
         <button
-          onClick={() => (isOpen2 ? onOpenChange2(false) : onOpen2())}
+          onClick={() => router.push(`/seamai`)}
           className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${
             isOpen2 ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"
           }`}

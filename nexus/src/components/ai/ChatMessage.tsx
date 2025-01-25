@@ -16,7 +16,7 @@ interface ChatMessageProps {
 
 export function ChatMessage({ message, isLoading, children, ref, className }: ChatMessageProps) {
   return (
-    <div ref={ref} className={cn("flex gap-3 p-4", className, message.role === "assistant" ? "bg-muted/50" : "bg-background")}>
+    <div ref={ref} className={cn("flex items-center gap-3 p-4", className, message.role === "assistant" ? "bg-muted/50" : "bg-background")}>
       <Avatar className="h-8 w-8">
         {message.role === "assistant" ? (
           <div className="flex h-full w-full items-center justify-center bg-primary">AI</div>
