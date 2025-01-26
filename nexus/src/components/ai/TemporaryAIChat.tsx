@@ -38,8 +38,8 @@ export function TemporaryAIChat({ message, isLoading, children, ref, avatarUrl, 
           />
         )}
       </Avatar>
-      <div className="flex-1 space-y-2">
-        <div className={cn("prose dark:prose-invert max-w-none rounded-2xl border border-primary p-2", isLoading && "opacity-50")}>
+      <div className="flex-1 space-y-2 text-white">
+        <div className={cn("prose dark:prose-invert max-w-none rounded-2xl border border-primary p-2 text-white", isLoading && "opacity-50")}>
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw]}

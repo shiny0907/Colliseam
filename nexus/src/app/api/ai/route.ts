@@ -105,8 +105,8 @@ export async function POST(request: Request) {
       }
     ];
 
-    console.log('API Route - System prompt:', config?.system_prompt);
-    console.log('API Route - Formatted messages:', JSON.stringify(formattedMessages, null, 2));
+    // console.log('API Route - System prompt:', config?.system_prompt);
+    // console.log('API Route - Formatted messages:', JSON.stringify(formattedMessages, null, 2));
     
     // Generate completion with conversation history
     const content = await service.generateCompletion(prompt, {
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
     // console.log("Completion Response:", completionResponse)
     // Format the response as Markdown 
     const markdownResponse = await formatAIResponseToMarkdown(completionResponse.content);
-    console.log("Completion Response Processed:", markdownResponse)
+    // console.log("Completion Response Processed:", markdownResponse)
 
     return NextResponse.json({ result: markdownResponse });
   } catch (error) {

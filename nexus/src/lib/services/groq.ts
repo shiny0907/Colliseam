@@ -46,6 +46,7 @@ export class GroqService {
 
   async generateCompletion(prompt: string, config: GroqConfig & { messages?: { role: string; content: string }[]; system_prompt?: string } = {}) {
     const finalConfig = { ...GroqService.defaultConfig, ...config };
+    // console.log("System prompt:", config.system_prompt)
 
     const messages = config.messages || [];
     if (config.system_prompt && !messages.some(m => m.role === 'system')) {
@@ -55,7 +56,7 @@ export class GroqService {
       messages.push({ role: 'user', content: prompt });
     }
 
-    console.log('GROQ Service - Final messages array:', JSON.stringify(messages, null, 2));
+    // console.log('GROQ Service - Final messages array:', JSON.stringify(messages, null, 2));
 
     const response = await this.client.chat.completions.create({
       // @ts-ignore
