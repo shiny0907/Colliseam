@@ -14,18 +14,27 @@ export default function AiNavigationSideBar() {
   const currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");
 
   return (
-    <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r-2 border-r-blackLight bg-black text-white">
+    <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between bg-gradient-to-b from-[rgb(17,17,17)] via-[rgb(20,20,20)] to-[rgb(17,17,17)] text-white shadow-2xl">
       <div className="text-white">
-        <div className="flex items-center justify-between border-b border-blackLight px-5 py-3 text-xl font-bold">
-          <h1 className="seamai-text text-3xl">SeamAI</h1>
+        <div className="relative flex items-center justify-between px-5 py-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[rgb(65,120,230)]/20 after:to-transparent">
+          <h1 className="seamai-text text-3xl font-bold tracking-tight">SeamAI</h1>
         </div>
-        <div className="flex flex-col gap-1 border-b border-blackLight py-2.5">
+        <div className="flex flex-col gap-2 py-4">
           <NavItem
             icon={Home}
             href={`/seamai/dashboard`}
-            className={`nav-links mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-lg font-medium hover:bg-blackLight ${currentTabRoute === "dashboard" ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
+            className={`nav-links group mx-2.5 flex items-center gap-3 rounded-lg p-3 text-lg font-medium transition-all duration-200 ${
+              currentTabRoute === "dashboard"
+                ? "bg-gradient-to-r from-[rgb(65,120,230)]/10 to-transparent text-white"
+                : "text-white/75 hover:bg-[rgb(34,34,34)] hover:text-white"
+            }`}
           >
-            Dashboard
+            {/* <span className={`transition-transform duration-200 group-hover:scale-110 ${
+              currentTabRoute === "dashboard" ? "text-[rgb(65,120,230)]" : ""
+            }`}>
+              <Home className="h-5 w-5" />
+            </span> */}
+            <span className={currentTabRoute === "dashboard" ? "font-semibold" : ""}>Dashboard</span>
           </NavItem>
         </div>
       </div>

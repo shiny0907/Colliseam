@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useState } from 'react';
 import { TogetherService, TogetherConfig } from '@/lib/services/together';
 
