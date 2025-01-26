@@ -5,7 +5,6 @@ import { Modal, ModalContent, ModalHeader, ModalBody, Button } from "@nextui-org
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
-import Link from "next/link";
 
 export default function LoginModal({ isSignedIn }: { isSignedIn: boolean }) {
   const [open, setOpen] = useState(false);
@@ -45,6 +44,7 @@ export default function LoginModal({ isSignedIn }: { isSignedIn: boolean }) {
 
       setOpen(false);
       router.refresh();
+      location.reload();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to sign in");
     } finally {

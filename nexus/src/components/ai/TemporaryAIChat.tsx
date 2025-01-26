@@ -7,6 +7,7 @@ import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import Image from "next/image";
 
 interface ChatMessageProps {
   message: TemporaryAIContentType | undefined;
@@ -14,20 +15,31 @@ interface ChatMessageProps {
   children?: React.ReactNode;
   ref?: React.RefObject<HTMLDivElement>;
   className?: string;
+  avatarUrl: string;
 }
 
-export function TemporaryAIChat({ message, isLoading, children, ref, className }: ChatMessageProps) {
+export function TemporaryAIChat({ message, isLoading, children, ref, avatarUrl, className }: ChatMessageProps) {
   return (
-    <div ref={ref} className={cn("flex items-start gap-3 p-4", className, message?.role === "assistant" ? "bg-muted/50" : "bg-background")}>
+    <div
+      ref={ref}
+      className={cn("animate-fade-in flex items-start gap-3 p-4", className, message?.role === "assistant" ? "bg-muted/50" : "bg-background")}
+    >
       <Avatar className="h-10 w-10">
         {message?.role === "assistant" ? (
           <div className="flex h-full w-full items-center justify-center bg-primary">AI</div>
         ) : (
-          <User className="h-5 w-5" />
+          // <User className="h-5 w-5" />
+          <Image
+            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
+            alt="avatar"
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-full border-none object-cover"
+          />
         )}
       </Avatar>
       <div className="flex-1 space-y-2">
-        <div className={cn("prose dark:prose-invert max-w-none", isLoading && "opacity-50")}>
+        <div className={cn("prose dark:prose-invert max-w-none rounded-2xl border border-primary p-2", isLoading && "opacity-50")}>
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw]}

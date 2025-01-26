@@ -11,9 +11,9 @@ const inter = Inter({ subsets: ["latin"] });
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nexus",
+  title: "Colliseam",
   description:
-    "Nexus - A place where developers and designers unite. Create projects, collaborate with others, and find inspiration for your next big idea. Use groundbreaking tools to bring your ideas to life.",
+    "Colliseam - A place where developers and designers unite. Create projects, collaborate with others, and find inspiration for your next big idea. Use groundbreaking tools to bring your ideas to life. Seamless collaboration made simple. Don't miss out! Join the future of collaboration now.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -44,12 +44,22 @@ export class GroqService {
     this.client = new Groq({ apiKey });
   }
 
-  async generateCompletion(prompt: string, config: GroqConfig & { messages?: { role: string; content: string }[] } = {}) {
+  async generateCompletion(prompt: string, config: GroqConfig & { messages?: { role: string; content: string }[]; system_prompt?: string } = {}) {
     const finalConfig = { ...GroqService.defaultConfig, ...config };
+
+    const messages = config.messages || [];
+    if (config.system_prompt && !messages.some(m => m.role === 'system')) {
+      messages.unshift({ role: 'system', content: config.system_prompt });
+    }
+    if (!messages.some(m => m.role === 'user')) {
+      messages.push({ role: 'user', content: prompt });
+    }
+
+    console.log('GROQ Service - Final messages array:', JSON.stringify(messages, null, 2));
 
     const response = await this.client.chat.completions.create({
       // @ts-ignore
-      messages: config.messages || [{ role: 'user', content: prompt }],
+      messages,
       model: finalConfig.model!,
       temperature: finalConfig.temperature,
       max_tokens: finalConfig.maxTokens,

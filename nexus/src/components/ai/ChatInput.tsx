@@ -20,7 +20,7 @@ export function ChatInput({ onSend, isLoading, className }: ChatInputProps) {
     if (!content.trim() && files.length === 0) return;
     const messageContent = content;
     const messageFiles = files.length > 0 ? files : undefined;
-    
+
     // Clear input immediately
     setContent("");
     setFiles([]);
@@ -50,7 +50,7 @@ export function ChatInput({ onSend, isLoading, className }: ChatInputProps) {
   };
 
   return (
-    <div className={cn("relative rounded-full bg-blackLight", className)}>
+    <div className={cn("relative rounded-full", className)}>
       {files.length > 0 && (
         <div className="flex flex-wrap gap-2 p-2">
           {files.map((file, index) => (
@@ -63,7 +63,10 @@ export function ChatInput({ onSend, isLoading, className }: ChatInputProps) {
           ))}
         </div>
       )}
-      <section className="flex items-center gap-2 p-4">
+      <section
+        style={{ width: "calc(100% - 40px)" }}
+        className="mx-auto mb-5 flex shrink-0 items-start rounded-[25px] border border-black bg-blackLight px-2 py-[6px]"
+      >
         <textarea
           ref={inputRef}
           value={content}

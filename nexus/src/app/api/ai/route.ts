@@ -90,16 +90,23 @@ export async function POST(request: Request) {
     const service = getService(model);
     
     // Format messages for the AI service - exclude files and timestamp
-    const formattedMessages = messages?.map((msg: any) => ({
-      role: msg.role,
-      content: msg.content
-    })) || [];
-    
-    // Add the current prompt
-    formattedMessages.push({
-      role: 'user',
-      content: prompt
-    });
+    const formattedMessages = [
+      // Add system message first if provided
+      ...(config?.system_prompt ? [{ role: 'system', content: config.system_prompt }] : []),
+      // Add conversation history
+      ...(messages?.map((msg: any) => ({
+        role: msg.role,
+        content: msg.content
+      })) || []),
+      // Add the current prompt
+      {
+        role: 'user',
+        content: prompt
+      }
+    ];
+
+    console.log('API Route - System prompt:', config?.system_prompt);
+    console.log('API Route - Formatted messages:', JSON.stringify(formattedMessages, null, 2));
     
     // Generate completion with conversation history
     const content = await service.generateCompletion(prompt, {
@@ -157,7 +164,7 @@ export async function POST(request: Request) {
     // console.log("Completion Response:", completionResponse)
     // Format the response as Markdown 
     const markdownResponse = await formatAIResponseToMarkdown(completionResponse.content);
-    // console.log("Completion Response Processed:", markdownResponse)
+    console.log("Completion Response Processed:", markdownResponse)
 
     return NextResponse.json({ result: markdownResponse });
   } catch (error) {
