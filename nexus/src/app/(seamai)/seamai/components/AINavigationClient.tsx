@@ -14,7 +14,7 @@ export default function AiNavigationSideBar() {
   const currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");
 
   return (
-    <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r border-r-blackLight bg-black text-white">
+    <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r-2 border-r-blackLight bg-black text-white">
       <div className="text-white">
         <div className="flex items-center justify-between border-b border-blackLight px-5 py-3 text-xl font-bold">
           <h1 className="seamai-text text-3xl">SeamAI</h1>

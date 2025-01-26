@@ -46,6 +46,15 @@ const config: Config = {
         courses: "0px 0px 5px rgba(44, 62, 80, 0.30)",
         glow: "0px 0px 10px rgba(255, 255, 255, 0.30)",
       },
+      keyframes: {
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" }
+        }
+      },
+      animation: {
+        "fade-in": "fade-in 0.5s ease-out forwards"
+      },
       darkMode: "class",
       plugins: [nextui()],
     },
