@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { Home, BarChart2, Settings, Users, Folder } from "lucide-react";
+import { FaArrowLeft } from "react-icons/fa6";
 
 import NavItem from "@/components/navigation/NavItem";
 import "../ui/modernTextStyles.css";
@@ -37,6 +38,12 @@ export default function AiNavigationSideBar() {
             <span className={currentTabRoute === "dashboard" ? "font-semibold" : ""}>Dashboard</span>
           </NavItem>
         </div>
+      </div>
+      <div className="border-t border-blackLight">
+        <button onClick={() => router.push(`/home`)} className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-[#222]/40">
+          <FaArrowLeft className="text-xl" />
+          <h1 className="text-sm font-bold">Back to Home</h1>
+        </button>
       </div>
     </aside>
   );
