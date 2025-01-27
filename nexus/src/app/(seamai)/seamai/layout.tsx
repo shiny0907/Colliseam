@@ -23,7 +23,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <div className="flex">
       <AiNavigationSideBar />
-      <LoginModal isSignedIn={!!user} />
+      {/* <LoginModal isSignedIn={!!user} /> */}
       {children}
       {/* @ts-expect-error */}
       <InitUser user={user as User | undefined} profile={data} />

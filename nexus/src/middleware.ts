@@ -3,9 +3,9 @@ import type { NextRequest } from "next/server";
 import { adminAuthMiddleware } from "./middleware/adminAuth";
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout", "/chat", "/chat/[id]"];
+const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout", "/seamai"];
 
-async function checkUserLoggedIn(): Promise<boolean> {
+async function checkUserLoggedIn(): Promise<boolean> {  
     const supabase = createClient();
     const { data, error } = await supabase.auth.getUser();
 
@@ -138,6 +138,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
     matcher: [
+        "/(api|trpc)(.*)",
+        "/seamai/:path*",
         // Admin routes
         '/admin/:path*',
         // Auth routes
