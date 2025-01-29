@@ -10,20 +10,14 @@ export const metadata: Metadata = {
   description: "Colliseam Legal Documents",
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <div className="bg-white">{children}</div>;
-}
+// export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+//   return <div className="bg-white">{children}</div>;
+// }
 
-export function LegalLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function LegalLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-8">
-      <div className="prose prose-lg dark:prose-invert">
-        {children}
-      </div>
+    <div className="mx-auto max-w-4xl bg-white px-6 py-8">
+      <div className="prose prose-lg dark:prose-invert">{children}</div>
     </div>
-  )
+  );
 }
