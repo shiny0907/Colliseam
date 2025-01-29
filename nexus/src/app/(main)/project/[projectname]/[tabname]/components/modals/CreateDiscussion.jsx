@@ -87,12 +87,12 @@ export default function CreateDiscussion({ onClose }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          projectId: project.id,
+          projectID: project.id,
           discussionName: title.trim(),
           description: description.trim(),
-          channelId: channelID,
+          channelID: channelID,
           channelUUID: channelUUID,
-          categoryId: categoryID,
+          categoryID: categoryID,
         }),
       });
 
@@ -115,7 +115,7 @@ export default function CreateDiscussion({ onClose }) {
   };
 
   return (
-    <div className={`no-scrollbar top-0 flex h-full w-full flex-col items-center justify-center overflow-hidden`}>
+    <div className={`no-scrollbar top-0 flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-black`}>
       <div className="flex w-full flex-col gap-4 p-4">
         <input
           type="text"

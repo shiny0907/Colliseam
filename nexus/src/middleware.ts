@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { adminAuthMiddleware } from "./middleware/adminAuth";
+import { updateSession } from "@/utils/supabase/middleware";
+
 import { createClient } from "@/utils/supabase/server";
 
 const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout", "/seamai"];
@@ -133,7 +135,7 @@ export async function middleware(request: NextRequest) {
     headers.forEach((value, key) => {
         response.headers.set(key, value);
     });
-    return response;
+    return await updateSession(request), response;
 }
 
 export const config = {

@@ -1,21 +1,39 @@
 import { createClient } from "@/utils/supabase/server";
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const supabase = createClient();
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    if (userError) throw userError;
+    // const { data: { user }, error: userError } = await supabase.auth.getUser();
+    // if (userError) throw userError;
 
-    const { projectId, discussionName, description, channelId, channelUUID, categoryId } = await request.json();
+    const { projectID, discussionName, description, channelID, channelUUID, categoryID, userID } = await request.json();
+    const searchParams = request.nextUrl.searchParams;
+    // const projectId = searchParams.get('projectID'); //
+    // const channelId = searchParams.get('channelID'); //
+    // const userID = searchParams.get('userID'); //
+    // const categoryId = searchParams.get('categoryID'); //
+    // const discussionName = searchParams.get('discussionName'); //
+    // const description = searchParams.get('description');
+    // const channelUUID = searchParams.get('channelUUID'); //
+
+    console.log("*********************************")
+    console.log("Discussion API called")
+    console.log("Project ID:", projectID)
+    console.log("Channel ID:", channelID)
+    console.log("User ID:", userID)
+    console.log("Category ID:", categoryID)
+    console.log("Discussion Name:", discussionName)
+    console.log("Description:", description)
+    console.log("Channel UUID:", channelUUID)
 
     // First create a chat for the discussion
     const { data: chatData, error: chatError } = await supabase
       .from("chats")
       .insert([{
         type: "discussion",
-        project_id: projectId,
-        channel_id: channelUUID 
+        project_id: Number(projectID),
+        channel_id: channelID 
       }])
       .select()
       .single();
@@ -29,13 +47,13 @@ export async function POST(request: Request) {
     const { data: discussionData, error: discussionError } = await supabase
       .from("project_discussions")
       .insert([{
-        creator_id: user?.id,
-        project_id: projectId,
+        creator_id: userID,
+        project_id: Number(projectID),
         discussion_name: discussionName,
         channel_parent: channelUUID,
         description: description,
-        chat_relation: chatData.id,
-        category_parent: categoryId,
+        chat_relation: Number(chatData.id),
+        category_parent: Number(categoryID),
       }])
       .select()
       .single();

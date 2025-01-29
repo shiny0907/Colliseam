@@ -12,12 +12,14 @@ export default async function ChannelPage({ params, searchParams }) {
   const decodedId = encodedId ? atob(encodedId) : null;
 
   // console.log("Channel Parent:", decodedId);
-
+  // /project/[projectname]/[categoryname]/[channelname]/
+  // /project/[projectname]/[categoryname]/[channelname]/[discussionname]?id=
+  // /project/[projectname]/[categoryname]/[channelname]/[chatname]?id=
   return (
     <div className="flex h-full flex-col">
       {type === "chat" && <AllChats chat_id={decodedId} />}
       {type === "voice chat" && <Voice prjName={projectName} category={categoryName} chName={channelName} />}
-      {type === "discussion" && <Discussion categoryID={decodedId} />}
+      {type === "discussion" && <Discussion channelID={decodedId} />}
       {type === "kanban board" && <Kanban prjName={projectName} category={categoryName} chName={channelName} />}
     </div>
   );

@@ -33,7 +33,7 @@ export default function SeamaiPage() {
       body: JSON.stringify({
         prompt: content,
         config: {
-          model: "mixtral-8x7b-32768",
+          model: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K",
           temperature: 0.7,
           top_p: 0.95,
           frequency_penalty: 0.1,
