@@ -60,6 +60,6 @@ const config: Config = {
     },
   },
 
-  plugins: [require("autoprefixer"), require("tailwindcss-animate")],
+  plugins: [nextui, require('@tailwindcss/typography'), require("autoprefixer"), require("tailwindcss-animate")],
 };
 export default config;
