@@ -30,15 +30,15 @@ export const defaultChannelCategories: ChannelCategoriesMap = {
         description: "Real-time messaging and discussions",
       },
       {
-        type: "Meeting",
+        type: "Discussion",
         icon: Video,
-        description: "Video calls and virtual meetings",
+        description: "Collaborative discussions",
       },
-      {
-        type: "Team Space",
-        icon: Users,
-        description: "Dedicated space for team collaboration",
-      },
+      // {
+      //   type: "Team Space",
+      //   icon: Users,
+      //   description: "Dedicated space for team collaboration",
+      // },
     ],
   },
   productivity: {
@@ -47,49 +47,50 @@ export const defaultChannelCategories: ChannelCategoriesMap = {
     description: "Tools to enhance team productivity",
     types: [
       {
-        type: "Documents",
-        icon: FileText,
-        description: "Share and collaborate on documents",
-      },
-      {
-        type: "Schedule",
-        icon: Calendar,
-        description: "Plan events and manage schedules",
-      },
-      {
-        type: "Tasks",
-        icon: Target,
-        description: "Track and manage team tasks",
-      },
-      {
         type: "Kanban",
         icon: Kanban,
         description: "Visual project management board",
       },
+      {
+        type: "Sticky Notes",
+        icon: Calendar,
+        description: "Create and manage sticky notes",
+      },
+      {
+        type: "Documents",
+        icon: FileText,
+        description: "Share and collaborate on documents",
+      },
+      // {
+      //   type: "Tasks",
+      //   icon: Target,
+      //   description: "Track and manage team tasks",
+      // },
+      
     ],
   },
-  development: {
-    id: "development",
-    name: "Development",
-    description: "Development and technical collaboration tools",
-    types: [
-      {
-        type: "Code",
-        icon: Code,
-        description: "Code collaboration and reviews",
-      },
-      {
-        type: "Database",
-        icon: Database,
-        description: "Manage structured data",
-      },
-      {
-        type: "Workflow",
-        icon: Workflow,
-        description: "Automation and CI/CD pipelines",
-      },
-    ],
-  },
+  // development: {
+  //   id: "development",
+  //   name: "Development",
+  //   description: "Development and technical collaboration tools",
+  //   types: [
+  //     {
+  //       type: "Code",
+  //       icon: Code,
+  //       description: "Code collaboration and reviews",
+  //     },
+  //     {
+  //       type: "Database",
+  //       icon: Database,
+  //       description: "Manage structured data",
+  //     },
+  //     {
+  //       type: "Workflow",
+  //       icon: Workflow,
+  //       description: "Automation and CI/CD pipelines",
+  //     },
+  //   ],
+  // },
   resources: {
     id: "resources",
     name: "Resources",
@@ -105,11 +106,11 @@ export const defaultChannelCategories: ChannelCategoriesMap = {
         icon: Boxes,
         description: "Asset and resource management",
       },
-      {
-        type: "Learning",
-        icon: BookOpen,
-        description: "Training and educational content",
-      },
+      // {
+      //   type: "Learning",
+      //   icon: BookOpen,
+      //   description: "Training and educational content",
+      // },
     ],
   },
 };

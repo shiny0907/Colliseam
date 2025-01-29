@@ -1,15 +1,15 @@
 "use client";
 import { useState, memo, useCallback, useEffect } from "react";
-import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/user";
 import { ModalHeader, ModalContent, ModalBody, ModalFooter } from "@nextui-org/react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { defaultChannelCategories } from "@/lib/config/channelTypes";
 import { getChannelCategories } from "@/lib/services/channelCategories";
+import { useProject } from "@/app/(main)/project/context/ProjectContext";
+import { useNavigation } from "@/lib/store/navigation";
 
 // Memoize the card component to prevent unnecessary re-renders
 const ChannelTypeCard = memo(({ type, icon: Icon, description, isSelected, onClick }) => (
@@ -18,7 +18,7 @@ const ChannelTypeCard = memo(({ type, icon: Icon, description, isSelected, onCli
     className={cn(
       "cursor-pointer rounded-lg border p-4 transition-colors",
       "bg-background hover:bg-blackLight/50",
-      isSelected ? "border-primary bg-primary/5 dark:bg-primary/10" : "border-blackLighter hover:border-primary/50"
+      isSelected ? "border-primary bg-primary/5 dark:bg-primary/10" : "border-blackLighter hover:border-primary/50",
     )}
   >
     <div className="mb-2 flex items-center space-x-3">
@@ -47,14 +47,16 @@ const CategoryContent = memo(({ category, channelType, onSelectType }) => (
 ));
 CategoryContent.displayName = "CategoryContent";
 
-export default function CreateChannelModal({ prjName, category, onClose }) {
+export default function CreateChannelModal({ onClose }) {
   const [channelName, setChannelName] = useState("");
+  const [discussionName, setDiscussionName] = useState("");
   const [channelType, setChannelType] = useState("");
   const [activeCategory, setActiveCategory] = useState("communication");
   const [isLoading, setIsLoading] = useState(false);
   const [channelCategories, setChannelCategories] = useState(defaultChannelCategories);
   const user = useUser.getState().user;
-  const supabase = createClient();
+  const { project } = useProject();
+  const { categoryID, channelID, channelUUID } = useNavigation();
 
   useEffect(() => {
     async function loadCategories() {
@@ -68,77 +70,32 @@ export default function CreateChannelModal({ prjName, category, onClose }) {
     if (!channelName.trim()) return;
     setIsLoading(true);
 
-    const channelId = `${prjName}_${category}_${channelName}`.toLowerCase().replace(/\s+/g, "_");
-
     try {
-      // Get project ID
-      const { data: project } = await supabase.from("projects").select("id").eq("name", prjName).single();
-
-      if (!project) throw new Error("Project not found");
-
-      // Get category ID
-      const { data: categoryData } = await supabase
-        .from("project_categories")
-        .select("id")
-        .eq("category_name", category)
-        .eq("project_name", prjName)
-        .single();
-
-      if (!categoryData) throw new Error("Category not found");
-
-      // Create channel
-      const { data: channel, error: channelError } = await supabase
-        .from("project_channels")
-        .insert({
-          channel_id: channelId,
-          channel_name: channelName,
-          channel_type: channelType,
-          project_name: prjName,
-          project_id: project.id,
-          channel_parent: categoryData.id,
-          creator: user?.id,
-        })
-        .select()
-        .single();
-
-      if (channelError) throw channelError;
-
-      // Create chat entry for the channel
-      const { data: chat, error: chatError } = await supabase
-        .from("chats")
-        .insert({
-          type: "project_chat",
-          channel_id: channelId,
-          project_id: project.id,
-          participants: [user?.id],
-        })
-        .select()
-        .single();
-
-      if (chatError) throw chatError;
-
-      // Create project_chats entry
-      const { error: projectChatError } = await supabase.from("project_chats").insert({
-        id: chat.id,
-        project_id: project.id,
-        category_id: categoryData.id,
-        category_name: category,
-        channel_id: channelId,
-        channel_name: channelName,
+      console.log("Creating channel:", {
+        channelName,
+        channelType,
+        categoryID: categoryID,
+        discussionName: discussionName,
+      });
+      const response = await fetch("/api/projects/channels", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          projectID: project?.id,
+          channelName,
+          channelType,
+          categoryID: categoryID,
+        }),
       });
 
-      if (projectChatError) throw projectChatError;
+      // if (!response.ok) {
+      //   throw new Error("Failed to create channel", response);
+      // }
 
-      // Create initial welcome message
-      if (channelType === "Chat") {
-        const { error: messageError } = await supabase.from("chat_messages").insert({
-          chat_id: chat.id,
-          content: `Welcome to ${channelName}!`,
-          sender_id: user?.id,
-        });
-
-        if (messageError) throw messageError;
-      }
+      const data = await response.json();
+      console.log("Channel created:", data);
 
       setIsLoading(false);
       onClose();
@@ -146,7 +103,7 @@ export default function CreateChannelModal({ prjName, category, onClose }) {
       console.error("Error creating channel:", error);
       setIsLoading(false);
     }
-  }, [channelName, channelType, prjName, category, user?.id, onClose]);
+  }, [channelName, channelType, project?.id, categoryID, user?.id, onClose]);
 
   const handleSelectType = useCallback((type) => {
     setChannelType(type);
@@ -161,28 +118,34 @@ export default function CreateChannelModal({ prjName, category, onClose }) {
 
   return (
     <>
-      {/* <Modal> */}
-      <ModalContent className="max-w-5xl rounded-3xl border border-blackLighter bg-black">
+      <ModalContent className="max-w-4xl rounded-3xl border border-blackLighter bg-black">
         <ModalHeader className="flex flex-col gap-1 border-b border-blackLighter px-6 py-4">
           <h2 className="text-2xl font-bold text-white">Create New Channel</h2>
         </ModalHeader>
 
-        <ModalBody className="gap-6 p-6">
-          <div className="mb-6">
-            <label className="mb-2 block text-sm font-medium text-white">Channel Name</label>
-            <Input
+        <ModalBody className="flex flex-col gap-6 p-6">
+          <div>
+            <input
               value={channelName}
               onChange={(e) => setChannelName(e.target.value)}
-              className="w-full border border-blackLighter bg-blackLight text-white placeholder:text-white/50"
+              className="w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 text-white outline-none transition-colors placeholder:text-white/50 focus:border-white/50"
               placeholder="Enter channel name"
             />
+            {/* {channelType === "Discussion" && (
+              <input
+                value={discussionName}
+                onChange={(e) => setDiscussionName(e.target.value)}
+                className="mt-4 w-full rounded-full border border-blackLight bg-blackLight px-5 py-2.5 text-white outline-none transition-colors placeholder:text-white/50 focus:border-white/50"
+                placeholder="Enter discussion name"
+              />
+            )} */}
           </div>
 
-          <div className="space-y-4">
+          <div className="flex flex-col space-y-4">
             <label className="block text-sm font-medium text-white">Channel Type</label>
-            <Tabs value={activeCategory} onValueChange={setActiveCategory} orientation="vertical" className="flex min-h-[500px] gap-6">
-              <div className="sticky top-0 h-full">
-                <TabsList className="flex h-full w-44 flex-col justify-start rounded-lg border border-blackLighter bg-blackLight p-1">
+            <Tabs value={activeCategory} onValueChange={setActiveCategory} orientation="vertical" className="flex gap-6">
+              <div className="w-44">
+                <TabsList className="flex w-full flex-col justify-start p-1">
                   {Object.entries(channelCategories).map(([id, cat]) => (
                     <TabsTrigger
                       key={id}
@@ -195,13 +158,13 @@ export default function CreateChannelModal({ prjName, category, onClose }) {
                 </TabsList>
               </div>
 
-              <div className="relative flex-1">
-                <ScrollArea className="h-[500px]">
-                  <TabsContent value={activeCategory} className="mt-0 h-full">
-                    {Object.entries(channelCategories).map(([id, cat]) => (
-                      <CategoryContent key={id} category={cat} channelType={channelType} onSelectType={handleSelectType} />
-                    ))}
-                  </TabsContent>
+              <div className="flex-1">
+                <ScrollArea className="max-h-[60vh] pr-4">
+                  {Object.entries(channelCategories).map(([id, cat]) => (
+                    <TabsContent key={id} value={id} className="mt-0 data-[state=inactive]:hidden">
+                      <CategoryContent category={cat} channelType={channelType} onSelectType={handleSelectType} />
+                    </TabsContent>
+                  ))}
                 </ScrollArea>
               </div>
             </Tabs>
@@ -221,7 +184,6 @@ export default function CreateChannelModal({ prjName, category, onClose }) {
           </Button>
         </ModalFooter>
       </ModalContent>
-      {/* </Modal> */}
     </>
   );
 }

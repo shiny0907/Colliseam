@@ -7,9 +7,9 @@ interface NavigationState {
     channelUUID: string;
     categoryID: string;
     setActiveTab: (tab: string) => void;
-    setChannelID: (id: string) => void;
+    setChannelID: (id: any) => void;
     setChannelUUID: (id: string) => void;
-    setCategoryID: (id: string) => void;
+    setCategoryID: (id: any) => void;
     clearNavigation: () => void;
 }
 

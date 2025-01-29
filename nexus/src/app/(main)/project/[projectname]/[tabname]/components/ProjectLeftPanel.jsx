@@ -45,6 +45,13 @@ export default async function ProjectLeftPanel() {
     return null;
   }
 
+  const { data: categories, error: categoriesError } = await supabase.from("project_categories").select("*").eq("project_id", projectInfo?.id);
+  if (categoriesError) {
+    console.error(categoriesError);
+    return null;
+  }
+  // console.log("Categories Info:", categories);
+
   // Fetch channels info with associated chats
   const { data: channelsInfo, error: channelsError } = await supabase
     .from("project_channels")
@@ -61,6 +68,7 @@ export default async function ProjectLeftPanel() {
     console.error(channelsError);
     return null;
   }
+  // console.log(channelsInfo);
   // console.log("Channels Info:", channelsInfo);
 
   // Fetch discussions with associated chats
@@ -109,6 +117,7 @@ export default async function ProjectLeftPanel() {
   return (
     <ProjectLeftPanelClient
       projectInfo={projectInfo}
+      categoriesInfo={categories}
       channelsInfo={channelsInfo}
       staticLinks={staticLinks}
       icons={{ chat, kanban, discussion, speaker }}

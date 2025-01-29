@@ -4,17 +4,20 @@ import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowLeft } from "react-icons/fa6";
+import { FaArrowLeft, FaPlus } from "react-icons/fa6";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { BiChevronDown } from "react-icons/bi";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
-import CreateChannelModal from "./functions/createChannel";
+import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
+import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
 import { useNavigation } from "@/lib/store/navigation";
+import cn from "classnames";
 
-export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
+export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
   const router = useRouter();
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
   const [categoryChosen, setCategoryChosen] = useState("");
   const [isLoaded, setIsLoaded] = useState(loaded);
   const { setCategoryID, setChannelID, setChannelUUID, clearNavigation } = useNavigation();
@@ -33,8 +36,7 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
   let currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");
   // console.log("Current Tab Route", currentTabRoute)
 
-  function openCreateChannelModal({ chosenCategory }) {
-    setCategoryChosen(chosenCategory);
+  function openCreateChannelModal() {
     onOpen();
   }
 
@@ -54,14 +56,14 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
     updateLastPressed();
   }, []);
 
-  useEffect(() => {
-    // Clear navigation state only when route changes (not on page refresh)
-    return () => {
-      if (window.location.pathname !== router.asPath) {
-        clearNavigation();
-      }
-    };
-  }, [router.asPath, clearNavigation]);
+  // useEffect(() => {
+  //   // Clear navigation state only when route changes (not on page refresh)
+  //   return () => {
+  //     if (window.location.pathname !== router.asPath) {
+  //       clearNavigation();
+  //     }
+  //   };
+  // }, [router.asPath, clearNavigation]);
 
   return (
     <>
@@ -135,79 +137,110 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
             </Skeleton>
           </div>
 
-          <div className="py-2.5">
-            {Object.entries(channelsByCategory).map(([categoryName, channels]) => (
-              <div key={categoryName}>
-                <nav className="mx-5 mb-2.5 flex items-center justify-between text-white/50">
-                  <h3 className="font-medium">{categoryName}</h3>
-                  <div className="flex items-center gap-1">
-                    <button onClick={() => openCreateChannelModal({ chosenCategory: categoryName })}>
-                      {/* Plus */}
-                      <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-                      </svg>
-                      <span className="sr-only">Create a new channel</span>
-                    </button>
-                    <BiChevronDown className="text-2xl" />
-                  </div>
-                </nav>
+          {/* Categories and Channels */}
+          <div className="flex flex-col gap-6">
+            {categoriesInfo?.map((category) => {
+              const categoryChannels = channelsInfo?.filter((channel) => channel.channel_parent === category.id);
+              console.log("Category", category);
+              console.log("Category Channels", categoryChannels);
+              return (
+                <div key={category.id} className="flex flex-col gap-2">
+                  <nav className="mx-5 mb-1 flex items-center justify-between text-white/50">
+                    <h3 className="font-medium">{category.category_name}</h3>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          openCreateChannelModal();
+                          setCategoryID(category.id);
+                        }}
+                        className="rounded-lg p-1 transition-colors hover:bg-blackLight"
+                      >
+                        <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                        </svg>
+                      </button>
+                      <Dropdown>
+                        <DropdownTrigger>
+                          <button className="rounded-lg p-1 transition-colors hover:bg-blackLight">
+                            <HiDotsHorizontal className="text-lg text-white/50" />
+                          </button>
+                        </DropdownTrigger>
+                        <DropdownMenu
+                          aria-label="Static Actions"
+                          className="bg-blackLight text-white"
+                          itemClasses={{
+                            base: "rounded-lg data-[hover=true]:bg-blackLighter data-[hover=true]:text-white outline-none",
+                          }}
+                        >
+                          <DropdownItem key="edit">Edit Category</DropdownItem>
+                          <DropdownItem key="delete" className="text-danger" color="danger">
+                            Delete Category
+                          </DropdownItem>
+                        </DropdownMenu>
+                      </Dropdown>
+                    </div>
+                  </nav>
+                  {/* Channels */}
+                  <div className="flex w-11/12 flex-col gap-1">
+                    {categoryChannels?.map((channel) => {
+                      const channelType = channel.channel_type.toLowerCase();
+                      const isDiscussion = channelType === "discussion";
+                      const isChat = channelType === "chat";
+                      const isKanban = channelType === "kanban board";
+                      console.log("Channel", channel);
 
-                {channels.map((channel) => (
-                  <div key={channel.id}>
-                    <Link
-                      onClick={() => {
-                        if (!channel.project_categories?.id || !channel.id || !channel.channel_id) return;
-                        setCategoryID(channel.project_categories.id);
-                        setChannelID(channel.id);
-                        setChannelUUID(channel.channel_id);
-                        updateLastPressed();
-                      }}
-                      href={`/project/${projectInfo?.name}/${categoryName}/${
-                        channel.channel_type === "discussion"
-                          ? `Discussion?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.channel_parent)}`
-                          : `${channel.channel_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(channel.channel_parent)}`
-                      }`}
-                      className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 text-base font-medium hover:bg-[#222] ${
-                        currentTabRoute === channel.channel_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
-                      }`}
-                    >
-                      <div className={`${currentTabRoute === channel.channel_name ? "opacity-100" : "opacity-75"}`}>
-                        {channel.channel_type === "Chat" && <Image alt="Chat Icon" className="size-6" src={icons.chat} />}
-                        {channel.channel_type === "Kanban Board" && <Image alt="Kanban Icon" className="size-6" src={icons.kanban} />}
-                        {channel.channel_type === "discussion" && <Image alt="Discussion Icon" className="size-6" src={icons.discussion} />}
-                        {channel.channel_type === "Voice Chat" && <Image alt="Voice Icon" className="size-6" src={icons.speaker} />}
-                      </div>
-                      {channel.channel_type === "discussion" && <>Discussions</>}
-                    </Link>
-
-                    {channel.channel_type === "discussion" && (
-                      <div className="flex flex-col">
-                        {channel.channel_type === "discussion" &&
-                          discussionsInfo
-                            .filter((disc) => disc.channel_parent === channel.channel_id)
-                            .map((disc) => (
-                              <Link
-                                key={disc.id}
-                                href={`/project/${projectInfo?.name}/${categoryName.replace(/\s+/g, "_")}/${channel.channel_name.replace(/\s+/g, "_")}/${disc.discussion_name.replace(/\s+/g, "_")}?type=${channel.channel_type.toLowerCase().replace(/\s+/g, "_")}&id=${btoa(disc.chat_relation)}`}
-                                className={`mx-2.5 ml-8 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
-                                  currentTabRoute === disc.discussion_name ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
-                                }`}
-                              >
-                                {disc.discussion_name}
-                              </Link>
-                            ))}
-                      </div>
-                    )}
+                      return (
+                        <>
+                          <Link
+                            key={channel.id}
+                            href={`/project/${projectInfo?.name}/${category.category_name}/${isDiscussion ? "Discussion" : "Main"}/?type=${channelType}&id=${btoa(channel.id)}`}
+                            className={cn(
+                              "group mx-2 flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-blackLighter",
+                              pathname.includes(btoa(channel.id)) && "bg-[#222]/40",
+                            )}
+                            onClick={() => {
+                              setCategoryID(category.id);
+                              setChannelID(channel.id);
+                              setChannelUUID(channel.channel_id);
+                            }}
+                          >
+                            {isDiscussion ? (
+                              <Image src={icons.discussion} alt="Discussion" className="size-5 text-white/50" />
+                            ) : isChat ? (
+                              <Image src={icons.chat} alt="Chat" className="size-5 text-white/50" />
+                            ) : (
+                              <Image src={icons.kanban} alt="Kanban" className="size-5 text-white/50" />
+                            )}
+                            <span className="text-sm text-white">{channel.channel_name}</span>
+                          </Link>
+                          {/* {isDiscussion && (
+                            <Link
+                              key={channel.id}
+                              href={`/project/${projectInfo?.name}/${category.category_name}/${isDiscussion ? "Discussion" : `${channel.channel_name}`}/?type=${channelType}&id=${btoa(channel.id)}`}
+                              className={`mx-2.5 ml-8 mt-4 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
+                                pathname.includes(btoa(channel.id)) ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
+                              }`}
+                            >
+                              {channel.channel_name}
+                            </Link>
+                          )} */}
+                        </>
+                      );
+                    })}
                   </div>
-                ))}
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className="border-t border-blackLight">
+          <button onClick={onOpen2} className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-blackLighter">
+            <FaPlus className="text-xl" />
+            <h1 className="text-sm font-bold">New Category</h1>
+          </button>
           <button
             onClick={() => router.push(`/project/${projectInfo?.name}`)}
-            className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-[#222]/40"
+            className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-blackLighter"
           >
             <FaArrowLeft className="text-xl" />
             <h1 className="text-sm font-bold">Back to Project Home</h1>
@@ -218,20 +251,39 @@ export default function ProjectLeftPanelClient({ projectInfo, channelsInfo, stat
         isOpen={isOpen}
         onOpenChange={onOpenChange}
         backdrop="opaque"
-        size="2xl"
+        size="xl"
         hideCloseButton
-        scrollBehavior="inside"
+        scrollBehavior="outside"
         isDismissable={true}
         classNames={{
-          base: "bg-black rounded-3xl",
-          header: "border border-blackLighter",
-          body: "py-6",
+          base: "bg-black border border-blackLighter rounded-3xl",
+          wrapper: "overflow-hidden",
+          body: "p-0",
           footer: "border-t border-blackLighter",
           closeButton: "hover:bg-white/5 active:bg-white/10",
           backdrop: "bg-black/50",
         }}
       >
-        <ModalContent>{(onClose) => <CreateChannelModal prjName={projectInfo?.name} category={categoryChosen} onClose={onClose} />}</ModalContent>
+        <ModalContent>{(onClose) => <CreateChannelModal onClose={onClose} />}</ModalContent>
+      </Modal>
+      <Modal
+        isOpen={isOpen2}
+        onOpenChange={onOpenChange2}
+        backdrop="opaque"
+        size="xl"
+        hideCloseButton
+        scrollBehavior="outside"
+        isDismissable={true}
+        classNames={{
+          base: "bg-black border border-blackLighter rounded-3xl",
+          wrapper: "overflow-hidden",
+          body: "p-0",
+          footer: "border-t border-blackLighter",
+          closeButton: "hover:bg-white/5 active:bg-white/10",
+          backdrop: "bg-black/50",
+        }}
+      >
+        <ModalContent>{(onClose) => <CreateCategoryModal onClose={onClose} />}</ModalContent>
       </Modal>
     </>
   );
