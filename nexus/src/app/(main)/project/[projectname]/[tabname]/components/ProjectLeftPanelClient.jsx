@@ -141,8 +141,8 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
           <div className="flex flex-col gap-6">
             {categoriesInfo?.map((category) => {
               const categoryChannels = channelsInfo?.filter((channel) => channel.channel_parent === category.id);
-              console.log("Category", category);
-              console.log("Category Channels", categoryChannels);
+              // console.log("Category", category);
+              // console.log("Category Channels", categoryChannels);
               return (
                 <div key={category.id} className="flex flex-col gap-2">
                   <nav className="mx-5 mb-1 flex items-center justify-between text-white/50">
@@ -187,7 +187,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                       const isDiscussion = channelType === "discussion";
                       const isChat = channelType === "chat";
                       const isKanban = channelType === "kanban board";
-                      console.log("Channel", channel);
+                      // console.log("Channel", channel);
 
                       return (
                         <>

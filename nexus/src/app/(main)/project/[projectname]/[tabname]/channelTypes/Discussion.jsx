@@ -43,6 +43,7 @@ export default async function DiscussionBoard({ channelID }) {
     // console.log("Fetched Discussions:", data);
     if (error) throw error;
     discussions = data;
+    console.log("Discussions:", discussions);
     // console.log("Fetched Discussions:", discussions);
     avatarUrls = await usersInDiscussionAvatarUrls(channelID);
 

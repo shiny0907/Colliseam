@@ -4,7 +4,8 @@ import { NextResponse, NextRequest } from "next/server";
 export async function POST(request: NextRequest) {
   try {
     const supabase = createClient();
-    // const { data: { user }, error: userError } = await supabase.auth.getUser();
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    console.log("User", user);
     // if (userError) throw userError;
 
     const { projectID, discussionName, description, channelID, channelUUID, categoryID, userID } = await request.json();
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
       .insert([{
         type: "discussion",
         project_id: Number(projectID),
-        channel_id: channelID 
+        channel_id: channelUUID 
       }])
       .select()
       .single();

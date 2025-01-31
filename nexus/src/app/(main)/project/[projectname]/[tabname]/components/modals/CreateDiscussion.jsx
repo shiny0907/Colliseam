@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
+import { useUser } from "@/lib/store/user";
 import { useNavigation } from "@/lib/store/navigation";
 import { toast } from "sonner";
 import { Filter } from "bad-words";
 
 export default function CreateDiscussion({ onClose }) {
-  const { project, members, isLoading, error, refreshProject } = useProject();
+  const { project, isLoading, error, refreshProject } = useProject();
   const router = useRouter();
   const pathname = usePathname();
   const [title, setTitle] = useState("");
@@ -16,7 +17,9 @@ export default function CreateDiscussion({ onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { channelID, channelUUID, categoryID } = useNavigation((state) => state);
-  console.log("Channel ID:", channelID, "Category ID:", categoryID);
+  const { user } = useUser();
+  console.log("User:", user);
+  console.log("Channel ID:", channelID, "Category ID:", categoryID, "Channel UUID:", channelUUID);
 
   const filter = new Filter();
 
@@ -93,6 +96,7 @@ export default function CreateDiscussion({ onClose }) {
           channelID: channelID,
           channelUUID: channelUUID,
           categoryID: categoryID,
+          userID: user.id,
         }),
       });
 
