@@ -63,6 +63,7 @@ export async function middleware(request: NextRequest) {
     const supabase = createClient();
     let userLoggedIn = await checkUserLoggedIn();
     let username: string | null = null;
+    let aboutme: any;
 
     const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
@@ -75,7 +76,7 @@ export async function middleware(request: NextRequest) {
     if (user) {
         const { data: userData, error: userError } = await supabase
             .from("profiles")
-            .select("username")
+            .select("username, aboutme")
             .eq("id", user.id)
             .single();
 
@@ -84,6 +85,7 @@ export async function middleware(request: NextRequest) {
             return NextResponse.error();
         }
         username = userData.username;
+        aboutme = userData.aboutme;
     }
 
     // Protected route checks
@@ -108,11 +110,11 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(new URL("/home", request.url));
     }
 
-    if (userLoggedIn && username !== "NULL" && pathname === "/accounts/setup") {
+    if (userLoggedIn && !username?.toString().includes("user0") && pathname === "/accounts/setup") {
         return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
     }
 
-    if (userLoggedIn && username === "NULL" && pathname.startsWith("/home")) {
+    if (userLoggedIn && username?.toString().includes("user0") && pathname.startsWith("/home")) {
         return NextResponse.redirect(new URL("/accounts/setup", request.url));
     }
 

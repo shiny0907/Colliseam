@@ -9,8 +9,12 @@ const SignInWithGoogleButton = () => {
   return (
     <button
       className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5 hover:border-white/50 hover:bg-white/10"
-      onClick={() => {
-        signInWithGoogle();
+      onClick={async () => {
+        try {
+          await signInWithGoogle();
+        } catch (error) {
+          console.error("Failed to sign in with Google:", error);
+        }
       }}
     >
       <Image src={Google} className="size-6" alt="Google Logo" />

@@ -8,8 +8,11 @@ import Logo from "../../../../public/nexusbrand/newLogo.png";
 
 import { motion } from "framer-motion";
 import { FastAverageColor } from "fast-average-color";
+import { toast } from "sonner";
+import Filter from "leo-profanity";
 
 import DummyPost from "./DummyPost";
+import { GroqService } from "@/lib/services/groq";
 
 // Profile example
 const Profile = {
@@ -37,6 +40,12 @@ const Profile = {
 export default function SetupProfile() {
   const router = useRouter();
   const supabase = createClient();
+  const systemPrompt = `You are a profanity checker. Reply with yes or no. If there is any profanity in the text, reply with yes and if not, reply with no. Do not return any mdx formatting.`;
+
+  // Initialize profanity filter with English dictionary
+  Filter.loadDictionary("en");
+  // Add any additional words you want to check for
+  Filter.add(["inappropriate", "offensive"]); // Add your custom words
 
   // Banner and Image background
   const avatarEntry = useRef(null);
@@ -57,6 +66,7 @@ export default function SetupProfile() {
 
   const [questionNumber, setQuestionNumber] = useState(1);
   const [error, setError] = useState(null);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const [cutOffMetrics, setCutOffMetrics] = useState({});
 
@@ -99,42 +109,58 @@ export default function SetupProfile() {
     dateCreated: new Date(),
   });
 
-  const validateQuestion = () => {
+  const validateQuestion = async () => {
     setError(null);
     console.log("Validating question number:", questionNumber);
 
     switch (questionNumber) {
       case 0:
         return true;
-        break;
       case 1:
-        if (user.username === "") {
-          setError("Username cannot be empty");
+        if (user.username === "" || user.fullname === "") {
+          setError("Please enter your username and/or your full name");
           console.log("Validation failed: Username cannot be empty");
           return false;
         } else if (user.username.length < 5) {
           setError("Username must be at least 5 characters long");
-          console.log("Validation failed: Username must be at least 3 characters long");
+          console.log("Validation failed: Username must be at least 5 characters long");
           return false;
         } else if (user.username.length > 15) {
           setError("Username must be at most 15 characters long");
           console.log("Validation failed: Username must be at most 15 characters long");
           return false;
         } else if (!/^[a-zA-Z0-9_]*$/.test(user.username)) {
-          setError("Username must only contain letters, numbers, and underscores");
+          setError("Username must only contain letters, numbers, or underscores");
           console.log("Validation failed: Username must only contain letters, numbers, and underscores. No spaces.");
           return false;
         } else if (checkUsername() === false) {
           console.log("Validation failed: Username already exists");
           return false;
+        } else {
+          setError("Checking username...");
+          try {
+            const isProfane = await checkProfanity(user.username);
+            if (isProfane) {
+              setError("Username contains inappropriate content");
+              toast.error("Please choose an appropriate username");
+              console.log("Validation failed: Username contains inappropriate content");
+              return false;
+            }
+            setError(null);
+            return true;
+          } catch (error) {
+            console.error("Profanity check error:", error);
+            setError("Unable to validate username at this time. Please try again.");
+            return false;
+          }
         }
         break;
       case 2:
-        if (error !== null) {
-          setError("Please go back and enter a valid username");
-          gobackQuestion();
-          return false;
-        }
+        // if (error !== null) {
+        //   setError("Please go back and enter a valid username");
+        //   gobackQuestion();
+        //   return false;
+        // }
         if (user.full_name === "") {
           setError("Full name cannot be empty");
           console.log("Validation failed: Full name cannot be empty");
@@ -150,9 +176,9 @@ export default function SetupProfile() {
         }
         break;
       case 3:
-        if (avatar === null) {
-          setError("Please upload an avatar");
-          console.log("Validation failed: Please upload an avatar");
+        if (!user.aboutme?.title?.trim() || !user.aboutme?.subtitle?.trim()) {
+          setError("Please enter your profession and/or years of experience");
+          console.log("Validation failed: Please enter your profession and/or years of experience");
           return false;
         }
         break;
@@ -198,6 +224,7 @@ export default function SetupProfile() {
         console.log("Unexpected question number: ", questionNumber);
         return false;
     }
+    console.log("Validate passed");
     return true;
   };
 
@@ -214,9 +241,39 @@ export default function SetupProfile() {
     }
   };
 
-  const advanceQuestion = () => {
-    if (questionNumber === 5) return;
+  const checkProfanity = async (text) => {
+    const response = await fetch("/api/ai", {
+      method: "POST",
+      body: JSON.stringify({
+        prompt: text,
+        config: {
+          model: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K",
+          temperature: 0.7,
+          top_p: 0.95,
+          frequency_penalty: 0.1,
+          presence_penalty: 0.1,
+          max_tokens: 4096,
+          stop_sequences: ["Human:", "Assistant:"],
+          system_prompt: systemPrompt,
+        },
+        format: false,
+      }),
+    });
+    const data = await response.json();
+    console.log("Check profanity:", data?.result);
+    return data?.result.toString() === "yes";
+  };
 
+  const advanceQuestion = async () => {
+    setIsProcessing(true);
+    if (!(await validateQuestion())) {
+      setIsProcessing(false);
+      return;
+    }
+    if (questionNumber === 5) {
+      setIsProcessing(false);
+      return;
+    }
     // if (questionNumber === 1) {
     //   if (validateQuestion() === false) {
     //     console.log("Validation failed. Not advancing.");
@@ -234,6 +291,7 @@ export default function SetupProfile() {
     //   }
     // }
     setQuestionNumber((prev) => prev + 1);
+    setIsProcessing(false);
   };
 
   const gobackQuestion = () => {
@@ -318,7 +376,7 @@ export default function SetupProfile() {
           <article className={`${questionNumber === 1 ? `visible` : `hidden`} flex h-full flex-col justify-center gap-6`}>
             <div>
               <label htmlFor="name" className="mb-2 block font-bold">
-                Display Name
+                Display or Full Name
                 <sup className="ml-px text-xs text-red-500">*</sup>
               </label>
 
@@ -469,6 +527,14 @@ export default function SetupProfile() {
                     onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
                   />
                 )}
+                {!avatar && (
+                  <img
+                    src={"https://placehold.co/200"}
+                    alt="Avatar"
+                    className="absolute left-0 top-0 z-10 size-32 rounded-full border-[3px] border-black"
+                  />
+                )}
+
                 <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
               </label>
               <h1 className="mb-2 font-bold">
@@ -488,8 +554,12 @@ export default function SetupProfile() {
             >
               Back
             </button>
-            <button onClick={questionNumber === 5 ? createProfile : advanceQuestion} className={`button bg-primary/70 hover:bg-primary`}>
-              {questionNumber === 5 ? "Create Profile" : "Next"}
+            <button
+              onClick={questionNumber === 5 ? createProfile : advanceQuestion}
+              className={`button bg-primary/70 hover:bg-primary ${isProcessing ? "opacity-50 cursor-not-allowed" : ""}`}
+              disabled={isProcessing}
+            >
+              {questionNumber === 5 ? "Create Profile" : isProcessing ? "Processing..." : "Next"}
             </button>
           </div>
 

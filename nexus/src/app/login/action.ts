@@ -35,9 +35,15 @@ export async function signup(formData: FormData) {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
   };
-  // console.log(data);
 
-  const { error } = await supabase.auth.signUp(data);
+  const { data: { user }, error } = await supabase.auth.signUp({
+    email: data.email,
+    password: data.password,
+    // options: {
+    //   emailRedirectTo: `${process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://colliseam.com"}/accounts/setup`,
+    // },
+  });
+  console.log("User ID:", user?.id);
   console.log("Error with sign up: " + error?.message, "Error code: " + error?.code);
 
   if (error) {
@@ -50,6 +56,7 @@ export async function signup(formData: FormData) {
 
 export async function signInWithGoogle() {
   const supabase = createClient();
+
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
@@ -57,31 +64,32 @@ export async function signInWithGoogle() {
         access_type: "offline",
         prompt: "consent",
       },
-      redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`, // Callback route
+      redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`,
     },
   });
 
   if (error) {
-    console.log(error);
+    console.error("Error signing in with Google:", error);
     redirect("/error");
   }
+
+  // Redirect to the OAuth URL provided by Supabase
   redirect(data.url);
 }
 
 export async function signInWithGithub() {
   const supabase = createClient();
+
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'github',
     options: {
-      redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`, // Callback route
+      redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`,
     },
   });
 
-  if (error) {
-    console.log(error);
-    redirect("/error");
-  }
-  redirect(data.url);
+  if (error) throw error;
+
+  return data;
 }
 
 

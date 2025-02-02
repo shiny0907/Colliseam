@@ -48,7 +48,8 @@ function getService(model: AIModel) {
 
 export async function POST(request: Request) {
   try {
-    const { prompt, config, messages } = await request.json();
+    const { prompt, config, messages, format = true } = await request.json();
+    console.log("Format", format)
     
     if (!prompt) {
       return NextResponse.json(
@@ -163,7 +164,7 @@ export async function POST(request: Request) {
     };
     // console.log("Completion Response:", completionResponse)
     // Format the response as Markdown 
-    const markdownResponse = await formatAIResponseToMarkdown(completionResponse.content);
+    const markdownResponse = format ? await formatAIResponseToMarkdown(completionResponse.content) : completionResponse.content;
     // console.log("Completion Response Processed:", markdownResponse)
 
     return NextResponse.json({ result: markdownResponse });

@@ -6,7 +6,7 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const next = searchParams.get("next") ?? "/home";
 
-  const supabase = await createClient();
+  const supabase = createClient();
 
   // Check if a code is provided (Google / Githuyb OAuth flow)
   if (code) {
@@ -21,6 +21,8 @@ export async function GET(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  console.log("Callback called. User: " + user);
 
   if (user) {
     const forwardedHost = request.headers.get("x-forwarded-host");
@@ -37,5 +39,5 @@ export async function GET(request: NextRequest) {
   }
 
   // If no user session is found
-  return NextResponse.redirect(`${origin}/login`);
+  return NextResponse.redirect(`${origin}/accounts/login`);
 }

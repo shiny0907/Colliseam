@@ -73,6 +73,7 @@
     "interval-hooks": "^0.2.0",
     "jotai": "^2.11.1",
     "katex": "^0.16.21",
+    "leo-profanity": "^1.7.0",
     "leva": "^0.9.35",
     "lodash.debounce": "^4.0.8",
     "lucide-react": "^0.469.0",

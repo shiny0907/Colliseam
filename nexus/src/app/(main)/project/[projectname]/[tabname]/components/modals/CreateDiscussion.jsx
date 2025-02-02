@@ -105,7 +105,7 @@ export default function CreateDiscussion({ onClose }) {
         throw new Error(error.message || "Failed to create discussion");
       }
 
-      const data = await response.json();
+      // const data = await response.json();
       const encodedId = btoa(categoryID.toString());
       toast.success("Discussion created successfully");
       router.push(`${pathname}?type=discussion&id=${encodedId}`);
