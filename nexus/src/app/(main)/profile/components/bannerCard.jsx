@@ -1,13 +1,14 @@
 "use client";
+import Loading from "../../ui/components/loading";
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { FastAverageColor } from "fast-average-color";
-import Loading from "../../ui/components/loading";
 import { Follow, Portfolio, Message, Edit } from "../../ui/components/profileIcons";
 import { UserFollowButton } from "../../ui/components/followButtons";
 import { FaCheck } from "react-icons/fa6";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { useRouter } from "next/navigation";
+import { useFollowUpdate } from "@/app/(main)/utils/globalStates";
 
 export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, initialFollowing, isFollowedBy, isSelf }) {
   const supabase = createClient();
@@ -16,7 +17,14 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
 
   const [bannerBackground, setBannerBackground] = useState(null);
   const [disableButton, setDisableButton] = useState(false);
+  const { followUpdated, setFollowUpdated } = useFollowUpdate();
   // const [dmCreated, setDmCreated] = useState(true);
+
+  useEffect(() => {
+    if (followUpdated) {
+      setFollowUpdated(false);
+    }
+  }, [followUpdated]);
 
   useEffect(() => {
     if (!bannerUrl) {
@@ -29,7 +37,10 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
   }, [bannerUrl, avatarUrl]);
 
   const checkDMCreated = async () => {
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
     try {
       // person you're trying to message is the recipient
       // user who is recieving the message is the recipient
@@ -66,20 +77,20 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
           {
             id: user.id,
             recipient_id: profileData[0].id,
-            blocked: false
+            blocked: false,
           },
         ])
         .select();
       if (error) throw error;
-        
+
       const { data: data2, error: error2 } = await supabase
         .from("messages_list")
         .insert([
           {
             id: profileData[0].id,
             recipient_id: user.id,
-            blocked: false
-          }
+            blocked: false,
+          },
         ])
         .select();
 
@@ -129,6 +140,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
                 targetUsername={username}
                 initialIsFollowing={initialFollowing}
                 initialIsFollowed={isFollowedBy}
+                reload={followUpdated}
                 classNames={{
                   base: "mr-2",
                 }}

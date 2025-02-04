@@ -228,6 +228,7 @@ export default function LoginPage() {
                 />
               </div>
               <button 
+                type="button"
                 className="w-full text-right text-xs text-primary"
                 onClick={handleResetPassword}
               >

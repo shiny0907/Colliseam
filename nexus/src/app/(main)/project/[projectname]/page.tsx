@@ -1,16 +1,19 @@
-import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
+import { createClient } from "@/utils/supabase/server";
 import Panel1 from "@/app/(main)/project/components/Panel1";
 import Panel2 from "@/app/(main)/project/components/Panel2";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: `Nexus | Project`,
-  description: "One of the many projects on Nexus. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
-};
+export async function generateMetadata({ params }: { params: { projectname: string } }): Promise<Metadata> {
+  return {
+    title: `Colliseam | ${params.projectname}'s Project Page`,
+    description: `${params.projectname} is one of the many projects on Colliseam. Check out their project page to get more information on their project, and how you can get involved!`,
+  };
+}
 
 export default async function ProjectPage({ params }: { params: any }) {
   const supabase = createClient();
+
   let projectExists = false;
   const { data: projectsData, error } = await supabase.from("projects").select("*");
 

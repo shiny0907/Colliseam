@@ -1,18 +1,21 @@
+//@ts-nocheck
 "use client";
 
 import { createClient } from "@/utils/supabase/client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
 export function UserFollowButton({
   targetUsername,
   initialIsFollowing,
   initialIsFollowed,
+  reload,
   classNames,
 }: {
   targetUsername: string;
   initialIsFollowing: boolean;
   initialIsFollowed: boolean;
+  reload?: boolean;
   classNames?: {
     base?: string;
     follow?: string;
@@ -25,12 +28,25 @@ export function UserFollowButton({
 
   const supabase = createClient();
 
+  useEffect(() => {
+    if (reload) {
+      checkFollow();
+    }
+  }, [reload]);
+
   async function handleFollow() {
     setIsLoading(true);
     const { data, error } = await supabase.rpc("toggle_follow", { target_username: targetUsername });
     if (error) console.error(error);
 
     setIsLoading(false);
+    setIsFollowing(data);
+  }
+
+  async function checkFollow() {
+    const { data, error } = await supabase.rpc("is_following", { target_username: targetUsername });
+    if (error) console.error(error);
+
     setIsFollowing(data);
   }
 

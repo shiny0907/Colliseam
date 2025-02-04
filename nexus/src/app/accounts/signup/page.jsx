@@ -73,18 +73,9 @@ export default function SignUpPage() {
     let validationErrors = {
       email: "",
       password: "",
-      // username: '',
       // name: '',
       all: "",
     };
-
-    // if (username === '') {
-    //   validationErrors.username = 'Please fill in this field.';
-    // } else if (!isValidUsername(username)) {
-    //   validationErrors.username = 'Username must be 1-12 characters long and contain no symbols or spaces.';
-    // } else if (username.length < 5) {
-    //   validationErrors.username = 'Username must be at least 5 characters long.';
-    // }
 
     const accExists = async () => {
       const exists = await accountExists(email);

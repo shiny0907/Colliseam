@@ -44,3 +44,21 @@ export async function getAvatarUrlByUsername(username) {
         return false;
     }
 }
+
+export async function getUserIDByUsername(username) {
+    try {
+        const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username).single();
+        if (profileError) {
+            console.log("Error getting profile data from userIDtoUsername:", profileError.message);
+            throw profileError;
+        }
+        if (!profileError) {
+            console.log("Profile username:", profileData.username);
+            console.log("Username from profile data:", profileData.username);
+            return profileData.id;
+        }
+    } catch (error) {
+        console.log("Error getting profile data:", error.message);
+        return false;
+    }
+}

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
+import { usePostUpdate } from "@/app/(main)/utils/globalStates";
 import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
@@ -10,6 +11,7 @@ export default function PersonalizedFeed({
   sortDirection = "next",
   includesAllTags = [],
   includesAnyTags = [],
+  includesAllPosts = null,
   project = null,
   viewMode = "Big",
   initialLimit = 10,
@@ -17,8 +19,10 @@ export default function PersonalizedFeed({
 }) {
   const [feed, setFeed] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [cursor, setCursor] = useState(null);
+  const [cursorOldest, setCursorOldest] = useState(null);
+  const [cursorNewest, setCursorNewest] = useState(null);
   const [hasMore, setHasMore] = useState(true);
+  const { postUpdated, setPostUpdated } = usePostUpdate();
 
   const observerRef = useRef();
   const sentinelRef = useRef(null);
@@ -45,8 +49,11 @@ export default function PersonalizedFeed({
     const { data, error } = await supabase.rpc("get_posts", {
       search_query: searchQuery,
       includes_all_tags: includeAllTagsData.map((tag) => tag.name),
+      includes_all_posts: includesAllPosts,
       sort_by: sortBy,
-      cursor: cursor,
+      cursor_oldest: cursorOldest,
+      cursor_newest: cursorNewest,
+      project_id: project,
       direction: sortDirection,
       result_limit: initialLimit,
     });
@@ -71,12 +78,13 @@ export default function PersonalizedFeed({
     if (data.length === 0) {
       setHasMore(false);
     } else {
-      setCursor(data[data.length - 1].date_created);
+      if (!cursorNewest || data[0].date_created > cursorNewest) setCursorNewest(data[0].date_created);
+      setCursorOldest(data[data.length - 1].date_created);
       setFeed((prevFeed) => [...prevFeed, ...translateData(data, userData)]);
     }
 
     setLoading(false);
-  }, [supabase, searchQuery, sortBy, cursor, includesAllTags]);
+  }, [supabase, searchQuery, sortBy, cursorOldest, includesAllTags]);
 
   useEffect(() => {
     if (loading) return;
@@ -102,6 +110,25 @@ export default function PersonalizedFeed({
       }
     };
   }, [fetchData, hasMore, loading]);
+
+  useEffect(() => {
+    if (postUpdated) {
+      setFeed([]);
+      setCursorOldest(null);
+      setCursorNewest(null);
+      setHasMore(true);
+      setPostUpdated(false);
+    }
+  }, [
+    postUpdated,
+    sortDirection,
+    sortBy,
+    JSON.stringify(includesAllTags),
+    JSON.stringify(includesAnyTags),
+    JSON.stringify(includesAllPosts),
+    project,
+    searchQuery,
+  ]);
 
   const translateData = (data, userData) => {
     return data.map((item) => {

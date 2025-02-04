@@ -27,6 +27,8 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
         result_limit: 1000,
       });
 
+      console.log(personalPostData);
+
       const postsUpvoted = personalPostData.posts_upvoted;
       const postsDownvoted = personalPostData.posts_downvoted;
       const postsSaved = personalPostData.posts_saved;
@@ -115,9 +117,9 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
   return (
     <>
       {posts.length > 0 ? (
-        <div className="flex w-full flex-col overflow-x-hidden">
+        <div className="flex w-full flex-col">
           {posts.map((post, index) => (
-            <Post key={index} {...post} />
+            <Post key={post.bodyData.postID} {...post} />
           ))}
         </div>
       ) : (

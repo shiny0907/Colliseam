@@ -1,22 +1,26 @@
 "use client";
 import Link from "next/link";
-import { useState, useContext } from "react";
+import { useContext } from "react";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 
 import { Home, HomeFilled, Explore, ExploreFilled, Project, ProjectFilled, Messages, MessagesFilled, Bell, BellFilled } from "./icons";
-import CreatePost from "../../functionality/createpost/CreatePost";
+import { IoGrid, IoGridOutline } from "react-icons/io5";
 
+import CreatePost from "../../functionality/createpost/CreatePost";
+import ToolsGrid from "../tools/ToolsGrid";
 import { Tooltip } from "@nextui-org/tooltip";
 
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
   const { isToggled, toggleState } = useContext(GlobalStateContext);
 
   const pathname = usePathname();
+  const router = useRouter();
 
   return (
     <>
@@ -96,6 +100,32 @@ export default function LeftPnlSect1() {
           </Tooltip>
         </button>
 
+        {/* Tools/Navigation */}
+        <button
+          onClick={() => router.push(`/seamai`)}
+          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${
+            isOpen2 ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"
+          }`}
+        >
+          <Tooltip
+            offset={35}
+            placement="right"
+            showArrow={true}
+            classNames={{
+              base: [
+                // arrow styles
+                "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+              ],
+              content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+            }}
+            content={"SeamAI Dashboard"}
+          >
+            <div className="flex size-8 items-center justify-center">
+              {isOpen2 ? <IoGrid className={!isOpen2 ? "hidden" : ""} /> : <IoGridOutline className={isOpen2 ? "hidden text-xl" : "text-xl"} />}
+            </div>
+          </Tooltip>
+        </button>
+
         <Tooltip
           offset={25}
           placement="right"
@@ -129,6 +159,22 @@ export default function LeftPnlSect1() {
           }}
         >
           <ModalContent>{(onClose) => <CreatePost closeCreatePost={onClose} />}</ModalContent>
+        </Modal>
+
+        <Modal
+          isOpen={isOpen2}
+          onOpenChange={onOpenChange2}
+          size="2xl"
+          hideCloseButton
+          isDismissable={false}
+          scrollBehavior="inside"
+          classNames={{
+            container: "scrollbar-thin",
+            backdrop: "bg-black/60 pointer-events-none",
+            body: "pointer-events-none",
+          }}
+        >
+          <ModalContent>{(onClose) => <ToolsGrid onClose={onClose} />}</ModalContent>
         </Modal>
       </div>
     </>

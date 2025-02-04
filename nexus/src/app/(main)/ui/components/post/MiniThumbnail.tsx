@@ -1,3 +1,4 @@
+//@ts-nocheck
 "use client";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 import { MdPhotoLibrary } from "react-icons/md";

@@ -8,6 +8,7 @@ import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@nextui-org/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
+import { usePostUpdate } from "@/app/(main)/utils/globalStates";
 
 export default function PostHeader({
   isSelf,
@@ -28,6 +29,7 @@ export default function PostHeader({
   postID,
   showAllTags,
 }: headerData) {
+  const { setPostUpdated } = usePostUpdate();
   const deleteModal = useDisclosure();
   const supabase = createClient();
   const deletePost = async () => {
@@ -35,6 +37,7 @@ export default function PostHeader({
     if (error) {
       console.log("Error deleting post: ", error.message);
     }
+    setPostUpdated(true);
     deleteModal.onClose();
   };
 
@@ -80,7 +83,7 @@ export default function PostHeader({
             </ProfileTooltip>
 
             <time className="pointer-events-none ml-2 text-xs font-medium opacity-75">
-              <TimeAgo date={time} />
+              <TimeAgo minPeriod={5} date={time} />
             </time>
           </div>
           <ScrollShadow className="no-scrollbar flex w-full items-center gap-1" orientation="horizontal" isEnabled={showAllTags} size={80} offset={1}>

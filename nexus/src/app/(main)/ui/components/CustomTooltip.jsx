@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import LinesEllipsis from "react-lines-ellipsis";
-import { Message } from "./profileIcons";
 import Spinner from "@/app/(main)/ui/components/spinner";
+import { Message } from "./profileIcons";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { Tooltip } from "@nextui-org/react";
+import { useFollowUpdate } from "@/app/(main)/utils/globalStates";
+
 import logo from "../../../../../public/nexusbrand/iconTransparentbg.svg";
 
 export function ProfileTooltip({
@@ -31,6 +33,7 @@ export function ProfileTooltip({
   const [isFollowHovered, setIsFollowHovered] = useState(false);
   const [numFollowers, setNumFollowers] = useState(userFollowers || 0);
   const [numFollowing, setNumFollowing] = useState(userFollowing || 0);
+  const { followUpdated, setFollowUpdated } = useFollowUpdate();
   const supabase = createClient();
 
   async function checkFollowing() {
@@ -75,9 +78,10 @@ export function ProfileTooltip({
       .select("followed_id", { count: "estimated", head: true })
       .eq("follower_id", targetUserData.id);
 
+    setNumFollowers(numFollowers);
+    setNumFollowing(numFollowing);
+
     if (isSelf) {
-      setNumFollowers(numFollowers);
-      setNumFollowing(numFollowing);
       setLoading(false);
       return;
     }
@@ -95,6 +99,7 @@ export function ProfileTooltip({
 
   const handleFollow = async () => {
     setLoading(true);
+    setFollowUpdated(true);
     const { data, error } = await supabase.rpc("toggle_follow", {
       target_username: username,
     });
@@ -137,8 +142,8 @@ export function ProfileTooltip({
               <div className="flex gap-1">
                 {!isSelf &&
                   (loading ? (
-                    <div className="flex items-center rounded-full border border-white bg-none p-2">
-                      <Spinner className="size-6" /> {/* doesnt spin for some reason */}
+                    <div className="rounded-full border border-white bg-none p-2">
+                      <Spinner className="flex size-4 items-center" />
                     </div>
                   ) : isFollowedBySelf ? (
                     <button

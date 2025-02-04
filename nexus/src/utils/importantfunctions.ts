@@ -1,3 +1,4 @@
+//@ts-nocheck
 import { createClient } from "@/utils/supabase/server";
 
 export function checkUserLoggedIn() {
@@ -49,12 +50,10 @@ export function checkUserProject(projectId: string, userId: string) {
 }
 
 export async function getAvatarUrl(userId: string) {
-  let avatarurl = '';
-  try{
+  let avatarurl = "";
+  try {
     const supabase = createClient();
-    const {data, error} = await supabase.from('profiles')
-    .select('avatar_url')
-    .eq('user_id', userId)
+    const { data, error } = await supabase.from("profiles").select("avatar_url").eq("user_id", userId);
     if (error) {
       console.error("Error getting avatar:", error);
       return false;

@@ -23,7 +23,7 @@ export default function ProjectItem({ title, description, link, source, date }) 
           {/* {description} */}
           <LinesEllipsis text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
           {/* <br /> */}
-          <TimeAgo className={`text-xs`} date={date} />
+          <TimeAgo minPeriod={5} className={`text-xs`} date={date} />
           {}
         </div>
       </div>

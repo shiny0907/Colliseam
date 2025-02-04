@@ -1,0 +1,32 @@
+/* Modern Text Styles */
+.seamai-text {
+  /* font-size: 24px; */
+  font-weight: bold;
+  background: linear-gradient(90deg, #4178e6, #81abff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+/* .seamai-text:hover {
+  transform: scale(1.05);
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+} */
+
+.nav-links {
+  background: linear-gradient(90deg, #ffffff, #9f9f9f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+/* .nav-links:hover {
+  transform: scale(1.05);
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+} */

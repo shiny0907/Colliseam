@@ -7,10 +7,14 @@ import { BiX, BiSearch } from "react-icons/bi";
 export default async function Projects() {
   const supabase = createClient();
   let projects = [];
+  let projectMembers = [];
   try {
-    const { data: projectsData, error: projectsError } = await supabase.from("projects").select("*");
+    const { data: projectsData, error: projectsError } = await supabase.from("projects").select("*, profiles (id, username, avatar_url)");
+    const { data: projectMembersData, error: projectMembersError } = await supabase.from("project_members").select("user_id, project_id");
     if (projectsError) throw projectsError;
+    if (projectMembersError) throw projectMembersError;
     projects = projectsData;
+    projectMembers = projectMembersData;
   } catch (error) {
     console.error(error);
   }
@@ -51,7 +55,7 @@ export default async function Projects() {
         </div>
       </div>
 
-      <ProjectsGrid projects={projects} />
+      <ProjectsGrid projects={projects} projectMembers={projectMembers} />
     </div>
   );
 }

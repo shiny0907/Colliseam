@@ -525,7 +525,9 @@ em-emoji-picker {
 .reset-confirmation-popup {
   opacity: 0;
   transform: translateY(-10px);
-  transition: opacity 1s ease, transform 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
 }
 
 .reset-confirmation-popup.show {

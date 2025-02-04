@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Feed from "@/app/(main)/profile/functionality/feed";
+import PersonalizedFeed from "../../(explore)/components/personalizedFeed";
 
 export default function ProfileActivity({ userInfo }) {
   const [viewingPosts, setViewingPosts] = useState(true);
@@ -31,7 +32,7 @@ export default function ProfileActivity({ userInfo }) {
   const postTypes = ["Posted", "Upvoted", "Downvoted", "Saved"];
 
   return (
-    <div className="flex w-[750px] flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
+    <div className="mb-auto flex w-[750px] flex-col overflow-hidden rounded-2xl border border-blackLight bg-black">
       <nav className="flex items-center justify-evenly border-b border-blackLight py-5">
         <button className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-white/50"}`} onClick={() => setViewingPosts(true)}>
           Feed
@@ -56,7 +57,7 @@ export default function ProfileActivity({ userInfo }) {
               </button>
             ))}
           </nav>
-          {postIDs.length > 0 && <Feed postIDs={postIDs} />}
+          {postIDs.length > 0 && <PersonalizedFeed includesAllPosts={postIDs} key={whichPosts} />}
         </>
       ) : (
         <></>

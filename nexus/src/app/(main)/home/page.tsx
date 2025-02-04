@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import CreatePostHome from "./components/createPostHome"
+import CreatePostHome from "./components/createPostHome";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 import RightPanel from "./components/rightpanel";
 
@@ -11,9 +11,8 @@ import Image from "next/image";
 // import ShinyAvatar from "../../../../public/images/post-shinyavtr.webp";
 
 export const metadata: Metadata = {
-  title: "Nexus | Home",
-  description:
-    "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+  title: "Colliseam",
+  description: "Colliseam | Home",
 };
 
 export default function Home() {
@@ -24,7 +23,7 @@ export default function Home() {
           <button className="text-bold flex w-1/2 items-center justify-center py-5 duration-200 hover:text-white/75">For you</button>
           <button className="flex w-1/2 items-center justify-center py-5 text-white/50 duration-200 hover:text-white/75">Following</button>
         </nav>
-        <CreatePostHome />
+        {/* <CreatePostHome /> */}
         <PersonalizedFeed />
       </div>
       <div className="w-96">

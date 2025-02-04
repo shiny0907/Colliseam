@@ -31,7 +31,6 @@
     "src/app/dashboard/(overview)/page.jsx",
     "src/app/ui/landing-sections/section2.jsx",
     "src/app/ui/animations/FadeIn.tsx",
-    "src/app/learn/(overview)/page.jsx",
     "src/app/accounts/signup/form.tsx",
     "src/app/accounts/signup/form.tsx",
     "src/app/accounts/settings/components/ChngPRFL.jsx",
@@ -49,7 +48,10 @@
     "src/utils/supabase/superclient.js",
     "src/utils/supabase/checks/functs.ts",
     "src/app/ui/components/Navbar.jsx",
-    "src/app/(main)/projects/components/ProjectsGrid.jsx"
-, "src/app/(main)/ui/components/Notifications/Notifications.jsx", "src/app/accounts/reset/page.jsx"  ],
+    "src/app/(main)/projects/components/ProjectsGrid.jsx",
+    "src/app/(main)/ui/components/Notifications/Notifications.jsx",
+    "src/app/accounts/reset/page.jsx",
+    "src/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion.jsx"
+  ],
   "exclude": ["node_modules"]
 }

@@ -25,7 +25,7 @@ export default function PostBody({ title, content, images, displayMode = "Big", 
     case "Compact":
       return (
         <div className="grid grid-cols-4">
-          <div className="col-start-1 col-end-4 mr-4">
+          <div className="col-start-1 col-end-4 mr-4 overflow-x-clip">
             <h2 className={`font-semibold ${showEntirePost ? "break-words" : "truncate"}`}>{title}</h2>
             {formattedContent}
           </div>
