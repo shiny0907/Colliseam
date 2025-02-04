@@ -1,4 +1,3 @@
-"use server";
 import { createClient } from "@/utils/supabase/server";
 import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
 import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
@@ -8,6 +7,12 @@ import LoginModal from "./ui/components/LoginModal";
 import { Toaster } from "@/components/ui/sonner";
 import InitUser from "@/lib/store/InitUser";
 import { User } from "@supabase/supabase-js";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Colliseam",
+  description: "Colliseam | Home",
+};
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();

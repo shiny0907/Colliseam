@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  console.log("Callback called. User: " + user);
+  // console.log("Callback called. User: " + user);
 
   if (user) {
     const forwardedHost = request.headers.get("x-forwarded-host");

@@ -117,7 +117,7 @@ export default function Feed({ postIDs, sortBy = "", searchQuery = "" }) {
   return (
     <>
       {posts.length > 0 ? (
-        <div className="flex w-full flex-col overflow-x-hidden">
+        <div className="flex w-full flex-col">
           {posts.map((post, index) => (
             <Post key={post.bodyData.postID} {...post} />
           ))}

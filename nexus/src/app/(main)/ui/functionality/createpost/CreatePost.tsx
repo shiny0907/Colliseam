@@ -8,9 +8,10 @@ import Header from "./Header";
 import WritingArea from "./WritingArea";
 import { v4 as uuidv4 } from "uuid";
 import type { Area, AreaContextValue, HeaderData, PostEntries, TagsContextValue } from "./types";
+import { useUser } from "@/lib/store/user";
 
 import { Modal, ModalContent } from "@nextui-org/react";
-
+import { toast } from "sonner";
 export default function createPost({ closeCreatePost }: { closeCreatePost: Function }) {
   const createPostRef = useRef<HTMLFormElement | null>(null);
 
@@ -30,10 +31,32 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const { postUpdated, setPostUpdated } = usePostUpdate();
   const initialId = uuidv4();
+  const { user } = useUser();
 
   const typesData = ["Critique Help", "Discussion", "General", "Tips & Tricks", "Meme", "News", "Poll", "Question", "Update"];
 
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
+
+  async function rateLimit() {
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.from("posts").select("created_at").eq("author", user.id).limit(1).single();
+      if (error) {
+        throw error;
+      }
+      const timeNow = new Date();
+      const timeThen = new Date(data.created_at);
+      const timeDifference = timeNow.getTime() - timeThen.getTime();
+      const minutesDifference = Math.floor(timeDifference / (1000 * 60));
+      if (minutesDifference < 1) {
+        toast.error("You have already posted recently. Please wait before posting again.");
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.log("Error rate limiting (createPost): " + (error as Error).message);
+    }
+  }
 
   // maye fix the any: need to remove the "?"
   function areaReducer(state: Area[], action: any): Area[] {
@@ -117,13 +140,39 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
 
   function verifyData(): Boolean {
     //TODO: return more detailed issue
-    if (postTags.length > 10) {
-      setSubmitable(false);
-      return false;
-    }
-
+    console.log("Verify data called");
+    const hasConsecutiveCharacters = (text) => /(.)\1{5,}/.test(text); // checks for consecutive characters.
     if (postType === "") {
       setSubmitable(false);
+      toast("Select a post type", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (titleRef.current?.value === "") {
+      setSubmitable(false);
+      toast("Enter a title", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (hasConsecutiveCharacters(titleRef.current?.value)) {
+      setSubmitable(false);
+      toast("You cannot have more than 5 consecutive characters in your title.", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (areas[0].rawtext.length < 20) {
+      setSubmitable(false);
+      toast("Content too short", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (hasConsecutiveCharacters(areas[0].rawtext)) {
+      setSubmitable(false);
+      toast("Consecutive characters detected in content", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (areas[0].files.length > 5) {
+      setSubmitable(false);
+      toast("Max images or files reached: Remove some files. The max is 5.", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (postTags.length > 10) {
+      setSubmitable(false);
+      toast("Max tags reached: Remove some tags", { duration: 5000, position: "top-center" });
+      return false;
+    } else if (!rateLimit()) {
+      setSubmitable(false);
+      toast("Please wait before posting again.");
       return false;
     }
 
@@ -162,12 +211,11 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
   async function submitPost() {
     const supabase = createClient();
     const post = fetchEntries();
+    if (!verifyData()) return;
 
     // Inserting the data in supa without using the pl/pgsql function
     // feel free to change this later on if necessary
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+
     if (user) {
       const { data: postId, error: postError } = await supabase.rpc("write_new_post", {
         title: post.title,
@@ -203,9 +251,6 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
 
   async function fetchProfileData() {
     const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
     if (user) {
       const userId = user.id;
       const { data: profile, error } = await supabase.from("profiles").select("username, avatar_url").eq("id", userId).single();
@@ -236,6 +281,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
           rows={1}
           ref={titleRef}
           placeholder="Title"
+          maxLength={100}
           className="resize-none bg-transparent text-base font-semibold text-white outline-0 placeholder:text-white/50"
         />
         <AreaContext.Provider value={areaContextValue}>

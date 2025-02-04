@@ -13,7 +13,16 @@ import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/co
 import { useNavigation } from "@/lib/store/navigation";
 import cn from "classnames";
 
-export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, staticLinks, icons, discussionsInfo, loaded = false }) {
+export default function ProjectLeftPanelClient({
+  projectInfo,
+  categoriesInfo,
+  channelsInfo,
+  userRole,
+  staticLinks,
+  icons,
+  discussionsInfo,
+  loaded = false,
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -103,11 +112,13 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="text-white" textValue="Settings">
-                  <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
-                    <p className="mr-4">Settings</p>
-                  </Link>
-                </DropdownItem>
+                {userRole === "owner" && (
+                  <DropdownItem className="text-white" textValue="Settings">
+                    <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
+                      <p className="mr-4">Settings</p>
+                    </Link>
+                  </DropdownItem>
+                )}
 
                 <DropdownItem className="text-danger" textValue="Report">
                   Report Project
@@ -148,36 +159,48 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                   <nav className="mx-5 mb-1 flex items-center justify-between text-white/50">
                     <h3 className="font-medium">{category.category_name}</h3>
                     <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => {
-                          openCreateChannelModal();
-                          setCategoryID(category.id);
-                        }}
-                        className="rounded-lg p-1 transition-colors hover:bg-blackLight"
-                      >
-                        <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-                        </svg>
-                      </button>
-                      <Dropdown>
-                        <DropdownTrigger>
-                          <button className="rounded-lg p-1 transition-colors hover:bg-blackLight">
-                            <HiDotsHorizontal className="text-lg text-white/50" />
+                      {userRole !== "member" && (
+                        <>
+                          <button
+                            onClick={() => {
+                              openCreateChannelModal();
+                              setCategoryID(category.id);
+                            }}
+                            className="rounded-lg p-1 transition-colors hover:bg-blackLight"
+                          >
+                            <svg
+                              className="stroke-white/50"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 35 35"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                            </svg>
                           </button>
-                        </DropdownTrigger>
-                        <DropdownMenu
-                          aria-label="Static Actions"
-                          className="bg-blackLight text-white"
-                          itemClasses={{
-                            base: "rounded-lg data-[hover=true]:bg-blackLighter data-[hover=true]:text-white outline-none",
-                          }}
-                        >
-                          <DropdownItem key="edit">Edit Category</DropdownItem>
-                          <DropdownItem key="delete" className="text-danger" color="danger">
-                            Delete Category
-                          </DropdownItem>
-                        </DropdownMenu>
-                      </Dropdown>
+
+                          <Dropdown>
+                            <DropdownTrigger>
+                              <button className="rounded-lg p-1 transition-colors hover:bg-blackLight">
+                                <HiDotsHorizontal className="text-lg text-white/50" />
+                              </button>
+                            </DropdownTrigger>
+                            <DropdownMenu
+                              aria-label="Static Actions"
+                              className="bg-blackLight text-white"
+                              itemClasses={{
+                                base: "rounded-lg data-[hover=true]:bg-blackLighter data-[hover=true]:text-white outline-none",
+                              }}
+                            >
+                              <DropdownItem key="edit">Edit Category</DropdownItem>
+                              <DropdownItem key="delete" className="text-danger" color="danger">
+                                Delete Category
+                              </DropdownItem>
+                            </DropdownMenu>
+                          </Dropdown>
+                        </>
+                      )}
                     </div>
                   </nav>
                   {/* Channels */}

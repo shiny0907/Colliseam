@@ -1,4 +1,4 @@
-import { LucideIcon, MessageSquare, FileText, Calendar, Video, Code, Database, Users, Brain, Target, Kanban, Boxes, Workflow, BookOpen } from "lucide-react";
+import { LucideIcon, MessageSquare, FileText, Calendar, Video, Code, Database, Users, Brain, Target, Kanban, Boxes, Workflow, BookOpen, StickyNote } from "lucide-react";
 
 export interface ChannelType {
   type: string;
@@ -53,8 +53,8 @@ export const defaultChannelCategories: ChannelCategoriesMap = {
       },
       {
         type: "Sticky Notes",
-        icon: Calendar,
-        description: "Create and manage sticky notes",
+        icon: StickyNote,
+        description: "Create sticky notes and set reminders.",
       },
       {
         type: "Documents",

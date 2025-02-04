@@ -37,6 +37,15 @@ export default async function ProjectLeftPanel() {
 
   let isLoaded = false;
 
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+  if (userError) {
+    console.error(userError);
+    return null;
+  }
+
   // Fetch project info
   const { data: projectInfo, error: projectError } = await supabase.from("projects").select("*").eq("name", projectName).single();
 
@@ -88,7 +97,28 @@ export default async function ProjectLeftPanel() {
   }
 
   const discussionChannelsData = discussionChannels || [];
-  // console.log("Discussion Channels Data", discussionChannelsData);
+
+  const { data: projectMembers, error: projectMembersError } = await supabase
+    .from("project_members")
+    .select("user_id, role")
+    .eq("project_name", projectName);
+  if (projectMembersError) {
+    throw projectMembersError;
+  }
+  let userRole = "member";
+
+  projectMembers.forEach((member) => {
+    console.log("Member:", member);
+    if (member.user_id === user.id) {
+      userRole = member.role;
+      console.log("User Role:", userRole);
+    }
+  });
+
+  console.log("User Role:", userRole);
+
+  // console.log("Project Members:", projectMembers);
+
   isLoaded = true;
 
   const staticLinks = [
@@ -119,6 +149,7 @@ export default async function ProjectLeftPanel() {
       projectInfo={projectInfo}
       categoriesInfo={categories}
       channelsInfo={channelsInfo}
+      userRole={userRole}
       staticLinks={staticLinks}
       icons={{ chat, kanban, discussion, speaker }}
       discussionsInfo={discussionChannelsData}

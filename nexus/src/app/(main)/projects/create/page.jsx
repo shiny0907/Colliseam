@@ -16,6 +16,7 @@ import styles from "@/app/ui/styles.module.css";
 import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
 import { replaceSpaces } from "@/utils/importantfunctions2";
 import { BiChevronDown } from "react-icons/bi";
+import { toast } from "sonner";
 
 // import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
 import { addProjectMember } from "@/utils/processes/projectFunctions";
@@ -28,7 +29,7 @@ export default function CreateProject() {
   const avatarEntry = useRef(null);
   const [files, setFiles] = useState(null);
   const [avatar, setAvatar] = useState(null);
-  const [chosenTags, setChosenTags] = useState(["Github"]);
+  const [chosenTags, setChosenTags] = useState([]);
   const [availableTags, setAvailableTags] = useState([]);
   const [maxTagError, setMaxTagError] = useState("");
   const [isPayNone, setIsPayNone] = useState(false);
@@ -120,29 +121,42 @@ export default function CreateProject() {
     formData.append("looking_for", JSON.stringify(roles));
     formData.append("tags", JSON.stringify(chosenTags));
     formData.append("budget", budgetOrNone === "budget" ? budget : "0");
+    const hasConsecutiveCharacters = (text) => /(.)\1{5,}/.test(text); // checks for consecutive characters.
 
     const { data: projectsData, error } = await supabase.from("projects").select("*");
     // console.log('Logging projects data  ' + projectsData)
     projectsData.map((project) => {
       if (project.name === projectName) {
         validationErrors.projectName = "Another project has this name. Please choose another name.";
+        toast.error("Another project has this name. Please choose another name.");
       }
     });
 
     if (chosenTags.length < 3) {
       validationErrors.tags = "Please select at least 3 tags";
+      toast.error("Please select at least 3 tags");
     }
 
     if (projectName === "") {
       validationErrors.projectName = "Please fill in this field";
+      toast.error("Please enter a project name.");
+    } else if (projectName.length < 5) {
+      validationErrors.projectName = "Please enter at least 5 characters";
+      toast.error("Your project name must be at least 5 characters long.");
+    } else if (hasConsecutiveCharacters(projectName)) {
+      validationErrors.projectName = "Please avoid consecutive characters";
+      toast.error("Your project name cannot have consecutive characters.");
     } else if (projectName === projectsData.name) {
       validationErrors.projectName = "Another project has this name. Please choose another name.";
+      toast.error("Another project has this name. Please choose another name.");
     }
 
     if (about === "") {
       validationErrors.about = "Please fill in this field";
+      toast.error("Please enter a project description.");
     } else if (about.length < 100) {
       validationErrors.about = "Please enter at least 100 characters";
+      toast.error("Your project description must be at least 100 characters long.");
     }
 
     // if (lookingFor === "") {
@@ -154,25 +168,32 @@ export default function CreateProject() {
     roles.map((role, index) => {
       if (role.title === "") {
         validationErrors.lookingFor = "Please fill in this field";
+        toast.error("Please add a title for each role.");
       } else if (role.title.length < 5) {
         validationErrors.lookingFor = "Please enter at least 5 characters";
+        toast.error("Please add a title for each role.");
       }
 
       if (role.description === "") {
         validationErrors.lookingFor = "Please fill in this field";
+        toast.error("Please add a description for each role.");
       } else if (role.description.length < 20) {
         validationErrors.lookingFor = "Please enter at least 20 characters";
+        toast.error("Please add a description for each role.");
       }
     });
 
     if (budgetOrNone === "budget" && budget === "") {
       validationErrors.budget = "Please fill in this field";
+      toast.error("Please enter a budget for your project.");
     } else if (budgetOrNone === "budget" && (budget < 5 || budget > 5000)) {
       validationErrors.budget = "Please enter a valid budget between $5 and $5000";
+      toast.error("Please enter a valid budget for your project.");
     }
 
     if (files === null) {
       validationErrors.coverPage = "Please upload a cover page";
+      toast.error("Please upload a cover image for your project.");
     }
 
     setError(validationErrors);
@@ -181,19 +202,6 @@ export default function CreateProject() {
       createProjectFinal();
     }
   };
-
-  // async function createProjectMessageTable(tableName) {
-  //   try {
-  //     const { data, error } = await supabase.rpc("create_project_msg_table", {
-  //       table_name: tableName.toString(),
-  //     });
-  //     console.log("New Message Table Created for", projectName, "With name of", tableName);
-  //     if (error) throw error;
-  //   } catch (error) {
-  //     console.log(error);
-  //     throw error;
-  //   }
-  // }
 
   const createProjectFinal = async () => {
     setCreatingProject(true);
@@ -380,7 +388,7 @@ export default function CreateProject() {
                   setProjectName(e.target.value);
                   setError({ ...error, projectName: "" });
                 }}
-                maxLength={100}
+                maxLength={20}
               />
               {error.projectName && <label className="ml-2 text-sm font-medium text-red-500">{error.projectName}</label>}
             </div>
@@ -475,6 +483,7 @@ export default function CreateProject() {
                     value={role.title}
                     onChange={(e) => handleRoleChange(index, "title", e.target.value)}
                     className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    maxLength={20}
                   />
 
                   <label htmlFor={`${index} role desc`} className="mb-1 mt-2 text-base font-semibold text-white/75">
@@ -486,6 +495,7 @@ export default function CreateProject() {
                     onChange={(e) => handleRoleChange(index, "description", e.target.value)}
                     rows={5}
                     className="scrollbar-none w-full resize-none rounded-2xl bg-blackLight p-4 font-normal text-white placeholder:text-white/50 focus:border-none focus:border-white/50 focus:outline-none focus:ring-primary focus:ring-opacity-50"
+                    maxLength={100}
                   />
 
                   {/* <div className="mt-2 flex justify-end gap-3">
