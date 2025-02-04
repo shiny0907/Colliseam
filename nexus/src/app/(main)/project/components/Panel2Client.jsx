@@ -45,7 +45,7 @@ export default function Panel2Client({ project = [], userID }) {
         </>
       )}
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-        <ModalContent>{(onClose) => <CreateProjectPost onClose={onClose} projectID={project.id} />}</ModalContent>
+        <ModalContent>{(onClose) => <CreateProjectPost closeCreatePost={onClose} projectID={project.id} />}</ModalContent>
       </Modal>
     </>
   );

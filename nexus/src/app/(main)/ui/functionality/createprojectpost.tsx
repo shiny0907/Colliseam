@@ -12,7 +12,7 @@ import { useUser } from "@/lib/store/user";
 
 import { Modal, ModalContent } from "@nextui-org/react";
 import { toast } from "sonner";
-export default function createPost({ closeCreatePost }: { closeCreatePost: Function }) {
+export default function createPost({ closeCreatePost, projectID }: { closeCreatePost: Function; projectID: any }) {
   const createPostRef = useRef<HTMLFormElement | null>(null);
 
   function handleConfirmationModal() {
@@ -217,25 +217,26 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
     // feel free to change this later on if necessary
 
     if (user) {
-      const { data: postId, error: postError } = await supabase.rpc("write_new_post", {
-        title: post.title,
-        type: post.type,
-        // rawcontent: post.rawContent,
-        content: post.richContent,
-        tags: post.tags,
-        images: post.files.map((file) => file.name),
-      });
+      // const { data: postId, error: postError } = await supabase.rpc("write_new_post", {
+      //   title: post.title,
+      //   type: post.type,
+      //   // rawcontent: post.rawContent,
+      //   content: post.richContent,
+      //   tags: post.tags,
+      //   images: post.files.map((file) => file.name),
+      // });
 
       const { data: newPostID, error: createPostError } = await supabase.rpc("write_new_project_post", {
         title: post.title,
+        type: post.type,
         content: post.rawContent,
         images: post.files.map((file) => file.name),
         tags: post.tags,
-        project_id: projectID
+        project_id: projectID,
       });
 
-      if (postError) {
-        throw new Error("Could not post: " + postError.message);
+      if (createPostError) {
+        throw new Error("Could not post: " + createPostError.message);
       }
 
       // Integrate this in the rpc

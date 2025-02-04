@@ -5,7 +5,7 @@ import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout", "/seamai"];
+const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit", "/accounts/settings", "/accounts/logout", "/seamai"];
 
 async function checkUserLoggedIn(): Promise<boolean> {  
     const supabase = createClient();
@@ -65,7 +65,10 @@ export async function middleware(request: NextRequest) {
     let username: string | null = null;
     let userInProject: boolean = false;
 
-    const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
+    const isProtectedRoute = protectedRoutes.some((route) => {
+        const routeRegex = new RegExp(`^${route.replace(/:[^/]+/g, '([^/]+)')}$`);
+        return routeRegex.test(pathname);
+    });
 
     // Get user data
     const {
@@ -97,7 +100,7 @@ export async function middleware(request: NextRequest) {
         console.log("Project name (middleware): ", projectName);
         
         // Only check membership for protected project routes (not the main project page)
-        const isProtectedProjectRoute = pathname.includes("/edit") || pathname.includes("/settings");
+        const isProtectedProjectRoute = pathname.split(`/project/${projectName}/`)[1] !== undefined;
         
         if (projectName && user && isProtectedProjectRoute) {
             const { data: memberData } = await supabase
