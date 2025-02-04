@@ -27,6 +27,7 @@ export default async function Panel1({ prjName }) {
   let avatarUrls = [];
 
   let isMember = false;
+  let role = "";
   let isLoaded = false;
   //   console.log("Pane1 Loaded", isLoaded);
 
@@ -34,7 +35,7 @@ export default async function Panel1({ prjName }) {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
     const { data: projectMembers, error: projectMembersError } = await supabase
       .from("project_members")
-      .select("user_id, profiles (id, username, avatar_url)")
+      .select("user_id, role, profiles (id, username, avatar_url)")
       .eq("project_id", projectData[0].id);
 
     if (projectError) throw projectError;
@@ -46,8 +47,10 @@ export default async function Panel1({ prjName }) {
 
     if (project.member_ids?.includes(user?.user.id)) {
       isMember = true;
+      role = projectMembers.find((m) => m.user_id === user?.user.id)?.role;
     }
     console.log("User is a member of the Project:", isMember);
+    console.log("User's role in the project:", role);
     avatarUrls = projectMembers.map((m) => m.profiles.avatar_url);
 
     isLoaded = true;
@@ -74,24 +77,24 @@ export default async function Panel1({ prjName }) {
           <h2 className="mb-2 font-semibold">About</h2>
           <p className="text-sm font-medium leading-tight text-white/75">{project.description}</p>
         </div>
-        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible h-10 animate-pulse"} my-2 hidden w-full bg-blackLighter`} />
-        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible h-10 animate-pulse"} my-2 hidden w-full bg-blackLighter`} />
-        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible h-10 animate-pulse"} my-2 hidden w-full bg-blackLighter`} />
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} my-2 hidden w-full bg-blackLighter`} />
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} my-2 hidden w-full bg-blackLighter`} />
+        <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} my-2 hidden w-full bg-blackLighter`} />
 
         <div className="flex flex-col">
           <h1 className="mb-2 font-semibold">Tags</h1>
           <div className="mb-5 flex flex-wrap gap-2">
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "visible animate-pulse"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} />
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} />
             {project.tags.map((tag, index) => (
               <div key={index} className={`${!isLoaded && "hidden"} rounded-full bg-blackLight px-4 py-2 text-sm font-bold`}>
                 {tag}
               </div>
             ))}
           </div>
-          <Panel1Client isMember={isMember} owner={project.owner} prjName={prjName} tags={project.tags} projectID={project.id} />
+          <Panel1Client isMember={isMember} role={role} owner={project.owner} prjName={prjName} tags={project.tags} projectID={project.id} />
         </div>
       </div>
       {/* </div> */}

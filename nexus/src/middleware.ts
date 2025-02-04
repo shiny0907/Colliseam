@@ -63,7 +63,7 @@ export async function middleware(request: NextRequest) {
     const supabase = createClient();
     let userLoggedIn = await checkUserLoggedIn();
     let username: string | null = null;
-    let aboutme: any;
+    let userInProject: boolean = false;
 
     const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
@@ -85,12 +85,28 @@ export async function middleware(request: NextRequest) {
             return NextResponse.error();
         }
         username = userData.username;
-        aboutme = userData.aboutme;
     }
 
     // Protected route checks
     if (isProtectedRoute && !userLoggedIn) {
         return NextResponse.redirect(new URL("/accounts/login", request.url));
+    }
+
+    if (pathname.includes("/project/")) {
+        const projectName = pathname.split("/project/")[1]?.split("/")[0];
+        if (projectName && user) {
+            const { data: memberData } = await supabase
+                .from("project_members")
+                .select("user_id")
+                .eq("project_name", projectName)
+                .eq("user_id", user.id)
+                .single();
+            userInProject = !!memberData;
+        }
+        
+        if (!userInProject) {
+            return NextResponse.redirect(new URL(`/project/${projectName}`, request.url));
+        }
     }
 
     // Route-specific redirections

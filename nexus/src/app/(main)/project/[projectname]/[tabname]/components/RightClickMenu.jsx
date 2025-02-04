@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 
 import { LuEye } from "react-icons/lu";
 
+import { kickMember } from "@/utils/processes/projectFunctions";
+import { useProject } from "@/app/(main)/project/context/ProjectContext.tsx";
+
 const RightClickMenuItem = ({ item, method, onClose }) => {
   return (
     <button
@@ -30,6 +33,7 @@ const RightClickMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, 
   const menuRef = useRef(null);
   const router = useRouter();
   const [adjustedPosition, setAdjustedPosition] = useState(position);
+  const { project } = useProject();
 
   const onClose = () => setIsOpen(false);
 
@@ -99,7 +103,9 @@ const RightClickMenu = ({ role, position = { x: 0, y: 0 }, setIsOpen, userData, 
     ];
 
     const actionItems = [
-      ...(!isLoggedInUser && (isNotOwnerOrAdmin || (isOwner && userData.role === "admin")) ? [{ key: "kick", label: "Kick", color: "red" }] : []),
+      ...(!isLoggedInUser && (isNotOwnerOrAdmin || (isOwner && userData.role === "admin"))
+        ? [{ key: "kick", label: "Kick", color: "red", method: () => kickMember(project.name, userData.username) }]
+        : []),
       ...(!isLoggedInUser && (isNotOwnerOrAdmin || (isOwner && userData.role === "admin")) ? [{ key: "ban", label: "Ban", color: "red" }] : []),
     ];
 

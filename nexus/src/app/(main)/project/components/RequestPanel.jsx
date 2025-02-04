@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { submitQuestionaire } from "@/utils/processes/questionaireFunctions";
 import CharacterCounter from "@/app/ui/components/CharacterCounter";
+import { toast } from "sonner";
 
 export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
   const router = useRouter();
@@ -42,24 +43,30 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
     }
     if (answers[0].length < 50 && answers[0] !== "") {
       validationErrors.question[0] = "Answer is too short";
+      toast.error("Answer for the first question is too short! Must be at least 50 characters.", { duration: 5000, position: "top-center" });
       isValid = false;
     }
 
     if (answers[1] === "") {
       validationErrors.question[1] = "Please answer this question";
+      toast.error("Please answer question 2", { duration: 5000, position: "top-center" });
+
       isValid = false;
     }
     if (answers[1].length < 50 && answers[1] !== "") {
       validationErrors.question[1] = "Answer is too short";
+      toast.error("Answer for question 2 is too short! Must be at least 50 characters.", { duration: 5000, position: "top-center" });
       isValid = false;
     }
 
     if (answers[2] === "") {
       validationErrors.question[2] = "Please answer this question";
+      toast.error("Please answer question 3", { duration: 5000, position: "top-center" });
       isValid = false;
     }
     if (answers[2].length < 50 && answers[2] !== "") {
       validationErrors.question[2] = "Answer is too short";
+      toast.error("Answer for question 3 is too short! Must be at least 50 characters.", { duration: 5000, position: "top-center" });
       isValid = false;
     }
     if (questionNumber === numQuestions && isValid === false) {
@@ -138,6 +145,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
 
   const submitAnswers = async () => {
     if (!validate()) return;
+    disableButton(); // Disable button at start of submission
     const supabase = createClient();
 
     const {
@@ -145,9 +153,10 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
       error: userError,
     } = await supabase.auth.getUser();
 
-    if (userError) throw userError;
-
-    // if(checkUserSubmittedQuestionaire(user.id, prjName)) return;
+    if (userError) {
+      setDisable(false); // Enable button back on error
+      throw userError;
+    }
 
     try {
       let responses = {
@@ -157,15 +166,17 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
       let submit = await submitQuestionaire(projectID, prjName, responses);
 
       if (submit) {
-        disableButton();
         console.log("Submitted");
         submited = true;
         onClose();
         router.refresh();
         location.reload();
       }
+
+      setDisable(false); // Enable button back on success
     } catch (error) {
       console.log(error);
+      setDisable(false); // Enable button back on error
     }
   };
 

@@ -9,8 +9,9 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { Share, Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+import { useUser } from "@/lib/store/user";
 
-export default function Panel1Client({ isMember, prjName, owner, tags = { tags } }) {
+export default function Panel1Client({ isMember, role, prjName, owner, tags = { tags } }) {
   const supabase = createClient();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOwner, setIsOwner] = useState(false);
@@ -20,6 +21,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
   const [numRequests, setNumRequests] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const { isVisible, toggleVisibility } = useVisibility();
+  const { user } = useUser();
 
   const [isOpen2, setOpen2] = useState();
 
@@ -31,20 +33,11 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
     const { data, error } = await supabase.from("profiles").select("username").eq("id", owner);
     setProjectOwner(data[0].username);
 
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
     setIsOwner(owner.toString() === user?.id);
   };
 
   const checkQuestionaire = async () => {
     try {
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-
       const { data, error } = await supabase.from("project_questionaire").select("*").eq("project_name", prjName).single();
 
       if (error) {
@@ -188,7 +181,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
         </Dropdown>
       </div>
       <div className={`${numRequests > 0 ? "" : "hidden"}`}>
-        {numRequests > 0 && (
+        {isMember && (role !== "member" || role === "") && numRequests > 0 && (
           <>
             <br />
             <button
@@ -212,7 +205,7 @@ export default function Panel1Client({ isMember, prjName, owner, tags = { tags }
       )}
       {!questionaireExists && (
         <Modal isOpen={isOpen2} onOpenChange={changeVisibility} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
-          <ModalContent>{(onClose) => <QuestionaireDNE onClose={changeVisibility} />}</ModalContent>
+          <ModalContent>{(onClose) => <QuestionaireDNE onClose={onClose} />}</ModalContent>
         </Modal>
       )}
     </>
