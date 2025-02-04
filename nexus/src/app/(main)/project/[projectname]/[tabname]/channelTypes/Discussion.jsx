@@ -22,38 +22,45 @@ import { formatDistanceToNow } from "date-fns";
 //   }
 // }
 
-export default async function DiscussionBoard({ channelID }) {
-  // const pathname = headerList.get("x-current-path");
-  // console.log("Parameters", prjName, category, chName);
-  console.log("Channel ID:", channelID);
+export default async function DiscussionBoard({ categoryID }) {
+  console.log("Channel ID:", categoryID);
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
-  let discussions = [];
-  let avatarUrls = [];
+  const supabase = createClient();
 
-  try {
-    const supabase = createClient();
-    const { data, error } = await supabase
-      .from("project_discussions")
-      .select(
-        "*, projects!project_discussions_project_id_fkey(*), project_channels!project_discussions_channel_parent_fkey(*), project_categories!project_discussions_category_parent_fkey(*), profiles!project_discussions_creator_id_fkey(*)",
-      )
-      .eq("category_parent", channelID);
-    // console.log("Fetched Discussions:", data);
-    if (error) throw error;
-    discussions = data;
-    console.log("Discussions:", discussions);
-    // console.log("Fetched Discussions:", discussions);
-    avatarUrls = await usersInDiscussionAvatarUrls(channelID);
+  console.log("Fetching discussions with categoryID:", categoryID);
 
-    // console.log("Discussions state:", discussions);
-    // console.log('Discussions length:', discussions.length);
-  } catch (error) {
+  // First, let's check what's in the discussions table
+  const { data: allDiscussions, error: allError } = await supabase.from("project_discussions").select("*").limit(1);
+
+  console.log("Sample discussion data:", allDiscussions);
+  console.log("Querying with categoryID:", categoryID);
+
+  // const { data: discussionsInfo, error: discussionsInfo } = await supabase.from("project_discussions").select("*").eq("id", categoryID);
+  // console.log("Channel info", channelInfo);
+
+  // Now try the actual query
+  const { data: discussions, error } = await supabase
+    .from("project_discussions")
+    .select(
+      "*, projects!project_discussions_project_id_fkey(*), project_channels!project_discussions_channel_parent_fkey(*), project_categories!project_discussions_category_parent_fkey(*), profiles!project_discussions_creator_id_fkey(*)",
+    )
+    .eq("category_parent", Number(categoryID)); // Convert to number since category.id is numeric
+
+  if (error) {
     console.error("Error getting discussions:", error.message);
-    discussions = [];
-    // setDiscussions([]); // Fallback to an empty array on error
+    return <div className="text-white">Error loading discussions</div>;
   }
+
+  console.log("Discussions:", discussions);
+
+  if (!discussions || discussions.length === 0) {
+    return <p className="text-white">No discussions found for this channel</p>;
+  }
+
+  // const avatarUrls = await usersInDiscussionAvatarUrls(channelID);
+  console.log("Discussions:", discussions);
 
   return (
     <>

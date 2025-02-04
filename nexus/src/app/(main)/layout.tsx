@@ -38,17 +38,17 @@ export default async function Layout({ children }: { children: React.ReactNode }
   }
 
   return (
-    <VisibilityProvider>
-      <GlobalStateProvider>
-        <div className="relative flex md:flex md:flex-row">
-          <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
-          {children}
-          <Toaster position="top-center" />
-          {/* @ts-expect-error */}
-          <InitUser user={user as User} profile={data} />
-          <LoginModal isSignedIn={!!user} />
-        </div>
-      </GlobalStateProvider>
-    </VisibilityProvider>
+    // <VisibilityProvider>
+    <GlobalStateProvider>
+      <div className="relative flex md:flex md:flex-row">
+        <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
+        {children}
+        <Toaster position="top-center" />
+        {/* @ts-expect-error */}
+        <InitUser user={user as User} profile={data} />
+        <LoginModal isSignedIn={!!user} />
+      </div>
+    </GlobalStateProvider>
+    // </VisibilityProvider>
   );
 }

@@ -18,8 +18,8 @@ export default function CreateDiscussion({ onClose }) {
 
   const { channelID, channelUUID, categoryID } = useNavigation((state) => state);
   const { user } = useUser();
-  console.log("User:", user);
-  console.log("Channel ID:", channelID, "Category ID:", categoryID, "Channel UUID:", channelUUID);
+  // console.log("User:", user);
+  // console.log("Channel ID:", channelID, "Category ID:", categoryID, "Channel UUID:", channelUUID);
 
   const filter = new Filter();
 
@@ -109,6 +109,7 @@ export default function CreateDiscussion({ onClose }) {
       const encodedId = btoa(categoryID.toString());
       toast.success("Discussion created successfully");
       router.push(`${pathname}?type=discussion&id=${encodedId}`);
+      router.refresh();
       onClose();
     } catch (error) {
       console.error("Error creating discussion:", error);

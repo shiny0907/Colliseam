@@ -14,15 +14,18 @@ export default async function ChannelPage({ params, searchParams }) {
   const encodedId = searchParams?.id;
   const decodedId = encodedId ? atob(encodedId) : null;
 
-  // console.log("Channel Parent:", decodedId);
-  // /project/[projectname]/[categoryname]/[channelname]/
-  // /project/[projectname]/[categoryname]/[channelname]/[discussionname]?id=
-  // /project/[projectname]/[categoryname]/[channelname]/[chatname]?id=
+  console.log("Channel Page - URL Parameters:", {
+    type,
+    encodedId,
+    decodedId,
+    searchParams
+  });
+
   return (
     <div className="flex h-full flex-col">
       {type === "chat" && <AllChats chat_id={decodedId} />}
       {type === "voice chat" && <Voice prjName={projectName} category={categoryName} chName={channelName} />}
-      {type === "discussion" && <Discussion channelID={decodedId} />}
+      {type === "discussion" && <Discussion categoryID={decodedId} />}
       {type === "kanban board" && <Kanban prjName={projectName} category={categoryName} chName={channelName} />}
       {type === "notes" && <Notes />}
       {type === "calendar" && <Calendar />}

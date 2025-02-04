@@ -65,15 +65,6 @@ export default function ProjectLeftPanelClient({
     updateLastPressed();
   }, []);
 
-  // useEffect(() => {
-  //   // Clear navigation state only when route changes (not on page refresh)
-  //   return () => {
-  //     if (window.location.pathname !== router.asPath) {
-  //       clearNavigation();
-  //     }
-  //   };
-  // }, [router.asPath, clearNavigation]);
-
   return (
     <>
       <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r border-r-blackLight bg-black text-white">
@@ -137,7 +128,6 @@ export default function ProjectLeftPanelClient({
               {staticLinks.map(({ name, url, icon }) => (
                 <Link
                   key={name}
-                  // () => updateLastPressed(name)}
                   href={`/project/${projectInfo?.name}/${url}`}
                   className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
                 >
@@ -216,7 +206,7 @@ export default function ProjectLeftPanelClient({
                         <>
                           <Link
                             key={channel.id}
-                            href={`/project/${projectInfo?.name}/${category.category_name}/${isDiscussion ? "Discussion" : "Main"}/?type=${channelType}&id=${btoa(channel.id)}`}
+                            href={`/project/${projectInfo?.name}/${category.category_name}/${isDiscussion ? "Discussion" : "Main"}/?type=${channelType}&id=${isDiscussion ? `${btoa(category.id)}` : `${btoa(channel.id)}`}`}
                             className={cn(
                               "group mx-2 flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-blackLighter",
                               pathname.includes(btoa(channel.id)) && "bg-[#222]/40",
@@ -225,6 +215,7 @@ export default function ProjectLeftPanelClient({
                               setCategoryID(category.id);
                               setChannelID(channel.id);
                               setChannelUUID(channel.channel_id);
+                              router.refresh();
                             }}
                           >
                             {isDiscussion ? (

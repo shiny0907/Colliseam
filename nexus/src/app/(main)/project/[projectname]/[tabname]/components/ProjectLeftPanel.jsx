@@ -17,7 +17,7 @@ export default async function ProjectLeftPanel() {
 
   // Debug logs for headers
   let pathname = headerList.get("x-current-path");
-  console.log("ProjectLeftPanel - Pathname from headers:", pathname);
+  // console.log("ProjectLeftPanel - Pathname from headers:", pathname);
 
   if (!pathname) {
     console.error("ProjectLeftPanel - No pathname found in headers");
@@ -25,7 +25,7 @@ export default async function ProjectLeftPanel() {
   }
 
   let segments = pathname.split("/").filter(Boolean) || [];
-  console.log("ProjectLeftPanel - Path segments:", segments);
+  // console.log("ProjectLeftPanel - Path segments:", segments);
 
   if (segments.length < 3) {
     console.error("ProjectLeftPanel - Invalid path structure:", segments);
@@ -33,7 +33,7 @@ export default async function ProjectLeftPanel() {
   }
 
   let projectName = segments[1]; // Adjusted index since we're filtering empty segments
-  console.log("ProjectLeftPanel - Project name:", projectName);
+  // console.log("ProjectLeftPanel - Project name:", projectName);
 
   let isLoaded = false;
 
@@ -108,14 +108,14 @@ export default async function ProjectLeftPanel() {
   let userRole = "member";
 
   projectMembers.forEach((member) => {
-    console.log("Member:", member);
+    // console.log("Member:", member);
     if (member.user_id === user.id) {
       userRole = member.role;
-      console.log("User Role:", userRole);
+      // console.log("User Role:", userRole);
     }
   });
 
-  console.log("User Role:", userRole);
+  // console.log("User Role:", userRole);
 
   // console.log("Project Members:", projectMembers);
 

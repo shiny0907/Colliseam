@@ -5,7 +5,7 @@ export async function POST(request: NextRequest) {
   try {
     const supabase = createClient();
     const { data: { user }, error: userError } = await supabase.auth.getUser();
-    console.log("User", user);
+    // console.log("User", user);
     // if (userError) throw userError;
 
     const { projectID, discussionName, description, channelID, channelUUID, categoryID, userID } = await request.json();
@@ -20,13 +20,6 @@ export async function POST(request: NextRequest) {
 
     console.log("*********************************")
     console.log("Discussion API called")
-    // console.log("Project ID:", projectID)
-    // console.log("Channel ID:", channelID)
-    // console.log("User ID:", userID)
-    // console.log("Category ID:", categoryID)
-    // console.log("Discussion Name:", discussionName)
-    // console.log("Description:", description)
-    // console.log("Channel UUID:", channelUUID)
 
     // First create a chat for the discussion
     const { data: chatData, error: chatError } = await supabase
