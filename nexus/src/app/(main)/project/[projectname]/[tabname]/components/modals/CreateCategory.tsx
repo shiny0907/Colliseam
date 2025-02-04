@@ -43,7 +43,7 @@ export default function CreateCategoryModal({ onClose }: { onClose: () => void }
       console.error("Error creating channel:", error);
       setIsLoading(false);
     }
-  }, [project?.id, user?.id, onClose]);
+  }, [project?.id, user?.id, categoryName, onClose]);
 
   const handleClose = useCallback(() => {
     setCategoryName("");

@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Filter } from "bad-words";
 
 export default function CreateDiscussion({ onClose }) {
-  const { project, isLoading, error, refreshProject } = useProject();
+  const { project } = useProject();
   const router = useRouter();
   const pathname = usePathname();
   const [title, setTitle] = useState("");
