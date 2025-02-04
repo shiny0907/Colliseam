@@ -11,9 +11,8 @@ import Image from "next/image";
 // import ShinyAvatar from "../../../../public/images/post-shinyavtr.webp";
 
 export const metadata: Metadata = {
-  title: "Nexus | Home",
-  description:
-    "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+  title: "Colliseam",
+  description: "Colliseam | Home",
 };
 
 export default function Home() {
