@@ -25,7 +25,34 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
     const [selectedUserData, setSelectedUserData] = useState({});
     const [isExpanded, setIsExpanded] = useState(true);
+    const supabase = createClient();
+    const pathname = usePathname();
+    const projectName = pathname.split("/")[2];
+    const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const tabs = ["Members", "Pins", "Files", "Links"];
+    const [selected, setSelected] = useState(tabs[0]);
+    const [loggedInUser, setLoggedInUser] = useState();
+    const [loggedInUserRole, setLoggedInUserRole] = useState("member");
+    const [isOpen, setIsOpen] = useState(false);
+    const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
+    const [selectedUserData, setSelectedUserData] = useState({});
+    const [isExpanded, setIsExpanded] = useState(true);
 
+    const fetchAvatarUrls = async (members) => {
+        const urls = await Promise.all(
+            members.map(async (userID) => {
+                try {
+                    const { data } = await supabase.from("profiles").select("avatar_url").eq("id", userID).single();
+                    return data?.avatar_url || null;
+                } catch (error) {
+                    console.error(error);
+                    return null;
+                }
+            }),
+        );
+        return urls.filter((url) => url !== null);
+    };
     const fetchAvatarUrls = async (members) => {
         const urls = await Promise.all(
             members.map(async (userID) => {
@@ -53,7 +80,35 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
             return [];
         }
     };
+    const fetchGroupAccess = async (members) => {
+        try {
+            const { data: projectAccess } = await supabase.from("projects").select("members").eq("name", projectName).single();
+            return members.map((userID) => ({
+                id: userID,
+                role: projectAccess?.members[userID]?.role || "member",
+            }));
+        } catch (error) {
+            console.error(error);
+            return [];
+        }
+    };
 
+    const fetchLoggedInUserRole = async () => {
+        try {
+            const {
+                data: { user },
+            } = await supabase.auth.getUser();
+            if (user) {
+                const { data: projectAccess } = await supabase.from("projects").select("members").eq("name", projectName).single();
+                const role = projectAccess?.members[user.id]?.role || "member";
+                const { data: profileData } = await supabase.from("profiles").select("username").eq("id", user.id).single();
+                setLoggedInUser(profileData.username);
+                setLoggedInUserRole(role);
+            }
+        } catch (error) {
+            console.error("Error fetching logged-in user's role:", error);
+        }
+    };
     const fetchLoggedInUserRole = async () => {
         try {
             const {
@@ -122,7 +177,17 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                 supabase.from("profiles").select("id, username, avatar_url, aboutme->title").in("id", members),
                 fetchGroupAccess(members),
             ]);
+            const [{ data: profiles }, groupAccess] = await Promise.all([
+                supabase.from("profiles").select("id, username, avatar_url, aboutme->title").in("id", members),
+                fetchGroupAccess(members),
+            ]);
 
+            const pairedData = profiles.map((profile) => ({
+                username: profile.username,
+                avatarUrl: profile.avatar_url,
+                occupation: profile.title || null,
+                role: groupAccess.find((access) => access.id === profile.id)?.role || "member",
+            }));
             const pairedData = profiles.map((profile) => ({
                 username: profile.username,
                 avatarUrl: profile.avatar_url,
@@ -148,6 +213,13 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         }, {});
     };
 
+    const sortGroups = (groupedUsers) => {
+        const order = ["owner", "admin", "moderator", "member"];
+        return order.reduce((acc, role) => {
+            if (groupedUsers[role]) acc[role] = groupedUsers[role];
+            return acc;
+        }, {});
+    };
     const sortGroups = (groupedUsers) => {
         const order = ["owner", "admin", "moderator", "member"];
         return order.reduce((acc, role) => {
@@ -322,11 +394,35 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                         Object.entries(usernameAvatarUrl).reduce((acc, [role, users]) => {
                             // Merge "owner" and "admin" into the "admin" group
                             const groupRole = role === "owner" ? "admin" : role;
+            {loading ? (
+                <div className={`flex w-full flex-col gap-2 duration-200 ${!isExpanded ? "h-0 opacity-0" : "mt-5 opacity-100"}`}>
+                    <div className="relative ml-4 h-5 w-20 animate-pulse rounded-lg bg-[#222222]"></div>
+                    <SkeletonUser />
+                    <SkeletonUser />
+                    <SkeletonUser />
+                    <div className="relative ml-4 h-5 w-20 animate-pulse rounded-lg bg-[#222222]"></div>
+                    <SkeletonUser />
+                    <SkeletonUser />
+                </div>
+            ) : (
+                <div
+                    className={`flex w-full flex-col overflow-hidden duration-200 ${
+                        !isExpanded ? "h-0 opacity-0" : `${showTitle ? "mt-5" : ""} h-max opacity-100`
+                    }`}
+                >
+                    {Object.entries(
+                        Object.entries(usernameAvatarUrl).reduce((acc, [role, users]) => {
+                            // Merge "owner" and "admin" into the "admin" group
+                            const groupRole = role === "owner" ? "admin" : role;
 
                             if (!acc[groupRole]) {
                                 acc[groupRole] = [];
                             }
+                            if (!acc[groupRole]) {
+                                acc[groupRole] = [];
+                            }
 
+                            acc[groupRole].push(...users.map((user) => ({ ...user, originalRole: role })));
                             acc[groupRole].push(...users.map((user) => ({ ...user, originalRole: role })));
 
                             return acc;
@@ -398,3 +494,4 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     </aside>
   );
 }
+
