@@ -94,18 +94,25 @@ export async function middleware(request: NextRequest) {
 
     if (pathname.includes("/project/")) {
         const projectName = pathname.split("/project/")[1]?.split("/")[0];
-        if (projectName && user) {
+        console.log("Project name (middleware): ", projectName);
+        
+        // Only check membership for protected project routes (not the main project page)
+        const isProtectedProjectRoute = pathname.includes("/edit") || pathname.includes("/settings");
+        
+        if (projectName && user && isProtectedProjectRoute) {
             const { data: memberData } = await supabase
                 .from("project_members")
                 .select("user_id")
                 .eq("project_name", projectName)
                 .eq("user_id", user.id)
                 .single();
+            console.log("Member data (middleware): ", memberData);
             userInProject = !!memberData;
-        }
-        
-        if (!userInProject) {
-            return NextResponse.redirect(new URL(`/project/${projectName}`, request.url));
+            
+            if (!userInProject) {
+                // Redirect to main project page if trying to access protected routes
+                return NextResponse.redirect(new URL(`/project/${projectName}`, request.url));
+            }
         }
     }
 

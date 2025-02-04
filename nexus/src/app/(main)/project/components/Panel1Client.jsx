@@ -62,7 +62,7 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
       let count = 0;
       const { data, error } = await supabase.from("project_questionaire_responses").select("status").eq("project_name", prjName);
       if (error) throw error;
-      console.log("Status data", data);
+      // console.log("Status data", data);
       if (data) {
         data.map((response) => {
           if (response.status === "pending") {
