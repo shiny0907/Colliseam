@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get("next") ?? "/home";
 
   const supabase = createClient();
-
+  
   // Check if a code is provided (Google / Githuyb OAuth flow)
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
