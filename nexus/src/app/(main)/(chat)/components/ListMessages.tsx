@@ -273,7 +273,9 @@ export default function ListMessages({
           useMessage.setState(
             (state: MessageState): Partial<MessageState> => ({
               messages: state.messages.map((msg: ChatMessage): ChatMessage => {
+                // @ts-expect-error
                 if (msg.id === newStatus?.message_id) {
+                  // @ts-expect-error
                   const updatedReadStatus: MessageReadStatus[] =
                     eventType === "DELETE"
                       ? (msg.read_status || []).filter((status) => status.user_id !== oldStatus.user_id)
