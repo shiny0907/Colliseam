@@ -12,7 +12,6 @@ import { toast } from "sonner";
 import Filter from "leo-profanity";
 
 import DummyPost from "./DummyPost";
-import { GroqService } from "@/lib/services/groq";
 
 // Profile example
 const Profile = {
@@ -40,7 +39,7 @@ const Profile = {
 export default function SetupProfile() {
   const router = useRouter();
   const supabase = createClient();
-  const systemPrompt = `You are a profanity checker. Reply with yes or no. If there is any profanity in the text, reply with yes and if not, reply with no. Do not return any mdx formatting.`;
+  const systemPrompt = `You are a profanity checker. Reply with yes or no. If there is any profanity in the text, reply with yes and if not, reply with no. Do not return any mdx formatting. Underscore are fine. All other symbols are a no. Spaces are not fine.`;
 
   // Initialize profanity filter with English dictionary
   Filter.loadDictionary("en");
@@ -141,8 +140,8 @@ export default function SetupProfile() {
           try {
             const isProfane = await checkProfanity(user.username);
             if (isProfane) {
-              setError("Username contains inappropriate content");
-              toast.error("Please choose an appropriate username");
+              setError("Username is inappropriate, contains profanity, or has certain symbols that are not allowed. Spaces are not allowed.");
+              toast.error("Please choose a username that follows the rules stated in the error. Spaces are not allowed.");
               console.log("Validation failed: Username contains inappropriate content");
               return false;
             }

@@ -29,9 +29,9 @@ function Footer() {
       <footer id="contact" className="m-6 mb-0 rounded-[2rem] border border-white/10 bg-[#151515]">
         <div className="mx-auto flex w-[90vw] justify-between gap-32 py-10 xl:py-16">
           <div className="flex w-2/5 flex-col gap-8">
-            <Image src={Logo} className="w-36 xl:w-40 2xl:w-44 3xl:w-52 4xl:w-60" alt="Nexus Logo in Footer" />
+            <Image src={Logo} className="w-36 xl:w-40 2xl:w-44 3xl:w-52 4xl:w-60" alt="Colliseam Logo in Footer" />
             <p className="text-sm font-normal text-white/75 lg:text-base xl:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-              Nexus is a platform that connects designers and developers to collaborate on innovative projects and grow together.
+              Colliseam is a platform that connects designers and developers to collaborate on innovative projects and grow together.
             </p>
             <Link href="/accounts/login">
               <SpecialButton>Contact Us</SpecialButton>
@@ -47,7 +47,7 @@ function Footer() {
                     section.isLink ? (
                       <Link
                         key={i}
-                        href="/legal"
+                        href={`/${item.toLowerCase().replace(/\s+/g, "")}`}
                         className="w-fit text-left text-[8px] font-normal text-white/50 transition-all ease-in-out hover:text-white/75 lg:text-xs 2xl:text-base 3xl:text-xl 4xl:text-2xl"
                       >
                         {item}
@@ -71,7 +71,7 @@ function Footer() {
 
         <div className="mx-auto flex w-[90vw] items-center justify-between py-2 xl:py-4">
           <h2 className="font-semibold text-white lg:text-[10px] xl:text-xs 2xl:text-sm 3xl:text-xl 4xl:text-2xl">
-            © 2024 Nexus. All Rights Reserved.
+            © 2025 Colliseam. All Rights Reserved.
           </h2>
           <div className="flex gap-4 xl:gap-8">
             {[FaFacebookF, FaLinkedinIn, FaTwitter].map((Icon, i) => (
