@@ -19,10 +19,36 @@ export function useUnreadNotifications() {
       .on(
         'postgres_changes',
         {
-          event: '*',
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notifications'
+        },
+        (payload) => {
+          // Check if this notification is for the current user
+          if (payload.new.receiver_id === user.id) {
+            fetchUnreadCount();
+          }
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
           schema: 'public',
           table: 'notifications',
-          filter: `receiver_id=eq.${user.id}`,
+          filter: `receiver_id=eq.${user.id}`
+        },
+        () => {
+          fetchUnreadCount();
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'DELETE',
+          schema: 'public',
+          table: 'notifications',
+          filter: `receiver_id=eq.${user.id}`
         },
         () => {
           fetchUnreadCount();
