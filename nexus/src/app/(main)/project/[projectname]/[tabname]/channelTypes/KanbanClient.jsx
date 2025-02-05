@@ -3,6 +3,11 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import TaskCard from "@/app/(main)/project/components/taskCard";
+import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanSection";
+import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
+import kanban from "../../../../../../../public/icons/project-kanban.svg";
 
 // componenets
 import TaskCard from "@/app/(main)/project/components/taskCard";

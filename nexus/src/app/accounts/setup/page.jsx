@@ -556,7 +556,7 @@ export default function SetupProfile() {
             </button>
             <button
               onClick={questionNumber === 5 ? createProfile : advanceQuestion}
-              className={`button bg-primary/70 hover:bg-primary ${isProcessing ? "opacity-50 cursor-not-allowed" : ""}`}
+              className={`button bg-primary/70 hover:bg-primary ${isProcessing ? "cursor-not-allowed opacity-50" : ""}`}
               disabled={isProcessing}
             >
               {questionNumber === 5 ? "Create Profile" : isProcessing ? "Processing..." : "Next"}
@@ -566,7 +566,10 @@ export default function SetupProfile() {
           {/* Dot Step Indicaters */}
           <div className="absolute -bottom-6 left-1/2 flex -translate-x-1/2 gap-1.5">
             {[1, 2, 3, 4, 5].map((index) => (
-              <span className={`block size-[10px] rounded-full bg-white duration-300 ${index === questionNumber ? "w-6 !bg-primary" : ""}`} />
+              <span
+                key={index}
+                className={`block size-[10px] rounded-full bg-white duration-300 ${index === questionNumber ? "w-6 !bg-primary" : ""}`}
+              />
             ))}
           </div>
         </form>

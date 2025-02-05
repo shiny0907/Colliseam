@@ -84,7 +84,7 @@ export default function PersonalizedFeed({
     }
 
     setLoading(false);
-  }, [supabase, searchQuery, sortBy, cursorOldest, includesAllTags]);
+  }, [supabase, searchQuery, sortBy, cursorOldest, includesAllTags, cursorNewest, includesAllPosts, initialLimit, project, sortDirection]);
 
   useEffect(() => {
     if (loading) return;
@@ -128,6 +128,7 @@ export default function PersonalizedFeed({
     JSON.stringify(includesAllPosts),
     project,
     searchQuery,
+    setPostUpdated,
   ]);
 
   const translateData = (data, userData) => {

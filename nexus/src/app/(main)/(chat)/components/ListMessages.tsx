@@ -72,7 +72,7 @@ export default function ListMessages({
 
       fetchMessages();
     }
-  }, [chat_id]);
+  }, [chat_id, addMessage, supabase]);
 
   // Function to group messages
   const groupMessages = (messages: ChatMessage[]): ChatMessage[][] => {

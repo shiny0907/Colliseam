@@ -3,6 +3,7 @@
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import CreateKanbanSection from "./CreateKanbanSection";
 import React from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";

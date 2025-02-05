@@ -12,7 +12,7 @@ import { useUser } from "@/lib/store/user";
 
 import { Modal, ModalContent } from "@nextui-org/react";
 import { toast } from "sonner";
-export default function createPost({ closeCreatePost }: { closeCreatePost: Function }) {
+export default function CreatePost({ closeCreatePost }: { closeCreatePost: Function }) {
   const createPostRef = useRef<HTMLFormElement | null>(null);
 
   function handleConfirmationModal() {
