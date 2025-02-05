@@ -98,14 +98,12 @@ export default function LeftPnlSect1() {
             }}
             content={"Notifications"}
           >
-            <div className="relative">
-              {isToggled ? (
-                <BellFilled className={!isToggled ? "hidden" : ""} />
-              ) : (
-                <Bell className={isToggled ? "hidden" : ""} />
-              )}
+            <div className="relative flex size-8 items-center justify-center">
+              {isToggled ? <BellFilled className={!isToggled ? "hidden" : ""} /> : <Bell className={isToggled ? "hidden" : ""} />}
               {unreadCount > 0 && (
-                <div className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-black" />
+                <div className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 text-[0.6rem] ring-2 ring-black">
+                  <p className="">{unreadCount < 9 ? unreadCount : "9+"}</p>
+                </div>
               )}
             </div>
           </Tooltip>
