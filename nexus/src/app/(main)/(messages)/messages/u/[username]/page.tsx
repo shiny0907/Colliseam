@@ -10,9 +10,10 @@ export async function generateMetadata({ params }: { params: { username: string 
 
 export default function Messages({ params, searchParams }: { params: number; searchParams: any }) {
   const encodedId = searchParams?.id;
-  console.log("Search Params:", searchParams);
+  // console.log("Search Params:", searchParams);
   console.log("Encoded Chat ID:", encodedId);
   const decodedId = encodedId ? atob(encodedId) : null;
+  console.log("Decoded Chat ID:", decodedId);
 
   // console.log("Search Params:", params);
 

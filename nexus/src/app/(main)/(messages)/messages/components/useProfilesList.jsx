@@ -61,7 +61,7 @@ export function useProfilesList({ fetchDelay = 0 } = {}) {
         otherParticipants?.map(p => p.user_id) || []
       );
 
-      console.log("[useProfilesList] Existing chat user IDs:", Array.from(existingUserIds));
+      // console.log("[useProfilesList] Existing chat user IDs:", Array.from(existingUserIds));
 
       // Now fetch profiles excluding the current user and existing chat participants
       let query = supabase

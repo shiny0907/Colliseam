@@ -118,17 +118,20 @@ export async function POST(request: NextRequest) {
 
     if (chatError) throw chatError;
       console.log("[API] Chat created in messages api:", chatData);
-    const participantPromises = participants.map((userId) =>
-      supabase.from("chat_participants").insert([
+    const participantPromises = participants.map(async (userId) => {
+      const { data, error } = await supabase.from("chat_participants").insert([
         {
           user_id: userId,
           chat_id: chatData.id,
-          type: type,
+          chat_type: type,
         },
-      ])
-    );
+      ]);
+      if (error) throw error;
+      return data;
+    });
 
     await Promise.all(participantPromises);
+    console.log("[API] Participants created in messages api:", participants)
 
     return NextResponse.json({ chat: chatData });
   } catch (error) {

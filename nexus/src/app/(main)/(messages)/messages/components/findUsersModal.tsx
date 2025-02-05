@@ -6,6 +6,21 @@ import { useInfiniteScroll } from "@nextui-org/use-infinite-scroll";
 import { useProfilesList } from "./useProfilesList";
 // import { createChat } from "@/utils/processes/messageFunctions";
 import { useUser } from "@/lib/store/user";
+import { createNotification } from "@/utils/notifications";
+
+async function handleMessageRequestNotification(userID: string, recipientID: string) {
+  await createNotification({
+    type: "message",
+    title: "New Message",
+    content: "Someone sent you a message",
+    receiverId: recipientID,
+    creatorId: userID,
+    entityType: "user",
+    entityId: recipientID,
+    priority: "medium",
+    actionUrl: `/messages`,
+  });
+}
 
 export default function FindUsersModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
@@ -24,10 +39,9 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
         body: JSON.stringify({ participants, type }),
       });
 
-      console.log("Chat created successfully:", response.json());
-      const chatData = await response.json().then((res) => res.chat);
-
-      return chatData;
+      const data = await response.json();
+      console.log("Data:", data);
+      return data;
     } catch (error) {
       console.log(error);
     }
@@ -37,12 +51,13 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
     console.log("clicked");
     try {
       let participants = [user?.id, user_id];
-      let messageUser = await createChat(participants, "direct_message").then((res) => res);
-      console.log("Message user result:", messageUser?.json());
+      let messageUser = await createChat(participants, "direct_message");
+      console.log("Message user result:", messageUser);
 
       console.log("Username", username);
-
-      router.push(`/messages/u/${username}?type=direct_message&id=${btoa(messageUser?.id)}`);
+      console.log("Chat id:", messageUser?.chat?.id);
+      router.push(`/messages/u/${username}?type=direct_message&id=${btoa(messageUser?.chat?.id)}`);
+      await handleMessageRequestNotification(user?.id!, user_id);
       onClose(); // Close the modal after successful navigation
       router.refresh();
     } catch (error) {

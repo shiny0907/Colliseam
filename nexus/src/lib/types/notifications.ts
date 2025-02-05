@@ -5,6 +5,7 @@ export type NotificationType =
   | 'like'
   | 'reply'
   | 'mention'
+  | 'message'
   | 'project_request'
   | 'project_invite'
   | 'project_update'

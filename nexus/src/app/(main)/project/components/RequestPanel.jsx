@@ -186,7 +186,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
               />
               <div>
                 <h1 className="ml-2 mt-2 text-lg font-bold text-white">{prjName}</h1>
-                <p className="text-gray2 ml-2 text-sm font-medium">
+                <p className="ml-2 text-sm font-medium text-white">
                   Created by{" "}
                   <Link href={`/profile/${prjOwner}`} target="_blank" className="text-white hover:underline">
                     {prjOwner}
