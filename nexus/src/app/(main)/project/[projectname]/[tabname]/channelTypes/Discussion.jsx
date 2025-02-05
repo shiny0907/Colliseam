@@ -53,7 +53,7 @@ export default async function DiscussionBoard({ categoryID }) {
     return <div className="text-white">Error loading discussions</div>;
   }
 
-  console.log("Discussions:", discussions);
+  // console.log("Discussions:", discussions);
 
   if (!discussions || discussions.length === 0) {
     return <p className="text-white">No discussions found for this channel</p>;

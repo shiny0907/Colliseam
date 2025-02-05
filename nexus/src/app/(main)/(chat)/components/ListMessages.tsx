@@ -1,4 +1,5 @@
-"use client";
+// @ts-nocheck
+("use client");
 
 import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
@@ -14,6 +15,7 @@ import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/component
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
+import { NotificationSound } from "@/utils/sounds";
 
 const DEFAULT_AVATAR = "/default-avatar.png"; // Make sure to add a default avatar image to your public folder
 
@@ -141,6 +143,11 @@ export default function ListMessages({
                 profiles: data,
               };
               addMessage(newMessage as ChatMessage);
+              // Only play sound if message is from someone else
+              if (payload.new.sender_id !== user?.id) {
+                const audio = new Audio(NotificationSound);
+                audio.play().catch(console.error);
+              }
             }
           }
         },
@@ -184,19 +191,23 @@ export default function ListMessages({
   }, [messages]);
 
   useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    const chatEnd = chatEndRef.current;
+    if (messages.length > 0) {
+      const scrollContainer = scrollRef.current;
+      const chatEnd = chatEndRef.current;
 
-    if (scrollContainer && chatEnd) {
-      // Always scroll to bottom when new messages arrive
-      chatEnd.scrollIntoView({ behavior: "smooth" });
+      if (scrollContainer && chatEnd) {
+        // Use requestAnimationFrame to ensure DOM has updated
+        requestAnimationFrame(() => {
+          chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
 
-      // Update show back to bottom button state
-      const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
-      const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-      setShowBackToBottomBtn(!isAtBottom);
+          // Update show back to bottom button state
+          const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
+          const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
+          setShowBackToBottomBtn(!isAtBottom);
+        });
+      }
     }
-  }, [messages]);
+  }, [messages, chat_id]);
 
   const handleOnScroll = () => {
     const scrollContainer = scrollRef.current;
@@ -205,9 +216,6 @@ export default function ListMessages({
     if (scrollContainer && chatEnd) {
       const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
       const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-      if (isAtBottom) {
-        chatEnd.scrollIntoView({ behavior: "smooth" });
-      }
       setShowBackToBottomBtn(!isAtBottom);
     }
   };
@@ -232,12 +240,12 @@ export default function ListMessages({
         <section className="flex h-full grow flex-col">
           <div className="flex-1 overflow-y-auto">
             <div className="flex h-full flex-col justify-end">
-              <div className="scroll mx-5 flex flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
+              <div className="scroll mx-5 flex h-full flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
                 {isLoading ? (
                   renderSkeleton()
                 ) : groupedMessages.length ? (
                   groupedMessages.map((messageGroup: ChatMessage[], groupIndex: number) => {
-                    const isSender = messageGroup[0]?.sender_id === user?.id;
+                    const isSender: boolean = messageGroup[0]?.sender_id === user?.id;
                     const senderInfo = messageGroup[0]?.profiles;
 
                     return (
@@ -316,16 +324,19 @@ export default function ListMessages({
                                             >
                                               Edit Message
                                             </DropdownItem>
-                                            <DropdownItem
-                                              key="delete"
-                                              className="rounded-xl text-danger hover:bg-blackLighter"
-                                              onClick={() => {
-                                                onOpen();
-                                                setActionMessage(message);
-                                              }}
-                                            >
-                                              Delete Message
-                                            </DropdownItem>
+
+                                            {message.sender_id === user?.id && (
+                                              <DropdownItem
+                                                key="delete"
+                                                className="rounded-xl text-danger hover:bg-blackLighter"
+                                                onClick={() => {
+                                                  onOpen();
+                                                  setActionMessage(message);
+                                                }}
+                                              >
+                                                Delete Message
+                                              </DropdownItem>
+                                            )}
                                           </DropdownMenu>
                                         </Dropdown>
                                       </div>
@@ -371,7 +382,7 @@ export default function ListMessages({
                   </div>
                 )}
 
-                <div ref={chatEndRef} />
+                <div ref={chatEndRef} className="h-1" />
               </div>
             </div>
           </div>

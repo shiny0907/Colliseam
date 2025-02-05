@@ -8,6 +8,7 @@ import { createClient } from "@/utils/supabase/client";
 import { submitQuestionaire } from "@/utils/processes/questionaireFunctions";
 import CharacterCounter from "@/app/ui/components/CharacterCounter";
 import { toast } from "sonner";
+import { useUser } from "@/lib/store/user";
 
 export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
   const router = useRouter();
@@ -26,6 +27,8 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
   });
   const [disable, setDisable] = useState(false);
   const [questionaireID, setQuestionaireID] = useState("");
+
+  const { user } = useUser();
 
   const disableButton = () => {
     setDisable(true);
@@ -104,13 +107,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
       id: "",
       avatar_url: "",
     };
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-    if (userError) {
-      throw userError;
-    }
+
     personInfo.id = user.id;
 
     const { data: userData, error: userDataError } = await supabase.from("profiles").select("username, avatar_url").eq("id", user.id);
@@ -146,17 +143,6 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
   const submitAnswers = async () => {
     if (!validate()) return;
     disableButton(); // Disable button at start of submission
-    const supabase = createClient();
-
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError) {
-      setDisable(false); // Enable button back on error
-      throw userError;
-    }
 
     try {
       let responses = {
