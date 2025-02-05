@@ -14,13 +14,6 @@ export default async function ChannelPage({ params, searchParams }) {
   const encodedId = searchParams?.id;
   const decodedId = encodedId ? atob(encodedId) : null;
 
-  console.log("Channel Page - URL Parameters:", {
-    type,
-    encodedId,
-    decodedId,
-    searchParams
-  });
-
   return (
     <div className="flex h-full flex-col">
       {type === "chat" && <AllChats chat_id={decodedId} />}

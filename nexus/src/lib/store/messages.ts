@@ -1,6 +1,11 @@
 import { create } from "zustand";
 import { Json } from "../types/supabase";
 
+export type MessageReadStatus = {
+  read_at: string;
+  user_id: string;
+};
+
 export type ChatMessage = {
   id: string;
   content: string;
@@ -10,7 +15,6 @@ export type ChatMessage = {
   sender_id: string;
   attachments: Json | null;
   metadata: Json | null;
-  read: boolean | null;
   reply_to: string | null;
   is_edit: boolean | null;
   profiles?: {
@@ -20,9 +24,10 @@ export type ChatMessage = {
   } | null;
   replied_to_message?: ChatMessage | null;
   reply_to_id?: string | null;
+  read_status?: MessageReadStatus[];
 };
 
-interface MessageState {
+export interface MessageState {
   messages: ChatMessage[];
   actionMessage: ChatMessage | undefined;
   replyToMessage: ChatMessage | undefined;
@@ -55,7 +60,8 @@ export const useMessage = create<MessageState>()((set) => ({
     return {
       messages: [...state.messages, newMessage].sort((a, b) => 
         new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
-      )
+      ),
+      optimisticIds: state.optimisticIds
     };
   }),
   setActionMessage: (message) => set({ actionMessage: message }),

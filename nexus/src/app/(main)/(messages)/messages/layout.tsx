@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import MessagesNav from "./components/MessagesLeftPanel";
 
 export const metadata: Metadata = {
-  title: "Nexus | Messages",
+  title: "Colliseam | Messages",
   description:
     "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
 };

@@ -1,4 +1,12 @@
 import AllChats from "@/app/(main)/(chat)/components/AllChats";
+import { Metadata } from "next";
+
+export async function generateMetadata({ params }: { params: { username: string } }): Promise<Metadata> {
+  return {
+    title: `Colliseam | Messages with ${params.username}`,
+    // description: `${params.username} `,
+  };
+}
 
 export default function Messages({ params, searchParams }: { params: number; searchParams: any }) {
   const encodedId = searchParams?.id;

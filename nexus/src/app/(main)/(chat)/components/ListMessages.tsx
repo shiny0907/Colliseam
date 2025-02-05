@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
-import { ChatMessage, useMessage } from "@/lib/store/messages";
+import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/messages";
 import { useUser } from "@/lib/store/user";
 import { createClient } from "@/utils/supabase/client";
 
@@ -15,6 +15,8 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
 import { NotificationSound } from "@/utils/sounds";
+
+import ReplyMessage from "./ReplyMessage";
 
 const DEFAULT_AVATAR = "/default-avatar.png"; // Make sure to add a default avatar image to your public folder
 
@@ -233,6 +235,104 @@ export default function ListMessages({
     </div>
   );
 
+  // Function to mark messages as read
+  const markMessagesAsRead = async () => {
+    if (!user) return;
+
+    const unreadMessages = messages.filter((msg) => msg.sender_id !== user.id);
+    if (unreadMessages.length === 0) return;
+
+    const { error } = await supabase.rpc("mark_messages_as_read", {
+      p_message_ids: unreadMessages.map((msg) => msg.id),
+      p_user_id: user.id,
+    });
+
+    if (error) {
+      console.error("Error marking messages as read:", error);
+    }
+  };
+
+  // Subscribe to read status changes
+  useEffect(() => {
+    if (!user || !chat_id) return;
+
+    const channel = supabase
+      .channel(`read-status-${chat_id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "message_read_status",
+          filter: `user_id=eq.${user.id}`,
+        },
+        (payload) => {
+          // Update the read status in the messages store
+          const { new: newStatus, old: oldStatus, eventType } = payload;
+
+          useMessage.setState(
+            (state: MessageState): Partial<MessageState> => ({
+              messages: state.messages.map((msg: ChatMessage): ChatMessage => {
+                if (msg.id === newStatus?.message_id) {
+                  const updatedReadStatus: MessageReadStatus[] =
+                    eventType === "DELETE"
+                      ? (msg.read_status || []).filter((status) => status.user_id !== oldStatus.user_id)
+                      : [...(msg.read_status || []).filter((status) => status.user_id !== newStatus.user_id), newStatus];
+
+                  return {
+                    ...msg,
+                    read_status: updatedReadStatus,
+                  };
+                }
+                return msg;
+              }),
+            }),
+          );
+        },
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, chat_id]);
+
+  // Check if user has scrolled to bottom
+  const handleScroll = useCallback(() => {
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer) return;
+
+    const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+    const isAtBottom = Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
+
+    if (isAtBottom) {
+      markMessagesAsRead();
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer) return;
+
+    scrollContainer.addEventListener("scroll", handleScroll);
+    return () => scrollContainer.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  // Also mark as read when component mounts and messages are at bottom
+  useEffect(() => {
+    if (messages.length > 0) {
+      const scrollContainer = scrollRef.current;
+      if (!scrollContainer) return;
+
+      const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+      const isAtBottom = Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
+
+      if (isAtBottom) {
+        markMessagesAsRead();
+      }
+    }
+  }, [messages]);
+
   return (
     <div className="relative flex-1 overflow-hidden" onScroll={handleOnScroll}>
       {chat_id ? (
@@ -341,25 +441,15 @@ export default function ListMessages({
                                       </div>
 
                                       <div className="whitespace-pre-wrap text-white">
-                                        {message.reply_to && message.replied_to_message && (
+                                        {message.reply_to && (
                                           <article
                                             className={`mb-1 flex items-center rounded-lg border-l-4 p-2 pl-0 text-sm text-white/80 ${isSender ? "border-blackLight bg-black/5" : "border-primary bg-black"}`}
                                           >
-                                            <Image
-                                              width={24}
-                                              height={24}
-                                              src={
-                                                message.replied_to_message.profiles?.avatar_url
-                                                  ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message.replied_to_message.profiles.avatar_url}`
-                                                  : DEFAULT_AVATAR
-                                              }
-                                              alt={`${message.replied_to_message.profiles?.username || "User"}'s profile`}
-                                              className="mx-2 size-6 rounded-full"
-                                            />
-                                            <span className="font-medium text-primary">
-                                              {message.replied_to_message.profiles?.username || "Unknown User"}
-                                            </span>
-                                            <span className="ml-2 line-clamp-1">{message.replied_to_message.content}</span>
+                                            {isSender ? (
+                                              <ReplyMessage messageID={message.reply_to} className="text-white" />
+                                            ) : (
+                                              <ReplyMessage messageID={message.reply_to} className="" />
+                                            )}
                                           </article>
                                         )}
                                         <MessageWithReadMore text={message.content} isEdit={message.is_edit} />

@@ -101,7 +101,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
         },
         reply_to: replyToMessage?.id || null,
         attachments: [],
-        metadata: {},
+        metadata: {}, // @ts-expect-error
         read: false,
         is_edit: false,
       };

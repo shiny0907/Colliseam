@@ -188,7 +188,7 @@ export default function MessagesLeftPanel() {
               ))}
             </div>
 
-            <div style={{ height: "calc(100vh - 280px)" }} className="flex flex-col space-y-2 overflow-y-auto">
+            <div style={{ height: "calc(100vh - 280px)" }} className="scrollbar-thin flex flex-col space-y-2 overflow-y-auto">
               <div className="mt-4 flex flex-col gap-2">
                 {loading ? (
                   <MessagesLeftPanelSkeleton />

@@ -17,6 +17,7 @@ export default async function ProjectLeftPanel() {
 
   // Debug logs for headers
   let pathname = headerList.get("x-current-path");
+  console.log("project left panel pathname", pathname);
   // console.log("ProjectLeftPanel - Pathname from headers:", pathname);
 
   if (!pathname) {

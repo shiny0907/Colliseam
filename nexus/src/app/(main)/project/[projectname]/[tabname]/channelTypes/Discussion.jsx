@@ -23,22 +23,10 @@ import { formatDistanceToNow } from "date-fns";
 // }
 
 export default async function DiscussionBoard({ categoryID }) {
-  console.log("Channel ID:", categoryID);
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
   const supabase = createClient();
-
-  console.log("Fetching discussions with categoryID:", categoryID);
-
-  // First, let's check what's in the discussions table
-  const { data: allDiscussions, error: allError } = await supabase.from("project_discussions").select("*").limit(1);
-
-  console.log("Sample discussion data:", allDiscussions);
-  console.log("Querying with categoryID:", categoryID);
-
-  // const { data: discussionsInfo, error: discussionsInfo } = await supabase.from("project_discussions").select("*").eq("id", categoryID);
-  // console.log("Channel info", channelInfo);
 
   // Now try the actual query
   const { data: discussions, error } = await supabase
@@ -53,14 +41,11 @@ export default async function DiscussionBoard({ categoryID }) {
     return <div className="text-white">Error loading discussions</div>;
   }
 
-  // console.log("Discussions:", discussions);
-
   if (!discussions || discussions.length === 0) {
     return <p className="text-white">No discussions found for this channel</p>;
   }
 
   // const avatarUrls = await usersInDiscussionAvatarUrls(channelID);
-  console.log("Discussions:", discussions);
 
   return (
     <>
