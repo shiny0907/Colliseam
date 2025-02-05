@@ -2,14 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Card, CardBody } from "@nextui-org/react";
-import {
-  Users,
-  MessageSquare,
-  Activity,
-  Database,
-  Layers,
-  Shield,
-} from "lucide-react";
+import { Users, MessageSquare, Activity, Database, Layers, Shield } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
 interface Stats {
@@ -37,19 +30,13 @@ export default function AdminDashboardClient() {
 
       try {
         // Fetch users count
-        const { count: usersCount } = await supabase
-          .from("users")
-          .select("*", { count: "exact", head: true });
+        const { count: usersCount } = await supabase.from("users").select("*", { count: "exact", head: true });
 
         // Fetch projects count
-        const { count: projectsCount } = await supabase
-          .from("projects")
-          .select("*", { count: "exact", head: true });
+        const { count: projectsCount } = await supabase.from("projects").select("*", { count: "exact", head: true });
 
         // Fetch channels count
-        const { count: channelsCount } = await supabase
-          .from("project_chats")
-          .select("*", { count: "exact", head: true });
+        const { count: channelsCount } = await supabase.from("chats").select("*", { count: "exact", head: true });
 
         setStats({
           totalUsers: usersCount || 0,
@@ -117,19 +104,12 @@ export default function AdminDashboardClient() {
         {statCards.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Card
-              key={stat.title}
-              className="border-blackLighter bg-black shadow-lg"
-            >
+            <Card key={stat.title} className="border-blackLighter bg-black shadow-lg">
               <CardBody>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-400">
-                      {stat.title}
-                    </p>
-                    <p className="mt-1 text-2xl font-semibold text-white">
-                      {stat.value}
-                    </p>
+                    <p className="text-sm font-medium text-gray-400">{stat.title}</p>
+                    <p className="mt-1 text-2xl font-semibold text-white">{stat.value}</p>
                   </div>
                   <div className={`rounded-full bg-blackLight p-3 ${stat.color}`}>
                     <Icon className="h-6 w-6" />
@@ -144,9 +124,7 @@ export default function AdminDashboardClient() {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card className="border-blackLighter bg-black">
           <CardBody>
-            <h2 className="mb-4 text-lg font-semibold text-white">
-              Recent Activity
-            </h2>
+            <h2 className="mb-4 text-lg font-semibold text-white">Recent Activity</h2>
             <div className="space-y-4">
               {/* Example activity items */}
               <div className="flex items-center gap-4 rounded-lg border border-blackLighter bg-blackLight p-3">
@@ -180,9 +158,7 @@ export default function AdminDashboardClient() {
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-blackLighter pb-2">
                 <span className="text-sm text-gray-400">Active Projects</span>
-                <span className="text-sm font-medium text-white">
-                  {stats.totalProjects}
-                </span>
+                <span className="text-sm font-medium text-white">{stats.totalProjects}</span>
               </div>
               <div className="flex items-center justify-between border-b border-blackLighter pb-2">
                 <span className="text-sm text-gray-400">Total Messages</span>
@@ -190,9 +166,7 @@ export default function AdminDashboardClient() {
               </div>
               <div className="flex items-center justify-between border-b border-blackLighter pb-2">
                 <span className="text-sm text-gray-400">Storage Usage</span>
-                <span className="text-sm font-medium text-white">
-                  {stats.storageUsed}
-                </span>
+                <span className="text-sm font-medium text-white">{stats.storageUsed}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-gray-400">Active Sessions</span>
