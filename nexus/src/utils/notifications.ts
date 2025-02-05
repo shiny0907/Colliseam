@@ -56,6 +56,64 @@ export async function createNotification({
   return data;
 }
 
+export async function createBroadcastNotification({
+  type,
+  title,
+  content,
+  creatorId,
+  entityType,
+  entityId,
+  priority = 'high',
+  metadata = {},
+  actionUrl,
+  imageUrl,
+}: Omit<CreateNotificationParams, 'receiverId'>) {
+  const supabase = createClient();
+
+  // Get all active users
+  const { data: users, error: usersError } = await supabase
+    .from('users')
+    .select('id');
+
+  if (usersError) {
+    console.error('Error fetching users:', usersError);
+    throw usersError;
+  }
+
+  // Create notifications for all users
+  const notifications = await Promise.all(
+    users.map(async (user) => {
+      try {
+        const { data, error } = await supabase.rpc('create_notification', {
+          p_type: type,
+          p_title: title, // @ts-expect-error
+          p_content: content,
+          p_receiver_id: user.id,
+          p_creator_id: creatorId,
+          p_entity_type: entityType,
+          p_entity_id: entityId,
+          p_priority: priority,
+          p_metadata: metadata,
+          p_action_url: actionUrl,
+          p_image_url: imageUrl,
+        }).select();
+
+        if (error) throw error;
+        
+        // Notify through the handler (plays sound, shows toast)
+        notificationHandler.notify(data, title, content);
+        
+        return data;
+      } catch (error) {
+        console.error(`Error creating notification for user ${user.id}:`, error);
+        return null;
+      }
+    })
+  );
+
+  return notifications.filter(Boolean);
+}
+
 // Example usage:
 /*
 await createNotification({

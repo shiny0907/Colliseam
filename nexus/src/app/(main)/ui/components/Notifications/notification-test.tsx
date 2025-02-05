@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useUser } from "@/lib/store/user";
-import { createNotification } from "@/utils/notifications";
+import { createNotification, createBroadcastNotification } from "@/utils/notifications";
 import type { NotificationType, NotificationPriority } from "@/lib/types/notifications";
 
 const notificationTypes: NotificationType[] = [
@@ -29,23 +29,38 @@ export default function NotificationTest({ className }: { className?: string }) 
   const [priority, setPriority] = useState<NotificationPriority>("medium");
   const [title, setTitle] = useState("Test Notification");
   const [content, setContent] = useState("This is a test notification");
+  const [isBroadcast, setIsBroadcast] = useState(false);
 
   const createTestNotification = async () => {
     if (!user) return;
 
     setLoading(true);
     try {
-      await createNotification({
-        type,
-        title,
-        content,
-        receiverId: user.id,
-        priority,
-        metadata: {
-          test: true,
-          timestamp: new Date().toISOString(),
-        },
-      });
+      if (isBroadcast) {
+        await createBroadcastNotification({
+          type,
+          title,
+          content,
+          creatorId: user.id,
+          priority,
+          metadata: {
+            test: true,
+            timestamp: new Date().toISOString(),
+          }
+        });
+      } else {
+        await createNotification({
+          type,
+          title,
+          content,
+          receiverId: user.id,
+          priority,
+          metadata: {
+            test: true,
+            timestamp: new Date().toISOString(),
+          }
+        });
+      }
 
       // Clear form
       setTitle("Test Notification");
@@ -66,6 +81,18 @@ export default function NotificationTest({ className }: { className?: string }) 
       <h3 className="mb-4 text-lg font-semibold">Create Test Notification</h3>
 
       <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium">
+            <input
+              type="checkbox"
+              checked={isBroadcast}
+              onChange={(e) => setIsBroadcast(e.target.checked)}
+              className="mr-2 rounded border-gray-700 bg-black"
+            />
+            Send to all users
+          </label>
+        </div>
+
         <div>
           <label className="mb-1 block text-sm font-medium">Type</label>
           <select
