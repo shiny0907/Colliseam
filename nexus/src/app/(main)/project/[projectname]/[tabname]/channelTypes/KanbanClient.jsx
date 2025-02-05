@@ -1,21 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import TaskCard from "@/app/(main)/project/components/taskCard";
 import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanSection";
 import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 
-// componenets
-import TaskCard from "@/app/(main)/project/components/taskCard";
-
-import { useDisclosure } from "@nextui-org/react";
-
 export default function KanbanClient({ prjName, category, chName, boards, numSections }) {
-  const pathname = usePathname();
   const [sectionTitle, setSectionTitle] = useState("");
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
