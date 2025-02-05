@@ -323,19 +323,19 @@ export default function ListMessages({
                                             >
                                               Edit Message
                                             </DropdownItem>
-                                            {/* @ts-expect-error */}
-                                            {message.sender_id === user?.id && (
-                                              <DropdownItem
-                                                key="delete"
-                                                className="rounded-xl text-danger hover:bg-blackLighter"
-                                                onClick={() => {
-                                                  onOpen();
-                                                  setActionMessage(message);
-                                                }}
-                                              >
-                                                Delete Message
-                                              </DropdownItem>
-                                            )}
+
+                                            <DropdownItem
+                                              key="delete"
+                                              className="rounded-xl text-danger hover:bg-blackLighter"
+                                              onClick={() => {
+                                                onOpen();
+                                                setActionMessage(message);
+                                              }}
+                                              // @ts-expect-error
+                                              isVisible={message.sender_id === user?.id}
+                                            >
+                                              Delete Message
+                                            </DropdownItem>
                                           </DropdownMenu>
                                         </Dropdown>
                                       </div>
