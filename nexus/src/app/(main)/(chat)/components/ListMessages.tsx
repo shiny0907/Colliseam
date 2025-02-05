@@ -1,5 +1,4 @@
-// @ts-nocheck
-("use client");
+"use client";
 
 import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
@@ -324,7 +323,7 @@ export default function ListMessages({
                                             >
                                               Edit Message
                                             </DropdownItem>
-
+                                            {/* @ts-expect-error */}
                                             {message.sender_id === user?.id && (
                                               <DropdownItem
                                                 key="delete"
