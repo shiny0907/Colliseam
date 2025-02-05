@@ -76,7 +76,6 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       // @ts-expect-error
       setProject(projectData);
 
-      // @ts-expect-error
       setMembers(membersData);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred while fetching project data");

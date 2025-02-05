@@ -14,6 +14,8 @@ import CreatePost from "../../functionality/createpost/CreatePost";
 import ToolsGrid from "../tools/ToolsGrid";
 import { Tooltip } from "@nextui-org/tooltip";
 
+import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
+
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
@@ -21,6 +23,8 @@ export default function LeftPnlSect1() {
 
   const pathname = usePathname();
   const router = useRouter();
+
+  const unreadCount = useUnreadNotifications();
 
   return (
     <>
@@ -94,8 +98,15 @@ export default function LeftPnlSect1() {
             }}
             content={"Notifications"}
           >
-            <div className="flex size-8 items-center justify-center">
-              {isToggled ? <BellFilled className={!isToggled ? "hidden" : ""} /> : <Bell className={isToggled ? "hidden" : ""} />}
+            <div className="relative">
+              {isToggled ? (
+                <BellFilled className={!isToggled ? "hidden" : ""} />
+              ) : (
+                <Bell className={isToggled ? "hidden" : ""} />
+              )}
+              {unreadCount > 0 && (
+                <div className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-black" />
+              )}
             </div>
           </Tooltip>
         </button>
