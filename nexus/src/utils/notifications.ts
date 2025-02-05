@@ -89,7 +89,7 @@ export async function createBroadcastNotification({
           p_title: title, // @ts-expect-error
           p_content: content,
           p_receiver_id: user.id,
-          p_creator_id: creatorId?.toString(),
+          p_creator_id: creatorId,
           p_entity_type: entityType,
           p_entity_id: entityId,
           p_priority: priority,

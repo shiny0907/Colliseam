@@ -1,67 +1,62 @@
-CREATE TYPE notification_type AS ENUM (
-    'follow',
-    'like',
-    'reply',
-    'mention',
-    'project_request',
-    'project_invite',
-    'project_update',
-    'task_assigned',
-    'task_completed',
-    'milestone_reached',
-    'deadline_approaching',
-    'system_announcement'
-);
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'notification_type') THEN
+        CREATE TYPE notification_type AS ENUM (
+            'follow',
+            'like',
+            'reply',
+            'mention',
+            'project_request',
+            'project_invite',
+            'project_update',
+            'task_assigned',
+            'task_completed',
+            'milestone_reached',
+            'deadline_approaching',
+            'system_announcement'
+        );
+    END IF;
+END $$;
 
 -- props: {"title": "Create Notification Priority", "runQuery": "false"}
-CREATE TYPE notification_priority AS ENUM (
-    'low',
-    'medium',
-    'high',
-    'urgent'
-);
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'notification_priority') THEN
+        CREATE TYPE notification_priority AS ENUM (
+            'low',
+            'medium',
+            'high',
+            'urgent'
+        );
+    END IF;
+END $$;
 
--- Create notifications table with improved structure
 -- props: {"title": "Create Notifications Table", "runQuery": "false"}
 CREATE TABLE IF NOT EXISTS public.notifications (
     id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    -- Basic notification info
     type notification_type NOT NULL,
     title VARCHAR(255) NOT NULL,
     content TEXT,
     priority notification_priority DEFAULT 'medium',
-    
-    -- User info
     receiver_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     creator_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-    
-    -- Related content references
-    entity_type VARCHAR(50), -- e.g., 'post', 'project', 'comment', 'task'
-    entity_id VARCHAR(255),  -- ID of the related entity
-    
-    -- Additional data
+    entity_type VARCHAR(50),
+    entity_id VARCHAR(255),
     metadata JSONB DEFAULT '{}',
-    action_url TEXT,         -- URL to navigate when clicking the notification
-    image_url TEXT,          -- Optional image/avatar URL
-    
-    -- State tracking
+    action_url TEXT,
+    image_url TEXT,
     is_read BOOLEAN DEFAULT false,
     is_archived BOOLEAN DEFAULT false,
     read_at TIMESTAMPTZ,
     archived_at TIMESTAMPTZ,
-    
-    -- Timestamps
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
-    
-    -- Indexes for better performance
     CONSTRAINT valid_entity CHECK (
         (entity_type IS NULL AND entity_id IS NULL) OR
         (entity_type IS NOT NULL AND entity_id IS NOT NULL)
     )
 );
 
--- Create indexes for common queries
 -- props: {"title": "Create Indexes for Notifications", "runQuery": "false"}
 CREATE INDEX IF NOT EXISTS idx_notifications_receiver_id ON public.notifications(receiver_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_type ON public.notifications(type);
@@ -69,7 +64,6 @@ CREATE INDEX IF NOT EXISTS idx_notifications_created_at ON public.notifications(
 CREATE INDEX IF NOT EXISTS idx_notifications_is_read ON public.notifications(is_read) WHERE NOT is_read;
 CREATE INDEX IF NOT EXISTS idx_notifications_entity ON public.notifications(entity_type, entity_id) WHERE entity_type IS NOT NULL;
 
--- Create a function to mark notifications as read
 -- props: {"title": "Mark Notification Read Function", "runQuery": "false"}
 CREATE OR REPLACE FUNCTION mark_notification_read(notification_ids BIGINT[])
 RETURNS VOID AS $$
@@ -82,9 +76,8 @@ BEGIN
     WHERE id = ANY(notification_ids)
     AND NOT is_read;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- Create a function to archive notifications
 -- props: {"title": "Archive Notifications Function", "runQuery": "false"}
 CREATE OR REPLACE FUNCTION archive_notifications(notification_ids BIGINT[])
 RETURNS VOID AS $$
@@ -97,9 +90,8 @@ BEGIN
     WHERE id = ANY(notification_ids)
     AND NOT is_archived;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- Create a function to create a new notification
 -- props: {"title": "Create Notification Function", "runQuery": "false"}
 CREATE OR REPLACE FUNCTION create_notification(
     p_type notification_type,
@@ -114,9 +106,28 @@ CREATE OR REPLACE FUNCTION create_notification(
     p_action_url TEXT DEFAULT NULL,
     p_image_url TEXT DEFAULT NULL
 )
-RETURNS BIGINT AS $$
+RETURNS TABLE (
+    id BIGINT,
+    type notification_type,
+    title VARCHAR(255),
+    content TEXT,
+    receiver_id UUID,
+    creator_id UUID,
+    entity_type VARCHAR(50),
+    entity_id VARCHAR(255),
+    priority notification_priority,
+    metadata JSONB,
+    action_url TEXT,
+    image_url TEXT,
+    is_read BOOLEAN,
+    is_archived BOOLEAN,
+    created_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ
+) 
+SECURITY DEFINER 
+AS $$
 DECLARE
-    new_notification_id BIGINT;
+    inserted_notification public.notifications;
 BEGIN
     INSERT INTO public.notifications (
         type,
@@ -144,15 +155,31 @@ BEGIN
         p_action_url,
         p_image_url
     )
-    RETURNING id INTO new_notification_id;
+    RETURNING * INTO inserted_notification;
 
-    RETURN new_notification_id;
+    RETURN QUERY 
+    SELECT 
+        inserted_notification.id,
+        inserted_notification.type,
+        inserted_notification.title,
+        inserted_notification.content,
+        inserted_notification.receiver_id,
+        inserted_notification.creator_id,
+        inserted_notification.entity_type,
+        inserted_notification.entity_id,
+        inserted_notification.priority,
+        inserted_notification.metadata,
+        inserted_notification.action_url,
+        inserted_notification.image_url,
+        inserted_notification.is_read,
+        inserted_notification.is_archived,
+        inserted_notification.created_at,
+        inserted_notification.updated_at;
 END;
 $$ LANGUAGE plpgsql;
 
--- Create a function to clean up old notifications
 -- props: {"title": "Cleanup Old Notifications Function", "runQuery": "false"}
-CREATE OR REPLACE FUNCTION cleanup_old_notifications(days_to_keep INTEGER DEFAULT 90)
+CREATE OR REPLACE FUNCTION cleanup_old_notifications(days_to_keep INTEGER DEFAULT 30)
 RETURNS INTEGER AS $$
 DECLARE
     deleted_count INTEGER;
@@ -164,45 +191,31 @@ BEGIN
 
     RETURN deleted_count;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- Create a trigger to update updated_at timestamp
--- props: {"title": "Update Notification Timestamp Trigger", "runQuery": "false"}
-CREATE OR REPLACE FUNCTION update_notification_timestamp()
-RETURNS TRIGGER AS $$
-BEGIN
-    NEW.updated_at = NOW();
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER update_notifications_timestamp
-    BEFORE UPDATE ON public.notifications
-    FOR EACH ROW
-    EXECUTE FUNCTION update_notification_timestamp();
-
--- Enable Row Level Security
 -- props: {"title": "Enable RLS for Notifications", "runQuery": "false"}
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 
--- Create policies
 -- props: {"title": "Create RLS Policies for Notifications", "runQuery": "false"}
 CREATE POLICY "Users can view their own notifications"
     ON public.notifications FOR SELECT
-    USING (auth.uid() = receiver_id);
+    USING (auth.uid()::uuid = receiver_id);
 
-CREATE POLICY "System can create notifications"
+CREATE POLICY "Users can create notifications"
     ON public.notifications FOR INSERT
-    WITH CHECK (true);
+    WITH CHECK (
+        auth.uid()::uuid = receiver_id
+        OR
+        auth.uid()::uuid = creator_id
+        OR
+        creator_id IS NULL
+    );
 
 CREATE POLICY "Users can update their own notifications"
     ON public.notifications FOR UPDATE
-    USING (auth.uid() = receiver_id);
+    USING (auth.uid()::uuid = receiver_id);
 
--- Create a view for unread notifications count
--- props: {"title": "Create Unread Notifications Count View", "runQuery": "false"}
-CREATE OR REPLACE VIEW unread_notifications_count AS
-SELECT receiver_id, COUNT(*) as count
-FROM public.notifications
-WHERE NOT is_read AND NOT is_archived
-GROUP BY receiver_id;
+-- props: {"title": "Grant Permissions", "runQuery": "false"}
+GRANT EXECUTE ON FUNCTION create_notification TO authenticated;
+GRANT EXECUTE ON FUNCTION mark_notification_read TO authenticated;
+GRANT EXECUTE ON FUNCTION archive_notifications TO authenticated;
