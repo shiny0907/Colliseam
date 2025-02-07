@@ -1,56 +1,74 @@
 "use client";
-import Cursor from "public/icons/stickynote-cursor.svg";
-import StickyNote from "public/icons/project-stickynotes.svg";
 import Type from "public/icons/icon-type.svg";
 import Draw from "public/icons/icon-edit.svg";
 import Reply from "public/icons/icon-message_circle.svg";
+import Lock from "public/icons/icon-lock.svg";
+import AlignCenter from "public/icons/icon-align-center.svg";
+import IncreaseFont from "public/icons/icon-increasefont.svg";
+import DecreaseFont from "public/icons/icon-decreasefont.svg";
+import Smile from "public/icons/icon-smile.svg";
 import Image from "next/image";
 import { useState } from "react";
+
 export default function StickyNoteToolbar({ className }: { className: string }) {
-  const [select, setSelect] = useState(false);
+  const [selectedTool, setSelectedTool] = useState<"lock" | "edit" | "align" | "type" | "increase" | "decrease" | "smile" | "reply" | null>(null);
 
-  const [selectedTool, setSelectedTool] = useState<"cursor" | "stickyNote" | "type" | "draw" | "reply" | null>(null);
-
-  const handleSelectTool = (tool: "cursor" | "stickyNote" | "type" | "draw" | "reply") => {
+  const handleSelectTool = (tool: "lock" | "edit" | "align" | "type" | "increase" | "decrease" | "smile" | "reply" | null) => {
     setSelectedTool((prevTool) => (prevTool === tool ? null : tool));
   };
 
-  const isCursorSelected = selectedTool === "cursor";
-  const isStickyNoteSelected = selectedTool === "stickyNote";
+  const isLockSelected = selectedTool === "lock";
+  const isEditSelected = selectedTool === "edit";
+  const isAlignSelected = selectedTool === "align";
   const isTypeSelected = selectedTool === "type";
-  const isDrawSelected = selectedTool === "draw";
+  const isIncreaseSelected = selectedTool === "increase";
+  const isDecreaseSelected = selectedTool === "decrease";
+  const isSmileSelected = selectedTool === "smile";
   const isReplySelected = selectedTool === "reply";
+
   return (
-    <div className={`${className} absolute flex space-x-4 rounded-2xl bg-blackLighter p-2 text-white`}>
+    <div className={`${className} flex space-x-2 rounded-xl bg-blackLighter p-2 text-white shadow-lg`}>
       <button
-        onClick={() => handleSelectTool("cursor")}
-        className={`${isCursorSelected && "bg-[#4178E6]"} select-none rounded-xl p-3 transition-all duration-75 ease-in-out`}
+        onClick={() => handleSelectTool("lock")}
+        className={`${isLockSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Cursor} width={20} height={20} alt="Cursor" className={`select-none`} />
+        <Image src={Lock} width={16} height={16} alt="Lock" className="select-none" />
       </button>
       <button
-        onClick={() => handleSelectTool("stickyNote")}
-        className={`${isStickyNoteSelected && "bg-[#4178E6]"} select-none rounded-xl p-3 transition-all duration-75 ease-in-out`}
+        onClick={() => handleSelectTool("edit")}
+        className={`${isEditSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={StickyNote} width={20} height={20} alt="Sticky Note" className={`select-none`} />
+        <Image src={Draw} width={16} height={16} alt="Edit" className="select-none" />
       </button>
       <button
-        onClick={() => handleSelectTool("type")}
-        className={`${isTypeSelected && "bg-[#4178E6]"} select-none rounded-xl p-3 transition-all duration-75 ease-in-out`}
+        onClick={() => handleSelectTool("align")}
+        className={`${isAlignSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Type} width={20} height={20} alt="Type" className={`select-none`} />
+        <Image src={AlignCenter} width={16} height={16} alt="Align" className="select-none" />
       </button>
       <button
-        onClick={() => handleSelectTool("draw")}
-        className={`${isDrawSelected && "bg-[#4178E6]"} select-none rounded-xl p-3 transition-all duration-75 ease-in-out`}
+        onClick={() => handleSelectTool("increase")}
+        className={`${isIncreaseSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Draw} width={20} height={20} alt="Draw" className={`select-none`} />
+        <Image src={IncreaseFont} width={16} height={16} alt="Increase Font" className="select-none" />
+      </button>
+      <button
+        onClick={() => handleSelectTool("decrease")}
+        className={`${isDecreaseSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+      >
+        <Image src={DecreaseFont} width={16} height={16} alt="Decrease Font" className="select-none" />
+      </button>
+      <button
+        onClick={() => handleSelectTool("smile")}
+        className={`${isSmileSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+      >
+        <Image src={Smile} width={16} height={16} alt="Emoji" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("reply")}
-        className={`${isReplySelected && "bg-[#4178E6]"} select-none rounded-xl p-3 transition-all duration-75 ease-in-out`}
+        className={`${isReplySelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Reply} width={20} height={20} alt="Reply" className={`select-none`} />
+        <Image src={Reply} width={16} height={16} alt="Reply" className="select-none" />
       </button>
     </div>
   );
