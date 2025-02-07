@@ -66,6 +66,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
       y: Math.round(data.y),
     };
     updateStickyNote(note.id, updatedNote);
+    debouncedUpdateNote(updatedNote);
     onDrag?.(data.x);
   };
 
