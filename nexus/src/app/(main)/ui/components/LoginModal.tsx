@@ -5,6 +5,8 @@ import { Modal, ModalContent, ModalHeader, ModalBody, Button } from "@nextui-org
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import SignInWithGithubButton from "@/app/accounts/login/components/SignInWithGithubButton";
+import SignInWithGoogleButton from "@/app/accounts/login/components/SignInWithGoogleButton";
 
 export default function LoginModal({ isSignedIn }: { isSignedIn: boolean }) {
   const [open, setOpen] = useState(false);
@@ -115,6 +117,10 @@ export default function LoginModal({ isSignedIn }: { isSignedIn: boolean }) {
             >
               {loading ? "Logging In..." : "Login"}
             </button>
+            <div className="flex w-full items-center space-x-4">
+              <SignInWithGoogleButton className="w-[47%] scale-90 px-2" />
+              <SignInWithGithubButton className="w-[47%] scale-90 px-2" />
+            </div>
           </form>
         </ModalBody>
       </ModalContent>

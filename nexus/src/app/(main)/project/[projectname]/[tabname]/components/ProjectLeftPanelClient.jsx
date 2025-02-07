@@ -11,7 +11,6 @@ import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTri
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
 import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
 import { useNavigation } from "@/lib/store/navigation";
-import cn from "classnames";
 import { useUnreadChannelMessages } from "@/hooks/useUnreadChannelMessages";
 import { hash } from "lucide-react";
 import Kanban from "public/icons/project-kanban.svg";
@@ -19,14 +18,15 @@ import Discussion from "public/icons/project-discussion.svg";
 import DashboardIcon from "public/icons/project-dashboard.svg";
 import AnnouncementIcon from "public/icons/project-announcements.svg";
 import ChatIcon from "public/icons/project-chat.svg";
+import StickyNotes from "public/icons/project-stickynotes.svg";
 import SpeakerIcon from "public/icons/project-speaker.svg";
 
-function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname }) {
+function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname, icons }) {
   const unreadCount = useUnreadChannelMessages(channel.id);
 
   return (
     <Link
-      href={`/project/${projectInfo?.name}/${category.category_name}${channel.channel_type === "Discussion" ? "/Discussion" : ``}/?type=${channel.channel_type}&id=${channel.channel_type === "Discussion" ? btoa(category.id) : btoa(channel.id)}`}
+      href={`/project/${projectInfo?.name}/${category.category_name}/${channel.channel_type === "Discussion" ? "Discussion" : `${channel.channel_name}`}/?type=${channel.channel_type}&id=${channel.channel_type === "Discussion" ? btoa(category.id) : btoa(channel.id)}`}
       className={`group flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-sm font-medium text-white/80 transition-all duration-75 hover:bg-blackLight hover:text-white ${
         pathname?.includes(btoa(channel.id)) ? "bg-[#2b2b2b] text-white" : ""
       }`}
@@ -42,6 +42,8 @@ function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname
           <Image src={DashboardIcon} alt="Dashboard" className="size-5 text-white/50" />
         ) : channel.channel_type === "announcements" ? (
           <Image src={AnnouncementIcon} alt="Announcements" className="size-5 text-white/50" />
+        ) : channel.channel_type === "Sticky Notes" ? (
+          <Image src={StickyNotes} alt="Sticky Notes" className="size-5 text-white/50" />
         ) : (
           <Image src={SpeakerIcon} alt="Speaker" className="size-5 text-white/50" />
         )}
@@ -61,7 +63,6 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
-  const [categoryChosen, setCategoryChosen] = useState("");
   const [isLoaded, setIsLoaded] = useState(loaded);
   const { setCategoryID, setChannelID, setChannelUUID, clearNavigation } = useNavigation();
 
