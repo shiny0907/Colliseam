@@ -1,5 +1,5 @@
 import { StickyNote as StickyNoteType } from "@/lib/store/stickynotes";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { useStickyNotes } from "@/lib/store/stickynotes";
 import { createClient } from "@/utils/supabase/client";
@@ -15,6 +15,10 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
   const [resizeStart, setResizeStart] = useState({ x: 0, y: 0, width: 0, height: 0 });
   const [resizeHandle, setResizeHandle] = useState<"topLeft" | "topRight" | "bottomLeft" | "bottomRight" | null>(null);
   const [size, setSize] = useState({ width: note.width || 200, height: note.height || 200 });
+  const nodeRef = useRef(null);
+
+  // Track highest z-index using a ref to persist between renders
+  const highestZIndexRef = useRef(1);
 
   const debouncedUpdateNote = useCallback(
     (() => {
@@ -56,9 +60,12 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
   }
 
   const handleDrag = (_e: any, data: { x: number; y: number }) => {
-    const updatedNote = { ...note, x: data.x, y: data.y };
+    const updatedNote = {
+      ...note,
+      x: Math.round(data.x),
+      y: Math.round(data.y),
+    };
     updateStickyNote(note.id, updatedNote);
-    debouncedUpdateNote(updatedNote);
     onDrag?.(data.x);
   };
 
@@ -138,26 +145,51 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
   };
 
   return (
-    <Draggable defaultPosition={{ x: note.x || 0, y: note.y || 0 }} onDrag={handleDrag} onStop={handleDrag} handle=".drag-handle" bounds="parent">
+    <Draggable 
+      position={{ x: note.x || 0, y: note.y || 0 }}
+      onDrag={handleDrag}
+      onStop={handleDrag}
+      nodeRef={nodeRef}
+      handle=".drag-handle"
+      bounds="parent"
+      positionOffset={{ x: 0, y: 0 }}
+    >
       <div
-        className={`group absolute flex flex-col rounded-xl bg-sticky-default-bg p-4 shadow-lg transition-shadow duration-200 ease-in-out ${
+        ref={nodeRef}
+        className={`group absolute flex flex-col rounded-xl bg-sticky-default-bg shadow-lg transition-all duration-200 ease-in-out ${
           isFocused ? "ring-2 ring-primary shadow-xl" : ""
         } ${className}`}
         style={{
           width: `${size.width}px`,
           height: `${size.height}px`,
-          transform: `translate(${note.x}px, ${note.y}px)`,
+          zIndex: isFocused ? 50 : 1,
+          transform: 'none'
         }}
-        onFocus={() => setIsFocused(true)}
+        onFocus={() => {
+          setIsFocused(true);
+          // Increment highest z-index and set it to this note
+          highestZIndexRef.current += 1;
+          if (nodeRef.current) {
+            (nodeRef.current as HTMLElement).style.zIndex = String(highestZIndexRef.current);
+          }
+        }}
         onBlur={(e) => {
-          // Only blur if clicking outside the note and its toolbar
           if (!e.currentTarget.contains(e.relatedTarget) && 
               !e.relatedTarget?.closest('.sticky-note-toolbar')) {
             setIsFocused(false);
+            // Keep the high z-index when toolbar is active
+            if (!e.relatedTarget?.closest('.sticky-note-toolbar')) {
+              if (nodeRef.current) {
+                (nodeRef.current as HTMLElement).style.zIndex = "1";
+              }
+            }
           }
         }}
         tabIndex={0}
       >
+        {/* Drag Handle */}
+        <div className="drag-handle h-6 w-full cursor-move rounded-t-xl bg-sticky-default-bg/50" />
+
         {/* Toolbar */}
         {isFocused && (
           <div className="sticky-note-toolbar absolute -top-14 left-0 right-0 flex justify-center">
@@ -187,15 +219,14 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
           </>
         )}
 
+        {/* Note Content */}
         <textarea
-          className={`scrollbar-hidden h-full max-h-full w-full max-w-full resize-none rounded-lg bg-transparent p-2 text-black focus:outline-none focus:ring-0 ${
-            isFocused ? "cursor-text" : "cursor-default"
-          }`}
+          className="scrollbar-hidden h-full w-full resize-none bg-transparent p-2 text-black focus:outline-none focus:ring-0"
           value={localContent}
           onChange={(e) => {
             const newContent = e.target.value;
             setLocalContent(newContent);
-            const updatedNote = { ...note, content: newContent } as StickyNoteType;
+            const updatedNote = { ...note, content: newContent };
             updateStickyNote(note.id, updatedNote);
             debouncedUpdateNote(updatedNote);
           }}

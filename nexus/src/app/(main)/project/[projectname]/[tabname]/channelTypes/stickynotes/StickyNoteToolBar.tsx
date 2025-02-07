@@ -27,48 +27,48 @@ export default function StickyNoteToolbar({ className }: { className: string }) 
   const isReplySelected = selectedTool === "reply";
 
   return (
-    <div className={`${className} flex space-x-2 rounded-xl bg-blackLighter p-2 text-white shadow-lg`}>
+    <div className={`${className} flex items-center space-x-1 rounded-xl bg-blackLighter p-1.5 text-white shadow-lg`}>
       <button
         onClick={() => handleSelectTool("lock")}
-        className={`${isLockSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isLockSelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Lock} width={16} height={16} alt="Lock" className="select-none" />
+        <Image src={Lock} width={20} height={20} alt="Lock" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("edit")}
-        className={`${isEditSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isEditSelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Draw} width={16} height={16} alt="Edit" className="select-none" />
+        <Image src={Draw} width={20} height={20} alt="Edit" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("align")}
-        className={`${isAlignSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isAlignSelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={AlignCenter} width={16} height={16} alt="Align" className="select-none" />
+        <Image src={AlignCenter} width={20} height={20} alt="Align" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("increase")}
-        className={`${isIncreaseSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isIncreaseSelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={IncreaseFont} width={16} height={16} alt="Increase Font" className="select-none" />
+        <Image src={IncreaseFont} width={20} height={20} alt="Increase Font" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("decrease")}
-        className={`${isDecreaseSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isDecreaseSelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={DecreaseFont} width={16} height={16} alt="Decrease Font" className="select-none" />
+        <Image src={DecreaseFont} width={20} height={20} alt="Decrease Font" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("smile")}
-        className={`${isSmileSelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isSmileSelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Smile} width={16} height={16} alt="Emoji" className="select-none" />
+        <Image src={Smile} width={20} height={20} alt="Emoji" className="select-none" />
       </button>
       <button
         onClick={() => handleSelectTool("reply")}
-        className={`${isReplySelected ? "bg-[#4178E6]" : ""} select-none rounded-lg p-2 transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
+        className={`${isReplySelected ? "bg-[#4178E6]" : ""} flex h-8 w-8 select-none items-center justify-center rounded-lg transition-all duration-75 ease-in-out hover:bg-[#4178E6]/20`}
       >
-        <Image src={Reply} width={16} height={16} alt="Reply" className="select-none" />
+        <Image src={Reply} width={20} height={20} alt="Reply" className="select-none" />
       </button>
     </div>
   );
