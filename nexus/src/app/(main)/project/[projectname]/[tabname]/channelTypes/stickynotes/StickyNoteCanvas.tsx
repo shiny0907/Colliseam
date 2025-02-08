@@ -15,6 +15,7 @@ export default function StickyNoteCanvas({ channelID }: { channelID: number }) {
   const [showGrid, setShowGrid] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const supabase = createClient();
+  let subscription: any;
 
   const handleScroll = useCallback((x: number) => {
     if (containerRef.current) {
@@ -57,7 +58,7 @@ export default function StickyNoteCanvas({ channelID }: { channelID: number }) {
     if (!channelID) return;
 
     setIsLoading(false);
-    const channel = supabase
+    subscription = supabase
       .channel(`stickynotes:${channelID}`)
       .on(
         "postgres_changes",
@@ -89,11 +90,13 @@ export default function StickyNoteCanvas({ channelID }: { channelID: number }) {
           event: "DELETE",
           schema: "public",
           table: "project_stickynotes",
-          filter: `channel_parent=eq.${channelID}`,
         },
         async (payload) => {
           console.log("🔴 DELETE Event Received:", payload);
+          // Check if the deleted note belongs to this channel
+          // if (payload.old.channel_parent === channelID) {
           deleteStickyNote(payload.old.id);
+          // }
         },
       )
       .on(
@@ -113,9 +116,9 @@ export default function StickyNoteCanvas({ channelID }: { channelID: number }) {
       .subscribe();
 
     return () => {
-      channel.unsubscribe();
+      subscription?.unsubscribe();
     };
-  }, [channelID, notes]);
+  }, [channelID]);
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
