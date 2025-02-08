@@ -87,27 +87,19 @@ export default function PostHeader({
             </time>
           </div>
           <ScrollShadow className="no-scrollbar flex w-full items-center gap-1" orientation="horizontal" isEnabled={showAllTags} size={80} offset={1}>
-            <div className="mt-1 rounded-full bg-primary px-2 py-1 text-xs hover:bg-white hover:text-black">{type}</div>
+            <div className="mt-1 rounded-full bg-primary px-2 py-1 text-xs text-white hover:bg-white hover:text-black">{type}</div>
             {tags &&
               (showAllTags
                 ? tags.map((tagName, i) => (
                     <TagTooltip key={i} tagName={tagName}>
-                      <Link
-                        href={`/explore`}
-                        key={i}
-                        className="mt-1 rounded-full bg-primary/25 px-2 py-1 text-xs text-primary hover:bg-white hover:text-black"
-                      >
+                      <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
                         {tagName}
                       </Link>
                     </TagTooltip>
                   ))
                 : tags.slice(0, 4).map((tagName, i) => (
                     <TagTooltip key={i} tagName={tagName}>
-                      <Link
-                        href={`/explore`}
-                        key={i}
-                        className="mt-1 rounded-full bg-primary/25 px-2 py-1 text-xs text-primary hover:bg-white hover:text-black"
-                      >
+                      <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
                         {tagName}
                       </Link>
                     </TagTooltip>
