@@ -92,14 +92,22 @@ export default function PostHeader({
               (showAllTags
                 ? tags.map((tagName, i) => (
                     <TagTooltip key={i} tagName={tagName}>
-                      <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                      <Link
+                        href={`/explore`}
+                        key={i}
+                        className="mt-1 rounded-full bg-primary/25 px-2 py-1 text-xs text-primary hover:bg-white hover:text-black"
+                      >
                         {tagName}
                       </Link>
                     </TagTooltip>
                   ))
                 : tags.slice(0, 4).map((tagName, i) => (
                     <TagTooltip key={i} tagName={tagName}>
-                      <Link href={`/explore`} key={i} className="mt-1 rounded-full bg-blackLight px-2 py-1 text-xs hover:bg-white hover:text-black">
+                      <Link
+                        href={`/explore`}
+                        key={i}
+                        className="mt-1 rounded-full bg-primary/25 px-2 py-1 text-xs text-primary hover:bg-white hover:text-black"
+                      >
                         {tagName}
                       </Link>
                     </TagTooltip>
