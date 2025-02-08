@@ -6,6 +6,8 @@ import { useUser } from "@/lib/store/user";
 import type { Notification } from "@/lib/types/notifications";
 import { NotificationCard } from "./notification-card";
 import { cn } from "@/lib/utils";
+import { RefreshCwIcon } from "lucide-react";
+import Image from "next/image";
 
 export default function Notifications() {
   const supabase = createClient();
@@ -131,7 +133,8 @@ export default function Notifications() {
           </div>
           {notifications.length > 0 && (
             <button onClick={fetchNotifications} className="text-sm text-gray-400 transition-colors hover:text-white">
-              Refresh
+              {/* <Image height={10} width={10} alt="refresh Icon" src={} /> */}
+              <RefreshCwIcon className="size-4" />
             </button>
           )}
         </div>

@@ -53,8 +53,8 @@ export default function CreateCategoryModal({ onClose }: { onClose: () => void }
 
   return (
     <>
-      <ModalContent className="max-w-4xl rounded-3xl border border-blackLighter bg-black">
-        <ModalHeader className="flex flex-col gap-1 border-b border-blackLighter px-6 py-4">
+      <ModalContent className="max-w-4xl rounded-2xl border border-blackLighter/50 bg-black">
+        <ModalHeader className="flex flex-col gap-1 border-b border-blackLighter/50 px-6 py-4">
           <h2 className="text-2xl font-bold text-white">Create New Category</h2>
         </ModalHeader>
 
@@ -69,14 +69,18 @@ export default function CreateCategoryModal({ onClose }: { onClose: () => void }
           </div>
         </ModalBody>
 
-        <ModalFooter className="border-t border-blackLighter px-6 py-4">
-          <Button variant="outline" onClick={handleClose} className="border-blackLighter/10 bg-blackLight text-white hover:bg-blackLighter">
+        <ModalFooter className="border-t border-blackLighter/50 px-6 py-4">
+          <Button
+            variant="outline"
+            onClick={handleClose}
+            className="rounded-full border-blackLighter/50 bg-blackLight text-white hover:bg-blackLighter"
+          >
             Cancel
           </Button>
           <Button
             onClick={handleCreateCategory}
             disabled={isLoading || !categoryName.trim()}
-            className="bg-primary text-white hover:bg-primary/80 disabled:opacity-50"
+            className="rounded-full bg-primary text-white hover:bg-primary/80 disabled:opacity-50"
           >
             {isLoading ? "Creating..." : "Create Category"}
           </Button>

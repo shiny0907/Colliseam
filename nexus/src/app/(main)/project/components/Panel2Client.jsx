@@ -3,7 +3,6 @@ import { FiPlus } from "react-icons/fi";
 import Search from "@/app/(main)/home/components/search";
 import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
-import TaskCard from "./taskCard";
 import ProjectRequests from "./ProjectRequests";
 
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";

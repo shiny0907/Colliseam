@@ -1,18 +1,22 @@
 "use client";
 
+// nextjs
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { useNavigation } from "@/lib/store/navigation";
+
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowLeft, FaPlus } from "react-icons/fa6";
-import { HiDotsHorizontal } from "react-icons/hi";
-import { BiChevronDown } from "react-icons/bi";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
+
+// Components
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
 import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
-import { useNavigation } from "@/lib/store/navigation";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
+
+// icons and assets
+import { FaArrowLeft, FaPlus } from "react-icons/fa6";
+import { HiDotsHorizontal } from "react-icons/hi";
 import { useUnreadChannelMessages } from "@/hooks/useUnreadChannelMessages";
-import { hash } from "lucide-react";
 import Kanban from "public/icons/project-kanban.svg";
 import Discussion from "public/icons/project-discussion.svg";
 import DashboardIcon from "public/icons/project-dashboard.svg";
@@ -23,29 +27,28 @@ import SpeakerIcon from "public/icons/project-speaker.svg";
 
 function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname, icons }) {
   const unreadCount = useUnreadChannelMessages(channel.id);
-
   return (
     <Link
       href={`/project/${projectInfo?.name}/${category.category_name}/${channel.channel_type === "Discussion" ? "Discussion" : `${channel.channel_name}`}/?type=${channel.channel_type}&id=${channel.channel_type === "Discussion" ? btoa(category.id) : btoa(channel.id)}`}
-      className={`group flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-sm font-medium text-white/80 transition-all duration-75 hover:bg-blackLight hover:text-white ${
-        pathname?.includes(btoa(channel.id)) ? "bg-[#2b2b2b] text-white" : ""
+      className={`group flex w-full items-center justify-between rounded-lg p-2.5 text-[15px] font-medium text-white transition-all duration-75 hover:bg-blackLight hover:text-white ${
+        pathname?.includes(btoa(channel.id)) ? "bg-[#2b2b2b] text-white" : "opacity-75"
       }`}
     >
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         {channel.channel_type === "chat" ? (
-          <Image src={ChatIcon} alt="Chat" className="size-5 text-white/50" />
+          <Image src={ChatIcon} alt="Chat" className="size-6 text-white/50" />
         ) : channel.channel_type === "kanban" ? (
-          <Image src={Kanban} alt="Kanban" className="size-5 text-white/50" />
+          <Image src={Kanban} alt="Kanban" className="size-6 text-white/50" />
         ) : channel.channel_type === "Discussion" ? (
-          <Image src={Discussion} alt="Discussion" className="size-5 text-white/50" />
+          <Image src={Discussion} alt="Discussion" className="size-6 text-white/50" />
         ) : channel.channel_type === "dashboard" ? (
-          <Image src={DashboardIcon} alt="Dashboard" className="size-5 text-white/50" />
+          <Image src={DashboardIcon} alt="Dashboard" className="size-6 text-white/50" />
         ) : channel.channel_type === "announcements" ? (
-          <Image src={AnnouncementIcon} alt="Announcements" className="size-5 text-white/50" />
+          <Image src={AnnouncementIcon} alt="Announcements" className="size-6 text-white/50" />
         ) : channel.channel_type === "Sticky Notes" ? (
-          <Image src={StickyNotes} alt="Sticky Notes" className="size-5 text-white/50" />
+          <Image src={StickyNotes} alt="Sticky Notes" className="size-6 text-white/50" />
         ) : (
-          <Image src={SpeakerIcon} alt="Speaker" className="size-5 text-white/50" />
+          <Image src={SpeakerIcon} alt="Speaker" className="size-6 text-white/50" />
         )}
         <span className="line-clamp-1">{channel.channel_name}</span>
       </div>
@@ -176,15 +179,13 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
           </div>
 
           {/* Categories and Channels */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 py-2.5">
             {categoriesInfo?.map((category) => {
               const categoryChannels = channelsInfo?.filter((channel) => channel.channel_parent === category.id);
-              // console.log("Category", category);
-              // console.log("Category Channels", categoryChannels);
               return (
                 <div key={category.id} className="flex flex-col gap-2">
-                  <nav className="mx-5 mb-1 flex items-center justify-between text-white/50">
-                    <h3 className="font-medium">{category.category_name}</h3>
+                  <nav className="mx-5 flex items-center justify-between font-medium text-white/50">
+                    <h3>{category.category_name}</h3>
                     <div className="flex items-center gap-2">
                       {userRole !== "member" && (
                         <>
@@ -231,7 +232,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                     </div>
                   </nav>
                   {/* Channels */}
-                  <div className="ml-3 flex w-11/12 flex-col gap-1">
+                  <div className="mx-2.5 flex w-11/12 flex-col gap-1">
                     {categoryChannels?.map((channel) => (
                       <ChannelItem
                         key={channel.id}
