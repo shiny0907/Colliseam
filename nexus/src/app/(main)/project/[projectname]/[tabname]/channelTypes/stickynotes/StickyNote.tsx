@@ -146,7 +146,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
   };
 
   return (
-    <Draggable 
+    <Draggable
       position={{ x: note.x || 0, y: note.y || 0 }}
       onDrag={handleDrag}
       onStop={handleDrag}
@@ -158,13 +158,13 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
       <div
         ref={nodeRef}
         className={`group absolute flex flex-col rounded-xl bg-sticky-default-bg shadow-lg transition-all duration-200 ease-in-out ${
-          isFocused ? "ring-2 ring-primary shadow-xl" : ""
+          isFocused ? "shadow-xl ring-2 ring-primary" : ""
         } ${className}`}
         style={{
           width: `${size.width}px`,
           height: `${size.height}px`,
           zIndex: isFocused ? 50 : 1,
-          transform: 'none'
+          transform: "none",
         }}
         onFocus={() => {
           setIsFocused(true);
@@ -175,11 +175,10 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
           }
         }}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget) && 
-              !e.relatedTarget?.closest('.sticky-note-toolbar')) {
+          if (!e.currentTarget.contains(e.relatedTarget) && !e.relatedTarget?.closest(".sticky-note-toolbar")) {
             setIsFocused(false);
             // Keep the high z-index when toolbar is active
-            if (!e.relatedTarget?.closest('.sticky-note-toolbar')) {
+            if (!e.relatedTarget?.closest(".sticky-note-toolbar")) {
               if (nodeRef.current) {
                 (nodeRef.current as HTMLElement).style.zIndex = "1";
               }
@@ -194,7 +193,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
         {/* Toolbar */}
         {isFocused && (
           <div className="sticky-note-toolbar absolute -top-14 left-0 right-0 flex justify-center">
-            <StickyNoteToolBar className="z-[100]" />
+            <StickyNoteToolBar className="z-[100]" stickynoteID={note.id} />
           </div>
         )}
 
