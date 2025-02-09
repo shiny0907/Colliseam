@@ -89,7 +89,9 @@ export async function signInWithGithub() {
 
   if (error) throw error;
 
-  return data;
+  if (data.url) {
+    redirect(data.url)
+  }
 }
 
 

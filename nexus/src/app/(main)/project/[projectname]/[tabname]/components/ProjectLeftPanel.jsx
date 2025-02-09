@@ -51,10 +51,10 @@ export default async function ProjectLeftPanel() {
   // Fetch project info
   const { data: projectInfo, error: projectError } = await supabase.from("projects").select("*").eq("name", projectName).single();
 
-  if (projectError) {
-    console.error(projectError);
-    return null;
-  }
+    if (projectError) {
+        console.error(projectError);
+        return null;
+    }
 
   const { data: categories, error: categoriesError } = await supabase.from("project_categories").select("*").eq("project_id", projectInfo?.id);
   if (categoriesError) {
