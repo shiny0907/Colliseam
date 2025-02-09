@@ -35,15 +35,15 @@
   --sticky-default-header: 60 60 60;
   --sticky-default-hover: 50 50 50;
 
-  --sticky-purple-bg: 75 50 130;
+  --sticky-purple-bg: 182, 148, 255;
   --sticky-purple-header: 95 70 150;
   --sticky-purple-hover: 85 60 140;
 
-  --sticky-blue-bg: 30 60 120;
+  --sticky-blue-bg: 119 169 238;
   --sticky-blue-header: 50 80 140;
   --sticky-blue-hover: 40 70 130;
 
-  --sticky-red-bg: 130 50 50;
+  --sticky-red-bg: 253 150 150;
   --sticky-red-header: 150 70 70;
   --sticky-red-hover: 140 60 60;
 }

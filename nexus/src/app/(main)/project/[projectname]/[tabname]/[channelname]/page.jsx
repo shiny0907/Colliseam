@@ -21,7 +21,7 @@ export default async function ChannelPage({ params, searchParams }) {
       {type === "chat" && <AllChats chat_id={decodedId} />}
       {type === "voice chat" && <Voice prjName={projectName} category={categoryName} chName={channelName} />}
       {type === "discussion" && <Discussion categoryID={decodedId} />}
-      {type === "kanban board" && <Kanban prjName={projectName} category={categoryName} chName={channelName} />}
+      {type === "kanban" && <Kanban prjName={projectName} category={categoryName} chName={channelName} />}
       {type === "notes" && <Notes />}
       {type === "calendar" && <Calendar />}
       {type === "sticky notes" && <StickyNotes channelID={decodedId} />}

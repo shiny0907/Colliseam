@@ -1,13 +1,12 @@
 import { StickyNote as StickyNoteType } from "@/lib/store/stickynotes";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { useStickyNotes } from "@/lib/store/stickynotes";
 import { createClient } from "@/utils/supabase/client";
 import Draggable from "react-draggable";
 import StickyNoteToolBar from "./StickyNoteToolBar";
 
 export default function StickyNote({ note, className, onDrag }: { note: StickyNoteType; className?: string; onDrag?: (x: number) => void }) {
-  const { updateStickyNote, deleteStickyNote } = useStickyNotes();
+  const { updateStickyNote } = useStickyNotes();
   const supabase = createClient();
   const [localContent, setLocalContent] = useState(note.content);
   const [isFocused, setIsFocused] = useState(false);
@@ -135,16 +134,6 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
     };
   }, [isResizing, handleResizeMove, handleResizeEnd]);
 
-  const handleDelete = async () => {
-    try {
-      const { error } = await supabase.from("project_stickynotes").delete().eq("id", note.id);
-      if (error) throw error;
-      deleteStickyNote(note.id);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   return (
     <Draggable
       position={{ x: note.x || 0, y: note.y || 0 }}
@@ -157,14 +146,14 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
     >
       <div
         ref={nodeRef}
-        className={`group absolute flex flex-col rounded-xl bg-sticky-default-bg shadow-lg transition-all duration-200 ease-in-out ${
+        className={`group absolute flex flex-col rounded-xl shadow-lg transition-all duration-200 ease-in-out ${
           isFocused ? "shadow-xl ring-2 ring-primary" : ""
         } ${className}`}
         style={{
           width: `${size.width}px`,
           height: `${size.height}px`,
           zIndex: isFocused ? 50 : 1,
-          transform: "none",
+          backgroundColor: `rgb(var(--${note?.color || "sticky-default"}-bg))`,
         }}
         onFocus={() => {
           setIsFocused(true);
@@ -188,12 +177,17 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
         tabIndex={0}
       >
         {/* Drag Handle */}
-        <div className="drag-handle h-6 w-full cursor-move rounded-t-xl bg-sticky-default-bg/50" />
+        <div
+          style={{
+            backgroundColor: `rgba(var(--${note?.color || "sticky-default"}-bg), 0.5)`,
+          }}
+          className="drag-handle top-1 h-3 w-full cursor-move rounded-full"
+        />
 
         {/* Toolbar */}
         {isFocused && (
           <div className="sticky-note-toolbar absolute -top-14 left-0 right-0 flex justify-center">
-            <StickyNoteToolBar className="z-[100]" stickynoteID={note.id} />
+            <StickyNoteToolBar className="z-[100]" note={note} />
           </div>
         )}
 

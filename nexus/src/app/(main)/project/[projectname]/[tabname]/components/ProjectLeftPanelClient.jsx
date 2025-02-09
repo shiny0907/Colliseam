@@ -37,7 +37,7 @@ function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname
       <div className="flex items-center gap-2">
         {channel.channel_type === "chat" ? (
           <Image src={ChatIcon} alt="Chat" className="size-6 text-white/50" />
-        ) : channel.channel_type === "kanban" ? (
+        ) : channel.channel_type === "Kanban" ? (
           <Image src={Kanban} alt="Kanban" className="size-6 text-white/50" />
         ) : channel.channel_type === "Discussion" ? (
           <Image src={Discussion} alt="Discussion" className="size-6 text-white/50" />

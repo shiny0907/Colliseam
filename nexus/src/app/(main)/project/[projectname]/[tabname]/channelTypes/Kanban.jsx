@@ -1,5 +1,4 @@
-"use client";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/supabase/server";
 
 // componenets
 import KanbanClient from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/KanbanClient";
