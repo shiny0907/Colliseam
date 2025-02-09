@@ -8,6 +8,7 @@ import chat from "../../../../../../../public/icons/project-chat.svg";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 import discussion from "../../../../../../../public/icons/project-discussion.svg";
 import speaker from "../../../../../../../public/icons/project-speaker.svg";
+import stickynotes from "../../../../../../../public/icons/project-stickynotes.svg";
 
 import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 
@@ -17,6 +18,7 @@ export default async function ProjectLeftPanel() {
 
   // Debug logs for headers
   let pathname = headerList.get("x-current-path");
+  console.log("project left panel pathname", pathname);
   // console.log("ProjectLeftPanel - Pathname from headers:", pathname);
 
   if (!pathname) {
@@ -145,15 +147,24 @@ export default async function ProjectLeftPanel() {
   ];
 
   return (
-    <ProjectLeftPanelClient
-      projectInfo={projectInfo}
-      categoriesInfo={categories}
-      channelsInfo={channelsInfo}
-      userRole={userRole}
-      staticLinks={staticLinks}
-      icons={{ chat, kanban, discussion, speaker }}
-      discussionsInfo={discussionChannelsData}
-      loaded={isLoaded}
-    />
+    <div className="top-0 h-screen">
+      <ProjectLeftPanelClient
+        projectInfo={projectInfo}
+        categoriesInfo={categories}
+        channelsInfo={channelsInfo}
+        userRole={userRole}
+        staticLinks={staticLinks}
+        icons={{
+          chat: chat,
+          kanban: kanban,
+          discussion: discussion,
+          speaker: speaker,
+          stickynotes: stickynotes,
+          Dashboard: Dashboard,
+        }}
+        discussionsInfo={discussionChannelsData}
+        loaded={isLoaded}
+      />
+    </div>
   );
 }

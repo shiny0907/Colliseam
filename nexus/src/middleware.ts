@@ -5,7 +5,7 @@ import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/home", "/projects/create", "/projects", "/projects/[id]/edit", "/accounts/settings", "/accounts/logout", "/seamai"];
+const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit", "/accounts/settings", "/accounts/logout", "/seamai"];
 
 async function checkUserLoggedIn(): Promise<boolean> {  
     const supabase = createClient();
@@ -65,7 +65,10 @@ export async function middleware(request: NextRequest) {
     let username: string | null = null;
     let userInProject: boolean = false;
 
-    const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
+    const isProtectedRoute = protectedRoutes.some((route) => {
+        const routeRegex = new RegExp(`^${route.replace(/:[^/]+/g, '([^/]+)')}$`);
+        return routeRegex.test(pathname);
+    });
 
     // Get user data
     const {
@@ -94,18 +97,25 @@ export async function middleware(request: NextRequest) {
 
     if (pathname.includes("/project/")) {
         const projectName = pathname.split("/project/")[1]?.split("/")[0];
-        if (projectName && user) {
+        console.log("Project name (middleware): ", projectName);
+        
+        // Only check membership for protected project routes (not the main project page)
+        const isProtectedProjectRoute = pathname.split(`/project/${projectName}/`)[1] !== undefined;
+        
+        if (projectName && user && isProtectedProjectRoute) {
             const { data: memberData } = await supabase
                 .from("project_members")
                 .select("user_id")
                 .eq("project_name", projectName)
                 .eq("user_id", user.id)
                 .single();
+            console.log("Member data (middleware): ", memberData);
             userInProject = !!memberData;
-        }
-        
-        if (!userInProject) {
-            return NextResponse.redirect(new URL(`/project/${projectName}`, request.url));
+            
+            if (!userInProject) {
+                // Redirect to main project page if trying to access protected routes
+                return NextResponse.redirect(new URL(`/project/${projectName}`, request.url));
+            }
         }
     }
 

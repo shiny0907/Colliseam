@@ -3,7 +3,7 @@
 import CustomInput from "../components/CustomInput";
 import { useRef, useState } from "react";
 
-const page = () => {
+export default function Profile() {
   const [inputVal, setInputVal] = useState("");
 
   const [avatar, setAvatar] = useState(null);
@@ -98,6 +98,4 @@ const page = () => {
       </section>
     </main>
   );
-};
-
-export default page;
+}

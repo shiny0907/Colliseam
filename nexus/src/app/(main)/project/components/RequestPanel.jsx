@@ -8,6 +8,7 @@ import { createClient } from "@/utils/supabase/client";
 import { submitQuestionaire } from "@/utils/processes/questionaireFunctions";
 import CharacterCounter from "@/app/ui/components/CharacterCounter";
 import { toast } from "sonner";
+import { useUser } from "@/lib/store/user";
 
 export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
   const router = useRouter();
@@ -26,6 +27,8 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
   });
   const [disable, setDisable] = useState(false);
   const [questionaireID, setQuestionaireID] = useState("");
+
+  const { user } = useUser();
 
   const disableButton = () => {
     setDisable(true);
@@ -104,13 +107,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
       id: "",
       avatar_url: "",
     };
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-    if (userError) {
-      throw userError;
-    }
+
     personInfo.id = user.id;
 
     const { data: userData, error: userDataError } = await supabase.from("profiles").select("username, avatar_url").eq("id", user.id);
@@ -146,17 +143,6 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
   const submitAnswers = async () => {
     if (!validate()) return;
     disableButton(); // Disable button at start of submission
-    const supabase = createClient();
-
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError) {
-      setDisable(false); // Enable button back on error
-      throw userError;
-    }
 
     try {
       let responses = {
@@ -194,13 +180,13 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
               <Image
                 width={80}
                 height={80}
-                className="rounded-full border-4 border-black"
+                className="size-20 rounded-full border-4 border-black"
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${prjName}/avatar.png`}
                 alt={`Project Avatar for ${prjName}`}
               />
               <div>
                 <h1 className="ml-2 mt-2 text-lg font-bold text-white">{prjName}</h1>
-                <p className="text-gray2 ml-2 text-sm font-medium">
+                <p className="ml-2 text-sm font-medium text-white">
                   Created by{" "}
                   <Link href={`/profile/${prjOwner}`} target="_blank" className="text-white hover:underline">
                     {prjOwner}
@@ -208,6 +194,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                 </p>
               </div>
             </div>
+
             <div className="mt-4 flex h-full w-full flex-col space-y-2 text-white">
               <div className="flex h-full w-full flex-col space-y-1">
                 <h1 className="text-sm font-semibold text-white">Message from Owner</h1>
@@ -222,13 +209,16 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                 </div>
               </div>
             </div>
+
             <div className="flex h-full w-full flex-col text-white">{/* Additional content can go here */}</div>
+
             <div className="flex flex-col text-white">
               <button onClick={() => onClose()} className="w-max rounded-full bg-blackLighter px-3 py-2 font-semibold hover:bg-blackLight">
                 Cancel
               </button>
             </div>
           </div>
+
           <div className="flex h-full flex-col">
             <div className="p-4">
               {submited ? (
@@ -238,20 +228,18 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                 </div>
               ) : (
                 <>
-                  <h1 className="text-gray2 pb-4 text-base font-bold">Question {questionNumber} of 3</h1>
+                  <h1 className="pb-4 text-base font-bold text-white/75">Question {questionNumber} of 3</h1>
                   <div className="w-full border-t border-t-blackLight pb-4" />
                   <p className="mb-4 text-white">{questions[questionNumber - 1]}</p>
                   <textarea
                     value={answers[questionNumber - 1]}
                     onChange={(e) => {
                       handleAnswerChange(e);
-                      // validateCurrentQuestion();
                       setError({ question: ["", "", ""] });
                     }}
                     className="no-scrollbar w-full resize-none rounded-xl border-blackLighter bg-blackLight p-2 text-white outline-none"
                     rows={5}
                     maxLength={200}
-                    // onChange={ () => setError(questionNumber)}
                   />
                   <div className="flex w-full">
                     <p className="text-sm text-red-500">{error.question[questionNumber - 1]}</p>

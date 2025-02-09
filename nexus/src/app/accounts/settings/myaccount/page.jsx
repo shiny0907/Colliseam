@@ -3,7 +3,7 @@
 import CustomInput from "../components/CustomInput";
 import { useState } from "react";
 
-const page = () => {
+export default function MyAccount() {
   const [inputVal, setInputVal] = useState("");
 
   return (
@@ -30,6 +30,4 @@ const page = () => {
       </section>
     </main>
   );
-};
-
-export default page;
+}

@@ -36,7 +36,6 @@ import { Loader } from "@react-three/drei";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
-import { AnimatePresence } from "framer-motion";
 
 export default function Home() {
   //embla Slider
@@ -125,7 +124,7 @@ export default function Home() {
         <SlideshowSec />
 
         <TextReveal
-          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Nexus is that place-a platform built for designers and developers who are passionate about bringing ideas to life.`}
+          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Colliseam is that place-a platform built for designers and developers who are passionate about bringing ideas to life.`}
         />
 
         <CommunitySec />

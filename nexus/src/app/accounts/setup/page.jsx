@@ -12,7 +12,6 @@ import { toast } from "sonner";
 import Filter from "leo-profanity";
 
 import DummyPost from "./DummyPost";
-import { GroqService } from "@/lib/services/groq";
 
 // Profile example
 const Profile = {
@@ -40,7 +39,7 @@ const Profile = {
 export default function SetupProfile() {
   const router = useRouter();
   const supabase = createClient();
-  const systemPrompt = `You are a profanity checker. Reply with yes or no. If there is any profanity in the text, reply with yes and if not, reply with no. Do not return any mdx formatting.`;
+  const systemPrompt = `You are a profanity checker. Reply with yes or no. If there is any profanity in the text, reply with yes and if not, reply with no. Do not return any mdx formatting. Underscore are fine. All other symbols are a no. Spaces are not fine.`;
 
   // Initialize profanity filter with English dictionary
   Filter.loadDictionary("en");
@@ -141,8 +140,8 @@ export default function SetupProfile() {
           try {
             const isProfane = await checkProfanity(user.username);
             if (isProfane) {
-              setError("Username contains inappropriate content");
-              toast.error("Please choose an appropriate username");
+              setError("Username is inappropriate, contains profanity, or has certain symbols that are not allowed. Spaces are not allowed.");
+              toast.error("Please choose a username that follows the rules stated in the error. Spaces are not allowed.");
               console.log("Validation failed: Username contains inappropriate content");
               return false;
             }
@@ -556,7 +555,7 @@ export default function SetupProfile() {
             </button>
             <button
               onClick={questionNumber === 5 ? createProfile : advanceQuestion}
-              className={`button bg-primary/70 hover:bg-primary ${isProcessing ? "opacity-50 cursor-not-allowed" : ""}`}
+              className={`button bg-primary/70 hover:bg-primary ${isProcessing ? "cursor-not-allowed opacity-50" : ""}`}
               disabled={isProcessing}
             >
               {questionNumber === 5 ? "Create Profile" : isProcessing ? "Processing..." : "Next"}
@@ -566,7 +565,10 @@ export default function SetupProfile() {
           {/* Dot Step Indicaters */}
           <div className="absolute -bottom-6 left-1/2 flex -translate-x-1/2 gap-1.5">
             {[1, 2, 3, 4, 5].map((index) => (
-              <span className={`block size-[10px] rounded-full bg-white duration-300 ${index === questionNumber ? "w-6 !bg-primary" : ""}`} />
+              <span
+                key={index}
+                className={`block size-[10px] rounded-full bg-white duration-300 ${index === questionNumber ? "w-6 !bg-primary" : ""}`}
+              />
             ))}
           </div>
         </form>

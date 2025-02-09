@@ -1,6 +1,5 @@
 import ProjectItem from "./project-item";
 import { createClient } from "@/utils/supabase/server";
-import ProjectItem from "../components/project-item";
 
 export default async function Projects() {
   const supabase = createClient();

@@ -32,15 +32,20 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
     console.log("Chat name:", theChat.project_discussions?.discussion_name);
     chatName = theChat.project_discussions?.discussion_name || "Discussion";
   } else {
-    // For direct messages, get participants' full_name
-    const { data: profiles } = await supabase.from("profiles").select("full_name").in("id", theChat.participants);
+    // For direct messages, get participants' username
+    const { data: participantsData } = await supabase
+      .from("chat_participants")
+      .select("user_id, profiles!chat_participants_user_id_fkey(id, username)")
+      .eq("chat_id", chat_id);
+    // console.log("Participants data:", participantsData);
 
-    chatName = profiles?.map((p) => p.full_name).join("  |  ") || "Chat";
+    // @ts-expect-error
+    chatName = participantsData?.map((participant) => participant?.profiles?.username).join(", ");
   }
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      <nav className="flex shrink-0 justify-between border-b border-white/10 px-5 py-[1.27rem] text-white">
+      <nav className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-[1.63rem] text-white">
         <h1 className="text-lg font-bold text-white">{chatName}</h1>
       </nav>
 

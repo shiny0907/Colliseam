@@ -1,6 +1,7 @@
 "use server";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
+import { NextResponse, NextRequest } from "next/server";
 
 export async function GET(request: Request) {
   // console.log("[API] GET /api/messages - Starting request");
@@ -95,13 +96,14 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  console.log("[API] POST /api/messages - Starting request");
   const supabase = createClient();
-  const body = await request.json();
-  const { participants, type = "direct_message" } = body;
+  const { participants, type = "direct_message" } = await request.json();
+  console.log("[API] Participants and type:", participants, type);
 
   if (!participants || !Array.isArray(participants)) {
-    return Response.json(
+    return NextResponse.json(
       { error: "Participants array is required" },
       { status: 400 }
     );
@@ -110,33 +112,32 @@ export async function POST(request: Request) {
   try {
     const { data: chatData, error: chatError } = await supabase
       .from("chats")
-      .insert([
-        {
-          type,
-          participants,
-        },
-      ])
+      .insert([{type,},])
       .select()
       .single();
 
     if (chatError) throw chatError;
-
-    const participantPromises = participants.map((userId) =>
-      supabase.from("chat_participants").insert([
+      console.log("[API] Chat created in messages api:", chatData);
+    const participantPromises = participants.map(async (userId) => {
+      const { data, error } = await supabase.from("chat_participants").insert([
         {
           user_id: userId,
           chat_id: chatData.id,
+          chat_type: type,
         },
-      ])
-    );
+      ]);
+      if (error) throw error;
+      return data;
+    });
 
     await Promise.all(participantPromises);
+    console.log("[API] Participants created in messages api:", participants)
 
-    return Response.json({ chat: chatData });
+    return NextResponse.json({ chat: chatData });
   } catch (error) {
     // console.error("Error creating chat:", error);
-    return Response.json(
-      { error: "Failed to create chat" },
+    return NextResponse.json(
+      { error: error },
       { status: 500 }
     );
   }

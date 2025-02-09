@@ -5,10 +5,10 @@ import Image from "next/image";
 import Google from "../../../../../public/icons/accounts-google.png";
 import { signInWithGoogle } from "@/app/login/action";
 
-const SignInWithGoogleButton = () => {
+export default function SignInWithGoogleButton({ className }: { className?: string }) {
   return (
     <button
-      className="flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5 hover:border-white/50 hover:bg-white/10"
+      className={`${className} flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5 hover:border-white/50 hover:bg-white/10 ${className}`}
       onClick={async () => {
         try {
           await signInWithGoogle();
@@ -21,6 +21,4 @@ const SignInWithGoogleButton = () => {
       Sign In With Google
     </button>
   );
-};
-
-export default SignInWithGoogleButton;
+}

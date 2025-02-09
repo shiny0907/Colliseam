@@ -90,7 +90,7 @@ const SlideshowSec = () => {
       >
         {/* Timer Slider */}
         <div className="absolute bottom-4 left-1/2 z-20 h-1 w-28 -translate-x-1/2 rounded-xl bg-blackLight xl:h-2 xl:w-36 2xl:w-40">
-          <motion.span style={{ width: timerWidth }} className="block h-full rounded-xl bg-primary duration-[100ms]" />
+          <motion.span style={{ width: timerWidth }} className="block h-full rounded-xl bg-primary duration-100" />
         </div>
 
         <AnimatePresence initial={false}>

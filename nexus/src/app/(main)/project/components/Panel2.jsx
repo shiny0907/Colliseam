@@ -1,5 +1,4 @@
 import { createClient } from "@/utils/supabase/server";
-
 import Panel2Client from "@/app/(main)/project/components/Panel2Client";
 
 export default async function Panel2({ prjName }) {

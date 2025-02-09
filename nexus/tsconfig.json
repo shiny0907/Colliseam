@@ -49,7 +49,7 @@
     "src/utils/supabase/checks/functs.ts",
     "src/app/ui/components/Navbar.jsx",
     "src/app/(main)/projects/components/ProjectsGrid.jsx",
-    "src/app/(main)/ui/components/Notifications/Notifications.jsx",
+    "src/app/(main)/ui/components/Notifications/Notifications.tsx",
     "src/app/accounts/reset/page.jsx",
     "src/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion.jsx"
   ],

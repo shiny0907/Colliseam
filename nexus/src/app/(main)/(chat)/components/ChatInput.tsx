@@ -17,7 +17,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   const { updateTypingStatus } = useChatStore();
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const inputRef = useRef<any>(null);
-  const user = useUser.getState().user;
+  const { user } = useUser.getState();
   const profile = useProfile.getState().profile;
   const { messages, addMessage, setOptimisticIds, replyToMessage, setReplyToMessage } = useMessage((state) => state);
   const supabase = createClient();
@@ -25,9 +25,6 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   // const mostRecentMessageId: number = messages[messages.length - 1]?.id || 0;
 
   const handleTyping = useCallback(async () => {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
     if (!user) return;
 
     try {
@@ -70,9 +67,6 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
       // Clear typing status when component unmounts
       const clearTyping = async () => {
         try {
-          const {
-            data: { user },
-          } = await supabase.auth.getUser();
           if (user) {
             await updateTypingStatus(chat_id, user.id, false);
           }
@@ -107,7 +101,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
         },
         reply_to: replyToMessage?.id || null,
         attachments: [],
-        metadata: {},
+        metadata: {}, // @ts-expect-error
         read: false,
         is_edit: false,
       };

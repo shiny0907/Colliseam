@@ -1,33 +1,71 @@
 "use client";
 
+// nextjs
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { useNavigation } from "@/lib/store/navigation";
+
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowLeft, FaPlus } from "react-icons/fa6";
-import { HiDotsHorizontal } from "react-icons/hi";
-import { BiChevronDown } from "react-icons/bi";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
+
+// Components
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
 import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
-import { useNavigation } from "@/lib/store/navigation";
-import cn from "classnames";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 
-export default function ProjectLeftPanelClient({
-  projectInfo,
-  categoriesInfo,
-  channelsInfo,
-  userRole,
-  staticLinks,
-  icons,
-  discussionsInfo,
-  loaded = false,
-}) {
+// icons and assets
+import { FaArrowLeft, FaPlus } from "react-icons/fa6";
+import { HiDotsHorizontal } from "react-icons/hi";
+import { useUnreadChannelMessages } from "@/hooks/useUnreadChannelMessages";
+import Kanban from "public/icons/project-kanban.svg";
+import Discussion from "public/icons/project-discussion.svg";
+import DashboardIcon from "public/icons/project-dashboard.svg";
+import AnnouncementIcon from "public/icons/project-announcements.svg";
+import ChatIcon from "public/icons/project-chat.svg";
+import StickyNotes from "public/icons/project-stickynotes.svg";
+import SpeakerIcon from "public/icons/project-speaker.svg";
+
+function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname, icons }) {
+  const unreadCount = useUnreadChannelMessages(channel.id);
+  return (
+    <Link
+      href={`/project/${projectInfo?.name}/${category.category_name}/${channel.channel_type === "Discussion" ? "Discussion" : `${channel.channel_name}`}/?type=${channel.channel_type}&id=${channel.channel_type === "Discussion" ? btoa(category.id) : btoa(channel.id)}`}
+      className={`group flex w-full items-center justify-between rounded-lg p-2.5 text-[15px] font-medium text-white transition-all duration-75 hover:bg-blackLight hover:text-white ${
+        pathname?.includes(btoa(channel.id)) ? "bg-[#2b2b2b] text-white" : "opacity-75"
+      }`}
+    >
+      <div className="flex items-center gap-2">
+        {channel.channel_type === "chat" ? (
+          <Image src={ChatIcon} alt="Chat" className="size-6 text-white/50" />
+        ) : channel.channel_type === "Kanban" ? (
+          <Image src={Kanban} alt="Kanban" className="size-6 text-white/50" />
+        ) : channel.channel_type === "Discussion" ? (
+          <Image src={Discussion} alt="Discussion" className="size-6 text-white/50" />
+        ) : channel.channel_type === "dashboard" ? (
+          <Image src={DashboardIcon} alt="Dashboard" className="size-6 text-white/50" />
+        ) : channel.channel_type === "announcements" ? (
+          <Image src={AnnouncementIcon} alt="Announcements" className="size-6 text-white/50" />
+        ) : channel.channel_type === "Sticky Notes" ? (
+          <Image src={StickyNotes} alt="Sticky Notes" className="size-6 text-white/50" />
+        ) : (
+          <Image src={SpeakerIcon} alt="Speaker" className="size-6 text-white/50" />
+        )}
+        <span className="line-clamp-1">{channel.channel_name}</span>
+      </div>
+      {unreadCount > 0 && (
+        <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-white">
+          {unreadCount > 99 ? "99+" : unreadCount}
+        </div>
+      )}
+    </Link>
+  );
+}
+
+export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, userRole, staticLinks, loaded = false }) {
   const router = useRouter();
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
-  const [categoryChosen, setCategoryChosen] = useState("");
   const [isLoaded, setIsLoaded] = useState(loaded);
   const { setCategoryID, setChannelID, setChannelUUID, clearNavigation } = useNavigation();
 
@@ -54,9 +92,11 @@ export default function ProjectLeftPanelClient({
     // console.log("LocalStorage:", projectStorage);
     if (!projectStorage[projectInfo?.name]) {
       projectStorage[projectInfo?.name] = { currentRoute: pathname };
+      console.log("Setting current route:", pathname);
     } else {
       // projectStorage[projectInfo?.name].lastPressed[category] = currentTabRoute;
       projectStorage[projectInfo?.name].currentRoute = pathname;
+      console.log("Setting current route:", pathname);
     }
     localStorage.setItem("projectStorage", JSON.stringify(projectStorage));
   }
@@ -139,15 +179,13 @@ export default function ProjectLeftPanelClient({
           </div>
 
           {/* Categories and Channels */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 py-2.5">
             {categoriesInfo?.map((category) => {
               const categoryChannels = channelsInfo?.filter((channel) => channel.channel_parent === category.id);
-              // console.log("Category", category);
-              // console.log("Category Channels", categoryChannels);
               return (
                 <div key={category.id} className="flex flex-col gap-2">
-                  <nav className="mx-5 mb-1 flex items-center justify-between text-white/50">
-                    <h3 className="font-medium">{category.category_name}</h3>
+                  <nav className="mx-5 flex items-center justify-between font-medium text-white/50">
+                    <h3>{category.category_name}</h3>
                     <div className="flex items-center gap-2">
                       {userRole !== "member" && (
                         <>
@@ -194,53 +232,17 @@ export default function ProjectLeftPanelClient({
                     </div>
                   </nav>
                   {/* Channels */}
-                  <div className="flex w-11/12 flex-col gap-1">
-                    {categoryChannels?.map((channel) => {
-                      const channelType = channel.channel_type.toLowerCase();
-                      const isDiscussion = channelType === "discussion";
-                      const isChat = channelType === "chat";
-                      const isKanban = channelType === "kanban board";
-                      // console.log("Channel", channel);
-
-                      return (
-                        <>
-                          <Link
-                            key={channel.id}
-                            href={`/project/${projectInfo?.name}/${category.category_name}/${isDiscussion ? "Discussion" : "Main"}/?type=${channelType}&id=${isDiscussion ? `${btoa(category.id)}` : `${btoa(channel.id)}`}`}
-                            className={cn(
-                              "group mx-2 flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-blackLighter",
-                              pathname.includes(btoa(channel.id)) && "bg-[#222]/40",
-                            )}
-                            onClick={() => {
-                              setCategoryID(category.id);
-                              setChannelID(channel.id);
-                              setChannelUUID(channel.channel_id);
-                              router.refresh();
-                            }}
-                          >
-                            {isDiscussion ? (
-                              <Image src={icons.discussion} alt="Discussion" className="size-5 text-white/50" />
-                            ) : isChat ? (
-                              <Image src={icons.chat} alt="Chat" className="size-5 text-white/50" />
-                            ) : (
-                              <Image src={icons.kanban} alt="Kanban" className="size-5 text-white/50" />
-                            )}
-                            <span className="text-sm text-white">{channel.channel_name}</span>
-                          </Link>
-                          {/* {isDiscussion && (
-                            <Link
-                              key={channel.id}
-                              href={`/project/${projectInfo?.name}/${category.category_name}/${isDiscussion ? "Discussion" : `${channel.channel_name}`}/?type=${channelType}&id=${btoa(channel.id)}`}
-                              className={`mx-2.5 ml-8 mt-4 flex items-center gap-2 border-l-[3px] border-blackLighter p-2.5 text-sm font-medium text-white hover:bg-[#222] ${
-                                pathname.includes(btoa(channel.id)) ? "bg-blackLighter text-white hover:bg-blackLighter" : "text-white/75"
-                              }`}
-                            >
-                              {channel.channel_name}
-                            </Link>
-                          )} */}
-                        </>
-                      );
-                    })}
+                  <div className="mx-2.5 flex w-11/12 flex-col gap-1">
+                    {categoryChannels?.map((channel) => (
+                      <ChannelItem
+                        key={channel.id}
+                        channel={channel}
+                        projectInfo={projectInfo}
+                        category={category}
+                        currentTabRoute={currentTabRoute}
+                        pathname={pathname}
+                      />
+                    ))}
                   </div>
                 </div>
               );

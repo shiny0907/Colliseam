@@ -1,11 +1,8 @@
 import Image from "next/image";
-import dricpic from "../../../../../public/images/dricpic.jpg"
-import shinypic from "../../../../../public/images/shinypic.jpg"
-import hasanpic from "../../../../../public/images/hasanpic.webp"
 import arrowupgreen from "../../../../../public/images/arrowupgreen.png"
 import { useState, useRef, useEffect } from "react";
 
-export default function taskCard({title, description, tags, assignedMembers, priorityLevel, dueDate}) {
+export default function TaskCard({title, description, tags, assignedMembers, priorityLevel, dueDate}) {
     const [isSelected, setIsSelected] = useState(false);
     const cardRef = useRef(null);
 

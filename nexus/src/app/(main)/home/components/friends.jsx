@@ -20,7 +20,7 @@ export default async function Friends() {
 
       <div className="flex flex-col gap-1">
         {friends.map((data) => (
-          <div className="flex w-full items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight">
+          <div key={data.id} className="flex w-full items-center justify-between rounded-xl px-3 py-3 hover:bg-blackLight">
             <Link href={`/profile/${data.username}`} className="flex items-center gap-2">
               <Image
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`}

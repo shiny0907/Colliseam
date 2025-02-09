@@ -5,8 +5,6 @@ import Image from "next/image";
 import { Avatar, AvatarGroup, Skeleton } from "@nextui-org/react";
 import AvatarGroupSkeleton from "@/app/(main)/project/components/AvatarGroupSkeleton";
 
-// import { replaceUnderscores } from "@/utils/importantfunctions2";
-
 export default async function Panel1({ prjName }) {
   const supabase = createClient();
   const { data: user, error: userError } = await supabase.auth.getUser();
@@ -29,7 +27,6 @@ export default async function Panel1({ prjName }) {
   let isMember = false;
   let role = "";
   let isLoaded = false;
-  //   console.log("Pane1 Loaded", isLoaded);
 
   try {
     const { data: projectData, error: projectError } = await supabase.from("projects").select("*").eq("name", prjName);
@@ -49,12 +46,9 @@ export default async function Panel1({ prjName }) {
       isMember = true;
       role = projectMembers.find((m) => m.user_id === user?.user.id)?.role;
     }
-    console.log("User is a member of the Project:", isMember);
-    console.log("User's role in the project:", role);
     avatarUrls = projectMembers.map((m) => m.profiles.avatar_url);
 
     isLoaded = true;
-    // console.log("Pane1 Loaded", isLoaded);
   } catch (error) {
     console.error(error);
   }

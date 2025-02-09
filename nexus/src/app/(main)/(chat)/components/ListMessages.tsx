@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
-import { ChatMessage, useMessage } from "@/lib/store/messages";
+import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/messages";
 import { useUser } from "@/lib/store/user";
 import { createClient } from "@/utils/supabase/client";
 
@@ -14,6 +14,9 @@ import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/component
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
+import { NotificationSound } from "@/utils/sounds";
+
+import ReplyMessage from "./ReplyMessage";
 
 const DEFAULT_AVATAR = "/default-avatar.png"; // Make sure to add a default avatar image to your public folder
 
@@ -71,7 +74,7 @@ export default function ListMessages({
 
       fetchMessages();
     }
-  }, [chat_id]);
+  }, [chat_id, addMessage, supabase]);
 
   // Function to group messages
   const groupMessages = (messages: ChatMessage[]): ChatMessage[][] => {
@@ -141,6 +144,11 @@ export default function ListMessages({
                 profiles: data,
               };
               addMessage(newMessage as ChatMessage);
+              // Only play sound if message is from someone else
+              if (payload.new.sender_id !== user?.id) {
+                const audio = new Audio(NotificationSound);
+                audio.play().catch(console.error);
+              }
             }
           }
         },
@@ -184,19 +192,23 @@ export default function ListMessages({
   }, [messages]);
 
   useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    const chatEnd = chatEndRef.current;
+    if (messages.length > 0) {
+      const scrollContainer = scrollRef.current;
+      const chatEnd = chatEndRef.current;
 
-    if (scrollContainer && chatEnd) {
-      // Always scroll to bottom when new messages arrive
-      chatEnd.scrollIntoView({ behavior: "smooth" });
+      if (scrollContainer && chatEnd) {
+        // Use requestAnimationFrame to ensure DOM has updated
+        requestAnimationFrame(() => {
+          chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
 
-      // Update show back to bottom button state
-      const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
-      const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-      setShowBackToBottomBtn(!isAtBottom);
+          // Update show back to bottom button state
+          const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
+          const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
+          setShowBackToBottomBtn(!isAtBottom);
+        });
+      }
     }
-  }, [messages]);
+  }, [messages, chat_id]);
 
   const handleOnScroll = () => {
     const scrollContainer = scrollRef.current;
@@ -205,9 +217,6 @@ export default function ListMessages({
     if (scrollContainer && chatEnd) {
       const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
       const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-      if (isAtBottom) {
-        chatEnd.scrollIntoView({ behavior: "smooth" });
-      }
       setShowBackToBottomBtn(!isAtBottom);
     }
   };
@@ -226,18 +235,118 @@ export default function ListMessages({
     </div>
   );
 
+  // Function to mark messages as read
+  const markMessagesAsRead = async () => {
+    if (!user) return;
+
+    const unreadMessages = messages.filter((msg) => msg.sender_id !== user.id);
+    if (unreadMessages.length === 0) return;
+
+    const { error } = await supabase.rpc("mark_messages_as_read", {
+      p_message_ids: unreadMessages.map((msg) => msg.id),
+      p_user_id: user.id,
+    });
+
+    if (error) {
+      console.error("Error marking messages as read:", error);
+    }
+  };
+
+  // Subscribe to read status changes
+  useEffect(() => {
+    if (!user || !chat_id) return;
+
+    const channel = supabase
+      .channel(`read-status-${chat_id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "message_read_status",
+          filter: `user_id=eq.${user.id}`,
+        },
+        (payload) => {
+          // Update the read status in the messages store
+          const { new: newStatus, old: oldStatus, eventType } = payload;
+
+          useMessage.setState(
+            (state: MessageState): Partial<MessageState> => ({
+              messages: state.messages.map((msg: ChatMessage): ChatMessage => {
+                // @ts-expect-error
+                if (msg.id === newStatus?.message_id) {
+                  // @ts-expect-error
+                  const updatedReadStatus: MessageReadStatus[] =
+                    eventType === "DELETE"
+                      ? (msg.read_status || []).filter((status) => status.user_id !== oldStatus.user_id)
+                      : [...(msg.read_status || []).filter((status) => status.user_id !== newStatus.user_id), newStatus];
+
+                  return {
+                    ...msg,
+                    read_status: updatedReadStatus,
+                  };
+                }
+                return msg;
+              }),
+            }),
+          );
+        },
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, chat_id]);
+
+  // Check if user has scrolled to bottom
+  const handleScroll = useCallback(() => {
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer) return;
+
+    const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+    const isAtBottom = Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
+
+    if (isAtBottom) {
+      markMessagesAsRead();
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer) return;
+
+    scrollContainer.addEventListener("scroll", handleScroll);
+    return () => scrollContainer.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  // Also mark as read when component mounts and messages are at bottom
+  useEffect(() => {
+    if (messages.length > 0) {
+      const scrollContainer = scrollRef.current;
+      if (!scrollContainer) return;
+
+      const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+      const isAtBottom = Math.abs(scrollHeight - clientHeight - scrollTop) < 1;
+
+      if (isAtBottom) {
+        markMessagesAsRead();
+      }
+    }
+  }, [messages]);
+
   return (
     <div className="relative flex-1 overflow-hidden" onScroll={handleOnScroll}>
       {chat_id ? (
         <section className="flex h-full grow flex-col">
           <div className="flex-1 overflow-y-auto">
             <div className="flex h-full flex-col justify-end">
-              <div className="scroll mx-5 flex flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
+              <div className="scroll mx-5 flex h-full flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
                 {isLoading ? (
                   renderSkeleton()
                 ) : groupedMessages.length ? (
                   groupedMessages.map((messageGroup: ChatMessage[], groupIndex: number) => {
-                    const isSender = messageGroup[0]?.sender_id === user?.id;
+                    const isSender: boolean = messageGroup[0]?.sender_id === user?.id;
                     const senderInfo = messageGroup[0]?.profiles;
 
                     return (
@@ -316,6 +425,7 @@ export default function ListMessages({
                                             >
                                               Edit Message
                                             </DropdownItem>
+
                                             <DropdownItem
                                               key="delete"
                                               className="rounded-xl text-danger hover:bg-blackLighter"
@@ -323,6 +433,8 @@ export default function ListMessages({
                                                 onOpen();
                                                 setActionMessage(message);
                                               }}
+                                              // @ts-expect-error
+                                              isVisible={message.sender_id === user?.id}
                                             >
                                               Delete Message
                                             </DropdownItem>
@@ -331,25 +443,15 @@ export default function ListMessages({
                                       </div>
 
                                       <div className="whitespace-pre-wrap text-white">
-                                        {message.reply_to && message.replied_to_message && (
+                                        {message.reply_to && (
                                           <article
                                             className={`mb-1 flex items-center rounded-lg border-l-4 p-2 pl-0 text-sm text-white/80 ${isSender ? "border-blackLight bg-black/5" : "border-primary bg-black"}`}
                                           >
-                                            <Image
-                                              width={24}
-                                              height={24}
-                                              src={
-                                                message.replied_to_message.profiles?.avatar_url
-                                                  ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message.replied_to_message.profiles.avatar_url}`
-                                                  : DEFAULT_AVATAR
-                                              }
-                                              alt={`${message.replied_to_message.profiles?.username || "User"}'s profile`}
-                                              className="mx-2 size-6 rounded-full"
-                                            />
-                                            <span className="font-medium text-primary">
-                                              {message.replied_to_message.profiles?.username || "Unknown User"}
-                                            </span>
-                                            <span className="ml-2 line-clamp-1">{message.replied_to_message.content}</span>
+                                            {isSender ? (
+                                              <ReplyMessage messageID={message.reply_to} className="text-white" />
+                                            ) : (
+                                              <ReplyMessage messageID={message.reply_to} className="" />
+                                            )}
                                           </article>
                                         )}
                                         <MessageWithReadMore text={message.content} isEdit={message.is_edit} />
@@ -371,7 +473,7 @@ export default function ListMessages({
                   </div>
                 )}
 
-                <div ref={chatEndRef} />
+                <div ref={chatEndRef} className="h-1" />
               </div>
             </div>
           </div>

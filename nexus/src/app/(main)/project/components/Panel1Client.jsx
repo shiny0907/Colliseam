@@ -6,7 +6,7 @@ import RefreshCache from "@/app/ui/refresh-cache";
 import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 import { HiDotsHorizontal } from "react-icons/hi";
-import { Share, Report, Settings } from "@/app/(main)/ui/components/postIcons";
+import { Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 import { useUser } from "@/lib/store/user";
@@ -62,7 +62,7 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
       let count = 0;
       const { data, error } = await supabase.from("project_questionaire_responses").select("status").eq("project_name", prjName);
       if (error) throw error;
-      console.log("Status data", data);
+      // console.log("Status data", data);
       if (data) {
         data.map((response) => {
           if (response.status === "pending") {
@@ -94,21 +94,21 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
           <>
             <button
               onClick={onOpen}
-              className="hover:bg-gray2 w-full rounded-full border border-white/50 px-4 py-2 transition-colors duration-300 ease-in-out"
+              className="w-full rounded-full border border-blackLight px-4 py-2 duration-300 ease-in-out hover:bg-white hover:text-black"
             >
               <h1 className="text-sm font-bold">Request to Join</h1>
             </button>
           </>
         )}
         {!submitted && !questionaireExists && !isMember && !isOwner && isLoaded && (
-          <button onClick={changeVisibility} className="w-full rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black">
+          <button onClick={changeVisibility} className="w-full rounded-full border border-blackLight px-4 py-2 hover:bg-white hover:text-black">
             <h1 className="text-sm font-bold">Requests Unavailable</h1>
           </button>
         )}
         {submitted && !isMember && isLoaded && (
           <button
             // onClick={changeVisibility}
-            className="disabled hover:text-blackhover:bg-white w-full rounded-full border border-white/50 px-4 py-2 hover:cursor-default hover:bg-white hover:text-black"
+            className="disabled hover:text-blackhover:bg-white w-full rounded-full border border-blackLight px-4 py-2 hover:cursor-default hover:bg-white hover:text-black"
             title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
             <h1 className="text-sm font-bold">Application Submitted</h1>
@@ -117,7 +117,7 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
         {isMember && isLoaded && (
           <Link
             href={`/project/${prjName}/dashboard`}
-            className="flex w-full items-center justify-center rounded-full border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
+            className="flex w-full items-center justify-center rounded-full border border-blackLight px-4 py-2 hover:bg-white hover:text-black"
           >
             <h1 className="text-sm font-bold">Enter Project</h1>
           </Link>
@@ -132,7 +132,7 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
           offset={0}
         >
           <DropdownTrigger>
-            <button className="flex items-center justify-center rounded-full border border-white/50 p-2 font-semibold text-white hover:bg-white hover:text-black">
+            <button className="flex items-center justify-center rounded-full border border-blackLight p-2 font-semibold text-white hover:bg-white hover:text-black">
               <HiDotsHorizontal className="text-2xl hover:text-black" />
             </button>
           </DropdownTrigger>
@@ -187,7 +187,7 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
             <button
               // href={`/project/${prjName}/requests`}
               onClick={() => toggleVisibility(!isVisible)}
-              className="flex w-full items-center justify-center border border-white/50 px-4 py-2 hover:bg-white hover:text-black"
+              className="flex w-full items-center justify-center border border-blackLight px-4 py-2 hover:bg-white hover:text-black"
             >
               <h1 className="text-sm font-bold">{numRequests} New Request</h1>
             </button>

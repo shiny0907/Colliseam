@@ -40,6 +40,30 @@ const config: Config = {
         dangerHover: "rgb(var(--dangerHover) / <alpha-value>)",
 
         bodybg: "rgb(var(--bodybg) / <alpha-value>)",
+
+        // Sticky note related colors
+        sticky: {
+          default: {
+            bg: "rgb(var(--sticky-default-bg) / <alpha-value>)",
+            header: "rgb(var(--sticky-default-header) / <alpha-value>)",
+            hover: "rgb(var(--sticky-default-hover) / <alpha-value>)"
+          },
+          purple: {
+            bg: "rgb(var(--sticky-purple-bg) / <alpha-value>)",
+            header: "rgb(var(--sticky-purple-header) / <alpha-value>)",
+            hover: "rgb(var(--sticky-purple-hover) / <alpha-value>)"
+          },
+          blue: {
+            bg: "rgb(var(--sticky-blue-bg) / <alpha-value>)",
+            header: "rgb(var(--sticky-blue-header) / <alpha-value>)",
+            hover: "rgb(var(--sticky-blue-hover) / <alpha-value>)"
+          },
+          red: {
+            bg: "rgb(var(--sticky-red-bg) / <alpha-value>)",
+            header: "rgb(var(--sticky-red-header) / <alpha-value>)",
+            hover: "rgb(var(--sticky-red-hover) / <alpha-value>)"
+          }
+        }
       },
 
       dropShadow: {

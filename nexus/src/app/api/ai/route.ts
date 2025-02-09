@@ -125,7 +125,7 @@ export async function POST(request: Request) {
     // Record usage history
     const { error: historyError } = await supabase
       .from('ai_usage_history')
-      .insert({
+      .insert({ // @ts-expect-error
         user_id: data.user.id,
         prompt,
         response: content || '',
@@ -143,8 +143,8 @@ export async function POST(request: Request) {
     const { error: updateError } = await supabase
       .from('users')
       .update({ 
-        num_prompts: user.num_prompts - 1,
-        total_tokens_used: (user.total_tokens_used || 0) + totalTokens,
+        num_prompts: user.num_prompts - 1, // @ts-expect-error
+        total_tokens_used: (user.total_tokens_used || 0) + totalTokens,// @ts-expect-error
         estimated_costs: (user.estimated_costs || 0) + estimatedCost
       })
       .eq('id', data.user.id);

@@ -30,7 +30,7 @@ export default function MessagesLeftPanel() {
   // get the users you have sent messages to
   const getDMs = async () => {
     try {
-      console.log("[Client] Starting to fetch DMs");
+      // console.log("[Client] Starting to fetch DMs");
       setLoading(true);
 
       const {
@@ -40,26 +40,26 @@ export default function MessagesLeftPanel() {
         console.log("[Client] No user found");
         return;
       }
-      console.log("[Client] Current user:", user.id);
+      // console.log("[Client] Current user:", user.id);
 
-      console.log("[Client] Fetching messages from API...");
+      // console.log("[Client] Fetching messages from API...");
       const response = await fetch(`/api/messages?userId=${user.id}`);
       const data = await response.json();
-      console.log("[Client] API Response:", data);
+      // console.log("[Client] API Response:", data);
 
       if (data.error) {
         console.error("[Client] Error fetching messages:", data.error);
         return;
       }
 
-      console.log("[Client] Setting chats data:", data.chats);
+      // console.log("[Client] Setting chats data:", data.chats);
       setUsersData(data.chats);
-      console.log("[Client] Finished setting chats data", data.chats);
+      // console.log("[Client] Finished setting chats data", data.chats);
     } catch (error) {
       console.error("[Client] Error in getDMs:", error);
     } finally {
       setLoading(false);
-      console.log("[Client] Finished loading DMs");
+      // console.log("[Client] Finished loading DMs");
     }
   };
 
@@ -188,7 +188,7 @@ export default function MessagesLeftPanel() {
               ))}
             </div>
 
-            <div style={{ height: "calc(100vh - 280px)" }} className="flex flex-col space-y-2 overflow-y-auto">
+            <div style={{ height: "calc(100vh - 280px)" }} className="scrollbar-thin flex flex-col space-y-2 overflow-y-auto">
               <div className="mt-4 flex flex-col gap-2">
                 {loading ? (
                   <MessagesLeftPanelSkeleton />

@@ -12,7 +12,7 @@ import { useUser } from "@/lib/store/user";
 
 import { Modal, ModalContent } from "@nextui-org/react";
 import { toast } from "sonner";
-export default function createPost({ closeCreatePost }: { closeCreatePost: Function }) {
+export default function CreatePost({ closeCreatePost }: { closeCreatePost: Function }) {
   const createPostRef = useRef<HTMLFormElement | null>(null);
 
   function handleConfirmationModal() {
@@ -28,6 +28,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
   const [postType, setPostType] = useState<string>("");
   const [username, setUsername] = useState<string>("");
   const [submitable, setSubmitable] = useState<boolean>(false);
+  const [disableButton, setDisableButton] = useState<boolean>(false);
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const { postUpdated, setPostUpdated } = usePostUpdate();
   const initialId = uuidv4();
@@ -217,6 +218,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
     // feel free to change this later on if necessary
 
     if (user) {
+      setDisableButton(true);
       const { data: postId, error: postError } = await supabase.rpc("write_new_post", {
         title: post.title,
         type: post.type,
@@ -244,7 +246,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
       }
 
       setPostUpdated(true);
-
+      setDisableButton(false);
       closeCreatePost();
     }
   }
@@ -350,7 +352,7 @@ export default function createPost({ closeCreatePost }: { closeCreatePost: Funct
 
         <button
           type="button"
-          disabled={!submitable}
+          disabled={!submitable || disableButton}
           onClick={() => submitPost()}
           className={"rounded-full px-4 py-2 text-sm font-bold " + (submitable ? "bg-primary text-white" : "bg-primary/50 text-white/50")}
         >
