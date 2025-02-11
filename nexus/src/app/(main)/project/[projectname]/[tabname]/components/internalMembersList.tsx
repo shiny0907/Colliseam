@@ -9,17 +9,16 @@ import { motion } from "framer-motion";
 import styles from "@/app/ui/styles.module.css";
 import RightClickMenu from "./RightClickMenu";
 import SkeletonUser from "./SkeletonUser";
-import RefreshCache from "@/app/ui/refresh-cache";
 
-export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
+export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper = false }) {
   const supabase = createClient();
   const pathname = usePathname();
   const projectName = pathname.split("/")[2];
-  const [usernameAvatarUrl, setUsernameAvatarUrl] = useState([]);
+  const [usernameAvatarUrl, setUsernameAvatarUrl] = useState<any>([]);
   const [loading, setLoading] = useState(true);
   const tabs = ["Members", "Pins", "Files", "Links"];
   const [selected, setSelected] = useState(tabs[0]);
-  const [loggedInUser, setLoggedInUser] = useState();
+  const [loggedInUser, setLoggedInUser] = useState<any>([]);
   const [loggedInUserRole, setLoggedInUserRole] = useState("member");
   const [isOpen, setIsOpen] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
@@ -39,7 +38,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
           .eq("user_id", user.id)
           .single();
         const role = projectAccess?.role || "member";
-        setLoggedInUser(projectAccess.profiles.username);
+        setLoggedInUser(projectAccess?.profiles!.username);
         setLoggedInUserRole(role);
       }
     } catch (error) {
@@ -60,10 +59,10 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         )
         .eq("project_name", projectName);
 
-      const pairedData = projectMembers.map((member) => ({
-        username: member.profiles.username,
-        avatarUrl: member.profiles.avatar_url,
-        occupation: member.profiles.title || null,
+      const pairedData = projectMembers?.map((member) => ({
+        username: member?.profiles?.username,
+        avatarUrl: member?.profiles?.avatar_url,
+        occupation: member?.profiles?.title || null,
         role: member.role,
       }));
 
@@ -77,23 +76,23 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
     }
   };
 
-  const groupUsersByRole = (users) => {
-    return users.reduce((acc, user) => {
+  const groupUsersByRole = (users: any) => {
+    return users.reduce((acc: any, user: any) => {
       if (!acc[user.role]) acc[user.role] = [];
       acc[user.role].push(user);
       return acc;
     }, {});
   };
 
-  const sortGroups = (groupedUsers) => {
+  const sortGroups = (groupedUsers: any) => {
     const order = ["owner", "admin", "moderator", "member"];
-    return order.reduce((acc, role) => {
+    return order.reduce((acc: any, role: any) => {
       if (groupedUsers[role]) acc[role] = groupedUsers[role];
       return acc;
     }, {});
   };
 
-  const handleContextMenu = (e, data) => {
+  const handleContextMenu = (e: any, data: any) => {
     e.preventDefault();
     setMenuPosition({ x: e.clientX, y: e.clientY });
     setSelectedUserData(data);
@@ -164,7 +163,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
           }`}
         >
           {Object.entries(
-            Object.entries(usernameAvatarUrl).reduce((acc, [role, users]) => {
+            Object.entries(usernameAvatarUrl).reduce((acc: any, [role, users]: any) => {
               // Merge "owner" and "admin" into the "admin" group
               const groupRole = role === "owner" ? "admin" : role;
 
@@ -172,37 +171,42 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                 acc[groupRole] = [];
               }
 
-              acc[groupRole].push(...users.map((user) => ({ ...user, originalRole: role })));
+              acc[groupRole].push(...users.map((user: any) => ({ ...user, originalRole: role })));
 
               return acc;
             }, {}),
-          ).map(([groupRole, users]) => (
+          ).map(([groupRole, users]: any) => (
             <div key={groupRole}>
               <h2 className="ml-5 text-lg font-semibold capitalize text-white/75">{groupRole}</h2>
-              {users.map(({ username, avatarUrl, occupation, originalRole }, index) => (
-                <div
-                  key={index}
-                  className="flex items-center space-x-3 py-2 pl-5 pr-3 hover:bg-blackLight"
-                  onContextMenu={(e) => handleContextMenu(e, { username, role: originalRole })}
-                >
-                  {avatarUrl && (
-                    <Image
-                      width={40}
-                      height={40}
-                      className="size-10 rounded-full"
-                      src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
-                      alt={username + "prf"}
-                    />
-                  )}
-                  <h1 className="text-base font-semibold">
-                    <Link href={`/profile/${username}`} className="text-white hover:underline">
-                      {username}
-                    </Link>
-                    <br />
-                    <span className="text-sm font-normal text-white/75">{occupation}</span>
-                  </h1>
-                </div>
-              ))}
+              {users.map(
+                (
+                  { username, avatarUrl, occupation, originalRole }: { username: string; avatarUrl: string; occupation: any; originalRole: any },
+                  index: number,
+                ) => (
+                  <div
+                    key={index}
+                    className="flex items-center space-x-3 py-2 pl-5 pr-3 hover:bg-blackLight"
+                    onContextMenu={(e) => handleContextMenu(e, { username, role: originalRole })}
+                  >
+                    {avatarUrl && (
+                      <Image
+                        width={40}
+                        height={40}
+                        className="size-10 rounded-full"
+                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
+                        alt={username + "prf"}
+                      />
+                    )}
+                    <h1 className="text-base font-semibold">
+                      <Link href={`/profile/${username}`} className="text-white hover:underline">
+                        {username}
+                      </Link>
+                      <br />
+                      <span className="text-sm font-normal text-white/75">{occupation}</span>
+                    </h1>
+                  </div>
+                ),
+              )}
             </div>
           ))}
         </div>
