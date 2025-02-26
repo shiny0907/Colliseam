@@ -111,7 +111,7 @@ export default function LeftPnlSect1() {
 
         {/* Tools/Navigation */}
         <button
-          onClick={() => router.push(`/seamai`)}
+          onClick={onOpen2}
           className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${
             isOpen2 ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"
           }`}
@@ -127,7 +127,7 @@ export default function LeftPnlSect1() {
               ],
               content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
             }}
-            content={"SeamAI Dashboard"}
+            content={"Tools"}
           >
             <div className="flex size-8 items-center justify-center">
               {isOpen2 ? <IoGrid className={!isOpen2 ? "hidden" : ""} /> : <IoGridOutline className={isOpen2 ? "hidden text-xl" : "text-xl"} />}

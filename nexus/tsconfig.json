@@ -51,7 +51,8 @@
     "src/app/(main)/projects/components/ProjectsGrid.jsx",
     "src/app/(main)/ui/components/Notifications/Notifications.tsx",
     "src/app/accounts/reset/page.jsx",
-    "src/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion.jsx"
+    "src/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion.jsx",
+    "src/app/(main)/project/[projectname]/[tabname]/components/internalMembersList.jsx"
   ],
   "exclude": ["node_modules"]
 }

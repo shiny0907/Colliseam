@@ -8,7 +8,7 @@ import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/co
 import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 
-export default function KanbanClient({ channelID, boards, numSections }: {channelID: number; boards: any; numSections: number}) {
+export default function KanbanClient({ channelID, boards, numSections }: { channelID: number; boards: any; numSections: number }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOpen2, setIsOpen2] = useState(false);
   const changeOpen = () => {
@@ -63,7 +63,8 @@ export default function KanbanClient({ channelID, boards, numSections }: {channe
                       <h1 className="text-lg font-bold text-white">{board.kanban_board_column.title}</h1>
                       <button
                         onClick={() => {
-                          changeOpen();
+                          // changeOpen();
+                          alert("This feature is not yet available.");
                         }}
                       >
                         <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,15 +101,13 @@ export default function KanbanClient({ channelID, boards, numSections }: {channe
       </div>
 
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
-        <ModalContent>
-          {(onClose) => <CreateKanbanSection channelID={channelID} onClose={onClose} />}
-        </ModalContent>
+        <ModalContent>{(onClose) => <CreateKanbanSection channelID={channelID} onClose={onClose} />}</ModalContent>
       </Modal>
-      <Modal isOpen={isOpen2} onOpenChange={changeOpen} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
+      {/* <Modal isOpen={isOpen2} onOpenChange={changeOpen} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
         <ModalContent>
           {(onClose) => <CreateTask columnID={chosenColumnID} channelID={channelID} onClose={onClose}  />}
         </ModalContent>
-      </Modal>
+      </Modal> */}
     </>
   );
 }
