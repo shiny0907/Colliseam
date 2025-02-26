@@ -7,7 +7,6 @@ import Image from "next/image";
 // Components/Sections/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
 import HeroText from "./ui/components/landingComponents/HeroText";
-import FloatingShapes from "./ui/components/landingComponents/FloatingShapes";
 import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
 import CommunitySec from "./ui/components/landingComponents/CommunitySec";
 import FeatureSec from "./ui/components/landingComponents/FeatureSec";
@@ -28,11 +27,6 @@ import Sync from "../../public/icons/landing-sync.svg";
 import CollaboratePic from "../../public/images/community.jpg";
 import UserDefaultPic from "../../public/images/default-jobs.jpg";
 import AboutUsPic from "../../public/images/AboutUsPic.png";
-
-// Animations/Libraries
-import { Canvas } from "@react-three/fiber";
-import { Leva } from "leva";
-import { Loader } from "@react-three/drei";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
@@ -56,9 +50,7 @@ export default function Home() {
   }, []);
 
   const [isActive, setIsActive] = useState(false);
-  const [showContent, setShowContent] = useState(false);
   const previousState = useRef(isActive);
-  const headingRef = useRef(null);
 
   useEffect(() => {
     if (previousState.current === true && isActive === false) {
@@ -69,54 +61,8 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <Leva hidden collapsed={true} flat={true} />
       <CustomScrollbar />
-
-      {/* Transition Cover */}
-      {!showContent && (
-        <div className="fixed left-0 top-0 z-[500] flex h-screen w-full items-center justify-center bg-black">
-          <h1 ref={headingRef} className="font-head text-5xl text-white">
-            Loading 0%
-          </h1>
-        </div>
-      )}
-
       <main className="font-futura relative bg-black text-white">
-        <div id="home" className="absolute left-0 top-0 h-screen w-full">
-          <Canvas camera={{ position: [0, 0, 2.5], fov: 35 }}>
-            <Suspense fallback={null}>
-              <FloatingShapes />
-            </Suspense>
-          </Canvas>
-        </div>
-        <Loader
-          dataInterpolation={(p) => `Loading ${Math.round(p)}%`}
-          initialState={(active) => {
-            setIsActive(active);
-          }}
-          dataStyles={{ fontFamily: "Blinker", fontSize: "3rem", marginTop: "0px" }}
-          barStyles={{ position: "fixed", height: "10px", top: "0px", left: "0px", width: "100vw" }}
-          innerStyles={{
-            height: "100vh",
-            display: "flex",
-            textAlign: "center",
-            justifyContent: "center",
-            alignItems: "center",
-            background: "#111",
-          }}
-          containerStyles={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            height: "100vh",
-            display: "flex",
-            textAlign: "center",
-            justifyContent: "center",
-            alignItems: "center",
-            background: "#111",
-          }}
-        />
-
         <NavbarLanding />
         <HeroText />
 
