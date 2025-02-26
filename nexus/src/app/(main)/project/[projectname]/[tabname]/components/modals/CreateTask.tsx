@@ -52,6 +52,7 @@ export default function CreateTask({ columnID, onClose }: { columnID: number; on
 
   const createTask = async () => {
     try {
+      // @ts-expect-error
       const { error } = await supabase.from("kanban_board").insert([
         {
           title: taskTitle,

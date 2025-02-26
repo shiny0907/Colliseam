@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
 import TaskCard from "@/app/(main)/project/components/taskCard";
 import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanColumn";
-import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
+// import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 
 export default function KanbanClient({ channelID, boards, numSections }: { channelID: number; boards: any; numSections: number }) {
