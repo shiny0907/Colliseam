@@ -101,10 +101,7 @@ export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
       is_edit: true,
     } as ChatMessage);
 
-    const { error } = await supabase
-      .from("chat_messages") // @ts-expect-error
-      .update({ content, is_edit: true })
-      .eq("id", actionMessage.id);
+    const { error } = await supabase.from("chat_messages").update({ content, is_edit: true }).eq("id", actionMessage.id);
 
     if (error) {
       console.error(error);
