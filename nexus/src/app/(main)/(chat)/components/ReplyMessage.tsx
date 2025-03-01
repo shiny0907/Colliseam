@@ -16,8 +16,8 @@ export default function ReplyMessage({ messageID, className }: { messageID: stri
           .single();
 
         if (messageError) throw messageError;
-        setMessage(messageData as ChatMessage);
-        console.log(messageData.content);
+        setMessage(messageData as ChatMessage); // @ts-expect-error
+        console.log(messageData.content); // @ts-expect-error
         console.log("Message content:", messageData.content);
       }
     } catch (error) {

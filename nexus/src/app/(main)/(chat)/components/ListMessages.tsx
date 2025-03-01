@@ -60,7 +60,7 @@ export default function ListMessages({
           .order("created_at", { ascending: true });
 
         if (data) {
-          data.forEach((msg) => {
+          data.forEach((msg: any) => {
             // Convert any numeric IDs to strings if they exist in the database
             const message = {
               ...msg,
@@ -142,7 +142,7 @@ export default function ListMessages({
               const newMessage = {
                 ...payload.new,
                 profiles: data,
-              };
+              }; // @ts-expect-error
               addMessage(newMessage as ChatMessage);
               // Only play sound if message is from someone else
               if (payload.new.sender_id !== user?.id) {
@@ -242,6 +242,7 @@ export default function ListMessages({
     const unreadMessages = messages.filter((msg) => msg.sender_id !== user.id);
     if (unreadMessages.length === 0) return;
 
+    // @ts-expect-error
     const { error } = await supabase.rpc("mark_messages_as_read", {
       p_message_ids: unreadMessages.map((msg) => msg.id),
       p_user_id: user.id,

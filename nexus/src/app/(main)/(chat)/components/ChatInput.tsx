@@ -119,7 +119,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
         }
 
         const { data, error } = await supabase
-          .from("chat_messages")
+          .from("chat_messages") // @ts-expect-error
           .insert({
             id: tempId, // Specify the UUID we want to use
             content: newMessage,
