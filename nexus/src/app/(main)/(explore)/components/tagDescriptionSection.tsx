@@ -11,7 +11,7 @@ export default function TagDescriptionSection({ tag }: { tag: string }) {
       const {
         // @ts-expect-error
         data: [tagDetails],
-        error,
+        error, // @ts-expect-error
       } = await supabase.rpc("get_tag_details", { tag_identifier: tag });
       if (error) console.error(error);
       console.log(tagDetails);
