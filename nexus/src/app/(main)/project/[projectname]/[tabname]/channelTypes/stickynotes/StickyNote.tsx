@@ -39,10 +39,10 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
   async function updateNote(updatedNote: StickyNoteType) {
     try {
       const { data, error } = await supabase
-        .from("project_stickynotes")
+        .from("project_stickynotes") // @ts-expect-error
         .update({
           title: updatedNote.title,
-          content: updatedNote.content, // @ts-expect-error
+          content: updatedNote.content,
           color: updatedNote.color,
           is_edited: true,
           is_pinned: updatedNote.is_pinned,

@@ -87,7 +87,7 @@ export default function Home() {
 
             <div className="w-[45%]">
               <h1 className="font-futura mb-10 text-lg text-white/90 xl:text-xl 2xl:mb-12 2xl:text-2xl 3xl:mb-16 3xl:text-3xl 4xl:mb-24 4xl:text-4xl">
-                Once you find the perfect project, it's time to get to work-and Nexus makes collaboration effortless
+                Once you find the perfect project, it's time to get to work-and Colliseam makes collaboration effortless
               </h1>
 
               <Accordion className="p-0" variant="splitted">
@@ -99,12 +99,12 @@ export default function Home() {
                   },
                   {
                     title: "Real-Time Communication",
-                    content: `Nexus includes an integrated chat system that allows you to communicate with your team members instantly. Share ideas, ask questions, and collaborate without the hassle of switching between multiple platforms.`,
+                    content: `Colliseam includes an integrated chat system that allows you to communicate with your team members instantly. Share ideas, ask questions, and collaborate without the hassle of switching between multiple platforms.`,
                     image: Chat,
                   },
                   {
                     title: "Stay in Sync",
-                    content: `With all project details in one place, you’ll always be in the loop. Whether you’re managing a project or contributing to one, Nexus keeps everyone aligned and working towards a common goal.`,
+                    content: `With all project details in one place, you’ll always be in the loop. Whether you’re managing a project or contributing to one, Collliseam keeps everyone aligned and working towards a common goal.`,
                     image: Sync,
                   },
                 ].map(({ title, content, image }) => (
@@ -132,7 +132,7 @@ export default function Home() {
 
         {/* Testimonial Section */}
         <section id="testimonial" className="flex h-screen flex-col items-center justify-center bg-[#151515]">
-          <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Nexus"} />
+          <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Colliseam"} />
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
             <button className="embla__prev rounded-full bg-blackLight p-4" onClick={scrollPrev}>
@@ -149,25 +149,25 @@ export default function Home() {
                 <div className="embla__container">
                   {[
                     {
-                      message: `Nexus made it so much easier to find the right projects and collaborate effectively. The project discovery feature connected me with the perfect developer for my skills. The integrated dashboard and chat system kept everything organized, making collaboration smooth and efficient.`,
+                      message: `Colliseam made it so much easier to find the right projects and collaborate effectively. The project discovery feature connected me with the perfect developer for my skills. The integrated dashboard and chat system kept everything organized, making collaboration smooth and efficient.`,
                       image: UserDefaultPic,
                       name: "Sarah L.",
                       job: "UX Designer",
                     },
                     {
-                      message: `As a developer, Nexus helped me quickly find talented designers to collaborate with. The dashboard made task management straightforward, and the chat feature ensured we stayed aligned throughout the project. Nexus has streamlined the way I work with others.`,
+                      message: `As a developer, Colliseam helped me quickly find talented designers to collaborate with. The dashboard made task management straightforward, and the chat feature ensured we stayed aligned throughout the project. Colliseam has streamlined the way I work with others.`,
                       image: UserDefaultPic,
                       name: "John M.",
                       job: "Full-Stack Developer",
                     },
                     {
-                      message: `The Nexus community is incredibly supportive. Whenever I have coding issues or need advice, I can easily find help through the feed and tagging system. Nexus has not only been a tool but also a network where I’ve learned and grown as a developer.`,
+                      message: `The Colliseam community is incredibly supportive. Whenever I have coding issues or need advice, I can easily find help through the feed and tagging system. Colliseam has not only been a tool but also a network where I’ve learned and grown as a developer.`,
                       image: UserDefaultPic,
                       name: "Emily R.",
                       job: "Front-End Developer",
                     },
                     {
-                      message: `Nexus offers everything I need for successful project management in one place. From finding collaborators to staying organized, the platform is seamless. The dashboard keeps my projects on track, and the chat function is ideal for quick updates. Nexus has significantly improved my workflow.`,
+                      message: `Colliseam offers everything I need for successful project management in one place. From finding collaborators to staying organized, the platform is seamless. The dashboard keeps my projects on track, and the chat function is ideal for quick updates. Colliseam has significantly improved my workflow.`,
                       image: UserDefaultPic,
                       name: "Michael T.",
                       job: "Graphic Designer",
@@ -214,7 +214,7 @@ export default function Home() {
 
         {/* About Us Section */}
         <section id="aboutus" className="flex h-screen flex-col justify-between bg-black pt-[8vh]">
-          <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Nexus"} subHeading={"Our Values"} />
+          <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Colliseam"} subHeading={"Our Values"} />
 
           <div className="flex w-full">
             <div className="min-h-96 w-2/6">
@@ -222,11 +222,11 @@ export default function Home() {
                 {[
                   {
                     title: `Collaboration`,
-                    message: `We believe in the power of working together. By connecting designers and developers, Nexus fosters collaboration that leads to innovative and impactful projects.`,
+                    message: `We believe in the power of working together. By connecting designers and developers, Colliseam fosters collaboration that leads to innovative and impactful projects.`,
                   },
                   {
                     title: `Innovation`,
-                    message: `We encourage creativity and forward-thinking. Nexus is a platform where new ideas are born and nurtured, pushing the boundaries of what’s possible.`,
+                    message: `We encourage creativity and forward-thinking. Colliseam is a platform where new ideas are born and nurtured, pushing the boundaries of what’s possible.`,
                   },
                   {
                     title: `Community`,
@@ -268,11 +268,11 @@ export default function Home() {
                 {[
                   {
                     title: `Learning`,
-                    message: `We prioritize continuous learning and development. Nexus offers opportunities for both seasoned professionals and those just starting out to expand their skills and knowledge through real-world projects.`,
+                    message: `We prioritize continuous learning and development. Colliseam offers opportunities for both seasoned professionals and those just starting out to expand their skills and knowledge through real-world projects.`,
                   },
                   {
                     title: `Integrity`,
-                    message: `We operate with transparency and honesty. At Nexus, we are committed to creating a trustworthy platform where users can collaborate with confidence.`,
+                    message: `We operate with transparency and honesty. At Colliseam, we are committed to creating a trustworthy platform where users can collaborate with confidence.`,
                   },
                   {
                     title: `Excellence`,
@@ -301,7 +301,7 @@ export default function Home() {
         </section>
 
         <TextReveal
-          message={`Behind Nexus is a team of developers, designers, who are passionate about creating a platform that truly serves its users. We’re here to support you every step of the way, whether you’re looking for your next project, seeking advice, or ready to collaborate with others.`}
+          message={`Behind Colliseam is a team of developers, designers, who are passionate about creating a platform that truly serves its users. We’re here to support you every step of the way, whether you’re looking for your next project, seeking advice, or ready to collaborate with others.`}
         />
 
         <CTASec />

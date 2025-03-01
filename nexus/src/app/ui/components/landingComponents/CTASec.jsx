@@ -10,11 +10,11 @@ const CTASec = () => {
   return (
     <section className="mx-auto flex h-screen flex-col items-center justify-center gap-8 xl:gap-12 2xl:gap-16">
       <h1 className="font-head whitespace-nowrap text-center text-3xl font-extrabold leading-tight xl:text-4xl 2xl:text-5xl 3xl:text-7xl 4xl:text-8xl">
-        Why Wait? Join Nexus <span className="gra-blueToCyan">Today!</span>
+        Why Wait? Join Colliseam <span className="gra-blueToCyan">Today!</span>
       </h1>
 
       <p className="text-pretty text-center text-xl text-white/75 xl:text-2xl 2xl:text-3xl 3xl:text-4xl 4xl:text-5xl">
-        Nexus isn’t just another platform—it’s the key to unlocking your creative <br />
+      Colliseam isn’t just another platform—it’s the key to unlocking your creative <br />
         potential and turning ideas into reality.
       </p>
 

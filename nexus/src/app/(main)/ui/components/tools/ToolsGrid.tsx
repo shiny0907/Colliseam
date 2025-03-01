@@ -171,10 +171,10 @@ export default function ToolsGrid({ onClose }: { onClose: () => void }) {
 
   const handleToolClick = (toolId: string) => {
     console.log(`Selected tool: ${toolId}`);
-    if(toolId === "quickfind-collaborators") {
-      router.push("/projects/quickfind")
+    if (toolId === "quickfind-collaborators") {
+      router.push(`/projects/quickfind`);
     }
-    router.push(`/tools`); // Redirect to the tools page, change this later to /tools/[toolId]
+    // router.push(`/tools`); // Redirect to the tools page, change this later to /tools/[toolId]
     onClose();
   };
 
