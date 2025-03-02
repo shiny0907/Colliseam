@@ -4,7 +4,7 @@ import { useGithub } from "@/lib/store/github";
 import { useUser } from "@/lib/store/user";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { motion } from "framer-motion";
@@ -25,14 +25,83 @@ async function fetchRepositories(user_id: string) {
     console.error("Error fetching repositories:", error);
   }
 }
+
+function BeforeGithub() {
+  const [showButton, setShowButton] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowButton(true);
+    }, 2000); // Delay before button appears
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="flex h-screen w-full items-center justify-center bg-black text-white">
+      {!showButton ? (
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 1 }}
+          className="absolute text-3xl font-bold"
+        >
+          Welcome to Quick Find
+        </motion.h1>
+      ) : (
+        <motion.button initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="px-4 py-2 text-white">
+          <AuthorizeGithubAppButton className="w-full px-2" />
+        </motion.button>
+      )}
+    </div>
+  );
+}
+
 export default function QuickFindRepositories() {
+  const searchParams = useSearchParams();
   const [userRepositories, setUserRepositories] = useState<any>([]);
   const { githubInstallationId } = useGithub();
-  const { user } = useUser();
+  const [exists, setExists] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
 
-  if (!githubInstallationId) {
-    return <BeforeGithub />;
-  }
+  const checkInstallationExists = async () => {
+    try {
+      const supabase = createClient();
+      const { data: userData, error: userDataError } = await supabase.auth.getUser();
+      if (userDataError) {
+        console.error("Error fetching user data:", userDataError);
+      }
+      const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", userData?.user!.id!).single();
+      if (error) {
+        console.log("Error fetching installation id (quickfind/page):", error);
+        return false;
+      } else {
+        setExists(true);
+        // getUserRepositories();
+        return true;
+      }
+    } catch (error) {
+      console.log("Error fetching user data:", error);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    const checkInstallation = async () => {
+      const exists = await checkInstallationExists();
+      setLoading(false);
+      setExists(exists);
+    };
+
+    checkInstallation();
+  }, []);
+
+  useEffect(() => {
+    if (exists) {
+      getUserRepositories();
+    }
+  }, [exists]);
 
   async function getUserRepositories() {
     const { data: userData, error: userDataError } = await createClient().auth.getUser();
@@ -47,16 +116,13 @@ export default function QuickFindRepositories() {
     }
   }
 
-  useEffect(() => {
-    getUserRepositories();
-  }, []);
+  if (loading) {
+    return <div>Loading...</div>;
+  }
 
-  useEffect(() => {
-    console.log("userRepositories:", userRepositories);
-    // const repos = Object.keys(userRepositories);
-    // const repo = repos[0];
-    // console.log("Single repo:", repo);
-  }, [userRepositories]);
+  if (!exists && !searchParams.get("installation_id")) {
+    return <BeforeGithub />;
+  }
 
   return (
     <div className="flex h-full w-full flex-col p-4 text-white">
@@ -114,38 +180,6 @@ export default function QuickFindRepositories() {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function BeforeGithub() {
-  const [showButton, setShowButton] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowButton(true);
-    }, 2000); // Delay before button appears
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <div className="flex h-screen w-full items-center justify-center bg-black text-white">
-      {!showButton ? (
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 1 }}
-          className="absolute text-3xl font-bold"
-        >
-          Welcome to Quick Find
-        </motion.h1>
-      ) : (
-        <motion.button initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="px-4 py-2 text-white">
-          <AuthorizeGithubAppButton className="w-full px-2" />
-        </motion.button>
-      )}
     </div>
   );
 }

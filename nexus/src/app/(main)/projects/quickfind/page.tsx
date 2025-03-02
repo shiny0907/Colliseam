@@ -1,24 +1,11 @@
 "use client";
-
-import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useGithub } from "@/lib/store/github";
 import { useUser } from "@/lib/store/user";
 import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
 import { createClient } from "@/utils/supabase/client";
-async function getInstallationAccessToken(installationId: string) {
-  const response = await fetch(`https://api.github.com/app/installations/${installationId}/access_tokens`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_APP_PRIVATE_KEY}`, // Use JWT signed with your private key
-      Accept: "application/vnd.github.v3+json",
-    },
-  });
-
-  const data = await response.json();
-  return data.token;
-}
+import { motion } from "framer-motion";
 
 async function sendInstallationId(installationId: string, user_id: string, github_username: string) {
   const response = await fetch(`/api/github/install_id`, {
@@ -36,6 +23,8 @@ async function sendInstallationId(installationId: string, user_id: string, githu
 export default function QuickFind() {
   const searchParams = useSearchParams();
   const [exists, setExists] = useState<boolean>(false);
+  const [gitUsername, setGitUsername] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(true);
   const router = useRouter();
   const { user } = useUser();
   const { githubInstallationId, githubUsername, setGithubUsername, setGithubInstallationId } = useGithub();
@@ -51,7 +40,8 @@ export default function QuickFind() {
       }
       const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", userData?.user!.id!).single();
       if (error) {
-        console.log("Error fetching user data:", error);
+        console.log("Error fetching installation id (quickfind/page):", error);
+        return false;
       } else {
         ghUsername = data.github_username;
         ghInstallationId = data.installation_id;
@@ -63,13 +53,28 @@ export default function QuickFind() {
       }
     } catch (error) {
       console.log("Error fetching user data:", error);
+      return false;
     }
   };
-  // checkInstallationExists();
 
-  // if (checkInstallationExists() === false && !searchParams.get("installation_id")) {
-  //   return <BeforeGithub />;
-  // }
+  useEffect(() => {
+    const checkInstallation = async () => {
+      const exists = await checkInstallationExists();
+      setLoading(false);
+      setExists(exists);
+    };
+
+    checkInstallation();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!exists && !searchParams.get("installation_id")) {
+    return <BeforeGithub />;
+  }
+
   if (searchParams.get("installation_id")) {
     const installationId = searchParams.get("installation_id")!;
     ghUsername = user?.user_metadata?.user_name;
@@ -77,36 +82,10 @@ export default function QuickFind() {
     sendInstallationId(ghInstallationId, user?.id!, ghUsername);
   }
 
-  if (!githubInstallationId && !searchParams.get("installation_id")) {
-    return <BeforeGithub />;
-  }
-
-  // useEffect(() => {
-  //   const checkInstallation = async () => {
-  //     const exists = await checkInstallationExists();
-  //     if (!exists && !searchParams.get("installation_id")) {
-  //       return <BeforeGithub />;
-  //     }
-  //   };
-
-  //   checkInstallation();
-  // }, []);
-
-  // useEffect(() => {
-  //   const checkInstallation = async () => {
-  //     const exists = await checkInstallationExists();
-  //     if (!exists && !searchParams.get("installation_id")) {
-  //       return <BeforeGithub />;
-  //     }
-  //   };
-
-  //   checkInstallation();
-  // }, [searchParams]);
-
   return (
     <div className="flex h-screen w-full p-4 text-white">
       <div className="flex w-full justify-center">
-        <h1 className="text-3xl font-bold">Hi, {githubUsername}, welcome to QuickFind!</h1>
+        <h1 className="text-3xl font-bold">Hi, {ghUsername}, welcome to QuickFind!</h1>
       </div>
     </div>
   );
