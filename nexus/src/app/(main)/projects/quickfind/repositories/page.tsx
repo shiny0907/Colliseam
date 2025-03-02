@@ -7,7 +7,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
-import BeforeGithub from "@/app/(main)/projects/quickfind/page";
+import { motion } from "framer-motion";
+import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
 
 async function fetchRepositories(user_id: string) {
   try {
@@ -117,15 +118,34 @@ export default function QuickFindRepositories() {
   );
 }
 
-async function getInstallationAccessToken(installationId: string) {
-  const response = await fetch(`https://api.github.com/app/installations/${installationId}/access_tokens`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_APP_PRIVATE_KEY}`, // Use a JWT signed with your private key
-      Accept: "application/vnd.github.v3+json",
-    },
-  });
+function BeforeGithub() {
+  const [showButton, setShowButton] = useState(false);
 
-  const data = await response.json();
-  return data.token; // This token is valid for 1 hour
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowButton(true);
+    }, 2000); // Delay before button appears
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="flex h-screen w-full items-center justify-center bg-black text-white">
+      {!showButton ? (
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 1 }}
+          className="absolute text-3xl font-bold"
+        >
+          Welcome to Quick Find
+        </motion.h1>
+      ) : (
+        <motion.button initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="px-4 py-2 text-white">
+          <AuthorizeGithubAppButton className="w-full px-2" />
+        </motion.button>
+      )}
+    </div>
+  );
 }

@@ -108,7 +108,7 @@ export default function QuickFind() {
   );
 }
 
-export function BeforeGithub() {
+function BeforeGithub() {
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {
