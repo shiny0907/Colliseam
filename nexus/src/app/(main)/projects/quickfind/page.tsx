@@ -46,6 +46,7 @@ export default function QuickFind() {
         ghUsername = data.github_username;
         ghInstallationId = data.installation_id;
         console.log("Github username and installationid:", ghUsername, ghInstallationId);
+        setGitUsername(ghUsername);
         setGithubUsername(ghUsername);
         setGithubInstallationId(btoa(ghInstallationId));
         setExists(true);
@@ -85,7 +86,7 @@ export default function QuickFind() {
   return (
     <div className="flex h-screen w-full p-4 text-white">
       <div className="flex w-full justify-center">
-        <h1 className="text-3xl font-bold">Hi, {ghUsername}, welcome to QuickFind!</h1>
+        <h1 className="text-3xl font-bold">Hi, {gitUsername}, welcome to QuickFind!</h1>
       </div>
     </div>
   );

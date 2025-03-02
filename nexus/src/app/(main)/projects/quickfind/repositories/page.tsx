@@ -161,7 +161,7 @@ export default function QuickFindRepositories() {
         <div className="flex flex-col space-y-2">
           <h1 className="text-lg font-semibold">Private Repositories</h1>
           <div className="flex flex-col space-y-4">
-            {userRepositories.map((repo: any) => (
+            {userRepositories?.map((repo: any) => (
               <>
                 {repo.private === true && (
                   <button
