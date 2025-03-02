@@ -2,15 +2,19 @@
 import { createClient } from "@/utils/supabase/client";
 import { useGithub } from "@/lib/store/github";
 import { useUser } from "@/lib/store/user";
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { motion } from "framer-motion";
 import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
 import LinesEllipsis from "react-lines-ellipsis";
+
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { IoLogoGithub } from "react-icons/io";
+import { HiDotsHorizontal } from "react-icons/hi";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
+import AddRepoToColliseam from "../components/AddRepoToColliseam";
 
 async function fetchRepositories(user_id: string) {
   try {
@@ -40,7 +44,7 @@ async function fetchProjects(user_id: string) {
       console.error("Error fetching projects:", error);
       throw error;
     }
-    console.log("Fetched projects:", data);
+    // console.log("Fetched projects:", data);
     return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("Error fetching projects:", error);
@@ -82,6 +86,7 @@ function BeforeGithub() {
 
 export default function QuickFindRepositories() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [userRepositories, setUserRepositories] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
   const { githubInstallationId } = useGithub();
@@ -125,10 +130,6 @@ export default function QuickFindRepositories() {
       getUserRepositories();
     }
   }, [exists]);
-
-  useEffect(() => {
-    console.log("Projects", projects);
-  }, [projects]);
 
   async function getUserRepositories() {
     const { data: userData, error: userDataError } = await createClient().auth.getUser();
@@ -177,15 +178,36 @@ export default function QuickFindRepositories() {
             <h1 className="text-lg font-semibold">Your Public Repositories</h1>
             <div className="flex flex-col space-y-4">
               {userRepositories?.map((repo: any) => (
-                <RepositoryButton key={repo.id} name={repo.name} description={repo.description || "No description"} />
+                <RepositoryButton
+                  key={repo.id}
+                  name={repo.name}
+                  description={repo.description || "No description"}
+                  link={repo.html_url}
+                  repo={repo}
+                />
               ))}
+              {userRepositories?.length === 0 && (
+                <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
+                  <p className="text-white/50">No public repositories found</p>
+                  <p className="text-white/50">Either create one or make it public.</p>
+                  <Link href="https://github.com/new" target="_blank" className="text-white/50">
+                    You can start here.
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
           <div className="flex w-1/2 flex-col space-y-2">
             <h1 className="text-lg font-semibold">Featured on Colliseam</h1>
             <div className="flex flex-col space-y-4">
               {projects?.map((project: any) => (
-                <ProjectsButton key={project.id} name={project.name} description={project.description || "No description"} />
+                <ProjectsButton
+                  key={project.id}
+                  name={project.name}
+                  description={project.description || "No description"}
+                  link={project.html_url}
+                  onGithub={project.on_github}
+                />
               ))}
               {projects.length === 0 && (
                 <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
@@ -201,24 +223,106 @@ export default function QuickFindRepositories() {
   );
 }
 
-function RepositoryButton({ name, description = "" }: any) {
+function RepositoryButton({ name, description = "", link, repo }: { name: string; description?: string; link: string; repo: any }) {
+  const router = useRouter();
+  const [exists, setExists] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
+  // Use useEffect to check if the repository exists
+  useEffect(() => {
+    const checkRepoExists = async () => {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.from("projects").select("*").eq("repo_id", repo?.id).single();
+
+        if (error) {
+          console.log("Repository not found on Colliseam:", name);
+          setExists(false);
+        } else {
+          console.log("Repository exists on Colliseam:", name);
+          setExists(true);
+        }
+      } catch (error) {
+        console.error("Error checking repository:", error);
+        setExists(false);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkRepoExists();
+  }, [name]);
+
   return (
-    <button className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10">
-      <div className="flex flex-col text-left">
-        <h1 className="text-lg font-bold">{name}</h1>
-        <LinesEllipsis className="text-white/50" text={description} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
-      </div>
-    </button>
+    <>
+      <button className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10">
+        <div className="flex w-full flex-col text-left">
+          <h1 className="text-lg font-bold">{name}</h1>
+          <LinesEllipsis className="text-white/50" text={description} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
+        </div>
+        <Dropdown>
+          <DropdownTrigger>
+            <button className="cursor-pointer rounded-full p-2 hover:bg-blackLighter">
+              <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
+            </button>
+          </DropdownTrigger>
+          <DropdownMenu aria-label="Message actions" className="rounded-xl border border-white/10 bg-black">
+            <DropdownItem
+              key="visit-repository"
+              className="rounded-xl text-white hover:bg-blackLighter"
+              onClick={() => {
+                router.push(`${link}`);
+              }}
+            >
+              Visit Repository
+            </DropdownItem>
+            {loading ? (
+              <DropdownItem key="checking" className="rounded-xl text-white/50 hover:bg-blackLighter">
+                Checking status...
+              </DropdownItem>
+            ) : !exists ? (
+              <DropdownItem key="add-to-colliseam" className="rounded-xl text-white hover:bg-blackLighter" onClick={onOpen}>
+                Add to Colliseam
+              </DropdownItem>
+            ) : (
+              <DropdownItem
+                key="view-on-colliseam"
+                className="rounded-xl text-white hover:bg-blackLighter"
+                onClick={() => {
+                  router.push(`/project/${name}`);
+                }}
+              >
+                View on Colliseam
+              </DropdownItem>
+            )}
+
+            <DropdownItem key="delete" className="rounded-xl text-danger hover:bg-blackLighter" onClick={() => {}}>
+              Delete Project
+            </DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </button>
+      <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} />
+    </>
   );
 }
 
-function ProjectsButton({ name, description = "" }: any) {
+function ProjectsButton({ name, description = "", link, onGithub }: { name: string; description?: string; link: string; onGithub: boolean }) {
+  const router = useRouter();
   return (
     <button className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10">
-      <div className="flex flex-col text-left">
+      <div className="flex w-full flex-col text-left">
         <h1 className="text-lg font-bold">{name}</h1>
-        <LinesEllipsis className="text-white/50" text={description} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
+        <LinesEllipsis className="text-white/50" text={description} maxLine="1" ellipsis="..." trimRight basedOn="words" />
       </div>
+      {onGithub && (
+        <div className="">
+          <button onClick={() => router.push(`${link}`)}>
+            <IoLogoGithub className="text-3xl text-blackLighter" />
+          </button>
+        </div>
+      )}
     </button>
   );
 }
