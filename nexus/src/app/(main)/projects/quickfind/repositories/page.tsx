@@ -22,7 +22,7 @@ async function fetchRepositories(user_id: string) {
 
     const data = await response.json();
     console.log("Fetched repositories:", data);
-    return data;
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("Error fetching repositories:", error);
     return [];
@@ -41,7 +41,7 @@ async function fetchProjects(user_id: string) {
       throw error;
     }
     console.log("Fetched projects:", data);
-    return data;
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("Error fetching projects:", error);
     return [];
