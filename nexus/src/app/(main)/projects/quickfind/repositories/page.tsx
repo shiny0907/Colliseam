@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
+import BeforeGithub from "@/app/(main)/projects/quickfind/page";
 
 async function fetchRepositories(user_id: string) {
   try {
@@ -25,6 +26,12 @@ async function fetchRepositories(user_id: string) {
 }
 export default function QuickFindRepositories() {
   const [userRepositories, setUserRepositories] = useState<any>([]);
+  const { githubInstallationId } = useGithub();
+  const { user } = useUser();
+
+  if (!githubInstallationId) {
+    return <BeforeGithub />;
+  }
 
   async function getUserRepositories() {
     const { data: userData, error: userDataError } = await createClient().auth.getUser();

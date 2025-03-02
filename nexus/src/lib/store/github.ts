@@ -12,6 +12,7 @@ export interface GithubState {
   githubInstallationId: string | undefined;
   setGithubUsername: (githubUsername: string) => void;
   setGithubInstallationId: (githubInstallationId: string) => void;
+  clearGithub: () => void;
 }
 
 export const useGithub = create<GithubState>()(
@@ -21,6 +22,7 @@ export const useGithub = create<GithubState>()(
       githubInstallationId: "",
       setGithubUsername: (githubUsername: string) => set({ githubUsername: githubUsername }),
       setGithubInstallationId: (githubInstallationId: string) => set({ githubInstallationId: githubInstallationId }),
+      clearGithub: () => set({ githubUsername: undefined, githubInstallationId: undefined }),
     }),
     {
       name: "github",

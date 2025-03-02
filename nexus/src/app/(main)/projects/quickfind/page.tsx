@@ -53,7 +53,7 @@ export default function QuickFind() {
       if (error) {
         console.log("Error fetching user data:", error);
       } else {
-        ghUsername = data.github_username; 
+        ghUsername = data.github_username;
         ghInstallationId = data.installation_id;
         console.log("Github username and installationid:", ghUsername, ghInstallationId);
         setGithubUsername(ghUsername);
@@ -86,6 +86,17 @@ export default function QuickFind() {
     };
 
     checkInstallation();
+  }, []);
+
+  useEffect(() => {
+    const checkInstallation = async () => {
+      const exists = await checkInstallationExists();
+      if (!exists && !searchParams.get("installation_id")) {
+        return <BeforeGithub />;
+      }
+    };
+
+    checkInstallation();
   }, [searchParams]);
 
   return (
@@ -97,7 +108,7 @@ export default function QuickFind() {
   );
 }
 
-function BeforeGithub() {
+export function BeforeGithub() {
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {
