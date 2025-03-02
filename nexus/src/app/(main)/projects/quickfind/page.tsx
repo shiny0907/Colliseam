@@ -77,27 +77,31 @@ export default function QuickFind() {
     sendInstallationId(ghInstallationId, user?.id!, ghUsername);
   }
 
-  useEffect(() => {
-    const checkInstallation = async () => {
-      const exists = await checkInstallationExists();
-      if (!exists && !searchParams.get("installation_id")) {
-        return <BeforeGithub />;
-      }
-    };
+  if (!githubInstallationId && !searchParams.get("installation_id")) {
+    return <BeforeGithub />;
+  }
 
-    checkInstallation();
-  }, []);
+  // useEffect(() => {
+  //   const checkInstallation = async () => {
+  //     const exists = await checkInstallationExists();
+  //     if (!exists && !searchParams.get("installation_id")) {
+  //       return <BeforeGithub />;
+  //     }
+  //   };
 
-  useEffect(() => {
-    const checkInstallation = async () => {
-      const exists = await checkInstallationExists();
-      if (!exists && !searchParams.get("installation_id")) {
-        return <BeforeGithub />;
-      }
-    };
+  //   checkInstallation();
+  // }, []);
 
-    checkInstallation();
-  }, [searchParams]);
+  // useEffect(() => {
+  //   const checkInstallation = async () => {
+  //     const exists = await checkInstallationExists();
+  //     if (!exists && !searchParams.get("installation_id")) {
+  //       return <BeforeGithub />;
+  //     }
+  //   };
+
+  //   checkInstallation();
+  // }, [searchParams]);
 
   return (
     <div className="flex h-screen w-full p-4 text-white">
