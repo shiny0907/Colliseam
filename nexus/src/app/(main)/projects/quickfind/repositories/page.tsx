@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
 import LinesEllipsis from "react-lines-ellipsis";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+
 async function fetchRepositories(user_id: string) {
   try {
     console.log("Fetching repositories for user ID:", user_id);
@@ -24,6 +25,7 @@ async function fetchRepositories(user_id: string) {
     return data;
   } catch (error) {
     console.error("Error fetching repositories:", error);
+    return [];
   }
 }
 
@@ -41,7 +43,8 @@ async function fetchProjects(user_id: string) {
     console.log("Fetched projects:", data);
     return data;
   } catch (error) {
-    console.error("Error fetching repositories:", error);
+    console.error("Error fetching projects:", error);
+    return [];
   }
 }
 
@@ -79,8 +82,8 @@ function BeforeGithub() {
 
 export default function QuickFindRepositories() {
   const searchParams = useSearchParams();
-  const [userRepositories, setUserRepositories] = useState<any>([]);
-  const [projects, setProjects] = useState<any>([]);
+  const [userRepositories, setUserRepositories] = useState<any[]>([]);
+  const [projects, setProjects] = useState<any[]>([]);
   const { githubInstallationId } = useGithub();
   const [exists, setExists] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
@@ -99,7 +102,6 @@ export default function QuickFindRepositories() {
         return false;
       } else {
         setExists(true);
-        // getUserRepositories();
         return true;
       }
     } catch (error) {
@@ -127,10 +129,6 @@ export default function QuickFindRepositories() {
   useEffect(() => {
     console.log("Projects", projects);
   }, [projects]);
-
-  // useEffect(() => {
-  //   setLoading2(false);
-  // }, [userRepositories.length > 0]);
 
   async function getUserRepositories() {
     const { data: userData, error: userDataError } = await createClient().auth.getUser();
@@ -179,9 +177,7 @@ export default function QuickFindRepositories() {
             <h1 className="text-lg font-semibold">Your Public Repositories</h1>
             <div className="flex flex-col space-y-4">
               {userRepositories?.map((repo: any) => (
-                <>
-                  {repo.private === false && <RepositoryButton key={repo.id} name={repo.name} description={repo.description || "No description"} />}
-                </>
+                <RepositoryButton key={repo.id} name={repo.name} description={repo.description || "No description"} />
               ))}
             </div>
           </div>
@@ -189,12 +185,14 @@ export default function QuickFindRepositories() {
             <h1 className="text-lg font-semibold">Featured on Colliseam</h1>
             <div className="flex flex-col space-y-4">
               {projects?.map((project: any) => (
-                <>
-                  {project.private === false && (
-                    <ProjectsButton key={project.id} name={project.name} description={project.description || "No description"} />
-                  )}
-                </>
+                <ProjectsButton key={project.id} name={project.name} description={project.description || "No description"} />
               ))}
+              {projects.length === 0 && (
+                <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
+                  <p className="text-white/50">No projects found</p>
+                  <p className="text-white/50">Want to create one?</p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -205,27 +203,20 @@ export default function QuickFindRepositories() {
 
 function RepositoryButton({ name, description = "" }: any) {
   return (
-    <button
-      // href={`/projects/${repository.id}`}
-      className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10"
-    >
+    <button className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10">
       <div className="flex flex-col text-left">
         <h1 className="text-lg font-bold">{name}</h1>
-        {/* <p className="text-white/50">{repository.description}</p> */}
         <LinesEllipsis className="text-white/50" text={description} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
       </div>
     </button>
   );
 }
+
 function ProjectsButton({ name, description = "" }: any) {
   return (
-    <button
-      // href={`/projects/${repository.id}`}
-      className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10"
-    >
+    <button className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-white/10 p-4 text-white transition-all hover:bg-white/10">
       <div className="flex flex-col text-left">
         <h1 className="text-lg font-bold">{name}</h1>
-        {/* <p className="text-white/50">{repository.description}</p> */}
         <LinesEllipsis className="text-white/50" text={description} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
       </div>
     </button>
