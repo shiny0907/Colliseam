@@ -4,11 +4,12 @@ import { createClient } from "@/utils/supabase/server";
 
 export async function GET(req: Request) {
   try {
+    const supabase = createClient();
+    
     const { searchParams } = new URL(req.url);
     const user_id = searchParams.get("user_id");
     console.log("User ID from GET:", user_id);
 
-    const supabase = createClient();
     const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", user_id!).single();
     console.log("Data from GET:", data, error);
     if (error) {
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: `Failed to get installation id (api): ${error.message}` }, { status: 500 });
     }
 
-    return NextResponse.json({ message: "Already installed", data: data }, { status: 200 });
+    return NextResponse.json({ message: "Already installed", data: data, installation_id: data?.installation_id }, { status: 200 });
   } catch (error) {
     return NextResponse.json({ error: `Failed to get installation id (api): ${error}` }, { status: 500 });
   }
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
     console.log("Github Username:", github_username);
     console.log("User ID:", user_id);
 
-    const supabase = createClient(); // @ts-expect-error
+    const supabase = createClient();
     const { error } = await supabase.from("github_installations").insert([
       {
         installation_id: installation_id,

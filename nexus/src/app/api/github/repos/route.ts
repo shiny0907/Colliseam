@@ -1,35 +1,49 @@
 import { NextResponse } from "next/server";
+import jwt from "jsonwebtoken";
 
-async function getInstallationAccessToken(installationId: string) {
-  console.log("getInstallationAccessToken called.");
-  const response = await fetch(`https://api.github.com/app/installations/${installationId}/access_tokens`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_APP_PRIVATE_KEY}`, // Use a JWT signed with your private key
-      Accept: "application/vnd.github.v3+json",
-    },
-  });
-
-  const data = await response.json();
-  console.log("Access token from getInstallationAccessToken:", data.token);
-  return data.token; // This token is valid for 1 hour
-}
+const SECRET_KEY = process.env.JWT_SECRET_KEY;
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const installationId = searchParams.get("installation_id");
-  console.log("Installation ID from GET:", installationId);
+  const user_id = searchParams.get("user_id");
 
-  if (!installationId) {
-    return NextResponse.json({ error: "Installation ID is required" }, { status: 400 });
+  const token = req.headers.get("X-Custom-Authorization")?.split(" ")[1];
+
+  console.log("Token from GET:", token);
+  console.log("Getting repositories for user ID:", user_id);
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const accessToken = await getInstallationAccessToken(installationId);
-    console.log("Access token from GET:", accessToken);
+    const decoded = jwt.verify(token, SECRET_KEY!);
+    console.log("Token decoded:", decoded);
+  } catch (error) {
+    return NextResponse.json({ error: "Invalid token" }, { status: 401 });
+  }
+
+  console.log("Getting repositories for user ID:", user_id);
+  if (!user_id) {
+    return NextResponse.json({ error: "Missing user ID" }, { status: 400 });
+  }
+
+  // Validate user_id to prevent injection attacks
+  if (!/^[a-zA-Z0-9_-]+$/.test(user_id)) {
+    return NextResponse.json({ error: "Invalid user ID format" }, { status: 400 });
+  }
+
+  try {
+    const accessToken = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-accesstoken?user_id=${user_id}`, {
+      method: "GET",
+      headers: {
+        "X-Custom-Authorization": `Bearer ${process.env.JWT_SECRET}`, // Use a JWT signed with your private key
+      },
+    });
+    const accessTokenFetched = await accessToken.json();
+    console.log("Access token from GET:", accessTokenFetched.accessToken);
     const response = await fetch("https://api.github.com/installation/repositories", {
       headers: {
-        Authorization: `Bearer ${accessToken}`,
+        Authorization: `Bearer ${accessTokenFetched.accessToken}`,
         Accept: "application/vnd.github.v3+json",
       },
     });

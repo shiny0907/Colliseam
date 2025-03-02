@@ -53,8 +53,7 @@ export default function QuickFind() {
       if (error) {
         console.log("Error fetching user data:", error);
       } else {
-        // @ts-expect-error
-        ghUsername = data.github_username; // @ts-expect-error
+        ghUsername = data.github_username; 
         ghInstallationId = data.installation_id;
         console.log("Github username and installationid:", ghUsername, ghInstallationId);
         setGithubUsername(ghUsername);
