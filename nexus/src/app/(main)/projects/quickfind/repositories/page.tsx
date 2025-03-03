@@ -326,21 +326,3 @@ function ProjectsButton({ name, description = "", link, onGithub }: { name: stri
     </button>
   );
 }
-
-async function getUserID() {
-  try {
-    const supabase = createClient();
-    const { data, error } = await supabase.auth.getUser();
-    if (error) {
-      console.log("Error getting user data:", error.message);
-      throw error;
-    }
-    if (!error) {
-      console.log("User ID:", data.user.id);
-      return data.user.id;
-    }
-  } catch (error) {
-    console.log("Error getting user data:", error);
-    return false;
-  }
-}

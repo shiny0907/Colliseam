@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-
+import { useUser } from "@/lib/store/user";
 interface Event {
   owner: string;
   repo: string;
@@ -11,10 +11,11 @@ interface Event {
 
 export default function GitHubConsole() {
   const [events, setEvents] = useState<Event[]>([]);
+  const { user } = useUser();
 
   useEffect(() => {
     async function fetchEvents() {
-      const response = await fetch("/api/github/events");
+      const response = await fetch(`/api/github/events?user_id=${user?.id}`);
       const data = await response.json();
       setEvents(data.events);
     }

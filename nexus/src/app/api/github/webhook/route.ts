@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Unhandled event" }, { status: 200 });
     }
 
-    const { repository, head_commit } = payload;
+    const { repository, head_commit, installation } = payload;
     const owner = repository.owner.login;
     const repo = repository.name;
 
@@ -18,11 +18,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "No README changes detected." }, { status: 200 });
     }
 
+    const accessToken = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-accesstoken2?installation_id=${installation.id}`, {
+      method: "GET",
+      headers: {
+        "X-Custom-Authorization": `Bearer ${process.env.JWT_SECRET}`, // Use a JWT signed with your private key
+      },
+    });
+    const accessTokenFetched = await accessToken.json();
+    console.log("Access token from GET:", accessTokenFetched.accessToken);
+
     // Fetch the latest README.md content
     const readmeResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
       headers: {
         Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
+        Authorization: `Bearer ${accessTokenFetched.accessToken}`,
         "X-GitHub-Api-Version": "2022-11-28",
       },
     });
