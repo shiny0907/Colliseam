@@ -327,7 +327,7 @@ function ProjectsButton({ name, description = "", link, onGithub }: { name: stri
   );
 }
 
-export async function getUserID() {
+async function getUserID() {
   try {
     const supabase = createClient();
     const { data, error } = await supabase.auth.getUser();
