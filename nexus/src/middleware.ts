@@ -187,12 +187,12 @@ export async function middleware(request: NextRequest) {
   //     "x-userdata-info": response.headers.get("x-userdata-info"),
   //   });
   //   console.log("Responsey headers:", responsey.headers);
-  return await updateSession(request), response, responsey;
+  return await updateSession(request), response;
 }
 
 export const config = {
   matcher: [
-    "/api/user_id",
+    // "/api/user_id",
     "/(api|trpc)(.*)",
     "/seamai/:path*",
     // Admin routes
