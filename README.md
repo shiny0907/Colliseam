@@ -17,4 +17,4 @@ Nexus is an online platform designed to streamline project management and enhanc
 
 Head over to nexdev.org or colliseam.com to get started!
 
-#Colliseam coll
+#Colliseam
