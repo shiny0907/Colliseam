@@ -15,7 +15,7 @@ export default function GitHubConsole() {
 
   useEffect(() => {
     async function fetchEvents() {
-      const response = await fetch(`/api/github/events?user_id=${user?.id}`);
+      const response = await fetch(`/api/github/events`);
       const data = await response.json();
       setEvents(data.events);
     }
