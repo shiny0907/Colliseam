@@ -89,7 +89,7 @@ export default function QuickFindRepositories() {
   const router = useRouter();
   const [userRepositories, setUserRepositories] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
-  const { githubInstallationId } = useGithub();
+  // const { githubInstallationId } = useGithub();
   const [exists, setExists] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [loading2, setLoading2] = useState<boolean>(true);
