@@ -1,1 +1,5 @@
+supabase/functions/github-webhooks/index.ts
+supabase/functions/github-webhooks/*
+supabase/functions/github-webhooks/
 supabase/functions/*
+supabase/functions/**
