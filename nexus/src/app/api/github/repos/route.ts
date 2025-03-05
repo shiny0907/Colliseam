@@ -53,8 +53,7 @@ export async function GET(req: Request) {
     const accessToken = accessTokenData?.value?.token;
     console.log("Access token from database:", accessTokenData?.value);
     console.log("Access token from GET:", accessTokenFetched);
-    console.log("Access token from GET 2:", accessTokenFetched.access_token);
-    console.log("Access token from GET 3:", accessTokenFetched.body.access_token);
+    console.log("Final access token:", accessToken);
     // console.log("Access token from GET:", accessTokenFetched.accessToken);
     const response = await fetch("https://api.github.com/installation/repositories", {
       headers: {
@@ -73,11 +72,6 @@ export async function GET(req: Request) {
 
 async function getGithubAccessToken(installation_id: string) {
   try {
-    // Basic auth check
-
-    // Fixed the logical error in the condition (was using OR instead of AND)
-
-    // Get installation ID from request
     if (!installation_id) {
       return {
         status: 400,
@@ -99,14 +93,14 @@ async function getGithubAccessToken(installation_id: string) {
 
     // Check if we have a valid cached token
     // @ts-expect-error
-    if (data && data.value?.expires_at > now) {
+    if (data && data.value?.expires_at > now && data.value?.token) {
       console.log("✅ Using cached GitHub access token");
       // @ts-expect-error
-      return new Response(JSON.stringify({ access_token: data?.value?.token }), { headers: { "Content-Type": "application/json" } });
+      return data?.value?.token;
     }
     console.log("🔄 Fetching new GitHub JWT token...");
 
-    const generateJWT = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-jwt`);
+    const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
     const jwtToken = await generateJWT.json();
 
     console.log("JWT Token fetched...", jwtToken);
