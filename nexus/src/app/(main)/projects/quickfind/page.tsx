@@ -43,7 +43,7 @@ export default function QuickFind() {
         console.log("Error fetching installation id (quickfind/page):", error);
         return false;
       } else {
-        ghUsername = data.github_username;
+        ghUsername = user?.user_metadata?.user_name;
         ghInstallationId = data.installation_id;
         console.log("Github username and installationid:", ghUsername, ghInstallationId);
         setGitUsername(ghUsername);

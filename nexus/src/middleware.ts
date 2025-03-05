@@ -103,17 +103,17 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/accounts/login", request.url));
   }
 
-  if (request.nextUrl.pathname === "/api/user_id") {
-    // Ensure user ID is available if the user is authenticated
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    console.log("User ID (middleware): ", user?.id);
-    if (user) {
-      responsey.headers.set("x-user-id", user.id);
-    }
-  }
+  // if (request.nextUrl.pathname === "/api/user_id") {
+  //   // Ensure user ID is available if the user is authenticated
+  //   const supabase = createClient();
+  //   const {
+  //     data: { user },
+  //   } = await supabase.auth.getUser();
+  //   console.log("User ID (middleware): ", user?.id);
+  //   if (user) {
+  //     responsey.headers.set("x-user-id", user.id);
+  //   }
+  // }
 
   if (pathname.includes("/project/")) {
     const projectName = pathname.split("/project/")[1]?.split("/")[0];

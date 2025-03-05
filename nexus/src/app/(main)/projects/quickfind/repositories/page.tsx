@@ -19,8 +19,15 @@ import AddRepoToColliseam from "../components/AddRepoToColliseam";
 async function fetchRepositories(user_id: string) {
   try {
     console.log("Fetching repositories for user ID:", user_id);
+    const supabase = createClient();
+    const { data: data2, error: error2 } = await supabase.from("github_installations").select("*").eq("user_id", user_id).single();
+    if (error2) {
+      console.error("Error fetching installation id (quickfind/page):", error2);
+      throw error2;
+    }
+    console.log("Fetched installation id (quickfind/page):", data2.installation_id);
 
-    const response = await fetch(`/api/github/middleman/repo?user_id=${user_id}`, {
+    const response = await fetch(`/api/github/repos?installation_id=${btoa(data2.installation_id)}`, {
       method: "GET",
     });
 

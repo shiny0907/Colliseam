@@ -42,7 +42,7 @@ export async function GET(request: Request) {
 
     // Fetch JWT from the generate-jwt API
     const jwtResponse = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-jwt`);
-    console.log("JWT Response:", jwtResponse);
+    // console.log("JWT Response:", jwtResponse);
     const { token: jwt } = await jwtResponse.json();
     console.log("JWT Token:", jwt);
     // Request the installation access token
