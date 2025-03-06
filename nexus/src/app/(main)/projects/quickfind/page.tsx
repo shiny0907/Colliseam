@@ -16,6 +16,7 @@ import Collaborators from "public/icons/quickfind-collaborators.svg";
 import ClockBackwards from "public/icons/quickfind-clock_backward.svg";
 import Star from "public/icons/quickfind-star.svg";
 import Github from "public/icons/social-githubw.svg";
+import { IoIosSearch } from "react-icons/io";
 
 async function sendInstallationId(installationId: string, user_id: string, github_username: string) {
   const response = await fetch(`/api/github/install_id`, {
@@ -81,9 +82,29 @@ export default function QuickFind() {
     getProjects();
   }, []);
 
-  useEffect(() => {
-    console.log("Projects:", projects);
-  }, [projects]);
+  async function SearchProjects(query: string) {
+    try {
+      if (query === "") {
+        getProjects();
+        return;
+      }
+      setLoading(true);
+      const { data: projectData, error: projectError } = await supabase
+        .from("projects")
+        .select("*")
+        .or(`name.ilike.%${query}%,description.ilike.%${query}%,owner_username.ilike.%${query}%`);
+
+      if (projectError) {
+        console.error("Error fetching projects:", projectError);
+        throw projectError;
+      }
+
+      setProjects(projectData);
+      setLoading(false);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    }
+  }
 
   return (
     <div className="flex h-full w-5/6 flex-col p-4 text-white">
@@ -93,7 +114,20 @@ export default function QuickFind() {
           <p className="font-semibold text-white/50">Find publically available projects.</p>
         </div>
         <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
-          <Search />
+          <nav className="flex w-full items-center justify-between gap-5">
+            <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
+              <label className="cursor-pointer" htmlFor="searchInput">
+                <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
+              </label>
+              <input
+                id="searchInput"
+                placeholder="Search"
+                onChange={(e) => SearchProjects(e.target.value)}
+                type="text"
+                className="flex-1 border-none bg-transparent py-2 text-white outline-none"
+              />
+            </div>
+          </nav>
         </div>
       </div>
       {loading ? (
