@@ -38,13 +38,13 @@ export default function QuickFindViewProjects() {
     getUserProjects();
   }, []);
   return (
-    <div className="flex h-full w-4/5 flex-col p-4 text-white">
+    <div className="flex h-full w-5/6 flex-col p-4 text-white">
       <div className="mt-8 flex flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center justify-center">
           <h1 className="text-3xl font-bold">QuickFind</h1>
-          <p className="font-semibold text-white/50">Convert your Github repositories into projects.</p>
+          <p className="font-semibold text-white/50">View your projects.</p>
         </div>
-        <div className="my-[2.15rem] flex w-4/5 items-center justify-between space-x-4">
+        <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
           <Search />
         </div>
       </div>

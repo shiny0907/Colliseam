@@ -211,7 +211,7 @@ function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string
         </div>
         <button
           onClick={() => router.push(`/project/${name}`)}
-          className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white"
+          className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover"
         >
           Join
         </button>

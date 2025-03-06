@@ -2,6 +2,7 @@
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useUser } from "@/lib/store/user";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { motion } from "framer-motion";
@@ -68,13 +69,36 @@ function BeforeGithub() {
   );
 }
 
+async function sendInstallationId({ installation_id, username }: { installation_id: string; username: string }) {
+  try {
+    const supabase = createClient();
+    const { data: userData, error: userDataError } = await supabase.auth.getUser();
+    if (userDataError) {
+      console.error("Error fetching user data:", userDataError);
+    }
+    const { data, error } = await supabase
+      .from("github_installations")
+      .upsert({ user_id: userData?.user!.id!, github_username: username, installation_id: installation_id });
+    if (error) {
+      console.error("Error sending installation id (quickfind/page):", error);
+      return;
+    }
+    console.log("Installation id sent to database:", data);
+  } catch (error) {
+    console.error("Error sending installation id to database:", error);
+  }
+}
+
 export default function QuickFindAddGithubRepos() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { user } = useUser();
   const [userRepositories, setUserRepositories] = useState<any[]>([]);
   const [exists, setExists] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [loading2, setLoading2] = useState<boolean>(true);
+  const [ghUsername, setGhUsername] = useState("");
+  const [ghInstallationId, setGhInstallationId] = useState("");
 
   const checkInstallationExists = async () => {
     try {
@@ -135,14 +159,21 @@ export default function QuickFindAddGithubRepos() {
     return <BeforeGithub />;
   }
 
+  if (searchParams.get("installation_id") && !exists) {
+    const installationId = searchParams.get("installation_id")!;
+    setGhUsername(user?.user_metadata?.user_name || "");
+    setGhInstallationId(installationId);
+    sendInstallationId({ installation_id: ghInstallationId, username: ghUsername });
+  }
+
   return (
-    <div className="flex h-full w-4/5 flex-col p-4 text-white">
+    <div className="flex h-full w-5/6 flex-col p-4 text-white">
       <div className="mt-8 flex flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center justify-center">
           <h1 className="text-3xl font-bold">QuickFind</h1>
           <p className="font-semibold text-white/50">Convert your Github repositories into projects.</p>
         </div>
-        <div className="my-[2.15rem] flex w-4/5 items-center justify-between space-x-4">
+        <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
           <Search />
         </div>
       </div>
@@ -154,7 +185,7 @@ export default function QuickFindAddGithubRepos() {
       ) : (
         <div className="flex space-x-4">
           <div className="flex w-full flex-col items-center justify-center space-y-2">
-            <div className="flex w-4/5 flex-col space-y-4">
+            <div className="flex w-full flex-col space-y-4">
               {userRepositories?.map((repo: any) => (
                 <AddOrViewProjectsCard
                   key={repo.id}
@@ -167,11 +198,23 @@ export default function QuickFindAddGithubRepos() {
               ))}
               {userRepositories?.length === 0 && (
                 <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
-                  <p className="text-white/50">No public repositories found</p>
-                  <p className="text-white/50">Either create one or make it public.</p>
-                  <Link href="https://github.com/new" target="_blank" className="text-white/50">
-                    You can start here.
-                  </Link>
+                  <p className="mb-2 text-lg font-semibold text-white/50">No public repositories found!</p>
+                  <p className="mb-2 text-white/50">Make a repository public, or create a new one.</p>
+                  <div className="flex space-x-4">
+                    <Link
+                      href={`https://github.com/${user?.user_metadata?.user_name}?tab=repositories`}
+                      className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white hover:bg-primaryHover"
+                    >
+                      Make public
+                    </Link>
+                    <Link
+                      href="https://github.com/new"
+                      target="_blank"
+                      className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white hover:bg-primaryHover"
+                    >
+                      Create a new repo
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
