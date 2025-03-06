@@ -14,8 +14,10 @@ export default function AddRepoToColliseam({
   onOpen,
   onOpenChange,
   repo,
+  installationId,
 }: {
   repo: any;
+  installationId: string;
   isOpen: boolean;
   onOpen: () => void;
   onOpenChange: () => void;
@@ -42,7 +44,13 @@ export default function AddRepoToColliseam({
   async function validateProject() {
     try {
       disableButton2();
-      const validate = await CheckRepositoryRequirements({ repo_id: repo.id, owner: repo.owner.login, repo_name: repo.name, user_id: user?.id });
+      const validate = await CheckRepositoryRequirements({
+        repo_id: repo.id,
+        owner: repo.owner.login,
+        repo_name: repo.name,
+        user_id: user?.id,
+        installationId,
+      });
       console.log(validate);
       if (validate.private) {
         toast.error("Repository must be public");
@@ -174,14 +182,28 @@ export default function AddRepoToColliseam({
   );
 }
 
-async function CheckRepositoryRequirements({ repo_id, owner, repo_name, user_id }: { repo_id: any; owner: any; repo_name: any; user_id: any }) {
+async function CheckRepositoryRequirements({
+  repo_id,
+  owner,
+  repo_name,
+  user_id,
+  installationId,
+}: {
+  repo_id: any;
+  owner: any;
+  repo_name: any;
+  user_id: any;
+  installationId: string;
+}) {
   /* 
     Repository Requirements:
     - Repository must be public
     - Repository must have a README.md file with a #Colliseam tag  
   */
   try {
-    const response = await fetch(`/api/github/check-requirements?repo_id=${repo_id}&user_id=${user_id}&owner=${owner}&repo_name=${repo_name}`);
+    const response = await fetch(
+      `/api/github/check-requirements?repo_id=${repo_id}&user_id=${user_id}&owner=${owner}&repo_name=${repo_name}&installation_id=${installationId}`,
+    );
     const data = await response.json();
     return data;
   } catch (error) {

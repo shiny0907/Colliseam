@@ -41,9 +41,9 @@ export async function GET(req: Request) {
     //     "X-Custom-Authorization": `Bearer ${process.env.JWT_SECRET}`, // Use a JWT signed with your private key
     //   },
     // });
-    const supabase = createClient();
 
     const accessTokenFetched = await getGithubAccessToken(atob(installation_id!));
+    const supabase = createClient();
     const { data: accessTokenData, error: accessTokenError } = await supabase.from("kv").select("value").eq("key", atob(installation_id!)).single();
     if (accessTokenError) {
       console.error("❌ GitHub Token Fetch Failed:", accessTokenError);
@@ -52,7 +52,7 @@ export async function GET(req: Request) {
     // @ts-expect-error
     const accessToken = accessTokenData?.value?.token;
     console.log("Access token from database:", accessTokenData?.value);
-    console.log("Access token from GET:", accessTokenFetched);
+    console.log("Access token fetched:", accessTokenFetched);
     console.log("Final access token:", accessToken);
     // console.log("Access token from GET:", accessTokenFetched.accessToken);
     const response = await fetch("https://api.github.com/installation/repositories", {
@@ -63,7 +63,7 @@ export async function GET(req: Request) {
     });
 
     const data = await response.json();
-    console.log("Repositories:", data.repositories);
+    // console.log("Repositories:", data.repositories);
     return NextResponse.json(data.repositories, { status: 200 });
   } catch (error) {
     return NextResponse.json({ error: `Failed to get repositories (api): ${error}` }, { status: 500 });
@@ -100,7 +100,8 @@ async function getGithubAccessToken(installation_id: string) {
     }
     console.log("🔄 Fetching new GitHub JWT token...");
 
-    const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
+    const generateJWT = await fetch(`https://colliseam.com/api/github/generate-jwt`);
+    // const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
     const jwtToken = await generateJWT.json();
 
     console.log("JWT Token fetched...", jwtToken);

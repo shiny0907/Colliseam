@@ -5,7 +5,7 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const repo_id = searchParams.get("repo_id");
-    const user_id = searchParams.get("user_id");
+    const installation_id = searchParams.get("installation_id");
     const owner = searchParams.get("owner");
     const repoName = searchParams.get("repo_name");
     console.log("repo_id:", repo_id);
@@ -13,11 +13,11 @@ export async function GET(request: Request) {
     let rPrivate = false;
     let cIdentifier = false; // check if #Colliseam tag is present
 
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/repos?user_id=${user_id}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/repos?installation_id=${installation_id}`, {
       method: "GET",
-      headers: {
-        "X-Custom-Authorization": `Bearer ${SECRET}`,
-      },
+      // headers: {
+      //   "X-Custom-Authorization": `Bearer ${SECRET}`,
+      // },
     });
     const repositories = await response.json();
     // console.log("repositories:", repositories);
@@ -35,7 +35,7 @@ export async function GET(request: Request) {
     // Check if the repository has the #Colliseam tag
 
     const readmeResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/check-readme?owner=${owner}&repo=${repoName}&user_id=${user_id}`,
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/check-readme?owner=${owner}&repo=${repoName}&installation_id=${installation_id}`,
       {
         method: "GET",
         headers: {

@@ -1,11 +1,21 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useGithub } from "@/lib/store/github";
 import { useUser } from "@/lib/store/user";
-import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
 import { createClient } from "@/utils/supabase/client";
+import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
+import Image from "next/image";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import Search from "@/app/(main)/home/components/search";
+import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import LinesEllipsis from "react-lines-ellipsis";
+
+// icons
+import Collaborators from "public/icons/quickfind-collaborators.svg";
+import ClockBackwards from "public/icons/quickfind-clock_backward.svg";
+import Star from "public/icons/quickfind-star.svg";
+import Github from "public/icons/social-githubw.svg";
 
 async function sendInstallationId(installationId: string, user_id: string, github_username: string) {
   const response = await fetch(`/api/github/install_id`, {
@@ -21,72 +31,156 @@ async function sendInstallationId(installationId: string, user_id: string, githu
 }
 
 export default function QuickFind() {
+  const supabase = createClient();
   const searchParams = useSearchParams();
-  const [exists, setExists] = useState<boolean>(false);
-  const [gitUsername, setGitUsername] = useState<string>("");
+  // const [exists, setExists] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const [projects, setProjects] = useState<any[]>([]);
   const router = useRouter();
   const { user } = useUser();
-  const { githubInstallationId, githubUsername, setGithubUsername, setGithubInstallationId } = useGithub();
   let ghUsername = "";
   let ghInstallationId = "";
 
-  const checkInstallationExists = async () => {
+  // if (loading) {
+  //   return (
+  //     <div className="flex h-screen w-full items-center justify-center">
+  //       <BlueLoadingSpinner />
+  //       <p className="font-bold text-white/50">Loading...</p>
+  //     </div>
+  //   );
+  // }
+
+  // if (!exists && !searchParams.get("installation_id")) {
+  //   return <BeforeGithub />;
+  // }
+
+  // if (searchParams.get("installation_id")) {
+  //   const installationId = searchParams.get("installation_id")!;
+  //   ghUsername = user?.user_metadata?.user_name;
+  //   ghInstallationId = installationId;
+  //   sendInstallationId(ghInstallationId, user?.id!, ghUsername);
+  // }
+
+  async function getProjects() {
     try {
-      const supabase = createClient();
-      const { data: userData, error: userDataError } = await supabase.auth.getUser();
-      if (userDataError) {
-        console.error("Error fetching user data:", userDataError);
+      console.log("Fetching projects...");
+      const { data: projectData, error: projectError } = await supabase.from("projects").select("*");
+      if (projectError) {
+        console.error("Error fetching projects:", projectError);
+        throw projectError;
       }
-      const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", userData?.user!.id!).single();
-      if (error) {
-        console.log("Error fetching installation id (quickfind/page):", error);
-        return false;
-      } else {
-        ghUsername = user?.user_metadata?.user_name;
-        ghInstallationId = data.installation_id;
-        console.log("Github username and installationid:", ghUsername, ghInstallationId);
-        setGitUsername(ghUsername);
-        setGithubUsername(ghUsername);
-        setGithubInstallationId(btoa(ghInstallationId));
-        setExists(true);
-        return true;
-      }
+
+      setProjects(projectData);
+      setLoading(false);
     } catch (error) {
-      console.log("Error fetching user data:", error);
-      return false;
+      console.error("Error fetching projects:", error);
     }
-  };
+  }
 
   useEffect(() => {
-    const checkInstallation = async () => {
-      const exists = await checkInstallationExists();
-      setLoading(false);
-      setExists(exists);
-    };
-
-    checkInstallation();
+    getProjects();
   }, []);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (!exists && !searchParams.get("installation_id")) {
-    return <BeforeGithub />;
-  }
-
-  if (searchParams.get("installation_id")) {
-    const installationId = searchParams.get("installation_id")!;
-    ghUsername = user?.user_metadata?.user_name;
-    ghInstallationId = installationId;
-    sendInstallationId(ghInstallationId, user?.id!, ghUsername);
-  }
+  useEffect(() => {
+    console.log("Projects:", projects);
+  }, [projects]);
 
   return (
-    <div className="flex h-screen w-full p-4 text-white">
-      <div className="flex w-full justify-center">
-        <h1 className="text-3xl font-bold">Hi, {gitUsername}, welcome to QuickFind!</h1>
+    <div className="flex h-full w-5/6 flex-col p-4 text-white">
+      <div className="mt-8 flex flex-col items-center justify-center">
+        <div className="flex w-full flex-col items-center justify-center">
+          <h1 className="text-3xl font-bold">QuickFind</h1>
+          <p className="font-semibold text-white/50">Find publically available projects.</p>
+        </div>
+        <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
+          <Search />
+        </div>
+      </div>
+      {loading ? (
+        <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
+          <BlueLoadingSpinner />
+          <p className="text-white/50">Loading...</p>
+        </div>
+      ) : (
+        <div className="flex space-x-4">
+          <div className="flex w-full flex-col items-center justify-center space-y-2">
+            <div className="flex w-full flex-col space-y-4">
+              <div className="grid grid-flow-row grid-cols-3 gap-4">
+                {projects?.map((project: any) => (
+                  <ProjectsCard
+                    key={project.id}
+                    name={project.name}
+                    description={project.description || "No description"}
+                    isPrivate={project.is_private}
+                    onGithub={project.on_github}
+                    // className="cursor-pointer"
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string; description: string; isPrivate: boolean; onGithub: boolean }) {
+  const router = useRouter();
+  return (
+    <div
+      className={`flex h-[14rem] w-full cursor-pointer flex-col items-center justify-between rounded-xl bg-blackLight/50 p-4 text-white transition-all hover:bg-blackLighter/50`}
+    >
+      <div className="">
+        <div className="flex flex-col space-y-4 text-left">
+          <div className="flex w-full justify-between">
+            {/* <h1 className="text-xl font-bold">{name}</h1> */}
+            <div className="flex items-center space-x-1">
+              <LinesEllipsis className="text-xl font-bold text-white" text={name} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
+              <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/25">{isPrivate ? "Private" : "Public"}</p>
+            </div>
+            {onGithub && <Image src={Github} alt={"Github"} width={20} height={20} />}
+          </div>
+          <LinesEllipsis className="font-semibold text-white/50" text={description} maxLine="3" ellipsis="..." trimRight basedOn="words" />
+        </div>
+      </div>
+      <div className="flex space-x-2">{/* tags */}</div>
+      <div className="flex w-full justify-between">
+        <div className="flex space-x-2">
+          <div className="flex items-center space-x-1">
+            <Image
+              src={ClockBackwards}
+              alt={"Time spent on project"}
+              width={20}
+              height={20}
+              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
+            />
+          </div>
+          <div className="flex items-center space-x-1">
+            <Image
+              src={Collaborators}
+              alt={"Number of collaborators"}
+              width={20}
+              height={20}
+              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
+            />
+          </div>
+          <div className="flex items-center space-x-1">
+            <Image
+              src={Star}
+              alt={"Number of stars on project"}
+              width={20}
+              height={20}
+              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
+            />
+          </div>
+        </div>
+        <button
+          onClick={() => router.push(`/project/${name}`)}
+          className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white"
+        >
+          Join
+        </button>
       </div>
     </div>
   );
