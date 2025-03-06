@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CharacterCounter from "@/app/ui/components/CharacterCounter";
 import { toast } from "sonner";
-import { useUser } from "@/lib/store/user";
+import { useUser, useProfile } from "@/lib/store/user";
 import { Modal, ModalContent } from "@nextui-org/react";
 
 export default function AddRepoToColliseam({
@@ -33,6 +33,7 @@ export default function AddRepoToColliseam({
   const [projectDescription, setProjectDescription] = useState(repo.description);
 
   const { user } = useUser();
+  const { profile } = useProfile();
 
   const disableButton = () => {
     setDisable(true);
@@ -98,16 +99,20 @@ export default function AddRepoToColliseam({
     setProjectReady(true);
 
     const supabase = createClient();
+
+    // @ts-expect-error
     const { data, error } = await supabase.from("projects").insert({
       name: projectName,
       description: projectDescription,
       owner: user.id,
       budget: 0,
       tags: [],
-      avatar_url: repo.owner.avatar_url, // add option for avatar url
+      avatar_url: profile?.avatar_url, // add option for avatar url
       looking_for: [], // add option for looking for
       on_github: true,
       repo_id: repo.id,
+      owner_username: profile?.username,
+      thumbnail_url: "",
     });
 
     if (error) {
