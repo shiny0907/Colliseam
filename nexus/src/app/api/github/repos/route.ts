@@ -42,7 +42,7 @@ export async function GET(req: Request) {
     //   },
     // });
 
-    const accessTokenFetched = await getGithubAccessToken(atob(installation_id!));
+    await getGithubAccessToken(atob(installation_id!));
     const supabase = createClient();
     const { data: accessTokenData, error: accessTokenError } = await supabase.from("kv").select("value").eq("key", atob(installation_id!)).single();
     if (accessTokenError) {
@@ -51,8 +51,6 @@ export async function GET(req: Request) {
     }
     // @ts-expect-error
     const accessToken = accessTokenData?.value?.token;
-    console.log("Access token from database:", accessTokenData?.value);
-    console.log("Access token fetched:", accessTokenFetched);
     console.log("Final access token:", accessToken);
     // console.log("Access token from GET:", accessTokenFetched.accessToken);
     const response = await fetch("https://api.github.com/installation/repositories", {
