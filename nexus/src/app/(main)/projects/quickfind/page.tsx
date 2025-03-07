@@ -24,6 +24,7 @@ export default function QuickFind() {
   const [projects, setProjects] = useState<any[]>([]);
   const [installationId, setInstallationID] = useState<string | null>(null);
   const [repositories, setRepositories] = useState<any[]>([]);
+  const [allRepositories, setAllRepositories] = useState<any[]>([]);
   const [searchByFilter, setSearchByFilter] = useState<string>("Search by");
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -89,11 +90,14 @@ export default function QuickFind() {
     if (searchByFilter === "Search by Github") {
       console.log("Opening Github search...");
       onOpen();
+    } else if (searchByFilter === "Search by Colliseam") {
+      getProjects();
     }
   }, [searchByFilter, onOpen]);
 
   useEffect(() => {
     console.log("Repositories changed:", repositories);
+    setAllRepositories(repositories);
   }, [repositories]);
 
   async function SearchProjects(query: string) {
@@ -117,6 +121,33 @@ export default function QuickFind() {
       setLoading(false);
     } catch (error) {
       console.error("Error fetching projects:", error);
+    }
+  }
+
+  async function SearchGitRepos(query: string) {
+    try {
+      if (query === "") {
+        setRepositories(allRepositories);
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+
+      // Filter from the original complete list
+      const queryLower = query.toLowerCase();
+      const filteredRepos = allRepositories.filter((repo) => {
+        if (repo.name && repo.name.toLowerCase().includes(queryLower)) return true;
+        if (repo.description && repo.description.toLowerCase().includes(queryLower)) return true;
+        if (repo.owner && repo.owner.login && repo.owner.login.toLowerCase().includes(queryLower)) return true;
+        return false;
+      });
+
+      // Update only the displayed repositories
+
+      setRepositories(filteredRepos);
+      setLoading(false);
+    } catch (error) {
+      console.error("Error fetching repositories:", error);
     }
   }
 
@@ -160,7 +191,13 @@ export default function QuickFind() {
                 <input
                   id="searchInput"
                   placeholder="Search"
-                  onChange={(e) => SearchProjects(e.target.value)}
+                  onChange={(e) => {
+                    if (searchByFilter === "Search by" || searchByFilter === "Search by Colliseam") {
+                      SearchProjects(e.target.value);
+                    } else if (searchByFilter === "Search by Github") {
+                      SearchGitRepos(e.target.value);
+                    }
+                  }}
                   type="text"
                   className="flex-1 border-none bg-transparent py-2 text-white outline-none"
                 />
@@ -190,13 +227,14 @@ export default function QuickFind() {
                       />
                     ))}
                   {searchByFilter === "Search by Github" &&
-                    projects?.map((project: any) => (
-                      <ProjectsCard
-                        key={project.id}
-                        name={project.name}
-                        description={project.description || "No description"}
-                        isPrivate={project.is_private}
-                        onGithub={project.on_github}
+                    repositories?.map((repo: any) => (
+                      <RepositoryCard
+                        key={repo.id}
+                        name={repo.name}
+                        description={repo.description || "No description"}
+                        isPrivate={repo.private}
+                        onGithub={true}
+                        link={repo.html_url}
                         // className="cursor-pointer"
                       />
                     ))}
@@ -273,6 +311,79 @@ function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string
           className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover"
         >
           Join
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function RepositoryCard({
+  name,
+  description,
+  isPrivate,
+  onGithub,
+  link,
+}: {
+  name: string;
+  description: string;
+  isPrivate: boolean;
+  onGithub: boolean;
+  link: string;
+}) {
+  const router = useRouter();
+  return (
+    <div
+      className={`flex h-[14rem] w-full cursor-pointer flex-col items-center justify-between rounded-xl bg-blackLight/50 p-4 text-white transition-all hover:bg-blackLighter/50`}
+    >
+      <div className="">
+        <div className="flex flex-col space-y-4 text-left">
+          <div className="flex w-full justify-between">
+            {/* <h1 className="text-xl font-bold">{name}</h1> */}
+            <div className="flex items-center space-x-1">
+              <LinesEllipsis className="text-xl font-bold text-white" text={name} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
+              <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/25">{isPrivate ? "Private" : "Public"}</p>
+            </div>
+            {onGithub && <Image src={Github} alt={"Github"} width={20} height={20} />}
+          </div>
+          <LinesEllipsis className="font-semibold text-white/50" text={description} maxLine="3" ellipsis="..." trimRight basedOn="words" />
+        </div>
+      </div>
+      <div className="flex space-x-2">{/* tags */}</div>
+      <div className="flex w-full justify-between">
+        <div className="flex space-x-2">
+          <div className="flex items-center space-x-1">
+            <Image
+              src={ClockBackwards}
+              alt={"Time spent on project"}
+              width={20}
+              height={20}
+              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
+            />
+          </div>
+          <div className="flex items-center space-x-1">
+            <Image
+              src={Collaborators}
+              alt={"Number of collaborators"}
+              width={20}
+              height={20}
+              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
+            />
+          </div>
+          <div className="flex items-center space-x-1">
+            <Image
+              src={Star}
+              alt={"Number of stars on project"}
+              width={20}
+              height={20}
+              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
+            />
+          </div>
+        </div>
+        <button
+          onClick={() => router.push(`${link}`)}
+          className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover"
+        >
+          Checkout
         </button>
       </div>
     </div>
