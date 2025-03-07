@@ -133,32 +133,36 @@ export default function PostHeader({
             list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
           }}
         >
-          <DropdownItem textValue="Share">
+          <DropdownItem key="share" textValue="Share">
             <Share />
             Share
           </DropdownItem>
           {isSelf ? (
-            <DropdownItem textValue="Edit">
+            <DropdownItem key="edit" textValue="Edit">
               <Edit />
               Edit
             </DropdownItem>
           ) : (
-            <DropdownItem textValue="See Less of This">
+            <DropdownItem key="see-less" textValue="See Less of This">
               <Unhappy />
               See Less of This
             </DropdownItem>
           )}
-          <DropdownItem textValue="Copy Link" onPress={() => navigator.clipboard.writeText(`${window.location.origin}/post/${postID}`)}>
+          <DropdownItem
+            key="copy-link"
+            textValue="Copy Link"
+            onPress={() => navigator.clipboard.writeText(`${window.location.origin}/post/${postID}`)}
+          >
             <Copy />
             Copy Link
           </DropdownItem>
           {isSelf ? (
-            <DropdownItem className="text-danger" textValue="Delete" onPress={deleteModal.onOpen}>
+            <DropdownItem key="delete" className="text-danger" textValue="Delete" onPress={deleteModal.onOpen}>
               <Delete />
               Delete
             </DropdownItem>
           ) : (
-            <DropdownItem className="text-danger" textValue="Report">
+            <DropdownItem key="report" className="text-danger" textValue="Report">
               <Report />
               Report
             </DropdownItem>
