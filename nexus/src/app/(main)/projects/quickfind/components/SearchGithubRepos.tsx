@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { toast } from "sonner";
 import { useUser, useProfile } from "@/lib/store/user";
 import { Modal, ModalContent } from "@heroui/react";
@@ -20,19 +20,20 @@ export default function SearchGithubRepos({
 }: {
   installationId: string;
   isOpen: boolean;
-  updateResults: React.Dispatch<React.SetStateAction<any[]>>; // More specific type
-  updateLoading: React.Dispatch<React.SetStateAction<boolean>>; // More specific type
+  updateResults: React.Dispatch<React.SetStateAction<any[]>>;
+  updateLoading: React.Dispatch<React.SetStateAction<boolean>>;
   onOpen: () => void;
   onOpenChange: () => void;
 }) {
   const router = useRouter();
   const [linked, setLinked] = useState<boolean>(false);
   const [exists, setExists] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false); // Start with loading false
   const [disable, setDisable] = useState(false);
   const [tags, setTags] = useState("");
   const [language, setLanguage] = useState("");
   const [search, setSearch] = useState("");
+  const [installationChecked, setInstallationChecked] = useState(false);
 
   const { user } = useUser();
   const { profile } = useProfile();
@@ -44,85 +45,86 @@ export default function SearchGithubRepos({
   async function searchRepos() {
     try {
       disableButton();
-      console.log("Type of updateLoading:", typeof updateLoading);
-      if (typeof updateLoading === "function") {
-        updateLoading(true);
-      } else {
-        console.error("updateLoading is not a function:", updateLoading);
-        // Fallback to local loading state if the parent function isn't available
-        setLoading(true);
-      }
+      updateLoading(true);
+
       const query = search + " " + (tags && ` tags:${tags}`) + (language && ` language:${language}`);
       const response = await fetch(`/api/github/search-repos?query=${query}&user_id=${user?.id}&installation_id=${installationId}`);
-      // console.log("Response:", response);
       const data = await response.json();
 
-      console.log("Type of updateResults:", typeof updateResults);
-      // Check again before calling updateResults
-      if (typeof updateResults === "function") {
-        updateResults(data);
-      } else {
-        console.error("updateResults is not a function:", updateResults);
-      }
+      updateResults(data);
       setDisable(false);
-      // Check again for updateLoading
-      if (typeof updateLoading === "function") {
-        updateLoading(false);
-      } else {
-        setLoading(false);
-      }
+      updateLoading(false);
       onOpenChange();
-
-      console.log("Type of updateLoading:", typeof updateLoading);
     } catch (error) {
       console.error("Error searching Github repos:", error);
+      setDisable(false);
+      updateLoading(false);
     }
   }
 
-  async function checkInstallation() {
-    try {
-      const supabase = createClient();
-      const { data: userData, error: userDataError } = await supabase.auth.getUser();
-      if (userDataError) {
-        console.error("Error fetching user data:", userDataError);
-        throw userDataError;
-      }
-      setLinked(userData?.user?.user_metadata?.preffered_username ? true : false);
-
-      const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", userData?.user!.id!).single();
-      if (error) {
-        console.error("Error checking installation:", error);
-        throw error;
-      }
-      const exists = data ? true : false;
-      setExists(exists);
+  const checkInstallation = useCallback(async () => {
+    // Exit early if we don't have a user or if installationId is provided
+    if (!user?.id) {
       setLoading(false);
+      setInstallationChecked(true);
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const supabase = createClient();
+
+      // Use the user from state instead of fetching again if possible
+      setLinked(user?.user_metadata?.preffered_username ? true : false);
+
+      const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", user.id).single();
+
+      if (error && error.code !== "PGRST116") {
+        // Not found error is acceptable
+        console.error("Error checking installation:", error);
+      }
+
+      setExists(!!data);
     } catch (error) {
       console.error("Error checking installation:", error);
+    } finally {
+      setLoading(false);
+      setInstallationChecked(true);
     }
-  }
+  }, [user]);
 
   useEffect(() => {
-    if (!installationId) {
+    // Reset states when modal is closed
+    if (!isOpen) {
+      setInstallationChecked(false);
+      return;
+    }
+
+    // If we have an installationId, we don't need to check
+    if (installationId) {
+      setExists(true);
+      setLoading(false);
+      setInstallationChecked(true);
+      return;
+    }
+
+    // Only check installation if not already checked
+    if (!installationChecked && isOpen) {
       checkInstallation();
     }
-  }, []);
-
-  useEffect(() => {
-    console.log("Modal isOpen state:", isOpen);
-  }, [isOpen]);
+  }, [isOpen, installationId, checkInstallation, installationChecked]);
 
   return (
     <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
       <ModalContent>
         <div className={`no-scrollbar top-0 h-full w-full overflow-hidden`}>
-          {loading && !exists && (
-            <div className="flex h-full w-full flex-col items-center justify-center space-y-2 border border-blackLight bg-black">
+          {loading && (
+            <div className="flex h-[30rem] w-full flex-col items-center justify-center space-y-2 border border-blackLight bg-black">
               <BlueLoadingSpinner />
-              <p>Loading...</p>
+              <p className="text-white">Loading...</p>
             </div>
           )}
-          {exists && installationId && !loading ? (
+          {!loading && (exists || !!installationId) ? (
             <div className="flex w-full grid-cols-2 flex-col overflow-hidden rounded-3xl border border-blackLight bg-black text-white">
               <div className="flex flex-col p-5">
                 <div className="flex flex-col">
@@ -184,16 +186,19 @@ export default function SearchGithubRepos({
                 <button
                   onClick={searchRepos}
                   className={`${disable ? "cursor-not-allowed bg-blackLighter" : "bg-primary"} ml-auto h-max w-max rounded-full px-3 py-2 font-semibold text-white transition-all duration-100 ease-in-out`}
+                  disabled={disable}
                 >
                   {disable ? "Searching..." : "Search"}
                 </button>
               </div>
             </div>
           ) : (
-            <>
-              {!linked && !exists && <AuthorizeGithubApp step2={true} className="text-white" />}
-              {linked && !exists && <AuthorizeGithubApp className="text-white" />}
-            </>
+            !loading && (
+              <>
+                {!linked && !exists && <AuthorizeGithubApp step2={true} className="text-white" />}
+                {linked && !exists && <AuthorizeGithubApp className="text-white" />}
+              </>
+            )
           )}
         </div>
       </ModalContent>

@@ -13,8 +13,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Missing owner or repo name" }, { status: 400 });
     }
 
-    const accessTokenAwait = await getGithubAccessToken(installation_id!);
-    console.log("Access token awaited:", accessTokenAwait);
+    await getGithubAccessToken(atob(installation_id!));
 
     const supabase = createClient();
     const { data: accessTokenData, error: accessTokenError } = await supabase.from("kv").select("value").eq("key", atob(installation_id!)).single();

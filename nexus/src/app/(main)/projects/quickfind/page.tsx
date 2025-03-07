@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/user";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,6 +25,7 @@ export default function QuickFind() {
   const [repositories, setRepositories] = useState<any[]>([]);
   const [allRepositories, setAllRepositories] = useState<any[]>([]);
   const [searchByFilter, setSearchByFilter] = useState<string>("Search by");
+  const [query, setQuery] = useState<string>("");
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
@@ -35,11 +35,6 @@ export default function QuickFind() {
   };
 
   const router = useRouter();
-  const { user } = useUser();
-
-  // if (searchByFilter === "Search by Github") {
-  //   onOpen();
-  // }
 
   async function setInstallationId() {
     try {
@@ -149,7 +144,10 @@ export default function QuickFind() {
   useEffect(() => {
     // console.log("Repositories changed:", repositories);
     console.log("Repositories state updated. Searching...");
-    setAllRepositories(repositories);
+    if (repositories.length > 0 && !query) {
+      console.log("Storing initial repositories...");
+      setAllRepositories(repositories);
+    }
   }, [repositories]);
 
   return (
@@ -193,10 +191,13 @@ export default function QuickFind() {
                   id="searchInput"
                   placeholder="Search"
                   onChange={(e) => {
+                    const newQuery = e.target.value;
+                    setQuery(newQuery);
+
                     if (searchByFilter === "Search by" || searchByFilter === "Search by Colliseam") {
-                      SearchProjects(e.target.value);
+                      SearchProjects(newQuery);
                     } else if (searchByFilter === "Search by Github") {
-                      SearchGitRepos(e.target.value);
+                      SearchGitRepos(newQuery);
                     }
                   }}
                   type="text"
@@ -236,6 +237,7 @@ export default function QuickFind() {
                         isPrivate={repo.private}
                         onGithub={true}
                         link={repo.html_url}
+                        stars={repo.stargazers_count}
                         // className="cursor-pointer"
                       />
                     ))}
@@ -249,7 +251,10 @@ export default function QuickFind() {
         isOpen={isOpen}
         onOpen={onOpen}
         onOpenChange={handleOpenChange}
-        updateResults={setRepositories}
+        updateResults={(repos) => {
+          setRepositories(repos);
+          setAllRepositories(repos); // Store the original set once
+        }}
         updateLoading={setLoading}
         installationId={installationId!}
       />
@@ -324,12 +329,14 @@ function RepositoryCard({
   isPrivate,
   onGithub,
   link,
+  stars,
 }: {
   name: string;
   description: string;
   isPrivate: boolean;
   onGithub: boolean;
   link: string;
+  stars: string;
 }) {
   const router = useRouter();
   return (
@@ -378,14 +385,12 @@ function RepositoryCard({
               height={20}
               // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
             />
+            <p className="mt-auto">{stars}</p>
           </div>
         </div>
-        <button
-          onClick={() => router.push(`${link}`)}
-          className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover"
-        >
+        <Link href={`${link}`} className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover">
           Checkout
-        </button>
+        </Link>
       </div>
     </div>
   );
