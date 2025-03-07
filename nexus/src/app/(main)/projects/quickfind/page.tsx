@@ -95,11 +95,6 @@ export default function QuickFind() {
     }
   }, [searchByFilter, onOpen]);
 
-  useEffect(() => {
-    console.log("Repositories changed:", repositories);
-    setAllRepositories(repositories);
-  }, [repositories]);
-
   async function SearchProjects(query: string) {
     try {
       if (query === "") {
@@ -150,6 +145,12 @@ export default function QuickFind() {
       console.error("Error fetching repositories:", error);
     }
   }
+
+  useEffect(() => {
+    // console.log("Repositories changed:", repositories);
+    console.log("Repositories state updated. Searching...");
+    setAllRepositories(repositories);
+  }, [repositories]);
 
   return (
     <>
