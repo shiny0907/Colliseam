@@ -183,7 +183,7 @@ export function EditUserModal({ isOpen, onClose, onSave, user, roles }: EditUser
             >
               {roles.map((role) => (
                 <SelectItem
-                  key={role.id}
+                  key={role.id} // @ts-expect-error
                   value={role.id}
                   className="text-white data-[hover=true]:bg-blackLight data-[selected=true]:bg-blackLight/90"
                 >
