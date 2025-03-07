@@ -1,4 +1,4 @@
-import { Tabs, Tab } from "@nextui-org/react";
+import { Tabs, Tab } from "@heroui/react";
 import { UserFollowButton, TagFollowButton } from "@/app/(main)/ui/components/followButtons";
 import Link from "next/link";
 

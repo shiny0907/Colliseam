@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { Dropdown, DropdownTrigger, DropdownItem, DropdownMenu } from "@nextui-org/react";
+import { Dropdown, DropdownTrigger, DropdownItem, DropdownMenu } from "@heroui/react";
 import { SortBy } from "@/app/(main)/ui/components/miscIcons";
 import { useReplyUpdate } from "@/app/(main)/utils/globalStates";
 import Comment from "./comment";

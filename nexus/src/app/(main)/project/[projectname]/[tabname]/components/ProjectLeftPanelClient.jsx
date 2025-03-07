@@ -11,7 +11,7 @@ import Image from "next/image";
 // Components
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
 import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@heroui/react";
 
 // icons and assets
 import { FaArrowLeft, FaPlus } from "react-icons/fa6";

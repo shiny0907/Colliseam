@@ -9,7 +9,7 @@ import {
   ModalFooter,
   Button,
   Checkbox,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { createClient } from "@/utils/supabase/client";
 
 interface EditRoleModalProps {

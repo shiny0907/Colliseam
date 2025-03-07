@@ -9,7 +9,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import Image from "next/image";
 import { useNavigation } from "@/lib/store/navigation";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
 
 export default function CreateTask({ columnID, onClose }: { columnID: number; onClose: () => void; channelID: number }) {
   const supabase = createClient();

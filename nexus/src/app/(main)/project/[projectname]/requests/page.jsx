@@ -7,7 +7,7 @@ import { BiLeftArrow } from "react-icons/bi";
 import ReactTimeago from "react-timeago";
 import { declineRequest } from "@/utils/processes/projectFunctions";
 import RequestPanelDemo from "../../components/RequestPanelDemo";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 
 export default function ProjectRequests() {
   const pathname = usePathname();

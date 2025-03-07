@@ -5,7 +5,7 @@ import Spinner from "@/app/(main)/ui/components/spinner";
 import { Message } from "./profileIcons";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
-import { Tooltip } from "@nextui-org/react";
+import { Tooltip } from "@heroui/react";
 import { useFollowUpdate } from "@/app/(main)/utils/globalStates";
 
 import logo from "../../../../../public/nexusbrand/iconTransparentbg.svg";

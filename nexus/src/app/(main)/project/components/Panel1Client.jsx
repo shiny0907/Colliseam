@@ -7,7 +7,7 @@ import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Report, Settings } from "@/app/(main)/ui/components/postIcons";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@heroui/react";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 import { useUser } from "@/lib/store/user";
 

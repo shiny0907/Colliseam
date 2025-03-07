@@ -5,7 +5,7 @@ import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 import { ProfileTooltip, TagTooltip } from "../CustomTooltip";
 import { BiDotsHorizontalRounded } from "react-icons/bi";
-import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@nextui-org/react";
+import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@heroui/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
 import { usePostUpdate } from "@/app/(main)/utils/globalStates";

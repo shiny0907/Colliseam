@@ -10,26 +10,23 @@ import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components
 import LinesEllipsis from "react-lines-ellipsis";
 
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
-import { useDisclosure } from "@nextui-org/react";
+import { useDisclosure } from "@heroui/react";
 import AddRepoToColliseam from "../components/AddRepoToColliseam";
 
 async function fetchRepositories(user_id: string) {
   try {
-    console.log("Fetching repositories for user ID:", user_id);
     const supabase = createClient();
     const { data: data2, error: error2 } = await supabase.from("github_installations").select("*").eq("user_id", user_id).single();
     if (error2) {
       console.error("Error fetching installation id (quickfind/page):", error2);
       throw error2;
     }
-    console.log("Fetched installation id (quickfind/page):", data2.installation_id);
 
     const response = await fetch(`/api/github/repos?installation_id=${btoa(data2.installation_id)}`, {
       method: "GET",
     });
 
     const data = await response.json();
-    console.log("Fetched repositories:", data);
     return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("Error fetching repositories:", error);
@@ -83,7 +80,6 @@ async function sendInstallationId({ installation_id, username }: { installation_
       console.error("Error sending installation id (quickfind/page):", error);
       return;
     }
-    console.log("Installation id sent to database:", data);
   } catch (error) {
     console.error("Error sending installation id to database:", error);
   }
@@ -145,7 +141,6 @@ export default function QuickFindAddGithubRepos() {
     }
     if (userData?.user) {
       const repositories = await fetchRepositories(userData?.user?.id);
-      console.log("Repositories:", repositories);
       setUserRepositories(repositories);
       setLoading2(false);
     }
@@ -265,10 +260,6 @@ function AddOrViewProjectsCard({
   useEffect(() => {
     getInstallationId();
   }, [name]);
-
-  useEffect(() => {
-    console.log("Installation ID:", installationId);
-  }, [installationId]);
 
   return (
     <>

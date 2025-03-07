@@ -6,7 +6,7 @@ import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 import LinesEllipsis from "react-lines-ellipsis";
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@heroui/react";
 import { IoLogoGithub } from "react-icons/io";
 
 export default function QuickFindViewProjects() {

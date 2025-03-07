@@ -12,7 +12,7 @@ import { createClient } from "@/utils/supabase/client";
 import { BiChevronDown } from "react-icons/bi";
 import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import { HiDotsHorizontal } from "react-icons/hi";
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@nextui-org/react";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@heroui/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
 import { NotificationSound } from "@/utils/sounds";
 

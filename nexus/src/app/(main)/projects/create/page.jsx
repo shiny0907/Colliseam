@@ -2,13 +2,13 @@
 
 import { createClient } from "@/utils/supabase/client";
 
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/dropdown";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/dropdown";
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 import { FaXmark } from "react-icons/fa6";
-import { Checkbox } from "@nextui-org/react";
+import { Checkbox } from "@heroui/react";
 
 import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/app/ui/styles.module.css";

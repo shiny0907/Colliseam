@@ -38,9 +38,9 @@ export async function GET(request: Request) {
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/check-readme?owner=${owner}&repo=${repoName}&installation_id=${installation_id}`,
       {
         method: "GET",
-        headers: {
-          "X-Custom-Authorization": `Bearer ${SECRET}`,
-        },
+        // headers: {
+        //   "X-Custom-Authorization": `Bearer ${SECRET}`,
+        // },
       },
     );
 

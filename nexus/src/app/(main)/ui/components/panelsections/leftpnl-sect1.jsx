@@ -5,7 +5,7 @@ import { useContext } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 
 import {
   Home,
@@ -25,7 +25,7 @@ import { IoGrid, IoGridOutline } from "react-icons/io5";
 
 import CreatePost from "../../functionality/createpost/CreatePost";
 import ToolsGrid from "../tools/ToolsGrid";
-import { Tooltip } from "@nextui-org/tooltip";
+import { Tooltip } from "@heroui/tooltip";
 
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 

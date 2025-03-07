@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import ProjectItem from "./projectitem.jsx";
-import { Tooltip } from "@nextui-org/react";
+import { Tooltip } from "@heroui/react";
 import { usePathname } from "next/navigation.js";
 import { Reorder } from "framer-motion";
 import RefreshCache from "@/app/ui/refresh-cache";

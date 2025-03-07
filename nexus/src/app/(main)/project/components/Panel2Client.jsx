@@ -5,7 +5,7 @@ import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 import ProjectRequests from "./ProjectRequests";
 
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
 
 export default function Panel2Client({ project = [], userID }) {

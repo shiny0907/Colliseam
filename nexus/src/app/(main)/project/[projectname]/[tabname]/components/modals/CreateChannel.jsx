@@ -1,7 +1,7 @@
 "use client";
 import { useState, memo, useCallback, useEffect } from "react";
 import { useUser } from "@/lib/store/user";
-import { ModalHeader, ModalContent, ModalBody, ModalFooter } from "@nextui-org/react";
+import { ModalHeader, ModalContent, ModalBody, ModalFooter } from "@heroui/react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";

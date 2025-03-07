@@ -18,7 +18,7 @@ import {
   Pagination,
   Selection,
   User,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { Search, MoreVertical, UserPlus, ChevronDown } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { EditUserModal } from "./EditUserModal";

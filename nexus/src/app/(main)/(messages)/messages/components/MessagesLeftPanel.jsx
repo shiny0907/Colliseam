@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Search from "@/app/(main)/home/components/search";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import FindUsersModal from "./findUsersModal";
 import MessagesLeftPanelSkeleton from "./MessagesLeftPanelSkeleton";
 import usePresenceStore from "@/lib/store/usePresenceStore";
