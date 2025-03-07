@@ -268,8 +268,8 @@ export default function UsersClient() {
                     </Button>
                   </DropdownTrigger>
                   <DropdownMenu aria-label="User actions" className="min-w-[140px] rounded-3xl border border-blackLighter bg-blackLight text-white">
-                    {/* @ts-expect-error */}
                     <DropdownItem
+                      key="edit"
                       onPress={() => {
                         setSelectedUser(user);
                         setIsEditModalOpen(true);
@@ -278,18 +278,15 @@ export default function UsersClient() {
                       Edit
                     </DropdownItem>
                     {user.status === "active" ? (
-                      // @ts-expect-error
-                      <DropdownItem className="text-warning" onPress={() => updateUserStatus(user.id, "suspended")}>
+                      <DropdownItem key="suspend" className="text-warning" onPress={() => updateUserStatus(user.id, "suspended")}>
                         Suspend
                       </DropdownItem>
                     ) : (
-                      // @ts-expect-error
-                      <DropdownItem className="text-success" onPress={() => updateUserStatus(user.id, "active")}>
+                      <DropdownItem key="activate" className="text-success" onPress={() => updateUserStatus(user.id, "active")}>
                         Activate
                       </DropdownItem>
                     )}
-                    {/* @ts-expect-error */}
-                    <DropdownItem className="text-danger" onPress={() => updateUserStatus(user.id, "banned")}>
+                    <DropdownItem key="ban" className="text-danger" onPress={() => updateUserStatus(user.id, "banned")}>
                       Ban
                     </DropdownItem>
                   </DropdownMenu>
