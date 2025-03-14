@@ -27,7 +27,7 @@ export async function GET(req: Request) {
     const cachedRepos = await getCachedResults(user_id); // Fetch cached repos
     console.log("Cached repos:", cachedRepos);
 
-    if (cachedRepos) {
+    if (cachedRepos && cachedRepos.length > 0) {
       console.log("✅ Using cached repositories");
       return NextResponse.json(cachedRepos);
     }
@@ -152,8 +152,8 @@ async function getGithubAccessToken(installation_id: string) {
     }
     console.log("🔄 Fetching new GitHub JWT token...");
 
-    const generateJWT = await fetch(`https://colliseam.com/api/github/generate-jwt`);
-    // const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
+    // const generateJWT = await fetch(`https://colliseam.com/api/github/generate-jwt`);
+    const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
     const jwtToken = await generateJWT.json();
 
     console.log("JWT Token fetched...", jwtToken);
@@ -172,6 +172,8 @@ async function getGithubAccessToken(installation_id: string) {
     console.log("🔄 New gitHub access token...", accessTokenFetched);
 
     // Store new token in Supabase KV table
+    console.log("Installation ID:", installation_id);
+    console.log("Installation ID decoded:", installation_id);
     await supabase.from("kv").upsert([{ key: installation_id, value: { token: accessTokenFetched.token, expires_at: now + 3600 } }]);
     console.log("✅ GitHub access token fetched and stored");
 

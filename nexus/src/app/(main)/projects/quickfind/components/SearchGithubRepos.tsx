@@ -18,7 +18,7 @@ export default function SearchGithubRepos({
   updateLoading,
   installationId,
 }: {
-  installationId: string;
+  installationId: string | null;
   isOpen: boolean;
   updateResults: React.Dispatch<React.SetStateAction<any[]>>;
   updateLoading: React.Dispatch<React.SetStateAction<boolean>>;
@@ -37,6 +37,7 @@ export default function SearchGithubRepos({
 
   const { user } = useUser();
   const { profile } = useProfile();
+  // console.log("InstallationID from SearchGithubRepos Modal:", installationId);
 
   const disableButton = () => {
     setDisable(true);

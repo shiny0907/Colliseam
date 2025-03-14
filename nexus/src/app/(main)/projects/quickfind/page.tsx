@@ -14,7 +14,11 @@ import Collaborators from "public/icons/quickfind-collaborators.svg";
 import ClockBackwards from "public/icons/quickfind-clock_backward.svg";
 import Star from "public/icons/quickfind-star.svg";
 import Github from "public/icons/social-githubw.svg";
-import { IoIosSearch } from "react-icons/io";
+import { IoIosSearch, IoMdInformationCircleOutline } from "react-icons/io";
+
+// Local storage key for search filter
+const SEARCH_FILTER_KEY = "nexus_quickfind_search_filter";
+const SEARCH_QUERY_KEY = "nexus_quickfind_search_query";
 
 export default function QuickFind() {
   const supabase = createClient();
@@ -35,6 +39,30 @@ export default function QuickFind() {
   };
 
   const router = useRouter();
+
+  // Save search filter to localStorage whenever it changes
+  const updateSearchFilter = (filter: string) => {
+    setSearchByFilter(filter);
+    // Save to localStorage
+    if (typeof window !== "undefined") {
+      localStorage.setItem(SEARCH_FILTER_KEY, filter);
+    }
+  };
+
+  // Save search query to localStorage whenever it changes
+  const updateSearchQuery = (newQuery: string) => {
+    setQuery(newQuery);
+    // Save to localStorage
+    if (typeof window !== "undefined") {
+      localStorage.setItem(SEARCH_QUERY_KEY, newQuery);
+    }
+
+    if (searchByFilter === "Search by" || searchByFilter === "Search by Colliseam") {
+      SearchProjects(newQuery);
+    } else if (searchByFilter === "Search by Github") {
+      SearchGitRepos(newQuery);
+    }
+  };
 
   async function setInstallationId() {
     try {
@@ -76,7 +104,21 @@ export default function QuickFind() {
     }
   }
 
+  // Load saved search filter and query from localStorage on component mount
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedFilter = localStorage.getItem(SEARCH_FILTER_KEY);
+      const savedQuery = localStorage.getItem(SEARCH_QUERY_KEY);
+      
+      if (savedFilter) {
+        setSearchByFilter(savedFilter);
+      }
+      
+      if (savedQuery) {
+        setQuery(savedQuery);
+      }
+    }
+    
     getProjects();
     setInstallationId();
   }, []);
@@ -87,6 +129,11 @@ export default function QuickFind() {
       onOpen();
     } else if (searchByFilter === "Search by Colliseam") {
       getProjects();
+      
+      // If there's a saved query, perform the search
+      if (query) {
+        SearchProjects(query);
+      }
     }
   }, [searchByFilter, onOpen]);
 
@@ -147,6 +194,9 @@ export default function QuickFind() {
     if (repositories.length > 0 && !query) {
       console.log("Storing initial repositories...");
       setAllRepositories(repositories);
+    } else if (repositories.length > 0 && query) {
+      // If we have a query and repositories, perform the search
+      SearchGitRepos(query);
     }
   }, [repositories]);
 
@@ -166,7 +216,7 @@ export default function QuickFind() {
               <DropdownMenu
                 aria-label="Filter by"
                 className="rounded-2xl border-blackLighter bg-black"
-                onAction={(key) => setSearchByFilter(key.toString())}
+                onAction={(key) => updateSearchFilter(key.toString())}
               >
                 <DropdownItem key="Search by Colliseam" className="text-white hover:bg-blackLight/50">
                   Colliseam Projects
@@ -190,15 +240,9 @@ export default function QuickFind() {
                 <input
                   id="searchInput"
                   placeholder="Search"
+                  value={query}
                   onChange={(e) => {
-                    const newQuery = e.target.value;
-                    setQuery(newQuery);
-
-                    if (searchByFilter === "Search by" || searchByFilter === "Search by Colliseam") {
-                      SearchProjects(newQuery);
-                    } else if (searchByFilter === "Search by Github") {
-                      SearchGitRepos(newQuery);
-                    }
+                    updateSearchQuery(e.target.value);
                   }}
                   type="text"
                   className="flex-1 border-none bg-transparent py-2 text-white outline-none"
@@ -238,6 +282,7 @@ export default function QuickFind() {
                         onGithub={true}
                         link={repo.html_url}
                         stars={repo.stargazers_count}
+                        owner={repo.owner.login}
                         // className="cursor-pointer"
                       />
                     ))}
@@ -256,7 +301,7 @@ export default function QuickFind() {
           setAllRepositories(repos); // Store the original set once
         }}
         updateLoading={setLoading}
-        installationId={installationId!}
+        installationId={installationId}
       />
     </>
   );
@@ -330,6 +375,7 @@ function RepositoryCard({
   onGithub,
   link,
   stars,
+  owner,
 }: {
   name: string;
   description: string;
@@ -337,6 +383,7 @@ function RepositoryCard({
   onGithub: boolean;
   link: string;
   stars: string;
+  owner: string;
 }) {
   const router = useRouter();
   return (
@@ -351,7 +398,15 @@ function RepositoryCard({
               <LinesEllipsis className="text-xl font-bold text-white" text={name} maxLine="1" ellipsis="..." trimRight basedOn="letters" />
               <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/25">{isPrivate ? "Private" : "Public"}</p>
             </div>
-            {onGithub && <Image src={Github} alt={"Github"} width={20} height={20} />}
+            <div className="flex items-center space-x-1">
+              {onGithub && <Image src={Github} alt={"Github"} width={20} height={20} />}
+              <button
+                onClick={() => router.push(`/projects/quickfind/repositories/insights/${name}?username=${owner}`)}
+                className="rounded-full p-1 text-2xl text-white hover:bg-blackLighter/50"
+              >
+                <IoMdInformationCircleOutline />
+              </button>
+            </div>
           </div>
           <LinesEllipsis className="font-semibold text-white/50" text={description} maxLine="3" ellipsis="..." trimRight basedOn="words" />
         </div>
@@ -388,7 +443,11 @@ function RepositoryCard({
             <p className="mt-auto">{stars}</p>
           </div>
         </div>
-        <Link href={`${link}`} className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover">
+        <Link
+          href={`${link}`}
+          target="_blank"
+          className="rounded-full bg-primary px-4 py-1 text-center text-base font-medium text-white hover:bg-primaryHover"
+        >
           Checkout
         </Link>
       </div>

@@ -39,6 +39,11 @@ export default function ProjectLeftPanelClient() {
       icon: "Github",
     },
     {
+      name: "Compatibility Test",
+      link: "/projects/quickfind/compatibility",
+      icon: "None",
+    },
+    {
       name: "Help",
       link: "/projects/quickfind/help",
       icon: "Help",
