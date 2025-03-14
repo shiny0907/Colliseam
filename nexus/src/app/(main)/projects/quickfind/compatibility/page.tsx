@@ -33,7 +33,7 @@ export default function QuickFindCompatibility() {
 
       // Call the API endpoint
       const response = await fetch(
-        `https://www.colliseam.com/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
+        `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
       );
       // `http://localhost:3000/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
 
