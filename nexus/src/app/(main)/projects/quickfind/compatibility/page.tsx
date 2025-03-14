@@ -33,8 +33,9 @@ export default function QuickFindCompatibility() {
 
       // Call the API endpoint
       const response = await fetch(
-        `http://localhost:3000/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
+        `https://www.colliseam.com/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
       );
+      // `http://localhost:3000/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
 
       if (!response.ok) {
         const errorData = await response.json();

@@ -37,8 +37,8 @@ async function getGithubAccessToken(installation_id: string) {
 
     console.log("🔄 Fetching new GitHub JWT token...");
 
-    // const generateJWT = await fetch(`https://colliseam.com/api/github/generate-jwt`);
-    const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
+    const generateJWT = await fetch(`https://colliseam.com/api/github/generate-jwt`);
+    // const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
 
     if (!generateJWT.ok) {
       const errorText = await generateJWT.text();

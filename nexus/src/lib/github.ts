@@ -63,8 +63,9 @@ export const fetchRepositoryInfo = async (repoFullName: string, owner: string, i
 export const fetchUserInfo = async (username: string, installation_id: string): Promise<UserResponse> => {
   try {
     const response = await fetch(
-      `http://localhost:3000/api/github/user-info?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
+      `https://colliseam.com/api/github/user-info?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
     );
+    // `http://localhost:3000/api/github/user-info?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -131,8 +132,9 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
 
     // Fetch user's repositories
     const reposResponse = await fetch(
-      `http://localhost:3000/api/github/user-repos?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
+      `https://colliseam.com/api/github/user-repos?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
     );
+    // `http://localhost:3000/api/github/user-repos?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
     if (!reposResponse.ok) {
       console.error(`Error fetching repositories: ${reposResponse.status} ${reposResponse.statusText}`);
@@ -169,8 +171,9 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
         // Fetch commit activity for this repo if it's owned by the user
         try {
           const commitResponse = await fetch(
-            `http://localhost:3000/api/github/repo-commits?repoFullName=${encodeURIComponent(username + "/" + repo.name)}&owner=${encodeURIComponent(username)}&installation_id=${installation_id}`,
+            `https://colliseam.com/api/github/repo-commits?repoFullName=${encodeURIComponent(username + "/" + repo.name)}&owner=${encodeURIComponent(username)}&installation_id=${installation_id}`,
           );
+          // `http://localhost:3000/api/github/repo-commits?repoFullName=${encodeURIComponent(username + "/" + repo.name)}&owner=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
           if (commitResponse.ok) {
             const commitData = await commitResponse.json();
@@ -189,8 +192,9 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
       // Fetch contribution data
       try {
         const contributionsResponse = await fetch(
-          `http://localhost:3000/api/github/user-contributions?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
+          `https://colliseam.com/api/github/user-contributions?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
         );
+        // `http://localhost:3000/api/github/user-contributions?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
         if (contributionsResponse.ok) {
           const contributionsData = await contributionsResponse.json();
@@ -203,8 +207,9 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
       // Fetch issues and PRs
       try {
         const issuesResponse = await fetch(
-          `http://localhost:3000/api/github/user-issues?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
+          `https://colliseam.com/api/github/user-issues?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
         );
+        // `http://localhost:3000/api/github/user-issues?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
         if (issuesResponse.ok) {
           const issuesData = await issuesResponse.json();
