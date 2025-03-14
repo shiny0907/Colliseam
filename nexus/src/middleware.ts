@@ -32,6 +32,15 @@ function isMobileDevice(userAgent: string): boolean {
   return mobileRegex.test(userAgent);
 }
 
+// Helper function to add CORS headers to API responses
+function addCorsHeaders(response: NextResponse) {
+  // Allow requests from any origin
+  response.headers.set('Access-Control-Allow-Origin', '*');
+  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
   console.log("Middleware running for path:", request.nextUrl.pathname);
 
@@ -49,12 +58,24 @@ export async function middleware(request: NextRequest) {
 
   console.log("Current Path", request.nextUrl.pathname);
 
-  // Skip middleware for static files and images
+  // Handle CORS for API routes
   const { pathname } = request.nextUrl;
+  if (pathname.includes("/api/")) {
+    // Handle preflight requests
+    if (request.method === 'OPTIONS') {
+      const response = new NextResponse(null, { status: 204 });
+      return addCorsHeaders(response);
+    }
+    
+    // For actual API requests, continue but add CORS headers to the response
+    const response = NextResponse.next();
+    return addCorsHeaders(response);
+  }
+
+  // Skip middleware for static files and images
   if (
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/static/") ||
-    pathname.includes("/api/") ||
     pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)
   ) {
     return NextResponse.next();
