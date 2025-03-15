@@ -35,9 +35,9 @@ function isMobileDevice(userAgent: string): boolean {
 // Helper function to add CORS headers to API responses
 function addCorsHeaders(response: NextResponse) {
   // Allow requests from any origin
-  response.headers.set('Access-Control-Allow-Origin', '*');
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  response.headers.set("Access-Control-Allow-Origin", "*");
+  response.headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  response.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, X-User-Subscription");
   return response;
 }
 
@@ -60,24 +60,43 @@ export async function middleware(request: NextRequest) {
 
   // Handle CORS for API routes
   const { pathname } = request.nextUrl;
-  if (pathname.includes("/api/")) {
+  if (pathname.includes("/api/") && !pathname.includes("/api/ai")) {
+    // Get user subscription status for API routes
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    let userSubscription = "free";
+
+    if (user) {
+      try {
+        const { data: subscriptions } = await supabase.from("subscriptions").select("tier").eq("user_id", user.id).single();
+
+        const subscriptionData = subscriptions as { tier?: string } | null;
+        if (subscriptionData && subscriptionData.tier) {
+          userSubscription = subscriptionData.tier;
+        }
+      } catch (error) {
+        console.error("Error fetching user subscription:", error);
+      }
+    }
+
     // Handle preflight requests
-    if (request.method === 'OPTIONS') {
+    if (request.method === "OPTIONS") {
       const response = new NextResponse(null, { status: 204 });
+      response.headers.set("X-User-Subscription", userSubscription);
       return addCorsHeaders(response);
     }
-    
-    // For actual API requests, continue but add CORS headers to the response
+
+    // For actual API requests, continue but add CORS headers and subscription info to the response
     const response = NextResponse.next();
+    response.headers.set("X-User-Subscription", userSubscription);
     return addCorsHeaders(response);
   }
 
   // Skip middleware for static files and images
-  if (
-    pathname.startsWith("/_next/") ||
-    pathname.startsWith("/static/") ||
-    pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)
-  ) {
+  if (pathname.startsWith("/_next/") || pathname.startsWith("/static/") || pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)) {
     return NextResponse.next();
   }
 

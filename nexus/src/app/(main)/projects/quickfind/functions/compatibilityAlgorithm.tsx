@@ -1,8 +1,8 @@
 // GitHub user data types
-type GitHubUserData = {
+export type GitHubUserData = {
   login: string;
-  name: string;
-  bio: string;
+  name: string | null;
+  bio: string | null;
   public_repos: number;
   followers: number;
   following: number;
@@ -14,24 +14,27 @@ type GitHubUserData = {
   commit_frequency?: number; // Average commits per week
   issues_opened?: number;
   pull_requests?: number;
+  avatar_url?: string;
+  html_url?: string;
 };
 
-type GitHubRepository = {
+// Updated to match the actual repository structure from GitHub API
+export type GitHubRepository = {
   name: string;
-  description: string;
-  language: string;
+  description: string | null;
+  language: string | null;
   stargazers_count: number;
   forks_count: number;
-  open_issues_count: number;
   created_at: string;
   updated_at: string;
-  pushed_at: string;
   topics: string[];
   size: number;
+  open_issues_count?: number;
+  pushed_at?: string;
 };
 
 // Compatibility result type
-type CompatibilityResult = {
+export type CompatibilityResult = {
   overallScore: number; // 0-100 score
   details: {
     languageCompatibility: {
@@ -52,8 +55,8 @@ type CompatibilityResult = {
     experienceCompatibility: {
       score: number;
       explanation: string;
-      user1Experience: number; // Years
-      user2Experience: number; // Years
+      user1Experience: number;
+      user2Experience: number;
       data: { name: string; value: number }[]; // For graph visualization
     };
     interestCompatibility: {
@@ -67,46 +70,37 @@ type CompatibilityResult = {
       explanation: string;
       data: { name: string; value: number }[]; // For graph visualization
     };
+    aiInsights?: {
+      summary: string;
+      detailedAnalysis: string;
+      recommendations: string[];
+    };
   };
-  recommendations: {
-    projectTypes: string[];
-    collaborationTips: string[];
-  };
+  recommendedProjects: string[];
+  collaborationTips: string[];
+  isAIEnhanced?: boolean;
 };
 
-/**
- * Calculate compatibility score between two GitHub users
- * @param user1 First GitHub user data
- * @param user2 Second GitHub user data
- * @returns Compatibility result with scores and explanations
- */
-export function calculateUserCompatibility(user1: GitHubUserData, user2: GitHubUserData): CompatibilityResult {
-  // Calculate language compatibility
+// Main function to calculate compatibility between two GitHub users
+export function calculateUserCompatibility(user1: GitHubUserData, user2: GitHubUserData, userSubscription: string = "basic"): CompatibilityResult {
+  // Calculate individual compatibility scores
   const languageCompatibility = calculateLanguageCompatibility(user1, user2);
-
-  // Calculate activity compatibility
   const activityCompatibility = calculateActivityCompatibility(user1, user2);
-
-  // Calculate experience compatibility
   const experienceCompatibility = calculateExperienceCompatibility(user1, user2);
-
-  // Calculate interest compatibility based on repository topics and descriptions
   const interestCompatibility = calculateInterestCompatibility(user1, user2);
-
-  // Calculate work style compatibility based on commit patterns, issue handling, etc.
   const workStyleCompatibility = calculateWorkStyleCompatibility(user1, user2);
 
   // Calculate overall score (weighted average)
   const overallScore = Math.round(
     languageCompatibility.score * 0.25 +
       activityCompatibility.score * 0.2 +
-      experienceCompatibility.score * 0.2 +
-      interestCompatibility.score * 0.2 +
+      experienceCompatibility.score * 0.15 +
+      interestCompatibility.score * 0.25 +
       workStyleCompatibility.score * 0.15,
   );
 
-  // Generate project type recommendations
-  const projectTypes = recommendProjectTypes(user1, user2, {
+  // Generate project recommendations
+  const recommendedProjects = recommendProjectTypes(user1, user2, {
     languageCompatibility,
     activityCompatibility,
     experienceCompatibility,
@@ -123,6 +117,7 @@ export function calculateUserCompatibility(user1: GitHubUserData, user2: GitHubU
     workStyleCompatibility,
   });
 
+  // Return comprehensive compatibility result
   return {
     overallScore,
     details: {
@@ -132,17 +127,145 @@ export function calculateUserCompatibility(user1: GitHubUserData, user2: GitHubU
       interestCompatibility,
       workStyleCompatibility,
     },
-    recommendations: {
-      projectTypes,
-      collaborationTips,
-    },
+    recommendedProjects,
+    collaborationTips,
+    isAIEnhanced: false,
   };
 }
 
-/**
- * Calculate language compatibility between two users
- */
-function calculateLanguageCompatibility(user1: GitHubUserData, user2: GitHubUserData): CompatibilityResult["details"]["languageCompatibility"] {
+// Function to enhance compatibility results with AI insights for pro/advanced users
+export async function enhanceCompatibilityWithAI(
+  user1: GitHubUserData,
+  user2: GitHubUserData,
+  compatibilityResult: CompatibilityResult,
+  userSubscription: string,
+): Promise<CompatibilityResult> {
+  // Only enhance for pro or advanced users
+  if (userSubscription !== "pro" && userSubscription !== "advanced") {
+    return compatibilityResult;
+  }
+
+  // Extract bullet points from a section
+  function extractBulletPoints(text: string | null): string[] {
+    if (!text) return [];
+
+    // Look for numbered or bulleted lists
+    const bulletPoints = text.match(/(?:^|\n)[•\-*]?\s*\d+\.?\s*([^\n]+)/g) || text.match(/(?:^|\n)[•\-*]\s*([^\n]+)/g);
+
+    if (bulletPoints) {
+      return bulletPoints.map((point) => point.replace(/(?:^|\n)[•\-*]?\s*\d+\.?\s*/, "").trim());
+    }
+
+    // If no bullet points found, split by newlines and filter empty lines
+    return text
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.match(/^Recommendations:?/i));
+  }
+
+  try {
+    // Prepare data for AI analysis
+    const prompt = `
+      Analyze the compatibility between two GitHub users based on the following data:
+      
+      User 1 (${user1.login}):
+      - Account age: ${new Date(user1.created_at).getFullYear()} (${Math.round((new Date().getTime() - new Date(user1.created_at).getTime()) / (1000 * 60 * 60 * 24 * 365))} years)
+      - Repositories: ${user1.public_repos}
+      - Main languages: ${user1.languages ? Object.keys(user1.languages).slice(0, 5).join(", ") : "Unknown"}
+      - Commit frequency: ${user1.commit_frequency || "Unknown"} commits per week
+      
+      User 2 (${user2.login}):
+      - Account age: ${new Date(user2.created_at).getFullYear()} (${Math.round((new Date().getTime() - new Date(user2.created_at).getTime()) / (1000 * 60 * 60 * 24 * 365))} years)
+      - Repositories: ${user2.public_repos}
+      - Main languages: ${user2.languages ? Object.keys(user2.languages).slice(0, 5).join(", ") : "Unknown"}
+      - Commit frequency: ${user2.commit_frequency || "Unknown"} commits per week
+      
+      Compatibility Scores:
+      - Overall: ${compatibilityResult.overallScore}/100
+      - Language Compatibility: ${compatibilityResult.details.languageCompatibility.score}/100
+      - Activity Compatibility: ${compatibilityResult.details.activityCompatibility.score}/100
+      - Experience Compatibility: ${compatibilityResult.details.experienceCompatibility.score}/100
+      - Interest Compatibility: ${compatibilityResult.details.interestCompatibility.score}/100
+      - Work Style Compatibility: ${compatibilityResult.details.workStyleCompatibility.score}/100
+      
+      Common Languages: ${compatibilityResult.details.languageCompatibility.commonLanguages.join(", ")}
+      Common Interests: ${compatibilityResult.details.interestCompatibility.commonInterests.join(", ")}
+      
+      Please provide:
+      1. Overall Analysis: A detailed analysis of their compatibility as potential collaborators
+      2. Recommendations: 3-5 specific recommendations for how they can collaborate effectively
+      
+      Format your response with clear section headers.
+    `;
+
+    // Call AI API for analysis
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ai`, {
+      method: "POST",
+      body: JSON.stringify({
+        prompt,
+        config: {
+          model: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo-128K",
+          temperature: 0.7,
+          top_p: 0.95,
+          frequency_penalty: 0.1,
+          presence_penalty: 0.1,
+          max_tokens: 1000,
+          // stop_sequences: ["Human:", "Assistant:"],
+        },
+        format: false,
+      }),
+    });
+
+    // console.log("AI response:", await response.text());
+
+    // if (!response.ok) {
+    //   console.error("AI API error:", await response.text());
+    //   return compatibilityResult;
+    // }
+
+    const data = await response.json();
+    const aiResponse = data.result || "";
+    // console.log("AI text:", aiResponse);
+    console.log("AI Response:", data.result);
+
+    // Extract sections from AI response
+    const analysisMatch = aiResponse.match(/Overall Analysis:?[\s\S]*?(?=Recommendations:|$)/i);
+    const recommendationsMatch = aiResponse.match(/Recommendations:?[\s\S]*/i);
+
+    // Create enhanced result with AI insights
+    const enhancedResult: CompatibilityResult = {
+      ...compatibilityResult,
+      isAIEnhanced: true,
+      details: {
+        ...compatibilityResult.details,
+        aiInsights: {
+          summary: analysisMatch ? analysisMatch[0].replace(/Overall Analysis[:\s]*/i, "").trim() : "Analysis not available",
+          detailedAnalysis: analysisMatch ? analysisMatch[0].replace(/Overall Analysis[:\s]*/i, "").trim() : "Analysis not available",
+          recommendations: extractBulletPoints(recommendationsMatch ? recommendationsMatch[0] : null),
+        },
+      },
+    };
+
+    // If AI provided good recommendations, use them to enhance the existing ones
+    if (enhancedResult.details.aiInsights && enhancedResult.details.aiInsights.recommendations.length > 0) {
+      enhancedResult.collaborationTips = [
+        ...enhancedResult.collaborationTips.slice(0, 2),
+        ...enhancedResult.details.aiInsights.recommendations.slice(0, 4),
+      ];
+    }
+
+    return enhancedResult;
+  } catch (error) {
+    console.error("Error enhancing compatibility with AI:", error);
+    return compatibilityResult;
+  }
+}
+
+// Calculate language compatibility between two users
+export function calculateLanguageCompatibility(
+  user1: GitHubUserData,
+  user2: GitHubUserData,
+): CompatibilityResult["details"]["languageCompatibility"] {
   // Default empty objects if languages aren't provided
   const user1Languages = user1.languages || {};
   const user2Languages = user2.languages || {};
@@ -213,10 +336,11 @@ function calculateLanguageCompatibility(user1: GitHubUserData, user2: GitHubUser
   };
 }
 
-/**
- * Calculate activity compatibility between two users
- */
-function calculateActivityCompatibility(user1: GitHubUserData, user2: GitHubUserData): CompatibilityResult["details"]["activityCompatibility"] {
+// Calculate activity compatibility between two users
+export function calculateActivityCompatibility(
+  user1: GitHubUserData,
+  user2: GitHubUserData,
+): CompatibilityResult["details"]["activityCompatibility"] {
   // Get activity metrics
   const user1Activity = user1.commit_frequency || 0;
   const user2Activity = user2.commit_frequency || 0;
@@ -272,10 +396,11 @@ function calculateActivityCompatibility(user1: GitHubUserData, user2: GitHubUser
   };
 }
 
-/**
- * Calculate experience compatibility between two users
- */
-function calculateExperienceCompatibility(user1: GitHubUserData, user2: GitHubUserData): CompatibilityResult["details"]["experienceCompatibility"] {
+// Calculate experience compatibility between two users
+export function calculateExperienceCompatibility(
+  user1: GitHubUserData,
+  user2: GitHubUserData,
+): CompatibilityResult["details"]["experienceCompatibility"] {
   // Calculate approximate years of experience based on account creation
   const user1Created = new Date(user1.created_at);
   const user2Created = new Date(user2.created_at);
@@ -342,10 +467,11 @@ function calculateExperienceCompatibility(user1: GitHubUserData, user2: GitHubUs
   };
 }
 
-/**
- * Calculate interest compatibility based on repository topics and descriptions
- */
-function calculateInterestCompatibility(user1: GitHubUserData, user2: GitHubUserData): CompatibilityResult["details"]["interestCompatibility"] {
+// Calculate interest compatibility based on repository topics and descriptions
+export function calculateInterestCompatibility(
+  user1: GitHubUserData,
+  user2: GitHubUserData,
+): CompatibilityResult["details"]["interestCompatibility"] {
   // Extract topics from repositories
   const user1Repos = user1.repositories || [];
   const user2Repos = user2.repositories || [];
@@ -353,14 +479,18 @@ function calculateInterestCompatibility(user1: GitHubUserData, user2: GitHubUser
   // Collect all topics from user1
   const user1TopicsArray: string[] = [];
   user1Repos.forEach((repo) => {
-    repo.topics.forEach((topic) => user1TopicsArray.push(topic.toLowerCase()));
+    if (repo.topics) {
+      repo.topics.forEach((topic) => user1TopicsArray.push(topic.toLowerCase()));
+    }
   });
   const user1Topics = new Set(user1TopicsArray);
 
   // Collect all topics from user2
   const user2TopicsArray: string[] = [];
   user2Repos.forEach((repo) => {
-    repo.topics.forEach((topic) => user2TopicsArray.push(topic.toLowerCase()));
+    if (repo.topics) {
+      repo.topics.forEach((topic) => user2TopicsArray.push(topic.toLowerCase()));
+    }
   });
   const user2Topics = new Set(user2TopicsArray);
 
@@ -379,8 +509,8 @@ function calculateInterestCompatibility(user1: GitHubUserData, user2: GitHubUser
 
   // Text analysis on repository descriptions (simplified)
   // Extract keywords from descriptions
-  const user1Keywords = extractKeywords(user1Repos);
-  const user2Keywords = extractKeywords(user2Repos);
+  const user1Keywords = extractKeywords(user1.repositories || []);
+  const user2Keywords = extractKeywords(user2.repositories || []);
 
   // Find common keywords
   const commonKeywords: string[] = [];
@@ -431,10 +561,11 @@ function calculateInterestCompatibility(user1: GitHubUserData, user2: GitHubUser
   };
 }
 
-/**
- * Calculate work style compatibility based on commit patterns, issue handling, etc.
- */
-function calculateWorkStyleCompatibility(user1: GitHubUserData, user2: GitHubUserData): CompatibilityResult["details"]["workStyleCompatibility"] {
+// Calculate work style compatibility based on commit patterns, issue handling, etc.
+export function calculateWorkStyleCompatibility(
+  user1: GitHubUserData,
+  user2: GitHubUserData,
+): CompatibilityResult["details"]["workStyleCompatibility"] {
   // This is a simplified version that could be expanded with more data
 
   // Compare issue to PR ratio (indicates fix vs feature orientation)
@@ -491,10 +622,8 @@ function calculateWorkStyleCompatibility(user1: GitHubUserData, user2: GitHubUse
   };
 }
 
-/**
- * Extract keywords from repository descriptions
- */
-function extractKeywords(repositories: GitHubRepository[]): string[] {
+// Extract keywords from repository descriptions
+export function extractKeywords(repositories: GitHubRepository[]): string[] {
   // Simplified keyword extraction
   const stopWords = new Set([
     "the",
@@ -550,10 +679,8 @@ function extractKeywords(repositories: GitHubRepository[]): string[] {
     .map((entry) => entry[0]);
 }
 
-/**
- * Recommend project types based on compatibility scores
- */
-function recommendProjectTypes(
+// Recommend project types based on compatibility scores
+export function recommendProjectTypes(
   user1: GitHubUserData,
   user2: GitHubUserData,
   compatibilityScores: {
@@ -626,10 +753,8 @@ function recommendProjectTypes(
   return recommendations;
 }
 
-/**
- * Generate collaboration tips based on compatibility scores
- */
-function generateCollaborationTips(
+// Generate collaboration tips based on compatibility scores
+export function generateCollaborationTips(
   user1: GitHubUserData,
   user2: GitHubUserData,
   compatibilityScores: {

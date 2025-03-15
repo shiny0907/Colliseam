@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getGithubAccessToken } from "@/lib/auth";
 const SECRET_KEY = process.env.JWT_SECRET_KEY;
 
 export async function GET(req: Request) {
@@ -42,15 +43,19 @@ export async function GET(req: Request) {
     //   },
     // });
 
-    await getGithubAccessToken(atob(installation_id!));
-    const supabase = createClient();
-    const { data: accessTokenData, error: accessTokenError } = await supabase.from("kv").select("value").eq("key", atob(installation_id!)).single();
-    if (accessTokenError) {
-      console.error("❌ GitHub Token Fetch Failed:", accessTokenError);
-      return NextResponse.json({ error: "Failed to generate GitHub token" }, { status: 500 });
+    const accessToken = await getGithubAccessToken(atob(installation_id!));
+
+    if (!accessToken || typeof accessToken !== "string") {
+      return NextResponse.json({ error: "Failed to get GitHub token" }, { status: 500 });
     }
-    // @ts-expect-error
-    const accessToken = accessTokenData?.value?.token;
+    // const supabase = createClient();
+    // const { data: accessTokenData, error: accessTokenError } = await supabase.from("kv").select("value").eq("key", atob(installation_id!)).single();
+    // if (accessTokenError) {
+    //   console.error("❌ GitHub Token Fetch Failed:", accessTokenError);
+    //   return NextResponse.json({ error: "Failed to generate GitHub token" }, { status: 500 });
+    // }
+
+    // const accessToken = accessTokenData?.value?.token;
     console.log("Final access token:", accessToken);
     // console.log("Access token from GET:", accessTokenFetched.accessToken);
     const response = await fetch("https://api.github.com/installation/repositories", {
@@ -68,65 +73,65 @@ export async function GET(req: Request) {
   }
 }
 
-async function getGithubAccessToken(installation_id: string) {
-  try {
-    if (!installation_id) {
-      return {
-        status: 400,
-        body: { error: "Missing installation_id parameter" },
-      };
-    }
+// async function getGithubAccessToken(installation_id: string) {
+//   try {
+//     if (!installation_id) {
+//       return {
+//         status: 400,
+//         body: { error: "Missing installation_id parameter" },
+//       };
+//     }
 
-    // Initialize Supabase client
-    const supabase = createClient();
+//     // Initialize Supabase client
+//     const supabase = createClient();
 
-    const now = Math.floor(Date.now() / 1000); // Current time in seconds
+//     const now = Math.floor(Date.now() / 1000); // Current time in seconds
 
-    // Fetch stored token from KV table
-    const { data, error } = await supabase.from("kv").select("value").eq("key", installation_id).single();
+//     // Fetch stored token from KV table
+//     const { data, error } = await supabase.from("kv").select("value").eq("key", installation_id).single();
 
-    if (error) {
-      console.error("⚠️ Error fetching GitHub token from KV:", error.message);
-    }
+//     if (error) {
+//       console.error("⚠️ Error fetching GitHub token from KV:", error.message);
+//     }
 
-    // Check if we have a valid cached token
-    // @ts-expect-error
-    if (data && data.value?.expires_at > now && data.value?.token) {
-      console.log("✅ Using cached GitHub access token");
-      // @ts-expect-error
-      return data?.value?.token;
-    }
-    console.log("🔄 Fetching new GitHub JWT token...");
+//     // Check if we have a valid cached token
+//     // @ts-expect-error
+//     if (data && data.value?.expires_at > now && data.value?.token) {
+//       console.log("✅ Using cached GitHub access token");
+//       // @ts-expect-error
+//       return data?.value?.token;
+//     }
+//     console.log("🔄 Fetching new GitHub JWT token...");
 
-    const generateJWT = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-jwt`);
-    // const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
-    const jwtToken = await generateJWT.json();
+//     const generateJWT = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-jwt`);
+//     // const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
+//     const jwtToken = await generateJWT.json();
 
-    console.log("JWT Token fetched...", jwtToken);
+//     console.log("JWT Token fetched...", jwtToken);
 
-    console.log("🔄 Fetching new GitHub access token...");
+//     console.log("🔄 Fetching new GitHub access token...");
 
-    const generateAccessToken = await fetch(`https://api.github.com/app/installations/${installation_id}/access_tokens`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${jwtToken.token}`,
-        Accept: "application/vnd.github.v3+json",
-      },
-    });
+//     const generateAccessToken = await fetch(`https://api.github.com/app/installations/${installation_id}/access_tokens`, {
+//       method: "POST",
+//       headers: {
+//         Authorization: `Bearer ${jwtToken.token}`,
+//         Accept: "application/vnd.github.v3+json",
+//       },
+//     });
 
-    const accessTokenFetched = await generateAccessToken.json();
-    console.log("🔄 New gitHub access token...", accessTokenFetched);
+//     const accessTokenFetched = await generateAccessToken.json();
+//     console.log("🔄 New gitHub access token...", accessTokenFetched);
 
-    // Store new token in Supabase KV table
-    await supabase.from("kv").upsert([{ key: installation_id, value: { token: accessTokenFetched.token, expires_at: now + 3600 } }]);
-    console.log("✅ GitHub access token fetched and stored");
+//     // Store new token in Supabase KV table
+//     await supabase.from("kv").upsert([{ key: installation_id, value: { token: accessTokenFetched.token, expires_at: now + 3600 } }]);
+//     console.log("✅ GitHub access token fetched and stored");
 
-    return accessTokenFetched.token;
-  } catch (error) {
-    console.error("Error processing request:", error);
-    return {
-      status: 500,
-      body: { error: "Internal server error" },
-    };
-  }
-}
+//     return accessTokenFetched.token;
+//   } catch (error) {
+//     console.error("Error processing request:", error);
+//     return {
+//       status: 500,
+//       body: { error: "Internal server error" },
+//     };
+//   }
+// }

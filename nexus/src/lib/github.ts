@@ -65,7 +65,6 @@ export const fetchUserInfo = async (username: string, installation_id: string): 
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/user-info?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
     );
-    // `http://localhost:3000/api/github/user-info?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -134,7 +133,6 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
     const reposResponse = await fetch(
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/user-repos?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
     );
-    // `http://localhost:3000/api/github/user-repos?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
     if (!reposResponse.ok) {
       console.error(`Error fetching repositories: ${reposResponse.status} ${reposResponse.statusText}`);
@@ -173,7 +171,6 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
           const commitResponse = await fetch(
             `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/repo-commits?repoFullName=${encodeURIComponent(username + "/" + repo.name)}&owner=${encodeURIComponent(username)}&installation_id=${installation_id}`,
           );
-          // `http://localhost:3000/api/github/repo-commits?repoFullName=${encodeURIComponent(username + "/" + repo.name)}&owner=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
           if (commitResponse.ok) {
             const commitData = await commitResponse.json();
@@ -194,7 +191,6 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
         const contributionsResponse = await fetch(
           `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/user-contributions?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
         );
-        // `http://localhost:3000/api/github/user-contributions?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
         if (contributionsResponse.ok) {
           const contributionsData = await contributionsResponse.json();
@@ -209,7 +205,6 @@ export const fetchGitHubUserData = async (username: string, installation_id: str
         const issuesResponse = await fetch(
           `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/user-issues?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
         );
-        // `http://localhost:3000/api/github/user-issues?username=${encodeURIComponent(username)}&installation_id=${installation_id}`,
 
         if (issuesResponse.ok) {
           const issuesData = await issuesResponse.json();

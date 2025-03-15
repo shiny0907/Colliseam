@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 import Image from "next/image";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { Radar } from "react-chartjs-2";
 import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend } from "chart.js";
+import { createClient } from "@/utils/supabase/client";
+import { FaCrown } from "react-icons/fa";
 
 // Register Chart.js components
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
@@ -17,9 +19,31 @@ export default function QuickFindCompatibility() {
   const [userData1, setUserData1] = useState<any>(null);
   const [userData2, setUserData2] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isProUser, setIsProUser] = useState(false);
 
   // Installation ID - in production, this should be retrieved from the user's session
   const installationId = "61874988";
+
+  // Check if user has pro subscription
+  useEffect(() => {
+    async function checkProStatus() {
+      const supabase = createClient();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (session?.user) {
+        const { data: subscription } = await supabase.from("subscriptions").select("tier").eq("user_id", session.user.id).single();
+
+        if (subscription) {
+          const hasPro = subscription.tier === "pro" || subscription.tier === "advanced";
+          setIsProUser(hasPro);
+        }
+      }
+    }
+
+    checkProStatus();
+  }, []);
 
   async function calculateCompatibility() {
     if (!user1 || !user2) {
@@ -32,9 +56,7 @@ export default function QuickFindCompatibility() {
       setError(null);
 
       // Call the API endpoint
-      const response = await fetch(
-        `/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`,
-      );
+      const response = await fetch(`/api/github/user-compatibility?user1=${user1}&user2=${user2}&installation_id=${installationId}`);
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -148,6 +170,11 @@ export default function QuickFindCompatibility() {
               className="w-full rounded-full border border-blackLighter bg-blackLight px-4 py-2 text-white focus:border-primary focus:outline-none"
             />
           </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {isProUser ? <FaCrown className="text-yellow-400" /> : <span className="text-red-500">*</span>}
+          <div className="text-sm font-medium">{isProUser ? "Pro subscription active" : "Pro subscription required for private repositories"}</div>
         </div>
 
         <button
@@ -282,31 +309,66 @@ export default function QuickFindCompatibility() {
               <div className="text-lg font-semibold">Compatibility Analysis</div>
             </div>
             <div className="mt-4 text-gray-300">
-              <p>
-                This compatibility analysis evaluates how well two developers might work together based on their GitHub profiles. The overall score is
-                calculated from five key dimensions:
-              </p>
-              <ul className="mt-2 list-inside list-disc space-y-1">
-                <li>
-                  <span className="font-medium">Language Compatibility:</span> Shared programming languages and proficiency
-                </li>
-                <li>
-                  <span className="font-medium">Activity Compatibility:</span> Similar activity patterns and commitment levels
-                </li>
-                <li>
-                  <span className="font-medium">Experience Compatibility:</span> Complementary experience levels and expertise
-                </li>
-                <li>
-                  <span className="font-medium">Interest Compatibility:</span> Overlap in project topics and domains
-                </li>
-                <li>
-                  <span className="font-medium">Work Style Compatibility:</span> Similar approaches to collaboration and problem-solving
-                </li>
-              </ul>
-              <p className="mt-2">
-                Higher scores indicate greater potential for successful collaboration. Consider both the overall score and the individual dimensions
-                when evaluating potential team members.
-              </p>
+              {compatibilityResult.isAIEnhanced && compatibilityResult.details.aiInsights ? (
+                <div>
+                  <div className="mb-4 flex items-center gap-2">
+                    <FaCrown className="text-yellow-400" />
+                    <div className="font-medium text-yellow-400">AI-Enhanced Analysis</div>
+                  </div>
+                  
+                  <div className="mb-4">
+                    <h3 className="mb-2 text-lg font-semibold text-primary">Overall Analysis</h3>
+                    <p className="whitespace-pre-line">{compatibilityResult.details.aiInsights.detailedAnalysis}</p>
+                  </div>
+                  
+                  {compatibilityResult.details.aiInsights.recommendations && compatibilityResult.details.aiInsights.recommendations.length > 0 && (
+                    <div>
+                      <h3 className="mb-2 text-lg font-semibold text-primary">Recommendations for Effective Collaboration</h3>
+                      <ul className="list-inside list-disc space-y-2">
+                        {compatibilityResult.details.aiInsights.recommendations.map((rec: string, index: number) => (
+                          <li key={index} className="ml-2">{rec}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <p>
+                    This compatibility analysis evaluates how well two developers might work together based on their GitHub profiles. The overall score is
+                    calculated from five key dimensions:
+                  </p>
+                  <ul className="mt-2 list-inside list-disc space-y-1">
+                    <li>
+                      <span className="font-medium">Language Compatibility:</span> Shared programming languages and proficiency
+                    </li>
+                    <li>
+                      <span className="font-medium">Activity Compatibility:</span> Similar activity patterns and commitment levels
+                    </li>
+                    <li>
+                      <span className="font-medium">Experience Compatibility:</span> Complementary experience levels and expertise
+                    </li>
+                    <li>
+                      <span className="font-medium">Interest Compatibility:</span> Overlap in project topics and domains
+                    </li>
+                    <li>
+                      <span className="font-medium">Work Style Compatibility:</span> Similar approaches to collaboration and problem-solving
+                    </li>
+                  </ul>
+                  <p className="mt-2">
+                    Higher scores indicate greater potential for successful collaboration. Consider both the overall score and the individual dimensions
+                    when evaluating potential team members.
+                  </p>
+                  {!isProUser && (
+                    <div className="mt-4 rounded-lg border border-yellow-800 bg-yellow-900/30 p-4 text-yellow-200">
+                      <div className="flex items-center gap-2">
+                        <FaCrown className="text-yellow-400" />
+                        <p className="font-medium">Upgrade to Pro for AI-enhanced compatibility analysis and personalized collaboration recommendations.</p>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           </div>
         </div>

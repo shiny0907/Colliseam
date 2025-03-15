@@ -4,6 +4,17 @@
 
 The GitHub User Compatibility Algorithm analyzes two GitHub users' profiles and calculates a compatibility score that indicates how well they might work together. The algorithm evaluates five key dimensions of compatibility and produces both an overall score and detailed breakdowns for each dimension.
 
+## Pro Feature: Private Repository Analysis
+
+For users with a Pro subscription, the algorithm can include private repositories in the compatibility analysis. This provides a more comprehensive assessment by considering:
+
+- Private projects that may showcase specialized skills not visible in public repositories
+- More accurate language usage statistics that include proprietary code
+- Complete activity patterns that reflect work on both public and private projects
+- Full project interests that may be hidden in private repositories
+
+This feature is only available to Pro subscribers and requires authentication. When enabled, the compatibility scores will be more accurate for users who maintain significant private codebases.
+
 ## Compatibility Dimensions
 
 ### 1. Language Compatibility (25% of overall score)
@@ -88,10 +99,10 @@ This compatibility score can be used for:
 ## Limitations
 
 The algorithm has some inherent limitations:
-- Relies solely on GitHub data, which may not capture all aspects of compatibility
+- Relies primarily on GitHub data, which may not capture all aspects of compatibility
 - Cannot account for personal factors like communication style or personality
 - May be less accurate for users with limited GitHub activity
-- Does not consider private repositories or contributions
+- For free users, does not consider private repositories or contributions (Pro feature only)
 
 ## Conclusion
 

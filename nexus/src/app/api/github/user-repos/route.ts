@@ -7,6 +7,10 @@ export async function GET(request: NextRequest) {
     const username = searchParams.get("username");
     const installation_id = searchParams.get("installation_id");
 
+    // Get subscription status from headers (set by middleware)
+    const userSubscription = request.headers.get("x-user-subscription") || "basic";
+    const includePrivate = userSubscription === "pro" || userSubscription === "advanced";
+
     if (!username || !installation_id) {
       return NextResponse.json({ error: "Missing required parameters" }, { status: 400 });
     }
@@ -22,8 +26,14 @@ export async function GET(request: NextRequest) {
       Accept: "application/vnd.github.v3+json",
     };
 
+    // Determine which endpoint to use based on whether we want private repos
+    // For private repos, we need to use the authenticated user endpoint
+    const repoEndpoint = includePrivate
+      ? `https://api.github.com/user/repos?per_page=100&sort=updated`
+      : `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`;
+
     // Fetch user's repositories with additional details
-    const response = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`, {
+    const response = await fetch(repoEndpoint, {
       headers,
       next: { revalidate: 300 }, // Cache for 5 minutes
     });
@@ -34,9 +44,13 @@ export async function GET(request: NextRequest) {
 
     const repos = await response.json();
 
+    // Filter repos to only include those owned by the requested username
+    // This is necessary because the authenticated endpoint returns all repos the user has access to
+    const filteredRepos = includePrivate ? repos.filter((repo: any) => repo.owner.login.toLowerCase() === username.toLowerCase()) : repos;
+
     // For each repository, fetch topics
     const reposWithTopics = await Promise.all(
-      repos.map(async (repo: any) => {
+      filteredRepos.map(async (repo: any) => {
         try {
           // Fetch topics for this repository
           const topicsResponse = await fetch(`https://api.github.com/repos/${username}/${repo.name}/topics`, {
