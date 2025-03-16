@@ -6,6 +6,8 @@ import { Inter } from "next/font/google";
 
 import { HeroUIProvider } from "@heroui/react";
 
+import { Toaster } from "@/components/ui/sonner";
+
 const inter = Inter({ subsets: ["latin"] });
 
 import "./globals.css";
@@ -22,6 +24,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className={`${inter.className}`}>
         <main className={`no-scrollbar bg-bodybg`}>
           <HeroUIProvider>{children}</HeroUIProvider>
+          <Toaster position="top-center" />
           <Analytics />
           <SpeedInsights />
         </main>

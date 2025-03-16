@@ -9,6 +9,9 @@ import ConnectedNodes from "public/icons/profile-connected_nodes.svg";
 import AngledBrackets from "public/icons/profile-angled_brackets.svg";
 import ProfilePlus from "public/icons/profile-plus_w_circle.svg";
 import { availableTags } from "@/utils/data/tags";
+import { availableSkills } from "@/utils/data/skills";
+import { IoIosSearch } from "react-icons/io";
+import { toast } from "sonner";
 
 export default function SetupProfile() {
   /*
@@ -19,7 +22,8 @@ export default function SetupProfile() {
             - Question 5 (4.1): Select Projects
         
         Question 6: What are your skills + years of experience? 
-        Question 7: Everything is set
+        Question 7: Select tags you might be interested in.
+        Question 8: Everything is set
     */
 
   const [questionNumber, setQuestionNumber] = useState(1);
@@ -38,29 +42,48 @@ export default function SetupProfile() {
   const [availableProjects, setAvailableProjects] = useState<any>([]);
 
   const [skills, setSkills] = useState<string[]>([]);
-  const [availableSkills, setAvailableSkills] = useState<string[]>([
-    "Game development",
-    "Backend",
-    "Fullstack",
-    "Frontend",
-    "Mobile development",
-    "AI",
-    "Data Science",
-    "Cybersecurity",
-    "UI/UX",
-  ]);
 
   const [tags, setTags] = useState<string[]>([]);
 
+  async function validateQuestion() {
+    switch (questionNumber) {
+      case 1:
+        if (username.trim() === "" || displayname.trim() === "") {
+          toast.error("Please enter your username and displayname");
+          return false;
+        }
+        return true;
+      case 2:
+        return true;
+      case 3:
+        return true;
+      case 4:
+        return true;
+      case 5:
+        return true;
+      case 6:
+        return true;
+      case 7:
+        return true;
+      case 8:
+        return true;
+    }
+  }
+
   async function back() {
     if (questionNumber === 1) return;
+    if (!(await validateQuestion())) return;
     setQuestionNumber((prev) => prev - 1);
   }
   async function next() {
-    // if (questionNumber === 2) return;
+    if (questionNumber === 8) return;
+    if (!(await validateQuestion())) return;
     setQuestionNumber((prev) => prev + 1);
   }
-  async function submit() {}
+  async function submit() {
+    if (!(await validateQuestion())) return;
+    toast.success("Profile setup completed");
+  }
 
   useEffect(() => {
     return () => {
@@ -82,6 +105,7 @@ export default function SetupProfile() {
     <div className="flex h-screen w-full items-center justify-center">
       <SetupModal
         className=""
+        questionNumber={questionNumber}
         back={back}
         next={next}
         submit={submit}
@@ -96,7 +120,9 @@ export default function SetupProfile() {
                   ? "40%"
                   : questionNumber === 5
                     ? "30%"
-                    : "50%"
+                    : questionNumber === 6
+                      ? "30%"
+                      : "50%"
         }
         height={
           questionNumber === 1
@@ -109,7 +135,9 @@ export default function SetupProfile() {
                   ? "75%"
                   : questionNumber === 5
                     ? "75%"
-                    : "75%"
+                    : questionNumber === 6
+                      ? "75%"
+                      : "75%"
         }
       >
         {questionNumber === 1 && (
@@ -137,7 +165,9 @@ export default function SetupProfile() {
         {questionNumber === 3 && <SetupRoleType role={role} roleType={roleType} setRoleType={setRoleType} />}
         {questionNumber === 4 && <SetupProjects projectPurpose={projectPurpose} setProjectPurpose={setProjectPurpose} />}
         {questionNumber === 5 && <SetupChooseProjects availableProjects={availableProjects} projects={projects} setProjects={setProjects} />}
-        {questionNumber === 6 && <SetupSkills availableSkills={availableSkills} skills={skills} setSkills={setSkills} />}
+        {questionNumber === 6 && <SetupSkills skills={skills} setSkills={setSkills} />}
+        {questionNumber === 7 && <SetupTags tags={tags} setTags={setTags} />}
+        {questionNumber === 8 && <SetupComplete />}
       </SetupModal>
     </div>
   );
@@ -146,6 +176,7 @@ export default function SetupProfile() {
 function SetupModal({
   children,
   className,
+  questionNumber,
   back,
   next,
   submit,
@@ -154,6 +185,7 @@ function SetupModal({
 }: {
   children: React.ReactNode;
   className?: string;
+  questionNumber: number;
   back?: () => void;
   next?: () => void;
   submit?: () => void;
@@ -171,8 +203,8 @@ function SetupModal({
           <button className="rounded-full bg-blackLight px-3 py-2 text-white" onClick={back}>
             Back
           </button>
-          <button className="rounded-full bg-primary px-4 py-2 text-white" onClick={next}>
-            Next
+          <button className="rounded-full bg-primary px-4 py-2 text-white" onClick={questionNumber === 8 ? submit : next}>
+            {questionNumber === 8 ? "Submit" : "Next"}
           </button>
         </div>
       </div>
@@ -537,7 +569,10 @@ function SetupChooseProjects({
   );
 }
 
-function SetupSkills({ availableSkills, skills, setSkills }: { availableSkills: string[]; skills: string[]; setSkills: (skills: string[]) => void }) {
+function SetupSkills({ skills, setSkills }: { skills: string[]; setSkills: (skills: string[]) => void }) {
+  const [listSkills, setListSkills] = useState<string[]>(availableSkills);
+  const [query, setQuery] = useState("");
+
   const toggleSkill = (skill: string) => {
     // Check if skill is already selected
     const isSelected = skills.includes(skill);
@@ -555,15 +590,48 @@ function SetupSkills({ availableSkills, skills, setSkills }: { availableSkills: 
     return skills.includes(skill);
   };
 
+  const updateSearchQuery = (newQuery: string) => {
+    setQuery(newQuery);
+
+    if (newQuery.trim() === "") {
+      setListSkills(availableSkills);
+      return;
+    }
+
+    const filteredSkills = availableSkills.filter((skill) => skill.toLowerCase().includes(newQuery.toLowerCase()));
+
+    setListSkills(filteredSkills);
+  };
+
   return (
     <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col">
-        <div className="flex w-full space-x-8">
+      <div className="flex h-full w-full flex-col space-y-4">
+        <div className="flex w-full items-center justify-between space-x-4">
           <h1>Skills</h1>
+          <div className="w-1/2">
+            <nav className="flex items-center justify-between gap-5">
+              <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
+                <label className="cursor-pointer" htmlFor="searchInput">
+                  <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
+                </label>
+                <input
+                  id="searchInput"
+                  placeholder="Search"
+                  value={query}
+                  onChange={(e) => {
+                    updateSearchQuery(e.target.value);
+                  }}
+                  type="text"
+                  className="w-full flex-1 border-none bg-transparent py-2 text-sm text-white outline-none"
+                  // className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                />
+              </div>
+            </nav>
+          </div>
         </div>
-        <div className="flex h-full w-full flex-col items-center justify-center">
-          <div className="flex w-full flex-wrap gap-2">
-            {availableSkills.map((skill) => (
+        <div className="scrollbar-thin flex h-[23rem] w-full flex-col items-center overflow-y-auto">
+          <div className="flex h-full w-full flex-wrap gap-2">
+            {listSkills.map((skill) => (
               <button
                 key={skill}
                 className={`rounded-full border bg-blackLight px-4 py-2 text-sm transition-all duration-300 ease-in-out hover:bg-blackLight/50 ${isSkillSelected(skill) ? "border-primary" : "border-transparent"}`}
@@ -574,6 +642,97 @@ function SetupSkills({ availableSkills, skills, setSkills }: { availableSkills: 
             ))}
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function SetupTags({ tags, setTags }: { tags: string[]; setTags: (tags: string[]) => void }) {
+  const [listTags, setListTags] = useState<string[]>(availableTags);
+  const [query, setQuery] = useState("");
+
+  const toggleTag = (tag: string) => {
+    // Check if tag is already selected
+    const isSelected = tags.includes(tag);
+
+    if (isSelected) {
+      // Remove tag if already selected
+      setTags(tags.filter((s) => s !== tag));
+    } else {
+      // Add tag if not selected
+      setTags([...tags, tag]);
+    }
+  };
+
+  const isTagSelected = (tag: string) => {
+    return tags.includes(tag);
+  };
+
+  const updateSearchQuery = (newQuery: string) => {
+    setQuery(newQuery);
+
+    if (newQuery.trim() === "") {
+      setListTags(availableTags);
+      return;
+    }
+
+    const filteredTags = availableTags.filter((tag) => tag.toLowerCase().includes(newQuery.toLowerCase()));
+
+    setListTags(filteredTags);
+  };
+
+  return (
+    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
+      <div className="flex h-full w-full flex-col space-y-4">
+        <div className="flex w-full items-center justify-between space-x-4">
+          <h1>Select up to 10 tags that interest you</h1>
+          <div className="w-1/2">
+            <nav className="flex items-center justify-between gap-5">
+              <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
+                <label className="cursor-pointer" htmlFor="searchInput">
+                  <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
+                </label>
+                <input
+                  id="searchInput"
+                  placeholder="Search"
+                  value={query}
+                  onChange={(e) => {
+                    updateSearchQuery(e.target.value);
+                  }}
+                  type="text"
+                  className="w-full flex-1 border-none bg-transparent py-2 text-sm text-white outline-none"
+                  // className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
+                />
+              </div>
+            </nav>
+          </div>
+        </div>
+        <div className="scrollbar-thin flex h-[23rem] w-full flex-col items-center overflow-y-auto">
+          <div className="flex h-full w-full flex-wrap gap-2">
+            {listTags.map((tag) => (
+              <button
+                key={tag}
+                className={`rounded-full border bg-blackLight px-4 py-2 text-sm transition-all duration-300 ease-in-out hover:bg-blackLight/50 ${isTagSelected(tag) ? "border-primary" : "border-transparent"}`}
+                onClick={() => toggleTag(tag)}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SetupComplete() {
+  return (
+    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
+      <div className="flex h-full w-full flex-col space-y-4">
+        <div className="flex w-full items-center justify-between space-x-4">
+          <h1>Setup Complete</h1>
+        </div>
+        <div className="flex h-full w-full items-center justify-center">{/* Check animation */}</div>
       </div>
     </div>
   );
