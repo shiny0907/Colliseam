@@ -227,7 +227,7 @@ export function BellFilled() {
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={2.5}
-        d="M15.556 33.485C16.736 34.427 18.293 35 20 35c1.708 0 3.265-.573 4.445-1.515M7.513 28.636c-.703 0-1.095-1.104-.67-1.717.986-1.423 1.938-3.51 1.938-6.024l.04-3.642C8.822 10.486 13.828 5 20.002 5c6.264 0 11.342 5.567 11.342 12.433l-.04 3.462c0 2.53.919 4.63 1.865 6.053.409.615.015 1.688-.679 1.688H7.513Z"
+        d="M15.556 33.485C16.736 34.427 18.293 35 20 35c1.708 0 3.265-.573 4.444-1.515M7.513 28.636c-.703 0-1.095-1.104-.67-1.717.986-1.423 1.938-3.51 1.938-6.024l.04-3.642C8.822 10.486 13.828 5 20.002 5c6.264 0 11.342 5.567 11.342 12.433l-.04 3.462c0 2.53.919 4.63 1.865 6.053.409.615.015 1.688-.679 1.688H7.513Z"
       />
     </svg>
   );
@@ -256,6 +256,39 @@ export function MagnifyingGlassFilled() {
         stroke-linecap="round"
         stroke-linejoin="round"
       />
+    </svg>
+  );
+}
+
+export function Announcements() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-7"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <line x1="9" y1="10" x2="15" y2="10" />
+    </svg>
+  );
+}
+
+export function AnnouncementsFilled() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      stroke="none"
+      className="size-7"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <line x1="9" y1="10" x2="15" y2="10" stroke="white" strokeWidth="2" />
     </svg>
   );
 }

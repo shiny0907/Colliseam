@@ -6,7 +6,7 @@ import { accountExists } from "@/utils/supabase/checks/functs";
 import Link from "next/link";
 
 import Image from "next/image";
-import NexusLogoWebp from "../../../../public/nexusbrand/newLogo.png";
+import NexusLogoWebp from "public/nexusbrand/newLogo.png";
 import ColliseamLogo from "public/brand/c_logo-withtext.svg";
 
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
