@@ -16,12 +16,12 @@ const FeatureSec = () => {
           {[
             {
               title: "Tailored to Your Interests",
-              content: "Nexus curates projects that align with your interests, ensuring you always find something that excites you.",
+              content: "Colliseam curates projects that align with your interests, ensuring you always find something that excites you.",
               image: ProjectManagement,
             },
             {
               title: "Flexible Opportunities",
-              content: "From small, passion-driven endeavors to large-scale collaborations, Nexus offers projects that suit your needs.",
+              content: "From small, passion-driven endeavors to large-scale collaborations, Colliseam offers projects that suit your needs.",
               image: Goal,
             },
             {

@@ -5,14 +5,27 @@ import { useContext } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 
-import { Home, HomeFilled, Explore, ExploreFilled, Project, ProjectFilled, Messages, MessagesFilled, Bell, BellFilled } from "./icons";
+import {
+  Home,
+  HomeFilled,
+  Explore,
+  ExploreFilled,
+  Project,
+  ProjectFilled,
+  Messages,
+  MessagesFilled,
+  Bell,
+  BellFilled,
+  MagnifyingGlassThin,
+  MagnifyingGlassFilled,
+} from "./icons";
 import { IoGrid, IoGridOutline } from "react-icons/io5";
 
 import CreatePost from "../../functionality/createpost/CreatePost";
 import ToolsGrid from "../tools/ToolsGrid";
-import { Tooltip } from "@nextui-org/tooltip";
+import { Tooltip } from "@heroui/tooltip";
 
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 
@@ -43,10 +56,10 @@ export default function LeftPnlSect1() {
             filledImage: <ExploreFilled />,
           },
           {
-            url: "/projects",
+            url: "/projects/quickfind",
             name: "Projects",
-            image: <Project />,
-            filledImage: <ProjectFilled />,
+            image: <MagnifyingGlassThin />,
+            filledImage: <MagnifyingGlassFilled />,
           },
           {
             url: "/messages",
@@ -110,8 +123,8 @@ export default function LeftPnlSect1() {
         </button>
 
         {/* Tools/Navigation */}
-        <button
-          onClick={() => router.push(`/seamai`)}
+        {/* <button
+          onClick={onOpen2}
           className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${
             isOpen2 ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"
           }`}
@@ -127,13 +140,13 @@ export default function LeftPnlSect1() {
               ],
               content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
             }}
-            content={"SeamAI Dashboard"}
+            content={"Tools"}
           >
             <div className="flex size-8 items-center justify-center">
               {isOpen2 ? <IoGrid className={!isOpen2 ? "hidden" : ""} /> : <IoGridOutline className={isOpen2 ? "hidden text-xl" : "text-xl"} />}
             </div>
           </Tooltip>
-        </button>
+        </button> */}
 
         <Tooltip
           offset={25}

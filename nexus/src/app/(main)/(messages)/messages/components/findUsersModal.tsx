@@ -1,8 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Autocomplete, AutocompleteItem, Avatar, Button } from "@nextui-org/react";
-import { useInfiniteScroll } from "@nextui-org/use-infinite-scroll";
+import { Autocomplete, AutocompleteItem, Avatar, Button } from "@heroui/react";
+import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
 import { useProfilesList } from "./useProfilesList";
 // import { createChat } from "@/utils/processes/messageFunctions";
 import { useUser } from "@/lib/store/user";
@@ -109,7 +109,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
             >
               {(item) => (
                 // @ts-expect-error
-                <AutocompleteItem key={item.id} textValue={item.username}>
+                (<AutocompleteItem key={item.id} textValue={item.username}>
                   <div className="flex items-center justify-between text-white">
                     <div className="flex items-center gap-2">
                       <Avatar
@@ -132,7 +132,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
                       Message
                     </Button>
                   </div>
-                </AutocompleteItem>
+                </AutocompleteItem>)
               )}
             </Autocomplete>
           </div>

@@ -16,53 +16,53 @@ interface Tool {
 
 const defaultTools: Tool[] = [
   {
-    id: "project-review",
-    name: "Project Review",
-    description: "Use AI to review your project and suggest improvements",
-    iconName: "FiTerminal",
+    id: "quickfind-collaborators",
+    name: "Quick Find",
+    description: "Quicky find collaborators to join your projects.",
+    iconName: "FiSearch",
   },
-  {
-    id: "database",
-    name: "Database",
-    description: "Manage and query databases",
-    iconName: "FiDatabase",
-  },
-  {
-    id: "layers",
-    name: "Layers",
-    description: "Manage application layers and components",
-    iconName: "FiLayers",
-  },
-  {
-    id: "code",
-    name: "Code Editor",
-    description: "Write and edit code",
-    iconName: "FiCode",
-  },
-  {
-    id: "cloud",
-    name: "Cloud",
-    description: "Manage cloud resources and services",
-    iconName: "FiCloud",
-  },
-  {
-    id: "packages",
-    name: "Packages",
-    description: "Manage project dependencies",
-    iconName: "FiBox",
-  },
-  {
-    id: "system",
-    name: "System",
-    description: "Monitor system resources",
-    iconName: "FiCpu",
-  },
-  {
-    id: "settings",
-    name: "Settings",
-    description: "Configure system preferences and options",
-    iconName: "FiSettings",
-  },
+  // {
+  //   id: "database",
+  //   name: "Database",
+  //   description: "Manage and query databases",
+  //   iconName: "FiDatabase",
+  // },
+  // {
+  //   id: "layers",
+  //   name: "Layers",
+  //   description: "Manage application layers and components",
+  //   iconName: "FiLayers",
+  // },
+  // {
+  //   id: "code",
+  //   name: "Code Editor",
+  //   description: "Write and edit code",
+  //   iconName: "FiCode",
+  // },
+  // {
+  //   id: "cloud",
+  //   name: "Cloud",
+  //   description: "Manage cloud resources and services",
+  //   iconName: "FiCloud",
+  // },
+  // {
+  //   id: "packages",
+  //   name: "Packages",
+  //   description: "Manage project dependencies",
+  //   iconName: "FiBox",
+  // },
+  // {
+  //   id: "system",
+  //   name: "System",
+  //   description: "Monitor system resources",
+  //   iconName: "FiCpu",
+  // },
+  // {
+  //   id: "settings",
+  //   name: "Settings",
+  //   description: "Configure system preferences and options",
+  //   iconName: "FiSettings",
+  // },
 ];
 
 function SortableItem({ tool, onToolClick }: { tool: Tool; onToolClick: (id: string) => void }) {
@@ -171,8 +171,10 @@ export default function ToolsGrid({ onClose }: { onClose: () => void }) {
 
   const handleToolClick = (toolId: string) => {
     console.log(`Selected tool: ${toolId}`);
-    router.push(`/tools`); // Redirect to the tools page, change this later to /tools/[toolId]
-    // TODO: Implement tool selection logic. Redirect to the selected tool
+    if (toolId === "quickfind-collaborators") {
+      router.push(`/projects/quickfind`);
+    }
+    // router.push(`/tools`); // Redirect to the tools page, change this later to /tools/[toolId]
     onClose();
   };
 

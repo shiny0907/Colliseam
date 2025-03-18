@@ -4,11 +4,15 @@ import { useState, useEffect } from "react";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
+import { useUser } from "@/lib/store/user";
+import { useGithub } from "@/lib/store/github";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const supabase = createClient();
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
+  const { user } = useUser();
+  const { clearGithub } = useGithub();
 
   useEffect(() => {
     const checkAdminStatus = async () => {
@@ -27,6 +31,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
 
   const logout = async () => {
     const { data, error } = await supabase.auth.signOut();
+    clearGithub();
     if (error) console.error("Error logging out:", error);
     window.location.href = "/accounts/login";
   };

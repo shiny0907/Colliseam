@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 import type { Area, AreaContextValue, HeaderData, PostEntries, TagsContextValue } from "@/app/(main)/ui/functionality/createpost/types";
 import { useUser } from "@/lib/store/user";
 
-import { Modal, ModalContent } from "@nextui-org/react";
+import { Modal, ModalContent } from "@heroui/react";
 import { toast } from "sonner";
 export default function createPost({ closeCreatePost, projectID }: { closeCreatePost: Function; projectID: any }) {
   const createPostRef = useRef<HTMLFormElement | null>(null);

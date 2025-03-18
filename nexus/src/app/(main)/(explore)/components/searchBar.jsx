@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { Autocomplete, AutocompleteItem, AutocompleteSection } from "@nextui-org/react";
+import { Autocomplete, AutocompleteItem, AutocompleteSection } from "@heroui/react";
 import { useAsyncList } from "@react-stately/data";
 import { SearchIcon } from "@/app/(main)/ui/components/miscIcons";
 import { IoIosSearch } from "react-icons/io";

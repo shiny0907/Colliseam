@@ -2,26 +2,27 @@
 
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import CreateKanbanSection from "./CreateKanbanSection";
+import { useRouter } from "next/navigation";
 import React from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Image from "next/image";
+import { useNavigation } from "@/lib/store/navigation";
+import { useProject } from "@/app/(main)/project/context/ProjectContext";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
 
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
-
-export default function CreateTask({ projectName, sectionTitle, category, chName, onClose }) {
+export default function CreateTask({ columnID, onClose }: { columnID: number; onClose: () => void; channelID: number }) {
   const supabase = createClient();
-  // const pathname = usePathname()
+  const { channelID } = useNavigation();
+  const { project } = useProject();
   const router = useRouter();
-  const [taskTitle, setTaskTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [tags, setTags] = useState([]);
-  const [assignedMembers, setAssignedMembers] = useState([]);
-  const [dueDate, setDueDate] = useState(null);
-  const [priority, setPriority] = useState("low");
-  const [members, setMembers] = useState([]);
+  const [taskTitle, setTaskTitle] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
+  const [tags, setTags] = useState<string[]>([]);
+  const [assignedMembers, setAssignedMembers] = useState<any>([]);
+  const [dueDate, setDueDate] = useState<Date | null>(null);
+  const [priority, setPriority] = useState<"low" | "mid" | "high">("low");
+  const [members, setMembers] = useState<any>([]);
 
   useEffect(() => {
     // let sectionTitlee = pathname.split("/")[5];
@@ -29,8 +30,8 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
       try {
         const { data: projectMembers, error } = await supabase
           .from("project_members")
-          .select("user_id, profiles (id, username, avatar_url)")
-          .eq("project_id", projectName);
+          .select("user_id, profiles (id, username, avatar_url)") // @ts-expect-error
+          .eq("project_id", project?.id);
         if (error) throw error;
 
         const memberData = projectMembers.map((member) => member.profiles);
@@ -41,30 +42,28 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
     };
 
     fetchMembers();
-  }, [projectName]);
+  }, [project?.id]);
 
-  const handleAssignMember = (member) => {
+  const handleAssignMember = (member: any) => {
     if (!assignedMembers.includes(member)) {
       setAssignedMembers([...assignedMembers, member]);
     }
   };
 
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-
-  const createSection = async () => {
+  const createTask = async () => {
     try {
+      // @ts-expect-error
       const { error } = await supabase.from("kanban_board").insert([
         {
-          sectionTitle: sectionTitle,
-          pairedChannel: chName,
           title: taskTitle,
           description: description,
           tags: tags,
           assignedMembers: assignedMembers,
-          pairedCategory: category,
-          pairedProject: projectName,
           priorityLevel: priority,
           dueDate: dueDate,
+          column: columnID,
+          paired_channel: channelID,
+          project_id: project?.id,
         },
       ]);
       if (error) {
@@ -72,11 +71,6 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
       }
       if (!error) {
         onClose();
-        {
-          {
-            edit_1;
-          }
-        } // Refresh the page after creating a task
         router.refresh();
       }
     } catch (error) {
@@ -84,7 +78,7 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
     }
   };
 
-  const handleTagInput = (e) => {
+  const handleTagInput = (e: any) => {
     if (e.key === "Enter" && e.target.value.trim() !== "") {
       if (tags.length < 5) {
         setTags([...tags, e.target.value.trim()]);
@@ -95,7 +89,7 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
     }
   };
 
-  const removeTag = (indexToRemove) => {
+  const removeTag = (indexToRemove: number) => {
     setTags(tags.filter((_, index) => index !== indexToRemove));
   };
 
@@ -137,7 +131,7 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
               </button>
             </DropdownTrigger>
             <DropdownMenu
-              onAction={(key) => setPriority(key)}
+              onAction={(key) => setPriority(key as "low" | "mid" | "high")}
               aria-label="Priority Selection"
               className="z-0 rounded-2xl border-2 border-blackLighter bg-black"
             >
@@ -177,7 +171,7 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
               </button>
             </DropdownTrigger>
             <DropdownMenu className="rounded-3xl border-2 border-blackLighter bg-black">
-              {members.map((member, index) => (
+              {members.map((member: any, index: number) => (
                 <DropdownItem key={index} onClick={() => handleAssignMember(member)}>
                   <div className="flex items-center rounded-full text-white hover:bg-blackLight">
                     <Image
@@ -194,25 +188,19 @@ export default function CreateTask({ projectName, sectionTitle, category, chName
             </DropdownMenu>
           </Dropdown>
           <div className="text-white">
-            {assignedMembers.map((member, index) => (
+            {assignedMembers.map((member: any, index: number) => (
               <span key={index} className="mr-2 inline-block rounded-full bg-gray-700 px-2 py-1 text-white">
                 {member.username}
               </span>
             ))}
           </div>
           <div className="flex w-full justify-center">
-            <button onClick={createSection} className="w-1/2 rounded-full bg-primary px-2 py-1 font-bold text-white">
+            <button onClick={createTask} className="w-1/2 rounded-full bg-primary px-2 py-1 font-bold text-white">
               Create
             </button>
           </div>
         </div>
       </div>
-
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
-        <ModalContent>
-          {(onClose) => <CreateKanbanSection projectName={prjName} category={category} chName={chName} onClose={onClose} />}
-        </ModalContent>
-      </Modal>
     </>
   );
 }

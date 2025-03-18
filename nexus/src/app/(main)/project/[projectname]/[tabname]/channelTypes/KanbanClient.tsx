@@ -2,29 +2,29 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import TaskCard from "@/app/(main)/project/components/taskCard";
-import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanSection";
-import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
+import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanColumn";
+// import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";
 import kanban from "../../../../../../../public/icons/project-kanban.svg";
 
-export default function KanbanClient({ prjName, category, chName, boards, numSections }) {
-  const [sectionTitle, setSectionTitle] = useState("");
-
+export default function KanbanClient({ channelID, boards, numSections }: { channelID: number; boards: any; numSections: number }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOpen2, setIsOpen2] = useState(false);
   const changeOpen = () => {
     setIsOpen2(!isOpen2);
   };
 
-  // Group boards by sectionTitle
-  const groupedBoards = boards.reduce((acc, board) => {
-    if (!acc[board.sectionTitle]) {
-      acc[board.sectionTitle] = [];
-    }
-    acc[board.sectionTitle].push(board);
-    return acc;
-  }, {});
+  const [columnID, setColumnID] = useState(0);
+  const [chosenColumnID, setChosenColumnID] = useState(0);
+
+  const changeColumnID = (id: number) => {
+    setColumnID(id);
+  };
+
+  const changeChosenColumnID = (id: number) => {
+    setChosenColumnID(id);
+  };
 
   return (
     <>
@@ -32,7 +32,7 @@ export default function KanbanClient({ prjName, category, chName, boards, numSec
         <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
           <div className="flex items-center gap-2">
             <Image alt="Kanban Icon" className="size-6" src={kanban} />
-            <h1 className="text-lg font-bold">{chName}</h1>
+            <h1 className="text-lg font-bold">{boards.project_channels.channel_name}</h1>
           </div>
         </nav>
 
@@ -47,8 +47,7 @@ export default function KanbanClient({ prjName, category, chName, boards, numSec
                 </h1>
                 <button
                   onClick={() => {
-                    onOpen;
-                    onOpenChange(false);
+                    onOpen();
                   }}
                   className="rounded-full bg-primary px-4 py-2 font-bold text-white"
                 >
@@ -58,14 +57,14 @@ export default function KanbanClient({ prjName, category, chName, boards, numSec
             )}
             {numSections !== 0 && (
               <>
-                {Object.entries(groupedBoards).map(([sectionTitle, boards]) => (
-                  <div key={sectionTitle} className={`flex h-auto w-full flex-grow flex-col space-y-2 overflow-x-scroll`}>
+                {boards.map((board: any) => (
+                  <div key={board.id} className={`flex h-auto w-full flex-grow flex-col space-y-2 overflow-x-scroll`}>
                     <div className="mb-2 flex w-full items-center justify-between">
-                      <h1 className="text-lg font-bold text-white">{sectionTitle}</h1>
+                      <h1 className="text-lg font-bold text-white">{board.kanban_board_column.title}</h1>
                       <button
                         onClick={() => {
-                          changeOpen();
-                          setSectionTitle(sectionTitle);
+                          // changeOpen();
+                          alert("This feature is not yet available.");
                         }}
                       >
                         <svg className="stroke-white/50" width="20" height="20" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +72,7 @@ export default function KanbanClient({ prjName, category, chName, boards, numSec
                         </svg>
                       </button>
                     </div>
-                    {boards.map((board) => (
+                    {boards.map((board: any) => (
                       <div key={board.id} className={`flex space-x-4`}>
                         <TaskCard
                           title={board?.title}
@@ -102,15 +101,13 @@ export default function KanbanClient({ prjName, category, chName, boards, numSec
       </div>
 
       <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
-        <ModalContent>
-          {(onClose) => <CreateKanbanSection projectName={prjName} category={category} chName={chName} onClose={onClose} />}
-        </ModalContent>
+        <ModalContent>{(onClose) => <CreateKanbanSection channelID={channelID} onClose={onClose} />}</ModalContent>
       </Modal>
-      <Modal isOpen={isOpen2} onOpenChange={changeOpen} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
+      {/* <Modal isOpen={isOpen2} onOpenChange={changeOpen} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
         <ModalContent>
-          {(onClose) => <CreateTask projectName={prjName} sectionTitle={sectionTitle} category={category} chName={chName} onClose={onClose} />}
+          {(onClose) => <CreateTask columnID={chosenColumnID} channelID={channelID} onClose={onClose}  />}
         </ModalContent>
-      </Modal>
+      </Modal> */}
     </>
   );
 }

@@ -2,7 +2,7 @@ import { createClient } from "@/utils/supabase/server";
 import Panel1Client from "@/app/(main)/project/components/Panel1Client";
 import Image from "next/image";
 
-import { Avatar, AvatarGroup, Skeleton } from "@nextui-org/react";
+import { Avatar, AvatarGroup, Skeleton } from "@heroui/react";
 import AvatarGroupSkeleton from "@/app/(main)/project/components/AvatarGroupSkeleton";
 
 export default async function Panel1({ prjName }) {

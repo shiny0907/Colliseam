@@ -1,5 +1,5 @@
 import type { Config } from "tailwindcss";
-const { nextui } = require("@nextui-org/react");
+const { heroui } = require("@heroui/react");
 
 const config: Config = {
   darkMode: ["class"],
@@ -7,7 +7,7 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -80,10 +80,10 @@ const config: Config = {
         "fade-in": "fade-in 0.5s ease-out forwards"
       },
       darkMode: "class",
-      plugins: [nextui()],
+      plugins: [heroui()],
     },
   },
 
-  plugins: [nextui, require('@tailwindcss/typography'), require("autoprefixer"), require("tailwindcss-animate")],
+  plugins: [heroui, require('@tailwindcss/typography'), require("autoprefixer"), require("tailwindcss-animate")],
 };
 export default config;

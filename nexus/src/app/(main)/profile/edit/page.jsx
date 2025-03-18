@@ -6,7 +6,7 @@ import Image from "next/image";
 import BannerCard from "./components/bannerCard";
 import CharacterCounter from "@/app/ui/components/CharacterCounter";
 import { HiPlusSmall } from "react-icons/hi2";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import { useRouter } from "next/navigation";
 
 export default function EditProfile() {

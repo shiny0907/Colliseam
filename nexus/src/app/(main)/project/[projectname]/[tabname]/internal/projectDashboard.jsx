@@ -7,7 +7,7 @@ import RingChart from "../components/RingChart";
 import DashboardRightPanel from "../components/DashboardRightPanel";
 import TaskTable from "../components/TaskTable";
 import { FaChevronDown } from "react-icons/fa6";
-import { Skeleton } from "@nextui-org/react";
+import { Skeleton } from "@heroui/react";
 
 export default function Dashboard() {
     const supabase = createClient();

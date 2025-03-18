@@ -11,7 +11,7 @@ import Image from "next/image";
 // Components
 import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
 import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@heroui/react";
 
 // icons and assets
 import { FaArrowLeft, FaPlus } from "react-icons/fa6";
@@ -109,7 +109,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
     <>
       <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r border-r-blackLight bg-black text-white">
         <div>
-          <div className="flex items-center justify-between border-b border-blackLight px-5 py-3 text-xl font-bold">
+          <div className="flex items-center justify-between border-b border-blackLight px-5 py-4 text-xl font-bold">
             <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-full bg-blackLight`}>
               <h2>{projectInfo?.name}</h2>
             </Skeleton>

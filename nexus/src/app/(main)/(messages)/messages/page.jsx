@@ -1,5 +1,5 @@
 "use client";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import FindUsersModal from "../messages/components/findUsersModal";
 
 export default function Messages() {

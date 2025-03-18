@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import Logo from "../../../../../public/nexusbrand/newLogo.png";
+import ColliseamLogo from "public/brand/c_logo-withtextnbk.svg";
 import { FaFacebookF, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import SpecialButton from "./SpecialButton";
 
 const sections = [
   {
     title: "Contact",
-    items: ["Sansevarino 95, Trento (TN)", "0123456789", "info@nexdev.org"],
+    items: ["Sansevarino 95, Trento (TN)", "0123456789", "colliseam@colliseam.com"],
     isLink: false,
   },
   {
@@ -29,7 +30,7 @@ function Footer() {
       <footer id="contact" className="m-6 mb-0 rounded-[2rem] border border-white/10 bg-[#151515]">
         <div className="mx-auto flex w-[90vw] justify-between gap-32 py-10 xl:py-16">
           <div className="flex w-2/5 flex-col gap-8">
-            <Image src={Logo} className="w-36 xl:w-40 2xl:w-44 3xl:w-52 4xl:w-60" alt="Colliseam Logo in Footer" />
+            <Image src={ColliseamLogo} className="w-40 xl:w-44 2xl:w-44 3xl:w-52 4xl:w-60" alt="Colliseam Logo in Footer" />
             <p className="text-sm font-normal text-white/75 lg:text-base xl:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
               Colliseam is a platform that connects designers and developers to collaborate on innovative projects and grow together.
             </p>

@@ -10,7 +10,7 @@ import {
   TableCell,
   Button,
   Chip,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { Plus, Edit2, Trash2 } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { EditRoleModal } from "./EditRoleModal";

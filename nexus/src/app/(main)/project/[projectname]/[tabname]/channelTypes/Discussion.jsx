@@ -8,7 +8,7 @@ import { OpenMemberListIcon } from "@/app/(main)/(messages)/messages/components/
 import { BiSearch } from "react-icons/bi";
 import { FaChevronDown } from "react-icons/fa6";
 
-import { Avatar } from "@nextui-org/react";
+import { Avatar } from "@heroui/react";
 
 import { usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
 import { formatDistanceToNow } from "date-fns";

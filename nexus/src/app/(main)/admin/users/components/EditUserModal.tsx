@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Select, SelectItem } from "@nextui-org/react";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Select, SelectItem } from "@heroui/react";
 import { createClient } from "@/utils/supabase/client";
 
 interface EditUserModalProps {
@@ -183,7 +183,7 @@ export function EditUserModal({ isOpen, onClose, onSave, user, roles }: EditUser
             >
               {roles.map((role) => (
                 <SelectItem
-                  key={role.id}
+                  key={role.id} // @ts-expect-error
                   value={role.id}
                   className="text-white data-[hover=true]:bg-blackLight data-[selected=true]:bg-blackLight/90"
                 >

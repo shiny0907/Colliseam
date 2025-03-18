@@ -42,8 +42,8 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
         .from("project_stickynotes")
         .update({
           title: updatedNote.title,
-          content: updatedNote.content, // @ts-expect-error
-          color: updatedNote.color,
+          content: updatedNote.content,
+          color: updatedNote.color!,
           is_edited: true,
           is_pinned: updatedNote.is_pinned,
           width: updatedNote.width,

@@ -2,7 +2,7 @@
 //@ts-nocheck
 
 import Image from "next/image";
-import Google from "../../../../../public/icons/accounts-google.png";
+import Google from "public/icons/accounts-google.png";
 import { signInWithGoogle } from "@/app/login/action";
 
 export default function SignInWithGoogleButton({ className }: { className?: string }) {
