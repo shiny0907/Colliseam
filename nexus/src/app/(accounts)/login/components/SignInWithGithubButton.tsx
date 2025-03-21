@@ -1,7 +1,7 @@
 "use client";
 
 import { FaGithub, FaChevronLeft } from "react-icons/fa";
-import { signInWithGithub } from "@/app/login/action";
+import { signInWithGithub } from "@/app/(accounts)/login/action";
 
 export default function SignInWithGithubButton({ className }: { className?: string }) {
   return (

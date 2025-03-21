@@ -20,13 +20,13 @@ import { Accordion, AccordionItem } from "@heroui/accordion";
 // Images/Icons
 import { BiPlus, BiArrowBack } from "react-icons/bi";
 
-import Chat from "../../public/icons/landing-chat.svg";
-import Workflow from "../../public/icons/landing-workflow.svg";
-import Sync from "../../public/icons/landing-sync.svg";
+import Chat from "public/icons/landing-chat.svg";
+import Workflow from "public/icons/landing-workflow.svg";
+import Sync from "public/icons/landing-sync.svg";
 
-import CollaboratePic from "../../public/images/community.jpg";
-import UserDefaultPic from "../../public/images/default-jobs.jpg";
-import AboutUsPic from "../../public/images/AboutUsPic.png";
+import CollaboratePic from "public/images/community.jpg";
+import UserDefaultPic from "public/images/default-jobs.jpg";
+import AboutUsPic from "public/images/AboutUsPic.png";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";

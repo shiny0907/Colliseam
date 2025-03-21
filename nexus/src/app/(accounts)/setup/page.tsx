@@ -291,7 +291,11 @@ function SetupNames({
               type="text"
               id="username"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value.replace(/[^a-zA-Z0-9_]/g, "");
+
+                setUsername(e.target.value);
+              }}
               className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
             />
           </div>

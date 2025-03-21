@@ -5,15 +5,7 @@ import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = [
-  "/home",
-  "/projects/create",
-  "/projects/:projectId/:action",
-  "/projects/:id/edit",
-  "/accounts/settings",
-  "/accounts/logout",
-  "/seamai",
-];
+const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit", "/settings", "/logout", "/seamai"];
 
 async function checkUserLoggedIn(): Promise<boolean> {
   const supabase = createClient();
@@ -44,17 +36,10 @@ function addCorsHeaders(response: NextResponse) {
 export async function middleware(request: NextRequest) {
   console.log("Middleware running for path:", request.nextUrl.pathname);
 
-  const responsey = NextResponse.next();
-
   // Add global headers at the start
   let headers = new Headers(request.headers);
   headers.set("x-current-path", request.nextUrl.pathname);
   headers.set("x-current-searchparams", request.nextUrl.searchParams as any);
-
-  // console.log("Headers set in middleware:", {
-  //     path: headers.get("x-current-path"),
-  //     searchParams: headers.get("x-current-searchparams")
-  // });
 
   console.log("Current Path", request.nextUrl.pathname);
 
@@ -95,6 +80,16 @@ export async function middleware(request: NextRequest) {
     return addCorsHeaders(response);
   }
 
+  if (pathname.startsWith("/api/github")) {
+    if (request.method === "OPTIONS") {
+      const response = NextResponse.next();
+      response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+      response.headers.set("Pragma", "no-cache");
+      response.headers.set("Expires", "0");
+      return addCorsHeaders(response);
+    }
+  }
+
   // Skip middleware for static files and images
   if (pathname.startsWith("/_next/") || pathname.startsWith("/static/") || pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)) {
     return NextResponse.next();
@@ -113,7 +108,7 @@ export async function middleware(request: NextRequest) {
 
   const supabase = createClient();
   let userLoggedIn = await checkUserLoggedIn();
-  let username: string | null = null;
+  let accountSetup: boolean = false;
   let userInProject: boolean = false;
 
   const isProtectedRoute = protectedRoutes.some((route) => {
@@ -128,32 +123,20 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   if (user) {
-    const { data: userData, error: userError } = await supabase.from("profiles").select("username, aboutme").eq("id", user.id).single();
+    const { data: userData, error: userError } = await supabase.from("profiles").select("setup").eq("id", user.id).single();
 
     if (userError) {
       console.error("Error getting user:", userError);
       return NextResponse.error();
     }
-    username = userData.username;
+    accountSetup = userData.setup;
     headers.set("x-userdata-info", user?.id);
   }
 
   // Protected route checks
   if (isProtectedRoute && !userLoggedIn) {
-    return NextResponse.redirect(new URL("/accounts/login", request.url));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
-
-  // if (request.nextUrl.pathname === "/api/user_id") {
-  //   // Ensure user ID is available if the user is authenticated
-  //   const supabase = createClient();
-  //   const {
-  //     data: { user },
-  //   } = await supabase.auth.getUser();
-  //   console.log("User ID (middleware): ", user?.id);
-  //   if (user) {
-  //     responsey.headers.set("x-user-id", user.id);
-  //   }
-  // }
 
   if (pathname.includes("/project/")) {
     const projectName = pathname.split("/project/")[1]?.split("/")[0];
@@ -184,11 +167,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  if (userLoggedIn && pathname === "/accounts/login") {
+  if (userLoggedIn && pathname === "/login") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  if (!userLoggedIn && pathname === "/accounts/login") {
+  if (!userLoggedIn && pathname === "/login") {
     return NextResponse.next();
   }
 
@@ -196,12 +179,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  if (userLoggedIn && !username?.toString().includes("user0") && pathname === "/accounts/setup") {
-    return NextResponse.redirect(new URL(`/profile/${username}`, request.url));
-  }
-
-  if (userLoggedIn && username?.toString().includes("user0") && pathname.startsWith("/home")) {
-    return NextResponse.redirect(new URL("/accounts/setup", request.url));
+  if (userLoggedIn && !accountSetup) {
+    return NextResponse.redirect(new URL("/setup", request.url));
   }
 
   if (userLoggedIn && pathname === "/accounts/logout") {
@@ -209,7 +188,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!userLoggedIn && pathname.startsWith("/messages")) {
-    return NextResponse.redirect(new URL("/accounts/login", request.url));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   // Add headers to the response
@@ -223,16 +202,14 @@ export async function middleware(request: NextRequest) {
   headers.forEach((value, key) => {
     response.headers.set(key, value);
   });
-  //   console.log("Headers set in response:", {
-  //     "x-userdata-info": response.headers.get("x-userdata-info"),
-  //   });
-  //   console.log("Responsey headers:", responsey.headers);
+
   return await updateSession(request), response;
 }
 
 export const config = {
   matcher: [
     // "/api/user_id",
+    "/api/github/:path*",
     "/(api|trpc)(.*)",
     "/seamai/:path*",
     // Admin routes
@@ -246,5 +223,6 @@ export const config = {
     "/profile/:path*",
     // Root route
     "/",
+    "/setup",
   ],
 };

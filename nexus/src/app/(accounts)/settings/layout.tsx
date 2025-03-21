@@ -3,14 +3,12 @@ import { Metadata } from "next";
 import { createClient } from "@/utils/supabase/server";
 
 import LeftPanel from "@/app/(main)/ui/components/leftpanel";
-import SideNav from "@/app/accounts/settings/components/Sidenav";
 import { GlobalStateProvider } from "@/app/(main)/ui/statemanagement/GlobalContext";
-import Sidenav from "@/app/accounts/settings/components/Sidenav";
+import Sidenav from "@/app/(accounts)/settings/components/Sidenav";
 
 export const metadata: Metadata = {
-  title: "Nexus | Settings",
-  description:
-    "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
+  title: "Colliseam | Settings",
+  description: "Colliseam - Edit your account settings.",
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {

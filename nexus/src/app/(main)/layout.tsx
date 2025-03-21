@@ -4,7 +4,6 @@ import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
 import LoginModal from "./ui/components/LoginModal";
-import { Toaster } from "@/components/ui/sonner";
 import InitUser from "@/lib/store/InitUser";
 import { User } from "@supabase/supabase-js";
 import { Metadata } from "next";
@@ -43,7 +42,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <div className="relative flex md:flex md:flex-row">
           <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
           {children}
-          <Toaster position="top-center" />
           {/* @ts-expect-error */}
           <InitUser user={user as User} profile={data} />
           <LoginModal isSignedIn={!!user} />

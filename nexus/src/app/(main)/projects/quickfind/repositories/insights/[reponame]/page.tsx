@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { useEffect, useState } from "react";
-import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github";
+import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github/github";
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -140,7 +140,7 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
             <div>
               <p className="text-lg font-bold text-white">{owner.name || owner.login}</p>
               <p className="text-white">{owner.bio || "No bio available"}</p>
-              <p className="text-white">{"Email: " + owner.email || "No contact info available"}</p>
+              <p className="text-white">{"Email: " + (owner.email || "No contact info available")}</p>
               <p className="text-white">{"Location: " + owner.location || "No location available"}</p>
             </div>
           </div>
@@ -154,6 +154,9 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
             <p className="text-white">
               <span className="font-bold">Public Repos:</span> {owner.public_repos}
             </p>
+            <Link href={owner.html_url} className="text-white underline" target="_blank">
+              Visit Owner's Profile on GitHub
+            </Link>
           </div>
         </div>
 

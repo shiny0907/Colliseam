@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
   }
 
   // If no user session is found
-  return NextResponse.redirect(`${origin}/accounts/login`);
+  return NextResponse.redirect(`${origin}/login`);
 }
 
 async function manageGithubAppInstall(searchParams: URLSearchParams, code: string, state: string) {

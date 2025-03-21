@@ -1,12 +1,11 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 
-import { signup } from "@/app/login/action";
+import { signup } from "@/app/(accounts)/login/action";
 import { accountExists } from "@/utils/supabase/checks/functs";
 import Link from "next/link";
 
 import Image from "next/image";
-import NexusLogoWebp from "public/nexusbrand/newLogo.png";
 import ColliseamLogo from "public/brand/c_logo-withtext.svg";
 
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
@@ -191,7 +190,7 @@ export default function SignUpPage() {
             <h1 className="font-head mb-2 text-5xl font-bold">Join Us</h1>
             <p className="opacity-90">
               Already have an account?{" "}
-              <Link href="/accounts/login" className="text-primary hover:underline">
+              <Link href="/login" className="text-primary hover:underline">
                 Login
               </Link>
             </p>

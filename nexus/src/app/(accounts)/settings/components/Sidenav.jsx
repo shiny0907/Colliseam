@@ -10,41 +10,41 @@ export default function Sidenav() {
     "User Settings": [
       {
         name: "My Account",
-        href: "/accounts/settings/myaccount",
+        href: "/settings/myaccount",
         disabled: false,
       },
       {
         name: "Profile",
-        href: "/accounts/settings/profile",
+        href: "/settings/profile",
         disabled: false,
       },
     ],
     "App Settings": [
       {
         name: "Appearance",
-        href: "/accounts/settings/appearance",
+        href: "/settings/appearance",
         disabled: true,
       },
       {
         name: "Accessibility",
-        href: "/accounts/settings/accessibility",
+        href: "/settings/accessibility",
         disabled: true,
       },
       {
         name: "Language",
-        href: "/accounts/settings/language",
+        href: "/settings/language",
         disabled: true,
       },
     ],
     "Privacy & Activity": [
       {
         name: "Data",
-        href: "/accounts/settings/data",
+        href: "/settings/data",
         disabled: true,
       },
       {
         name: "Activity Privacy",
-        href: "/accounts/settings/activityprivacy",
+        href: "/settings/activityprivacy",
         disabled: true,
       },
     ],

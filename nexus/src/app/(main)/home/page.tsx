@@ -1,14 +1,7 @@
 import { Metadata } from "next";
 
-import CreatePostHome from "./components/createPostHome";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 import RightPanel from "./components/rightpanel";
-
-import Image from "next/image";
-// import Image1Bar from "../../../../public/images/post-chartsqr.png";
-// import Image2Add from "../../../../public/images/post-imgadd.png";
-// import Image3Smily from "../../../../public/images/post-smileyface.png";
-// import ShinyAvatar from "../../../../public/images/post-shinyavtr.webp";
 
 export const metadata: Metadata = {
   title: "Colliseam",

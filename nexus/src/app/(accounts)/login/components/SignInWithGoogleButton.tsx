@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Google from "public/icons/accounts-google.png";
-import { signInWithGoogle } from "@/app/login/action";
+import { signInWithGoogle } from "@/app/(accounts)/login/action";
 
 export default function SignInWithGoogleButton({ className }: { className?: string }) {
   return (
