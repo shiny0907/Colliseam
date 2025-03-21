@@ -1,6 +1,6 @@
 export default function QuickFindHelp() {
   return (
-    <div className="flex h-screen w-full flex-col p-4 text-white">
+    <div className="flex h-screen w-full flex-col p-4 px-12 text-white">
       <div className="flex w-full justify-center">
         <h1 className="text-3xl font-bold">QuickFind Help Page</h1>
       </div>

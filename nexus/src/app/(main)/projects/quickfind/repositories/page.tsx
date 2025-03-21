@@ -162,7 +162,7 @@ export default function QuickFindAddGithubRepos() {
   }
 
   return (
-    <div className="flex h-full w-5/6 flex-col p-4 text-white">
+    <div className="flex h-full flex-col p-4 px-12 text-white">
       <div className="mt-8 flex flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center justify-center">
           <h1 className="text-3xl font-bold">QuickFind</h1>

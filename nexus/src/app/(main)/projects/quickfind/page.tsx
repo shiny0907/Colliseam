@@ -5,7 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 import Link from "next/link";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button } from "@heroui/react";
+import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, Select, SelectItem } from "@heroui/react";
 import AuthorizeGithubApp from "./components/AuthorizeGithubApp";
 import { useUser, useProfile } from "@/lib/store/user";
 import { toast } from "sonner";
@@ -328,37 +328,47 @@ export default function QuickFind() {
 
   return (
     <>
-      <div className="flex h-full w-5/6 flex-col p-4 text-white">
+      <div className="flex h-full flex-col p-4 px-12 text-white">
         <div className="mt-8 flex flex-col items-center justify-center">
-          <div className="flex w-full flex-col items-center justify-center">
-            <h1 className="text-3xl font-bold">QuickFind</h1>
-            <p className="font-semibold text-white/50">Find publically available projects.</p>
+          <div className="mb-8 flex w-full flex-col items-center justify-center">
+            <h1 className="text-3xl font-bold">Find Projects</h1>
+            <p className="mt-2 font-semibold text-white/50">Finding projects made easy with QuickFind</p>
           </div>
           <div className="my-[2.15rem] flex w-full flex-col space-y-4">
             <div className="flex items-center justify-between space-x-4">
-              <Dropdown>
-                <DropdownTrigger>
-                  <Button className="rounded-full bg-blackLight/50 text-white/50">{searchByFilter}</Button>
-                </DropdownTrigger>
-                <DropdownMenu
-                  aria-label="Filter by"
-                  className="rounded-2xl border-blackLighter bg-black"
-                  onAction={(key) => updateSearchFilter(key.toString())}
-                >
-                  <DropdownItem key="Search by Colliseam" className="text-white hover:bg-blackLight/50">
-                    Colliseam Projects
-                  </DropdownItem>
-                  <DropdownItem key="Search by Github" className="text-white hover:bg-blackLight/50">
-                    Github Repositories
-                  </DropdownItem>
-                  <DropdownItem key="Search by Your Preferences" className="text-white hover:bg-blackLight/50">
-                    Your Preferences
-                  </DropdownItem>
-                  <DropdownItem key="Search by Username" className="text-white hover:bg-blackLight/50">
-                    Username
-                  </DropdownItem>
-                </DropdownMenu>
-              </Dropdown>
+              <Select
+                placeholder="Filter"
+                selectedKeys={[searchByFilter]}
+                className="w-auto py-3"
+                onChange={(e) => updateSearchFilter(e.target.value)}
+                renderValue={(items) => {
+                  return items.length > 0 ? (
+                    <div className="flex items-center gap-2">
+                      <div>{searchByFilter}</div>
+                    </div>
+                  ) : null;
+                }}
+                classNames={{
+                  base: "w-auto py-2.5",
+                  trigger: "bg-blackLight rounded-full py-2.5 min-h-0 h-auto data-[hover=true]:bg-blackLight/80",
+                  value: "text-white text-sm font-medium text-center",
+                  listbox: "bg-blackLight rounded-xl text-white",
+                  popoverContent: "bg-blackLight rounded-xl text-white",
+                }}
+              >
+                <SelectItem key="Search by Colliseam" aria-label="Search by Colliseam" className="text-white hover:bg-blackLight/50">
+                  Colliseam Projects
+                </SelectItem>
+                <SelectItem key="Search by Github" aria-label="Search by Github" className="text-white hover:bg-blackLight/50">
+                  Github Repositories
+                </SelectItem>
+                <SelectItem key="Search by Your Preferences" aria-label="Search by Your Preferences" className="text-white hover:bg-blackLight/50">
+                  Your Preferences
+                </SelectItem>
+                <SelectItem key="Search by Username" aria-label="Search by Username" className="text-white hover:bg-blackLight/50">
+                  Username
+                </SelectItem>
+              </Select>
               <nav className="flex w-full items-center justify-between gap-5">
                 <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
                   <label className="cursor-pointer" htmlFor="searchInput">
@@ -378,7 +388,7 @@ export default function QuickFind() {
                 {searchByFilter === "Search by Github" && (
                   <button
                     onClick={() => setShowAdvancedSearch(!showAdvancedSearch)}
-                    className="rounded-full bg-blackLight/50 px-4 py-2 text-white/50 hover:bg-blackLight"
+                    className="rounded-full bg-blackLight px-4 py-2.5 font-semibold text-white/50 hover:bg-blackLight"
                   >
                     {showAdvancedSearch ? "Hide Filters" : "Show Filters"}
                   </button>
@@ -425,7 +435,7 @@ export default function QuickFind() {
           </div>
         </div>
 
-        {loading ? (
+        {loading || loadingRecommendations ? (
           <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
             <BlueLoadingSpinner />
             <p className="text-white/50">Loading...</p>
@@ -439,18 +449,20 @@ export default function QuickFind() {
             {!linked ? <AuthorizeGithubApp step2={true} className="w-auto px-6" /> : <AuthorizeGithubApp className="w-auto px-6" />}
           </div>
         ) : (
-          <div className="flex space-x-4">
+          <div className="flex w-full flex-col justify-center space-x-4 space-y-2">
             <div className="flex w-full flex-col items-center justify-center space-y-2">
               {searchByFilter === "Search by Github" && recommendedRepos.length > 0 && !query && (
                 <div className="mb-6 w-full">
                   <h2 className="mb-4 text-xl font-bold">Recommended Repositories Based on Your Profile</h2>
                   <p className="mb-6 text-white/70">
-                    These repositories are recommended based on your skills and preferences. Use the search bar above to find more repositories.
+                    These repositories are recommended based on your skills and preferences. Use the search bar above to find more repositories.{" "}
+                    <br />
+                    <span className="text-primary">Click <span className="font-semibold">"Show Filters"</span> to start a new search.</span>
                   </p>
                 </div>
               )}
 
-              <div className="flex w-full flex-col space-y-4">
+              <div className="flex w-full flex-col justify-center space-y-4">
                 <div className="grid grid-flow-row grid-cols-3 gap-4">
                   {(searchByFilter === "Search by" || searchByFilter === "Search by Colliseam") &&
                     projects?.map((project: any) => (
@@ -556,13 +568,12 @@ function RepositoryCard({
     <div
       className={`flex h-[14rem] w-full cursor-pointer flex-col items-center justify-between rounded-xl bg-blackLight/50 p-4 text-white transition-all hover:bg-blackLighter/50`}
     >
-      <div className="">
+      <div className="flex w-full justify-between">
         <div className="flex flex-col space-y-4 text-left">
           <div className="flex w-full justify-between">
             {/* <h1 className="text-xl font-bold">{name}</h1> */}
             <div className="flex items-center space-x-1">
               <div className="max-w-[200px] truncate text-xl font-bold text-white">{name}</div>
-              <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/25">{isPrivate ? "Private" : "Public"}</p>
             </div>
             <div className="flex items-center space-x-1">
               <button
