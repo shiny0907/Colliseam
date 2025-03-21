@@ -26,10 +26,19 @@ function isMobileDevice(userAgent: string): boolean {
 
 // Helper function to add CORS headers to API responses
 function addCorsHeaders(response: NextResponse) {
-  // Allow requests from any origin
-  response.headers.set("Access-Control-Allow-Origin", "*");
+  // Allow requests from the same domain as the app
+  const origin = process.env.NEXT_PUBLIC_BASE_URL || "https://www.colliseam.com";
+  response.headers.set("Access-Control-Allow-Origin", origin);
   response.headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   response.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, X-User-Subscription");
+  response.headers.set("Access-Control-Allow-Credentials", "true");
+  response.headers.set("Access-Control-Max-Age", "86400"); // 24 hours
+  
+  // Add cache control headers
+  response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+  response.headers.set("Pragma", "no-cache");
+  response.headers.set("Expires", "0");
+  
   return response;
 }
 
@@ -82,12 +91,13 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/api/github")) {
     if (request.method === "OPTIONS") {
-      const response = NextResponse.next();
-      response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
-      response.headers.set("Pragma", "no-cache");
-      response.headers.set("Expires", "0");
+      const response = new NextResponse(null, { status: 204 });
       return addCorsHeaders(response);
     }
+
+    // For actual API requests, continue but add CORS headers
+    const response = NextResponse.next();
+    return addCorsHeaders(response);
   }
 
   // Skip middleware for static files and images
