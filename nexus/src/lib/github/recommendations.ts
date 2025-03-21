@@ -70,9 +70,22 @@ export async function fetchRecommendedRepositories(userId: string, installationI
     // Generate search query based on skills
     const searchTerms = generateSkillBasedQuery(userSkills);
 
+    // Ensure we're using the www subdomain to avoid redirects
+    let baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.colliseam.com";
+    // Make sure the URL uses the www subdomain
+    if (baseUrl.includes("colliseam.com") && !baseUrl.includes("www.colliseam.com")) {
+      baseUrl = baseUrl.replace("colliseam.com", "www.colliseam.com");
+    }
+
     // Call the search-repos API
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/search-repos?query=${encodeURIComponent(searchTerms)}&user_id=${userId}&installation_id=${installationId}`,
+      `${baseUrl}/api/github/search-repos?query=${encodeURIComponent(searchTerms)}&user_id=${userId}&installation_id=${installationId}`,
+      {
+        credentials: "include", // Include cookies and credentials
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
     );
 
     if (!response.ok) {

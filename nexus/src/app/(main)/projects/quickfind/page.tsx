@@ -508,15 +508,6 @@ function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string
         <div className="flex space-x-2">
           <div className="flex items-center space-x-1">
             <Image
-              src={ClockBackwards}
-              alt={"Time spent on project"}
-              width={20}
-              height={20}
-              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
-            />
-          </div>
-          <div className="flex items-center space-x-1">
-            <Image
               src={Collaborators}
               alt={"Number of collaborators"}
               width={20}
@@ -524,7 +515,7 @@ function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string
               // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
             />
           </div>
-          <div className="flex items-center space-x-1">
+          {/* <div className="flex items-center space-x-1">
             <Image
               src={Star}
               alt={"Number of stars on project"}
@@ -532,7 +523,7 @@ function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string
               height={20}
               // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
             />
-          </div>
+          </div> */}
         </div>
         <button
           onClick={() => router.push(`/project/${name}`)}
