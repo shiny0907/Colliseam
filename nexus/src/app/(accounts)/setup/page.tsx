@@ -12,6 +12,8 @@ import { availableTags } from "@/utils/data/tags";
 import { availableSkills } from "@/utils/data/skills";
 import { IoIosSearch } from "react-icons/io";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 
 export default function SetupProfile() {
   /*
@@ -45,25 +47,94 @@ export default function SetupProfile() {
 
   const [tags, setTags] = useState<string[]>([]);
 
+  const [loading, setLoading] = useState(false);
+
+  const [created, setCreated] = useState(false);
+
   async function validateQuestion() {
     switch (questionNumber) {
       case 1:
-        if (username.trim() === "" || displayname.trim() === "") {
-          toast.error("Please enter your username and displayname");
+        if (username.trim() === "" && displayname.trim() === "") {
+          toast.error("Please enter your Username and Display name");
+          return false;
+        }
+        if (username.trim() === "") {
+          toast.error("Please enter your Username");
+          return false;
+        } else if (displayname.trim() === "") {
+          toast.error("Please enter your Display name");
+          return false;
+        }
+
+        if (username.length < 4) {
+          toast.error("Username must be at least 4 characters long");
+          return false;
+        }
+
+        if (displayname.length < 4) {
+          toast.error("Display name must be at least 4 characters long");
+          return false;
+        }
+
+        // if (avatar === null) {
+        //   toast.error("Please upload an avatar");
+        //   return false;
+        // }
+        return true;
+      case 2:
+        if (role === "") {
+          toast.error("Please select your role");
+          return false;
+        }
+        if (role === "Developer" && developerYears === 0) {
+          toast.error("Please select your years of experience");
+          return false;
+        }
+        if (role === "Designer" && designerYears === 0) {
+          toast.error("Please select your years of experience");
           return false;
         }
         return true;
-      case 2:
-        return true;
       case 3:
+        // what describes you best?
+        if (roleType === "") {
+          toast.error("Please select your role specialty.");
+          return false;
+        }
         return true;
       case 4:
+        // What are you here for?
+        if (projectPurpose === "") {
+          toast.error("Please select what you are here for.");
+          return false;
+        }
         return true;
       case 5:
+        // Select Projects
+        if (projects.length === 0) {
+          toast.error("Please select at least one project you may be interested in.");
+          return false;
+        }
         return true;
       case 6:
+        // Select Skills
+        if (skills.length < 5) {
+          toast.error("Please select at least 5 skills you have or want to build.");
+          return false;
+        }
+
         return true;
       case 7:
+        // Select Tags
+        if (tags.length < 5) {
+          toast.error("Please select at least 5 tags you might be interested in.");
+          return false;
+        }
+
+        if (tags.length > 10) {
+          toast.error("Please select at most 10 tags you might be interested in.");
+          return false;
+        }
         return true;
       case 8:
         return true;
@@ -82,6 +153,54 @@ export default function SetupProfile() {
   }
   async function submit() {
     if (!(await validateQuestion())) return;
+
+    try {
+      const supabase = createClient();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (!user) throw userError;
+
+      let fileExtension = avatar?.name.split(".").pop();
+
+      let filePath = `${user?.id}-${Math.random()}.${fileExtension}`;
+      const { error: storageError } = await supabase.storage.from("avatars").upload(filePath, avatar!);
+      if (storageError) {
+        console.log("Error uploading avatar: ", storageError.message);
+        throw storageError;
+      }
+
+      const { error: profileError } = await supabase.from("profiles").update({
+        display_name: displayname,
+        avatar_url: filePath,
+        skills: skills,
+        tags: tags,
+        setup: true,
+      });
+
+      if (profileError) throw profileError;
+
+      const { error: dataPointsError } = await supabase.from("user_data_points").insert([
+        {
+          id: user?.id,
+          role: role,
+          skills: skills,
+          tags: tags,
+          interests: projects,
+          user_role: roleType,
+          years_experience: role === "Developer" ? developerYears : designerYears,
+          purpose: projectPurpose,
+          project_interests: projects.map((project: any) => project.name),
+        },
+      ]);
+
+      if (dataPointsError) throw dataPointsError;
+    } catch (error) {
+      console.error("Error creating user profile and data points.", error);
+    }
+
     toast.success("Profile setup completed");
   }
 
@@ -139,6 +258,8 @@ export default function SetupProfile() {
                       ? "75%"
                       : "75%"
         }
+        loading={loading}
+        created={created}
       >
         {questionNumber === 1 && (
           <SetupNames
@@ -167,7 +288,7 @@ export default function SetupProfile() {
         {questionNumber === 5 && <SetupChooseProjects availableProjects={availableProjects} projects={projects} setProjects={setProjects} />}
         {questionNumber === 6 && <SetupSkills skills={skills} setSkills={setSkills} />}
         {questionNumber === 7 && <SetupTags tags={tags} setTags={setTags} />}
-        {questionNumber === 8 && <SetupComplete />}
+        {questionNumber === 8 && <SetupComplete created={created} loading={loading} username={username} />}
       </SetupModal>
     </div>
   );
@@ -182,6 +303,8 @@ function SetupModal({
   submit,
   width = "30%",
   height = "75%",
+  loading,
+  created,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -191,6 +314,8 @@ function SetupModal({
   submit?: () => void;
   width?: string;
   height?: string;
+  loading?: boolean;
+  created?: boolean;
 }) {
   return (
     <div
@@ -203,7 +328,10 @@ function SetupModal({
           <button className="rounded-full bg-blackLight px-3 py-2 text-white" onClick={back}>
             Back
           </button>
-          <button className="rounded-full bg-primary px-4 py-2 text-white" onClick={questionNumber === 8 ? submit : next}>
+          <button
+            className={loading ? "disabled rounded-full bg-blackLighter px-4 py-2 text-white" : "rounded-full bg-primary px-4 py-2 text-white"}
+            onClick={questionNumber === 8 ? submit : next}
+          >
             {questionNumber === 8 ? "Submit" : "Next"}
           </button>
         </div>
@@ -548,7 +676,9 @@ function SetupChooseProjects({
     <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
       <div className="flex h-full w-full flex-col">
         <div className="flex w-full space-x-8">
-          <h1>Select Projects</h1>
+          <h1>
+            Select Projects <span className="text-sm text-white/50">{projects.length ? `(${projects.length})` : 0} projects selected.</span>
+          </h1>
         </div>
         <div className="grid h-[75%] w-full grid-flow-row grid-cols-4 items-center justify-center overflow-y-auto py-2">
           {availableProjects.map((project) => (
@@ -611,7 +741,9 @@ function SetupSkills({ skills, setSkills }: { skills: string[]; setSkills: (skil
     <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
       <div className="flex h-full w-full flex-col space-y-4">
         <div className="flex w-full items-center justify-between space-x-4">
-          <h1>Skills</h1>
+          <h1>
+            Skills <span className="text-sm text-white/50">{skills.length ? `(${skills.length})` : 0} skills selected.</span>
+          </h1>
           <div className="w-1/2">
             <nav className="flex items-center justify-between gap-5">
               <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
@@ -689,7 +821,9 @@ function SetupTags({ tags, setTags }: { tags: string[]; setTags: (tags: string[]
     <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
       <div className="flex h-full w-full flex-col space-y-4">
         <div className="flex w-full items-center justify-between space-x-4">
-          <h1>Select up to 10 tags that interest you</h1>
+          <h1>
+            Tags <span className="text-sm text-white/50">{tags.length ? `(${tags.length}/10)` : "0/10"} tags selected.</span>
+          </h1>
           <div className="w-1/2">
             <nav className="flex items-center justify-between gap-5">
               <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
@@ -729,14 +863,28 @@ function SetupTags({ tags, setTags }: { tags: string[]; setTags: (tags: string[]
   );
 }
 
-function SetupComplete() {
+function SetupComplete({ created, loading, username }: { created: boolean; loading: boolean; username: string }) {
+  const router = useRouter();
+  if (created) {
+    toast.success("Profile created successfully!");
+    router.push(`/profile/${username}`);
+  }
   return (
     <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
       <div className="flex h-full w-full flex-col space-y-4">
         <div className="flex w-full items-center justify-between space-x-4">
-          <h1>Setup Complete</h1>
+          <h1>Setup Complete!</h1>
         </div>
-        <div className="flex h-full w-full items-center justify-center">{/* Check animation */}</div>
+        <div className="flex h-full w-full items-center justify-center">
+          {/* Check animation */}{" "}
+          {loading ? (
+            <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
+              <BlueLoadingSpinner /> <p>Building your profile...</p>
+            </div>
+          ) : (
+            <p className="text-4xl">✅</p>
+          )}
+        </div>
       </div>
     </div>
   );
