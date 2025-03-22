@@ -40,9 +40,16 @@ export type GitHubUserData = {
 export const fetchRepositoryInfo = async (repoFullName: string, owner: string, installation_id: string): Promise<RepoResponse> => {
   console.log(`Fetching repo info for ${repoFullName} with installation ID ${installation_id}`);
 
+  // Ensure we're using the www subdomain to avoid redirects
+  let baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.colliseam.com";
+  // Make sure the URL uses the www subdomain
+  if (baseUrl.includes("colliseam.com") && !baseUrl.includes("www.colliseam.com")) {
+    baseUrl = baseUrl.replace("colliseam.com", "www.colliseam.com");
+  }
+
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/github/repo-info?repoFullName=${encodeURIComponent(repoFullName)}&owner=${encodeURIComponent(owner)}&installation_id=${installation_id}`,
+      `${baseUrl}/api/github/repo-info?repoFullName=${encodeURIComponent(repoFullName)}&owner=${encodeURIComponent(owner)}&installation_id=${installation_id}`,
     );
 
     if (!response.ok) {

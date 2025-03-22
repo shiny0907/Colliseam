@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
+import { revalidatePath } from "next/cache";
 
-export async function getGithubAccessToken(installation_id: string) {
+export async function getGithubAccessToken(installation_id: string, forceRefresh: boolean = false) {
   try {
     if (!installation_id) {
       return {
@@ -21,9 +22,9 @@ export async function getGithubAccessToken(installation_id: string) {
       console.error("⚠️ Error fetching GitHub token from KV:", error.message);
     }
 
-    // Check if we have a valid cached token
+    // Check if we have a valid cached token and not forcing refresh
     // @ts-expect-error
-    if (data && data.value?.expires_at > now && data.value?.token) {
+    if (!forceRefresh && data && data.value?.expires_at > now && data.value?.token) {
       console.log("✅ Using cached GitHub access token");
       // @ts-expect-error
       return data?.value?.token;
@@ -31,7 +32,6 @@ export async function getGithubAccessToken(installation_id: string) {
     console.log("🔄 Fetching new GitHub JWT token...");
 
     const generateJWT = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github/generate-jwt`);
-    // const generateJWT = await fetch(`http://localhost:3000/api/github/generate-jwt`);
     const jwtToken = await generateJWT.json();
 
     console.log("JWT Token fetched...", jwtToken);
@@ -50,7 +50,9 @@ export async function getGithubAccessToken(installation_id: string) {
     console.log("🔄 New gitHub access token...", accessTokenFetched);
 
     // Store new token in Supabase KV table
-    await supabase.from("kv").upsert([{ key: installation_id, value: { token: accessTokenFetched.token, expires_at: now + 3600 } }]);
+    await supabase
+      .from("kv")
+      .upsert([{ key: installation_id, value: { token: accessTokenFetched.token, expires_at: now + 3600 }, updated_at: new Date().toISOString() }]);
     console.log("✅ GitHub access token fetched and stored");
 
     return accessTokenFetched.token;

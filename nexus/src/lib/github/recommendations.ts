@@ -60,9 +60,15 @@ export function sortRepositoriesByRelevance(repos: any[], skills: string[]): any
  * @param userId User ID
  * @param installationId GitHub installation ID
  * @param profile User profile containing skills
+ * @param forceRefresh Whether to force a refresh of cached data
  * @returns Promise resolving to sorted repositories
  */
-export async function fetchRecommendedRepositories(userId: string, installationId: string, profile?: any | null): Promise<any[]> {
+export async function fetchRecommendedRepositories(
+  userId: string, 
+  installationId: string, 
+  profile?: any | null,
+  forceRefresh: boolean = false
+): Promise<any[]> {
   try {
     // Get user's skills from profile
     const userSkills = profile?.skills || [];
@@ -77,16 +83,17 @@ export async function fetchRecommendedRepositories(userId: string, installationI
       baseUrl = baseUrl.replace("colliseam.com", "www.colliseam.com");
     }
 
-    // Call the search-repos API
-    const response = await fetch(
-      `${baseUrl}/api/github/search-repos?query=${encodeURIComponent(searchTerms)}&user_id=${userId}&installation_id=${installationId}`,
-      {
-        credentials: "include", // Include cookies and credentials
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
+    // Call the search-repos API with optional force_refresh parameter
+    const url = `${baseUrl}/api/github/search-repos?query=${encodeURIComponent(searchTerms)}&user_id=${userId}&installation_id=${installationId}${forceRefresh ? '&force_refresh=true' : ''}`;
+    
+    const response = await fetch(url, {
+      credentials: "include", // Include cookies and credentials
+      headers: {
+        "Content-Type": "application/json",
+      },
+      // Add cache: 'no-store' when forcing refresh to bypass browser cache
+      cache: forceRefresh ? 'no-store' : 'default',
+    });
 
     if (!response.ok) {
       throw new Error(`Failed to fetch repositories: ${response.statusText}`);
