@@ -341,6 +341,7 @@ export default function QuickFind() {
                 selectedKeys={[searchByFilter]}
                 className="w-auto py-3"
                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) => updateSearchFilter(e.target.value)}
+                // @ts-expect-error
                 renderValue={(items: string[]) => {
                   return items.length > 0 ? (
                     <div className="flex items-center gap-2">
