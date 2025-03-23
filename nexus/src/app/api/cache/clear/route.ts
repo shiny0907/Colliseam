@@ -5,7 +5,7 @@ import { clearGithubCache, clearUserCache } from "@/lib/cache-utils";
 export async function POST(req: Request) {
   try {
     // Get the current user
-    const supabase = createClient();
+    const supabase = await createClient();
     const {
       data: { user },
       error: userError,

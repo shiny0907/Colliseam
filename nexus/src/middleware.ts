@@ -8,7 +8,7 @@ import { createClient } from "@/utils/supabase/server";
 const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit", "/settings", "/logout", "/seamai"];
 
 async function checkUserLoggedIn(): Promise<boolean> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase.auth.getUser();
 
   if (error) {
@@ -65,7 +65,7 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname.includes("/api/") && !pathname.includes("/api/ai")) {
     // Get user subscription status for API routes
-    const supabase = createClient();
+    const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -125,7 +125,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/under-construction", request.url));
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   let userLoggedIn = await checkUserLoggedIn();
   let accountSetup: boolean = false;
   let userInProject: boolean = false;

@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 import Link from "next/link";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, Select, SelectItem } from "@heroui/react";
+import { Select, SelectItem } from "@heroui/react";
 import AuthorizeGithubApp from "./components/AuthorizeGithubApp";
 import { useUser, useProfile } from "@/lib/store/user";
 import { toast } from "sonner";
