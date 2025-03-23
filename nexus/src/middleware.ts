@@ -28,12 +28,8 @@ function isMobileDevice(userAgent: string): boolean {
 function addCorsHeaders(response: NextResponse) {
   // Allow requests from both www and non-www domains
   const requestOrigin = "https://www.colliseam.com";
-  const allowedOrigins = [
-    "https://www.colliseam.com",
-    "https://colliseam.com",
-    process.env.NEXT_PUBLIC_BASE_URL || "",
-  ].filter(Boolean);
-  
+  const allowedOrigins = ["https://www.colliseam.com", "https://colliseam.com", process.env.NEXT_PUBLIC_BASE_URL || ""].filter(Boolean);
+
   // Check if the request origin is in our allowed list
   if (allowedOrigins.includes(requestOrigin)) {
     response.headers.set("Access-Control-Allow-Origin", requestOrigin);
@@ -41,17 +37,17 @@ function addCorsHeaders(response: NextResponse) {
     // Default to www domain if we can't determine the origin
     response.headers.set("Access-Control-Allow-Origin", "https://www.colliseam.com");
   }
-  
+
   response.headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   response.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, X-User-Subscription");
   response.headers.set("Access-Control-Allow-Credentials", "true");
   response.headers.set("Access-Control-Max-Age", "86400"); // 24 hours
-  
+
   // Add cache control headers
   response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   response.headers.set("Pragma", "no-cache");
   response.headers.set("Expires", "0");
-  
+
   return response;
 }
 

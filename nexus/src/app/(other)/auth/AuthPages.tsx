@@ -6,7 +6,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { signInWithGithub } from "@/app/login/action";
 
-export function AuthorizeGithub() {
+export function AuthorizeGithubPage() {
+  const supabase = createClient();
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <h1 className="text-2xl font-bold">Authorize Github</h1>

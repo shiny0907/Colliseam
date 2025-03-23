@@ -340,8 +340,8 @@ export default function QuickFind() {
                 placeholder="Filter"
                 selectedKeys={[searchByFilter]}
                 className="w-auto py-3"
-                onChange={(e) => updateSearchFilter(e.target.value)}
-                renderValue={(items) => {
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => updateSearchFilter(e.target.value)}
+                renderValue={(items: string[]) => {
                   return items.length > 0 ? (
                     <div className="flex items-center gap-2">
                       <div>{searchByFilter}</div>
@@ -457,7 +457,9 @@ export default function QuickFind() {
                   <p className="mb-6 text-white/70">
                     These repositories are recommended based on your skills and preferences. Use the search bar above to find more repositories.{" "}
                     <br />
-                    <span className="text-primary">Click <span className="font-semibold">"Show Filters"</span> to start a new search.</span>
+                    <span className="text-primary">
+                      Click <span className="font-semibold">"Show Filters"</span> to start a new search.
+                    </span>
                   </p>
                 </div>
               )}

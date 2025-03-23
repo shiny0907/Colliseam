@@ -168,7 +168,7 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
             <div className="mt-4 max-h-80 overflow-y-auto">
               <h3 className="mb-2 text-lg font-bold text-white">Recent Commits</h3>
               <div className="grid gap-2 md:grid-cols-2">
-                {commitActivity.slice(0, 10).map((commit, index) => (
+                {commitActivity.slice(0, 10).map((commit: any, index: number) => (
                   <div key={index} className="rounded bg-black/30 p-3">
                     <p className="font-medium text-white">{commit.commit.message.split("\n")[0]}</p>
                     <div className="mt-2 flex items-center justify-between">

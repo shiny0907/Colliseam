@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { getGithubAccessToken } from "@/lib/auth";
 
+// Use edge runtime to fix cookies API issue
+export const runtime = 'edge';
+
 // Cache duration in seconds (1 hour)
 const CACHE_DURATION = 3600;
 
@@ -29,7 +32,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Request limit reached. Daily search limit reached (50 per day)" }, { status: 429 });
     }
 
-    const supabase = createClient();
+    const supabase = await createClient();
     const cacheKey = `github_search_${user_id}_${encodeURIComponent(query)}_${page}_${perPage}`;
     
     // Check for cached results if not forcing refresh
@@ -110,7 +113,7 @@ export async function GET(req: Request) {
 }
 
 async function checkRequestLimit(userId: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const now = Math.floor(Date.now() / 1000);
   const startOfDay = now - (now % 86400); // Midnight timestamp

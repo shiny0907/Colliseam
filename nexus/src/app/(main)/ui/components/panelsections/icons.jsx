@@ -241,7 +241,7 @@ export function MagnifyingGlassThin() {
         stroke="#CDCDCD"
         stroke-width="2"
         stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -254,7 +254,7 @@ export function MagnifyingGlassFilled() {
         stroke="white"
         stroke-width="4"
         stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -280,13 +280,7 @@ export function Announcements() {
 
 export function AnnouncementsFilled() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      stroke="none"
-      className="size-7"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" className="size-7">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       <line x1="9" y1="10" x2="15" y2="10" stroke="white" strokeWidth="2" />
     </svg>

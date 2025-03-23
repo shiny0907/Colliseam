@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 async function checkInstallationID(user_id: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase.from("github_installations").select("id").eq("user_id", user_id).single();
   if (error) {
     console.error("Error checking installation ID:", error);
@@ -18,7 +18,7 @@ async function checkInstallationID(user_id: string) {
 }
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

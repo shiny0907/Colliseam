@@ -6,16 +6,19 @@ export async function POST(req: Request) {
   try {
     // Get the current user
     const supabase = createClient();
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
     if (userError || !user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    
+
     // Parse the request body
     const body = await req.json();
     const { type, installationId } = body;
-    
+
     // Determine which cache to clear
     if (type === "github") {
       const result = await clearGithubCache(user.id, installationId);
@@ -31,6 +34,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Failed to clear cache" }, { status: 500 });
   }
 }
-
-// Allow this endpoint to be called from client-side code
-export const dynamic = 'force-dynamic';

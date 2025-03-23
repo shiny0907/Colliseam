@@ -11,7 +11,7 @@ export async function getGithubAccessToken(installation_id: string, forceRefresh
     }
 
     // Initialize Supabase client
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const now = Math.floor(Date.now() / 1000); // Current time in seconds
 
