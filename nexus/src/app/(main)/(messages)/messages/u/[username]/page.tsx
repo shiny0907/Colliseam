@@ -1,7 +1,15 @@
 import AllChats from "@/app/(main)/(chat)/components/AllChats";
-import { Metadata } from "next";
+import { Metadata, ResolvingMetadata } from "next";
 
-export async function generateMetadata({ params }: { params: { username: string } }): Promise<Metadata> {
+type Props = {
+  params: { username: string }
+  searchParams?: { [key: string]: string | string[] | undefined }
+}
+
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
   return {
     title: `Colliseam | Messages with ${params.username}`,
     // description: `${params.username} `,
