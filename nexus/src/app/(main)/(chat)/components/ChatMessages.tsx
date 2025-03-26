@@ -31,7 +31,7 @@ export default async function ChatMessages({ chat_id }: { chat_id: number }) {
     return null;
   }
 
-  const initialMessages = (messages || []).map((msg) => ({
+  const initialMessages = (messages || []).map((msg: any) => ({
     id: msg.id,
     content: msg.content,
     created_at: msg.created_at,
@@ -44,9 +44,8 @@ export default async function ChatMessages({ chat_id }: { chat_id: number }) {
     is_edit: msg.is_edit,
     profiles: msg.profiles
       ? {
-          // @ts-expect-error
-          id: msg.profiles.id, // @ts-expect-error
-          username: msg.profiles.username, // @ts-expect-error
+          id: msg.profiles.id,
+          username: msg.profiles.username,
           avatar_url: msg.profiles.avatar_url || "",
         }
       : null,

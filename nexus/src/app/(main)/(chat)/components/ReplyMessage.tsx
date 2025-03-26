@@ -17,7 +17,6 @@ export default function ReplyMessage({ messageID, className }: { messageID: stri
 
         if (messageError) throw messageError;
         setMessage(messageData as ChatMessage);
-        console.log(messageData.content);
         console.log("Message content:", messageData.content);
       }
     } catch (error) {

@@ -1,7 +1,7 @@
 "use client";
 
 import CreateDiscussion from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateDiscussion";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 
 export default function CreateDiscussionButton() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();

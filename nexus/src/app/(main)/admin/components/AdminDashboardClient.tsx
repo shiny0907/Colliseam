@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Card, CardBody } from "@nextui-org/react";
+import { Card, CardBody } from "@heroui/react";
 import { Users, MessageSquare, Activity, Database, Layers, Shield } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 

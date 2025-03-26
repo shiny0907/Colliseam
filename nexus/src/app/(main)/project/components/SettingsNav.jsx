@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 import { IoMdArrowRoundBack } from "react-icons/io";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 
 export default function SettingsNav() {
   const router = useRouter();

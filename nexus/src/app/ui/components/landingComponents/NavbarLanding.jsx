@@ -3,7 +3,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import Logo from "../../../../../public/nexusbrand/newLogo.png";
 import ColliseamLogo from "public/brand/c_logo-withtextnbk.svg";
 import SpecialButton from "./SpecialButton";
 
@@ -49,7 +48,7 @@ const NavbarLanding = () => {
             </li>
           ))}
         </ul>
-        <Link href="/accounts/signup">
+        <Link href="/signup">
           <SpecialButton>Register</SpecialButton>
         </Link>
       </nav>

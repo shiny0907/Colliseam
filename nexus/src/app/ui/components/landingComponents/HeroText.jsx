@@ -91,7 +91,7 @@ const HeroText = () => {
         <p className="my-10 text-lg font-semibold text-white/75 xl:text-xl 2xl:text-2xl 3xl:text-4xl">
           Find Projects, Share Knowledge, and <br /> Get Answers to Your Questions
         </p>
-        <Link href="/accounts/login" className="pointer-events-auto">
+        <Link href="/login" className="pointer-events-auto">
           <SpecialButton>
             Get Started <BiArrowBack className="size-4 rotate-180 stroke-1" />
           </SpecialButton>

@@ -18,7 +18,7 @@ import {
   Pagination,
   Selection,
   User,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { Search, MoreVertical, UserPlus, ChevronDown } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { EditUserModal } from "./EditUserModal";
@@ -269,6 +269,7 @@ export default function UsersClient() {
                   </DropdownTrigger>
                   <DropdownMenu aria-label="User actions" className="min-w-[140px] rounded-3xl border border-blackLighter bg-blackLight text-white">
                     <DropdownItem
+                      key="edit"
                       onPress={() => {
                         setSelectedUser(user);
                         setIsEditModalOpen(true);
@@ -277,15 +278,15 @@ export default function UsersClient() {
                       Edit
                     </DropdownItem>
                     {user.status === "active" ? (
-                      <DropdownItem className="text-warning" onPress={() => updateUserStatus(user.id, "suspended")}>
+                      <DropdownItem key="suspend" className="text-warning" onPress={() => updateUserStatus(user.id, "suspended")}>
                         Suspend
                       </DropdownItem>
                     ) : (
-                      <DropdownItem className="text-success" onPress={() => updateUserStatus(user.id, "active")}>
+                      <DropdownItem key="activate" className="text-success" onPress={() => updateUserStatus(user.id, "active")}>
                         Activate
                       </DropdownItem>
                     )}
-                    <DropdownItem className="text-danger" onPress={() => updateUserStatus(user.id, "banned")}>
+                    <DropdownItem key="ban" className="text-danger" onPress={() => updateUserStatus(user.id, "banned")}>
                       Ban
                     </DropdownItem>
                   </DropdownMenu>

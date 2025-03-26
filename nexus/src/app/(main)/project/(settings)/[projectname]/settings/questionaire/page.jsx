@@ -3,7 +3,7 @@ import { createClient } from '@/utils/supabase/client'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import CharacterCounter from '@/app/ui/components/CharacterCounter'
 import RequestPanelDemo from '@/app/(main)/project/components/RequestPanelDemo'
 import Confirmation from '@/app/(main)/project/components/Confirmation'

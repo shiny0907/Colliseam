@@ -1,5 +1,5 @@
 import type { Config } from "tailwindcss";
-const { nextui } = require("@nextui-org/react");
+const { heroui } = require("@heroui/react");
 
 const config: Config = {
   darkMode: ["class"],
@@ -7,7 +7,7 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -46,24 +46,24 @@ const config: Config = {
           default: {
             bg: "rgb(var(--sticky-default-bg) / <alpha-value>)",
             header: "rgb(var(--sticky-default-header) / <alpha-value>)",
-            hover: "rgb(var(--sticky-default-hover) / <alpha-value>)"
+            hover: "rgb(var(--sticky-default-hover) / <alpha-value>)",
           },
           purple: {
             bg: "rgb(var(--sticky-purple-bg) / <alpha-value>)",
             header: "rgb(var(--sticky-purple-header) / <alpha-value>)",
-            hover: "rgb(var(--sticky-purple-hover) / <alpha-value>)"
+            hover: "rgb(var(--sticky-purple-hover) / <alpha-value>)",
           },
           blue: {
             bg: "rgb(var(--sticky-blue-bg) / <alpha-value>)",
             header: "rgb(var(--sticky-blue-header) / <alpha-value>)",
-            hover: "rgb(var(--sticky-blue-hover) / <alpha-value>)"
+            hover: "rgb(var(--sticky-blue-hover) / <alpha-value>)",
           },
           red: {
             bg: "rgb(var(--sticky-red-bg) / <alpha-value>)",
             header: "rgb(var(--sticky-red-header) / <alpha-value>)",
-            hover: "rgb(var(--sticky-red-hover) / <alpha-value>)"
-          }
-        }
+            hover: "rgb(var(--sticky-red-hover) / <alpha-value>)",
+          },
+        },
       },
 
       dropShadow: {
@@ -73,17 +73,17 @@ const config: Config = {
       keyframes: {
         "fade-in": {
           "0%": { opacity: "0", transform: "translateY(10px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" }
-        }
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
-        "fade-in": "fade-in 0.5s ease-out forwards"
+        "fade-in": "fade-in 0.5s ease-out forwards",
       },
       darkMode: "class",
-      plugins: [nextui()],
+      plugins: [heroui()],
     },
   },
 
-  plugins: [nextui, require('@tailwindcss/typography'), require("autoprefixer"), require("tailwindcss-animate")],
+  plugins: [heroui, require("@tailwindcss/typography"), require("tailwindcss-animate")],
 };
 export default config;

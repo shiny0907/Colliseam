@@ -4,7 +4,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Inter } from "next/font/google";
 
-import { NextUIProvider } from "@nextui-org/react";
+import HeroUIClientProvider from "@/components/providers/HeroUIClientProvider";
+
+import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -21,7 +23,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en">
       <body className={`${inter.className}`}>
         <main className={`no-scrollbar bg-bodybg`}>
-          <NextUIProvider>{children}</NextUIProvider>
+          <HeroUIClientProvider>
+            {children}
+          </HeroUIClientProvider>
+          <Toaster position="top-center" />
           <Analytics />
           <SpeedInsights />
         </main>

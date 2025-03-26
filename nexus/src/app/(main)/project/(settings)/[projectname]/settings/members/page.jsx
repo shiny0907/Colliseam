@@ -3,7 +3,7 @@
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Avatar } from "@nextui-org/react";
+import { Avatar } from "@heroui/react";
 import MemberActionsCard from "./MemberActionsCard";
 
 export default function MembersSettingsPage() {

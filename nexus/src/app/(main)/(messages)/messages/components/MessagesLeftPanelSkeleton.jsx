@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Search from "@/app/(main)/home/components/search";
-import { Skeleton } from "@nextui-org/react";
+import { Skeleton } from "@heroui/react";
 // Icons
 import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg";
 

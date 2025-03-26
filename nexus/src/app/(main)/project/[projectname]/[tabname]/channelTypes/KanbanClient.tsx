@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import TaskCard from "@/app/(main)/project/components/taskCard";
 import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanColumn";
 // import CreateTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateTask";

@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import { FiPaperclip } from "react-icons/fi";
 import { BiX } from "react-icons/bi";
 import { useEffect, useRef, useState } from "react";
-import { Autocomplete, AutocompleteItem } from "@nextui-org/react";
+import { Autocomplete, AutocompleteItem } from "@heroui/react";
 import { useAsyncList } from "@react-stately/data";
 
 export default function CreateProjectPost({ onClose, projectID }) {

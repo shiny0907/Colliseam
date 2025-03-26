@@ -7,7 +7,7 @@ import { FaArrowLeft } from "react-icons/fa6";
 import ReactTimeago from "react-timeago";
 import { declineRequest } from "@/utils/processes/projectFunctions";
 import RequestPanelDemo from "@/app/(main)/project/components/RequestPanelDemo";
-import { Modal, ModalContent, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import RequestSkeleton from "@/app/(main)/project/components/RequestSkeleton";
 import RefreshCache from "@/app/ui/refresh-cache";
 

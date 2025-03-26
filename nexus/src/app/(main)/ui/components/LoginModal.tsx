@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { Modal, ModalContent, ModalHeader, ModalBody, Button } from "@nextui-org/react";
+import { Modal, ModalContent, ModalHeader, ModalBody, Button } from "@heroui/react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
-import SignInWithGithubButton from "@/app/accounts/login/components/SignInWithGithubButton";
-import SignInWithGoogleButton from "@/app/accounts/login/components/SignInWithGoogleButton";
+import SignInWithGithubButton from "@/app/(accounts)/login/components/SignInWithGithubButton";
+import SignInWithGoogleButton from "@/app/(accounts)/login/components/SignInWithGoogleButton";
 
 export default function LoginModal({ isSignedIn }: { isSignedIn: boolean }) {
   const [open, setOpen] = useState(false);

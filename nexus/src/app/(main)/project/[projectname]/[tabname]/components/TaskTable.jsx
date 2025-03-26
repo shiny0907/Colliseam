@@ -15,7 +15,7 @@ import {
   DropdownMenu,
   DropdownItem,
   DropdownTrigger,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 const columns = [
   {

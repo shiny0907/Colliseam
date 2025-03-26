@@ -1,6 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { Textarea } from "@nextui-org/react";
+import { Textarea } from "@heroui/react";
 import { twMerge } from "tailwind-merge";
 import { useReplyUpdate } from "@/app/(main)/utils/globalStates";
 import Image from "next/image";

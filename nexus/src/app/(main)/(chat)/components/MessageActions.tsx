@@ -2,7 +2,7 @@
 import { toast } from "sonner";
 import { ChatMessage, useMessage } from "@/lib/store/messages";
 import { createClient } from "@/utils/supabase/client";
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Input, useDisclosure } from "@nextui-org/react";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Input, useDisclosure } from "@heroui/react";
 import { FaPencil } from "react-icons/fa6";
 import { useRef } from "react";
 
@@ -20,11 +20,11 @@ export function DeleteAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
 
   const handleDeleteMessage = async () => {
     if (!actionMessage?.id) return;
-    
+
     const supabase = createClient();
     // Do optimistic update first
     optimisticDeleteMessage(actionMessage.id);
-    
+
     const { error } = await supabase.from("chat_messages").delete().eq("id", actionMessage.id);
 
     if (error) {
@@ -93,18 +93,15 @@ export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
     }
 
     const supabase = createClient();
-    
+
     // Do optimistic update first
     optimisticEditMessage({
       ...actionMessage,
       content,
       is_edit: true,
     } as ChatMessage);
-    
-    const { error } = await supabase
-      .from("chat_messages")
-      .update({ content, is_edit: true })
-      .eq("id", actionMessage.id);
+
+    const { error } = await supabase.from("chat_messages").update({ content, is_edit: true }).eq("id", actionMessage.id);
 
     if (error) {
       console.error(error);
@@ -138,14 +135,9 @@ export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
                     alt={actionMessage?.profiles?.username + "prf"}
                     className="mt-3 size-10 rounded-full"
                   />
-                  <div className="w-full flex flex-col">
+                  <div className="flex w-full flex-col">
                     <p className="-mt-3 mr-auto">{actionMessage?.profiles?.username}</p>
-                    <Input
-                      ref={inputRef}
-                      defaultValue={actionMessage?.content}
-                      className="w-full rounded-[1.25rem]"
-                      variant="bordered"
-                    />
+                    <Input ref={inputRef} defaultValue={actionMessage?.content} className="w-full rounded-[1.25rem]" variant="bordered" />
                   </div>
                 </div>
               </ModalBody>

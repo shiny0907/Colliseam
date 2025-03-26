@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Button } from "@nextui-org/react";
+import { Button } from "@heroui/react";
 import {
   Table,
   TableHeader,
@@ -9,7 +9,7 @@ import {
   TableColumn,
   TableRow,
   TableCell,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { Plus, Edit2, Trash2 } from "lucide-react";
 import { ChannelCategoriesMap } from "@/lib/config/channelTypes";
 import { getChannelCategories, updateChannelCategories } from "@/lib/services/channelCategories";

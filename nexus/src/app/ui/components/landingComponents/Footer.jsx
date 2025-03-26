@@ -34,7 +34,7 @@ function Footer() {
             <p className="text-sm font-normal text-white/75 lg:text-base xl:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
               Colliseam is a platform that connects designers and developers to collaborate on innovative projects and grow together.
             </p>
-            <Link href="/accounts/login">
+            <Link href="/login">
               <SpecialButton>Contact Us</SpecialButton>
             </Link>
           </div>

@@ -125,7 +125,7 @@ export default async function ProfileDetails({ params }) {
   }
 
   if (params.userprofile === "undefinied") {
-    redirect("/accounts/login");
+    redirect("/login");
   }
 
   return (
