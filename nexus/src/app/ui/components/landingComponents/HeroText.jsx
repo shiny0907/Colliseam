@@ -10,7 +10,7 @@ import floating5 from "../../../../../public/images/floating5.png";
 import floating6 from "../../../../../public/images/floating3.png";
 import floating7 from "../../../../../public/images/floating2.png";
 import floating8 from "../../../../../public/images/floating1.png";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import Image from "next/image";
 
 import gsap from "gsap";
@@ -60,13 +60,19 @@ const HeroText = () => {
     }
   };
 
+  useEffect(() => {
+    const handleMouseMove = (e) => manageMouseMove(e);
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (requestAnimationFrameId) cancelAnimationFrame(requestAnimationFrameId);
+    };
+  }, []);
+
   return (
-    <header
-      onMouseMove={(e) => {
-        manageMouseMove(e);
-      }}
-      className="relative flex min-h-[90vh] select-none items-center justify-center"
-    >
+    <header className="relative flex min-h-[90vh] select-none items-center justify-center">
       <div className="plane" ref={plane1}>
         <Image src={floating1} alt="image" width={300} />
         <Image src={floating2} alt="image" width={300} />
