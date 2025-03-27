@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     // Initialize Supabase client with cookies
     console.log("Cookies:", cookies());
 
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase.auth.getUser();
     if (data) {
       console.log("User data:", data);

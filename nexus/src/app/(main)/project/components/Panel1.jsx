@@ -6,7 +6,7 @@ import { Avatar, AvatarGroup, Skeleton } from "@heroui/react";
 import AvatarGroupSkeleton from "@/app/(main)/project/components/AvatarGroupSkeleton";
 
 export default async function Panel1({ prjName }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: user, error: userError } = await supabase.auth.getUser();
   let project = {
     id: "",

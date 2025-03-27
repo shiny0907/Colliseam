@@ -5,7 +5,7 @@ import InitMessages from "@/lib/store/InitMessage";
 import { ChatMessage } from "@/lib/store/messages";
 
 export default async function ChatMessages({ chat_id }: { chat_id: number }) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: messages, error } = await supabase
     .from("chat_messages")

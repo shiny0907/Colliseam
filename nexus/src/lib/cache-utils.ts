@@ -8,34 +8,27 @@ import { revalidatePath } from "next/cache";
  */
 export async function clearGithubCache(userId: string, installationId?: string) {
   try {
-    const supabase = createClient();
-    
+    const supabase = await createClient();
+
     // If installation ID is provided, clear specific token cache
     if (installationId) {
-      await supabase
-        .from("kv")
-        .delete()
-        .eq("key", installationId);
-      
+      await supabase.from("kv").delete().eq("key", installationId);
+
       console.log(`✅ Cleared GitHub token cache for installation: ${installationId}`);
     }
-    
+
     // Clear search results cache for this user
-    const { data, error } = await supabase
-      .from("kv")
-      .delete()
-      .like("key", `github_search_${userId}_%`)
-      .select();
-    
+    const { data, error } = await supabase.from("kv").delete().like("key", `github_search_${userId}_%`).select();
+
     if (error) {
       console.error("Error clearing GitHub search cache:", error);
     } else {
       console.log(`✅ Cleared ${data?.length || 0} GitHub search cache entries for user: ${userId}`);
     }
-    
+
     // Revalidate relevant paths
     revalidatePath("/api/github/search-repos");
-    
+
     return { success: true, message: "GitHub cache cleared successfully" };
   } catch (error) {
     console.error("Error clearing GitHub cache:", error);
@@ -49,21 +42,17 @@ export async function clearGithubCache(userId: string, installationId?: string) 
  */
 export async function clearUserCache(userId: string) {
   try {
-    const supabase = createClient();
-    
+    const supabase = await createClient();
+
     // Clear all KV entries related to this user
-    const { data, error } = await supabase
-      .from("kv")
-      .delete()
-      .or(`key.like.%_${userId}_%,key.like.%_${userId}`)
-      .select();
-    
+    const { data, error } = await supabase.from("kv").delete().or(`key.like.%_${userId}_%,key.like.%_${userId}`).select();
+
     if (error) {
       console.error("Error clearing user cache:", error);
     } else {
       console.log(`✅ Cleared ${data?.length || 0} cache entries for user: ${userId}`);
     }
-    
+
     return { success: true, message: "User cache cleared successfully" };
   } catch (error) {
     console.error("Error clearing user cache:", error);
@@ -77,25 +66,21 @@ export async function clearUserCache(userId: string) {
  */
 export async function cleanupOldCache(maxAgeHours: number = 24) {
   try {
-    const supabase = createClient();
-    
+    const supabase = await createClient();
+
     // Calculate cutoff time
     const cutoffDate = new Date();
     cutoffDate.setHours(cutoffDate.getHours() - maxAgeHours);
-    
+
     // Delete old cache entries
-    const { data, error } = await supabase
-      .from("kv")
-      .delete()
-      .lt("updated_at", cutoffDate.toISOString())
-      .select();
-    
+    const { data, error } = await supabase.from("kv").delete().lt("updated_at", cutoffDate.toISOString()).select();
+
     if (error) {
       console.error("Error cleaning up old cache:", error);
     } else {
       console.log(`✅ Cleaned up ${data?.length || 0} old cache entries older than ${maxAgeHours} hours`);
     }
-    
+
     return { success: true, message: `Cleaned up ${data?.length || 0} old cache entries` };
   } catch (error) {
     console.error("Error cleaning up old cache:", error);

@@ -4,7 +4,7 @@ import { createClient } from "@/utils/supabase/server";
 export function checkUserLoggedIn() {
   //check
   const checkSession = async () => {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data } = await supabase.auth.getUser();
     const {
       data: { session },
@@ -30,7 +30,7 @@ export function checkUserLoggedIn() {
 export function checkUserProject(projectId: string, userId: string) {
   const checkProject = async (projectId: string, userId: string) => {
     let userIsMember = false;
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase.from("projects").select("user_id").eq("project_id", projectId);
     if (error) {
       console.error("Error getting project:", error);
@@ -52,7 +52,7 @@ export function checkUserProject(projectId: string, userId: string) {
 export async function getAvatarUrl(userId: string) {
   let avatarurl = "";
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase.from("profiles").select("avatar_url").eq("user_id", userId);
     if (error) {
       console.error("Error getting avatar:", error);

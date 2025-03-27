@@ -3,7 +3,7 @@ import ChatMessages from "./ChatMessages";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function AllChats({ chat_id, isDiscussion }: { chat_id: number; isDiscussion: boolean }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   console.log("Chat ID: ", chat_id);
   // Get chat details with conditional foreign key selection
   let theChat: any = [];

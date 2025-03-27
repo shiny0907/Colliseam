@@ -7,7 +7,6 @@ import type { Notification } from "@/lib/types/notifications";
 import { NotificationCard } from "./notification-card";
 import { cn } from "@/lib/utils";
 import { RefreshCwIcon } from "lucide-react";
-import Image from "next/image";
 
 export default function Notifications() {
   const supabase = createClient();

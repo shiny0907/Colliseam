@@ -5,7 +5,7 @@ import { IoFilter } from "react-icons/io5";
 import { BiX, BiSearch } from "react-icons/bi";
 
 export default async function Projects() {
-  const supabase = createClient();
+  const supabase = await createClient();
   let projects = [];
   let projectMembers = [];
   try {

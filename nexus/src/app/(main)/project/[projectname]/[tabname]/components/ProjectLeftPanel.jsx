@@ -13,7 +13,7 @@ import stickynotes from "../../../../../../../public/icons/project-stickynotes.s
 import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 
 export default async function ProjectLeftPanel() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const headerList = headers();
 
   // Debug logs for headers

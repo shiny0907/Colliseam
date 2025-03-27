@@ -7,7 +7,8 @@ import Post from "@/app/(main)/ui/components/post/Post";
 import CommentSection from "./components/commentSection";
 
 export default async function PostPage({ params }: { params: { postID: string } }) {
-  const supabase = createClient();
+  const supabase = await createClient();
+
   const {
     data: { user },
     error: userError,

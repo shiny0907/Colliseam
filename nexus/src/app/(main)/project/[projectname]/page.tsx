@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: { projectname: stri
 }
 
 export default async function ProjectPage({ params }: { params: any }) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   let projectExists = false;
   const { data: projectsData, error } = await supabase.from("projects").select("*");

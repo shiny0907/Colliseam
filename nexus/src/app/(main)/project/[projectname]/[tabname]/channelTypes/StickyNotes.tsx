@@ -3,7 +3,8 @@ import StickyNoteCanvas from "./stickynotes/StickyNoteCanvas";
 import InitStickyNotes from "@/lib/store/initialize/InitStickyNotes";
 import { StickyNote } from "@/lib/store/stickynotes";
 export default async function StickyNotes({ channelID }: { channelID: number }) {
-  const supabase = createClient();
+  const supabase = await createClient();
+
   console.log("channelID:", channelID);
   const { data: StickyNotes, error: StickyNotesError } = await supabase.from("project_stickynotes").select("*").eq("channel_parent", channelID);
   if (StickyNotesError) {

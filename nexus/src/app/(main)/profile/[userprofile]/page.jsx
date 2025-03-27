@@ -33,7 +33,7 @@ export default async function ProfileDetails({ params }) {
     dateCreated: "",
   };
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const {
     data: { user },

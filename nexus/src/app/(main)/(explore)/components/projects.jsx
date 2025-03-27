@@ -2,7 +2,7 @@ import ProjectItem from "./project-item";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function Projects() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: projectsData, error } = await supabase.rpc("get_projects_by_member_count", { result_limit: 4 });
   if (error) {
     console.error(error);
