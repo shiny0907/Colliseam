@@ -5,23 +5,22 @@ import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import Post from "@/app/(main)/ui/components/post/Post";
 import CommentSection from "./components/commentSection";
-import type { Metadata, ResolvingMetadata } from 'next'
-
+import type { Metadata, ResolvingMetadata } from "next";
 
 type Props = {
-  params: Promise<{ id: string }>
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
-}
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
 export async function generateMetadata(
-  { params, searchParams }: { params: Promise<{ id: string }>, searchParams: Promise<{ [key: string]: string | string[] | undefined }> },
-  parent?: ResolvingMetadata
+  { params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ [key: string]: string | string[] | undefined }> },
+  parent?: ResolvingMetadata,
 ): Promise<Metadata> {
-  const { postID } = await params
+  const { postID } = await params;
 
   return {
-    title: 'Colliseam | Post - ' + postID,
-  }
+    title: "Colliseam | Post - " + postID,
+  };
 }
 
 export default async function PostPage({ params, searchParams }: Props) {
