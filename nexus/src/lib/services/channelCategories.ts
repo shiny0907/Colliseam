@@ -6,11 +6,8 @@ export async function getChannelCategories(): Promise<ChannelCategoriesMap> {
   const supabase = createClient();
 
   try {
-    const { data: categories, error } = await supabase
-      .from("channel_categories")
-      .select("*")
-      .order("id");
-
+    const { data: categories, error } = await supabase.from("channel_categories").select("*").order("id");
+    ``;
     if (error) {
       console.error("Error fetching channel categories:", error);
       return defaultChannelCategories;
@@ -25,18 +22,22 @@ export async function getChannelCategories(): Promise<ChannelCategoriesMap> {
     categories.forEach((category) => {
       categoriesMap[category.id] = {
         id: category.id,
-        name: category.name || '',  // Provide empty string as fallback
-        description: category.description || '',  // Provide empty string as fallback
-        types: Array.isArray(category.types) ? category.types.map(type => {
-          if (typeof type === 'object' && type !== null && 'type' in type) {
-            return {
-              type: String(type.type || ''),
-              icon: type.icon || MessageSquare,
-              description: String(type.description || '')
-            };
-          }
-          return null;
-        }).filter((type): type is ChannelType => type !== null) : [],
+        name: category.name || "", // Provide empty string as fallback
+        description: category.description || "", // Provide empty string as fallback
+        types: Array.isArray(category.types)
+          ? category.types
+              .map((type) => {
+                if (typeof type === "object" && type !== null && "type" in type) {
+                  return {
+                    type: String(type.type || ""),
+                    icon: type.icon || MessageSquare,
+                    description: String(type.description || ""),
+                  };
+                }
+                return null;
+              })
+              .filter((type): type is ChannelType => type !== null)
+          : [],
       };
     });
 
@@ -61,7 +62,7 @@ export async function updateChannelCategories(categories: ChannelCategoriesMap) 
           description: type.description,
           icon: type.icon.name, // Store only the icon name instead of the full component
         })),
-      }))
+      })),
     );
 
     if (error) {
