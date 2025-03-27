@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, use } from "react";
 import { sendResetPassword } from "@/app/(accounts)/login/action";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +8,8 @@ import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 import NexusLogoWebp from "public/nexusbrand/newLogo.png";
 import { FaLock, FaLockOpen } from "react-icons/fa";
 
-export default function ResetPage({ searchParams }) {
+export default function ResetPage(props) {
+  const searchParams = use(props.searchParams);
   const [error, setError] = useState({
     newPassword: "",
     confirmNewPassword: "",

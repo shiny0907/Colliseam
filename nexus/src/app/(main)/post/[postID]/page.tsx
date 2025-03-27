@@ -23,7 +23,8 @@ export async function generateMetadata(
   };
 }
 
-export default async function PostPage({ params, searchParams }: Props) {
+export default async function PostPage(props: Props) {
+  const params = await props.params;
   const supabase = await createClient();
 
   const {

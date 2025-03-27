@@ -1,9 +1,11 @@
-'use client'
+'use client';
+import { use } from "react";
 import { MdOutlineMarkEmailUnread } from "react-icons/md";
 import { IoIosMailOpen } from "react-icons/io";
 import Link from "next/link";
 
-export default function EmailConfirmation({searchParams}) {
+export default function EmailConfirmation(props) {
+    const searchParams = use(props.searchParams);
 
     const getEmailServiceUrl = (email) => {
         if (!email) return 'https://mail.google.com'; // Default to Gmail if no email is provided
@@ -44,5 +46,5 @@ export default function EmailConfirmation({searchParams}) {
             </div>
         </div>
     );
-  }
+}
   

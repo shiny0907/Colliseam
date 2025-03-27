@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { use } from "react";
 import { useEffect, useState } from "react";
 import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github/github";
 import { createClient } from "@/utils/supabase/client";
@@ -9,7 +9,8 @@ import Link from "next/link";
 
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 
-export default function SearchRepoInsights({ params }: { params: { reponame: string } }) {
+export default function SearchRepoInsights(props: { params: Promise<{ reponame: string }> }) {
+  const params = use(props.params);
   const searchParams = useSearchParams();
   const [repo, setRepo] = useState<RepoResponse | null>(null);
   const [owner, setOwner] = useState<UserResponse | null>(null);

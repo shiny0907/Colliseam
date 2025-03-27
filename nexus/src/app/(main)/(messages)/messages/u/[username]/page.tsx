@@ -1,6 +1,7 @@
 import AllChats from "@/app/(main)/(chat)/components/AllChats";
 
-export default function Messages({ searchParams }: { searchParams: any }) {
+export default async function Messages(props: { searchParams: Promise<any> }) {
+  const searchParams = await props.searchParams;
   const encodedId = searchParams?.id;
   console.log("Encoded Chat ID:", encodedId);
   const decodedId = encodedId ? atob(encodedId) : null;

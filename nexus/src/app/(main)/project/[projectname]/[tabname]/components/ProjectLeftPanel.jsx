@@ -14,7 +14,7 @@ import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 
 export default async function ProjectLeftPanel() {
   const supabase = await createClient();
-  const headerList = headers();
+  const headerList = await headers();
 
   // Debug logs for headers
   let pathname = headerList.get("x-current-path");

@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     console.log("Headers:", headersList);
 
     // Initialize Supabase client with cookies
-    console.log("Cookies:", cookies());
+    console.log("Cookies:", await cookies());
 
     const supabase = await createClient();
     const { data, error } = await supabase.auth.getUser();
@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
     // const { user } = session;
 
     // Return the user ID
-    return NextResponse.json({ cookies: cookies(), user: data }, { status: 200 });
+    return NextResponse.json({ cookies: await cookies(), user: data }, { status: 200 });
   } catch (error) {
     console.error("Error fetching user data:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

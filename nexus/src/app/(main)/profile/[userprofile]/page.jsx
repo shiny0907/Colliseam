@@ -7,7 +7,8 @@ import ProfileActivity from "../components/profileActivity";
 import { createClient } from "@/utils/supabase/server";
 // import { Metadata } from "next";
 
-export default async function ProfileDetails({ params }) {
+export default async function ProfileDetails(props) {
+  const params = await props.params;
   let profileExists = true;
 
   let userInfo = {
