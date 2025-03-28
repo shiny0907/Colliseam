@@ -16,7 +16,10 @@ type Props = {
 //   };
 // }
 
-export async function generateMetadata({ params }: { params: Promise<{ projectname: string }> }, parent?: ResolvingMetadata): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ projectname: string }> },
+  parent?: ResolvingMetadata | undefined,
+): Promise<Metadata> {
   const { projectname } = await params;
 
   return {
