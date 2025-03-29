@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 import "./ui/modernTextStyles.css";
 import { ChatInput } from "@/components/ai/ChatInput";

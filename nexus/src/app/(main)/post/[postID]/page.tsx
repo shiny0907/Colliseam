@@ -14,7 +14,7 @@ type Props = {
 
 export async function generateMetadata(
   { params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ [key: string]: string | string[] | undefined }> },
-  parent?: ResolvingMetadata | undefined,
+  parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { postID } = await params;
 

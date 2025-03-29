@@ -13,7 +13,7 @@ export async function GET(request: Request) {
     const start = (page - 1) * rowsPerPage;
     const end = start + rowsPerPage - 1;
 
-    const serverSupabase = createClient();
+    const serverSupabase = await createClient();
 
     // Validate admin access
     const {

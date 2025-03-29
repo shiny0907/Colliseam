@@ -80,12 +80,12 @@ export function DeleteAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
 export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
   const { actionMessage, optimisticEditMessage } = useMessage((state) => state);
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
-  const inputRef = useRef() as React.MutableRefObject<HTMLInputElement>;
+  const inputRef = useRef<HTMLInputElement>(null) as React.MutableRefObject<HTMLInputElement>;
 
   const handleEditMessage = async () => {
     if (!actionMessage?.id) return;
 
-    const content = inputRef.current.value.trim();
+    const content = inputRef.current?.value.trim();
     if (!content) {
       onOpenChange();
       onOpenChange2();
