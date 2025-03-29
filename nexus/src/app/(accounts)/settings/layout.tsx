@@ -1,4 +1,3 @@
-//@ts-nocheck
 import { Metadata } from "next";
 import { createClient } from "@/utils/supabase/server";
 
@@ -26,7 +25,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     error: userError,
   } = await supabase.auth.getUser();
 
-  const { data, error } = await supabase.from("profiles").select(`username, avatar_url, full_name`).eq("id", user?.id).single();
+  const { data, error } = await supabase.from("profiles").select(`username, avatar_url, full_name`).eq("id", user?.id!).single();
 
   return (
     <GlobalStateProvider>
