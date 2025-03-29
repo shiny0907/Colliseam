@@ -7,7 +7,7 @@ import Link from "next/link";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 import { Select, SelectItem } from "@heroui/react";
 import AuthorizeGithubApp from "./components/AuthorizeGithubApp";
-import { useUser, useProfile } from "@/lib/store/user";
+import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { toast } from "sonner";
 import { fetchRecommendedRepositories } from "@/lib/github/recommendations";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import { createNotification, createBroadcastNotification } from "@/utils/notifications";
 import type { NotificationType, NotificationPriority } from "@/lib/types/notifications";
 
@@ -46,7 +46,7 @@ export default function NotificationTest({ className }: { className?: string }) 
           metadata: {
             test: true,
             timestamp: new Date().toISOString(),
-          }
+          },
         });
       } else {
         await createNotification({
@@ -58,7 +58,7 @@ export default function NotificationTest({ className }: { className?: string }) 
           metadata: {
             test: true,
             timestamp: new Date().toISOString(),
-          }
+          },
         });
       }
 

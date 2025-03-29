@@ -8,7 +8,7 @@ import Header from "./Header";
 import WritingArea from "./WritingArea";
 import { v4 as uuidv4 } from "uuid";
 import type { Area, AreaContextValue, HeaderData, PostEntries, TagsContextValue } from "./types";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 
 import { Modal, ModalContent } from "@heroui/react";
 import { toast } from "sonner";

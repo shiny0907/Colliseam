@@ -1,6 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
 import AllChats from "@/app/(main)/(chat)/components/AllChats";
-import InitUser from "@/lib/store/InitUser";
+import InitUser from "@/lib/store/initialize/InitUser";
 import { User } from "@supabase/supabase-js";
 import type { Metadata, ResolvingMetadata } from "next";
 
@@ -11,7 +11,7 @@ type Props = {
 
 export async function generateMetadata(
   { params, searchParams }: { params: Promise<{ discussionname: string }>; searchParams: Promise<{ [key: string]: string | string[] | undefined }> },
-  parent: ResolvingMetadata
+  parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { discussionname } = await params;
 

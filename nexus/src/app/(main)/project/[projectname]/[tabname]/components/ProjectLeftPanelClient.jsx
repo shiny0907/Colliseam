@@ -3,7 +3,7 @@
 // nextjs
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useNavigation } from "@/lib/store/navigation";
+import { useNavigation } from "@/lib/store/zustand/navigation";
 
 import Link from "next/link";
 import Image from "next/image";

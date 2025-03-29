@@ -3,10 +3,10 @@
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { createClient } from "@/utils/supabase/client";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import { format } from "date-fns";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
-import { useAnnouncements } from "@/lib/store/announcements";
+import { useAnnouncements } from "@/lib/store/zustand/announcements";
 import CreateAnnouncement from "./create-announcement";
 
 export default function ProjectAnnouncements() {

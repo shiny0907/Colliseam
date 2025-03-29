@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/user";
-import { useGithub } from "@/lib/store/github";
+import { useUser } from "@/lib/store/zustand/user";
+import { useGithub } from "@/lib/store/zustand/github";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const supabase = createClient();

@@ -5,7 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
 import { toast } from "sonner";
-import { useUser, useProfile } from "@/lib/store/user";
+import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { Modal, ModalContent } from "@heroui/react";
 import AuthorizeGithubApp from "./AuthorizeGithubApp";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import type { Notification } from "@/lib/types/notifications";
 import { NotificationCard } from "./notification-card";
 import { cn } from "@/lib/utils";

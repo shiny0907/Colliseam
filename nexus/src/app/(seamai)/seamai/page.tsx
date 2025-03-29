@@ -5,7 +5,7 @@ import { ChatInput } from "@/components/ai/ChatInput";
 import { TemporaryAIChat } from "@/components/ai/TemporaryAIChat";
 import { useTemporaryAIChat } from "@/lib/store/ai/tempaichat";
 import { useRef, useEffect } from "react";
-import { useProfile } from "@/lib/store/user";
+import { useProfile } from "@/lib/store/zustand/user";
 import { TEMP_SEAMAI_SYSTEM_MESSAGE } from "@/lib/services/prompt_engineering/prompts/system_messages";
 
 export default function SeamaiPage() {

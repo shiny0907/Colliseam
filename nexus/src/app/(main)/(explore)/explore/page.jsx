@@ -1,6 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
@@ -10,7 +10,11 @@ import TagDescriptionSection from "../components/tagDescriptionSection";
 import SearchResults from "../components/searchResults";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 
-export default function ProjectExplore() {
+// Set dynamic rendering to prevent prerendering errors with useSearchParams
+export const dynamic = 'force-dynamic';
+
+// Create a wrapper component that uses the search params
+function ExploreContent() {
   const supabase = createClient();
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -228,5 +232,14 @@ export default function ProjectExplore() {
         </>
       </section>
     </div>
+  );
+}
+
+// Main component with Suspense boundary
+export default function ProjectExplore() {
+  return (
+    <Suspense fallback={<div className="flex h-screen w-full items-center justify-center"><p className="text-white">Loading explore page...</p></div>}>
+      <ExploreContent />
+    </Suspense>
   );
 }

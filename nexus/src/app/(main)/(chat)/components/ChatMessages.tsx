@@ -1,8 +1,8 @@
 import React, { Suspense } from "react";
 import { createClient } from "@/utils/supabase/server";
 import ListMessages from "./ListMessages";
-import InitMessages from "@/lib/store/InitMessage";
-import { ChatMessage } from "@/lib/store/messages";
+import InitMessages from "@/lib/store/initialize/InitMessage";
+import { ChatMessage } from "@/lib/store/zustand/messages";
 
 export default async function ChatMessages({ chat_id }: { chat_id: number }) {
   const supabase = await createClient();

@@ -5,8 +5,8 @@ import Image from "next/image";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
-import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/messages";
-import { useUser } from "@/lib/store/user";
+import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/zustand/messages";
+import { useUser } from "@/lib/store/zustand/user";
 import { createClient } from "@/utils/supabase/client"; // Changed to use the client version
 
 import { BiChevronDown } from "react-icons/bi";

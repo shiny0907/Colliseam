@@ -1,6 +1,6 @@
 "use client";
-import React, { useEffect } from "react";
-import { ChatMessage, useMessage } from "./messages";
+import { useEffect } from "react";
+import { ChatMessage, useMessage } from "../zustand/messages";
 
 export default function InitMessages({ messages }: { messages: ChatMessage[] | null }) {
   useEffect(() => {
@@ -8,7 +8,7 @@ export default function InitMessages({ messages }: { messages: ChatMessage[] | n
       // Set messages directly without clearing optimisticIds
       useMessage.setState((state) => ({
         ...state,
-        messages: messages
+        messages: messages,
       }));
     }
   }, [messages]);

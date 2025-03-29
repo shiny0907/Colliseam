@@ -1,7 +1,7 @@
 "use client";
 import { User } from "@supabase/supabase-js";
 import React, { useEffect, useRef } from "react";
-import { useUser, useProfile, ProfileState } from "./user";
+import { useUser, useProfile, ProfileState } from "../zustand/user";
 
 export default function InitUser({ user, profile }: { user: User | undefined; profile: ProfileState }) {
   const initState = useRef(false);

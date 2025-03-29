@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useRef, useCallback } from "react";
-import { useUser } from "@/lib/store/user";
-import { useStickyNotes, StickyNote as StickyNoteType } from "@/lib/store/stickynotes";
+import { useUser } from "@/lib/store/zustand/user";
+import { useStickyNotes, StickyNote as StickyNoteType } from "@/lib/store/zustand/stickynotes";
 import StickyNote from "./StickyNote";
 import StickyNoteCanvasToolBar from "./StickyNoteCanvasToolBar";
 import { createClient } from "@/utils/supabase/client";

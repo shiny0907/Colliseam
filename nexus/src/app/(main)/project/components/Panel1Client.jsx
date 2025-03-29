@@ -8,8 +8,9 @@ import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@heroui/react";
-import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
-import { useUser } from "@/lib/store/user";
+// import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+import { useVisibility } from "@/lib/store/zustand/visibility";
+import { useUser } from "@/lib/store/zustand/user";
 
 export default function Panel1Client({ isMember, role, prjName, owner, tags = { tags } }) {
   const supabase = createClient();

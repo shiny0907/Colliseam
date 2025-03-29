@@ -10,7 +10,7 @@ import Smile from "public/icons/icon-smile.svg";
 import Delete from "public/icons/icon-delete.svg";
 import Image from "next/image";
 import { createClient } from "@/utils/supabase/client";
-import { StickyNote as StickyNoteType } from "@/lib/store/stickynotes";
+import { StickyNote as StickyNoteType } from "@/lib/store/zustand/stickynotes";
 import { useState } from "react";
 import StickyNoteColors from "./StickyNoteColors";
 

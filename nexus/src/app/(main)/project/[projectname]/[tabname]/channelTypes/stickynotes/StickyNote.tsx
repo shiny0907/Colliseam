@@ -1,6 +1,6 @@
-import { StickyNote as StickyNoteType } from "@/lib/store/stickynotes";
+import { StickyNote as StickyNoteType } from "@/lib/store/zustand/stickynotes";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useStickyNotes } from "@/lib/store/stickynotes";
+import { useStickyNotes } from "@/lib/store/zustand/stickynotes";
 import { createClient } from "@/utils/supabase/client";
 import Draggable from "react-draggable";
 import StickyNoteToolBar from "./StickyNoteToolBar";

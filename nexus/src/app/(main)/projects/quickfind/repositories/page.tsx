@@ -2,7 +2,7 @@
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { motion } from "framer-motion";

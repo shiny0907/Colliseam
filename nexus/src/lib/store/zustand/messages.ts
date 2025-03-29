@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Json } from "../types/supabase";
+import { Json } from "../../types/supabase";
 
 export type MessageReadStatus = {
   read_at: string;
@@ -46,32 +46,31 @@ export const useMessage = create<MessageState>()((set) => ({
   replyToMessage: undefined,
   optimisticIds: [],
   setOptimisticIds: (id) => set((state) => ({ optimisticIds: [...state.optimisticIds, id] })),
-  addMessage: (newMessage) => set((state) => {
-    // If this is a real message (from server) and we have its optimistic version
-    if (state.optimisticIds.includes(newMessage.id)) {
-      // Remove the ID from optimisticIds since we now have the real message
+  addMessage: (newMessage) =>
+    set((state) => {
+      // If this is a real message (from server) and we have its optimistic version
+      if (state.optimisticIds.includes(newMessage.id)) {
+        // Remove the ID from optimisticIds since we now have the real message
+        return {
+          messages: state.messages,
+          optimisticIds: state.optimisticIds.filter((id) => id !== newMessage.id),
+        };
+      }
+
+      // Otherwise, add the new message to the list
       return {
-        messages: state.messages,
-        optimisticIds: state.optimisticIds.filter(id => id !== newMessage.id)
+        messages: [...state.messages, newMessage].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()),
+        optimisticIds: state.optimisticIds,
       };
-    }
-    
-    // Otherwise, add the new message to the list
-    return {
-      messages: [...state.messages, newMessage].sort((a, b) => 
-        new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
-      ),
-      optimisticIds: state.optimisticIds
-    };
-  }),
+    }),
   setActionMessage: (message) => set({ actionMessage: message }),
   setReplyToMessage: (message) => set({ replyToMessage: message }),
-  optimisticDeleteMessage: (messageId) => set((state) => ({
-    messages: state.messages.filter((message) => message.id !== messageId),
-  })),
-  optimisticEditMessage: (editedMessage) => set((state) => ({
-    messages: state.messages.map((message) =>
-      message.id === editedMessage.id ? editedMessage : message
-    ),
-  })),
+  optimisticDeleteMessage: (messageId) =>
+    set((state) => ({
+      messages: state.messages.filter((message) => message.id !== messageId),
+    })),
+  optimisticEditMessage: (editedMessage) =>
+    set((state) => ({
+      messages: state.messages.map((message) => (message.id === editedMessage.id ? editedMessage : message)),
+    })),
 }));

@@ -7,7 +7,7 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Image from "next/image";
-import { useNavigation } from "@/lib/store/navigation";
+import { useNavigation } from "@/lib/store/zustand/navigation";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
 

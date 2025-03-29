@@ -8,7 +8,7 @@ import { createClient } from "@/utils/supabase/client";
 import { submitQuestionaire } from "@/utils/processes/questionaireFunctions";
 import CharacterCounter from "@/app/ui/components/CharacterCounter";
 import { toast } from "sonner";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 
 export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, tags, submited = true, onClose }) {
   const router = useRouter();

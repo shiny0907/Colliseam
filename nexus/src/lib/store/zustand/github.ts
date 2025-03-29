@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Json } from "../types/supabase";
+import { Json } from "../../types/supabase";
 import { persist } from "zustand/middleware";
 
 export type UserGithub = {

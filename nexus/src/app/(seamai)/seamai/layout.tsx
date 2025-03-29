@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import AiNavigationSideBar from "./components/AINavigation";
 import LoginModal from "@/app/(main)/ui/components/LoginModal";
 import { createClient } from "@/utils/supabase/server";
-import InitUser from "@/lib/store/InitUser";
+import InitUser from "@/lib/store/initialize/InitUser";
 import { User } from "@supabase/supabase-js";
 
 export const metadata: Metadata = {

@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import StickyNoteCanvas from "./stickynotes/StickyNoteCanvas";
 import InitStickyNotes from "@/lib/store/initialize/InitStickyNotes";
-import { StickyNote } from "@/lib/store/stickynotes";
+import { StickyNote } from "@/lib/store/zustand/stickynotes";
 export default async function StickyNotes({ channelID }: { channelID: number }) {
   const supabase = await createClient();
 
