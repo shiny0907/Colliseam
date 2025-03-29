@@ -26,21 +26,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     error: userError,
   } = await supabase.auth.getUser();
 
-  const { data, error, status } = await supabase.from("profiles").select(`username, avatar_url, full_name`).eq("id", user?.id).single();
-
-  try {
-    console.log("Username is: " + data?.username);
-    if (error && status !== 406) {
-      throw error;
-    }
-
-    if (user) {
-      console.log("User id is: " + user?.id);
-      console.log("User avatar url is: " + data?.avatar_url);
-    }
-  } catch (error) {
-    console.log("Error loading user data! " + (error as Error).message);
-  }
+  const { data, error } = await supabase.from("profiles").select(`username, avatar_url, full_name`).eq("id", user?.id).single();
 
   return (
     <GlobalStateProvider>
