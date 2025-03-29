@@ -5,7 +5,7 @@ import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit", "/settings", "/logout", "/seamai"];
+const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit"];
 
 async function checkUserLoggedIn(): Promise<boolean> {
   const supabase = await createClient();

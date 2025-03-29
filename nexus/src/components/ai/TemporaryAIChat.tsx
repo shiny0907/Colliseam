@@ -1,7 +1,6 @@
 import { TemporaryAIContentType } from "@/lib/store/ai/tempaichat";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
-import { User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
@@ -13,7 +12,7 @@ interface ChatMessageProps {
   message: TemporaryAIContentType | undefined;
   isLoading?: boolean;
   children?: React.ReactNode;
-  ref?: React.RefObject<HTMLDivElement>;
+  ref?: React.RefObject<HTMLDivElement | null>;
   className?: string;
   avatarUrl: string;
 }
@@ -22,7 +21,7 @@ export function TemporaryAIChat({ message, isLoading, children, ref, avatarUrl, 
   return (
     <div
       ref={ref}
-      className={cn("animate-fade-in flex items-start gap-3 p-4", className, message?.role === "assistant" ? "bg-muted/50" : "bg-background")}
+      className={cn("flex animate-fade-in items-start gap-3 p-4", className, message?.role === "assistant" ? "bg-muted/50" : "bg-background")}
     >
       <Avatar className="h-10 w-10">
         {message?.role === "assistant" ? (
@@ -39,7 +38,7 @@ export function TemporaryAIChat({ message, isLoading, children, ref, avatarUrl, 
         )}
       </Avatar>
       <div className="flex-1 space-y-2 text-white">
-        <div className={cn("prose dark:prose-invert max-w-none rounded-2xl border border-primary p-2 text-white", isLoading && "opacity-50")}>
+        <div className={cn("prose max-w-none rounded-2xl border border-primary p-2 text-white dark:prose-invert", isLoading && "opacity-50")}>
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw]}

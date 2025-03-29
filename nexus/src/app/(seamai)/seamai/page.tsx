@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import "./ui/modernTextStyles.css";
 import { ChatInput } from "@/components/ai/ChatInput";
@@ -12,7 +11,7 @@ export default function SeamaiPage() {
   const { messages, addMessage } = useTemporaryAIChat();
   const { profile } = useProfile();
   // console.log(profile);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const hasMessages = messages.length > 1;
 
   const scrollToBottom = () => {
