@@ -1,10 +1,32 @@
+"use client";
+
 import { useRef } from "react";
 
-const CustomInput = ({ children, title, desc, value, setValue, type = "text", edit, readOnly, isTextarea }) => {
-  const inputRef = useRef(null);
+export default function CustomInput({
+  children,
+  title,
+  desc,
+  value,
+  setValue,
+  type = "text",
+  edit,
+  readOnly,
+  isTextarea,
+}: {
+  children?: React.ReactNode;
+  title: string;
+  desc: string;
+  value: string;
+  setValue: (value: string) => void;
+  type?: string;
+  edit?: React.ReactNode;
+  readOnly?: boolean;
+  isTextarea?: boolean;
+}) {
+  const inputRef = useRef<any>(undefined);
 
   function focusInput() {
-    inputRef?.current.focus();
+    inputRef?.current?.focus();
   }
   return (
     <div className="flex">
@@ -25,7 +47,6 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
               value={value}
               className="w-60 resize-none rounded-xl border border-transparent bg-blackLight px-4 py-2 outline-none duration-200 placeholder:text-white/50 focus:border-white/50"
               onChange={(e) => setValue(!readOnly ? e.target.value : "")}
-              type="text"
               ref={inputRef}
               disabled={readOnly}
               rows={3}
@@ -71,6 +92,4 @@ const CustomInput = ({ children, title, desc, value, setValue, type = "text", ed
       )}
     </div>
   );
-};
-
-export default CustomInput;
+}

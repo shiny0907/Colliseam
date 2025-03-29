@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export default function Sidenav() {
   const pathname = usePathname();
 
-  const links = {
+  const links: Record<string, { name: string; href: string; disabled: boolean }[]> = {
     "User Settings": [
       {
         name: "My Account",
@@ -64,12 +64,12 @@ export default function Sidenav() {
       </nav>
 
       <div className="p-5">
-        {Object.keys(links).map((category) => (
+        {Object.keys(links).map((category: any) => (
           <div key={category} className="mb-7">
             <h3 className="mb-2 px-3 text-sm font-semibold text-white/75">{category}</h3>
 
             <div className="flex flex-col gap-2">
-              {links[category].map((link) => {
+              {links[category].map((link: any) => {
                 const isActive = pathname === link.href;
 
                 return link.disabled ? (
@@ -81,7 +81,7 @@ export default function Sidenav() {
                   </div>
                 ) : (
                   <Link
-                    key={link.name}
+                    key={link.name} // @ts-expect-error
                     disabled={link.disabled}
                     href={link.href}
                     className={`block w-full rounded-xl p-3 text-base font-bold duration-200 ${link.disabled ? "cursor-not-allowed" : ""} ${isActive ? "bg-[#2b2b2b]" : "hover:bg-blackLight"}`}

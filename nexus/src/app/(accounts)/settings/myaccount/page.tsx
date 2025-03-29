@@ -20,6 +20,7 @@ export default function MyAccount() {
           value={inputVal}
           setValue={setInputVal}
           edit={<p className="p-1 text-sm text-white/50">{"(Pay To Change)"}</p>}
+          isTextarea
         />
 
         <CustomInput title={"Display Name"} desc={"Name that appears on your profile"} value={inputVal} setValue={setInputVal} />
