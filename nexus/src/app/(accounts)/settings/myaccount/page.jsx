@@ -3,6 +3,9 @@
 import CustomInput from "../components/CustomInput";
 import { useState } from "react";
 
+// This configures the route to be dynamically rendered
+export const dynamic = 'force-dynamic';
+
 export default function MyAccount() {
   const [inputVal, setInputVal] = useState("");
 
