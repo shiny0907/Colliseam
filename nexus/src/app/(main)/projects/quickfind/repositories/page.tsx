@@ -87,15 +87,7 @@ async function sendInstallationId({ installation_id, username }: { installation_
   }
 }
 
-export default function QuickFindAddGithubRepos() {
-  return (
-    <Suspense fallback={<BlueLoadingSpinner />}>
-      <QuickFindAddGithubReposSuspense />
-    </Suspense>
-  );
-}
-
-export function QuickFindAddGithubReposSuspense() {
+function QuickFindAddGithubReposSuspense() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user } = useUser();
@@ -293,5 +285,13 @@ function AddOrViewProjectsCard({
       </button>
       <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} installationId={installationId} />
     </>
+  );
+}
+
+export default function QuickFindAddGithubRepos() {
+  return (
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <QuickFindAddGithubReposSuspense />
+    </Suspense>
   );
 }

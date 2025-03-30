@@ -1,6 +1,5 @@
 "use client";
-import React, { use } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, use, Suspense } from "react";
 import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github/github";
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams } from "next/navigation";
@@ -11,7 +10,7 @@ import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 
 export const dynamic = "force-dynamic";
 
-export default function SearchRepoInsights(props: { params: Promise<{ reponame: string }> }) {
+function SearchRepoInsightsSuspense(props: { params: Promise<{ reponame: string }> }) {
   const params = use(props.params);
   const searchParams = useSearchParams();
   const [repo, setRepo] = useState<RepoResponse | null>(null);
@@ -193,5 +192,13 @@ export default function SearchRepoInsights(props: { params: Promise<{ reponame: 
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SearchRepoInsights(props: { params: Promise<{ reponame: string }> }) {
+  return (
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <SearchRepoInsightsSuspense params={props.params} />
+    </Suspense>
   );
 }

@@ -1,18 +1,16 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { useState, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useState, useEffect, Suspense } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Search from "@/app/(main)/home/components/search";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 import LinesEllipsis from "react-lines-ellipsis";
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@heroui/react";
-import { IoLogoGithub } from "react-icons/io";
+import { useDisclosure } from "@heroui/react";
 import { IoIosSearch } from "react-icons/io";
 
 export const dynamic = "force-dynamic";
 
-export default function QuickFindViewProjects() {
+function QuickFindViewProjectsSuspense() {
   const supabase = createClient();
   const [loading2, setLoading2] = useState(true);
   const [projects, setProjects] = useState<any[]>([]);
@@ -45,11 +43,9 @@ export default function QuickFindViewProjects() {
       setProjects(savedProjects);
       return;
     }
-    
+
     // Filter projects based on search term
-    const filteredProjects = savedProjects.filter((project) => 
-      project.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filteredProjects = savedProjects.filter((project) => project.name.toLowerCase().includes(searchTerm.toLowerCase()));
     setProjects(filteredProjects);
   };
 
@@ -161,5 +157,13 @@ function ProjectsCard({
       </button>
       {/* <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} /> */}
     </>
+  );
+}
+
+export default function QuickFindViewProjects() {
+  return (
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <QuickFindViewProjectsSuspense />
+    </Suspense>
   );
 }
