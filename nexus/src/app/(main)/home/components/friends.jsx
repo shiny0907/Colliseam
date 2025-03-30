@@ -4,7 +4,7 @@ import defualtAvatar from "../../../../../public/images/default-jobs.jpg";
 import Link from "next/link";
 
 export default async function Friends() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: friends, error } = await supabase.rpc("get_friends", { result_limit: 10 });
   if (error) {
     console.error(error);

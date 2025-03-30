@@ -1,7 +1,5 @@
 "use client";
 import Link from "next/link";
-import { useContext } from "react";
-
 import { usePathname, useRouter } from "next/navigation";
 // import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
 import { useGlobalState } from "@/lib/store/zustand/globalcontext";
@@ -33,7 +31,6 @@ import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 export default function LeftPnlSect1() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
-  // const { isToggled, toggleState } = useContext(GlobalStateContext);
   const { isToggled, toggleState } = useGlobalState();
 
   const pathname = usePathname();

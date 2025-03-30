@@ -4,14 +4,12 @@ import { useEffect, useState, Suspense } from "react";
 
 import SearchBar from "../components/searchBar";
 import PersonalizedFeed from "../components/personalizedFeed";
-import ProjectItem from "../components/project-item";
-
 import TagDescriptionSection from "../components/tagDescriptionSection";
 import SearchResults from "../components/searchResults";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 
 // Set dynamic rendering to prevent prerendering errors with useSearchParams
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 // Create a wrapper component that uses the search params
 function ExploreContent() {
@@ -210,7 +208,7 @@ function ExploreContent() {
           <PersonalizedFeed searchQuery={searchQuery} includesAllTags={selectedTags} />
         </div>
       </section>
-      <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
+      {/* <section className="hidden max-w-[300px] flex-shrink flex-col border-r border-blackLight md:flex">
         <>
           <nav className="flex items-center justify-between border-t-[1px] border-t-blackLight px-3 pt-5">
             <h1 className={`text-xl font-bold`}>Projects for You</h1>
@@ -230,7 +228,7 @@ function ExploreContent() {
             })}
           </div>
         </>
-      </section>
+      </section> */}
     </div>
   );
 }
@@ -238,7 +236,13 @@ function ExploreContent() {
 // Main component with Suspense boundary
 export default function ProjectExplore() {
   return (
-    <Suspense fallback={<div className="flex h-screen w-full items-center justify-center"><p className="text-white">Loading explore page...</p></div>}>
+    <Suspense
+      fallback={
+        <div className="flex h-screen w-full items-center justify-center">
+          <p className="text-white">Loading explore page...</p>
+        </div>
+      }
+    >
       <ExploreContent />
     </Suspense>
   );

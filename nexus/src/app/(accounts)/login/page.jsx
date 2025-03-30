@@ -177,7 +177,7 @@ export default function LoginPage() {
             </svg>{" "}
             Back
           </Link>
-          <Image src={ColliseamLogo} width={180} />
+          <Image src={ColliseamLogo} width={180} alt="Colliseam Logo" />
         </nav>
 
         <div className="mx-auto w-[60%]">
