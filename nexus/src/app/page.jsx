@@ -6,7 +6,6 @@ import Image from "next/image";
 
 // Components/Sections/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
-import HeroText from "./ui/components/landingComponents/HeroText";
 import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
 import CommunitySec from "./ui/components/landingComponents/CommunitySec";
 import FeatureSec from "./ui/components/landingComponents/FeatureSec";
@@ -30,6 +29,8 @@ import AboutUsPic from "public/images/AboutUsPic.png";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
+import SpecialButton from "./ui/components/landingComponents/SpecialButton";
+import Link from "next/link";
 
 export default function Home() {
   //embla Slider
@@ -64,8 +65,37 @@ export default function Home() {
       <CustomScrollbar />
       <main className="font-futura relative bg-black text-white">
         <NavbarLanding />
-        <HeroText />
 
+        <header className="font-outfit mb-24 flex h-[70vh] items-end justify-between px-10">
+          <h1 className="text-[5vw] leading-tight">
+            Find Collaborators.
+            <br />
+            Make Projects.
+            <br />
+            Build Your Future.
+          </h1>
+
+          <div className="flex w-[35vw] flex-col items-end gap-4">
+            <p className="font-outfit text-right text-2xl text-white/75">
+              Join a network of developers and designers working on real-world projects. Gain experience, showcase your skills, and make meaningful
+              connections.
+            </p>
+
+            <div className="my-2 flex items-center gap-4">
+              <Link href="/signup">
+                <SpecialButton icon={<BiArrowBack className="size-4 rotate-[140deg] xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />}>
+                  Get Started
+                </SpecialButton>
+              </Link>
+
+              <Link href="/signup">
+                <SpecialButton borderWidth="border" bgColor="tranparent" borderColor="border-primary" textColor="text-primary">
+                  View Projects
+                </SpecialButton>
+              </Link>
+            </div>
+          </div>
+        </header>
         {/* Slideshow */}
         <SlideshowSec />
 

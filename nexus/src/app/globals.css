@@ -12,6 +12,16 @@
   src: url("../../public/fonts/Blinker-ExtraBold.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "Outfit";
+  src: url("../../public/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../../public/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+}
+
 :root {
   --primary: 65 120 230;
   --primaryHover: 52 111 229;
@@ -73,6 +83,14 @@
 
 .font-futura {
   font-family: "Futura";
+}
+
+.font-outfit {
+  font-family: "Outfit";
+}
+
+.font-mont {
+  font-family: "Montserrat";
 }
 
 .gra-blueToCyan {
