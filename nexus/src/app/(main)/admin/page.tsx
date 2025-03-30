@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "Overview of your Nexus instance",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function AdminDashboardPage() {
   return <AdminDashboardClient />;
 }

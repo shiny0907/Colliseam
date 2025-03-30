@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -16,9 +12,7 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "types": [
-      "react"
-    ],
+    "types": ["react"],
     "plugins": [
       {
         "name": "next"
@@ -26,9 +20,7 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "src/*"
-      ]
+      "@/*": ["src/*"]
     },
     "target": "ES2017"
   },
@@ -55,7 +47,7 @@
     "src/app/api/email/route.ts",
     "src/app/ui/user-session/logged-in.jsx",
     "src/utils/supabase/superclient.js",
-    "src/utils/supabase/checks/functs.ts",
+    "src/utils/supabase/checks/functs.js",
     "src/app/ui/components/Navbar.jsx",
     "src/app/(main)/projects/components/ProjectsGrid.jsx",
     "src/app/(main)/ui/components/Notifications/Notifications.tsx",
@@ -63,7 +55,5 @@
     "src/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion.jsx",
     "src/app/(main)/project/[projectname]/[tabname]/components/internalMembersList.jsx"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

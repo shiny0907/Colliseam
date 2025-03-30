@@ -1,5 +1,8 @@
 "use client";
 
+// Force dynamic rendering to prevent build-time Supabase errors
+export const dynamic = "force-dynamic";
+
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
@@ -11,7 +14,14 @@ import { useRouter } from "next/navigation";
 
 export default function EditProfile() {
   const router = useRouter();
-  const supabase = createClient();
+  let supabase;
+  
+  try {
+    supabase = createClient();
+  } catch (error) {
+    console.error("Error initializing Supabase client:", error);
+  }
+  
   const confirmModal = useDisclosure();
 
   const avatarEntry = useRef(null);

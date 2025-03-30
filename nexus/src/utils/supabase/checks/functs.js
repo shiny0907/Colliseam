@@ -1,7 +1,7 @@
 "use server";
 import { supabase } from "@/utils/supabase/superclient";
 
-export async function accountExists(email: string) {
+export async function accountExists(email) {
   const { data, error } = await supabase.auth.admin.listUsers();
   if (error) {
     console.error("Error checking if account exists:", error);
