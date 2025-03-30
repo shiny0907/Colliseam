@@ -1,6 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useUser } from "@/lib/store/zustand/user";
 import Link from "next/link";
@@ -88,6 +88,14 @@ async function sendInstallationId({ installation_id, username }: { installation_
 }
 
 export default function QuickFindAddGithubRepos() {
+  return (
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <QuickFindAddGithubReposSuspense />
+    </Suspense>
+  );
+}
+
+export function QuickFindAddGithubReposSuspense() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user } = useUser();
