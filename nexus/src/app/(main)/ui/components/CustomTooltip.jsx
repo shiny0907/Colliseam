@@ -8,7 +8,7 @@ import { useState, useEffect } from "react";
 import { Tooltip } from "@heroui/react";
 import { useFollowUpdate } from "@/app/(main)/utils/globalStates";
 
-import logo from "../../../../../public/nexusbrand/iconTransparentbg.svg";
+import logo from "../../../../../public/brand/c_logo.svg";
 
 export function ProfileTooltip({
   children,

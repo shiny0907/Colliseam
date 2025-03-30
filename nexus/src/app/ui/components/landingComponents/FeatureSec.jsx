@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import SectionTitle from "./SectionTitle";
 
-import ProjectManagement from "../../../../../public/images/Project-Management.png";
-import Clock from "../../../../../public/images/Clock.png";
-import Goal from "../../../../../public/images/Goal.png";
+import ProjectManagement from "../../../../../public/images/default-jobs.jpg";
+import Clock from "../../../../../public/images/default-jobs.jpg";
+import Goal from "../../../../../public/images/default-jobs.jpg";
 
 const FeatureSec = () => {
   return (

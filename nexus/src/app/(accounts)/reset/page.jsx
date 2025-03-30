@@ -5,7 +5,7 @@ import { sendResetPassword } from "@/app/(accounts)/login/action";
 import Link from "next/link";
 import Image from "next/image";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
-import NexusLogoWebp from "public/nexusbrand/newLogo.png";
+import NexusLogoWebp from "public/brand/c_logo.svg";
 import { FaLock, FaLockOpen } from "react-icons/fa";
 
 export default function ResetPage(props) {

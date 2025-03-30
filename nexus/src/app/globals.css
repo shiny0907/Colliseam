@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: "Futura";
-  src: url("../../public/fonts/futuraptdemi.otf") format("opentype");
+  font-family: "Outfit";
+  src: url("../../public/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: "Blinker";
-  src: url("../../public/fonts/Blinker-ExtraBold.ttf") format("truetype");
+  font-family: "Montserrat";
+  src: url("../../public/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
 }
 
 :root {
@@ -67,12 +67,12 @@
 }
 
 /* Utility Classes */
-.font-head {
-  font-family: "Blinker";
+.font-outfit {
+  font-family: "Outfit";
 }
 
-.font-futura {
-  font-family: "Futura";
+.font-mont {
+  font-family: "Montserrat";
 }
 
 .gra-blueToCyan {

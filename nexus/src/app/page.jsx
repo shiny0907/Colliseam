@@ -6,30 +6,19 @@ import Image from "next/image";
 
 // Components/Sections/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
-import HeroText from "./ui/components/landingComponents/HeroText";
-import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
-import CommunitySec from "./ui/components/landingComponents/CommunitySec";
 import FeatureSec from "./ui/components/landingComponents/FeatureSec";
-import CTASec from "./ui/components/landingComponents/CTASec";
-import TextReveal from "./ui/components/landingComponents/TextReveal";
-import Footer from "./ui/components/landingComponents/Footer";
 import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
 import SectionTitle from "./ui/components/landingComponents/SectionTitle";
-import { Accordion, AccordionItem } from "@heroui/accordion";
 
 // Images/Icons
-import { BiPlus, BiArrowBack } from "react-icons/bi";
+import { BiArrowBack } from "react-icons/bi";
 
-import Chat from "public/icons/landing-chat.svg";
-import Workflow from "public/icons/landing-workflow.svg";
-import Sync from "public/icons/landing-sync.svg";
-
-import CollaboratePic from "public/images/community.jpg";
 import UserDefaultPic from "public/images/default-jobs.jpg";
-import AboutUsPic from "public/images/AboutUsPic.png";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
+import SpecialButton from "./ui/components/landingComponents/SpecialButton";
+import Link from "next/link";
 
 export default function Home() {
   //embla Slider
@@ -64,71 +53,39 @@ export default function Home() {
       <CustomScrollbar />
       <main className="font-futura relative bg-black text-white">
         <NavbarLanding />
-        <HeroText />
 
-        {/* Slideshow */}
-        <SlideshowSec />
+        <header className="font-outfit mb-24 flex h-[70vh] items-end justify-between px-10">
+          <h1 className="text-[5vw] leading-tight">
+            Find Collaborators.
+            <br />
+            Make Projects.
+            <br />
+            Build Your Future.
+          </h1>
 
-        <TextReveal
-          message={`Imagine a place where creativity meets technology, where finding the perfect project partner is just a few clicks away. Colliseam is that place-a platform built for designers and developers who are passionate about bringing ideas to life.`}
-        />
+          <div className="flex w-[35vw] flex-col items-end gap-4">
+            <p className="font-outfit text-right text-2xl text-white/75">
+              Join a network of developers and designers working on real-world projects. Gain experience, showcase your skills, and make meaningful
+              connections.
+            </p>
 
-        <CommunitySec />
-        <FeatureSec />
+            <div className="my-2 flex items-center gap-4">
+              <Link href="/signup">
+                <SpecialButton icon={<BiArrowBack className="size-4 rotate-[140deg] xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />}>
+                  Get Started
+                </SpecialButton>
+              </Link>
 
-        {/* Collaborate Section */}
-        <section className="flex h-screen flex-col justify-between pt-[8vh]">
-          <SectionTitle sectionName={"Collaborate"} heading={"Collaborate with Ease"} subHeading={"Work Together, Smarter"} />
-
-          <div className="flex w-[95vw] items-center justify-between">
-            <div className="flex w-1/2 flex-col justify-center self-end overflow-hidden">
-              <Image src={CollaboratePic} alt="collabSectionPic" className="w-full" />
-            </div>
-
-            <div className="w-[45%]">
-              <h1 className="font-futura mb-10 text-lg text-white/90 xl:text-xl 2xl:mb-12 2xl:text-2xl 3xl:mb-16 3xl:text-3xl 4xl:mb-24 4xl:text-4xl">
-                Once you find the perfect project, it's time to get to work-and Colliseam makes collaboration effortless
-              </h1>
-
-              <Accordion className="p-0" variant="splitted">
-                {[
-                  {
-                    title: "Organize Your Workflow",
-                    content: `Our dashboard is designed to keep your project on track. Assign tasks, set deadlines, and monitor progress with a system that’s as flexible as it is powerful. No more missed deadlines or unclear responsibilities—everyone knows exactly what they need to do.`,
-                    image: Workflow,
-                  },
-                  {
-                    title: "Real-Time Communication",
-                    content: `Colliseam includes an integrated chat system that allows you to communicate with your team members instantly. Share ideas, ask questions, and collaborate without the hassle of switching between multiple platforms.`,
-                    image: Chat,
-                  },
-                  {
-                    title: "Stay in Sync",
-                    content: `With all project details in one place, you’ll always be in the loop. Whether you’re managing a project or contributing to one, Collliseam keeps everyone aligned and working towards a common goal.`,
-                    image: Sync,
-                  },
-                ].map(({ title, content, image }) => (
-                  <AccordionItem
-                    key={title}
-                    aria-label={title}
-                    title={title}
-                    indicator={<BiPlus className="size-5 rotate-180 xl:size-6 2xl:size-7 3xl:size-8 4xl:size-9" />}
-                    startContent={<Image src={image} className="size-6 xl:size-7 2xl:size-8 3xl:size-9 4xl:size-10" alt={`${title}'s icon`} />}
-                    className="my-2 rounded-xl border border-white/10 bg-[#151515] py-3 text-xs xl:text-sm 2xl:text-lg 3xl:text-xl 4xl:text-4xl"
-                    classNames={{
-                      content: "p-0 pt-3 opacity-80",
-                      trigger: "p-0",
-                      heading: "xl:text-base text-sm 2xl:text-lg 3xl:text-2xl 4xl:text-3xl",
-                      indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
-                    }}
-                  >
-                    {content}
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              <Link href="/signup">
+                <SpecialButton borderWidth="border" bgColor="tranparent" borderColor="border-primary" textColor="text-primary">
+                  View Projects
+                </SpecialButton>
+              </Link>
             </div>
           </div>
-        </section>
+        </header>
+
+        <FeatureSec />
 
         {/* Testimonial Section */}
         <section id="testimonial" className="flex h-screen flex-col items-center justify-center bg-[#151515]">
@@ -211,101 +168,6 @@ export default function Home() {
             </button>
           </div>
         </section>
-
-        {/* About Us Section */}
-        <section id="aboutus" className="flex h-screen flex-col justify-between bg-black pt-[8vh]">
-          <SectionTitle sectionName={"About Us"} heading={"Discover the Vision Behind Colliseam"} subHeading={"Our Values"} />
-
-          <div className="flex w-full">
-            <div className="min-h-96 w-2/6">
-              <Accordion variant="splitted" className="h-full place-content-between">
-                {[
-                  {
-                    title: `Collaboration`,
-                    message: `We believe in the power of working together. By connecting designers and developers, Colliseam fosters collaboration that leads to innovative and impactful projects.`,
-                  },
-                  {
-                    title: `Innovation`,
-                    message: `We encourage creativity and forward-thinking. Colliseam is a platform where new ideas are born and nurtured, pushing the boundaries of what’s possible.`,
-                  },
-                  {
-                    title: `Community`,
-                    message: `Our strength lies in our community. We are committed to building an inclusive and supportive environment where everyone can contribute, learn, and grow together.`,
-                  },
-                ].map(({ title, message }, i) => (
-                  <AccordionItem
-                    key={title}
-                    aria-label={`Accordion ${i}`}
-                    indicator={<BiPlus className="size-5 xl:size-6" />}
-                    title={title}
-                    className={`${i === 1 ? "!place-self-center" : ""} my-1 w-fit max-w-64 place-self-end rounded-xl border border-white/10 bg-[#151515] py-3 text-xs text-white duration-300 xl:text-sm 2xl:text-lg 3xl:text-xl 4xl:text-4xl`}
-                    classNames={{
-                      content: "p-0 pt-3 opacity-80",
-                      trigger: "p-0",
-                      heading: "xl:text-base text-sm 2xl:text-lg 3xl:text-2xl 4xl:text-3xl",
-                      indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
-                    }}
-                  >
-                    {message}
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-
-            <div className="flex min-h-96 w-2/6 flex-col place-content-center">
-              <Image
-                draggable="false"
-                src={AboutUsPic}
-                alt="about us pic"
-                width={"18rem"}
-                height={"18rem"}
-                className="pointer-events-none select-none place-self-center"
-              />
-            </div>
-
-            <div className="min-h-96 w-2/6">
-              <Accordion variant="splitted" className="h-full place-content-between">
-                {[
-                  {
-                    title: `Learning`,
-                    message: `We prioritize continuous learning and development. Colliseam offers opportunities for both seasoned professionals and those just starting out to expand their skills and knowledge through real-world projects.`,
-                  },
-                  {
-                    title: `Integrity`,
-                    message: `We operate with transparency and honesty. At Colliseam, we are committed to creating a trustworthy platform where users can collaborate with confidence.`,
-                  },
-                  {
-                    title: `Excellence`,
-                    message: `We strive for excellence in everything we do. From the quality of our platform to the success of the projects completed, we are dedicated to achieving the highest standards.`,
-                  },
-                ].map(({ title, message }, i) => (
-                  <AccordionItem
-                    key={title}
-                    aria-label={`Accordion ${i}`}
-                    indicator={<BiPlus className="size-5 2xl:size-6" />}
-                    title={title}
-                    className={`${i === 1 ? "place-self-center" : ""} my-1 w-fit max-w-64 rounded-xl border border-white/10 bg-[#151515] py-3 text-xs text-white duration-300 xl:text-sm 2xl:text-lg 3xl:text-xl 4xl:text-4xl`}
-                    classNames={{
-                      content: "p-0 pt-3 opacity-80",
-                      trigger: "p-0",
-                      heading: "xl:text-base text-sm 2xl:text-lg 3xl:text-2xl 4xl:text-3xl",
-                      indicator: "data-[open=true]:rotate-45  duration-300 rtl:data-[open=true]:rotate-45",
-                    }}
-                  >
-                    {message}
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </div>
-        </section>
-
-        <TextReveal
-          message={`Behind Colliseam is a team of developers, designers, who are passionate about creating a platform that truly serves its users. We’re here to support you every step of the way, whether you’re looking for your next project, seeking advice, or ready to collaborate with others.`}
-        />
-
-        <CTASec />
-        <Footer />
       </main>
     </SmoothScroll>
   );
