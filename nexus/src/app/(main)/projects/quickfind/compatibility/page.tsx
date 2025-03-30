@@ -8,6 +8,8 @@ import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler,
 import { createClient } from "@/utils/supabase/client";
 import { FaCrown } from "react-icons/fa";
 
+export const dynamic = "force-dynamic";
+
 // Register Chart.js components
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
@@ -315,18 +317,20 @@ export default function QuickFindCompatibility() {
                     <FaCrown className="text-yellow-400" />
                     <div className="font-medium text-yellow-400">AI-Enhanced Analysis</div>
                   </div>
-                  
+
                   <div className="mb-4">
                     <h3 className="mb-2 text-lg font-semibold text-primary">Overall Analysis</h3>
                     <p className="whitespace-pre-line">{compatibilityResult.details.aiInsights.detailedAnalysis}</p>
                   </div>
-                  
+
                   {compatibilityResult.details.aiInsights.recommendations && compatibilityResult.details.aiInsights.recommendations.length > 0 && (
                     <div>
                       <h3 className="mb-2 text-lg font-semibold text-primary">Recommendations for Effective Collaboration</h3>
                       <ul className="list-inside list-disc space-y-2">
                         {compatibilityResult.details.aiInsights.recommendations.map((rec: string, index: number) => (
-                          <li key={index} className="ml-2">{rec}</li>
+                          <li key={index} className="ml-2">
+                            {rec}
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -335,8 +339,8 @@ export default function QuickFindCompatibility() {
               ) : (
                 <>
                   <p>
-                    This compatibility analysis evaluates how well two developers might work together based on their GitHub profiles. The overall score is
-                    calculated from five key dimensions:
+                    This compatibility analysis evaluates how well two developers might work together based on their GitHub profiles. The overall
+                    score is calculated from five key dimensions:
                   </p>
                   <ul className="mt-2 list-inside list-disc space-y-1">
                     <li>
@@ -356,14 +360,16 @@ export default function QuickFindCompatibility() {
                     </li>
                   </ul>
                   <p className="mt-2">
-                    Higher scores indicate greater potential for successful collaboration. Consider both the overall score and the individual dimensions
-                    when evaluating potential team members.
+                    Higher scores indicate greater potential for successful collaboration. Consider both the overall score and the individual
+                    dimensions when evaluating potential team members.
                   </p>
                   {!isProUser && (
                     <div className="mt-4 rounded-lg border border-yellow-800 bg-yellow-900/30 p-4 text-yellow-200">
                       <div className="flex items-center gap-2">
                         <FaCrown className="text-yellow-400" />
-                        <p className="font-medium">Upgrade to Pro for AI-enhanced compatibility analysis and personalized collaboration recommendations.</p>
+                        <p className="font-medium">
+                          Upgrade to Pro for AI-enhanced compatibility analysis and personalized collaboration recommendations.
+                        </p>
                       </div>
                     </div>
                   )}

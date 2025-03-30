@@ -13,6 +13,8 @@ import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 import { useDisclosure } from "@heroui/react";
 import AddRepoToColliseam from "../components/AddRepoToColliseam";
 
+export const dynamic = "force-dynamic";
+
 async function fetchRepositories(user_id: string) {
   try {
     const supabase = createClient();

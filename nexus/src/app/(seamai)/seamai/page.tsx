@@ -7,6 +7,8 @@ import { useRef, useEffect } from "react";
 import { useProfile } from "@/lib/store/zustand/user";
 import { TEMP_SEAMAI_SYSTEM_MESSAGE } from "@/lib/services/prompt_engineering/prompts/system_messages";
 
+export const dynamic = "force-dynamic";
+
 export default function SeamaiPage() {
   const { messages, addMessage } = useTemporaryAIChat();
   const { profile } = useProfile();

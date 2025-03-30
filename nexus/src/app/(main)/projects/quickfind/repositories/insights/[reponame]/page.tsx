@@ -9,6 +9,8 @@ import Link from "next/link";
 
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 
+export const dynamic = "force-dynamic";
+
 export default function SearchRepoInsights(props: { params: Promise<{ reponame: string }> }) {
   const params = use(props.params);
   const searchParams = useSearchParams();

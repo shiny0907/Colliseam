@@ -10,6 +10,8 @@ import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } 
 import { IoLogoGithub } from "react-icons/io";
 import { IoIosSearch } from "react-icons/io";
 
+export const dynamic = "force-dynamic";
+
 export default function QuickFindViewProjects() {
   const supabase = createClient();
   const [loading2, setLoading2] = useState(true);

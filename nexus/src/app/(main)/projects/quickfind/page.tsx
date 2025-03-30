@@ -24,6 +24,8 @@ const SEARCH_QUERY_KEY = "nexus_quickfind_search_query";
 const SEARCH_LANGUAGE_KEY = "nexus_quickfind_search_language";
 const SEARCH_TAGS_KEY = "nexus_quickfind_search_tags";
 
+export const dynamic = "force-dynamic";
+
 export default function QuickFind() {
   const supabase = createClient();
   const [loading, setLoading] = useState<boolean>(true);
