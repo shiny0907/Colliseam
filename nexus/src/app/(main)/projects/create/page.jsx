@@ -21,9 +21,18 @@ import { toast } from "sonner";
 // import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
 import { addProjectMember } from "@/utils/processes/projectFunctions";
 
+// Force dynamic rendering to prevent build-time Supabase errors
+export const dynamic = "force-dynamic";
+
 export default function CreateProject() {
   const router = useRouter();
-  const supabase = createClient();
+  let supabase;
+  
+  try {
+    supabase = createClient();
+  } catch (error) {
+    console.error("Error initializing Supabase client:", error);
+  }
 
   const filesEntry = useRef(null);
   const avatarEntry = useRef(null);
@@ -123,14 +132,42 @@ export default function CreateProject() {
     formData.append("budget", budgetOrNone === "budget" ? budget : "0");
     const hasConsecutiveCharacters = (text) => /(.)\1{5,}/.test(text); // checks for consecutive characters.
 
-    const { data: projectsData, error } = await supabase.from("projects").select("*");
-    // console.log('Logging projects data  ' + projectsData)
-    projectsData.map((project) => {
-      if (project.name === projectName) {
+    // Check if Supabase client is available
+    if (!supabase) {
+      toast.error("Unable to connect to database. Please try again later.");
+      return;
+    }
+
+    try {
+      // Validate project name uniqueness
+      let projectsData = [];
+      try {
+        const { data, error } = await supabase.from("projects").select("name");
+        if (error) {
+          console.error("Error fetching projects:", error);
+          toast.error("Error checking project names. Please try again.");
+          return;
+        }
+        if (data) {
+          projectsData = data;
+        }
+      } catch (err) {
+        console.error("Error fetching projects:", err);
+        toast.error("Error checking project names. Please try again.");
+        return;
+      }
+      
+      // Check for duplicate project names
+      const duplicateName = projectsData.some(project => project.name === projectName);
+      if (duplicateName) {
         validationErrors.projectName = "Another project has this name. Please choose another name.";
         toast.error("Another project has this name. Please choose another name.");
       }
-    });
+    } catch (err) {
+      console.error("Error in project validation:", err);
+      toast.error("Error validating project. Please try again.");
+      return;
+    }
 
     if (chosenTags.length < 3) {
       validationErrors.tags = "Please select at least 3 tags";
@@ -146,9 +183,6 @@ export default function CreateProject() {
     } else if (hasConsecutiveCharacters(projectName)) {
       validationErrors.projectName = "Please avoid consecutive characters";
       toast.error("Your project name cannot have consecutive characters.");
-    } else if (projectName === projectsData.name) {
-      validationErrors.projectName = "Another project has this name. Please choose another name.";
-      toast.error("Another project has this name. Please choose another name.");
     }
 
     if (about === "") {

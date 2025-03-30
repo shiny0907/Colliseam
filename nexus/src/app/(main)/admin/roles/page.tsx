@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "Manage roles and permissions",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function RolesPage() {
   return <RolesClient />;
 }

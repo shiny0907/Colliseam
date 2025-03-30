@@ -1,7 +1,9 @@
 import { validateAdminAccess } from "@/lib/security";
 import { createClient } from "@/utils/supabase/server";
-import { supabase } from "@/utils/supabase/superclient";
 import { NextResponse } from "next/server";
+
+// Force dynamic rendering to prevent build-time errors
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   try {
@@ -28,13 +30,13 @@ export async function GET(request: Request) {
     await validateAdminAccess(user.id);
 
     // Get all auth users for email data
-    const { data: allUsers, error: allUsersError } = await supabase.auth.admin.listUsers();
+    const { data: allUsers, error: allUsersError } = await serverSupabase.auth.admin.listUsers();
     if (allUsersError) throw allUsersError;
 
     // Create a map of all users with their emails
     const userMap = new Map(allUsers?.users?.map(u => [u.id, { email: u.email }]));
 
-    let query = supabase
+    let query = serverSupabase
       .from("users")
       .select(`
         *,
