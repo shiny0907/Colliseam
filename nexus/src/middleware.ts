@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { adminAuthMiddleware } from "./middleware/adminAuth";
+// import { adminAuthMiddleware } from "./middleware/adminAuth";
 import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
@@ -112,11 +112,6 @@ export async function middleware(request: NextRequest) {
   // Skip middleware for static files and images
   if (pathname.startsWith("/_next/") || pathname.startsWith("/static/") || pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)) {
     return NextResponse.next();
-  }
-
-  // Admin routes protection
-  if (pathname.startsWith("/admin")) {
-    return adminAuthMiddleware(request);
   }
 
   // Mobile device redirection
