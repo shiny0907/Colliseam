@@ -6,9 +6,11 @@ import Image from "next/image";
 
 // Components/Sections/Functions
 import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
+import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
 import FeatureSec from "./ui/components/landingComponents/FeatureSec";
 import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
-import SectionTitle from "./ui/components/landingComponents/SectionTitle";
+
+import QuickFindPic from "../../public/images/quickfindpic.png";
 
 // Images/Icons
 import { BiArrowBack } from "react-icons/bi";
@@ -51,10 +53,10 @@ export default function Home() {
   return (
     <SmoothScroll>
       <CustomScrollbar />
-      <main className="font-futura relative bg-black text-white">
+      <main className="font-outfit relative bg-black text-white">
         <NavbarLanding />
 
-        <header className="font-outfit mb-24 flex h-[70vh] items-end justify-between px-10">
+        <header className="font-outfit mb-24 flex h-[60vh] items-end justify-between px-10">
           <h1 className="text-[5vw] leading-tight">
             Find Collaborators.
             <br />
@@ -85,11 +87,48 @@ export default function Home() {
           </div>
         </header>
 
+        <SlideshowSec />
+
+        {/* Information Section */}
+        <section id="whyus" className="my-24 flex justify-between px-10">
+          <h1 className="font-mont text-[3.4vw] font-medium">Why Us</h1>
+
+          <p className="font-outfit mt-2 max-w-[50vw] text-2xl text-white/75">
+            Finding the right people to collaborate with can be difficult. Most projects are either too serious, require too many qualifications, or
+            don’t offer a casual learning environment.
+            <br />
+            <br />
+            Colliseam is a platform designed for young creatives—especially high school graduates and early-career professionals.
+          </p>
+        </section>
+
         <FeatureSec />
 
+        <section id="quickfind" className="mx-10 flex h-[90vh] justify-between">
+          <article className="flex w-2/5 flex-col justify-between">
+            <div>
+              <h1 className="font-mont text-[3.4vw] font-medium">Quick Find</h1>
+              <p className="mt-2 text-2xl text-white/75">QuickFind is your hub for finding and creating projects.</p>
+            </div>
+
+            <p className="text-2xl text-white/75">
+              Instantly integrate with GitHub to gather all your repositories and turn them into projects. Want to start fresh? Use the Create Project
+              feature to launch a new project directly on Colliseam.
+            </p>
+          </article>
+
+          <article className="Featured-Gradient flex h-full w-2/5 items-center justify-center rounded-3xl">
+            <Image src={QuickFindPic} className="h-[80%] w-auto" alt="featured mobile view picture" />
+          </article>
+        </section>
+
         {/* Testimonial Section */}
-        <section id="testimonial" className="flex h-screen flex-col items-center justify-center bg-[#151515]">
-          <SectionTitle sectionName={"Testimonial"} heading={"What Our Users Say"} subHeading={"Join Thousands Who Trust Colliseam"} />
+        <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
+          <div className="text-center text-xl font-semibold 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
+            <h3 className="text-xl font-medium text-primary">Testimonial</h3>
+            <h2 className="font-head my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h2>
+            <h2 className="text-xl text-white/75 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">Join Thousands Who Trust Colliseam</h2>
+          </div>
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
             <button className="embla__prev rounded-full bg-blackLight p-4" onClick={scrollPrev}>
