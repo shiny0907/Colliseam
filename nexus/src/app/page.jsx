@@ -10,8 +10,6 @@ import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
 import FeatureSec from "./ui/components/landingComponents/FeatureSec";
 import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
 
-import QuickFindPic from "../../public/images/quickfindpic.png";
-
 // Images/Icons
 import { BiArrowBack } from "react-icons/bi";
 
@@ -21,6 +19,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
 import SpecialButton from "./ui/components/landingComponents/SpecialButton";
 import Link from "next/link";
+import Footer from "./ui/components/landingComponents/Footer";
+import QuickfindSec from "./ui/components/landingComponents/QuickfindSec";
 
 export default function Home() {
   //embla Slider
@@ -104,23 +104,7 @@ export default function Home() {
 
         <FeatureSec />
 
-        <section id="quickfind" className="mx-10 flex h-[90vh] justify-between">
-          <article className="flex w-2/5 flex-col justify-between">
-            <div>
-              <h1 className="font-mont text-[3.4vw] font-medium">Quick Find</h1>
-              <p className="mt-2 text-2xl text-white/75">QuickFind is your hub for finding and creating projects.</p>
-            </div>
-
-            <p className="text-2xl text-white/75">
-              Instantly integrate with GitHub to gather all your repositories and turn them into projects. Want to start fresh? Use the Create Project
-              feature to launch a new project directly on Colliseam.
-            </p>
-          </article>
-
-          <article className="Featured-Gradient flex h-full w-2/5 items-center justify-center rounded-3xl">
-            <Image src={QuickFindPic} className="h-[80%] w-auto" alt="featured mobile view picture" />
-          </article>
-        </section>
+        <QuickfindSec />
 
         {/* Testimonial Section */}
         <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
@@ -207,6 +191,9 @@ export default function Home() {
             </button>
           </div>
         </section>
+
+        {/* Footer */}
+        <Footer />
       </main>
     </SmoothScroll>
   );

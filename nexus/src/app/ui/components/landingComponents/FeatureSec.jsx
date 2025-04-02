@@ -29,7 +29,7 @@ const FeatureSec = () => {
               image: FindPeopleIcon,
             },
           ].map(({ title, content, image }) => (
-            <div key={title} className="rounded-3xl border border-white/15 bg-[#151515] px-4 py-8 xl:px-8 xl:py-16">
+            <div key={title} className="rounded-3xl border border-white/15 bg-[#151515] xl:px-4 xl:py-8 2xl:px-8 2xl:py-16">
               <div className="mb-10">
                 <Image src={image} className="w-20" alt={title + " Icon"} />
               </div>
