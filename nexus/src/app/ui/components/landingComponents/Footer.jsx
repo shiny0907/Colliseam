@@ -47,12 +47,12 @@ const Footer = () => {
             />
             <FiArrowUpRight className="ml-1 text-xl text-white opacity-50 md:ml-2 lg:text-3xl xl:text-4xl 2xl:text-5xl" />
           </div>
-          <div className="mt-6 flex gap-3 md:gap-4 lg:mt-8">
+          <div className="mt-6 flex gap-3 md:gap-4 lg:mt-6">
             {socialLinks.map((social, index) => (
               <Link
                 key={index}
                 href={social.link}
-                className="flex size-6 items-center justify-center rounded-full border border-white/15 text-white/50 transition hover:text-white/75 lg:size-8 xl:size-10 2xl:size-12"
+                className="flex size-6 items-center justify-center rounded-full border border-white/15 text-white/50 transition hover:text-white/75 lg:size-6 xl:size-8 2xl:size-10"
               >
                 {social.icon}
               </Link>
