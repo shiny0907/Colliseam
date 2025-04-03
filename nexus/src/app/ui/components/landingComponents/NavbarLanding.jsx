@@ -49,9 +49,7 @@ const NavbarLanding = () => {
           ))}
         </ul>
         <Link href="/signup">
-          <SpecialButton bgColor="bg-white" textColor="text-black" coverBgColor="bg-primary" coverTextColor="text-white">
-            Register
-          </SpecialButton>
+          <button className="xl:text-lg 2xl:text-xl 3xl:text-2xl">Register</button>
         </Link>
       </nav>
     </motion.div>

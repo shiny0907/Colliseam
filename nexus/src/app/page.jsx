@@ -56,8 +56,8 @@ export default function Home() {
       <main className="font-outfit relative bg-black text-white">
         <NavbarLanding />
 
-        <header className="font-outfit mb-24 flex h-[60vh] items-end justify-between px-10">
-          <h1 className="text-[5vw] leading-tight">
+        <header className="font-outfit mb-16 flex h-[60vh] items-end justify-between px-10">
+          <h1 className="font-mont font-semibold text-[5vw] leading-tight ">
             Find Collaborators.
             <br />
             Make Projects.
@@ -91,7 +91,7 @@ export default function Home() {
 
         {/* Information Section */}
         <section id="whyus" className="my-24 flex justify-between px-10">
-          <h1 className="font-mont text-[3.4vw] font-medium">Why Us</h1>
+          <h1 className="font-mont text-[3.4vw] font-semibold">Why Us</h1>
 
           <p className="font-outfit mt-2 max-w-[50vw] text-2xl text-white/75">
             Finding the right people to collaborate with can be difficult. Most projects are either too serious, require too many qualifications, or
@@ -109,13 +109,11 @@ export default function Home() {
         {/* Testimonial Section */}
         <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
           <div className="text-center text-xl font-semibold 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-            <h3 className="text-xl font-medium text-primary">Testimonial</h3>
             <h2 className="font-head my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h2>
-            <h2 className="text-xl text-white/75 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">Join Thousands Who Trust Colliseam</h2>
           </div>
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
-            <button className="embla__prev rounded-full bg-blackLight p-4" onClick={scrollPrev}>
+            <button className="embla__prev rounded-full border border-white/15 bg-[#151515] p-4" onClick={scrollPrev}>
               <BiArrowBack className="size-4 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />
             </button>
 
