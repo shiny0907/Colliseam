@@ -2,6 +2,7 @@ import { Metadata } from "next";
 
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
 import RightPanel from "./components/rightpanel";
+import HomeDashboard from "@/app/(main)/home/home_choices/HomeDashboard";
 
 export const metadata: Metadata = {
   title: "Colliseam",
@@ -9,6 +10,14 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  return (
+    // <div className="h-full w-full">
+      <HomeDashboard />
+    // </div>
+  );
+}
+
+function Feed() {
   return (
     <div className="flex flex-grow justify-center">
       <div className="w-full max-w-[750px] border-blackLight md:w-4/5 md:border-x md:px-0">
