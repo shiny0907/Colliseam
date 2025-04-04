@@ -6,8 +6,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 
 export async function login(formData: FormData) {
-  const supabase = createClient();
-
+  const supabase = await createClient();
   // type-casting here for convenience
   // in practice, you should validate your inputs
   const data = {
@@ -27,8 +26,7 @@ export async function login(formData: FormData) {
 }
 
 export async function signup(formData: FormData) {
-  const supabase = createClient();
-
+  const supabase = await createClient();
   // type-casting here for convenience
   // in practice, you should validate your inputs
   const data = {
@@ -36,7 +34,10 @@ export async function signup(formData: FormData) {
     password: formData.get("password") as string,
   };
 
-  const { data: { user }, error } = await supabase.auth.signUp({
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.signUp({
     email: data.email,
     password: data.password,
     // options: {
@@ -55,7 +56,7 @@ export async function signup(formData: FormData) {
 }
 
 export async function signInWithGoogle() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
@@ -78,10 +79,10 @@ export async function signInWithGoogle() {
 }
 
 export async function signInWithGithub() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'github',
+    provider: "github",
     options: {
       redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/auth/callback`,
     },
@@ -90,18 +91,17 @@ export async function signInWithGithub() {
   if (error) throw error;
 
   if (data.url) {
-    redirect(data.url)
+    redirect(data.url);
   }
 }
 
-
 export async function ResetPassword(email: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${process.env.NEXT_PUBLIC_BASE_URL}/accounts/reset`,
   });
-  console.log("Password Reset email sent: ",email);
+  console.log("Password Reset email sent: ", email);
   // console.log(error?.message);
 
   if (error) {
@@ -114,12 +114,12 @@ export async function ResetPassword(email: string) {
 }
 
 export async function sendResetPassword(formData: FormData, searchParams: any) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();
 
-  if (session) return redirect('/');
+  if (session) return redirect("/");
 
   const newPassword = formData.get("reset-password1") as string;
   const urlCode = searchParams.code;
@@ -140,7 +140,7 @@ export async function sendResetPassword(formData: FormData, searchParams: any) {
 
   if (data) {
     const { error } = await supabase.auth.signOut();
-    revalidatePath("/accounts/login");
-    return redirect("/accounts/login");
+    revalidatePath("/login");
+    return redirect("/login");
   }
 }

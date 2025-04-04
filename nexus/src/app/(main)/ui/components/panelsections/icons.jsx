@@ -239,9 +239,9 @@ export function MagnifyingGlassThin() {
       <path
         d="M20.9041 20.9284L29 29M24.3333 12.6667C24.3333 19.1099 19.1099 24.3333 12.6667 24.3333C6.22334 24.3333 1 19.1099 1 12.6667C1 6.22334 6.22334 1 12.6667 1C19.1099 1 24.3333 6.22334 24.3333 12.6667Z"
         stroke="#CDCDCD"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -252,9 +252,9 @@ export function MagnifyingGlassFilled() {
       <path
         d="M24.0279 23.9775L31 31M27.7778 14.8889C27.7778 22.0073 22.0073 27.7778 14.8889 27.7778C7.77055 27.7778 2 22.0073 2 14.8889C2 7.77055 7.77055 2 14.8889 2C22.0073 2 27.7778 7.77055 27.7778 14.8889Z"
         stroke="white"
-        stroke-width="4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -280,13 +280,7 @@ export function Announcements() {
 
 export function AnnouncementsFilled() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      stroke="none"
-      className="size-7"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" className="size-7">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       <line x1="9" y1="10" x2="15" y2="10" stroke="white" strokeWidth="2" />
     </svg>

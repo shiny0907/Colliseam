@@ -4,7 +4,7 @@ import { createClient } from "@/utils/supabase/server";
 import KanbanClient from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/KanbanClient";
 
 export default async function Kanban({ channelID }: { channelID: number }) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: boards, error: boardsError } = await supabase
     .from("kanban_board")

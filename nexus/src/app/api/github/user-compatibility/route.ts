@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchGitHubUserData } from "@/lib/github";
-import { calculateUserCompatibility, enhanceCompatibilityWithAI, GitHubUserData } from "@/app/(main)/projects/quickfind/functions/compatibilityAlgorithm";
-import { createClient } from "@/utils/supabase/server";
+import { fetchGitHubUserData } from "@/lib/github/github";
+import { calculateUserCompatibility, enhanceCompatibilityWithAI } from "@/lib/github/algorithms/compatibilityAlgorithm";
 
 export async function OPTIONS(request: NextRequest) {
   return new NextResponse(null, { status: 204 });

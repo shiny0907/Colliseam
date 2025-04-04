@@ -1,6 +1,6 @@
 "use client";
 import { useState, memo, useCallback, useEffect } from "react";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import { ModalHeader, ModalContent, ModalBody, ModalFooter } from "@heroui/react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { defaultChannelCategories } from "@/lib/config/channelTypes";
 import { getChannelCategories } from "@/lib/services/channelCategories";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
-import { useNavigation } from "@/lib/store/navigation";
+import { useNavigation } from "@/lib/store/zustand/navigation";
 
 // Memoize the card component to prevent unnecessary re-renders
 const ChannelTypeCard = memo(({ type, icon: Icon, description, isSelected, onClick }) => (

@@ -3,7 +3,7 @@
 // nextjs
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useNavigation } from "@/lib/store/navigation";
+import { useNavigation } from "@/lib/store/zustand/navigation";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -67,7 +67,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
   const [isLoaded, setIsLoaded] = useState(loaded);
-  const { setCategoryID, setChannelID, setChannelUUID, clearNavigation } = useNavigation();
+  const { setCategoryID } = useNavigation();
 
   // Group channels by category
   const channelsByCategory = {};
@@ -137,21 +137,21 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                   list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
                 }}
               >
-                <DropdownItem className="text-white" textValue="Contact Owner">
+                <DropdownItem key="contact-owner" className="text-white" textValue="Contact Owner">
                   <Link href={``} className="flex w-full items-center space-x-2">
                     <p className="mr-4">Contact Owner</p>
                   </Link>
                 </DropdownItem>
 
                 {userRole === "owner" && (
-                  <DropdownItem className="text-white" textValue="Settings">
+                  <DropdownItem key="settings" className="text-white" textValue="Settings">
                     <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
                       <p className="mr-4">Settings</p>
                     </Link>
                   </DropdownItem>
                 )}
 
-                <DropdownItem className="text-danger" textValue="Report">
+                <DropdownItem key="report" className="text-danger" textValue="Report">
                   Report Project
                 </DropdownItem>
               </DropdownMenu>

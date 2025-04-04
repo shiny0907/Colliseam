@@ -1,11 +1,10 @@
 import { createClient } from "@/utils/supabase/server";
-import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
-import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
+// import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
+// import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
 import LoginModal from "./ui/components/LoginModal";
-import { Toaster } from "@/components/ui/sonner";
-import InitUser from "@/lib/store/InitUser";
+import InitUser from "@/lib/store/initialize/InitUser";
 import { User } from "@supabase/supabase-js";
 import { Metadata } from "next";
 
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const {
     data: { user },
@@ -38,17 +37,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
   }
 
   return (
-    <VisibilityProvider>
-      <GlobalStateProvider>
-        <div className="relative flex md:flex md:flex-row">
-          <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
-          {children}
-          <Toaster position="top-center" />
-          {/* @ts-expect-error */}
-          <InitUser user={user as User} profile={data} />
-          <LoginModal isSignedIn={!!user} />
-        </div>
-      </GlobalStateProvider>
-    </VisibilityProvider>
+    <div className="relative flex md:flex md:flex-row">
+      <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
+      {children}
+      {/* @ts-expect-error */}
+      <InitUser user={user as User} profile={data} />
+      <LoginModal isSignedIn={!!user} />
+    </div>
   );
 }

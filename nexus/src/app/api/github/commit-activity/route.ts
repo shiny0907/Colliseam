@@ -12,7 +12,7 @@ async function getGithubAccessToken(installation_id: string) {
     }
 
     // Initialize Supabase client
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const now = Math.floor(Date.now() / 1000); // Current time in seconds
 

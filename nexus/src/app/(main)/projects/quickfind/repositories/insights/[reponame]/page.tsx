@@ -1,7 +1,6 @@
 "use client";
-import React from "react";
-import { useEffect, useState } from "react";
-import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github";
+import { useEffect, useState, use, Suspense } from "react";
+import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github/github";
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -9,7 +8,10 @@ import Link from "next/link";
 
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 
-export default function SearchRepoInsights({ params }: { params: { reponame: string } }) {
+export const dynamic = "force-dynamic";
+
+function SearchRepoInsightsSuspense(props: { params: Promise<{ reponame: string }> }) {
+  const params = use(props.params);
   const searchParams = useSearchParams();
   const [repo, setRepo] = useState<RepoResponse | null>(null);
   const [owner, setOwner] = useState<UserResponse | null>(null);
@@ -140,7 +142,7 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
             <div>
               <p className="text-lg font-bold text-white">{owner.name || owner.login}</p>
               <p className="text-white">{owner.bio || "No bio available"}</p>
-              <p className="text-white">{"Email: " + owner.email || "No contact info available"}</p>
+              <p className="text-white">{"Email: " + (owner.email || "No contact info available")}</p>
               <p className="text-white">{"Location: " + owner.location || "No location available"}</p>
             </div>
           </div>
@@ -154,6 +156,9 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
             <p className="text-white">
               <span className="font-bold">Public Repos:</span> {owner.public_repos}
             </p>
+            <Link href={owner.html_url} className="text-white underline" target="_blank">
+              Visit Owner's Profile on GitHub
+            </Link>
           </div>
         </div>
 
@@ -165,7 +170,7 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
             <div className="mt-4 max-h-80 overflow-y-auto">
               <h3 className="mb-2 text-lg font-bold text-white">Recent Commits</h3>
               <div className="grid gap-2 md:grid-cols-2">
-                {commitActivity.slice(0, 10).map((commit, index) => (
+                {commitActivity.slice(0, 10).map((commit: any, index: number) => (
                   <div key={index} className="rounded bg-black/30 p-3">
                     <p className="font-medium text-white">{commit.commit.message.split("\n")[0]}</p>
                     <div className="mt-2 flex items-center justify-between">
@@ -187,5 +192,13 @@ export default function SearchRepoInsights({ params }: { params: { reponame: str
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SearchRepoInsights(props: { params: Promise<{ reponame: string }> }) {
+  return (
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <SearchRepoInsightsSuspense params={props.params} />
+    </Suspense>
   );
 }

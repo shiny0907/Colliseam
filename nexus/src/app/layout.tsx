@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Inter } from "next/font/google";
 
-import { HeroUIProvider } from "@heroui/react";
+import HeroUIClientProvider from "@/components/providers/HeroUIClientProvider";
 
 import { Toaster } from "@/components/ui/sonner";
 

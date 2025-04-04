@@ -15,7 +15,7 @@ export async function GET(req: Request) {
 
     await getGithubAccessToken(atob(installation_id!));
 
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data: accessTokenData, error: accessTokenError } = await supabase.from("kv").select("value").eq("key", atob(installation_id!)).single();
     if (accessTokenError) {
       console.error("❌ GitHub access token Fetch Failed:", accessTokenError);
@@ -69,7 +69,7 @@ async function getGithubAccessToken(installation_id: string) {
     }
 
     // Initialize Supabase client
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const now = Math.floor(Date.now() / 1000); // Current time in seconds
 

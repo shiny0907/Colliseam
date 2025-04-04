@@ -1,6 +1,6 @@
 "use client";
 
-import { useStickyNotes, StickyNote } from "../stickynotes";
+import { useStickyNotes, StickyNote } from "../zustand/stickynotes";
 import React, { useEffect, useRef } from "react";
 
 export default function InitStickyNotes({ StickyNotes }: { StickyNotes: StickyNote[] }) {

@@ -15,6 +15,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Missing required parameters" }, { status: 400 });
     }
 
+    console.log("Username from user-repos api:", username);
+    console.log("Installation ID from user-repos api:", installation_id);
+
     const token = await getGithubAccessToken(installation_id);
 
     if (!token || typeof token !== "string") {
@@ -22,7 +25,7 @@ export async function GET(request: NextRequest) {
     }
 
     const headers = {
-      Authorization: `token ${token}`,
+      Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github.v3+json",
     };
 

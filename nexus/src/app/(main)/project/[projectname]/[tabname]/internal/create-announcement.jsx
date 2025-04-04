@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
 
 export default function CreateAnnouncement({ projectId }) {

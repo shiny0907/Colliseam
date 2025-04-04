@@ -55,28 +55,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Prompt is required" }, { status: 400 });
     }
 
-    // const supabase = createClient();
-    // const { data } = await supabase.auth.getUser();
-
-    // if (!data.user) {
-    //   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    // }
-
-    // Check credits
-    // const { data: user, error: creditError } = await supabase
-    //   .from("users")
-    //   .select("num_prompts, total_tokens_used, estimated_costs")
-    //   .eq("id", data.user.id)
-    //   .single();
-
-    // if (creditError) {
-    //   throw creditError;
-    // }
-
-    // if (user?.num_prompts === null || user.num_prompts <= 0) {
-    //   return NextResponse.json({ error: "No credits remaining" }, { status: 403 });
-    // }
-
     // Get the appropriate service
     const model = (config?.model || "gpt-4-turbo-preview") as AIModel;
     const service = getService(model);

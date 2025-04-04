@@ -2,7 +2,7 @@
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { ChatMessage, useMessage } from "@/lib/store/messages";
+import { ChatMessage, useMessage } from "@/lib/store/zustand/messages";
 export default function ReplyMessage({ messageID, className }: { messageID: string; className: string }) {
   const supabase = createClient();
   const [message, setMessage] = useState<ChatMessage | null>(null);

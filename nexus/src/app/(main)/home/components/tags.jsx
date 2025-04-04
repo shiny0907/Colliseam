@@ -3,7 +3,7 @@ import "@/app/ui/styles.module.css";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function Tags() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: followedTags, error } = await supabase.rpc("get_followed_tags", { max: 4 });
   if (error) {
     console.error(error);
@@ -21,7 +21,7 @@ export default async function Tags() {
         {followedTags.map((tagData) => {
           return <TagItem key={tagData.slug} name={tagData.name} slug={tagData.slug} numPosts={tagData.num_posts} />;
         })}
-        <button className="mt-1.5 ml-3 text-sm opacity-50">View More</button>
+        <button className="ml-3 mt-1.5 text-sm opacity-50">View More</button>
       </div>
     </>
   );

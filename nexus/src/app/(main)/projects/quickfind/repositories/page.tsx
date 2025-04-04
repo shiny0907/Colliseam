@@ -1,8 +1,8 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { motion } from "framer-motion";
@@ -12,6 +12,8 @@ import LinesEllipsis from "react-lines-ellipsis";
 import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
 import { useDisclosure } from "@heroui/react";
 import AddRepoToColliseam from "../components/AddRepoToColliseam";
+
+export const dynamic = "force-dynamic";
 
 async function fetchRepositories(user_id: string) {
   try {
@@ -85,7 +87,7 @@ async function sendInstallationId({ installation_id, username }: { installation_
   }
 }
 
-export default function QuickFindAddGithubRepos() {
+function QuickFindAddGithubReposSuspense() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user } = useUser();
@@ -162,7 +164,7 @@ export default function QuickFindAddGithubRepos() {
   }
 
   return (
-    <div className="flex h-full w-5/6 flex-col p-4 text-white">
+    <div className="flex h-full flex-col p-4 px-12 text-white">
       <div className="mt-8 flex flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center justify-center">
           <h1 className="text-3xl font-bold">QuickFind</h1>
@@ -283,5 +285,13 @@ function AddOrViewProjectsCard({
       </button>
       <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} installationId={installationId} />
     </>
+  );
+}
+
+export default function QuickFindAddGithubRepos() {
+  return (
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <QuickFindAddGithubReposSuspense />
+    </Suspense>
   );
 }

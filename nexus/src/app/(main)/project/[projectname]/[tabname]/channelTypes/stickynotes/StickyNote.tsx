@@ -1,6 +1,6 @@
-import { StickyNote as StickyNoteType } from "@/lib/store/stickynotes";
+import { StickyNote as StickyNoteType } from "@/lib/store/zustand/stickynotes";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useStickyNotes } from "@/lib/store/stickynotes";
+import { useStickyNotes } from "@/lib/store/zustand/stickynotes";
 import { createClient } from "@/utils/supabase/client";
 import Draggable from "react-draggable";
 import StickyNoteToolBar from "./StickyNoteToolBar";
@@ -14,7 +14,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
   const [resizeStart, setResizeStart] = useState({ x: 0, y: 0, width: 0, height: 0 });
   const [resizeHandle, setResizeHandle] = useState<"topLeft" | "topRight" | "bottomLeft" | "bottomRight" | null>(null);
   const [size, setSize] = useState({ width: note.width || 200, height: note.height || 200 });
-  const nodeRef = useRef(null);
+  const nodeRef = useRef<HTMLDivElement>(null);
 
   // Track highest z-index using a ref to persist between renders
   const highestZIndexRef = useRef(1);
@@ -139,7 +139,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
       position={{ x: note.x || 0, y: note.y || 0 }}
       onDrag={handleDrag}
       onStop={handleDrag}
-      nodeRef={nodeRef}
+      nodeRef={nodeRef as React.RefObject<HTMLElement>}
       handle=".drag-handle"
       bounds="parent"
       positionOffset={{ x: 0, y: 0 }}
@@ -160,7 +160,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
           // Increment highest z-index and set it to this note
           highestZIndexRef.current += 1;
           if (nodeRef.current) {
-            (nodeRef.current as HTMLElement).style.zIndex = String(highestZIndexRef.current);
+            (nodeRef.current as HTMLDivElement).style.zIndex = String(highestZIndexRef.current);
           }
         }}
         onBlur={(e) => {
@@ -169,7 +169,7 @@ export default function StickyNote({ note, className, onDrag }: { note: StickyNo
             // Keep the high z-index when toolbar is active
             if (!e.relatedTarget?.closest(".sticky-note-toolbar")) {
               if (nodeRef.current) {
-                (nodeRef.current as HTMLElement).style.zIndex = "1";
+                (nodeRef.current as HTMLDivElement).style.zIndex = "1";
               }
             }
           }

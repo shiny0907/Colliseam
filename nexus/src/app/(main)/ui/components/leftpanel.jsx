@@ -1,18 +1,18 @@
 "use client";
 
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import LeftPnlSect1 from "./panelsections/leftpnl-sect1";
 import LeftPnlProjects from "./panelsections/leftpnl-projects";
 import LeftPnlPFP from "./panelsections/leftpnl-pfp";
 import Notifications from "@/app/(main)/ui/components/Notifications/Notifications";
 import styles from "@/app/ui/styles.module.css";
 import Image from "next/image";
-import { NexusIcon } from "./panelsections/icons";
 import ColliseamLogo from "public/brand/c_logo.svg";
 
 import Link from "next/link";
 
-import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
+// import { GlobalStateContext } from "@/app/(main)/ui/statemanagement/GlobalContext";
+import { useGlobalState } from "@/lib/store/zustand/globalcontext";
 import Drawer from "react-modern-drawer";
 
 import "react-modern-drawer/dist/index.css";
@@ -26,7 +26,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
     setRefreshKey((prevKey) => prevKey + 1);
   }, []);
 
-  const { isToggled, toggleState } = useContext(GlobalStateContext);
+  const { isToggled, toggleState } = useGlobalState();
 
   return (
     <>

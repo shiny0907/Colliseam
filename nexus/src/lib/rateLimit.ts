@@ -1,5 +1,6 @@
-import { LRUCache } from 'lru-cache';
-import { NextRequest } from 'next/server';
+// @ts-nocheck
+import { LRUCache } from "lru-cache";
+import { NextRequest } from "next/server";
 
 type RateLimitOptions = {
   uniqueTokenPerInterval?: number;

@@ -5,9 +5,9 @@ import Image from "next/image";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
-import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/messages";
-import { useUser } from "@/lib/store/user";
-import { createClient } from "@/utils/supabase/client";
+import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/zustand/messages";
+import { useUser } from "@/lib/store/zustand/user";
+import { createClient } from "@/utils/supabase/client"; // Changed to use the client version
 
 import { BiChevronDown } from "react-icons/bi";
 import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
@@ -27,7 +27,9 @@ export default function ListMessages({
 }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
+  // @ts-ignore
   const chatEndRef = useRef() as React.MutableRefObject<HTMLDivElement>;
+  // @ts-ignore
   const scrollRef = useRef() as React.MutableRefObject<HTMLDivElement>;
   const user = useUser.getState().user;
   const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage(

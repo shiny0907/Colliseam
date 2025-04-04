@@ -5,7 +5,7 @@ import { Autocomplete, AutocompleteItem, Avatar, Button } from "@heroui/react";
 import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
 import { useProfilesList } from "./useProfilesList";
 // import { createChat } from "@/utils/processes/messageFunctions";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import { createNotification } from "@/utils/notifications";
 
 async function handleMessageRequestNotification(userID: string, recipientID: string) {
@@ -109,7 +109,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
             >
               {(item) => (
                 // @ts-expect-error
-                (<AutocompleteItem key={item.id} textValue={item.username}>
+                <AutocompleteItem key={item.id} textValue={item.username}>
                   <div className="flex items-center justify-between text-white">
                     <div className="flex items-center gap-2">
                       <Avatar
@@ -132,7 +132,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
                       Message
                     </Button>
                   </div>
-                </AutocompleteItem>)
+                </AutocompleteItem>
               )}
             </Autocomplete>
           </div>

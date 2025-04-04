@@ -3,7 +3,7 @@ import "@/app/ui/styles.module.css";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function Trending() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: topPostsData, error } = await supabase
     .from("posts")
     .select(

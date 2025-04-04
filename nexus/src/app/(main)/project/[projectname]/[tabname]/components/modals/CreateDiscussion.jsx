@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
-import { useUser } from "@/lib/store/user";
-import { useNavigation } from "@/lib/store/navigation";
+import { useUser } from "@/lib/store/zustand/user";
+import { useNavigation } from "@/lib/store/zustand/navigation";
 import { toast } from "sonner";
 import { Filter } from "bad-words";
 

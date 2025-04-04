@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
 
   console.log("state: ", state);
   console.log("increq: ", increq);
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Check if a code is provided (Google / Githuyb OAuth flow)
   if (code && !increq) {
@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
   }
 
   // If no user session is found
-  return NextResponse.redirect(`${origin}/accounts/login`);
+  return NextResponse.redirect(`${origin}/login`);
 }
 
 async function manageGithubAppInstall(searchParams: URLSearchParams, code: string, state: string) {

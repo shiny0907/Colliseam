@@ -1,6 +1,6 @@
 "use client";
 import { useState, memo, useCallback, useEffect } from "react";
-import { useUser } from "@/lib/store/user";
+import { useUser } from "@/lib/store/zustand/user";
 import { ModalHeader, ModalContent, ModalBody, ModalFooter } from "@heroui/react";
 import { Button } from "@/components/ui/button";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";

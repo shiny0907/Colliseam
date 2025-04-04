@@ -2,30 +2,32 @@ import { Database } from "@/lib/types/supabase";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-export function createClient() {
-  const cookieStore = cookies();
-
+export async function createClient() {
   return createServerClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: {
-      get(name: string) {
-        return cookieStore.get(name)?.value;
-      },
-      set(name: string, value: string, options: CookieOptions) {
+      async get(name: string) {
         try {
-          cookieStore.set({ name, value, ...options });
+          const cookieStore = await cookies();
+          return cookieStore.get(name)?.value;
         } catch (error) {
-          // The `set` method was called from a Server Component.
-          // This can be ignored if you have middleware refreshing
-          // user sessions.
+          console.error("Error getting cookie:", error);
+          return undefined;
         }
       },
-      remove(name: string, options: CookieOptions) {
+      async set(name: string, value: string, options: CookieOptions) {
         try {
+          const cookieStore = await cookies();
+          cookieStore.set({ name, value, ...options });
+        } catch (error) {
+          console.error("Error setting cookie:", error);
+        }
+      },
+      async remove(name: string, options: CookieOptions) {
+        try {
+          const cookieStore = await cookies();
           cookieStore.set({ name, value: "", ...options });
         } catch (error) {
-          // The `delete` method was called from a Server Component.
-          // This can be ignored if you have middleware refreshing
-          // user sessions.
+          console.error("Error removing cookie:", error);
         }
       },
     },

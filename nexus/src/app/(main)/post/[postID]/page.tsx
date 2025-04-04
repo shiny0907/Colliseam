@@ -5,9 +5,28 @@ import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import Post from "@/app/(main)/ui/components/post/Post";
 import CommentSection from "./components/commentSection";
+import type { Metadata, ResolvingMetadata } from "next";
 
-export default async function PostPage({ params }: { params: { postID: string } }) {
-  const supabase = createClient();
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export async function generateMetadata(
+  { params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ [key: string]: string | string[] | undefined }> },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { postID } = await params;
+
+  return {
+    title: "Colliseam | Post - " + postID,
+  };
+}
+
+export default async function PostPage(props: Props) {
+  const params = await props.params;
+  const supabase = await createClient();
+
   const {
     data: { user },
     error: userError,

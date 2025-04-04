@@ -4,8 +4,8 @@ import { createClient } from "@/utils/supabase/server";
 
 export async function GET(req: Request) {
   try {
-    const supabase = createClient();
-    
+    const supabase = await createClient();
+
     const { searchParams } = new URL(req.url);
     const user_id = searchParams.get("user_id");
     console.log("User ID from GET:", user_id);
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     console.log("Github Username:", github_username);
     console.log("User ID:", user_id);
 
-    const supabase = createClient();
+    const supabase = await createClient();
     const { error } = await supabase.from("github_installations").insert([
       {
         installation_id: installation_id,

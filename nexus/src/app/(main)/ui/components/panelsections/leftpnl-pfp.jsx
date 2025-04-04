@@ -4,36 +4,36 @@ import { useState, useEffect } from "react";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/user";
-import { useGithub } from "@/lib/store/github";
+import { useUser } from "@/lib/store/zustand/user";
+import { useGithub } from "@/lib/store/zustand/github";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const supabase = createClient();
   const router = useRouter();
-  const [isAdmin, setIsAdmin] = useState(false);
+  // const [isAdmin, setIsAdmin] = useState(false);
   const { user } = useUser();
   const { clearGithub } = useGithub();
 
-  useEffect(() => {
-    const checkAdminStatus = async () => {
-      try {
-        const response = await fetch("/api/admin/validate");
-        const data = await response.json();
-        setIsAdmin(data.isAdmin);
-      } catch (error) {
-        console.error("Error checking admin status:", error);
-        setIsAdmin(false);
-      }
-    };
+  // useEffect(() => {
+  //   const checkAdminStatus = async () => {
+  //     try {
+  //       const response = await fetch("/api/admin/validate");
+  //       const data = await response.json();
+  //       setIsAdmin(data.isAdmin);
+  //     } catch (error) {
+  //       console.error("Error checking admin status:", error);
+  //       setIsAdmin(false);
+  //     }
+  //   };
 
-    checkAdminStatus();
-  }, []);
+  //   checkAdminStatus();
+  // }, []);
 
   const logout = async () => {
     const { data, error } = await supabase.auth.signOut();
     clearGithub();
     if (error) console.error("Error logging out:", error);
-    window.location.href = "/accounts/login";
+    window.location.href = "/login";
   };
 
   const [expanded, setExpanded] = useState(false);
@@ -60,14 +60,14 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
         >
           Edit Your Profile
         </button>
-        {isAdmin && (
+        {/* {isAdmin && (
           <button
             onClick={() => router.push("/admin")}
             className="mx-8 flex w-full justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold hover:bg-primary/80"
           >
             Admin Controls
           </button>
-        )}
+        )} */}
       </div>
       <div className="flex flex-col gap-1.5 p-5 font-bold">
         <div className="flex cursor-pointer items-center rounded-xl px-4 py-2 text-sm duration-300 hover:bg-blackLight">

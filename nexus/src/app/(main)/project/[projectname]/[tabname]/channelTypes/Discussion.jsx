@@ -26,7 +26,7 @@ export default async function DiscussionBoard({ categoryID }) {
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Now try the actual query
   const { data: discussions, error } = await supabase

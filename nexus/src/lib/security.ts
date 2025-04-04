@@ -1,13 +1,10 @@
 import { createClient } from "@/utils/supabase/server";
+import { SupabaseClient } from "@supabase/supabase-js";
 
 export async function validateAdminAccess(userId: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
-  const { data, error } = await supabase
-    .from("users")
-    .select("role_id")
-    .eq("id", userId)
-    .single();
+  const { data, error } = await supabase.from("users").select("role_id").eq("id", userId).single();
   console.log("User validation data", data, error);
 
   if (error || data?.role_id !== "admin") {
@@ -19,32 +16,23 @@ export async function validateAdminAccess(userId: string) {
 }
 
 export async function validateUserPermissions(userId: string, requiredPermissions: string[]) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
-  const { data: userData, error: userError } = await supabase
-    .from("users")
-    .select("role_id")
-    .eq("id", userId)
-    .single();
+  const { data: userData, error: userError } = await supabase.from("users").select("role_id").eq("id", userId).single();
 
   if (userError || !userData?.role_id) {
     throw new Error("User not found");
   }
 
-  const { data: roleData, error: roleError } = await supabase
-    .from("roles")
-    .select("permissions")
-    .eq("id", userData.role_id)
-    .single();
+  const { data: roleData, error: roleError } = await supabase.from("roles").select("permissions").eq("id", userData.role_id).single();
 
   if (roleError || !roleData?.permissions) {
     throw new Error("Role not found");
   }
 
   const hasAllPermissions = requiredPermissions.every(
-    (permission) =>
-      // @ts-expect-error
-      roleData.permissions.includes(permission) || roleData.permissions.includes("*")
+    // @ts-expect-error
+    (permission) => roleData.permissions?.includes(permission) || roleData.permissions?.includes("*"),
   );
 
   if (!hasAllPermissions) {
@@ -98,7 +86,7 @@ export function validatePassword(password: string): {
 }
 
 export async function logAdminAction(userId: string, action: string, details: any) {
-  const supabase = createClient();
+  const supabase: SupabaseClient = await createClient();
 
   await supabase.from("admin_logs").insert({
     user_id: userId,
