@@ -23,7 +23,7 @@ export async function createChat(
         chats!inner(id, type)
       `,
       )
-      .eq("user_id", sortedParticipants[0])
+      .eq("user_id", sortedParticipants[0]) // @ts-expect-error
       .eq("chats.type", type);
 
     if (firstUserError) {
