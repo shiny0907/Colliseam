@@ -24,14 +24,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body className={`${inter.className}`}>
-          <main className={`no-scrollbar bg-bodybg`}>
-            <HeroUIProvider>{children}</HeroUIProvider>
-            <Toaster position="top-center" />
-            <Analytics />
-            <SpeedInsights />
-            
-          </main>
-          <RateLimitPopup />
+        <main className={`no-scrollbar bg-bodybg`}>
+          <HeroUIClientProvider>{children}</HeroUIClientProvider>
+          <Toaster position="top-center" />
+          <Analytics />
+          <SpeedInsights />
+        </main>
+        <RateLimitPopup />
       </body>
     </html>
   );

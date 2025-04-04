@@ -9,6 +9,9 @@ export default function ActivitySideNav() {
         <div className="mt-4 flex items-center justify-center border-b border-blackLighter">
           <Calendar />
         </div>
+        <div className="flex flex-col p-4">
+          <h1 className="text-2xl font-bold">Activity</h1>
+        </div>
       </div>
     </aside>
   );

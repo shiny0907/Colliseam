@@ -42,15 +42,15 @@ export default async function HomeDashboard() {
   if (memberOfProjectData && memberOfProjectData.length > 0) {
     // Extract projects from member data
     const memberProjects = memberOfProjectData.map((item) => item.projects);
-    
+
     // Add member projects to the projects array, but avoid duplicates
     for (const memberProject of memberProjects) {
       // Skip if the project is null or undefined
       if (!memberProject) continue;
-      
+
       // Check if this project already exists in the projects array
-      const existingProjectIndex = projects.findIndex(p => p.id === memberProject.id);
-      
+      const existingProjectIndex = projects.findIndex((p) => p.id === memberProject.id);
+
       // Only add the project if it doesn't already exist
       if (existingProjectIndex === -1) {
         projects.push(memberProject);
@@ -88,7 +88,7 @@ export default async function HomeDashboard() {
             <div className="flex w-full items-center justify-between">
               <h1 className="text-2xl font-bold text-white">Projects</h1>
             </div>
-            <div className="grid grid-flow-row grid-cols-3 gap-4">
+            <div className="grid grid-flow-row grid-cols-2 gap-4 md:grid-cols-3">
               {projects?.map((project) => <ProjectCard key={project.id} project={project} />)}
             </div>
           </DivTemplate>
@@ -104,6 +104,11 @@ export default async function HomeDashboard() {
           <DivTemplate>
             <div>
               <h1 className="text-2xl font-bold text-white">Recent Posts</h1>
+            </div>
+          </DivTemplate>
+          <DivTemplate>
+            <div>
+              <h1 className="text-2xl font-bold text-white">Explore</h1>
             </div>
           </DivTemplate>
         </div>
@@ -122,7 +127,7 @@ function ProjectCard({ project }: { project: any }) {
     <Link
       href={`/project/${project.name}`}
       key={project.id}
-      className="flex w-[20rem] space-x-4 rounded-xl border border-blackLighter bg-blackLight p-4"
+      className="w-max-[20rem] flex space-x-4 rounded-xl border border-blackLighter bg-blackLight p-4"
     >
       <Image
         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/avatar.png`}

@@ -53,11 +53,6 @@ export default function SignUpPage() {
     return false;
   }
 
-  function isValidUsername(str) {
-    const usernamePattern = /^[a-zA-Z0-9]{1,12}$/; // Only letters and numbers, no spaces, max 12 characters
-    return usernamePattern.test(str);
-  }
-
   const handleSubmitStep1 = async (event) => {
     event.preventDefault();
     console.log("Submit button clicked");
@@ -182,7 +177,7 @@ export default function SignUpPage() {
             </svg>{" "}
             Back
           </Link>
-          <Image src={ColliseamLogo} width={180} />
+          <Image src={ColliseamLogo} width={180} alt="Colliseam Logo" />
         </nav>
 
         <div className="mx-auto w-[60%]">

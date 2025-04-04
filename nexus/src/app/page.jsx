@@ -1,7 +1,7 @@
 "use client";
 
 // Next/React
-import { useEffect, useState, Suspense, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
 
 // Components/Sections/Functions
@@ -57,7 +57,7 @@ export default function Home() {
         <NavbarLanding />
 
         <header className="font-outfit mb-16 flex h-[60vh] items-end justify-between px-10">
-          <h1 className="font-mont font-semibold text-[5vw] leading-tight ">
+          <h1 className="font-mont text-[5vw] font-semibold leading-tight">
             Find Collaborators.
             <br />
             Make Projects.
