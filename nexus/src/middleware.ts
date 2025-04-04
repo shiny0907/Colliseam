@@ -224,7 +224,8 @@ export const config = {
     // Admin routes
     "/admin/:path*",
     // Auth routes
-    "/accounts/:path*",
+    "/login",
+    "/signup",
     // Protected routes
     "/home/:path*",
     "/project/:path*",
