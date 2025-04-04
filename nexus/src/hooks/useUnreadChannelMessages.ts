@@ -59,7 +59,7 @@ export function useUnreadChannelMessages(channelId: string) {
     const { count } = await supabase
       .from("chat_messages")
       .select("id", { count: "exact", head: true })
-      .eq("chat_id", channelId)
+      .eq("chat_id", +channelId)
       .neq("sender_id", user.id)
       .not("message_read_status", "cs", `[{"user_id": "${user.id}"}]`);
 
