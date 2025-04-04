@@ -16,6 +16,7 @@
       "@emoji-mart/data": "^1.2.1",
       "@emoji-mart/react": "^1.1.1",
       "@heroui/react": "2.7.4",
+      "@heroui/alert": "2.2.16",
       "@heroui/use-infinite-scroll": "2.2.7",
       "@mdx-js/loader": "^3.1.0",
       "@mdx-js/react": "^3.1.0",

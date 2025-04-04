@@ -12,6 +12,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 import "./globals.css";
 
+import RateLimitPopup from "./components/universal/RateLimitPopup";
+
 export const metadata: Metadata = {
   title: "Colliseam",
   description:
@@ -22,12 +24,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body className={`${inter.className}`}>
-        <main className={`no-scrollbar bg-bodybg`}>
-          <HeroUIProvider>{children}</HeroUIProvider>
-          <Toaster position="top-center" />
-          <Analytics />
-          <SpeedInsights />
-        </main>
+          <main className={`no-scrollbar bg-bodybg`}>
+            <HeroUIProvider>{children}</HeroUIProvider>
+            <Toaster position="top-center" />
+            <Analytics />
+            <SpeedInsights />
+            
+          </main>
+          <RateLimitPopup />
       </body>
     </html>
   );
