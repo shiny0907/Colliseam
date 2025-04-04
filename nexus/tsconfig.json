@@ -54,6 +54,6 @@
     "src/app/accounts/reset/page.jsx",
     "src/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion.jsx",
     "src/app/(main)/project/[projectname]/[tabname]/components/internalMembersList.jsx"
-  ],
+, "src/app/components/universal/RateLimitPopup.jsx", "src/app/components/universal/ErrorContext.js", "supabase/functions/ip-handler/index.js"  ],
   "exclude": ["node_modules"]
 }
