@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
     const { data: projects, error } = await supabase
       .from("projects")
       .select("id, name")
-      .eq("id", projectID)
+      .eq("id", +projectID)
       .order("created_at", { ascending: false });
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
