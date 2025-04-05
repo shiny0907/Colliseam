@@ -50,13 +50,13 @@ export default function LeftPnlSect1() {
           },
           {
             url: "/projects/quickfind",
-            name: "Community",
+            name: "Explore",
             image: <MagnifyingGlassThin />,
             filledImage: <MagnifyingGlassFilled />,
           },
           {
             url: "/explore",
-            name: "Explore",
+            name: "Community",
             image: <Explore />,
             filledImage: <ExploreFilled />,
           },
