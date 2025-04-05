@@ -67,11 +67,11 @@ export default async function HomeDashboard() {
           <div className="flex w-full items-center justify-between border-b border-blackLighter py-8 text-white">
             <div className="flex flex-col gap-1">
               <h1 className="text-2xl font-bold">
-                Welcome, <span className="bg-gradient-to-r from-blue-500/60 to-blue-200 bg-clip-text text-transparent">{profileData?.username}</span>
+                Welcome, <span className="bg-gradient-to-r from-[#4178E6] to-[#8FB4FF] bg-clip-text text-transparent">{profileData?.username}</span>
               </h1>
-              <p className="text-sm font-bold text-gray-500">{currentDate.toDateString()}</p>
+              <p className="text-medium font-semibold text-white/75">{currentDate.toDateString()}</p>
             </div>
-            <nav className="flex w-1/3 items-center justify-between gap-5">
+            <nav className="flex w-3/5 items-center justify-between gap-5">
               <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
                 <label className="cursor-pointer" htmlFor="searchInput">
                   <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
@@ -84,7 +84,7 @@ export default async function HomeDashboard() {
                 />
               </div>
             </nav>
-            <button className="rounded-full bg-primary px-4 py-2 font-bold text-white hover:bg-primaryHover">Join Project</button>
+            {/* <button className="rounded-full bg-primary px-4 py-2 font-bold text-white hover:bg-primaryHover">Join Project</button> */}
           </div>
           <DivTemplate>
             <div className="flex w-full items-center justify-between">
@@ -98,7 +98,7 @@ export default async function HomeDashboard() {
           <DivTemplate>
             <div className="flex w-full items-end space-x-2">
               <h1 className="text-2xl font-bold text-white">Your Tasks</h1>
-              <p className="text-sm font-bold text-gray-500">Done 30%</p>
+              <p className="text-medium font-medium text-white/75">5</p>
             </div>
             <TaskTable />
           </DivTemplate>
@@ -132,7 +132,7 @@ function ProjectCard({ project }: { project: any }) {
     <Link
       href={`/project/${project.name}`}
       key={project.id}
-      className="w-max-[20rem] flex space-x-4 rounded-xl border border-blackLighter bg-blackLight p-4"
+      className="w-max-[20rem] flex space-x-4 rounded-xl border border-blackLighter bg-[#151515] p-4"
     >
       <Image
         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/avatar.png`}
@@ -143,7 +143,7 @@ function ProjectCard({ project }: { project: any }) {
       />
       <div>
         <h1 className="text-lg font-bold text-white">{project.name}</h1>
-        <p className="text-sm font-bold text-gray-500">5 tasks</p>
+        <p className="text-sm font-semibold text-white/75">5 tasks</p>
       </div>
     </Link>
   );

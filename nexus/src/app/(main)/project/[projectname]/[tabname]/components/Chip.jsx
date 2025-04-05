@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const Chip = ({ priority = "low", size = 7 }) => {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center text-sm gap-2">
       {priority === "low" && <Image alt={priority + "priority icon"} className={`size-${size} rounded-full`} src={LowPriority} />}
       {priority === "mid" && <Image alt={priority + "priority icon"} className={`size-${size} rounded-full`} src={MidPriority} />}
       {priority === "high" && <Image alt={priority + "priority icon"} className={`size-${size} rounded-full`} src={HighPriority} />}

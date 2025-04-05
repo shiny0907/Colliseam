@@ -95,11 +95,11 @@ export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
 
     switch (columnKey) {
       case "project":
-        return <h1 className="whitespace-nowrap font-semibold text-white">{cellValue}</h1>;
+        return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h1>;
       case "name":
-        return <h1 className="whitespace-nowrap font-semibold text-white">{cellValue}</h1>;
+        return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h1>;
       case "time":
-        return <h2 className="w-fit rounded-full bg-blackLight px-4 py-2 text-center text-xs font-semibold text-white">{cellValue}</h2>;
+        return <h2 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h2>;
       case "priority":
         return <Chip priority={cellValue} />;
       case "actions":
