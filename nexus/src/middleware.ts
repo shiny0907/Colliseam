@@ -5,19 +5,7 @@ import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit"];
-
-async function checkUserLoggedIn(): Promise<boolean> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
-
-  if (error) {
-    console.error("Error getting user:", error);
-    return false;
-  }
-
-  return !!data.user;
-}
+const protectedRoutes = ["/", "/login", "/setup", "/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit"];
 
 function isMobileDevice(userAgent: string): boolean {
   const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
@@ -58,11 +46,19 @@ export async function middleware(request: NextRequest) {
 
   // Handle CORS for API routes
   const { pathname } = request.nextUrl;
+  
+  // Special handling for login POST requests - bypass middleware for login redirects
+  if (pathname === "/login" && request.method === "POST") {
+    console.log("Login POST request detected, bypassing middleware checks");
+    return NextResponse.next();
+  }
+  
   if (pathname.includes("/api/") && !pathname.includes("/api/ai")) {
     // Get user subscription status for API routes
     const supabase = await createClient();
     const {
       data: { user },
+      error
     } = await supabase.auth.getUser();
 
     let userSubscription = "free";
@@ -115,124 +111,96 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/under-construction", request.url));
   }
 
+  // Get user data
   const supabase = await createClient();
-  let userLoggedIn = await checkUserLoggedIn();
+  let userLoggedIn = false;
   let accountSetup: boolean = false;
   let userInProject: boolean = false;
 
-  const isProtectedRoute = protectedRoutes.some((route) => {
-    const routeRegex = new RegExp(`^${route.replace(/:[^/]+/g, "([^/]+)")}$`);
-    return routeRegex.test(pathname);
-  });
+  try {
+    const {
+      data: { user },
+      error
+    } = await supabase.auth.getUser();
 
-  // Get user data
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+    if (error) {
+      console.error("Error getting user:", error);
+      userLoggedIn = false;
+    } else {
+      userLoggedIn = !!user;
+      console.log("User authentication status:", userLoggedIn ? "Logged in" : "Not logged in");
+      
+      if (user) {
+        const { data: userData, error: userError } = await supabase.from("profiles").select("setup").eq("id", user.id).single();
 
-  if (user) {
-    const { data: userData, error: userError } = await supabase.from("profiles").select("setup").eq("id", user.id).single();
+        if (userError) {
+          console.error("Error fetching user profile:", userError);
+        } else if (userData) {
+          accountSetup = userData.setup;
+        }
 
-    if (userError) {
-      console.error("Error getting user:", userError);
-      return NextResponse.error();
-    }
-    accountSetup = userData.setup;
-    headers.set("x-userdata-info", user?.id);
-  }
-
-  // Protected route checks
-  if (isProtectedRoute && !userLoggedIn) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
-  if (pathname.includes("/project/")) {
-    const projectName = pathname.split("/project/")[1]?.split("/")[0];
-    console.log("Project name (middleware): ", projectName);
-
-    // Only check membership for protected project routes (not the main project page)
-    const isProtectedProjectRoute = pathname.split(`/project/${projectName}/`)[1] !== undefined;
-
-    if (projectName && user && isProtectedProjectRoute) {
-      const { data: memberData } = await supabase
-        .from("project_members")
-        .select("user_id")
-        .eq("project_name", projectName)
-        .eq("user_id", user.id)
-        .single();
-      console.log("Member data (middleware): ", memberData);
-      userInProject = !!memberData;
-
-      if (!userInProject) {
-        // Redirect to main project page if trying to access protected routes
-        return NextResponse.redirect(new URL(`/project/${projectName}`, request.url));
+        // Set user info in headers
+        headers.set("x-userdata-info", user.id);
       }
     }
+  } catch (error) {
+    console.error("Error in middleware authentication check:", error);
+    userLoggedIn = false;
   }
 
-  // Route-specific redirections
-  if (pathname === "/" && userLoggedIn) {
-    return NextResponse.redirect(new URL("/home", request.url));
+  // Handle authentication redirects
+  if (pathname === "/login" || pathname === "/signup") {
+    if (userLoggedIn) {
+      console.log("User already logged in, redirecting from auth page to home");
+      return NextResponse.redirect(new URL("/home", request.url));
+    }
+  } else if (isProtectedRoute(pathname)) {
+    if (!userLoggedIn) {
+      console.log("Protected route access attempted without login, redirecting to login");
+      return NextResponse.redirect(new URL("/login", request.url));
+    }
+    
+    // Check if account is set up for routes that require it
+    if (pathname !== "/setup" && !accountSetup) {
+      console.log("Account not set up, redirecting to setup");
+      return NextResponse.redirect(new URL("/setup", request.url));
+    }
   }
 
-  if (userLoggedIn && pathname === "/login") {
-    return NextResponse.redirect(new URL("/home", request.url));
-  }
-
-  if (!userLoggedIn && pathname === "/login") {
-    return NextResponse.next();
-  }
-
-  if (userLoggedIn && pathname === "/accounts/signup") {
-    return NextResponse.redirect(new URL("/home", request.url));
-  }
-
-  if (userLoggedIn && !accountSetup) {
-    return NextResponse.redirect(new URL("/setup", request.url));
-  }
-
-  if (userLoggedIn && pathname === "/accounts/logout") {
-    return NextResponse.redirect(new URL("/home", request.url));
-  }
-
-  if (!userLoggedIn && pathname.startsWith("/messages")) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
-  // Add headers to the response
+  // Create the response with the modified headers
   const response = NextResponse.next({
     request: {
       headers,
     },
   });
 
-  // Copy headers to the response
-  headers.forEach((value, key) => {
-    response.headers.set(key, value);
-  });
+  return response;
+}
 
-  return await updateSession(request), response;
+// Helper function to check if a path matches protected routes
+function isProtectedRoute(pathname: string): boolean {
+  const protectedPatterns = [
+    /^\/home(\/.*)?$/,
+    /^\/project(\/.*)?$/,
+    /^\/profile(\/.*)?$/,
+    /^\/messages(\/.*)?$/,
+    /^\/setup$/
+  ];
+  
+  return protectedPatterns.some(pattern => pattern.test(pathname));
 }
 
 export const config = {
   matcher: [
-    // "/api/user_id",
-    "/api/github/:path*",
-    "/(api|trpc)(.*)",
-    "/seamai/:path*",
-    // Admin routes
-    "/admin/:path*",
-    // Auth routes
-    "/login",
     "/signup",
-    // Protected routes
+    "/login",
+    "/setup",
     "/home/:path*",
     "/project/:path*",
-    "/messages/:path*",
     "/profile/:path*",
-    // Root route
-    "/",
-    "/setup",
+    "/messages/:path*",
+    "/api/github/:path*",
+    "/(api|trpc)(.*)",
+    "/", // Include root path
   ],
 };

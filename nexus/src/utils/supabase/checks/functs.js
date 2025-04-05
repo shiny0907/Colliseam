@@ -7,7 +7,7 @@ export async function accountExists(email) {
     console.error("Error checking if account exists:", error);
     return false;
   } else if (!error && data) {
-    console.log("Data:");
+    // console.log("Checking account exists:", data);
     for (let i = 0; i < data.users.length; i++) {
       if (data.users[i].email === email) {
         return true;

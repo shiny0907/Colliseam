@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 
 export async function login(formData: FormData) {
+  console.log("Login function called from action.ts");
   const supabase = await createClient();
 
   // type-casting here for convenience
@@ -14,16 +15,32 @@ export async function login(formData: FormData) {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
   };
+  console.log(`Attempting login for email: ${data.email.substring(0, 3)}...`);
 
-  const { error } = await supabase.auth.signInWithPassword(data);
-  console.log(error?.message);
-
-  if (error?.message && error?.message === "Invalid login credentials") {
-    return error?.message;
+  try {
+    const { data: authData, error } = await supabase.auth.signInWithPassword(data);
+    
+    if (error) {
+      console.log("Login error:", error.message);
+      return error.message;
+    }
+    
+    console.log("Login successful, user ID:", authData.user?.id);
+    
+    // Force a complete revalidation of all paths
+    revalidatePath("/", "layout");
+    
+    // Make sure cookies are set properly
+    const { data: sessionData } = await supabase.auth.getSession();
+    console.log("Session after login:", sessionData.session ? "exists" : "does not exist");
+    
+    // Instead of using redirect, return a success indicator
+    // The client will handle the redirection
+    return null; // null indicates success
+  } catch (e) {
+    console.error("Unexpected error during login:", e);
+    return "An unexpected error occurred";
   }
-
-  revalidatePath("/home", "layout");
-  redirect("/home");
 }
 
 export async function signup(formData: FormData) {

@@ -9,6 +9,8 @@ import Image from "next/image";
 
 import TaskTable from "@/app/(main)/project/components/TaskTable";
 
+import { RecentPosts } from "@/app/ui/standards/Cards";
+
 export const dynamic = "force-dynamic";
 
 export default async function HomeDashboard() {
@@ -104,6 +106,9 @@ export default async function HomeDashboard() {
           <DivTemplate>
             <div>
               <h1 className="text-2xl font-bold text-white">Recent Posts</h1>
+            </div>
+            <div className="grid grid-flow-row grid-cols-2 gap-4 md:grid-cols-4">
+              {/* {projects?.map((project) => <RecentPosts key={project.id} username={project.owner} avatar_url={project.avatar_url} date={project.created_at} tags={project.tags} type={project.type} content={project.content} upvotes={project.upvotes} numComments={project.numComments} />)} */}
             </div>
           </DivTemplate>
           <DivTemplate>

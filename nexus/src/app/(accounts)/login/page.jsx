@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 import { login, ResetPassword } from "@/app/(accounts)/login/action";
 import { accountExists } from "@/utils/supabase/checks/functs";
@@ -15,13 +16,16 @@ import SignInWithGoogleButton from "./components/SignInWithGoogleButton";
 import { motion } from "framer-motion";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [reset, setReset] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
+  const [showConfirmationPopup, setShowConfirmationPopup] = useState(false);
 
   const [error, setError] = useState({
     email: "",
     password: "",
+    general: "",
   });
   const [resetError, setResetError] = useState({
     email: "",
@@ -29,7 +33,6 @@ export default function LoginPage() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false); // State to track if the login process is ongoing
-  const [showConfirmationPopup, setShowConfirmationPopup] = useState(false);
 
   const handleResetPassword = async (event) => {
     event.preventDefault();
@@ -62,48 +65,61 @@ export default function LoginPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    console.log("Login function called from page.jsx");
     setIsLoggingIn(true); // Disable login button
 
     const formData = new FormData(event.target);
     const email = formData.get("email");
     const password = formData.get("password");
 
-    let validationErrors = {
-      email: "",
-      password: "",
-    };
+    // Client-side validation
+    let validationErrors = {};
+    let isValid = true;
 
-    const accExists = async () => {
-      const exists = await accountExists(email);
-      if (exists === true) {
-        return true;
+    if (!email) {
+      validationErrors.email = "Email is required";
+      isValid = false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      validationErrors.email = "Email is invalid";
+      isValid = false;
+    }
+
+    if (!password) {
+      validationErrors.password = "Password is required";
+      isValid = false;
+    } else if (password.length < 6) {
+      validationErrors.password = "Password must be at least 6 characters";
+      isValid = false;
+    }
+
+    if (!isValid) {
+      setError(validationErrors);
+      setIsLoggingIn(false); // Re-enable login button
+      return;
+    }
+
+    try {
+      // Only call login once if all client-side validations pass
+      console.log("Calling login action");
+      const loginResult = await login(formData);
+      console.log("Login action returned:", loginResult ? "error" : "success");
+
+      // If login returns something, it means there was an error (like incorrect password)
+      if (loginResult !== undefined && loginResult !== null) {
+        console.log("Login failed with message:", loginResult);
+        validationErrors.password = loginResult || "Password is incorrect. Please try again.";
+        setError(validationErrors);
+        setIsLoggingIn(false); // Re-enable login button
       } else {
-        return false;
+        console.log("Login successful, redirecting to home page...");
+        // Handle the redirect on the client side
+        router.push("/home");
+        // Keep the loading state active during navigation
       }
-    };
-
-    if (email === "") {
-      validationErrors.email = "Please fill in this field.";
-    } else if ((await accExists()) === false) {
-      validationErrors.email = "Account does not exist.";
-    }
-
-    if (password === "") {
-      validationErrors.password = "Please fill in this field.";
-    }
-
-    let afterLogin = await login(formData);
-
-    if (afterLogin !== undefined) {
-      validationErrors.password = "Password is incorrect. Please try again.";
-    }
-
-    setError(validationErrors);
-
-    if (validationErrors.email === "" && validationErrors.password === "") {
-      await login(formData);
-    } else {
-      setIsLoggingIn(false); // Re-enable login button if there's an error
+    } catch (error) {
+      console.error("Error during login:", error);
+      setError({ general: "An unexpected error occurred. Please try again." });
+      setIsLoggingIn(false);
     }
   };
 
@@ -193,11 +209,9 @@ export default function LoginPage() {
 
           <form className="w-full" onSubmit={handleSubmit}>
             {resetError.email && <p className="mt-1 text-sm text-red-500">{resetError.email}</p>}
-            {error && (
-              <label className="text-sm font-medium text-red-500">
-                {error.username} {error.password}
-              </label>
-            )}
+            {error.general && <p className="mt-1 text-sm text-red-500">{error.general}</p>}
+            {error.email && <p className="mt-1 text-sm text-red-500">{error.email}</p>}
+            {error.password && <p className="mt-1 text-sm text-red-500">{error.password}</p>}
 
             <div className="group relative mb-6">
               <input
