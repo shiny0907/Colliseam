@@ -50,13 +50,13 @@ export default function LeftPnlSect1() {
           },
           {
             url: "/projects/quickfind",
-            name: "Explore",
+            name: "Community",
             image: <MagnifyingGlassThin />,
             filledImage: <MagnifyingGlassFilled />,
           },
           {
             url: "/explore",
-            name: "Community",
+            name: "Explore",
             image: <Explore />,
             filledImage: <ExploreFilled />,
           },
@@ -95,7 +95,7 @@ export default function LeftPnlSect1() {
         {/* Notification Drawer */}
         <button
           onClick={toggleState}
-          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
+          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-[#151515] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
         >
           <Tooltip
             offset={35}
