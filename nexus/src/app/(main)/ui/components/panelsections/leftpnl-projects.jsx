@@ -57,7 +57,7 @@ export default function LeftPnlProjects() {
   const pathname = usePathname();
 
   return (
-    <section ref={containerRef} className="mt-5 flex flex-col gap-2 border-t border-t-blackLight px-2.5 pt-3">
+    <section ref={containerRef} className="mt-5 flex flex-col gap-2 border-t border-t-blackLighter px-2.5 pt-3">
       <Reorder.Group axis="y" onReorder={setProjects} values={projects} className="flex flex-col gap-2">
         {projects.map((prj) => {
           const isActive = pathname.includes(prj.name);

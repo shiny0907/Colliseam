@@ -79,9 +79,9 @@ export default function LeftPnlSect1() {
               classNames={{
                 base: [
                   // arrow styles
-                  "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+                  "Tooltip before:border before:border-blackLighter before:bg-black before:z-[99]",
                 ],
-                content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+                content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
               }}
               content={linkData.name}
             >
@@ -104,9 +104,9 @@ export default function LeftPnlSect1() {
             classNames={{
               base: [
                 // arrow styles
-                "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+                "Tooltip before:border before:border-blackLighter before:bg-black before:z-[99]",
               ],
-              content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+              content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
             }}
             content={"Notifications"}
           >
@@ -154,9 +154,9 @@ export default function LeftPnlSect1() {
           classNames={{
             base: [
               // arrow styles
-              "Tooltip before:border before:border-blackLight before:bg-black before:z-[99]",
+              "Tooltip before:border before:border-blackLighter before:bg-black before:z-[99]",
             ],
-            content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+            content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
           }}
           content={"Create Post"}
         >
