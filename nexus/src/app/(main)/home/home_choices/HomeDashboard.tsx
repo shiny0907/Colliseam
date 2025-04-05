@@ -132,7 +132,7 @@ function ProjectCard({ project }: { project: any }) {
     <Link
       href={`/project/${project.name}`}
       key={project.id}
-      className="w-max-[20rem] flex space-x-4 rounded-xl border border-blackLighter bg-[#151515] p-4"
+      className="w-max-[20rem] flex space-x-4 rounded-xl border border-blackLighter bg-[#151515] p-4 hover:bg-blackLight"
     >
       <Image
         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/avatar.png`}
