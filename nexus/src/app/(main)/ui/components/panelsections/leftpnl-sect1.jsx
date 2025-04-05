@@ -49,16 +49,16 @@ export default function LeftPnlSect1() {
             filledImage: <HomeFilled />,
           },
           {
-            url: "/explore",
-            name: "Explore",
-            image: <Explore />,
-            filledImage: <ExploreFilled />,
-          },
-          {
             url: "/projects/quickfind",
-            name: "Projects",
+            name: "Explore",
             image: <MagnifyingGlassThin />,
             filledImage: <MagnifyingGlassFilled />,
+          },
+          {
+            url: "/explore",
+            name: "Community",
+            image: <Explore />,
+            filledImage: <ExploreFilled />,
           },
           {
             url: "/messages",
