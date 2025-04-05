@@ -212,28 +212,20 @@ export function BellFilled() {
 
 export function MagnifyingGlassThin() {
   return (
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M20.9041 20.9284L29 29M24.3333 12.6667C24.3333 19.1099 19.1099 24.3333 12.6667 24.3333C6.22334 24.3333 1 19.1099 1 12.6667C1 6.22334 6.22334 1 12.6667 1C19.1099 1 24.3333 6.22334 24.3333 12.6667Z"
-        stroke="#CDCDCD"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+    <path d="M12 12H12.0563" stroke="white" strokeWidth={1.5} strokeLinecap="round"/>
+    <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="white" strokeWidth={1.5} strokeLinejoin="round"/>
+    <path d="M16 8L14.4835 14.0171L8 16L9.9835 9.51711L16 8Z" stroke="white" strokeWidth={1.5} stroke-linejoin="round"/>
     </svg>
   );
 }
 export function MagnifyingGlassFilled() {
   return (
-    <svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M24.0279 23.9775L31 31M27.7778 14.8889C27.7778 22.0073 22.0073 27.7778 14.8889 27.7778C7.77055 27.7778 2 22.0073 2 14.8889C2 7.77055 7.77055 2 14.8889 2C22.0073 2 27.7778 7.77055 27.7778 14.8889Z"
-        stroke="white"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" fill="white" stroke="white" strokeWidth={1.5} strokeLinejoin="round"/>
+<path d="M16 8L14.4835 14.0171L8 16L9.9835 9.51711L16 8Z" fill="#222222" stroke="#222222" strokeWidth={1.5} strokeLinejoin="round"/>
+<path d="M12 12H12.0563" stroke="white" strokeWidth={1.5} strokeLinecap="round"/>
+</svg>
   );
 }
 
