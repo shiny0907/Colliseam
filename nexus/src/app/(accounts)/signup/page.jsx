@@ -142,10 +142,10 @@ export default function SignUpPage() {
   }, []);
 
   return (
-    <main className="flex h-screen overflow-hidden text-white">
+    <main className="font-outfit flex h-screen overflow-hidden text-white">
       <section className="h-full w-[42%] p-[1vw]">
         <article className="gradient-bg h-full overflow-hidden rounded-3xl p-[2vw]">
-          <h1 className="font-head font-extraBold relative z-10 mb-4 text-6xl leading-snug text-black">
+          <h1 className="relative z-10 mb-4 text-6xl font-bold leading-snug text-black">
             Sign Up and <br /> Get Started!
           </h1>
           <svg xmlns="http://www.w3.org/2000/svg">
@@ -182,7 +182,7 @@ export default function SignUpPage() {
 
         <div className="mx-auto w-[60%]">
           <div className="mb-10 w-full font-semibold">
-            <h1 className="font-head mb-2 text-5xl font-bold">Join Us</h1>
+            <h1 className="mb-2 text-5xl font-bold">Join Us</h1>
             <p className="opacity-90">
               Already have an account?{" "}
               <Link href="/login" className="text-primary hover:underline">
@@ -260,7 +260,7 @@ export default function SignUpPage() {
 
           <div className="relative my-6 flex w-full justify-center">
             <div className="absolute top-1/2 h-[1px] w-full -translate-y-1/2 bg-white/25"></div>
-            <h2 className="font-head z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h2>
+            <h2 className="z-10 bg-black px-5 text-base font-semibold leading-none text-white/50">OR</h2>
           </div>
 
           <article className="flex w-full justify-between text-base font-semibold">

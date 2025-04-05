@@ -41,9 +41,9 @@ export const ScreenFitText = () => {
   };
 
   return (
-    <div className="flex h-[30vh] w-full translate-x-4 items-center overflow-hidden" ref={containerRef}>
+    <div className="flex h-[50vh] w-full translate-x-4 items-center overflow-hidden" ref={containerRef}>
       <span
-        className="absolute bottom-0 font-mont left-0 mx-auto translate-y-1/3 whitespace-nowrap text-center font-semibold uppercase text-white/25"
+        className="font-mont absolute bottom-0 left-0 mx-auto translate-y-1/3 whitespace-nowrap text-center font-semibold uppercase text-white/25"
         ref={textRef}
       >
         COLLISEAM

@@ -56,7 +56,7 @@ export default function Home() {
       <main className="font-outfit relative bg-black text-white">
         <NavbarLanding />
 
-        <header className="font-outfit mb-16 flex h-[60vh] items-end justify-between px-10">
+        <header className="font-outfit mb-6 flex h-[60vh] items-end justify-between px-10">
           <h1 className="font-mont text-[5vw] font-semibold leading-tight">
             Find Collaborators.
             <br />
@@ -90,7 +90,7 @@ export default function Home() {
         <SlideshowSec />
 
         {/* Information Section */}
-        <section id="whyus" className="my-24 flex justify-between px-10">
+        <section id="whyus" className="my-16 flex justify-between px-10">
           <h1 className="font-mont text-[3.4vw] font-semibold">Why Us</h1>
 
           <p className="font-outfit mt-2 max-w-[50vw] text-2xl text-white/75">
@@ -109,7 +109,7 @@ export default function Home() {
         {/* Testimonial Section */}
         <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
           <div className="text-center text-xl font-semibold 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-            <h2 className="font-head my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h2>
+            <h1 className="font-mont my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h1>
           </div>
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">
