@@ -39,13 +39,13 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const [expanded, setExpanded] = useState(false);
 
   const expandedNav = (
-    <div className="leftPanelProfile fixed bottom-0 left-[5.3rem] z-[800] flex w-64 flex-col border-y border-r border-blackLight bg-black text-white">
+    <div className="leftPanelProfile fixed bottom-0 left-[5.3rem] z-[800] flex w-64 flex-col border-y border-r border-blackLighter bg-black text-white">
       <button className="absolute right-0 top-0 p-3" onClick={() => setExpanded(false)}>
         <svg width="12" height="12" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L17 17M1 17L17 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      <div className="flex flex-col items-center gap-2 border-b border-blackLight p-5">
+      <div className="flex flex-col items-center gap-2 border-b border-blackLighter p-5">
         <Image
           className="size-20 rounded-full"
           src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
@@ -56,7 +56,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
         <p className="text-lg font-bold">{fullName}</p>
         <button
           onClick={() => router.push("/profile/edit")}
-          className="mx-8 flex w-full justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold hover:bg-white hover:text-black"
+          className="mx-8 flex w-full justify-center gap-2 rounded-full bg-blackLight px-4 py-2 text-sm font-bold hover:bg-blackLighter"
         >
           Edit Your Profile
         </button>
@@ -69,7 +69,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           </button>
         )} */}
       </div>
-      <div className="flex flex-col gap-1.5 p-5 font-bold">
+      <div className="flex flex-col gap-1.5 p-5 font-semibold">
         <div className="flex cursor-pointer items-center rounded-xl px-4 py-2 text-sm duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
