@@ -219,7 +219,7 @@ export default function MessagesLeftPanel() {
                             className="size-10 rounded-full"
                           />
                           <div
-                            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-900 ${
+                            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white dark:border-blackLighter ${
                               isUserOnline(otherParticipant?.id) ? "bg-green-500" : "bg-gray-500"
                             }`}
                           ></div>
