@@ -158,7 +158,7 @@ export default function MessagesLeftPanel() {
 
   return (
     <>
-      <nav className="sticky top-0 z-0 flex h-screen w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLight bg-black text-white">
+      <nav className="sticky top-0 z-0 flex h-screen w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
         <div className="flex w-full flex-col text-white">
           <div className="w-full border-b border-white/10 p-5 pr-5">
             <Search />

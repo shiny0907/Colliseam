@@ -112,8 +112,8 @@ export default function Notifications() {
   }, [user, filter]);
 
   return (
-    <div className="scrollbar-thin h-full border-r border-blackLight bg-black text-white">
-      <div className="flex w-full items-center justify-between border-b border-blackLight p-5">
+    <div className="scrollbar-thin h-full border-r border-blackLighter bg-black text-white">
+      <div className="flex w-full items-center justify-between border-b border-blackLighter p-5">
         <h1 className="text-xl font-bold">Notifications</h1>
         <div className="flex items-center gap-4">
           <div className="flex overflow-hidden rounded-lg bg-blackLight">
