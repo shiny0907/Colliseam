@@ -517,7 +517,7 @@ function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string
             </div>
             {onGithub && <Image src={Github} alt={"Github"} width={20} height={20} />}
           </div>
-          <div className="line-clamp-3 font-semibold text-white/75">{description}</div>
+          <div className="line-clamp-3 font-medium text-white/75">{description}</div>
         </div>
       </div>
       <div className="flex space-x-2">{/* tags */}</div>
