@@ -127,7 +127,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
                     <Button
                       // @ts-expect-error
                       onPress={() => goToCreateMessages(item.id, item.username)}
-                      className="mr-0.5 rounded-full border-2 border-blackLight text-sm font-medium text-white hover:bg-blackLight"
+                      className="mr-0.5 rounded-full border-2 border-blackLighter text-sm font-medium text-white hover:bg-blackLight"
                     >
                       Message
                     </Button>

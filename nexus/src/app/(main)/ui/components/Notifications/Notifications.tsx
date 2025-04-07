@@ -150,7 +150,7 @@ export default function Notifications() {
             <p className="text-sm">{filter === "unread" ? `You've read all your notifications` : `You're all caught up!`}</p>
           </div>
         ) : (
-          <div className="flex flex-col divide-y divide-blackLight">
+          <div className="flex flex-col divide-y divide-blackLighter">
             {notifications.map((notification) => (
               <NotificationCard
                 key={notification.id}
