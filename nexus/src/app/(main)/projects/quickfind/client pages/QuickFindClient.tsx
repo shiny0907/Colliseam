@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, Select, SelectItem } from "@heroui/react";
 import AuthorizeGithubApp from "../components/AuthorizeGithubApp";
 import { useUser, useProfile } from "@/lib/store/zustand/user";

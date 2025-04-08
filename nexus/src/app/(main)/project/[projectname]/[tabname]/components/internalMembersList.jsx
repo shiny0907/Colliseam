@@ -6,10 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { BiChevronDown } from "react-icons/bi";
 import { motion } from "framer-motion";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
+import RefreshCache from "@/ui/refresh-cache";
 import RightClickMenu from "./RightClickMenu";
 import SkeletonUser from "./SkeletonUser";
-import RefreshCache from "@/app/ui/refresh-cache";
 
 export default function MembersList({ isExpandable = true, showTitle = true, hideTabs = true, hideWrapper }) {
   const supabase = createClient();

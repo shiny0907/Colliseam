@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 import Image from "next/image";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { Radar } from "react-chartjs-2";

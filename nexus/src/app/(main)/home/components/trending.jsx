@@ -1,5 +1,4 @@
 import TrendItem from "./trend-item";
-import "@/app/ui/styles.module.css";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function Trending() {

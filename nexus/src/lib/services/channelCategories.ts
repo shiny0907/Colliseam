@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/client";
-import { ChannelCategoriesMap, ChannelType, defaultChannelCategories } from "../config/channelTypes";
+import { ChannelCategoriesMap, ChannelType, defaultChannelCategories } from "../types/channelTypes";
 import { MessageSquare } from "lucide-react";
 
 export async function getChannelCategories(): Promise<ChannelCategoriesMap> {

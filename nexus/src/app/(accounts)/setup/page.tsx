@@ -13,7 +13,7 @@ import { availableSkills } from "@/utils/data/skills";
 import { IoIosSearch } from "react-icons/io";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 
 export default function SetupProfile() {
   /*

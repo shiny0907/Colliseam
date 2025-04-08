@@ -6,21 +6,15 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "@/app/(main)/project/[projectname]/[tabname]/components/MessageTimestamp";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
-export default function MessageComponent({ 
-  messageGroup, 
-  currentUserId, 
-  onDelete,
-  onReply,
-  showUserInfo = true 
-}) {
+export default function MessageComponent({ messageGroup, currentUserId, onDelete, onReply, showUserInfo = true }) {
   const [showActions, setShowActions] = useState(false);
   const firstMessage = messageGroup[0];
   const isCurrentUser = firstMessage.user_id === currentUserId;
 
   return (
-    <div 
+    <div
       className={`${styles.messageGroup} ${isCurrentUser ? styles.currentUser : ""}`}
       onMouseEnter={() => setShowActions(true)}
       onMouseLeave={() => setShowActions(false)}
@@ -28,15 +22,7 @@ export default function MessageComponent({
       {showUserInfo && (
         <div className={styles.messageHeader}>
           <div className={styles.userInfo}>
-            {firstMessage.user_avatar && (
-              <Image
-                src={firstMessage.user_avatar}
-                alt="User avatar"
-                width={32}
-                height={32}
-                className={styles.avatar}
-              />
-            )}
+            {firstMessage.user_avatar && <Image src={firstMessage.user_avatar} alt="User avatar" width={32} height={32} className={styles.avatar} />}
             <span className={styles.username}>{firstMessage.username}</span>
           </div>
           <MessageTimestamp timestamp={firstMessage.created_at} />
@@ -47,19 +33,13 @@ export default function MessageComponent({
         {messageGroup.map((message, index) => (
           <div key={message.id} className={styles.messageWrapper}>
             <MessageWithReadMore text={message.content} />
-            
+
             {showActions && (
               <div className={styles.messageActions}>
-                <button
-                  className={styles.actionButton}
-                  onClick={() => onReply(message)}
-                >
+                <button className={styles.actionButton} onClick={() => onReply(message)}>
                   <ReplyIcon />
                 </button>
-                <button
-                  className={styles.actionButton}
-                  onClick={() => onDelete(message.id)}
-                >
+                <button className={styles.actionButton} onClick={() => onDelete(message.id)}>
                   <HiDotsHorizontal />
                 </button>
               </div>

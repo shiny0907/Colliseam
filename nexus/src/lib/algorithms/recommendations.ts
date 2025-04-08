@@ -91,7 +91,7 @@ export async function fetchRecommendedRepositories(
       headers: {
         "Content-Type": "application/json",
       },
-      // Add cache: 'no-store' when forcing refresh to bypass browser cache
+      // Add cache: 'no-store' when fetchGitHubUserDataforcing refresh to bypass browser cache
       cache: forceRefresh ? 'no-store' : 'default',
     });
 

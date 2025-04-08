@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { Modal, ModalContent } from "@heroui/react";
 import AuthorizeGithubApp from "./AuthorizeGithubApp";
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 
 export default function SearchGithubRepos({
   isOpen,

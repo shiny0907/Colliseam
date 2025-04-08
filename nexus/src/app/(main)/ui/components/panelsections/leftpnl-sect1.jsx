@@ -11,8 +11,6 @@ import {
   HomeFilled,
   Explore,
   ExploreFilled,
-  Project,
-  ProjectFilled,
   Messages,
   MessagesFilled,
   Bell,
@@ -20,11 +18,11 @@ import {
   MagnifyingGlassThin,
   MagnifyingGlassFilled,
 } from "./icons";
-import { IoGrid, IoGridOutline } from "react-icons/io5";
 
 import CreatePost from "../../functionality/createpost/CreatePost";
 import ToolsGrid from "../tools/ToolsGrid";
 import { Tooltip } from "@heroui/tooltip";
+import CreatePostOrProjectModal from "@/ui/components/global/PostOrProjectModal";
 
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 
@@ -50,13 +48,13 @@ export default function LeftPnlSect1() {
           },
           {
             url: "/projects/quickfind",
-            name: "Explore",
+            name: "QuickFind",
             image: <MagnifyingGlassThin />,
             filledImage: <MagnifyingGlassFilled />,
           },
           {
             url: "/explore",
-            name: "Community",
+            name: "Explore",
             image: <Explore />,
             filledImage: <ExploreFilled />,
           },
@@ -158,7 +156,7 @@ export default function LeftPnlSect1() {
             ],
             content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
           }}
-          content={"Create Post"}
+          content={"Create"}
         >
           <button className="mt-2 rounded-full border border-transparent bg-primary p-2.5 hover:bg-primaryHover" onClick={onOpen}>
             <svg className="stroke-white" width="29" height="29" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -179,7 +177,7 @@ export default function LeftPnlSect1() {
             body: "pointer-events-none",
           }}
         >
-          <ModalContent>{(onClose) => <CreatePost closeCreatePost={onClose} />}</ModalContent>
+          <ModalContent>{(onClose) => <CreatePostOrProjectModal onClose={onClose} />}</ModalContent>
         </Modal>
 
         <Modal

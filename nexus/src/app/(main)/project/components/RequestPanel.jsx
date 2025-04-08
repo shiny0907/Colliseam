@@ -1,12 +1,12 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import Tag from "@/app/ui/components/Tag";
+import Tag from "@/ui/components/Tag";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { submitQuestionaire } from "@/utils/processes/questionaireFunctions";
-import CharacterCounter from "@/app/ui/components/CharacterCounter";
+import CharacterCounter from "@/ui/components/CharacterCounter";
 import { toast } from "sonner";
 import { useUser } from "@/lib/store/zustand/user";
 

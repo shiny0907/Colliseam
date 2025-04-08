@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import HomeDashboardSkeleton from "@/app/ui/skeleton/HomeDashboardSkeleton";
+import HomeDashboardSkeleton from "@/ui/skeleton/HomeDashboardSkeleton";
 import { createClient } from "@/utils/supabase/server";
 import ActivitySideNav from "@/app/(main)/home/components/ActivitySideNav";
 import { IoIosSearch } from "react-icons/io";
@@ -9,7 +9,7 @@ import Image from "next/image";
 
 import TaskTable from "@/app/(main)/project/components/TaskTable";
 
-import { RecentPosts } from "@/app/ui/standards/Cards";
+import { RecentPosts } from "@/ui/standards/Cards";
 
 export const dynamic = "force-dynamic";
 

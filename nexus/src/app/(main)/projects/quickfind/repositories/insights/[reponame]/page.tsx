@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState, use, Suspense } from "react";
-import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/github/github";
+import { fetchRepositoryInfo, fetchUserInfo, fetchCommitActivity, RepoResponse, UserResponse, CommitActivityResponse } from "@/lib/api/github";
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 
 export const dynamic = "force-dynamic";
 

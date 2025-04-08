@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 import Link from "next/link";
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 import { Select, SelectItem } from "@heroui/react";
 import AuthorizeGithubApp from "./components/AuthorizeGithubApp";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { toast } from "sonner";
-import { fetchRecommendedRepositories } from "@/lib/github/recommendations";
+import { fetchRecommendedRepositories } from "@/lib/algorithms/recommendations";
 
 // icons
 import Collaborators from "public/icons/quickfind-collaborators.svg";

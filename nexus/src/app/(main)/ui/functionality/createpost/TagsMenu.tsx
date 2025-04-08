@@ -5,7 +5,7 @@ import type { TagsContextValue, AvailableTag } from "./types";
 import { TagsContext } from "./Contexts";
 import { createClient } from "@/utils/supabase/client";
 
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
 export default function TagsMenu({ setDisplayMenu }: { setDisplayMenu: Function }) {
   const { postTags, setPostTags } = useContext<TagsContextValue>(TagsContext);

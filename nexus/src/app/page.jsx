@@ -5,10 +5,10 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
 
 // Components/Sections/Functions
-import NavbarLanding from "./ui/components/landingComponents/NavbarLanding";
-import SlideshowSec from "./ui/components/landingComponents/SlideshowSec";
-import FeatureSec from "./ui/components/landingComponents/FeatureSec";
-import CustomScrollbar from "./ui/components/landingComponents/CustomScrollbar";
+import NavbarLanding from "@/ui/components/landingComponents/NavbarLanding";
+import SlideshowSec from "@/ui/components/landingComponents/SlideshowSec";
+import FeatureSec from "@/ui/components/landingComponents/FeatureSec";
+import CustomScrollbar from "@/ui/components/landingComponents/CustomScrollbar";
 
 // Images/Icons
 import { BiArrowBack } from "react-icons/bi";
@@ -16,11 +16,11 @@ import { BiArrowBack } from "react-icons/bi";
 import UserDefaultPic from "public/images/default-jobs.jpg";
 
 import useEmblaCarousel from "embla-carousel-react";
-import SmoothScroll from "@/app/ui/components/landingComponents/SmoothScroll";
-import SpecialButton from "./ui/components/landingComponents/SpecialButton";
+import SmoothScroll from "@/ui/components/landingComponents/SmoothScroll";
+import SpecialButton from "@/ui/components/landingComponents/SpecialButton";
 import Link from "next/link";
-import Footer from "./ui/components/landingComponents/Footer";
-import QuickfindSec from "./ui/components/landingComponents/QuickfindSec";
+import Footer from "@/ui/components/landingComponents/Footer";
+import QuickfindSec from "@/ui/components/landingComponents/QuickfindSec";
 
 export default function Home() {
   //embla Slider

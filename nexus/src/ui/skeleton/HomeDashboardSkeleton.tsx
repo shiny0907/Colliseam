@@ -1,4 +1,4 @@
-import { BlueLoadingSpinner } from "../components/Loading";
+import { BlueLoadingSpinner } from "../Loading";
 export default function HomeDashboardSkeleton({}) {
   return (
     <div className="flex h-full w-full items-center justify-center">

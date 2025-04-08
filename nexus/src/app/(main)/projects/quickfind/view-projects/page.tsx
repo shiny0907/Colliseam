@@ -3,14 +3,14 @@ import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 import LinesEllipsis from "react-lines-ellipsis";
 import { useDisclosure } from "@heroui/react";
 import { IoIosSearch } from "react-icons/io";
 
 export const dynamic = "force-dynamic";
 
-function QuickFindViewProjectsSuspense() {
+export default function QuickFindViewProjects() {
   const supabase = createClient();
   const [loading2, setLoading2] = useState(true);
   const [projects, setProjects] = useState<any[]>([]);
@@ -53,70 +53,71 @@ function QuickFindViewProjectsSuspense() {
     getUserProjects();
   }, []);
   return (
-    <div className="flex h-full flex-col p-4 px-12 text-white">
-      <div className="mt-8 flex flex-col items-center justify-center">
-        <div className="flex w-full flex-col items-center justify-center">
-          <h1 className="text-3xl font-bold">QuickFind</h1>
-          <p className="mt-2 font-semibold text-white/50">View your projects.</p>
-        </div>
-        <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
-          <nav className="flex w-full items-center justify-between gap-5">
-            <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
-              <label className="cursor-pointer" htmlFor="searchInput">
-                <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
-              </label>
-              <input
-                id="searchInput"
-                placeholder="Search"
-                type="text"
-                onChange={(e) => handleSearch(e.target.value)}
-                className="flex-1 border-none bg-transparent py-2 text-white outline-none"
-              />
-            </div>
-          </nav>
-        </div>
-      </div>
-      {loading2 ? (
-        <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
-          <BlueLoadingSpinner />
-          <p className="text-white/50">Loading...</p>
-        </div>
-      ) : (
-        <div className="flex space-x-4">
-          <div className="flex w-full flex-col items-center justify-center space-y-2">
-            <div className="flex w-full flex-col space-y-4">
-              {projects?.map((project: any) => (
-                <ProjectsCard
-                  key={project.id}
-                  name={project.name}
-                  description={project.description || "No description"}
-                  isPrivate={project.is_private}
-                  onGithub={project.on_github}
-                  // className="cursor-pointer"
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <div className="flex h-full flex-col p-4 px-12 text-white">
+        <div className="mt-8 flex flex-col items-center justify-center">
+          <div className="flex w-full flex-col items-center justify-center">
+            <h1 className="text-3xl font-bold">QuickFind</h1>
+            <p className="mt-2 font-semibold text-white/50">View your projects.</p>
+          </div>
+          <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
+            <nav className="flex w-full items-center justify-between gap-5">
+              <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
+                <label className="cursor-pointer" htmlFor="searchInput">
+                  <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
+                </label>
+                <input
+                  id="searchInput"
+                  placeholder="Search"
+                  type="text"
+                  onChange={(e) => handleSearch(e.target.value)}
+                  className="flex-1 border-none bg-transparent py-2 text-white outline-none"
                 />
-              ))}
-              {projects?.length === 0 && (
-                <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
-                  <p className="mb-2 text-lg font-semibold text-white/50">No projects found!</p>
-                  <p className="mb-2 text-white/50">Add a project from Github, or create a new one.</p>
-                  <div className="flex space-x-4">
-                    <Link
-                      href="/projects/quickfind/repositories"
-                      className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white"
-                    >
-                      Add from Github
-                    </Link>
-                    <Link href="/projects/create" className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white">
-                      Create a new project
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
+              </div>
+            </nav>
           </div>
         </div>
-      )}
-    </div>
+        {loading2 ? (
+          <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
+            <BlueLoadingSpinner />
+            <p className="text-white/50">Loading...</p>
+          </div>
+        ) : (
+          <div className="flex space-x-4">
+            <div className="flex w-full flex-col items-center justify-center space-y-2">
+              <div className="flex w-full flex-col space-y-4">
+                {projects?.map((project: any) => (
+                  <ProjectsCard
+                    key={project.id}
+                    name={project.name}
+                    description={project.description || "No description"}
+                    isPrivate={project.is_private}
+                    onGithub={project.on_github}
+                  />
+                ))}
+                {projects?.length === 0 && (
+                  <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
+                    <p className="mb-2 text-lg font-semibold text-white/50">No projects found!</p>
+                    <p className="mb-2 text-white/50">Add a project from Github, or create a new one.</p>
+                    <div className="flex space-x-4">
+                      <Link
+                        href="/projects/quickfind/repositories"
+                        className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white"
+                      >
+                        Add from Github
+                      </Link>
+                      <Link href="/projects/create" className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white">
+                        Create a new project
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </Suspense>
   );
 }
 
@@ -139,8 +140,9 @@ function ProjectsCard({
 
   return (
     <>
-      <button
+      <div
         className={` ${className} flex w-full cursor-pointer items-center justify-between rounded-xl bg-blackLight/50 p-4 text-white transition-all hover:bg-blackLighter/50`}
+        onClick={() => router.push(`/projects/${name}`)}
       >
         <div className="flex w-full flex-col space-y-4">
           <div className="flex flex-col text-left">
@@ -148,22 +150,22 @@ function ProjectsCard({
               <h1 className="text-xl font-bold">{name}</h1>
               <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/50">{isPrivate ? "Private" : "Public"}</p>
             </div>
-            <LinesEllipsis className="font-semibold text-white/50" text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
+            <div className="line-clamp-3 font-semibold text-white/50">{description}</div>
           </div>
           <div className="bottom-0 flex w-full">
-            <button className="ml-auto rounded-full bg-primary px-3 py-1 font-medium">View</button>
+            <button
+              className="ml-auto rounded-full bg-primary px-3 py-1 font-medium"
+              onClick={(e) => {
+                e.stopPropagation();
+                router.push(`/projects/${name}`);
+              }}
+            >
+              View
+            </button>
           </div>
         </div>
-      </button>
+      </div>
       {/* <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} /> */}
     </>
-  );
-}
-
-export default function QuickFindViewProjects() {
-  return (
-    <Suspense fallback={<BlueLoadingSpinner />}>
-      <QuickFindViewProjectsSuspense />
-    </Suspense>
   );
 }

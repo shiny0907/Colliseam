@@ -7,7 +7,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import BannerCard from "./components/bannerCard";
-import CharacterCounter from "@/app/ui/components/CharacterCounter";
+import CharacterCounter from "@/ui/components/CharacterCounter";
 import { HiPlusSmall } from "react-icons/hi2";
 import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import { useRouter } from "next/navigation";
@@ -15,13 +15,13 @@ import { useRouter } from "next/navigation";
 export default function EditProfile() {
   const router = useRouter();
   let supabase;
-  
+
   try {
     supabase = createClient();
   } catch (error) {
     console.error("Error initializing Supabase client:", error);
   }
-  
+
   const confirmModal = useDisclosure();
 
   const avatarEntry = useRef(null);

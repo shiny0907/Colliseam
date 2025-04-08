@@ -5,7 +5,7 @@ import LeftPnlSect1 from "./panelsections/leftpnl-sect1";
 import LeftPnlProjects from "./panelsections/leftpnl-projects";
 import LeftPnlPFP from "./panelsections/leftpnl-pfp";
 import Notifications from "@/app/(main)/ui/components/Notifications/Notifications";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 import Image from "next/image";
 import ColliseamLogo from "public/brand/c_logo.svg";
 

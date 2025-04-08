@@ -9,32 +9,14 @@ import { motion } from "framer-motion";
 import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
 import LinesEllipsis from "react-lines-ellipsis";
 
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 import { useDisclosure } from "@heroui/react";
 import AddRepoToColliseam from "../components/AddRepoToColliseam";
 
+// Fucntions
+import { fetchRepositories } from "@/lib/api/github";
+
 export const dynamic = "force-dynamic";
-
-async function fetchRepositories(user_id: string) {
-  try {
-    const supabase = createClient();
-    const { data: data2, error: error2 } = await supabase.from("github_installations").select("*").eq("user_id", user_id).single();
-    if (error2) {
-      console.error("Error fetching installation id (quickfind/page):", error2);
-      throw error2;
-    }
-
-    const response = await fetch(`/api/github/repos?installation_id=${btoa(data2.installation_id)}`, {
-      method: "GET",
-    });
-
-    const data = await response.json();
-    return Array.isArray(data) ? data : [];
-  } catch (error) {
-    console.error("Error fetching repositories:", error);
-    return [];
-  }
-}
 
 function BeforeGithub() {
   const [showButton, setShowButton] = useState(false);

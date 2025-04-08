@@ -7,7 +7,6 @@ import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@heroui/react";
 import { usePathname } from "next/navigation.js";
 import { Reorder } from "framer-motion";
-import RefreshCache from "@/app/ui/refresh-cache";
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -93,7 +92,7 @@ export default function LeftPnlProjects() {
         })}
       </Reorder.Group>
 
-      <Tooltip
+      {/* <Tooltip
         offset={25}
         placement="right"
         showArrow={true}
@@ -115,7 +114,7 @@ export default function LeftPnlProjects() {
             <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
         </Link>
-      </Tooltip>
+      </Tooltip> */}
     </section>
   );
 }

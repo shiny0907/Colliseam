@@ -2,7 +2,7 @@
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import RefreshCache from "@/app/ui/refresh-cache";
+import RefreshCache from "@/ui/refresh-cache";
 import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 import { HiDotsHorizontal } from "react-icons/hi";

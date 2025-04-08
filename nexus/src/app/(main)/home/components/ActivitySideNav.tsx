@@ -1,6 +1,6 @@
 "use client";
 
-import Calendar from "@/app/ui/components/activity/AcitivityCalendar";
+import Calendar from "@/ui/components/activity/ActivityCalendar";
 
 export default function ActivitySideNav() {
   return (

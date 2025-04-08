@@ -9,7 +9,7 @@ import { declineRequest } from "@/utils/processes/projectFunctions";
 import RequestPanelDemo from "@/app/(main)/project/components/RequestPanelDemo";
 import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 import RequestSkeleton from "@/app/(main)/project/components/RequestSkeleton";
-import RefreshCache from "@/app/ui/refresh-cache";
+import RefreshCache from "@/ui/refresh-cache";
 
 export default function ProjectRequests({ back, currentState }) {
   const pathname = usePathname();

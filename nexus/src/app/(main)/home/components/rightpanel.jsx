@@ -3,7 +3,7 @@ import Tags from "./tags";
 import Friends from "./friends";
 
 import Search from "./search";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
 export default function RightPanel() {
   return (

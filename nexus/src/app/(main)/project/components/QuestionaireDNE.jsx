@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import Tag from "@/app/ui/components/Tag";
+import Tag from "@/ui/components/Tag";
 import { useState } from "react";
 
 export default function QuestionaireDNE({ onClose }) {

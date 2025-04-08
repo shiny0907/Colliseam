@@ -11,9 +11,9 @@ import { FaXmark } from "react-icons/fa6";
 import { Checkbox } from "@heroui/react";
 
 import availableTagsJson from "@/utils/data/availableTags.json";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
-import CharacterCounter from "@/app/ui/components/CharacterCounter"; // Adjust the import path accordingly
+import CharacterCounter from "@/ui/components/CharacterCounter"; // Adjust the import path accordingly
 import { replaceSpaces } from "@/utils/importantfunctions2";
 import { BiChevronDown } from "react-icons/bi";
 import { toast } from "sonner";
@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 export default function CreateProject() {
   const router = useRouter();
   let supabase;
-  
+
   try {
     supabase = createClient();
   } catch (error) {
@@ -156,9 +156,9 @@ export default function CreateProject() {
         toast.error("Error checking project names. Please try again.");
         return;
       }
-      
+
       // Check for duplicate project names
-      const duplicateName = projectsData.some(project => project.name === projectName);
+      const duplicateName = projectsData.some((project) => project.name === projectName);
       if (duplicateName) {
         validationErrors.projectName = "Another project has this name. Please choose another name.";
         toast.error("Another project has this name. Please choose another name.");

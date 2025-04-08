@@ -1,4 +1,4 @@
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 import Link from "next/link";
 
 import defaultPic from "../../../../../../../public/images/default-jobs.jpg";

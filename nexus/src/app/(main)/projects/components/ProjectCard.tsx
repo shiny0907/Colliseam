@@ -3,7 +3,7 @@
 import { createClient } from "@/utils/supabase/client";
 
 import Image from "next/image";
-import Tag from "@/app/ui/components/Tag";
+import Tag from "@/ui/components/Tag";
 import LinesEllipsis from "react-lines-ellipsis";
 import { useRouter } from "next/navigation";
 

@@ -5,7 +5,7 @@ import { BiPlus } from "react-icons/bi";
 import { MdOutlineGifBox } from "react-icons/md";
 import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
 export default function MessageInput({ onSend, placeholder = "Type a message..." }) {
   const [message, setMessage] = useState("");
@@ -51,11 +51,7 @@ export default function MessageInput({ onSend, placeholder = "Type a message..."
         />
 
         <div className={styles.messageInputActions}>
-          <button
-            type="button"
-            className={styles.emojiButton}
-            onClick={() => setShowPicker(!showPicker)}
-          >
+          <button type="button" className={styles.emojiButton} onClick={() => setShowPicker(!showPicker)}>
             <EmojiIcon />
           </button>
           <button type="button" className={styles.gifButton}>

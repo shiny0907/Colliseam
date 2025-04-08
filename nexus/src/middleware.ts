@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-// import { adminAuthMiddleware } from "./middleware/adminAuth";
 import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
-const protectedRoutes = ["/", "/login", "/setup", "/home", "/projects/create", "/projects/:projectId/:action", "/projects/:id/edit"];
 
 function isMobileDevice(userAgent: string): boolean {
   const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
@@ -148,6 +146,14 @@ export async function middleware(request: NextRequest) {
     userLoggedIn = false;
   }
 
+  if (pathname === "/") {
+    if(userLoggedIn) {
+      return NextResponse.redirect(new URL("/home", request.url));
+    } else {
+      return NextResponse.next();
+    }
+  }
+
   // Handle authentication redirects
   if (pathname === "/login" || pathname === "/signup") {
     if (userLoggedIn) {
@@ -167,6 +173,10 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  if(userLoggedIn && accountSetup && pathname === "/setup") {
+    return NextResponse.redirect(new URL("/home", request.url));
+  }
+
   // Create the response with the modified headers
   const response = NextResponse.next({
     request: {
@@ -174,7 +184,7 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  return response;
+  return await updateSession(request), response;
 }
 
 // Helper function to check if a path matches protected routes
@@ -184,7 +194,8 @@ function isProtectedRoute(pathname: string): boolean {
     /^\/project(\/.*)?$/,
     /^\/profile(\/.*)?$/,
     /^\/messages(\/.*)?$/,
-    /^\/setup$/
+    /^\/setup$/,
+    /^\/?$/
   ];
   
   return protectedPatterns.some(pattern => pattern.test(pathname));

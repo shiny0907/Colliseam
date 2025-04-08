@@ -2,7 +2,7 @@ import { useState, useRef, KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { PaperclipIcon, SendIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
 interface ChatInputProps {
   onSend: (content: string, files?: File[]) => Promise<void>;

@@ -4,7 +4,7 @@ import { BiPlus } from "react-icons/bi";
 import { MdOutlineGifBox } from "react-icons/md";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import { createClient } from "@/utils/supabase/client";
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { ChatMessage, useMessage } from "@/lib/store/zustand/messages";
 import useChatStore from "@/lib/store/useChatStore";

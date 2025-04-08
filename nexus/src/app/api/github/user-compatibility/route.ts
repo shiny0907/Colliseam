@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchGitHubUserData } from "@/lib/github/github";
-import { calculateUserCompatibility, enhanceCompatibilityWithAI } from "@/lib/algorithms/compatibilityAlgorithm";
+import { fetchGitHubUserData } from "@/lib/api/github";
+import { calculateUserCompatibility, enhanceCompatibilityWithAI } from "@/lib/algorithms/compatibility";
 
 export async function OPTIONS(request: NextRequest) {
   return new NextResponse(null, { status: 204 });

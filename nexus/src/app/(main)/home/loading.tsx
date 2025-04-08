@@ -1,4 +1,4 @@
-import { BlueLoadingSpinner } from "@/app/ui/components/Loading";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 
 export default function Loading() {
   return (

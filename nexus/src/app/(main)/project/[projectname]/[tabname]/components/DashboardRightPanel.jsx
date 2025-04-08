@@ -2,7 +2,7 @@
 import { useState } from "react";
 import MembersList from "./internalMembersList";
 
-import styles from "@/app/ui/styles.module.css";
+import styles from "@/ui/styles.module.css";
 
 import { FaChevronDown } from "react-icons/fa6";
 import { BiChevronDown } from "react-icons/bi";

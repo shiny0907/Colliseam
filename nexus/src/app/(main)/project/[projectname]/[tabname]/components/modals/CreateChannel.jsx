@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { defaultChannelCategories } from "@/lib/config/channelTypes";
+import { defaultChannelCategories } from "@/lib/types/channelTypes";
 import { getChannelCategories } from "@/lib/services/channelCategories";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
 import { useNavigation } from "@/lib/store/zustand/navigation";
