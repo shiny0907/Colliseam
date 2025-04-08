@@ -61,7 +61,7 @@ export default function ProjectLeftPanelClient() {
                 <Link
                   key={item.name}
                   href={item.link}
-                  className={`flex w-full items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${item.name === "Help" && `rounded-b-2xl`}`}
+                  className={`flex w-full items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${item.name === "Help" && `rounded-lg`}`}
                 >
                   {item.icon === "None" ? (
                     <div className="w-5"></div> /* Empty space for alignment when no icon */
