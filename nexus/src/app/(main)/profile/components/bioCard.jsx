@@ -20,8 +20,8 @@ export default function BioCard({
   dateCreated,
 }) {
   return (
-    <div className="h-min w-96 rounded-2xl border border-blackLight">
-      <div className={`flex w-96 flex-col gap-5 border border-blackLight rounded-2xl bg-black p-5 text-white`}>
+    <div className="h-min w-96 rounded-2xl border border-blackLighter">
+      <div className={`flex w-96 flex-col gap-5 rounded-2xl border border-blackLighter bg-black p-5 text-white`}>
         <div className="flex flex-col">
           <h1 className="text-2xl font-bold">{title}</h1>
           <p className="text-sm font-semibold opacity-75">{subtitle}</p>

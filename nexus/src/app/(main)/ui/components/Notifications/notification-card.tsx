@@ -139,7 +139,12 @@ export function NotificationCard({ notification, onRead, onArchive, onAction }: 
       </div>
 
       {/* Control buttons */}
-      <div className={cn("absolute right-2 top-2 flex items-center gap-2 transition-opacity", isHovered ? "opacity-100" : "opacity-0")}>
+      <div
+        className={cn(
+          "absolute right-2 top-2 flex h-full place-items-end items-center justify-end gap-2 transition-opacity",
+          isHovered ? "opacity-100" : "opacity-0",
+        )}
+      >
         {!notification.is_read && onRead && (
           <button onClick={handleMarkAsRead} className="p-1 text-gray-400 transition-colors hover:text-white" title="Mark as read">
             <HiEye className="h-4 w-4" />

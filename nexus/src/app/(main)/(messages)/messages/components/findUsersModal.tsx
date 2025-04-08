@@ -75,8 +75,8 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <div className={`no-scrollbar top-0 flex h-full w-full items-center justify-center overflow-hidden`}>
-        <div className="w-100 h-[23.5rem] overflow-hidden rounded-2xl border border-blackLight bg-black p-5">
+      <div className={`no-scrollbar top-0 flex h-full min-w-[400px] items-center justify-center overflow-hidden`}>
+        <div className="h-[23.5rem] w-full overflow-hidden rounded-2xl border border-blackLighter bg-black p-5">
           <div className="h-full w-full overflow-y-clip">
             {/* <input type="text" 
                             className="h-5 w-full text-white rounded-3xl bg-blackLight focus:outline-none border border-gray2  p-4 "
@@ -127,7 +127,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
                     <Button
                       // @ts-expect-error
                       onPress={() => goToCreateMessages(item.id, item.username)}
-                      className="mr-0.5 rounded-full border-2 border-blackLight text-sm font-medium text-white hover:bg-blackLight"
+                      className="mr-0.5 rounded-full border-2 border-blackLighter text-sm font-medium text-white hover:bg-blackLight"
                     >
                       Message
                     </Button>
