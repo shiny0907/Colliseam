@@ -181,7 +181,7 @@ export default function MessagesLeftPanel() {
                 <button
                   key={item}
                   onClick={() => setSelectedFilter(i)}
-                  className={`rounded-full px-4 py-2 text-sm font-bold ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-white hover:text-black"}`}
+                  className={`rounded-full px-4 py-2 text-sm font-bold ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-blackLighter"}`}
                 >
                   {item}
                 </button>
@@ -189,7 +189,7 @@ export default function MessagesLeftPanel() {
             </div>
 
             <div style={{ height: "calc(100vh - 280px)" }} className="scrollbar-thin flex flex-col space-y-2 overflow-y-auto">
-              <div className="mt-4 flex flex-col gap-2">
+              <div className="flex flex-col gap-2">
                 {loading ? (
                   <MessagesLeftPanelSkeleton />
                 ) : (
@@ -202,8 +202,8 @@ export default function MessagesLeftPanel() {
                         key={chat.id}
                         href={`/messages/u/${otherParticipant?.username || chat.id}?type=${chat.type}&id=${btoa(chat.id)}`}
                         onClick={() => handleChatClick(chat.id)}
-                        className={`flex items-center gap-3 rounded-lg p-2 hover:bg-blackLighter dark:hover:bg-zinc-800 ${
-                          pathname === `/messages/u/${otherParticipant?.username || chat.id}` ? "bg-blackLighter dark:bg-zinc-800" : ""
+                        className={`flex items-center gap-3 rounded-lg p-3 hover:bg-blackLight dark:hover:bg-blackLight ${
+                          pathname === `/messages/u/${otherParticipant?.username || chat.id}` ? "bg-blackLighter hover:bg-blackLighter dark:bg-blackLighter" : ""
                         }`}
                       >
                         <div className="relative">
@@ -238,7 +238,7 @@ export default function MessagesLeftPanel() {
                             )}
                           </div>
                           <div className="flex items-center gap-1">
-                            <p className="line-clamp-1 flex-1 text-sm text-zinc-500 dark:text-zinc-400">
+                            <p className="line-clamp-1 flex-1 font-medium text-sm text-white/75">
                               {getTypingUsers(chat.id).size > 0
                                 ? `${Array.from(getTypingUsers(chat.id)).length} typing...`
                                 : chat.latestMessage?.content || "No messages yet"}
