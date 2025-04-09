@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 // import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
-import LoginModal from "./ui/components/LoginModal";
+import LoginModal from "../../ui/components/auth/LoginModal";
 import InitUser from "@/lib/store/initialize/InitUser";
 import TabNavigation from "@/ui/components/global/TabNavigation";
 import { User } from "@supabase/supabase-js";

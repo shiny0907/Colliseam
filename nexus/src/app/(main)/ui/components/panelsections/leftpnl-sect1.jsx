@@ -19,8 +19,6 @@ import {
   MagnifyingGlassFilled,
 } from "./icons";
 
-import CreatePost from "../../functionality/createpost/CreatePost";
-import ToolsGrid from "../tools/ToolsGrid";
 import { Tooltip } from "@heroui/tooltip";
 import CreatePostOrProjectModal from "@/ui/components/global/PostOrProjectModal";
 
@@ -178,22 +176,6 @@ export default function LeftPnlSect1() {
           }}
         >
           <ModalContent>{(onClose) => <CreatePostOrProjectModal onClose={onClose} />}</ModalContent>
-        </Modal>
-
-        <Modal
-          isOpen={isOpen2}
-          onOpenChange={onOpenChange2}
-          size="2xl"
-          hideCloseButton
-          isDismissable={false}
-          scrollBehavior="inside"
-          classNames={{
-            container: "scrollbar-thin",
-            backdrop: "bg-black/60 pointer-events-none",
-            body: "pointer-events-none",
-          }}
-        >
-          <ModalContent>{(onClose) => <ToolsGrid onClose={onClose} />}</ModalContent>
         </Modal>
       </div>
     </>

@@ -19,15 +19,13 @@ export default async function ChannelPage({ params, searchParams }: Props) {
 
   return (
     <div className="flex h-full flex-col">
-      {/* @ts-expect-error */}
-      {type === "chat" && <AllChats chat_id={decodedId} />}
-      {type === "discussion" && <Discussion categoryID={decodedId!} />}
-      {/* @ts-expect-error */}
-      {type === "kanban" && <Kanban prjName={projectname} category={tabname} chName={channelname} />}
+      {type === "chat" && <AllChats chat_id={+decodedId!} />}
+      {type === "discussion" && <Discussion categoryID={+decodedId!} />}
+      {type === "kanban" && <Kanban channelID={+decodedId!} />}
       {type === "notes" && <Notes />}
       {type === "calendar" && <Calendar />}
-      {/* @ts-expect-error */}
-      {type === "sticky notes" && <StickyNotes channelID={decodedId} />}
+
+      {type === "sticky notes" && <StickyNotes channelID={+decodedId!} />}
     </div>
   );
 }
