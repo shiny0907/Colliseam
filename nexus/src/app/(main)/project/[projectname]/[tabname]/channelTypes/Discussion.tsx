@@ -22,7 +22,7 @@ import { formatDistanceToNow } from "date-fns";
 //   }
 // }
 
-export default async function DiscussionBoard({ categoryID }) {
+export default async function DiscussionBoard({ categoryID }: { categoryID: number }) {
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
@@ -83,7 +83,7 @@ export default async function DiscussionBoard({ categoryID }) {
               {discussions?.map((discussion, index) => (
                 <Link
                   key={index}
-                  href={`/project/${discussion.projects.name}/${discussion.project_categories.category_name.replace(/\s+/g, "_")}/${discussion.project_channels.channel_name.replace(/\s+/g, "_")}/${discussion.discussion_name.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion.chat_relation)}`}
+                  href={`/project/${discussion?.projects?.name}/${discussion?.project_categories?.category_name!.replace(/\s+/g, "_")}/${discussion?.project_channels?.channel_name!.replace(/\s+/g, "_")}/${discussion?.discussion_name!.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion?.chat_relation!.toString())}`}
                 >
                   <div
                     key={index}
@@ -91,8 +91,10 @@ export default async function DiscussionBoard({ categoryID }) {
                   >
                     <div className="flex gap-5">
                       <Avatar
+                        // @ts-expect-error
                         src={
-                          `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion.profiles.avatar_url}` || defaultPic
+                          `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion?.profiles?.avatar_url}` ||
+                          defaultPic
                         }
                         alt="avatar"
                         // width={16}
@@ -100,11 +102,11 @@ export default async function DiscussionBoard({ categoryID }) {
                         className="size-16 h-16 w-16 rounded-full bg-blackLight"
                       />
                       <div className="pr-5">
-                        <h1 className="text-2xl font-medium">{discussion.discussion_name}</h1>
+                        <h1 className="text-2xl font-medium">{discussion?.discussion_name}</h1>
                         <h2 className="text-xs text-white/75">
-                          {discussion.profiles.username} | created {formatDistanceToNow(new Date(discussion.created_at), { addSuffix: true })}
+                          {discussion?.profiles?.username} | created {formatDistanceToNow(new Date(discussion?.created_at), { addSuffix: true })}
                         </h2>
-                        <p className="mt-2 text-sm text-white/75">{discussion.description}</p>
+                        <p className="mt-2 text-sm text-white/75">{discussion?.description}</p>
                       </div>
                     </div>
 

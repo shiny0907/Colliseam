@@ -2,7 +2,6 @@
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import RefreshCache from "@/ui/refresh-cache";
 import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
 import { HiDotsHorizontal } from "react-icons/hi";
@@ -10,8 +9,21 @@ import { Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@heroui/react";
 import { useVisibility } from "@/lib/store/zustand/visibility";
 import { useUser } from "@/lib/store/zustand/user";
+import { useProject } from "@/lib/store/zustand/project";
 
-export default function Panel1Client({ isMember, role, prjName, owner, tags = { tags } }) {
+export default function Panel1Client({
+  isMember,
+  role,
+  owner,
+  tags = [],
+  prjName,
+}: {
+  isMember: boolean;
+  role: string;
+  owner: string;
+  tags: string[];
+  prjName: string;
+}) {
   const supabase = createClient();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isOwner, setIsOwner] = useState(false);
@@ -22,16 +34,18 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
   const [isLoaded, setIsLoaded] = useState(false);
   const { isVisible, toggleVisibility } = useVisibility();
   const { user } = useUser();
-
-  const [isOpen2, setOpen2] = useState();
+  const { project, setProjectName } = useProject();
+  const [isOpen2, setOpen2] = useState(false);
 
   const changeVisibility = () => {
     setOpen2(!isOpen2);
   };
 
   const getProjectOwner = async () => {
-    const { data, error } = await supabase.from("profiles").select("username").eq("id", owner);
-    setProjectOwner(data[0].username);
+    const { data, error } = await supabase.from("profiles").select("username").eq("id", owner).single();
+    if (error) throw error;
+    if (!data) return;
+    setProjectOwner(data.username!);
 
     setIsOwner(owner.toString() === user?.id);
   };
@@ -45,14 +59,16 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
         return false;
       }
 
-      if (data) {
-        setQuestionaireExists(data.questions[0] !== "");
-        let submissions = Object.keys(data.responses);
+      if (data && data.questions !== null) {
+        const questionsArray = Array.isArray(data.questions) ? data.questions : [];
+        setQuestionaireExists(questionsArray.length > 0 && questionsArray[0] !== "");
+
+        let submissions = Object.keys(data?.responses || {});
         setSubmitted(submissions.find((id) => id === user?.id) !== undefined);
         console.log("Submitted:", submitted);
       }
     } catch (error) {
-      console.error("Error finding if questionaire exists:", error.message);
+      console.error("Error finding if questionaire exists:", error);
     }
   };
 
@@ -86,10 +102,15 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
     checkActiveQuestionaire();
   });
 
+  useEffect(() => {
+    if (prjName) {
+      setProjectName(prjName);
+    }
+  }, [prjName, setProjectName]);
+
   return (
     <>
       <div className="flex items-center gap-3">
-        <RefreshCache check={checkQuestionaire} />
         {!isMember && !submitted && questionaireExists && isLoaded && (
           <>
             <button
@@ -107,7 +128,6 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
         )}
         {submitted && !isMember && isLoaded && (
           <button
-            // onClick={changeVisibility}
             className="disabled hover:text-blackhover:bg-white w-full rounded-full border border-blackLight px-4 py-2 hover:cursor-default hover:bg-white hover:text-black"
             title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
@@ -146,8 +166,8 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
               list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
             }}
           >
-            {!isOwner && (
-              <DropdownItem className="text-white" textValue="Share Project">
+            {!isOwner ? (
+              <DropdownItem key="share" className="text-white" textValue="Share Project">
                 <button
                   onClick={() => navigator.clipboard.writeText(`https://nexdev.org/project/${prjName}`)}
                   className="flex w-full items-center space-x-2"
@@ -155,37 +175,36 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
                   <p className="mr-4">Share</p>
                 </button>
               </DropdownItem>
-            )}
-            {!isOwner && (
-              <DropdownItem className="text-white" textValue="Contact Owner">
+            ) : null}
+            {!isOwner ? (
+              <DropdownItem key="contact" className="text-white" textValue="Contact Owner">
                 <Link href={`/messages/u/${projectOwner}`} className="flex w-full items-center space-x-2">
                   <p className="mr-4">Contact Owner</p>
                 </Link>
               </DropdownItem>
-            )}
-            {isOwner && (
-              <DropdownItem className="text-white" textValue="Settings">
+            ) : null}
+            {isOwner ? (
+              <DropdownItem key="settings" className="text-white" textValue="Settings">
                 <Link href={`/project/${prjName}/settings`} className="flex w-full items-center space-x-2">
                   <Settings />
                   <p className="mr-4">Settings</p>
                 </Link>
               </DropdownItem>
-            )}
-            {!isMember && (
-              <DropdownItem className="text-danger" textValue="Report">
+            ) : null}
+            {!isMember ? (
+              <DropdownItem key="report" className="text-danger" textValue="Report">
                 <Report />
                 Report Project
               </DropdownItem>
-            )}
+            ) : null}
           </DropdownMenu>
         </Dropdown>
       </div>
       <div className={`${numRequests > 0 ? "" : "hidden"}`}>
-        {isMember && (role !== "member" || role === "") && numRequests > 0 && (
+        {isMember && (role !== "member" && role !== "") && numRequests > 0 && (
           <>
             <br />
             <button
-              // href={`/project/${prjName}/requests`}
               onClick={() => toggleVisibility(!isVisible)}
               className="flex w-full items-center justify-center border border-blackLight px-4 py-2 hover:bg-white hover:text-black"
             >
@@ -198,7 +217,15 @@ export default function Panel1Client({ isMember, role, prjName, owner, tags = { 
         <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="2xl" hideCloseButton scrollBehavior="inside">
           <ModalContent>
             {(onClose) => (
-              <RequestPanel prjName={prjName} prjOwner={projectOwner} ownerID={owner} tags={tags} submited={submitted} onClose={onClose} />
+              <RequestPanel
+                prjName={prjName}
+                projectID={project?.id}
+                prjOwner={projectOwner}
+                ownerID={owner}
+                tags={tags}
+                submited={submitted}
+                onClose={onClose}
+              />
             )}
           </ModalContent>
         </Modal>
