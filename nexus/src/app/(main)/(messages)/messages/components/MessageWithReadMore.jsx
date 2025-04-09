@@ -1,33 +1,36 @@
+"use client";
 import { useState } from "react";
-import LinesEllipsis from "react-lines-ellipsis";
 
 const MessageWithReadMore = ({ text, isEdit }) => {
   const [expanded, setExpanded] = useState(false);
 
+  // Check if text is long enough to need truncation (more than ~500 characters)
+  const needsTruncation = text && text.length > 500;
+
   return (
     <div>
       {!expanded ? (
-        <LinesEllipsis
-          text={text}
-          maxLine="16"
-          ellipsis={
+        <div>
+          {needsTruncation ? (
             <>
-              {"... "}
-              <span className="cursor-pointer underline" onClick={() => setExpanded(true)}>
+              <p className="whitespace-pre-wrap">{text.substring(0, 500)}...</p>
+              <span className="cursor-pointer text-sm text-blue-400 hover:underline" onClick={() => setExpanded(true)}>
                 Read more
               </span>
             </>
-          }
-          trimRight
-          basedOn="letters"
-          component="p"
-        />
+          ) : (
+            <p className="whitespace-pre-wrap">{text}</p>
+          )}
+        </div>
       ) : (
         <div>
-          {text} {isEdit && <p className="text-xs">(Edited)</p>}
-          <span className="cursor-pointer underline" onClick={() => setExpanded(false)}>
-            Read less
-          </span>
+          <p className="whitespace-pre-wrap">{text}</p>
+          {needsTruncation && (
+            <span className="cursor-pointer text-sm text-blue-400 hover:underline" onClick={() => setExpanded(false)}>
+              Read less
+            </span>
+          )}
+          {isEdit && <p className="text-xs">(Edited)</p>}
         </div>
       )}
     </div>

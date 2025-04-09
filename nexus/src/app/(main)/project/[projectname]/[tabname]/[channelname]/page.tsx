@@ -20,7 +20,7 @@ export default async function ChannelPage({ params, searchParams }: Props) {
   return (
     <div className="flex h-full flex-col">
       {type === "chat" && <AllChats chat_id={+decodedId!} />}
-      {type === "discussion" && <Discussion categoryID={+decodedId!} />}
+      {type === "Discussion" && <Discussion categoryID={+decodedId!} />}
       {type === "kanban" && <Kanban channelID={+decodedId!} />}
       {type === "notes" && <Notes />}
       {type === "calendar" && <Calendar />}

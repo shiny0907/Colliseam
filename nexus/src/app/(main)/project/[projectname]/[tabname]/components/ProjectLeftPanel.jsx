@@ -19,7 +19,6 @@ export default async function ProjectLeftPanel() {
   // Debug logs for headers
   let pathname = headerList.get("x-current-path");
   console.log("project left panel pathname", pathname);
-  // console.log("ProjectLeftPanel - Pathname from headers:", pathname);
 
   if (!pathname) {
     console.error("ProjectLeftPanel - No pathname found in headers");
@@ -27,7 +26,6 @@ export default async function ProjectLeftPanel() {
   }
 
   let segments = pathname.split("/").filter(Boolean) || [];
-  // console.log("ProjectLeftPanel - Path segments:", segments);
 
   if (segments.length < 3) {
     console.error("ProjectLeftPanel - Invalid path structure:", segments);
@@ -35,8 +33,6 @@ export default async function ProjectLeftPanel() {
   }
 
   let projectName = segments[1]; // Adjusted index since we're filtering empty segments
-  // console.log("ProjectLeftPanel - Project name:", projectName);
-
   let isLoaded = false;
 
   const {
@@ -61,7 +57,6 @@ export default async function ProjectLeftPanel() {
     console.error(categoriesError);
     return null;
   }
-  // console.log("Categories Info:", categories);
 
   // Fetch channels info with associated chats
   const { data: channelsInfo, error: channelsError } = await supabase
@@ -79,8 +74,6 @@ export default async function ProjectLeftPanel() {
     console.error(channelsError);
     return null;
   }
-  // console.log(channelsInfo);
-  // console.log("Channels Info:", channelsInfo);
 
   // Fetch discussions with associated chats
   const { data: discussionChannels, error: discussionChannelsError } = await supabase
@@ -110,16 +103,10 @@ export default async function ProjectLeftPanel() {
   let userRole = "member";
 
   projectMembers.forEach((member) => {
-    // console.log("Member:", member);
     if (member.user_id === user.id) {
       userRole = member.role;
-      // console.log("User Role:", userRole);
     }
   });
-
-  // console.log("User Role:", userRole);
-
-  // console.log("Project Members:", projectMembers);
 
   isLoaded = true;
 
@@ -150,6 +137,15 @@ export default async function ProjectLeftPanel() {
     },
   ];
 
+  const icons = {
+    chat: chat,
+    kanban: kanban,
+    discussion: discussion,
+    speaker: speaker,
+    stickynotes: stickynotes,
+    Dashboard: Dashboard,
+  };
+
   return (
     <div className="top-0 h-screen">
       <ProjectLeftPanelClient
@@ -158,14 +154,7 @@ export default async function ProjectLeftPanel() {
         channelsInfo={channelsInfo}
         userRole={userRole}
         staticLinks={staticLinks}
-        icons={{
-          chat: chat,
-          kanban: kanban,
-          discussion: discussion,
-          speaker: speaker,
-          stickynotes: stickynotes,
-          Dashboard: Dashboard,
-        }}
+        icons={icons}
         discussionsInfo={discussionChannelsData}
         loaded={isLoaded}
       />

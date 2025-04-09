@@ -6,6 +6,7 @@ import { ChatMessage } from "@/lib/store/zustand/messages";
 
 export default async function ChatMessages({ chat_id }: { chat_id: number }) {
   const supabase = await createClient();
+  console.log("Chat ID:", chat_id);
 
   const { data: messages, error } = await supabase
     .from("chat_messages")
