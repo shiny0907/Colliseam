@@ -1,6 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useUser } from "@/lib/store/zustand/user";
 import Link from "next/link";
@@ -69,53 +69,18 @@ async function sendInstallationId({ installation_id, username }: { installation_
   }
 }
 
-function QuickFindAddGithubReposSuspense() {
+export default function QuickFindAddGithubRepos() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user } = useUser();
   const [userRepositories, setUserRepositories] = useState<any[]>([]);
-  const [exists, setExists] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
-  const [loading2, setLoading2] = useState<boolean>(true);
   const [ghUsername, setGhUsername] = useState("");
   const [ghInstallationId, setGhInstallationId] = useState("");
 
-  const checkInstallationExists = async () => {
-    try {
-      const supabase = createClient();
-      const { data: userData, error: userDataError } = await supabase.auth.getUser();
-      if (userDataError) {
-        console.error("Error fetching user data:", userDataError);
-      }
-      const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", userData?.user!.id!).single();
-      if (error) {
-        console.log("Error fetching installation id (quickfind/page):", error);
-        return false;
-      } else {
-        setExists(true);
-        return true;
-      }
-    } catch (error) {
-      console.log("Error fetching user data:", error);
-      return false;
-    }
-  };
-
   useEffect(() => {
-    const checkInstallation = async () => {
-      const exists = await checkInstallationExists();
-      setLoading(false);
-      setExists(exists);
-    };
-
-    checkInstallation();
+    getUserRepositories();
   }, []);
-
-  useEffect(() => {
-    if (exists) {
-      getUserRepositories();
-    }
-  }, [exists]);
 
   async function getUserRepositories() {
     const { data: userData, error: userDataError } = await createClient().auth.getUser();
@@ -126,7 +91,7 @@ function QuickFindAddGithubReposSuspense() {
     if (userData?.user) {
       const repositories = await fetchRepositories(userData?.user?.id);
       setUserRepositories(repositories);
-      setLoading2(false);
+      setLoading(false);
     }
   }
 
@@ -134,11 +99,11 @@ function QuickFindAddGithubReposSuspense() {
     return <div>Loading...</div>;
   }
 
-  if (!exists && !searchParams.get("installation_id")) {
+  if (!searchParams.get("installation_id")) {
     return <BeforeGithub />;
   }
 
-  if (searchParams.get("installation_id") && !exists) {
+  if (searchParams.get("installation_id")) {
     const installationId = searchParams.get("installation_id")!;
     setGhUsername(user?.user_metadata?.user_name || "");
     setGhInstallationId(installationId);
@@ -146,22 +111,17 @@ function QuickFindAddGithubReposSuspense() {
   }
 
   return (
-    <div className="flex h-full flex-col p-4 px-12 text-white">
-      <div className="mt-8 flex flex-col items-center justify-center">
-        <div className="flex w-full flex-col items-center justify-center">
-          <h1 className="text-3xl font-bold">QuickFind</h1>
-          <p className="font-semibold text-white/50">Convert your Github repositories into projects.</p>
+    <Suspense fallback={<BlueLoadingSpinner />}>
+      <div className="flex h-full flex-col p-4 px-12 text-white">
+        <div className="mt-8 flex flex-col items-center justify-center">
+          <div className="flex w-full flex-col items-center justify-center">
+            <h1 className="text-3xl font-bold">QuickFind</h1>
+            <p className="font-semibold text-white/50">Convert your Github repositories into projects.</p>
+          </div>
+          <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
+            <Search />
+          </div>
         </div>
-        <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
-          <Search />
-        </div>
-      </div>
-      {loading2 ? (
-        <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
-          <BlueLoadingSpinner />
-          <p className="text-white/50">Loading...</p>
-        </div>
-      ) : (
         <div className="flex space-x-4">
           <div className="flex w-full flex-col items-center justify-center space-y-2">
             <div className="flex w-full flex-col space-y-4">
@@ -199,8 +159,8 @@ function QuickFindAddGithubReposSuspense() {
             </div>
           </div>
         </div>
-      )}
-    </div>
+      </div>
+    </Suspense>
   );
 }
 
@@ -221,33 +181,28 @@ function AddOrViewProjectsCard({
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [installationId, setInstallationId] = useState<string>("");
 
-  async function getInstallationId() {
-    try {
-      const { data: userData, error: userDataError } = await createClient().auth.getUser();
-      if (userDataError) {
-        console.error("Error fetching user data:", userDataError);
-        return;
-      }
-      if (userData?.user) {
-        const { data, error } = await createClient().from("github_installations").select("*").eq("user_id", userData?.user?.id!).single();
-        if (error) {
-          console.error("Error fetching installation id:", error);
-          return;
-        }
-        setInstallationId(btoa(data.installation_id));
-      }
-    } catch (error) {
-      console.error("Error fetching installation id (quickfind/page):", error);
-    }
-  }
-
+  // Get installation ID once when component mounts
   useEffect(() => {
+    const getInstallationId = async () => {
+      try {
+        const { data: userData } = await createClient().auth.getUser();
+        if (userData?.user) {
+          const { data } = await createClient().from("github_installations").select("installation_id").eq("user_id", userData.user.id).single();
+          if (data) {
+            setInstallationId(btoa(data.installation_id));
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching installation id:", error);
+      }
+    };
+    
     getInstallationId();
-  }, [name]);
+  }, []);
 
   return (
     <>
-      <button
+      <div
         className={` ${className} flex w-full cursor-pointer items-center justify-between rounded-xl bg-blackLight/50 p-4 text-white transition-all hover:bg-blackLighter/50`}
       >
         <div className="flex w-full flex-col space-y-4">
@@ -256,7 +211,7 @@ function AddOrViewProjectsCard({
               <h1 className="text-xl font-bold">{name}</h1>
               <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/50">{repo?.private ? "Private" : "Public"}</p>
             </div>
-            <LinesEllipsis className="font-semibold text-white/50" text={description} maxLine="3" ellipsis="..." trimRight basedOn="letters" />
+            <div className="line-clamp-3 font-semibold text-white/50">{description}</div>
           </div>
           <div className="bottom-0 flex w-full">
             <button onClick={onOpen} className="ml-auto rounded-full bg-primary px-3 py-1 font-medium">
@@ -264,16 +219,8 @@ function AddOrViewProjectsCard({
             </button>
           </div>
         </div>
-      </button>
+      </div>
       <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} installationId={installationId} />
     </>
-  );
-}
-
-export default function QuickFindAddGithubRepos() {
-  return (
-    <Suspense fallback={<BlueLoadingSpinner />}>
-      <QuickFindAddGithubReposSuspense />
-    </Suspense>
   );
 }

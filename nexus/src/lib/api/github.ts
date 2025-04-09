@@ -47,7 +47,14 @@ export async function fetchRepositories(user_id: string) {
       throw error2;
     }
 
-    const response = await fetch(`/api/github/repos?installation_id=${btoa(data2.installation_id)}`, {
+    // Ensure we're using the www subdomain to avoid redirects
+    let baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.colliseam.com";
+    // Make sure the URL uses the www subdomain
+    if (baseUrl.includes("colliseam.com") && !baseUrl.includes("www.colliseam.com")) {
+      baseUrl = baseUrl.replace("colliseam.com", "www.colliseam.com");
+    }
+
+    const response = await fetch(`${baseUrl}/api/github/repos?installation_id=${btoa(data2.installation_id)}`, {
       method: "GET",
     });
 
