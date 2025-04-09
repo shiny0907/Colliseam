@@ -1,9 +1,8 @@
 "use client";
 
 // nextjs
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import { IoIosSearch } from "react-icons/io";
+import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -21,6 +20,28 @@ import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
 export default function ProjectLeftPanelClient() {
   const router = useRouter();
+  const [style, setStyle] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const rect = scrollRef.current.getBoundingClientRect();
+      if (rect.top < 0) {
+        scrollRef.current.style.transform = "translateY(-3rem)";
+        setStyle("");
+      } else {
+        scrollRef.current.style.transform = "translateY(0)";
+        setStyle("");
+      }
+    }
+  };
+
+  // useEffect(() => {
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => {
+  //     window.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, []);
 
   const routes = [
     {
@@ -47,7 +68,10 @@ export default function ProjectLeftPanelClient() {
 
   return (
     <>
-      <aside className="sticky top-0 z-0 flex h-screen w-64 flex-shrink-0 flex-col justify-between border-r border-blackLighter bg-black text-white">
+      <aside
+        ref={scrollRef}
+        className="sticky bottom-0 z-10 flex h-[calc(100vh-3rem)] w-64 flex-shrink-0 flex-col justify-between border-r border-blackLighter bg-black text-white"
+      >
         {/* Categories and Channels */}
         <div className="flex flex-col justify-start rounded-2xl">
           <div className="border-b border-blackLighter">
@@ -55,7 +79,7 @@ export default function ProjectLeftPanelClient() {
               <h1 className="text-xl font-bold">Explore</h1>
             </div>
           </div>
-          <div className="flex flex-col justify-start py-2.5 mx-2.5">
+          <div className="mx-2.5 flex flex-col justify-start py-2.5">
             {routes.map((item) => (
               <div className="flex items-center">
                 <Link
