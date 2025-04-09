@@ -241,22 +241,22 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
   }, [tabs, activeTab, saveTabsToLocalStorage, saveActiveTabToLocalStorage]);
 
   return (
-    <div className={cn("flex h-12 w-full items-center border-b border-blackLight bg-black", className)}>
-      <div className="flex flex-1 items-center space-x-2 overflow-x-auto px-4">
+    <div className={cn("flex h-10 w-full items-center border-b border-blackLighter bg-black", className)}>
+      <div className="flex flex-1 items-center space-x-1 overflow-x-auto px-1">
         {tabs.map((tab, index) => (
           <div
             key={`${tab.href}-${index}`}
             onClick={() => handleTabClick(tab.href)}
             className={cn(
-              "group flex h-8 cursor-pointer items-center rounded-md border border-blackLighter px-2",
-              activeTab === tab.href ? "bg-blackLighter/50 text-white/50" : "bg-blackLight text-white hover:bg-blackLighter",
+              "group flex h-7 cursor-pointer items-center rounded-md border border-blackLighter px-2",
+              activeTab === tab.href ? "bg-blackLight text-white" : "hover:bg-blackLight text-white/50",
             )}
           >
-            <span className="mr-2 text-sm font-medium">{tab.label}</span>
+            <span className="mr-2 text-xs font-medium">{tab.label}</span>
             {tab.href !== HOME_TAB.href && (
               <button
                 onClick={(e) => handleCloseTab(e, tab.href)}
-                className="flex items-center justify-center rounded-full p-1 opacity-0 hover:bg-blackLight group-hover:opacity-100"
+                className="flex items-center justify-center rounded-full p-1 opacity-0 hover:bg-blackLighter group-hover:opacity-100"
                 aria-label={`Close ${tab.label} tab`}
               >
                 <X size={14} />
@@ -267,7 +267,7 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
         {/* Add plus button outside of tabs */}
         <button
           onClick={handleAddTab}
-          className="flex h-6 w-6 items-center justify-center rounded-md bg-blackLight text-white hover:bg-blackLighter"
+          className="flex h-7 w-7 items-center justify-center rounded-md text-white hover:bg-blackLight border border-transparent hover:border-blackLighter"
           aria-label="Add new tab"
         >
           <Plus size={16} />
