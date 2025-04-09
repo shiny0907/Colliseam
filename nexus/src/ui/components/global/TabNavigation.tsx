@@ -267,7 +267,7 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
         {/* Add plus button outside of tabs */}
         <button
           onClick={handleAddTab}
-          className="flex h-7 w-7 items-center justify-center opacity-50 rounded-md text-white hover:bg-blackLight border border-transparent hover:border-blackLighter hover:opacity-100"
+          className="flex h-7 w-7 items-center justify-center rounded-md text-white/50 hover:bg-blackLight border border-transparent hover:border-blackLighter hover:text-white"
           aria-label="Add new tab"
         >
           <Plus size={16} />
