@@ -372,7 +372,7 @@ export default function ListMessages({
                           {/* Username | Date&Time | Messages */}
                           <div className="flex w-full flex-col">
                             <div
-                              className="mt-1 flex w-full items-center gap-2 text-sm font-medium text-white/80"
+                              className="mt-1 flex w-full items-center gap-2 text-sm font-medium text-white/75"
                               style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
                             >
                               {/* Add full name later */}
@@ -446,7 +446,7 @@ export default function ListMessages({
                                       <div className="whitespace-pre-wrap text-white">
                                         {message.reply_to && (
                                           <article
-                                            className={`mb-1 flex items-center rounded-lg border-l-4 p-2 pl-0 text-sm text-white/80 ${isSender ? "border-blackLight bg-black/5" : "border-primary bg-black"}`}
+                                            className={`mb-1 flex items-center rounded-lg border-l-4 p-2 pl-0 text-sm text-white/75 ${isSender ? "border-blackLight bg-blackLight/50" : "border-primary bg-primary/50"}`}
                                           >
                                             {isSender ? (
                                               <ReplyMessage messageID={message.reply_to} className="text-white" />

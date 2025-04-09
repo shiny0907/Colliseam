@@ -248,7 +248,7 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
             key={`${tab.href}-${index}`}
             onClick={() => handleTabClick(tab.href)}
             className={cn(
-              "group flex h-7 cursor-pointer items-center rounded-md border gap-1 border-blackLighter px-2",
+              "group flex h-7 cursor-pointer items-center rounded-md border gap-1 border-blackLighter pl-1.5 px-1.5",
               activeTab === tab.href ? "bg-blackLight text-white" : "hover:bg-blackLight text-white/50",
             )}
           >
@@ -256,7 +256,7 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
             {tab.href !== HOME_TAB.href && (
               <button
                 onClick={(e) => handleCloseTab(e, tab.href)}
-                className="flex items-center justify-center rounded-full p-1 hover:bg-blackLighter"
+                className="flex items-center justify-center rounded-full p-1 pr-0 hover:bg-blackLighter"
                 aria-label={`Close ${tab.label} tab`}
               >
                 <X size={14} />
