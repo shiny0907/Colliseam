@@ -199,18 +199,21 @@ export default function ProjectLeftPanelClient({
                         <>
                           <button
                             onClick={openCreateChannelModal}
-                            className="rounded-lg p-1 transition-colors hover:bg-blackLight"
-                            aria-label="Add Channel"
+                            className="rounded-lg p-1 transition-colors hover:bg-blackLight hover:text-primary"
+                            aria-label="Create channel"
+                            title="Create new channel"
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
+                              width="15"
+                              height="15"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
                               strokeWidth="2"
                               strokeLinecap="round"
                               strokeLinejoin="round"
-                              className="size-4 text-white/50"
+                              className="text-white/50 hover:text-primary"
                             >
                               <path d="M5 12h14" />
                               <path d="M12 5v14" />
