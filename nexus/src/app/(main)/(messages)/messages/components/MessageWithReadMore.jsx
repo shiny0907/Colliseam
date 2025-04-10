@@ -14,7 +14,7 @@ const MessageWithReadMore = ({ text, isEdit }) => {
           {needsTruncation ? (
             <>
               <p className="whitespace-pre-wrap">{text.substring(0, 500)}...</p>
-              <span className="cursor-pointer text-sm text-white hover:underline" onClick={() => setExpanded(true)}>
+              <span className="cursor-pointer text-sm text-white/75 hover:underline" onClick={() => setExpanded(true)}>
                 Read more
               </span>
             </>
@@ -26,7 +26,7 @@ const MessageWithReadMore = ({ text, isEdit }) => {
         <div>
           <p className="whitespace-pre-wrap">{text}</p>
           {needsTruncation && (
-            <span className="cursor-pointer text-sm text-white hover:underline" onClick={() => setExpanded(false)}>
+            <span className="cursor-pointer text-sm text-white/75 hover:underline" onClick={() => setExpanded(false)}>
               Read less
             </span>
           )}
