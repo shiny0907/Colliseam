@@ -37,7 +37,7 @@ export default function ReplyMessage({ messageID, className }: { messageID: stri
         alt={`${message?.profiles?.username || "User"}'s profile`}
         className="mx-2 size-6 rounded-full"
       />
-      <span className={`${className} font-medium text-primary`}>{message?.profiles?.username || "Unknown User"}</span>
+      <span className={`${className} font-medium text-white`}>{message?.profiles?.username || "Unknown User"}</span>
       <span className="ml-2 line-clamp-1">{message?.content}</span>
     </>
   );
