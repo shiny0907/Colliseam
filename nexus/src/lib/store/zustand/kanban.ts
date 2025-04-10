@@ -23,6 +23,8 @@ export type KanbanTask = {
   assignees: KanbanUser[];
   dueDate?: string;
   createdAt: string;
+  priority?: string;
+  status?: string;
   images?: string[];
   checklist?: { id: string; text: string; completed: boolean }[];
 };
@@ -113,6 +115,8 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
               assignees: task.assignees || [],
               dueDate: task.due_date,
               createdAt: task.created_at,
+              priority: task.priority,
+              status: task.status,
               images: task.images || [],
               checklist: task.checklist || [],
             })),
