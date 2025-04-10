@@ -51,7 +51,7 @@ export default function RateLimitPopup() {
   if (!errorMessage || !isVisible) return null;
 
   return (
-    <div className="fixed text-sm bottom-4 left-[50%] -translate-x-[50%] z-50  max-w-md animate-in fade-in slide-in-from-top-4 duration-500 box-border border-[2px] border-red-600/30 bg-zinc-900/30 rounded-lg backdrop-blur-sm ">
+    <div className="fixed text-sm top-4 right-4 z-50  max-w-md animate-in fade-in slide-in-from-top-4 duration-500 box-border border-[2px] border-red-600/30 bg-zinc-900/30 rounded-lg backdrop-blur-sm ">
       <Alert
         color="danger"
         radius="md"
