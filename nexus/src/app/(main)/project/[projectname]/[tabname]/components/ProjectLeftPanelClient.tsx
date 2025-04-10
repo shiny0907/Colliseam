@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useNavigation } from "@/lib/store/zustand/navigation";
+import { useProject } from "@/lib/store/zustand/project";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -25,7 +26,45 @@ import ChatIcon from "public/icons/project-chat.svg";
 import StickyNotes from "public/icons/project-stickynotes.svg";
 import SpeakerIcon from "public/icons/project-speaker.svg";
 
-function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname, icons }) {
+interface Category {
+  id: string;
+  category_name: string;
+  project_id: string;
+}
+
+interface Channel {
+  id: string;
+  channel_name: string;
+  channel_type: string;
+  project_categories?: Category;
+}
+
+interface ProjectInfo {
+  id: string;
+  name: string;
+}
+
+interface StaticLink {
+  name: string;
+  url: string;
+  icon: any;
+  key: string;
+}
+
+interface Icons {
+  [key: string]: any;
+}
+
+interface ChannelItemProps {
+  channel: Channel;
+  projectInfo: ProjectInfo;
+  category: Category;
+  currentTabRoute: string;
+  pathname: string | null;
+  icons: Icons;
+}
+
+function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname, icons }: ChannelItemProps) {
   const unreadCount = useUnreadChannelMessages(channel.id);
   return (
     <Link
@@ -61,150 +100,123 @@ function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname
   );
 }
 
-export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, userRole, staticLinks, loaded = false }) {
+interface ProjectLeftPanelClientProps {
+  projectInfo: ProjectInfo;
+  categoriesInfo: Category[];
+  channelsInfo: Channel[];
+  userRole: string;
+  staticLinks: StaticLink[];
+  loaded?: boolean;
+  icons: Icons;
+  discussionsInfo?: any[];
+}
+
+export default function ProjectLeftPanelClient({
+  projectInfo,
+  categoriesInfo,
+  channelsInfo,
+  userRole,
+  staticLinks,
+  loaded = false,
+  icons,
+  discussionsInfo = [],
+}: ProjectLeftPanelClientProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
   const [isLoaded, setIsLoaded] = useState(loaded);
   const { setCategoryID } = useNavigation();
+  const { project } = useProject();
 
   // Group channels by category
-  const channelsByCategory = {};
+  const channelsByCategory: { [key: string]: Channel[] } = {};
   channelsInfo?.forEach((channel) => {
     const categoryName = channel.project_categories?.category_name;
-    if (!channelsByCategory[categoryName]) {
-      channelsByCategory[categoryName] = [];
+    if (categoryName) {
+      if (!channelsByCategory[categoryName]) {
+        channelsByCategory[categoryName] = [];
+      }
+      channelsByCategory[categoryName].push(channel);
     }
-    channelsByCategory[categoryName].push(channel);
   });
 
-  let segments = pathname.split("/") || [];
-  let currentTabRoute = segments[segments.length - 1].replace(/%20/g, " ");
-  // console.log("Current Tab Route", currentTabRoute)
+  // Extract the current tab route from the pathname
+  const pathSegments = pathname?.split("/") || [];
+  const projectIndex = pathSegments.findIndex((segment) => segment === "project");
+  const currentTabRoute = pathSegments[projectIndex + 2] || "";
 
-  function openCreateChannelModal() {
+  const openCreateChannelModal = () => {
     onOpen();
-  }
+  };
 
-  function updateLastPressed() {
-    const projectStorage = JSON.parse(localStorage.getItem("projectStorage")) || {};
-    // console.log("LocalStorage:", projectStorage);
-    if (!projectStorage[projectInfo?.name]) {
-      projectStorage[projectInfo?.name] = { currentRoute: pathname };
-      console.log("Setting current route:", pathname);
-    } else {
-      // projectStorage[projectInfo?.name].lastPressed[category] = currentTabRoute;
-      projectStorage[projectInfo?.name].currentRoute = pathname;
-      console.log("Setting current route:", pathname);
-    }
-    localStorage.setItem("projectStorage", JSON.stringify(projectStorage));
-  }
+  const updateLastPressed = (categoryID: string) => {
+    // Store the last pressed category ID in the navigation store
+    setCategoryID(categoryID);
+  };
 
   useEffect(() => {
-    updateLastPressed();
-  }, []);
+    // Set isLoaded to true once the component mounts
+    if (!isLoaded) {
+      setIsLoaded(true);
+    }
+  }, [isLoaded]);
 
   return (
     <>
-      <aside className="sticky top-0 z-0 flex h-screen w-72 flex-shrink-0 flex-col justify-between border-r border-r-blackLight bg-black text-white">
-        <div>
-          <div className="flex items-center justify-between border-b border-blackLight px-5 py-4 text-xl font-bold">
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-full bg-blackLight`}>
-              <h2>{projectInfo?.name}</h2>
-            </Skeleton>
-
-            <Dropdown
-              placement="bottom-end"
-              shouldBlockScroll={false}
-              classNames={{
-                content: "p-0",
-              }}
-              offset={0}
-            >
-              <DropdownTrigger>
-                <button className="flex translate-x-2 items-center justify-center rounded-full p-2.5 text-2xl font-semibold text-white hover:bg-blackLight">
-                  <HiDotsHorizontal />
-                </button>
-              </DropdownTrigger>
-              <DropdownMenu
-                itemClasses={{
-                  base: "rounded-lg hover:bg-blackLight text-white",
-                  title: "text-sm font-semibold flex gap-1.5 items-center",
-                }}
-                classNames={{
-                  base: "p-0",
-                  list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
-                }}
-              >
-                <DropdownItem key="contact-owner" className="text-white" textValue="Contact Owner">
-                  <Link href={``} className="flex w-full items-center space-x-2">
-                    <p className="mr-4">Contact Owner</p>
-                  </Link>
-                </DropdownItem>
-
-                {userRole === "owner" && (
-                  <DropdownItem key="settings" className="text-white" textValue="Settings">
-                    <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
-                      <p className="mr-4">Settings</p>
-                    </Link>
-                  </DropdownItem>
-                )}
-
-                <DropdownItem key="report" className="text-danger" textValue="Report">
-                  Report Project
-                </DropdownItem>
-              </DropdownMenu>
-            </Dropdown>
-          </div>
-
-          <div className="flex flex-col gap-1 border-b border-blackLight py-2.5">
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `visible animate-pulse`} hidden rounded-lg bg-blackLight`}>
-              <Skeleton className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5`} />
-              <Skeleton className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5`} />
-              <Skeleton className={`${!isLoaded && `animate-pulse`} mx-2.5 flex items-center gap-2 rounded-lg bg-blackLight p-2.5`} />
-            </Skeleton>
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-lg bg-blackLight`}>
-              {staticLinks.map(({ name, url, icon }) => (
+      <aside className="h-screen w-64 overflow-y-auto border-r border-blackLight bg-black text-white">
+        <div className="flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
+          <div className="flex flex-col gap-5 p-2.5">
+            {/* Static Links */}
+            <div className="flex flex-col gap-1">
+              <h2 className="mb-1 px-2.5 text-xs font-semibold uppercase text-white/50">Project</h2>
+              {staticLinks?.map((link) => (
                 <Link
-                  key={name}
-                  href={`/project/${projectInfo?.name}/${url}`}
-                  className={`mx-2.5 flex items-center gap-2 rounded-lg p-2.5 font-medium hover:bg-blackLight ${currentTabRoute === name ? "bg-blackLighter hover:bg-blackLighter" : "text-white/75"}`}
+                  key={link.key}
+                  href={`/project/${projectInfo?.name}/${link.url}`}
+                  className={`group flex w-full items-center gap-2 rounded-lg p-2.5 text-[15px] font-medium text-white transition-all duration-75 hover:bg-blackLight hover:text-white ${
+                    pathname?.includes(link.url) ? "bg-[#2b2b2b] text-white" : "opacity-75"
+                  }`}
                 >
-                  {icon && <Image alt={name} src={icon} className={`size-6 ${currentTabRoute === name ? "" : "opacity-75"}`} />}
-                  {name}
+                  <Image src={link.icon} alt={link.name} className="size-6 text-white/50" />
+                  <span>{link.name}</span>
                 </Link>
               ))}
-            </Skeleton>
-          </div>
+            </div>
 
-          {/* Categories and Channels */}
-          <div className="flex flex-col gap-6 py-2.5">
+            {/* Categories and Channels */}
+
             {categoriesInfo?.map((category) => {
-              const categoryChannels = channelsInfo?.filter((channel) => channel.channel_parent === category.id);
+              const categoryChannels = channelsByCategory[category.category_name] || [];
               return (
-                <div key={category.id} className="flex flex-col gap-2">
-                  <nav className="mx-5 flex items-center justify-between font-medium text-white/50">
-                    <h3>{category.category_name}</h3>
-                    <div className="flex items-center gap-2">
-                      {userRole !== "member" && (
+                <div key={category.id} className="flex flex-col gap-1">
+                  <nav className="flex items-center justify-between px-2.5">
+                    <h2 className="text-xs font-semibold uppercase text-white/50" onClick={() => updateLastPressed(category.id)}>
+                      {category.category_name}
+                    </h2>
+                    <div className="flex items-center gap-1">
+                      {userRole === "owner" || userRole === "admin" || userRole === "moderator" ? (
                         <>
                           <button
-                            onClick={() => {
-                              openCreateChannelModal();
-                              setCategoryID(category.id);
-                            }}
-                            className="rounded-lg p-1 transition-colors hover:bg-blackLight"
+                            onClick={openCreateChannelModal}
+                            className="rounded-lg p-1 transition-colors hover:bg-blackLight hover:text-primary"
+                            aria-label="Create channel"
+                            title="Create new channel"
                           >
                             <svg
-                              className="stroke-white/50"
-                              width="20"
-                              height="20"
-                              viewBox="0 0 35 35"
-                              fill="none"
                               xmlns="http://www.w3.org/2000/svg"
+                              width="15"
+                              height="15"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white/50 hover:text-primary"
                             >
-                              <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
+                              <path d="M5 12h14" />
+                              <path d="M12 5v14" />
                             </svg>
                           </button>
 
@@ -228,7 +240,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                             </DropdownMenu>
                           </Dropdown>
                         </>
-                      )}
+                      ) : null}
                     </div>
                   </nav>
                   {/* Channels */}
@@ -241,6 +253,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                         category={category}
                         currentTabRoute={currentTabRoute}
                         pathname={pathname}
+                        icons={icons}
                       />
                     ))}
                   </div>

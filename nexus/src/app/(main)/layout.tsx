@@ -3,8 +3,9 @@ import { createClient } from "@/utils/supabase/server";
 // import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
-import LoginModal from "./ui/components/LoginModal";
+import LoginModal from "../../ui/components/auth/LoginModal";
 import InitUser from "@/lib/store/initialize/InitUser";
+import TabNavigation from "@/ui/components/global/TabNavigation";
 import { User } from "@supabase/supabase-js";
 import { Metadata } from "next";
 
@@ -36,10 +37,15 @@ export default async function Layout({ children }: { children: React.ReactNode }
     console.log("Error loading user data! " + (error as Error).message);
   }
 
+  const defaultTabs = [{ label: "Home", href: "/home" }];
+
   return (
     <div className="relative flex md:flex md:flex-row">
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
-      {children}
+      <div className="flex w-full flex-col overflow-x-hidden">
+        <TabNavigation className="" tabs={defaultTabs} />
+        {children}
+      </div>
       {/* @ts-expect-error */}
       <InitUser user={user as User} profile={data} />
       <LoginModal isSignedIn={!!user} />

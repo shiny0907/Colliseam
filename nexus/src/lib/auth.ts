@@ -1,5 +1,35 @@
+"use server";
 import { createClient } from "@/utils/supabase/server";
-import { revalidatePath } from "next/cache";
+
+export async function checkUserAuthGithubApp({ user_id }: { user_id: string }) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("github_installations").select("id").eq("user_id", user_id).single();
+  if (error) {
+    console.error("Error checking installation ID:", error);
+    return false;
+  }
+  return true;
+}
+
+export async function addGithubInstallation({ user_id, installation_id, github_username }: { user_id: string; installation_id: string; github_username: string }) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("github_installations").upsert({ user_id, installation_id, github_username });
+  if (error) {
+    console.error("Error adding installation ID:", error);
+    return false;
+  }
+  return true;
+}
+
+export async function getGithubInstallation({ user_id, installation_id }: { user_id: string; installation_id: string }) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", user_id).eq("installation_id", installation_id).single();
+  if (error) {
+    console.error("Error getting installation ID:", error);
+    return null;
+  }
+  return data;
+}
 
 export async function getGithubAccessToken(installation_id: string, forceRefresh: boolean = false) {
   try {

@@ -10,6 +10,7 @@ import { defaultChannelCategories } from "@/lib/types/channelTypes";
 import { getChannelCategories } from "@/lib/services/channelCategories";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
 import { useNavigation } from "@/lib/store/zustand/navigation";
+import { createChannel } from "@/lib/api/channels";
 
 // Memoize the card component to prevent unnecessary re-renders
 const ChannelTypeCard = memo(({ type, icon: Icon, description, isSelected, onClick }) => (
@@ -77,25 +78,31 @@ export default function CreateChannelModal({ onClose }) {
         categoryID: categoryID,
         discussionName: discussionName,
       });
-      const response = await fetch("/api/projects/channels", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          projectID: project?.id,
-          channelName,
-          channelType,
-          categoryID: categoryID,
-        }),
+      // const response = await fetch("/api/projects/channels", {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify({
+      //     projectID: project?.id,
+      //     channelName,
+      //     channelType,
+      //     categoryID: categoryID,
+      //   }),
+      // });
+      const { channel, channelError } = await createChannel({
+        projectID: project?.id,
+        channelName,
+        channelType,
+        categoryID: categoryID,
+        user_id: user?.id,
       });
 
-      // if (!response.ok) {
-      //   throw new Error("Failed to create channel", response);
-      // }
+      if (channelError) {
+        throw new Error("Failed to create channel");
+      }
 
-      const data = await response.json();
-      console.log("Channel created:", data);
+      console.log("Channel created:", channel);
 
       setIsLoading(false);
       onClose();

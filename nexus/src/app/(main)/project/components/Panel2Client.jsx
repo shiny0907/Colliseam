@@ -6,7 +6,8 @@ import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed
 import ProjectRequests from "./ProjectRequests";
 
 import { Modal, ModalContent, useDisclosure } from "@heroui/react";
-import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+// import { useVisibility } from "@/app/(main)/ui/statemanagement/VisibilityContext";
+import { useVisibility } from "@/lib/store/zustand/visibility";
 
 export default function Panel2Client({ project = [], userID }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();

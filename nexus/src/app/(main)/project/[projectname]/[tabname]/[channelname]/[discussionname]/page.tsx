@@ -36,8 +36,7 @@ export default async function DiscussionChat({ params, searchParams }: Props) {
 
   return (
     <>
-      {/* @ts-expect-error */}
-      <AllChats chat_id={decodedId} isDiscussion={true} />
+      <AllChats chat_id={+decodedId!} isDiscussion={true} />
       {/* @ts-expect-error */}
       <InitUser user={user as User} profile={data2} />
     </>

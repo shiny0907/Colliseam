@@ -1,6 +1,6 @@
 import styles from "@/ui/styles.module.css";
 import Link from "next/link";
-
+import Image from "next/image";
 import defaultPic from "../../../../../../../public/images/default-jobs.jpg";
 import CreateDiscussionButton from "@/app/(main)/project/[projectname]/[tabname]/components/CreateDiscussionButton";
 import { createClient } from "@/utils/supabase/server";
@@ -8,9 +8,7 @@ import { OpenMemberListIcon } from "@/app/(main)/(messages)/messages/components/
 import { BiSearch } from "react-icons/bi";
 import { FaChevronDown } from "react-icons/fa6";
 
-import { Avatar } from "@heroui/react";
-
-import { usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
+// import { usersInDiscussionAvatarUrls } from "@/utils/processes/discussionFunctions";
 import { formatDistanceToNow } from "date-fns";
 
 // function formatToDistanceNow(date) {
@@ -22,11 +20,12 @@ import { formatDistanceToNow } from "date-fns";
 //   }
 // }
 
-export default async function DiscussionBoard({ categoryID }) {
+export default async function DiscussionBoard({ categoryID }: { categoryID: number }) {
   let defaultUrl =
     "https://64.media.tumblr.com/f62a7f0ac3354825b00c51b164d03404/bd9fd777d224e7d6-67/s640x960/3880c033c1ca7b035a43b1d25fda7ff1cc29fbe0.pnj";
 
   const supabase = await createClient();
+  console.log("Category ID:", categoryID);
 
   // Now try the actual query
   const { data: discussions, error } = await supabase
@@ -83,28 +82,29 @@ export default async function DiscussionBoard({ categoryID }) {
               {discussions?.map((discussion, index) => (
                 <Link
                   key={index}
-                  href={`/project/${discussion.projects.name}/${discussion.project_categories.category_name.replace(/\s+/g, "_")}/${discussion.project_channels.channel_name.replace(/\s+/g, "_")}/${discussion.discussion_name.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion.chat_relation)}`}
+                  href={`/project/${discussion?.projects?.name}/${discussion?.project_categories?.category_name!.replace(/\s+/g, "_")}/${discussion?.project_channels?.channel_name!.replace(/\s+/g, "_")}/${discussion?.discussion_name!.replace(/\s+/g, "_")}?type=discussion&id=${btoa(discussion?.chat_relation!.toString())}`}
                 >
                   <div
                     key={index}
                     className="flex items-center justify-between rounded-lg border border-blackLight p-5 transition-colors duration-100 ease-in-out hover:cursor-pointer hover:bg-white/15"
                   >
                     <div className="flex gap-5">
-                      <Avatar
+                      <Image
                         src={
-                          `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion.profiles.avatar_url}` || defaultPic
+                          `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion?.profiles?.avatar_url}` ||
+                          defaultPic
                         }
                         alt="avatar"
-                        // width={16}
-                        // height={16}
+                        width={16}
+                        height={16}
                         className="size-16 h-16 w-16 rounded-full bg-blackLight"
                       />
                       <div className="pr-5">
-                        <h1 className="text-2xl font-medium">{discussion.discussion_name}</h1>
+                        <h1 className="text-2xl font-medium">{discussion?.discussion_name}</h1>
                         <h2 className="text-xs text-white/75">
-                          {discussion.profiles.username} | created {formatDistanceToNow(new Date(discussion.created_at), { addSuffix: true })}
+                          {discussion?.profiles?.username} | created {formatDistanceToNow(new Date(discussion?.created_at), { addSuffix: true })}
                         </h2>
-                        <p className="mt-2 text-sm text-white/75">{discussion.description}</p>
+                        <p className="mt-2 text-sm text-white/75">{discussion?.description}</p>
                       </div>
                     </div>
 

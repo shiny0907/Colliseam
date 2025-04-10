@@ -113,7 +113,7 @@ export default function CreatePostOrProjectModal({ onClose }: { onClose: () => v
   }
 
   return (
-    <div className="no-scrollbar flex h-screen w-full flex-col overflow-x-hidden rounded-2xl border border-white/10 bg-black text-white">
+    <div className="no-scrollbar flex h-screen w-full flex-col overflow-x-hidden rounded-2xl border border-blackLighter bg-black text-white">
       <TransitionModal onClose={onClose} questionNumber={questionNumber} back={back} next={next} submit={submit}>
         {questionNumber === 1 && <PostOrProjectModal choice={choice} setChoice={setChoice} />}
         {questionNumber === 2 && choice === "Post" && <PostModal onClose={onClose} />}
@@ -170,17 +170,17 @@ function TransitionModal({
       className={`mx-auto rounded-xl border-blackLighter transition-all duration-300 ease-in-out ${className} h-full w-full`}
       // style={{ width, height }}
     >
-      <div className="flex h-full flex-col px-4 py-5">
+      <div className="flex h-full flex-col p-5">
         <div className="flex-grow">{children}</div>
         <div className="flex justify-between">
           {questionNumber !== 2 && (
-            <button className="rounded-full bg-blackLight px-3 py-2 text-white" onClick={onClose}>
+            <button className="rounded-full bg-blackLight px-4 py-2  text-sm font-bold text-white" onClick={onClose}>
               Cancel
             </button>
           )}
           {questionNumber !== 2 && (
             <button
-              className={loading ? "disabled rounded-full bg-blackLighter px-4 py-2 text-white" : "rounded-full bg-primary px-4 py-2 text-white"}
+              className={loading ? "disabled rounded-full bg-blackLighter px-4 py-2 text-sm font-bold text-white" : "rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"}
               onClick={questionNumber === 2 ? submit : next}
             >
               {questionNumber === 2 ? "Submit" : "Next"}
@@ -201,20 +201,20 @@ function PostOrProjectModal({ choice, setChoice }: { choice: string; setChoice: 
         </div>
         <div className="flex h-full w-full items-center justify-center space-x-4">
           <div
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-blackLight transition-all duration-300 ease-in-out ${choice === "Post" ? "border-primary" : "border-transparent"}`}
+            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl bg-[#151515] border hover:bg-blackLight ${choice === "Post" ? "border-primary" : "border-blackLighter"}`}
           >
             <button onClick={() => setChoice("Post")} className="flex w-full flex-1 flex-col items-center justify-center space-y-4">
               <Image src={PostIcon} width={100} height={100} alt="Developer" />
-              <h2 className="text-lg font-medium">Post</h2>
+              <h2 className="text-lg font-bold">Post</h2>
             </button>
           </div>
 
           <div
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-blackLight transition-all duration-300 ease-in-out ${choice === "Project" ? "border-primary" : "border-transparent"}`}
+            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl bg-[#151515] border hover:bg-blackLight ${choice === "Project" ? "border-primary" : "border-blackLighter"}`}
           >
             <button onClick={() => setChoice("Project")} className="flex w-full flex-1 flex-col items-center justify-center space-y-4">
               <Image src={ProjectIcon} width={100} height={100} alt="Designer" />
-              <h2 className="text-lg font-medium">Project</h2>
+              <h2 className="text-lg font-bold">Project</h2>
             </button>
           </div>
         </div>
