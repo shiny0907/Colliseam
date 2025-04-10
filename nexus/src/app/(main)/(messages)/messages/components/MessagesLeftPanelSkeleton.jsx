@@ -16,19 +16,19 @@ export default function MessagesLeftPanel() {
           </div>
 
           <div className="border-b border-blackLighter p-5">
-            <h1 className="px-3 text-xl font-bold">Friends</h1>
+            <h1 className="text-xl font-bold">Friends</h1>
           </div>
 
-          <div className="flex w-full p-5 px-8">
+          <div className="flex w-full p-5">
             <h1 className="text-xl font-bold">Messages</h1>
             <button className="ml-auto">
               <Image src={MessagePlus} width={23} height={23} alt="messageIcon" className="ml-auto" />
             </button>
           </div>
 
-          <div className="flex flex-col px-5">
+          <div className="flex flex-col">
             {/* Filter Messages */}
-            <div className="flex gap-2 px-3 pb-5">
+            <div className="flex gap-2 px-5 pb-5">
               {["All", "Unread", "Groups", "Users"].map((item, i) => (
                 <button key={item} className={`rounded-full bg-blackLight px-4 py-2 text-sm font-bold hover:bg-white hover:text-black`}>
                   {item}
