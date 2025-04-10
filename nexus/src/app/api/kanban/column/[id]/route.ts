@@ -5,7 +5,7 @@ import { createClient } from '@/utils/supabase/server';
 // PATCH /api/kanban/column/:id
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } }
 ) {
   try {
     const supabase = await createClient();
@@ -15,8 +15,8 @@ export async function PATCH(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     
-    const columnId = params.id;
-    const { title, color } = await request.json();
+    const columnId = context.params.id;
+    const { title } = await request.json();
     
     const result = await updateKanbanColumn({
       columnId,
@@ -40,7 +40,7 @@ export async function PATCH(
 // DELETE /api/kanban/column/:id
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } }
 ) {
   try {
     const supabase = await createClient();
@@ -50,7 +50,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     
-    const columnId = params.id;
+    const columnId = context.params.id;
     const result = await deleteKanbanColumn(columnId);
     
     if (result.error) {

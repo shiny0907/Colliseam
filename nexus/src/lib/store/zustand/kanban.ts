@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createClient } from '@/utils/supabase/client';
 import { toast } from 'sonner';
+import { v4 as uuidv4 } from 'uuid';
 
 export type KanbanTag = {
   id: string;
@@ -379,7 +380,7 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
         if (!board) return state;
         
         const newUser: KanbanUser = {
-          id: user.id,
+          id: uuidv4(), // Generate a new UUID for the user
           name: user.name,
           avatar: user.avatar,
           role: user.role || 'Member',
