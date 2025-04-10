@@ -220,7 +220,7 @@ export default function MessagesLeftPanel() {
                           />
                           <div
                             className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-blackLight dark:border-blackLighter ${
-                              isUserOnline(otherParticipant?.id) ? "bg-green-500" : "bg-[#444444]"
+                              isUserOnline(otherParticipant?.id) ? "bg-green-500" : "bg-[#666666]"
                             }`}
                           ></div>
                         </div>
