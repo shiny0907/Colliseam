@@ -45,7 +45,7 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      <nav className="flex shrink-0 items-center justify-between border-b border-blackLighter px-5 py-[1.63rem] text-white">
+      <nav className="flex shrink-0 items-center justify-between border-b border-blackLighter p-5 text-white">
         <h1 className="text-xl font-bold text-white">{chatName}</h1>
       </nav>
 
