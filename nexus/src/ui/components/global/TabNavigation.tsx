@@ -1,267 +1,341 @@
-"use client";
+"use client"
 
-import { cn } from "@heroui/react";
-import { useRouter, usePathname } from "next/navigation";
-import { useEffect, useState, useCallback, useRef } from "react";
-import { X, Plus } from "lucide-react";
+import type React from "react"
+
+import { cn } from "@heroui/react"
+import { useRouter, usePathname } from "next/navigation"
+import { useEffect, useState, useCallback, useRef } from "react"
+import {
+  Home,
+  HomeFilled,
+  Explore,
+  ExploreFilled,
+  Messages,
+  MessagesFilled,
+  Bell,
+  MagnifyingGlassThin,
+  MagnifyingGlassFilled,
+} from "../../../app/(main)/ui/components/panelsections/icons.jsx";
+
+import { Settings, User, Globe, X, Plus } from "lucide-react";
 
 interface TabNavigationProps {
   tabs: {
-    label: string;
-    href: string;
-  }[];
-  className?: string;
+    label: string
+    href: string
+  }[]
+  className?: string
 }
 
 interface TabItem {
-  label: string;
-  href: string;
+  label: string
+  href: string
+  id: string // Unique identifier for each tab
 }
 
 // Define the home tab constant
 const HOME_TAB = {
   label: "Home",
   href: "/home",
-};
+  id: "home-tab",
+}
 
 // Function to generate a label from a path
 const generateLabelFromPath = (path: string): string => {
   // Remove leading slash and query parameters
-  let cleanPath = path.replace(/^\//, "").split("?")[0];
+  const cleanPath = path.replace(/^\//, "").split("?")[0]
 
   // Handle empty path (root)
-  if (!cleanPath) return "Home";
+  if (!cleanPath) return "Home"
 
   // Split by slashes and take the last part
-  const parts = cleanPath.split("/");
-  const lastPart = parts[parts.length - 1];
+  const parts = cleanPath.split("/")
+  const lastPart = parts[parts.length - 1]
 
   // Convert to title case (capitalize first letter of each word)
   return lastPart
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-};
+    .join(" ")
+}
+
+// Function to get the appropriate icon based on the URL path
+const getIconForPath = (path: string, tabid: boolean) => {
+  // Remove leading slash and query parameters
+  const cleanPath = path.replace(/^\//, "").split("?")[0].toLowerCase()
+
+  // Check for specific paths
+  if (cleanPath === "" || cleanPath === "home") {
+    return (tabid ? <HomeFilled size={14}/> : <Home size={14}/>)
+  } else if (cleanPath.includes("message")) {
+    return (tabid ? <MessagesFilled size={14}/> : <Messages size={14}/>)
+  } else if (cleanPath.includes("setting")) {
+    return <Settings size={14} />
+  } else if (cleanPath.includes("profile") || cleanPath.includes("user")) {
+    return <User size={14} />
+  } else if (cleanPath.includes("quickfind")) {
+    return (tabid ? <MagnifyingGlassFilled size={14}/> : <MagnifyingGlassThin size={14}/>)
+  } else if (cleanPath.includes("explore")) {
+    return (tabid ? <ExploreFilled size={14}/> : <Explore size={14}/>)
+  }
+
+  // Default icon for unknown paths
+  return <Globe size={14} />
+}
+
+// Generate a unique ID
+const generateUniqueId = () => `tab-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
 
 export default function TabNavigation({ tabs: defaultTabs = [], className }: TabNavigationProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const [tabs, setTabs] = useState<TabItem[]>([HOME_TAB]);
-  const [activeTab, setActiveTab] = useState<string>(HOME_TAB.href);
-  const initializedRef = useRef(false);
-  const routeChangeListenerSetRef = useRef(false);
+  const router = useRouter()
+  const pathname = usePathname()
+  const [tabs, setTabs] = useState<TabItem[]>([HOME_TAB])
+  const [activeTabId, setActiveTabId] = useState<string>(HOME_TAB.id)
+  const initializedRef = useRef(false)
+  const tabsContainerRef = useRef<HTMLDivElement>(null)
+  const [draggedTab, setDraggedTab] = useState<number | null>(null)
+  const [dragOverTab, setDragOverTab] = useState<number | null>(null)
+  const lastPathRef = useRef<string>(pathname || HOME_TAB.href)
 
   // Helper function to ensure home tab is present
   const ensureHomeTab = useCallback((tabList: TabItem[]): TabItem[] => {
-    if (!tabList || !Array.isArray(tabList) || !tabList.some((tab) => tab.href === HOME_TAB.href)) {
-      return [HOME_TAB, ...(Array.isArray(tabList) ? tabList : [])];
+    if (!tabList || !Array.isArray(tabList) || !tabList.some((tab) => tab.id === HOME_TAB.id)) {
+      return [HOME_TAB, ...(Array.isArray(tabList) ? tabList : [])]
     }
-    return tabList;
-  }, []);
+    return tabList
+  }, [])
 
   // Load tabs from localStorage on component mount - only once
   useEffect(() => {
-    if (initializedRef.current) return;
-    initializedRef.current = true;
+    if (initializedRef.current) return
+    initializedRef.current = true
 
-    const savedTabs = localStorage.getItem("colliseam-tabs");
-    const savedActiveTab = localStorage.getItem("colliseam-active-tab");
+    const savedTabs = localStorage.getItem("colliseam-tabs")
+    const savedActiveTabId = localStorage.getItem("colliseam-active-tab-id")
 
     if (savedTabs) {
       try {
-        let parsedTabs = JSON.parse(savedTabs);
+        let parsedTabs = JSON.parse(savedTabs)
+
+        // Add id if missing (for backward compatibility)
+        parsedTabs = parsedTabs.map((tab: any) => ({
+          ...tab,
+          id: tab.id || generateUniqueId(),
+        }))
 
         // Ensure home tab is always present
-        if (!parsedTabs.some((tab: TabItem) => tab.href === HOME_TAB.href)) {
-          parsedTabs = [HOME_TAB, ...parsedTabs];
-        }
+        parsedTabs = ensureHomeTab(parsedTabs)
+        setTabs(parsedTabs)
 
-        setTabs(parsedTabs);
-
-        // If there are no saved tabs, use the default tabs with home tab
-        if (parsedTabs.length === 0) {
-          const tabsWithHome = ensureHomeTab(defaultTabs);
-          setTabs(tabsWithHome);
+        // If the current path matches a saved tab, make it active
+        const matchingTab = parsedTabs.find((tab: TabItem) => tab.href === pathname)
+        if (matchingTab) {
+          setActiveTabId(matchingTab.id)
+        } else if (savedActiveTabId && parsedTabs.some((tab: TabItem) => tab.id === savedActiveTabId)) {
+          setActiveTabId(savedActiveTabId)
+          // Navigate to the saved active tab
+          const activeTab = parsedTabs.find((tab: TabItem) => tab.id === savedActiveTabId)
+          if (activeTab) {
+            router.push(activeTab.href)
+          }
+        } else {
+          setActiveTabId(HOME_TAB.id)
+          router.push(HOME_TAB.href)
         }
       } catch (error) {
-        console.error("Error parsing saved tabs:", error);
-        const tabsWithHome = ensureHomeTab(defaultTabs);
-        setTabs(tabsWithHome);
+        console.error("Error parsing saved tabs:", error)
+        setTabs([HOME_TAB])
+        setActiveTabId(HOME_TAB.id)
       }
     } else {
-      const tabsWithHome = ensureHomeTab(defaultTabs);
-      setTabs(tabsWithHome);
+      const tabsWithHome = ensureHomeTab(
+        defaultTabs.map((tab) => ({
+          ...tab,
+          id: generateUniqueId(),
+        })),
+      )
+      setTabs(tabsWithHome)
+      setActiveTabId(HOME_TAB.id)
     }
-
-    // Set active tab from localStorage or use the home tab
-    if (savedActiveTab) {
-      setActiveTab(savedActiveTab);
-    } else {
-      setActiveTab(HOME_TAB.href);
-    }
-  }, []); // Empty dependency array - run only once on mount
+  }, [defaultTabs, ensureHomeTab, pathname, router])
 
   // Save tabs to localStorage whenever they change
   const saveTabsToLocalStorage = useCallback((currentTabs: TabItem[]) => {
-    localStorage.setItem("colliseam-tabs", JSON.stringify(currentTabs));
-  }, []);
+    localStorage.setItem("colliseam-tabs", JSON.stringify(currentTabs))
+  }, [])
 
-  // Save active tab to localStorage whenever it changes
-  const saveActiveTabToLocalStorage = useCallback((currentActiveTab: string) => {
-    localStorage.setItem("colliseam-active-tab", currentActiveTab);
-  }, []);
+  // Save active tab ID to localStorage whenever it changes
+  const saveActiveTabIdToLocalStorage = useCallback((currentActiveTabId: string) => {
+    localStorage.setItem("colliseam-active-tab-id", currentActiveTabId)
+  }, [])
+
+  // Update the active tab's URL when pathname changes
+  useEffect(() => {
+    if (!pathname || pathname === lastPathRef.current) return
+
+    lastPathRef.current = pathname
+
+    setTabs((prevTabs) => {
+      const activeTabIndex = prevTabs.findIndex((tab) => tab.id === activeTabId)
+      if (activeTabIndex === -1) return prevTabs
+
+      const newTabs = [...prevTabs]
+      newTabs[activeTabIndex] = {
+        ...newTabs[activeTabIndex],
+        label: generateLabelFromPath(pathname),
+        href: pathname,
+      }
+
+      saveTabsToLocalStorage(newTabs)
+      return newTabs
+    })
+  }, [pathname, activeTabId, saveTabsToLocalStorage])
 
   // Handle tab click
   const handleTabClick = useCallback(
-    (href: string) => {
-      setActiveTab((prevActiveTab) => {
-        if (prevActiveTab !== href) {
-          saveActiveTabToLocalStorage(href);
-        }
-        return href;
-      });
-      router.push(href);
+    (tabId: string) => {
+      const tab = tabs.find((t) => t.id === tabId)
+      if (!tab) return
+
+      setActiveTabId(tabId)
+      saveActiveTabIdToLocalStorage(tabId)
+      router.push(tab.href)
     },
-    [router, saveActiveTabToLocalStorage],
-  );
+    [tabs, router, saveActiveTabIdToLocalStorage],
+  )
 
   // Handle close tab
   const handleCloseTab = useCallback(
-    (e: React.MouseEvent, tabHref: string) => {
-      e.stopPropagation();
+    (e: React.MouseEvent, tabId: string, tabIndex: number) => {
+      e.stopPropagation()
 
-      // Prevent closing the home tab
-      if (tabHref === HOME_TAB.href) {
-        return;
+      // Only prevent closing if it's the last tab
+      if (tabs.length <= 1) {
+        return
       }
 
       setTabs((prevTabs) => {
-        const newTabs = prevTabs.filter((tab) => tab.href !== tabHref);
-        saveTabsToLocalStorage(newTabs);
+        const newTabs = prevTabs.filter((tab) => tab.id !== tabId)
+        saveTabsToLocalStorage(newTabs)
 
-        // If we're closing the active tab, activate the home tab
-        if (activeTab === tabHref) {
-          setActiveTab((prevActiveTab) => {
-            if (prevActiveTab === tabHref) {
-              saveActiveTabToLocalStorage(HOME_TAB.href);
-              router.push(HOME_TAB.href);
-              return HOME_TAB.href;
-            }
-            return prevActiveTab;
-          });
+        // If we're closing the active tab, activate the previous tab or first available
+        if (activeTabId === tabId) {
+          const newActiveTabIndex = Math.max(0, tabIndex - 1)
+          const newActiveTabId = newTabs[newActiveTabIndex]?.id || newTabs[0].id
+          setActiveTabId(newActiveTabId)
+          saveActiveTabIdToLocalStorage(newActiveTabId)
+
+          // Navigate to the new active tab's URL
+          const newActiveTab = newTabs[newActiveTabIndex] || newTabs[0]
+          router.push(newActiveTab.href)
         }
 
-        return newTabs;
-      });
+        return newTabs
+      })
     },
-    [activeTab, router, saveTabsToLocalStorage, saveActiveTabToLocalStorage],
-  );
+    [activeTabId, router, saveTabsToLocalStorage, saveActiveTabIdToLocalStorage, tabs.length],
+  )
 
-  // Add new tab
-  const addNewTab = useCallback(
-    (tab: TabItem) => {
-      setTabs((prevTabs) => {
-        // Check if tab already exists
-        if (!prevTabs.some((t) => t.href === tab.href)) {
-          const newTabs = [...prevTabs, tab];
-          saveTabsToLocalStorage(newTabs);
-          return newTabs;
-        }
-        return prevTabs;
-      });
-
-      setActiveTab((prevActiveTab) => {
-        if (prevActiveTab !== tab.href) {
-          saveActiveTabToLocalStorage(tab.href);
-        }
-        return tab.href;
-      });
-    },
-    [saveTabsToLocalStorage, saveActiveTabToLocalStorage],
-  );
-
-  // Function to add a new default tab
+  // Function to add a new tab by duplicating the current tab
   const handleAddTab = useCallback(() => {
-    // Find a tab from defaultTabs that isn't already in tabs
-    if (!defaultTabs || !Array.isArray(defaultTabs) || defaultTabs.length === 0) {
-      // If no default tabs, just add a duplicate of the home tab
-      const newTab = { ...HOME_TAB, label: `${HOME_TAB.label} ${tabs.length + 1}` };
-      addNewTab(newTab);
-      router.push(newTab.href);
-      return;
+    // Find the current active tab
+    const activeTab = tabs.find((tab) => tab.id === activeTabId)
+    if (!activeTab) return
+
+    // Create a new tab with the exact same URL and label but a unique ID
+    const newTabId = generateUniqueId()
+    const newTab = {
+      label: activeTab.label,
+      href: activeTab.href,
+      id: newTabId,
     }
 
-    const availableTabs = defaultTabs.filter((defaultTab) => !tabs.some((tab) => tab.href === defaultTab.href));
+    // Add the new tab
+    setTabs((prevTabs) => {
+      const newTabs = [...prevTabs, newTab]
+      saveTabsToLocalStorage(newTabs)
+      return newTabs
+    })
 
-    if (availableTabs.length > 0) {
-      addNewTab(availableTabs[0]);
-      router.push(availableTabs[0].href);
-    } else if (defaultTabs.length > 0) {
-      // If all default tabs are already open, just add the first default tab again
-      addNewTab(defaultTabs[0]);
-      router.push(defaultTabs[0].href);
+    // Set as active and navigate to force a new instance
+    setActiveTabId(newTabId)
+    saveActiveTabIdToLocalStorage(newTabId)
+
+    // Use replace instead of push to ensure a new instance
+    router.push(newTab.href + (newTab.href.includes("?") ? "&" : "?") + "_t=" + Date.now())
+
+    // After a short delay, update the URL to remove the timestamp
+    setTimeout(() => {
+      router.push(newTab.href)
+    }, 50)
+  }, [tabs, activeTabId, router, saveTabsToLocalStorage, saveActiveTabIdToLocalStorage])
+
+  // Drag and drop functionality
+  const handleDragStart = (index: number) => {
+    setDraggedTab(index)
+  }
+
+  const handleDragOver = (e: React.DragEvent, index: number) => {
+    e.preventDefault()
+    setDragOverTab(index)
+  }
+
+  const handleDragEnd = () => {
+    if (draggedTab !== null && dragOverTab !== null && draggedTab !== dragOverTab) {
+      setTabs((prevTabs) => {
+        const newTabs = [...prevTabs]
+        const draggedItem = newTabs[draggedTab]
+
+        // Remove the dragged item
+        newTabs.splice(draggedTab, 1)
+
+        // Insert at the new position
+        newTabs.splice(dragOverTab, 0, draggedItem)
+
+        // Save the new order
+        saveTabsToLocalStorage(newTabs)
+        return newTabs
+      })
     }
-  }, [defaultTabs, tabs, addNewTab, router]);
 
-  // Auto-create tabs when navigating to new routes
-  useEffect(() => {
-    if (!pathname) return;
-
-    // Check if the current path already exists in tabs
-    const pathExists = tabs.some((tab) => tab.href === pathname);
-
-    if (!pathExists) {
-      // Create a new tab for this path
-      const newTab: TabItem = {
-        label: generateLabelFromPath(pathname),
-        href: pathname,
-      };
-
-      // Add the new tab and set it as active
-      addNewTab(newTab);
-    } else {
-      // If the path exists but isn't active, make it active
-      if (activeTab !== pathname) {
-        setActiveTab(pathname);
-        saveActiveTabToLocalStorage(pathname);
-      }
-    }
-  }, [pathname, tabs, activeTab, addNewTab, saveActiveTabToLocalStorage]);
-
-  // Save tabs when component unmounts
-  useEffect(() => {
-    return () => {
-      if (tabs.length > 0) {
-        saveTabsToLocalStorage(tabs);
-      }
-      if (activeTab) {
-        saveActiveTabToLocalStorage(activeTab);
-      }
-    };
-  }, [tabs, activeTab, saveTabsToLocalStorage, saveActiveTabToLocalStorage]);
+    setDraggedTab(null)
+    setDragOverTab(null)
+  }
 
   return (
-    <div className={cn("flex h-10 w-full items-center border-b border-blackLighter bg-black", className)}>
-      <div className="flex flex-1 items-center space-x-1 overflow-x-auto px-1">
+    <div
+      className={cn("flex h-10 w-full items-center border-b border-blackLighter bg-black sticky top-0 z-50", className)}
+    >
+      <div ref={tabsContainerRef} className="flex flex-1 items-center space-x-1 overflow-x-auto overflow-y-hidden px-1">
         {tabs.map((tab, index) => (
           <div
-            key={`${tab.href}-${index}`}
-            onClick={() => handleTabClick(tab.href)}
+            key={tab.id}
+            draggable={true}
+            onDragStart={() => handleDragStart(index)}
+            onDragOver={(e) => handleDragOver(e, index)}
+            onDragEnd={handleDragEnd}
+            onClick={() => handleTabClick(tab.id)}
             className={cn(
-              "group flex h-7 cursor-pointer items-center rounded-md border gap-1 border-blackLighter pl-1.5 px-1.5",
-              activeTab === tab.href ? "bg-blackLight text-white" : "hover:bg-blackLight text-white/50",
+              "group flex h-7 items-center rounded-md border gap-1 border-blackLighter pl-1.5 px-1.5 transition-all duration-200",
+              activeTabId === tab.id ? "bg-blackLight text-white" : "hover:bg-blackLight text-white/50",
+              draggedTab === index ? "opacity-50" : "opacity-100",
+              dragOverTab === index ? "border-white" : "",
             )}
+            style={{
+              transform: dragOverTab === index ? "scale(1.05)" : "scale(1)",
+            }}
           >
-            <span className="text-xs font-medium">{tab.label}</span>
-            {tab.href !== HOME_TAB.href && (
-              <button
-                onClick={(e) => handleCloseTab(e, tab.href)}
-                className="flex items-center justify-center rounded-full p-1 pr-0 hover:bg-blackLighter"
-                aria-label={`Close ${tab.label} tab`}
-              >
-                <X size={14} />
-              </button>
-            )}
+            {/* Tab icon based on URL */}
+            <span className="flex items-center justify-center mr-1">{getIconForPath(tab.href, tab.id === activeTabId)}</span>
+            <span className="text-xs font-medium select-none">{tab.label}</span>
+            {/* Show close button for all tabs */}
+            <button
+              onClick={(e) => handleCloseTab(e, tab.id, index)}
+              className="flex items-center justify-center rounded-full p-1 pr-0 hover:bg-blackLighter"
+              aria-label={`Close ${tab.label} tab`}
+            >
+              <X size={14} />
+            </button>
           </div>
         ))}
         {/* Add plus button outside of tabs */}
@@ -274,5 +348,5 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
         </button>
       </div>
     </div>
-  );
+  )
 }

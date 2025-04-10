@@ -40,11 +40,11 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const defaultTabs = [{ label: "Home", href: "/home" }];
 
   return (
-    <div className="relative flex md:flex md:flex-row">
+    <div className="relative flex h-screen md:flex md:flex-row">
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
-      <div className="flex w-full flex-col overflow-x-hidden">
-        <TabNavigation className="" tabs={defaultTabs} />
-        {children}
+      <div className="flex w-full flex-col overflow-hidden">
+        <TabNavigation className="sticky top-0 z-50" tabs={defaultTabs} />
+        <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
       {/* @ts-expect-error */}
       <InitUser user={user as User} profile={data} />

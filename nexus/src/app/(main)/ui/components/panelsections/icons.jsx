@@ -63,9 +63,9 @@ export function NexusIcon() {
   );
 }
 
-export function Home() {
+export function Home({ size = 24 }) {
   return (
-    <svg stroke="currentColor" strokeWidth={0} viewBox="0 0 24 24" className="fill-white">
+    <svg width={size} height={size} stroke="currentColor" strokeWidth={0} viewBox="0 0 24 24" className="fill-white">
       <path
         stroke="none"
         d="M11.03 2.59a1.501 1.501 0 0 1 1.94 0l7.5 6.363a1.5 1.5 0 0 1 .53 1.144V19.5a1.5 1.5 0 0 1-1.5 1.5h-5.75a.75.75 0 0 1-.75-.75V14h-2v6.25a.75.75 0 0 1-.75.75H4.5A1.5 1.5 0 0 1 3 19.5v-9.403c0-.44.194-.859.53-1.144ZM12 3.734l-7.5 6.363V19.5h5v-6.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v6.25h5v-9.403Z"
@@ -74,9 +74,9 @@ export function Home() {
   );
 }
 
-export function HomeFilled() {
+export function HomeFilled({ size = 24 }) {
   return (
-    <svg strokeWidth={0} viewBox="0 0 24 24" className="fill-white stroke-white">
+    <svg width={size} height={size} stroke="currentColor" strokeWidth={0} viewBox="0 0 24 24" className="fill-white stroke-white">
       <path
         stroke="none"
         d="M12.97 2.59a1.5 1.5 0 0 0-1.94 0l-7.5 6.363A1.5 1.5 0 0 0 3 10.097V19.5A1.5 1.5 0 0 0 4.5 21h4.75a.75.75 0 0 0 .75-.75V14h4v6.25c0 .414.336.75.75.75h4.75a1.5 1.5 0 0 0 1.5-1.5v-9.403a1.5 1.5 0 0 0-.53-1.144l-7.5-6.363Z"
@@ -85,17 +85,17 @@ export function HomeFilled() {
   );
 }
 
-export function Explore() {
+export function Explore({ size = 32 }) {
   return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.75 17.9531L15.4615 14.0769H13.3846L12 12.6923L14.7692 8.53846H19.6154M7.15385 5.07692L8.62236 6.54543C9.41145 7.33453 9.65436 8.51795 9.23991 9.55408V9.55408C8.81626 10.6132 7.79047 11.3077 6.64977 11.3077H3.69231M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="black" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="stroke-white"/>
 </svg>
   );
 }
 
-export function ExploreFilled() {
+export function ExploreFilled({ size = 32 }) {
   return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
   <path className="stroke-white " d="M18.75 17.9531L15.4615 14.0769H13.3846L12 12.6923L14.7692 8.53846H19.6154M7.15385 5.07692L8.62236 6.54543C9.41145 7.33453 9.65436 8.51795 9.23991 9.55408V9.55408C8.81626 10.6132 7.79047 11.3077 6.64977 11.3077H3.69231M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="black" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"/>
   <path className="stroke-white " d="M 5.574 6.281 C 4.98 7.668 4.212 9.174 3.942 10.661 C 3.906 10.858 3.489 11.681 3.663 11.856 C 3.729 11.922 4.136 11.306 4.141 11.298 C 4.692 10.426 4.879 9.412 5.256 8.471 C 5.534 7.777 5.843 7.269 6.331 6.719 C 6.366 6.68 7.042 5.877 6.968 5.803 C 6.934 5.77 6.652 6.318 6.65 6.321 C 6.493 6.575 6.328 6.823 6.172 7.078 C 5.542 8.101 5.125 9.315 4.659 10.422 C 4.64 10.466 4.34 11.537 4.34 11.537 C 4.34 11.537 4.562 10.944 4.579 10.9 C 4.946 9.956 5.39 9.063 5.654 8.073 C 5.733 7.777 5.741 7.439 5.853 7.157 C 5.882 7.086 6.012 6.757 6.012 6.759 C 6.202 7.706 5.453 9.07 5.216 9.984 C 5.147 10.249 5.089 10.517 5.017 10.781 C 5.007 10.817 4.937 11.219 4.937 11.219 C 4.937 11.219 5.181 10.663 5.296 10.382 C 5.694 9.405 5.961 8.383 6.331 7.396 C 6.576 6.743 6.376 7.109 6.61 6.719 C 6.677 6.607 6.769 6.361 6.769 6.361 C 6.769 6.361 6.813 6.895 6.769 7.157 C 6.666 7.777 6.519 8.515 6.291 9.108 C 6.19 9.37 6.093 9.542 6.052 9.825 C 6.037 9.931 5.905 10.144 6.012 10.144 C 6.351 10.144 6.321 9.54 6.45 9.228 C 6.73 8.553 7.047 7.9 7.326 7.237 C 7.428 6.997 7.526 6.48 7.526 6.48 C 7.526 6.48 7.46 7.049 7.366 7.316 C 7.098 8.083 7.033 8.869 6.888 9.666 C 6.884 9.691 6.65 10.422 6.65 10.422 C 6.65 10.422 6.674 10.223 6.729 10.144 C 7.014 9.737 7.281 9.313 7.605 8.989"/>
   <path className="stroke-white " d="M 8.441 7.436 C 8.178 7.962 8.079 8.624 7.844 9.188 C 7.767 9.373 7.667 9.558 7.605 9.745 C 7.6 9.76 7.54 10.093 7.526 10.064 C 7.471 9.954 7.615 9.506 7.645 9.387 C 7.789 8.812 7.926 8.26 8.043 7.675 C 8.064 7.571 8.33 7.166 8.202 7.038 C 8.122 6.957 8.06 7.277 8.043 7.316 C 7.88 7.697 7.725 8.138 7.725 8.551 C 7.725 8.669 7.685 8.758 7.685 8.869 C 7.685 8.936 7.685 9.135 7.685 9.068 C 7.685 8.672 7.971 8.226 8.083 7.834 C 8.088 7.816 8.163 7.516 8.163 7.516 C 8.163 7.516 8.163 7.754 8.163 7.874 C 8.163 8.276 8.091 8.713 8.003 9.108 C 7.998 9.13 7.826 9.706 7.844 9.706 C 7.955 9.706 8.202 8.83 8.202 8.83 C 8.202 8.83 8.113 9.092 8.083 9.228 C 8.053 9.363 7.645 10.621 7.645 10.621 C 7.645 10.621 7.719 10.088 7.725 10.064 C 7.83 9.644 8.242 8.901 8.242 8.551"/>
@@ -105,9 +105,9 @@ export function ExploreFilled() {
   );
 }
 
-export function Project() {
+export function Project({ size = 40 }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 40 40">
+    <svg width={size} height={size} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 40 40">
       <path
         stroke="currentColor"
         strokeLinecap="round"
@@ -119,9 +119,9 @@ export function Project() {
   );
 }
 
-export function ProjectFilled() {
+export function ProjectFilled({ size = 40 }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 40 40">
+    <svg width={size} height={size} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 40 40">
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -141,9 +141,9 @@ export function ProjectFilled() {
   );
 }
 
-export function Messages() {
+export function Messages({ size = 30 }) {
   return (
-    <svg width="30" height="22" viewBox="0 0 34 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size * 22/30} viewBox="0 0 34 25" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M3.875 3.20833L17 11.6458L31.0625 3.20833M5.75 23.5072C3.67893 23.5072 2 21.8283 2 19.7572V5.08333C2 3.01226 3.67893 1.33333 5.75 1.33333H28.25C30.3211 1.33333 32 3.01226 32 5.08333V19.7572C32 21.8283 30.3211 23.5072 28.25 23.5072H5.75Z"
         stroke="currentColor"
@@ -155,9 +155,9 @@ export function Messages() {
   );
 }
 
-export function MessagesFilled() {
+export function MessagesFilled({ size = 30 }) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M 8.75 31.087 C 6.679 31.087 5 29.408 5 27.337 L 5 12.663 C 5 10.592 6.679 8.913 8.75 8.913 L 31.25 8.913 C 33.321 8.913 35 10.592 35 12.663 L 35 27.337 C 35 29.408 33.321 31.087 31.25 31.087 L 8.75 31.087 Z"
         strokeWidth="2.5"
@@ -210,18 +210,18 @@ export function BellFilled() {
   );
 }
 
-export function MagnifyingGlassThin() {
+export function MagnifyingGlassThin({ size = 32}) {
   return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-white">
     <path d="M12 12H12.0563" stroke="white" strokeWidth={1.5} strokeLinecap="round"/>
     <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="white" strokeWidth={1.5} strokeLinejoin="round"/>
     <path d="M16 8L14.4835 14.0171L8 16L9.9835 9.51711L16 8Z" stroke="white" strokeWidth={1.5} stroke-linejoin="round"/>
     </svg>
   );
 }
-export function MagnifyingGlassFilled() {
+export function MagnifyingGlassFilled( { size = 32 } ) {
   return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" fill="white" stroke="white" strokeWidth={1.5} strokeLinejoin="round"/>
 <path d="M16 8L14.4835 14.0171L8 16L9.9835 9.51711L16 8Z" fill="#222222" stroke="#222222" strokeWidth={1.5} strokeLinejoin="round"/>
 <path d="M12 12H12.0563" stroke="white" strokeWidth={1.5} strokeLinecap="round"/>
