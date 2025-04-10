@@ -2,10 +2,15 @@ import { NextResponse } from 'next/server';
 import { updateKanbanColumn, deleteKanbanColumn } from '@/lib/api/kanban';
 import { createClient } from '@/utils/supabase/server';
 
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
 // PATCH /api/kanban/column/:id
 export async function PATCH(
   request: Request,
-  context: { params: { id: string } }
+  { params }: Props
 ) {
   try {
     const supabase = await createClient();
@@ -15,11 +20,11 @@ export async function PATCH(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     
-    const columnId = context.params.id;
+    const { id } = await params;
     const { title } = await request.json();
     
     const result = await updateKanbanColumn({
-      columnId,
+      columnId: id,
       title,
     });
     
@@ -37,12 +42,13 @@ export async function PATCH(
   }
 }
 
+
 // DELETE /api/kanban/column/:id
 export async function DELETE(
   request: Request,
-  context: { params: { id: string } }
+  { params }: Props
 ) {
-  try {
+  try { 
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     
@@ -50,8 +56,8 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     
-    const columnId = context.params.id;
-    const result = await deleteKanbanColumn(columnId);
+    const { id } = await params;
+    const result = await deleteKanbanColumn(id);
     
     if (result.error) {
       return NextResponse.json({ error: result.error }, { status: 500 });
