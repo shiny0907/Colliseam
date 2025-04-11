@@ -46,7 +46,7 @@ export default function LeftPnlSect1() {
           },
           {
             url: "/projects/quickfind",
-            name: "QuickFind",
+            name: "Explore",
             image: <MagnifyingGlassThin />,
             filledImage: <MagnifyingGlassFilled />,
           },
