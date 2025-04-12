@@ -166,7 +166,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
       )}
       <section
         style={{ width: "calc(100% - 40px)" }}
-        className={`mx-auto mb-5 flex shrink-0 items-start rounded-full border border-blackLight bg-blackLight px-2 py-[6px]`}
+        className={`mx-auto mb-5 flex shrink-0 items-start rounded-3xl border border-blackLight bg-blackLight px-2 py-[6px]`}
       >
         <div className="flex gap-2">
           <button>

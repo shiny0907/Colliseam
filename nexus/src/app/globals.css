@@ -541,3 +541,21 @@ em-emoji-picker {
 .Featured-Gradient {
   background: linear-gradient(180deg, #222222 0%, #4178e6 100%);
 }
+
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 0px;
+  transition: height 0.2s ease;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar {
+  height: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: white;
+  border-radius: 10px;
+  margin: 1px;
+  height: 1px;
+  border: 1px solid transparent; /* Push the visible thumb inward */
+}

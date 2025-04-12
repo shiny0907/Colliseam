@@ -306,7 +306,10 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
     <div
       className={cn("flex h-10 w-full items-center border-b border-blackLighter bg-black sticky top-0 z-50", className)}
     >
-      <div ref={tabsContainerRef} className="flex flex-1 items-center space-x-1 overflow-x-auto overflow-y-hidden px-1">
+      <div
+        ref={tabsContainerRef}
+        className="flex flex-1 items-center space-x-1 overflow-x-auto overflow-y-hidden px-1 custom-scrollbar"
+      >
         {tabs.map((tab, index) => (
           <div
             key={tab.id}
