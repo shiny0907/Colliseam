@@ -70,7 +70,7 @@ export default function ProjectLeftPanelClient() {
     <>
       <aside
         ref={scrollRef}
-        className="sticky bottom-0 z-10 flex h-[calc(100vh-3rem)] w-64 flex-shrink-0 flex-col justify-between border-r border-blackLighter bg-black text-white"
+        className="sticky bottom-0 top-0 z-10 flex h-[calc(100vh-3rem)] w-64 flex-shrink-0 flex-col justify-between border-r border-blackLighter bg-black text-white"
       >
         {/* Categories and Channels */}
         <div className="flex flex-col justify-start rounded-2xl">

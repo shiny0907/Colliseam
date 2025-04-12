@@ -112,7 +112,7 @@ export default function Notifications() {
   }, [user, filter]);
 
   return (
-    <div className="scrollbar-thin h-full border-r border-blackLighter bg-black text-white">
+    <div className="scrollbar-thin h-[calc(100vh-2rem)] border-r border-blackLighter bg-black text-white">
       <div className="flex w-full items-center justify-between border-b border-blackLighter p-5">
         <h1 className="text-xl font-bold">Notifications</h1>
         <div className="flex items-center gap-4">
@@ -139,7 +139,7 @@ export default function Notifications() {
         </div>
       </div>
 
-      <div className="h-[calc(100%-4rem)] overflow-y-auto">
+      <div className="mt-10 h-[calc(100%-3rem)] overflow-y-auto">
         {loading ? (
           <div className="flex justify-center p-5">
             <div className="h-8 w-8 animate-spin rounded-full border-t-2 border-white"></div>

@@ -117,7 +117,7 @@ export default async function HomeDashboard() {
             </div>
           </DivTemplate>
         </div>
-        <ActivitySideNav />
+        {/* <ActivitySideNav /> */}
       </div>
     </Suspense>
   );

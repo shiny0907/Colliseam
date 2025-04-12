@@ -46,7 +46,15 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
         </div>
       </div>
 
-      <Drawer open={isToggled} onClose={toggleState} direction="left" className="ml-[5.3rem] bg-black" size={350} zIndex={30} customIdSuffix="drawer">
+      <Drawer
+        open={isToggled}
+        onClose={toggleState}
+        direction="left"
+        className="ml-[5.3rem] mt-10 bg-black"
+        size={350}
+        zIndex={30}
+        customIdSuffix="drawer"
+      >
         <Notifications />
       </Drawer>
     </>
