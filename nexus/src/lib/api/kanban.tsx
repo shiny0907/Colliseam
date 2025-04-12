@@ -242,13 +242,20 @@ export async function getKanbanColumns(boardId: string) {
   }
 }
 
-export async function updateKanbanColumn({ columnId, title }: { columnId: string; title: string }) {
+export async function updateKanbanColumn({ columnId, title, color }: { columnId: string; title: string; color?: string }) {
   try {
     const supabase = await createClient();
 
+    const updates: any = {
+      updated_at: new Date().toISOString(),
+    };
+
+    if (title !== undefined) updates.title = title;
+    if (color !== undefined) updates.color = color;
+
     const { data: column, error } = await supabase
       .from("kanban_column")
-      .update({ title, updated_at: new Date().toISOString() })
+      .update(updates)
       .eq("id", +columnId)
       .select()
       .single();
@@ -267,6 +274,32 @@ export async function deleteKanbanColumn(columnId: string) {
   try {
     const supabase = await createClient();
 
+    // Move tasks to another column or delete them
+    await supabase.from("kanban_task").delete().eq("column_id", +columnId);
+
+    const { error } = await supabase.from("kanban_column").delete().eq("id", +columnId);
+
+    if (error) throw error;
+
+    revalidatePath(`/project/[projectname]/[tabname]/channelTypes/kanban`);
+    return { error: null };
+  } catch (error) {
+    console.error("Error deleting Kanban column:", error);
+    return { error };
+  }
+}
+
+export async function deleteKanbanColumnDirect(columnId: string) {
+  try {
+    const supabase = await createClient();
+    
+    // Check user authentication
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      return { error: 'Unauthorized' };
+    }
+    
     // Move tasks to another column or delete them
     await supabase.from("kanban_task").delete().eq("column_id", +columnId);
 
@@ -301,6 +334,25 @@ export async function reorderKanbanColumns({ boardId, columnPositions }: { board
     return { error: null };
   } catch (error) {
     console.error("Error reordering Kanban columns:", error);
+    return { error };
+  }
+}
+
+// Client-side function to delete a Kanban column
+export async function deleteKanbanColumnClient(columnId: string) {
+  try {
+    const response = await fetch(`/api/kanban/column/${columnId}`, {
+      method: 'DELETE',
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed to delete column');
+    }
+    
+    return { error: null };
+  } catch (error) {
+    console.error("Error deleting Kanban column:", error);
     return { error };
   }
 }
@@ -740,6 +792,78 @@ export async function getFullKanbanBoard(boardId: string) {
       tags: null,
       error,
     };
+  }
+}
+
+// Direct function to get full Kanban board data without using API routes
+export async function getFullKanbanBoardDirect(boardId: string) {
+  try {
+    const supabase = await createClient();
+    
+    // Get the board
+    const { data: board, error: boardError } = await supabase
+      .from("kanban_board")
+      .select("*")
+      .eq("id", +boardId)
+      .single();
+    
+    if (boardError) throw boardError;
+    
+    // Get the columns
+    const { data: columns, error: columnsError } = await supabase
+      .from("kanban_column")
+      .select("*")
+      .eq("board_id", +boardId)
+      .order("position", { ascending: true });
+    
+    if (columnsError) throw columnsError;
+    
+    // Get the tasks
+    const { data: tasks, error: tasksError } = await supabase
+      .from("kanban_task")
+      .select("*, kanban_task_tag(tag_id)")
+      .eq("board_id", +boardId);
+    
+    if (tasksError) throw tasksError;
+    
+    // Get the tags
+    const { data: tags, error: tagsError } = await supabase
+      .from("kanban_tag")
+      .select("*")
+      .eq("board_id", +boardId);
+    
+    if (tagsError) throw tagsError;
+    
+    // Group tasks by column
+    const tasksByColumn: Record<string, any[]> = {};
+    for (const task of tasks) {
+      const columnId = task.column_id.toString();
+      if (!tasksByColumn[columnId]) {
+        tasksByColumn[columnId] = [];
+      }
+      
+      // Convert tag references to actual tag objects
+      const taskTags = task.kanban_task_tag.map((tt: any) => {
+        return tags.find((tag: any) => tag.id === tt.tag_id);
+      }).filter(Boolean);
+      
+      tasksByColumn[columnId].push({
+        ...task,
+        tags: taskTags,
+        kanban_task_tag: undefined,
+      });
+    }
+    
+    return {
+      board,
+      columns,
+      tasksByColumn,
+      tags,
+      error: null,
+    };
+  } catch (error) {
+    console.error("Error fetching Kanban board:", error);
+    return { board: null, columns: [], tasksByColumn: {}, tags: [], error };
   }
 }
 
