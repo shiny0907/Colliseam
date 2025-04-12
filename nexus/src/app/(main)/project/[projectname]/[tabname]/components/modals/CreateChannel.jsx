@@ -72,34 +72,39 @@ export default function CreateChannelModal({ onClose }) {
     setIsLoading(true);
 
     try {
+      // Ensure project ID and category ID are valid numbers
+      const projectId = project?.id ? Number(project.id) : null;
+      const categoryId = categoryID ? Number(categoryID) : null;
+      console.log("Project ID:", projectId);
+      console.log("Category ID:", categoryId);
+
+      if (!projectId) {
+        throw new Error("Invalid project ID");
+      }
+
+      if (!categoryId) {
+        throw new Error("Invalid category ID");
+      }
+
       console.log("Creating channel:", {
         channelName,
         channelType,
-        categoryID: categoryID,
-        discussionName: discussionName,
-      });
-      // const response = await fetch("/api/projects/channels", {
-      //   method: "POST",
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      //   body: JSON.stringify({
-      //     projectID: project?.id,
-      //     channelName,
-      //     channelType,
-      //     categoryID: categoryID,
-      //   }),
-      // });
-      const { channel, channelError } = await createChannel({
-        projectID: project?.id,
-        channelName,
-        channelType,
-        categoryID: categoryID,
+        categoryID: categoryId,
+        projectID: projectId,
         user_id: user?.id,
       });
 
+      const { channel, channelError } = await createChannel({
+        projectID: projectId,
+        channelName,
+        channelType,
+        categoryID: categoryId,
+        user_id: user?.id || "system", // Provide a default if user ID is missing
+      });
+
       if (channelError) {
-        throw new Error("Failed to create channel");
+        console.error("Channel error details:", channelError);
+        throw new Error(`Failed to create channel: ${channelError.message || JSON.stringify(channelError)}`);
       }
 
       console.log("Channel created:", channel);

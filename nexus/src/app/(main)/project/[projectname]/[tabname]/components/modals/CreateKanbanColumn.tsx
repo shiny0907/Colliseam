@@ -1,34 +1,41 @@
 "use client";
 
 import { useState } from "react";
-import { createKanbanColumn, getKanbanBoardByChannelId, getKanbanColumns } from "@/lib/api/kanban";
+import { getKanbanBoardByChannelIdDirect, updateKanbanColumnDirect } from "@/lib/api/kanban-direct";
 import { Button, Input } from "@heroui/react";
+import { useKanbanStore } from "@/lib/store/zustand/kanban";
 
 export default function CreateKanbanSection({ channelID, onClose }: { channelID: number; onClose: () => void }) {
   const [columnTitle, setColumnTitle] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const { boards } = useKanbanStore();
 
   async function handleCreateColumn() {
     try {
       setIsLoading(true);
 
       // Get the board associated with this channel
-      const { board } = await getKanbanBoardByChannelId(channelID.toString());
+      const { board } = await getKanbanBoardByChannelIdDirect(channelID.toString());
 
       if (!board) {
         throw new Error("Could not find kanban board for this channel");
       }
 
-      // Get the columns to determine the position
-      const { columns } = await getKanbanColumns(board.id.toString());
-      const position = columns ? columns.length : 0;
+      const boardId = board.id.toString();
+      
+      // Get the position from the store if available, otherwise default to 0
+      let position = "0";
+      if (boards && boards[boardId] && boards[boardId].columns) {
+        position = boards[boardId].columns.length.toString();
+      }
 
-      // Create the column
-      await createKanbanColumn({
-        title: columnTitle,
-        boardId: board.id.toString(),
-        position: position,
-      });
+      // Create the column using direct function
+      await updateKanbanColumnDirect(
+        boardId,
+        columnTitle,
+        "", // Empty string for columnId when creating a new column
+        position
+      );
 
       onClose();
     } catch (error) {

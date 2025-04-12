@@ -289,32 +289,6 @@ export async function deleteKanbanColumn(columnId: string) {
   }
 }
 
-export async function deleteKanbanColumnDirect(columnId: string) {
-  try {
-    const supabase = await createClient();
-    
-    // Check user authentication
-    const { data: { user } } = await supabase.auth.getUser();
-    
-    if (!user) {
-      return { error: 'Unauthorized' };
-    }
-    
-    // Move tasks to another column or delete them
-    await supabase.from("kanban_task").delete().eq("column_id", +columnId);
-
-    const { error } = await supabase.from("kanban_column").delete().eq("id", +columnId);
-
-    if (error) throw error;
-
-    revalidatePath(`/project/[projectname]/[tabname]/channelTypes/kanban`);
-    return { error: null };
-  } catch (error) {
-    console.error("Error deleting Kanban column:", error);
-    return { error };
-  }
-}
-
 export async function reorderKanbanColumns({ boardId, columnPositions }: { boardId: string; columnPositions: { id: string; position: number }[] }) {
   try {
     const supabase = await createClient();
@@ -341,13 +315,13 @@ export async function reorderKanbanColumns({ boardId, columnPositions }: { board
 // Client-side function to delete a Kanban column
 export async function deleteKanbanColumnClient(columnId: string) {
   try {
-    const response = await fetch(`/api/kanban/column/${columnId}`, {
-      method: 'DELETE',
-    });
+    // Import dynamically to avoid circular references
+    const { deleteKanbanColumnDirect } = await import('./kanban-direct');
     
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || 'Failed to delete column');
+    const { error } = await deleteKanbanColumnDirect(columnId);
+    
+    if (error) {
+      throw new Error(error.toString() || 'Failed to delete column');
     }
     
     return { error: null };

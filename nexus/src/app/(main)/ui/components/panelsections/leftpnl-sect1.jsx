@@ -51,8 +51,8 @@ export default function LeftPnlSect1() {
             filledImage: <MagnifyingGlassFilled />,
           },
           {
-            url: "/communities",
-            name: "Communities",
+            url: "/community",
+            name: "Community",
             image: <Explore />,
             filledImage: <ExploreFilled />,
           },

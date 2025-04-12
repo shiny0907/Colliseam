@@ -1,11 +1,15 @@
-import { createClient } from '@/utils/supabase/client';
+"use server"
+
+import { createClient } from '@/utils/supabase/server';
 
 // Board Functions
 export async function getFullKanbanBoardDirect(boardId: string) {
   try {
     const supabase = await createClient();
     
-    // Get the board
+    // Log for debugging
+    console.log("Fetching Kanban board with ID:", boardId);
+    
     const { data: board, error: boardError } = await supabase
       .from("kanban_board")
       .select("*")
@@ -14,24 +18,69 @@ export async function getFullKanbanBoardDirect(boardId: string) {
     
     if (boardError) throw boardError;
     
-    // Get the columns
+    console.log("Fetched board:", board);
+    
+    // Fetch columns for the board
     const { data: columns, error: columnsError } = await supabase
       .from("kanban_column")
       .select("*")
       .eq("board_id", parseInt(boardId, 10))
       .order("position", { ascending: true });
     
-    if (columnsError) throw columnsError;
+    if (columnsError) {
+      console.error("Error fetching columns:", columnsError);
+      throw columnsError;
+    }
     
-    // Get the tasks
-    const { data: tasks, error: tasksError } = await supabase
-      .from("kanban_task")
-      .select("*, kanban_task_tag(tag_id)")
-      .eq("board_id", parseInt(boardId, 10));
+    console.log("Fetched columns:", columns);
     
-    if (tasksError) throw tasksError;
+    // Create a mapping of tasks by column ID
+    let tasksByColumn: Record<string, any[]> = {};
     
-    // Get the tags
+    try {
+      // First, try to fetch tasks with board_id (might fail if column doesn't exist)
+      const { data: tasks, error: tasksError } = await supabase
+        .from("kanban_task")
+        .select("*, kanban_task_tag(tag_id)")
+        .eq("board_id", parseInt(boardId, 10));
+      
+      if (tasksError) {
+        console.error("Error fetching tasks by board_id:", tasksError);
+        
+        // Fallback: try to fetch tasks by joining with columns instead
+        const { data: fallbackTasks, error: fallbackError } = await supabase
+          .from("kanban_task")
+          .select("*, kanban_task_tag(tag_id)")
+          .in("column_id", columns.map(col => col.id));
+        
+        if (fallbackError) {
+          console.error("Error in fallback task fetch:", fallbackError);
+          throw fallbackError;
+        }
+        
+        // Group tasks by column
+        if (fallbackTasks) {
+          tasksByColumn = fallbackTasks.reduce((acc: Record<string, any[]>, task: any) => {
+            if (!acc[task.column_id]) acc[task.column_id] = [];
+            acc[task.column_id].push(task);
+            return acc;
+          }, {});
+        }
+      } else {
+        // Group tasks by column
+        if (tasks) {
+          tasksByColumn = tasks.reduce((acc: Record<string, any[]>, task: any) => {
+            if (!acc[task.column_id]) acc[task.column_id] = [];
+            acc[task.column_id].push(task);
+            return acc;
+          }, {});
+        }
+      }
+    } catch (tasksError) {
+      console.error("Error fetching tasks:", tasksError);
+    }
+    
+    // Fetch tags for the board
     const { data: tags, error: tagsError } = await supabase
       .from("kanban_tag")
       .select("*")
@@ -39,33 +88,7 @@ export async function getFullKanbanBoardDirect(boardId: string) {
     
     if (tagsError) throw tagsError;
     
-    // Group tasks by column
-    const tasksByColumn: Record<string, any[]> = {};
-    for (const task of tasks) {
-      const columnId = task.column_id.toString();
-      if (!tasksByColumn[columnId]) {
-        tasksByColumn[columnId] = [];
-      }
-      
-      // Convert tag references to actual tag objects
-      const taskTags = task.kanban_task_tag.map((tt: any) => {
-        return tags.find((tag: any) => tag.id === tt.tag_id);
-      }).filter(Boolean);
-      
-      tasksByColumn[columnId].push({
-        ...task,
-        tags: taskTags,
-        kanban_task_tag: undefined,
-      });
-    }
-    
-    return {
-      board,
-      columns,
-      tasksByColumn,
-      tags,
-      error: null,
-    };
+    return { board, columns, tasksByColumn, tags, error: null };
   } catch (error) {
     console.error("Error fetching Kanban board:", error);
     return { board: null, columns: [], tasksByColumn: {}, tags: [], error };
@@ -77,12 +100,14 @@ export async function getKanbanBoardByChannelIdDirect(channelId: string) {
     const supabase = await createClient();
     
     // Try to parse channelId as a number
-    const channelIdNum = parseInt(channelId, 10) || 0;
+    // const channelIdNum = parseInt(channelId, 10) || 0;
+
+    console.log("Channel ID:", channelId);
     
     const { data: board, error } = await supabase
       .from("kanban_board")
       .select("*")
-      .eq("channel_id", channelIdNum)
+      .eq("channel_id", +channelId)
       .single();
     
     if (error) {
@@ -91,7 +116,7 @@ export async function getKanbanBoardByChannelIdDirect(channelId: string) {
         const { data: newBoard, error: createError } = await supabase
           .from("kanban_board")
           .insert({ 
-            channel_id: channelIdNum, 
+            channel_id: +channelId, 
             title: "Kanban Board",
             project_id: 1 // Default project ID, adjust as needed
           })
@@ -267,8 +292,10 @@ export async function updateKanbanTaskDirect(
       if (task.priority !== undefined) updates.priority = task.priority;
       if (task.status !== undefined) updates.status = task.status;
       if (task.dueDate !== undefined) updates.due_date = task.dueDate;
-      if (task.images !== undefined) updates.images = task.images;
-      if (task.checklist !== undefined) updates.checklist = task.checklist;
+      // Removing images as it might not exist in the database
+      // if (task.images !== undefined) updates.images = task.images;
+      // Removing checklist as it doesn't exist in the database
+      // if (task.checklist !== undefined) updates.checklist = task.checklist;
       if (positionNum !== undefined) updates.position = positionNum;
       
       const { data: updatedTask, error } = await supabase
@@ -311,8 +338,10 @@ export async function updateKanbanTaskDirect(
         priority: task.priority,
         status: task.status,
         due_date: task.dueDate,
-        images: task.images || [],
-        checklist: task.checklist || [],
+        // Removing images as it might not exist in the database
+        // images: task.images || [],
+        // Removing checklist as it doesn't exist in the database
+        // checklist: task.checklist || [],
         created_at: new Date().toISOString(),
       };
       

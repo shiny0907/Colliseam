@@ -146,7 +146,8 @@ export default function ProjectLeftPanelClient({
   const projectIndex = pathSegments.findIndex((segment) => segment === "project");
   const currentTabRoute = pathSegments[projectIndex + 2] || "";
 
-  const openCreateChannelModal = () => {
+  const openCreateChannelModal = (categoryID: string) => {
+    setCategoryID(categoryID);
     onOpen();
   };
 
@@ -198,7 +199,7 @@ export default function ProjectLeftPanelClient({
                       {userRole === "owner" || userRole === "admin" || userRole === "moderator" ? (
                         <>
                           <button
-                            onClick={openCreateChannelModal}
+                            onClick={() => openCreateChannelModal(category.id)}
                             className="rounded-lg p-1 transition-colors hover:bg-blackLight hover:text-primary"
                             aria-label="Create channel"
                             title="Create new channel"
