@@ -98,7 +98,7 @@ export default function ViewKanbanTask({ taskId, onClose }: ViewKanbanTaskProps)
         console.log("Skipping database update - task is not yet saved to database");
 
         // Only update in the Zustand store
-        updateTask(taskId, { status: newStatus });
+        updateTask(currentBoardId || "", columnId, taskId, { status: newStatus });
         setLoading(false);
         return;
       }
@@ -119,7 +119,7 @@ export default function ViewKanbanTask({ taskId, onClose }: ViewKanbanTaskProps)
           console.log("Task might not exist in database with ID:", taskId);
 
           // Just update the Zustand store if the task isn't in the database yet
-          updateTask(taskId, { status: newStatus });
+          updateTask(currentBoardId || "", columnId, taskId, { status: newStatus });
           setLoading(false);
           return;
         }
@@ -153,7 +153,7 @@ export default function ViewKanbanTask({ taskId, onClose }: ViewKanbanTaskProps)
 
     // Update task in store
     if (taskDetails) {
-      updateTask(taskId, { checklist: updatedSubtasks });
+      updateTask(currentBoardId || "", taskDetails.column_id, taskId, { checklist: updatedSubtasks });
     }
   };
 
