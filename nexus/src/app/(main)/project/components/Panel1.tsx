@@ -87,7 +87,7 @@ export default async function Panel1({ prjName }: { prjName: string }) {
             <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} />
             <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} /> */}
             {project.tags.map((tag, index) => (
-              <div key={index} className={`${!isLoaded && "hidden"} rounded-full bg-blackLight px-4 py-2 text-sm font-bold`}>
+              <div key={index} className={`${!isLoaded && "hidden"} rounded-full bg-primary/15 text-primary px-2.5 py-1.5 text-xs hover:bg-primary/50`}>
                 {tag}
               </div>
             ))}

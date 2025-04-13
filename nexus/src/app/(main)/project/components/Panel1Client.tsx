@@ -137,7 +137,7 @@ export default function Panel1Client({
         {isMember && isLoaded && (
           <Link
             href={`/project/${prjName}/dashboard`}
-            className="flex w-full items-center justify-center rounded-full border border-blackLight px-4 py-2 hover:bg-white hover:text-black"
+            className="flex w-full items-center justify-center rounded-full bg-blackLight px-4 py-2 hover:bg-blackLighter"
           >
             <h1 className="text-sm font-bold">Enter Project</h1>
           </Link>
@@ -152,8 +152,8 @@ export default function Panel1Client({
           offset={0}
         >
           <DropdownTrigger>
-            <button className="flex items-center justify-center rounded-full border border-blackLight p-2 font-semibold text-white hover:bg-white hover:text-black">
-              <HiDotsHorizontal className="text-2xl hover:text-black" />
+            <button className="flex items-center justify-center rounded-full bg-blackLight p-2 font-semibold text-white hover:bg-blackLighter">
+              <HiDotsHorizontal className="text-2xl" />
             </button>
           </DropdownTrigger>
           <DropdownMenu
