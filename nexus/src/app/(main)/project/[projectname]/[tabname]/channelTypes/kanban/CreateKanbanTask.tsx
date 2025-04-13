@@ -10,16 +10,14 @@ import {
   SelectItem,
   Checkbox,
   Avatar,
-  Badge,
   Divider,
   Dropdown,
   DropdownTrigger,
   DropdownMenu,
   DropdownItem,
 } from "@heroui/react";
-import { XMarkIcon, PlusIcon, PaperClipIcon, PhotoIcon, TrashIcon, CodeBracketIcon, ListBulletIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon, PlusIcon, PaperClipIcon, TrashIcon, CodeBracketIcon, ListBulletIcon } from "@heroicons/react/24/outline";
 import { useKanbanStore } from "@/lib/store/zustand/kanban";
-import { cn } from "@/lib/utils";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 import { useParams } from "next/navigation";
 

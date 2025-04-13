@@ -77,6 +77,8 @@ interface KanbanState {
   addTask: (boardId: string, columnId: string, task: Omit<KanbanTask, 'id' | 'createdAt'>) => void;
   updateTask: (boardId: string, columnId: string, taskId: string, updates: Partial<Omit<KanbanTask, 'id' | 'createdAt'>>) => void;
   deleteTask: (boardId: string, columnId: string, taskId: string) => void;
+  getTaskById: (taskId: string) => KanbanTask | null;
+  getColumnTasks: (columnId: string) => KanbanTask[];
   moveTask: (
     taskId: string,
     sourceColumnId: string,
@@ -350,16 +352,50 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
         try {
           const position = column.tasks.length;
           
-          const response = await updateKanbanTaskDirect(
-            boardId,
-            columnId,
+          const response = await updateKanbanTaskDirect({
             task,
-            position.toString()
-          );
+            columnId,
+            boardId,
+            position
+          });
           
-          if (!response) throw new Error('Failed to add task');
+          if (!response || !response.task) throw new Error('Failed to add task');
           
-          // The realtime subscription will update the state with the real ID
+          console.log("Task created in database with ID:", response.task.id);
+          
+          // Update the task in the store with the real database ID
+          set((state) => {
+            const boardCopy = { ...state.boards[boardId] };
+            const columnsCopy = [...boardCopy.columns];
+            const columnIndex = columnsCopy.findIndex(col => col.id === columnId);
+            
+            if (columnIndex === -1) return state;
+            
+            const columnCopy = { ...columnsCopy[columnIndex] };
+            const tasksCopy = [...columnCopy.tasks];
+            const taskIndex = tasksCopy.findIndex(t => t.id === tempTaskId);
+            
+            if (taskIndex === -1) return state;
+            
+            // Replace the temporary ID with the real database ID
+            tasksCopy[taskIndex] = { 
+              ...tasksCopy[taskIndex], 
+              id: response.task.id.toString() 
+            };
+            
+            columnCopy.tasks = tasksCopy;
+            columnsCopy[columnIndex] = columnCopy;
+            boardCopy.columns = columnsCopy;
+            
+            return {
+              boards: {
+                ...state.boards,
+                [boardId]: boardCopy,
+              },
+            };
+          });
+          
+          // The realtime subscription will handle further updates
         } catch (error) {
           // Revert the optimistic update on error
           set((state) => ({
@@ -392,74 +428,62 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
       taskId: string,
       updates: Partial<Omit<KanbanTask, 'id' | 'createdAt'>>
     ) => {
+      const board = get().boards[boardId];
+      if (!board) return;
+      
+      const columnIndex = board.columns.findIndex((col) => col.id === columnId);
+      if (columnIndex === -1) return;
+      
+      const column = board.columns[columnIndex];
+      const taskIndex = column.tasks.findIndex((task) => task.id === taskId);
+      if (taskIndex === -1) return;
+      
+      // Create a backup of the current state
+      const originalBoard = { ...board };
+      
       try {
-        const board = get().boards[boardId];
-        if (!board) return;
+        // Optimistically update the state
+        set((state) => {
+          const boardCopy = { ...state.boards[boardId] };
+          const columnsCopy = [...boardCopy.columns];
+          const columnCopy = { ...columnsCopy[columnIndex] };
+          const tasksCopy = [...columnCopy.tasks];
+          const taskCopy = { ...tasksCopy[taskIndex], ...updates };
+          
+          tasksCopy[taskIndex] = taskCopy;
+          columnCopy.tasks = tasksCopy;
+          columnsCopy[columnIndex] = columnCopy;
+          boardCopy.columns = columnsCopy;
+          
+          return {
+            boards: {
+              ...state.boards,
+              [boardId]: boardCopy,
+            },
+          };
+        });
         
-        const column = board.columns.find((col) => col.id === columnId);
-        if (!column) return;
+        // Save to database
+        const response = await updateKanbanTaskDirect({
+          taskId,
+          columnId,
+          boardId,
+          task: {
+            ...column.tasks[taskIndex],
+            ...updates,
+          },
+        });
         
-        const task = column.tasks.find((t) => t.id === taskId);
-        if (!task) return;
-        
-        // Optimistically update the UI
-        const updatedTask = { ...task, ...updates };
-        
+        if (!response) throw new Error('Failed to update task');
+      } catch (error) {
+        // Revert the optimistic update on error
         set((state) => ({
           boards: {
             ...state.boards,
-            [boardId]: {
-              ...board,
-              columns: board.columns.map((col) =>
-                col.id === columnId
-                  ? {
-                      ...col,
-                      tasks: col.tasks.map((t) =>
-                        t.id === taskId ? updatedTask : t
-                      ),
-                    }
-                  : col
-              ),
-            },
+            [boardId]: { ...originalBoard },
           },
         }));
         
-        // Make the API call
-        try {
-          const response = await updateKanbanTaskDirect(
-            boardId,
-            columnId,
-            { ...task, ...updates },
-            task.position?.toString() || "0",
-            taskId
-          );
-          
-          if (!response) throw new Error('Failed to update task');
-          
-          // The realtime subscription will update the state
-        } catch (error) {
-          // Revert the optimistic update on error
-          set((state) => ({
-            boards: {
-              ...state.boards,
-              [boardId]: {
-                ...board,
-                columns: board.columns.map((col) =>
-                  col.id === columnId
-                    ? {
-                        ...col,
-                        tasks: col.tasks.map((t) =>
-                          t.id === taskId ? task : t
-                        ),
-                      }
-                    : col
-                ),
-              },
-            },
-          }));
-          throw error;
-        }
-      } catch (error) {
         console.error('Error updating task:', error);
         toast.error('Failed to update task');
       }
@@ -476,6 +500,32 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
         console.error('Error deleting task:', error);
         toast.error('Failed to delete task');
       }
+    },
+    
+    getTaskById: (taskId: string) => {
+      const { boards, currentBoardId } = get();
+      
+      if (!currentBoardId || !boards[currentBoardId]) return null;
+      
+      const board = boards[currentBoardId];
+      
+      for (const column of board.columns) {
+        const task = column.tasks.find(task => task.id === taskId);
+        if (task) return task;
+      }
+      
+      return null;
+    },
+    
+    getColumnTasks: (columnId: string) => {
+      const { boards, currentBoardId } = get();
+      
+      if (!currentBoardId || !boards[currentBoardId]) return [];
+      
+      const board = boards[currentBoardId];
+      const column = board.columns.find(col => col.id === columnId);
+      
+      return column ? column.tasks : [];
     },
     
     moveTask: async (

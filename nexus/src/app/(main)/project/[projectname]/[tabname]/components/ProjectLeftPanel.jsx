@@ -147,7 +147,7 @@ export default async function ProjectLeftPanel() {
   };
 
   return (
-    <div className="top-0 h-screen">
+    <div className="top-0 h-[calc(100vh-3rem)]">
       <ProjectLeftPanelClient
         projectInfo={projectInfo}
         categoriesInfo={categories}

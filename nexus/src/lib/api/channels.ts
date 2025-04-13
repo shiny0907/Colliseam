@@ -1,7 +1,7 @@
 "use server"
 import { createClient } from "@/utils/supabase/server"
 import { getProjectInfo } from "./projects";
-import { initializeKanbanBoard } from "./kanban";
+import { initializeKanbanBoard } from "./kanban-direct";
 
 export async function createChannel({ projectID, channelName, channelType, categoryID, user_id }: {projectID: number; channelName: string; channelType: string; categoryID: number; user_id: string}) {
   try {

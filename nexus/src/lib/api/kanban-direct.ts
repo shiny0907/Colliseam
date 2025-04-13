@@ -260,18 +260,21 @@ export async function getKanbanTaskDirect(taskId: string) {
   }
 }
 
-export async function updateKanbanTaskDirect(
-  boardId: string,
-  columnId: string,
-  task: any,
-  position: string | number,
-  taskId?: string
-) {
+export async function updateKanbanTaskDirect({
+  taskId,
+  task,
+  columnId,
+  boardId,
+  position
+}: {
+  taskId?: string;
+  task: any;
+  columnId: string;
+  boardId: string;
+  position?: string | number;
+}) {
   try {
     const supabase = await createClient();
-    
-    // Convert position to number if it's a string
-    const positionNum = typeof position === 'string' ? parseInt(position, 10) : position;
     
     // Check user authentication
     const { data: { user } } = await supabase.auth.getUser();
@@ -280,7 +283,20 @@ export async function updateKanbanTaskDirect(
       return { task: null, error: 'Unauthorized' };
     }
     
-    const taskIdToUse = taskId || task.id;
+    // Safely parse numbers to avoid NaN
+    const parseIntSafe = (value: string | number | undefined, defaultValue: number = 0): number => {
+      if (value === undefined) return defaultValue;
+      const parsed = typeof value === 'string' ? parseInt(value, 10) : value;
+      return isNaN(parsed) ? defaultValue : parsed;
+    };
+    
+    const boardIdNum = parseIntSafe(boardId);
+    const columnIdNum = parseIntSafe(columnId);
+    const positionNum = position !== undefined ? parseIntSafe(position.toString()) : undefined;
+    
+    console.log("Parsed numbers:", { boardIdNum, columnIdNum, positionNum, taskId });
+    
+    let taskIdToUse = taskId;
     
     if (taskIdToUse) {
       // Update existing task
@@ -298,28 +314,39 @@ export async function updateKanbanTaskDirect(
       // if (task.checklist !== undefined) updates.checklist = task.checklist;
       if (positionNum !== undefined) updates.position = positionNum;
       
+      // Convert taskId to number safely
+      const taskIdNum = parseIntSafe(taskIdToUse);
+      if (isNaN(taskIdNum) || taskIdNum <= 0) {
+        console.error("Invalid taskId:", taskIdToUse);
+        return { task: null, error: "Invalid task ID" };
+      }
+      
+      // Update the task
       const { data: updatedTask, error } = await supabase
         .from("kanban_task")
         .update(updates)
-        .eq("id", parseInt(taskIdToUse, 10))
+        .eq("id", taskIdNum)
         .select()
         .single();
       
-      if (error) throw error;
+      if (error) {
+        console.error("Error updating task:", error, { updates, taskIdNum });
+        throw error;
+      }
       
-      // Update tags if provided
-      if (task.tags !== undefined) {
-        // First, remove all existing tags
+      // If there are tags, update them (remove existing, add new)
+      if (task.tags && Array.isArray(task.tags)) {
+        // First remove all existing tag associations
         await supabase
           .from("kanban_task_tag")
           .delete()
-          .eq("task_id", parseInt(taskIdToUse, 10));
+          .eq("task_id", taskIdNum);
         
-        // Then add the new tags
+        // Then add the new ones
         if (task.tags.length > 0) {
-          const tagLinks = task.tags.map((tagId: string) => ({
-            task_id: parseInt(taskIdToUse, 10),
-            tag_id: parseInt(tagId, 10),
+          const tagLinks = task.tags.map((tag: any) => ({
+            task_id: taskIdNum,
+            tag_id: parseIntSafe(tag.id),
           }));
           
           await supabase.from("kanban_task_tag").insert(tagLinks);
@@ -332,9 +359,9 @@ export async function updateKanbanTaskDirect(
       const newTask = {
         title: task.title,
         description: task.description || '',
-        column_id: parseInt(columnId, 10),
-        board_id: parseInt(boardId, 10),
-        position: positionNum,
+        column_id: columnIdNum,
+        board_id: boardIdNum,
+        position: positionNum !== undefined ? positionNum : 0, // Default to 0 if undefined
         priority: task.priority,
         status: task.status,
         due_date: task.dueDate,
@@ -345,19 +372,23 @@ export async function updateKanbanTaskDirect(
         created_at: new Date().toISOString(),
       };
       
+      // Create the task
       const { data: createdTask, error } = await supabase
         .from("kanban_task")
         .insert(newTask)
         .select()
         .single();
       
-      if (error) throw error;
+      if (error) {
+        console.error("Error creating task:", error, { newTask });
+        throw error;
+      }
       
-      // Add tags if provided
-      if (task.tags && task.tags.length > 0) {
-        const tagLinks = task.tags.map((tagId: string) => ({
+      // If there are tags, add them
+      if (task.tags && Array.isArray(task.tags) && task.tags.length > 0) {
+        const tagLinks = task.tags.map((tag: any) => ({
           task_id: createdTask.id,
-          tag_id: parseInt(tagId, 10),
+          tag_id: parseIntSafe(tag.id),
         }));
         
         await supabase.from("kanban_task_tag").insert(tagLinks);
@@ -503,6 +534,96 @@ export async function deleteKanbanTagDirect(tagId: string) {
     return { error: null };
   } catch (error) {
     console.error("Error deleting Kanban tag:", error);
+    return { error };
+  }
+}
+
+// Utility Functions
+export async function initializeKanbanBoard({ channelId, userId, name = "Kanban Board" }: { channelId: string; userId: string; name?: string }) {
+  try {
+    console.log("Initializing kanban board for channel:", channelId);
+    
+    // First check if a board already exists for this channel
+    const existingBoard = await getKanbanBoardByChannelIdDirect(channelId);
+    
+    if (existingBoard && existingBoard.board) {
+      console.log("Board already exists for channel", channelId);
+      
+      // Get the full board data including columns and tasks
+      const fullBoard = await getFullKanbanBoardDirect(existingBoard.board.id.toString());
+      return fullBoard;
+    }
+    
+    // If no board exists, create a new one
+    console.log("Creating new board for channel", channelId);
+    const supabase = await createClient();
+    
+    // Create the board
+    const { data: board, error: boardError } = await supabase
+      .from("kanban_board")
+      .insert({
+        channel_id: parseInt(channelId),
+        title: name,
+        project_id: 1, // Default project ID, adjust as needed
+      })
+      .select()
+      .single();
+    
+    if (boardError) {
+      console.error("Error creating kanban board:", boardError);
+      throw boardError;
+    }
+    
+    console.log("Created board:", board);
+    
+    // Create default columns
+    const defaultColumns = [
+      { title: "To Do", board_id: board.id, position: 0, color: "#3a3a3a" },
+      { title: "In Progress", board_id: board.id, position: 1, color: "#3a3a3a" },
+      { title: "Done", board_id: board.id, position: 2, color: "#3a3a3a" },
+    ];
+    
+    const { data: columns, error: columnsError } = await supabase
+      .from("kanban_column")
+      .insert(defaultColumns)
+      .select();
+    
+    if (columnsError) {
+      console.error("Error creating kanban columns:", columnsError);
+      throw columnsError;
+    }
+    
+    console.log("Created columns:", columns);
+    
+    // Create default tags
+    const defaultTags = [
+      { name: "Bug", board_id: board.id, color: "#e11d48" },
+      { name: "Feature", board_id: board.id, color: "#8b5cf6" },
+      { name: "Enhancement", board_id: board.id, color: "#10b981" },
+    ];
+    
+    const { data: tags, error: tagsError } = await supabase
+      .from("kanban_tag")
+      .insert(defaultTags)
+      .select();
+    
+    if (tagsError) {
+      console.error("Error creating kanban tags:", tagsError);
+      throw tagsError;
+    }
+    
+    console.log("Created tags:", tags);
+    
+    // Return the full board data
+    return {
+      board,
+      columns,
+      tasksByColumn: {},
+      tags,
+      error: null
+    };
+  } catch (error) {
+    console.error("Error initializing kanban board:", error);
     return { error };
   }
 }

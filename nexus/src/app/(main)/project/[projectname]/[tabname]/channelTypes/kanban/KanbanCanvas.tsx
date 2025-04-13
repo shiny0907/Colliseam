@@ -7,8 +7,9 @@ import { useKanbanStore } from "@/lib/store/zustand/kanban";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { DndContext, DragEndEvent, DragOverlay, DragStartEvent, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanColumn";
-import CreateKanbanTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanTask";
+import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/CreateKanbanColumn";
+import CreateKanbanTask from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/CreateKanbanTask";
+import ViewKanbanTask from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/ViewKanbanTask";
 
 interface KanbanTaskProps {
   id: string;
@@ -127,17 +128,25 @@ const KanbanColumn = ({ id, title, tasks, onAddTask, onTaskClick }: KanbanColumn
 };
 
 export default function KanbanClient({ channelID }: { channelID: string }) {
-  const { isOpen: isColumnModalOpen, onOpen: onColumnModalOpen, onOpenChange: onColumnModalChange } = useDisclosure();
-  const { isOpen: isTaskModalOpen, onOpen: onTaskModalOpen, onOpenChange: onTaskModalChange } = useDisclosure();
-
   const [activeTask, setActiveTask] = useState<string | null>(null);
   const [selectedColumnId, setSelectedColumnId] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
-  const { boards, currentBoardId, addColumn } = useKanbanStore();
+  const { isOpen: isColumnModalOpen, onOpen: onColumnModalOpen, onClose: onColumnModalClose, onOpenChange: onColumnModalChange } = useDisclosure();
+
+  const { isOpen: isTaskModalOpen, onOpen: onTaskModalOpen, onClose: onTaskModalClose, onOpenChange: onTaskModalChange } = useDisclosure();
+
+  const {
+    isOpen: isViewTaskModalOpen,
+    onOpen: onViewTaskModalOpen,
+    onClose: onViewTaskModalClose,
+    onOpenChange: onViewTaskModalChange,
+  } = useDisclosure();
+
+  const { boards, currentBoardId, getColumnTasks } = useKanbanStore();
 
   const currentBoard = currentBoardId ? boards[currentBoardId] : null;
-  const columns = currentBoard?.columns || [];
+  const columnsList = currentBoard?.columns || [];
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -166,7 +175,7 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
   const handleTaskClick = (taskId: string) => {
     // Open task detail modal
     setSelectedTaskId(taskId);
-    // In a real app, you would open a task detail modal here
+    onViewTaskModalOpen();
   };
 
   const handleAddColumn = () => {
@@ -198,9 +207,9 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
         <div className="flex-1 overflow-x-auto overflow-y-auto p-4">
           <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
             <div className="flex h-full space-x-4">
-              {columns.length > 0 ? (
+              {columnsList.length > 0 ? (
                 <>
-                  {columns.map((column) => (
+                  {columnsList.map((column) => (
                     <KanbanColumn
                       key={column.id}
                       id={column.id}
@@ -226,7 +235,7 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
                 </div>
               )}
 
-              {columns.length > 0 && (
+              {columnsList.length > 0 && (
                 <Button
                   className="h-12 w-72 flex-shrink-0 justify-center rounded-lg bg-[#1e1e1e] hover:bg-[#252525]"
                   onPress={handleAddColumn}
@@ -256,13 +265,30 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
         hideCloseButton
         scrollBehavior="inside"
         classNames={{
-          wrapper: "overflow-hidden",
-          body: "p-0",
+          wrapper: "overflow-hidden h-full ",
+          body: "p-0 bg-red-500",
           // footer: "border-t border-blackLighter",
           backdrop: "bg-black/50",
         }}
       >
         <ModalContent>{(onClose) => selectedColumnId && <CreateKanbanTask columnId={selectedColumnId} onClose={onClose} />}</ModalContent>
+      </Modal>
+
+      {/* Task View Modal */}
+      <Modal
+        isOpen={isViewTaskModalOpen}
+        onOpenChange={onViewTaskModalChange}
+        backdrop="opaque"
+        size="4xl"
+        hideCloseButton
+        scrollBehavior="inside"
+        classNames={{
+          wrapper: "overflow-hidden",
+          body: "p-0",
+          backdrop: "bg-black/50",
+        }}
+      >
+        <ModalContent>{(onClose) => selectedTaskId && <ViewKanbanTask taskId={selectedTaskId} onClose={onClose} />}</ModalContent>
       </Modal>
     </>
   );
