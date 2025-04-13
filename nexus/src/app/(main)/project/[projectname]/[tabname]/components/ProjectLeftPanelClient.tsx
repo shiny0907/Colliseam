@@ -165,7 +165,7 @@ export default function ProjectLeftPanelClient({
 
   return (
     <>
-      <aside className="scrollbar-thin h-full w-64 overflow-y-auto border-r border-blackLight bg-black text-white">
+      <aside className="scrollbar-thin h-full w-64 overflow-y-auto border-r border-blackLighter bg-black text-white">
         <div className="flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
           <div className="flex flex-col gap-5 p-2.5">
             {/* Static Links */}
@@ -263,14 +263,14 @@ export default function ProjectLeftPanelClient({
             })}
           </div>
         </div>
-        <div className="border-t border-blackLight">
-          <button onClick={onOpen2} className="flex p-5 w-full items-center justify-center space-x-2 hover:bg-blackLight">
+        <div className="border-t border-blackLighter">
+          <button onClick={onOpen2} className="flex w-full items-center justify-center space-x-2 p-5 hover:bg-blackLight">
             <FaPlus className="text-xl" />
             <h1 className="text-sm font-bold">New Category</h1>
           </button>
           <button
             onClick={() => router.push(`/project/${projectInfo?.name}`)}
-            className="flex p-5 w-full items-center justify-center space-x-2 hover:bg-blackLight"
+            className="flex w-full items-center justify-center space-x-2 p-5 hover:bg-blackLight"
           >
             <FaArrowLeft className="text-xl" />
             <h1 className="text-sm font-bold">Back to Project Home</h1>

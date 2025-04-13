@@ -45,7 +45,7 @@ export default async function Panel2({ prjName }) {
   }
 
   return (
-    <div className="flex w-full max-w-[750px] flex-shrink-0 flex-col border border-blackLight">
+    <div className="flex w-full max-w-[750px] flex-shrink-0 flex-col border border-blackLighter">
       <div className={`flex w-full flex-shrink flex-grow flex-col`}>
         <Panel2Client project={project} userID={userid} />
       </div>

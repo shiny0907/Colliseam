@@ -122,7 +122,7 @@ export default function ProjectAnnouncements() {
 
   return (
     <div className="scrollbar-thin flex h-[calc(100vh-1rem)] w-full flex-col">
-      <div className="flex items-center justify-between border-b border-zinc-800 p-4">
+      <div className="mt-6 flex items-center justify-between border-b border-blackLighter p-4">
         <h1 className="text-2xl font-bold text-white">{project.name} Announcements</h1>
       </div>
 

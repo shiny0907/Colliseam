@@ -12,11 +12,11 @@ export default function DashboardRightPanel() {
 
   return (
     <aside
-      className={`sticky top-0 z-0 ml-auto h-screen w-80 overflow-x-hidden overflow-y-scroll border-l border-l-blackLight bg-black py-5 text-white ${styles.scroll}`}
+      className={`sticky top-0 z-0 ml-auto h-screen w-80 overflow-x-hidden overflow-y-scroll border-l border-l-blackLighter bg-black py-5 text-white ${styles.scroll}`}
     >
       <MembersList hideWrapper />
       {/* Border -- give -translate-x-5 to counter the padding */}
-      <div className="my-5 w-full border-t border-blackLight" />
+      <div className="my-5 w-full border-t border-blackLighter" />
 
       <div className="px-5">
         <nav className="flex items-center justify-between">

@@ -31,14 +31,14 @@ export default function Panel2Client({ project = [], userID }) {
             {isMember && (
               <button
                 onClick={onOpen}
-                className="flex w-[35%] place-items-center items-center justify-center bg-primary rounded-full px-4 py-2 text-sm font-bold text-white hover:bg-primaryHover"
+                className="flex w-[35%] place-items-center items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primaryHover"
               >
                 <FiPlus className="mr-2 h-[24px] w-[24px] text-sm font-bold" />
                 New Project Post
               </button>
             )}
           </div>
-          <div className="w-full border-t border-t-blackLight" />
+          <div className="w-full border-t border-t-blackLighter" />
           <div className="flex w-full flex-col space-y-4 pb-32 text-white">
             <PersonalizedFeed project={project.id} initialLimit={5} />
           </div>

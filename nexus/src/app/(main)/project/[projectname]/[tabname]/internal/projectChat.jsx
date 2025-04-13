@@ -12,19 +12,14 @@ export default function ProjectChat({ prjName }) {
   const supabase = createClient();
 
   const getChatId = async () => {
-    const { data: chat } = await supabase
-      .from("chats")
-      .select("id")
-      .eq("type", "project_chat")
-      .eq("project_id", prjName)
-      .single();
-    
+    const { data: chat } = await supabase.from("chats").select("id").eq("type", "project_chat").eq("project_id", prjName).single();
+
     return chat?.id;
   };
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
+      <nav className="flex justify-between border-b border-blackLighter px-5 py-[1.247rem] text-white">
         <h1 className="text-lg font-bold">Project Chat</h1>
         <button onClick={() => setShowMemberList((prev) => !prev)}>
           <OpenMemberListIcon size={25} />
@@ -42,4 +37,3 @@ export default function ProjectChat({ prjName }) {
     </div>
   );
 }
-

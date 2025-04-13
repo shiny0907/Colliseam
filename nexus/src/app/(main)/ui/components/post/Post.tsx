@@ -38,7 +38,7 @@ export default function Post({
   return (
     <div
       className={twMerge(
-        "post-container flex cursor-pointer flex-col gap-3 border-b border-blackLight px-5 py-3 text-white duration-200 hover:bg-[#222]/40",
+        "post-container flex cursor-pointer flex-col gap-3 border-b border-blackLighter px-5 py-3 text-white duration-200 hover:bg-[#222]/40",
         styles,
       )}
       onClick={handlePostClick}
