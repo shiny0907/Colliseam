@@ -264,13 +264,13 @@ export default function ProjectLeftPanelClient({
           </div>
         </div>
         <div className="border-t border-blackLight">
-          <button onClick={onOpen2} className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-blackLighter">
+          <button onClick={onOpen2} className="flex p-5 w-full items-center justify-center space-x-2 hover:bg-blackLight">
             <FaPlus className="text-xl" />
             <h1 className="text-sm font-bold">New Category</h1>
           </button>
           <button
             onClick={() => router.push(`/project/${projectInfo?.name}`)}
-            className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-blackLighter"
+            className="flex p-5 w-full items-center justify-center space-x-2 hover:bg-blackLight"
           >
             <FaArrowLeft className="text-xl" />
             <h1 className="text-sm font-bold">Back to Project Home</h1>

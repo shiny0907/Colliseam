@@ -151,7 +151,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     <>
       {expanded && expandedNav}
       <div
-        className="leftPanelProfile hover: flex cursor-pointer items-center justify-center gap-3 border-t border-t-blackLighter p-2.5 hover:bg-[#333333]"
+        className="leftPanelProfile hover: flex cursor-pointer items-center justify-center gap-3 border-t border-t-blackLighter p-2.5 hover:bg-blackLight"
         onClick={() => setExpanded(!expanded)}
       >
         <Image
