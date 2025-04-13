@@ -24,11 +24,11 @@ interface KanbanTaskProps {
 
 const KanbanTask = ({ id, title, description, tags, assignees, dueDate, onClick, images }: KanbanTaskProps) => {
   return (
-    <div className="mb-3 cursor-pointer rounded-lg bg-[#1a1a1a] p-4 transition-colors hover:bg-[#252525]" onClick={onClick}>
+    <div className="mb-3 cursor-pointer rounded-lg bg-[#151515] p-5 border border-blackLighter transition-colors hover:bg-blackLight" onClick={onClick}>
       <div className="flex flex-col gap-2">
-        <h3 className="truncate font-medium text-white">{title}</h3>
+        <h3 className="truncate font-semibold text-white">{title}</h3>
 
-        {description && <p className="line-clamp-3 text-sm text-gray-400">{description}</p>}
+        {description && <p className="line-clamp-3 font-medium text-sm text-white/75">{description}</p>}
 
         {tags.length > 0 && (
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -95,12 +95,12 @@ const KanbanColumn = ({ id, title, tasks, onAddTask, onTaskClick }: KanbanColumn
     <div className="flex h-full w-72 flex-shrink-0 flex-col rounded-lg p-3">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="font-medium text-white">{title}</h2>
-        <span className="text-sm text-gray-400">{tasks.length}</span>
+        <span className="text-sm text-white/50">{tasks.length}</span>
       </div>
 
       {/* Add task button moved to top, under the title */}
       <Button
-        className="mb-3 w-full justify-center rounded-lg bg-[#1e1e1e] hover:bg-[#252525]"
+        className="mb-3 p-5 w-full text-sm font-bold justify-center rounded-lg bg-[#151515] hover:bg-blackLight border border-blackLighter"
         onPress={onAddTask}
         startContent={<PlusIcon className="h-4 w-4" />}
         size="sm"
@@ -189,8 +189,8 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
 
   return (
     <>
-      <div className="flex h-full w-full flex-col bg-[#121212] text-white">
-        <div className="flex items-center justify-between border-b border-[#2a2a2a] p-4">
+      <div className="flex h-full w-full flex-col bg-black text-white">
+        <div className="flex items-center justify-between border-b border-blackLighter p-4">
           <h1 className="text-xl font-semibold">Front-end</h1>
           <div className="flex items-center space-x-2">
             <div className="flex -space-x-2">

@@ -245,7 +245,7 @@ export default function ProjectLeftPanelClient({
                     </div>
                   </nav>
                   {/* Channels */}
-                  <div className="mx-2.5 flex w-11/12 flex-col gap-1">
+                  <div className="flex flex-col gap-1">
                     {categoryChannels?.map((channel) => (
                       <ChannelItem
                         key={channel.id}

@@ -49,7 +49,7 @@ export default async function DiscussionBoard({ categoryID }: { categoryID: numb
   return (
     <>
       <div className="flex h-screen flex-col">
-        <nav className="flex justify-between border-b border-white/10 px-5 py-[1.247rem] text-white">
+        <nav className="flex justify-between border-b border-blackLighter px-5 py-[1.247rem] text-white">
           <h1 className="text-lg font-bold">Discussion</h1>
           <button>
             <OpenMemberListIcon size={25} />
@@ -59,14 +59,14 @@ export default async function DiscussionBoard({ categoryID }: { categoryID: numb
         <div className="flex">
           <main style={{ height: "calc(100vh - 70px)" }} className={`relative flex-1 overflow-y-auto px-5 text-white ${styles.scroll}`}>
             <nav className="flex items-center gap-5 py-5">
-              <button className="flex items-center gap-2 rounded-full border border-white/75 px-4 py-2 text-sm hover:bg-blackLight">
+              <button className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold bg-blackLight hover:bg-blackLighter">
                 Latest
                 <FaChevronDown />
               </button>
 
               <label
                 htmlFor="search"
-                className="group mx-auto flex flex-1 cursor-text items-center justify-center rounded-full border border-blackLight bg-blackLight pl-2.5 text-white duration-300 focus-within:border-white/50"
+                className="group mx-auto flex flex-1 cursor-text items-center justify-center rounded-full border border-blackLight bg-blackLight pl-2.5 text-white duration-300 focus-within:border-primary"
               >
                 <BiSearch className="text-xl text-white/50 duration-300 group-focus-within:text-white" />
                 <input type="text" name="search" id="search" className="flex-1 bg-transparent py-2 pl-2.5 outline-none placeholder:text-white/50" />
@@ -86,7 +86,7 @@ export default async function DiscussionBoard({ categoryID }: { categoryID: numb
                 >
                   <div
                     key={index}
-                    className="flex items-center justify-between rounded-lg border border-blackLight p-5 transition-colors duration-100 ease-in-out hover:cursor-pointer hover:bg-white/15"
+                    className="flex items-center justify-between rounded-lg border border-blackLighter p-5 transition-colors duration-100 ease-in-out bg-[#151515] hover:cursor-pointer hover:bg-blackLight"
                   >
                     <div className="flex gap-5">
                       <Image
@@ -100,11 +100,11 @@ export default async function DiscussionBoard({ categoryID }: { categoryID: numb
                         className="size-16 h-16 w-16 rounded-full bg-blackLight"
                       />
                       <div className="pr-5">
-                        <h1 className="text-2xl font-medium">{discussion?.discussion_name}</h1>
-                        <h2 className="text-xs text-white/75">
+                        <h1 className="text-xl font-bold">{discussion?.discussion_name}</h1>
+                        <h2 className="text-xs text-white/50">
                           {discussion?.profiles?.username} | created {formatDistanceToNow(new Date(discussion?.created_at), { addSuffix: true })}
                         </h2>
-                        <p className="mt-2 text-sm text-white/75">{discussion?.description}</p>
+                        <p className="mt-2 text-sm font-medium text-white/75">{discussion?.description}</p>
                       </div>
                     </div>
 
