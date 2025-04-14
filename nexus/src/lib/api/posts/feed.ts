@@ -848,4 +848,181 @@ export async function getFeedPosts(postIds: string[]): Promise<FeedPost[]> {
   }
 }
 
-// ... (rest of the code remains the same)
+/**
+ * Get a custom feed for a user with filtering options
+ * @param userId - The user ID to get the feed for
+ * @param filter - The type of posts to include ('posted', 'upvoted', 'bookmarked')
+ * @param limit - Maximum number of posts to return
+ * @param offset - Number of posts to skip (for pagination)
+ * @returns Array of posts with associated data
+ */
+export async function getCustomFeed(
+  userId: string,
+  filter: 'posted' | 'upvoted' | 'bookmarked',
+  limit: number = 10,
+  offset: number = 0
+): Promise<FeedPost[]> {
+  try {
+    const supabase = await createClient();
+    let postsData: any[] = [];
+    let postsError = null;
+
+    // Different query based on filter type
+    if (filter === 'posted') {
+      // Get posts created by the user
+      const response = await supabase
+        .from('posts')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1);
+      
+      postsData = response.data || [];
+      postsError = response.error;
+    } 
+    else if (filter === 'upvoted') {
+      // Get posts liked by the user
+      const { data: likedPosts, error: likedError } = await supabase
+        .from('post_likes')
+        .select('post_id')
+        .eq('user_id', userId);
+      
+      if (likedError) {
+        console.error('Error fetching liked posts:', likedError);
+        return [];
+      }
+
+      if (!likedPosts?.length) return [];
+
+      const postIds = likedPosts.map(like => like.post_id).filter(id => id !== null) as string[];
+      
+      const response = await supabase
+        .from('posts')
+        .select('*')
+        .in('id', postIds)
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1);
+      
+      postsData = response.data || [];
+      postsError = response.error;
+    } 
+    else if (filter === 'bookmarked') {
+      // Get posts bookmarked by the user
+      const { data: bookmarkedPosts, error: bookmarkedError } = await supabase
+        .from('bookmarks')
+        .select('post_id')
+        .eq('user_id', userId);
+      
+      if (bookmarkedError) {
+        console.error('Error fetching bookmarked posts:', bookmarkedError);
+        return [];
+      }
+
+      if (!bookmarkedPosts?.length) return [];
+
+      const postIds = bookmarkedPosts.map(bookmark => bookmark.post_id);
+      
+      const response = await supabase
+        .from('posts')
+        .select('*')
+        .in('id', postIds)
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1);
+      
+      postsData = response.data || [];
+      postsError = response.error;
+    }
+
+    if (postsError) {
+      console.error('Error fetching posts:', postsError);
+      return [];
+    }
+
+    if (!postsData?.length) return [];
+
+    // Get user IDs from posts to fetch profiles
+    const userIds = [...new Set(postsData.map(post => post.user_id).filter(id => id !== null) as string[])];
+    
+    // Get profiles for post authors
+    const { data: profiles, error: profilesError } = await supabase
+      .from('profiles')
+      .select('id, username, full_name, avatar_url')
+      .in('id', userIds);
+    
+    if (profilesError) {
+      console.error('Error fetching profiles:', profilesError);
+    }
+    
+    // Get likes and bookmarks for the current user
+    const { data: userLikes, error: likesError } = await supabase
+      .from('likes')
+      .select('post_id')
+      .eq('user_id', userId);
+    
+    if (likesError) {
+      console.error('Error fetching likes:', likesError);
+    }
+    
+    const { data: userBookmarks, error: bookmarksError } = await supabase
+      .from('bookmarks')
+      .select('post_id')
+      .eq('user_id', userId);
+    
+    if (bookmarksError) {
+      console.error('Error fetching bookmarks:', bookmarksError);
+    }
+    
+    // Get comment counts for posts
+    const postIds = postsData.map(post => post.id);
+    // First, count all comments for each post
+    const { data: commentData, error: commentsError } = await supabase
+      .from('comments')
+      .select('post_id')
+      .in('post_id', postIds);
+    
+    if (commentsError) {
+      console.error('Error fetching comments:', commentsError);
+    }
+    
+    // Calculate comment counts manually
+    const commentCounts: Record<string, number> = {};
+    commentData?.forEach(comment => {
+      if (comment.post_id) {
+        commentCounts[comment.post_id] = (commentCounts[comment.post_id] || 0) + 1;
+      }
+    });
+    
+    // Format and return the posts with user info and interaction data
+    return postsData.map(post => {
+      // Find author info
+      const author = profiles?.find(profile => profile.id === post.user_id);
+      
+      // Check if user has liked or bookmarked this post
+      const isLiked = userLikes?.some(like => like.post_id === post.id) || false;
+      const isBookmarked = userBookmarks?.some(bookmark => bookmark.post_id === post.id) || false;
+      
+      // Get comment count
+      const commentCount = commentCounts[post.id] || 0;
+      
+      return {
+        ...post,
+        author: author ? {
+          id: author.id,
+          username: author.username,
+          avatar_url: author.avatar_url,
+          full_name: author.full_name
+        } : undefined,
+        isLiked: isLiked,
+        isBookmarked: isBookmarked,
+        commentCount: commentCount,
+        // Add properties expected by FeedPost type
+        contentBlocks: post.contentBlocks || [],
+        has_liked: isLiked,
+        has_bookmarked: isBookmarked
+      } as FeedPost;
+    });
+  } catch (error) {
+    console.error('Error in getCustomFeed:', error);
+    return [];
+  }
+}

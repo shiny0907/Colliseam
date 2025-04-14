@@ -365,24 +365,19 @@ export async function updateKanbanTaskDirect({
         
         // Then add the new ones
         if (task.assignees.length > 0) {
-          const assigneeLinks = task.assignees.map((assignee: any) => {
+          // Process assignees one by one for better reliability
+          for (const assignee of task.assignees) {
             console.log("Processing assignee:", assignee);
             // Ensure we're getting the correct id - some might use id, others user_id
             const userId = assignee.id || assignee.user_id;
             console.log("Using user ID:", userId);
             
-            return {
-              task_id: taskIdNum,
-              user_id: parseIntSafe(userId),
-            };
-          });
-          
-          console.log("Inserting assignee links:", assigneeLinks);
-          const { data, error } = await supabase.from("kanban_task_assignee").insert(assigneeLinks);
-          if (error) {
-            console.error("Error inserting assignees:", error);
-          } else {
-            console.log("Successfully inserted assignees:", data);
+            if (userId) {
+              const result = await addTaskAssignee(taskIdNum, userId);
+              if (!result.success) {
+                console.error(`Failed to add assignee ${userId} to task ${taskIdNum}:`, result.error);
+              }
+            }
           }
         }
       } else {
@@ -434,24 +429,19 @@ export async function updateKanbanTaskDirect({
       if (task.assignees && Array.isArray(task.assignees) && task.assignees.length > 0) {
         console.log("Processing assignees for new task:", task.assignees);
         
-        const assigneeLinks = task.assignees.map((assignee: any) => {
+        // Process assignees one by one for better reliability
+        for (const assignee of task.assignees) {
           console.log("Processing assignee:", assignee);
           // Ensure we're getting the correct id - some might use id, others user_id
           const userId = assignee.id || assignee.user_id;
           console.log("Using user ID:", userId);
           
-          return {
-            task_id: createdTask.id,
-            user_id: parseIntSafe(userId),
-          };
-        });
-        
-        console.log("Inserting assignee links:", assigneeLinks);
-        const { data, error } = await supabase.from("kanban_task_assignee").insert(assigneeLinks);
-        if (error) {
-          console.error("Error inserting assignees:", error);
-        } else {
-          console.log("Successfully inserted assignees:", data);
+          if (userId) {
+            const result = await addTaskAssignee(createdTask.id, userId);
+            if (!result.success) {
+              console.error(`Failed to add assignee ${userId} to task ${createdTask.id}:`, result.error);
+            }
+          }
         }
       } else {
         console.log("No assignees for new task");
@@ -688,6 +678,38 @@ export async function initializeKanbanBoard({ channelId, userId, name = "Kanban 
   } catch (error) {
     console.error("Error initializing kanban board:", error);
     return { error };
+  }
+}
+
+export async function addTaskAssignee(taskId: string | number, userId: string | number) {
+  try {
+    const supabase = await createClient();
+    
+    // Convert taskId to number, but keep userId as string since that's what the table expects
+    const taskIdNum = typeof taskId === 'string' ? parseInt(taskId, 10) : taskId;
+    // If userId is a number, convert it to string
+    const userIdStr = userId.toString();
+    
+    console.log("Adding assignee to task", { taskId: taskIdNum, userId: userIdStr });
+    
+    // Insert the relationship
+    const { data, error } = await supabase
+      .from("kanban_task_assignee")
+      .insert({
+        task_id: taskIdNum,
+        user_id: userIdStr
+      });
+    
+    if (error) {
+      console.error("Failed to add assignee:", error);
+      return { success: false, error };
+    }
+    
+    console.log("Assignee added successfully", data);
+    return { success: true, data };
+  } catch (error) {
+    console.error("Error in addTaskAssignee:", error);
+    return { success: false, error };
   }
 }
 
