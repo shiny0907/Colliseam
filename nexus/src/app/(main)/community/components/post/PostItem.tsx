@@ -245,11 +245,11 @@ export default function PostItem({ post }: { post: FeedPost }) {
 
   return (
     <>
-      <div className="shrink-0 overflow-hidden rounded-lg border border-blackLighter bg-blackLight/50">
+      <div className="shrink-0 overflow-hidden rounded-xl border border-blackLighter bg-[#151515]">
         {/* Post Header - Author Info */}
-        <div className="flex items-center gap-3 p-4">
+        <div className="flex items-center gap-3 p-5">
           <Link href={`/profile/${post.author.username}`}>
-            <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-gray-600">
+            <div className="relative h-10 w-10 overflow-hidden rounded-full border border-blackLighter">
               <Image
                 src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${post.author.avatar_url}`}
                 alt={post.author.username}
@@ -261,11 +261,11 @@ export default function PostItem({ post }: { post: FeedPost }) {
           </Link>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <Link href={`/profile/${post.author.username}`} className="font-medium text-white hover:underline">
+              <Link href={`/profile/${post.author.username}`} className="font-semibold text-white hover:underline">
                 {post.author.username}
               </Link>
             </div>
-            <span className="text-xs font-bold text-white/50">
+            <span className="text-xs font-medium text-white/50">
               <ReactTimeago date={post.created_at} />
             </span>
           </div>
@@ -273,9 +273,9 @@ export default function PostItem({ post }: { post: FeedPost }) {
         </div>
 
         {/* Post Main Content */}
-        <div className="px-4 pb-2">
+        <div className="px-5">
           <div className={`${expanded ? "" : "relative max-h-96 overflow-hidden"}`}>
-            <h1 className="font-bold text-white">{post.title}</h1>
+            <h1 className="font-semibold text-white">{post.title}</h1>
             <PostRenderer contentBlocks={post.contentBlocks} />
 
             {/* Show gradient overlay and Read All button if content is long */}
@@ -297,12 +297,12 @@ export default function PostItem({ post }: { post: FeedPost }) {
         </div>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2 px-4 pb-3">
+        <div className="flex flex-wrap gap-2 px-5">
           {tags.map((tag, index) => (
             <Link
               key={index}
               href={`/tag/${tag}`}
-              className="rounded-full bg-gray-800 px-2.5 py-1 text-xs text-blue-400 transition-colors hover:bg-gray-700"
+              className="rounded-full bg-primary/15 px-2.5 py-1.5 text-xs text-primary hover:bg-primary/50"
             >
               {tag}
             </Link>
@@ -310,31 +310,31 @@ export default function PostItem({ post }: { post: FeedPost }) {
         </div>
 
         {/* Post Actions */}
-        <div className="flex items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-6 text-gray-400">
+        <div className="flex items-center justify-between p-5">
+          <div className="flex items-center gap-5 text-white/75">
             <button
-              className={`group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+              className={`group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
               onClick={handleUpvote}
               disabled={!user || isLikeLoading}
             >
               <Upvote upvoteState={upvoted} size="20px" />
-              <span className={`text-sm ${upvoted ? "text-primary" : "text-white/50 group-hover:text-primary"}`}>
+              <span className={`text-sm ${upvoted ? "text-primary px-1" : "text-white/75 group-hover:text-primary px-1"}`}>
                 {likeCount > 0 ? likeCount.toLocaleString() : ""}
               </span>
             </button>
-            <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1" onClick={handleCommentClick}>
+            <button className="group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2" onClick={handleCommentClick}>
               <Comment size="20px" />
-              <span className="text-sm text-gray-400 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : ""}</span>
+              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : ""}</span>
             </button>
-            <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1">
+            <button className="group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2">
               <Share size="20px" />
-              <span className="text-sm text-gray-400 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : ""}</span>
+              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : ""}</span>
             </button>
           </div>
 
           {/* Bookmark button */}
           <button
-            className={`group text-gray-400 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+            className={`group flex items-center rounded-full hover:bg-primary/15 bg-blackLight px-2 py-2 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
             onClick={handleBookmark}
             disabled={!user || isBookmarkLoading}
           >

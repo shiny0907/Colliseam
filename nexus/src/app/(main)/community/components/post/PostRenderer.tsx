@@ -24,7 +24,7 @@ export default function PostRenderer({ contentBlocks, className = '' }: PostRend
   const sortedBlocks = [...contentBlocks].sort((a, b) => a.position - b.position);
 
   return (
-    <div className={`post-content space-y-4 ${className}`}>
+    <div className={`post-content ${className}`}>
       {sortedBlocks.map((block, index) => {
         // Render text block
         if (block.type === 'text') {
@@ -34,7 +34,7 @@ export default function PostRenderer({ contentBlocks, className = '' }: PostRend
           return (
             <div key={block.id || `text-${index}`} className="text-block">
               {paragraphs.map((paragraph, pIndex) => (
-                <p key={`p-${index}-${pIndex}`} className="text-white mb-2">
+                <p key={`p-${index}-${pIndex}`} className="text-white mb-3">
                   {paragraph}
                 </p>
               ))}
@@ -49,7 +49,7 @@ export default function PostRenderer({ contentBlocks, className = '' }: PostRend
               <img 
                 src={block.content} 
                 alt="Post media" 
-                className="rounded-md max-w-full max-h-96 object-contain"
+                className="rounded-md max-w-full max-h-96 object-contain border border-blackLighter"
               />
             </div>
           );
