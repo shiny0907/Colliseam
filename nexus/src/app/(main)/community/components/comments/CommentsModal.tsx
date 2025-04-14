@@ -8,7 +8,8 @@ import { useProfile } from "@/lib/store/zustand/user";
 import { FiX, FiSend, FiMessageSquare, FiCornerDownRight } from "react-icons/fi";
 import { BlackLightInput } from "@/ui/standards/Inputs";
 import { BlueLoadingSpinner } from "@/ui/Loading";
-import { Comment } from "@/lib/api/posts/comments";
+import { Comment } from "@/lib/api/posts/comments-client";
+import { getPostComments, createComment, deleteComment } from "@/lib/api/posts/comments-client";
 import ReactTimeAgo from "react-timeago";
 import CommentItem from "@/app/(main)/community/components/comments/CommentItem";
 
@@ -56,14 +57,8 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
       setIsLoading(true);
       setError(null);
 
-      // Replace with your actual API call to fetch comments
-      const response = await fetch(`/api/posts/${postId}/comments`);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch comments");
-      }
-
-      const data = await response.json();
+      // Use the client-side function instead of a fetch call
+      const data = await getPostComments(postId);
       setComments(data);
     } catch (err) {
       console.error("Error fetching comments:", err);
@@ -109,58 +104,50 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
         replies: [],
       };
 
-      // If this is a reply, add it to the parent's replies
+      // Add the comment to our local state first for optimistic UI
       if (replyTo) {
-        // Clone the current comments deeply to avoid mutating state directly
-        const updatedComments = [...comments];
+        setComments((prevComments) => {
+          // Create a deep copy of the previous comments
+          const updatedComments = JSON.parse(JSON.stringify(prevComments));
+          const findAndAddReply = (commentsArr: Comment[], reply: Comment): boolean => {
+            for (let i = 0; i < commentsArr.length; i++) {
+              const comment = commentsArr[i];
 
-        // Find the parent comment in the top-level comments
-        const findAndAddReply = (commentsArr: Comment[], reply: Comment): boolean => {
-          for (let i = 0; i < commentsArr.length; i++) {
-            const comment = commentsArr[i];
-
-            // If this is the parent, add the reply to its replies
-            if (comment.id === reply.parent_id) {
-              comment.replies = [...(comment.replies || []), reply];
-              return true;
-            }
-
-            // If not, check its replies recursively
-            if (comment.replies && comment.replies.length > 0) {
-              if (findAndAddReply(comment.replies, reply)) {
+              // If this is the parent, add the reply to its replies
+              if (comment.id === reply.parent_id) {
+                comment.replies = [...(comment.replies || []), reply];
                 return true;
               }
+
+              // If not, check its replies recursively
+              if (comment.replies && comment.replies.length > 0) {
+                if (findAndAddReply(comment.replies, reply)) {
+                  return true;
+                }
+              }
             }
-          }
-          return false;
-        };
+            return false;
+          };
 
-        // Add the reply to the parent's replies
-        findAndAddReply(updatedComments, optimisticComment);
-        setComments(updatedComments);
+          findAndAddReply(updatedComments, optimisticComment);
+          return updatedComments;
+        });
       } else {
-        // This is a top-level comment, add it to the comments array
-        setComments((prev) => [...prev, optimisticComment]);
+        setComments((prevComments) => [...prevComments, optimisticComment]);
       }
 
+      // Reset input field
       setNewComment("");
-      setReplyTo(null);
-
-      // Replace with your actual API call to add a comment
-      const response = await fetch(`/api/posts/${postId}/comments`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          content: newComment,
-          parentId,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to post comment");
+      if (replyTo) {
+        setReplyTo(null);
       }
+
+      // Actually submit the comment using client-side function
+      const createdComment = await createComment(
+        postId,
+        newComment.trim(),
+        parentId
+      );
 
       // Fetch the updated comments
       fetchComments();
@@ -191,42 +178,31 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
 
   // Delete a comment
   const handleDeleteComment = async (commentId: string) => {
-    if (!user) return;
-
-    // Store original comments for restoration if needed
-    const originalComments = JSON.parse(JSON.stringify(comments));
     try {
-      // Optimistic update - remove the comment
-      setComments((prev) => {
-        const removeComment = (comments: Comment[]): Comment[] => {
-          return comments.filter((comment) => {
-            if (comment.id === commentId) {
-              return false;
-            }
-            if (comment.replies && comment.replies.length > 0) {
-              comment.replies = removeComment(comment.replies);
-            }
-            return true;
-          });
-        };
-
-        return removeComment(prev);
-      });
-
-      // Replace with your actual API call to delete a comment
-      const response = await fetch(`/api/posts/${postId}/comments/${commentId}`, {
-        method: "DELETE",
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to delete comment");
+      // First, optimistically remove the comment from the UI
+      const originalComments = [...comments];
+      
+      const removeComment = (comments: Comment[]): Comment[] => {
+        return comments
+          .filter((comment) => comment.id !== commentId)
+          .map((comment) => ({
+            ...comment,
+            replies: comment.replies ? removeComment(comment.replies) : [],
+          }));
+      };
+      
+      setComments(removeComment(comments));
+      
+      // Then make the API call to delete it
+      const success = await deleteComment(commentId);
+      
+      if (!success) {
+        // If the API call fails, restore the original comments state
+        setComments(originalComments);
+        console.error("Failed to delete comment");
       }
-    } catch (err) {
-      console.error("Error deleting comment:", err);
-      setError("Failed to delete comment. Please try again.");
-
-      // Restore the original comments if deletion failed
-      setComments(originalComments);
+    } catch (error) {
+      console.error("Error deleting comment:", error);
     }
   };
 
