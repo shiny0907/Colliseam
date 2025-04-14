@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createClient } from "@/utils/supabase/client";
 import { devtools } from "zustand/middleware";
-import { getFeedPosts, getUserFeed, FeedPost } from "@/lib/api/posts/feed";
+import { getFeedPosts, getGlobalFeed, FeedPost } from "@/lib/api/posts/feed";
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 
 export type PostBlock = {
@@ -62,8 +62,11 @@ export const usePostsStore = create<PostsState>()(
           
           const currentPage = refresh ? 0 : get().page;
           const offset = currentPage * limit;
-          // Get posts from the feed API
-          const feedPosts = await getUserFeed(userId, limit, offset);
+          
+          // Use getGlobalFeed to get ALL posts regardless of user
+          // This ensures we see posts from everyone
+          const feedPosts = await getGlobalFeed(limit, offset);
+          console.log(`Store fetched ${feedPosts.length} posts from global feed`);
           
           // Check if we have fewer posts than requested, indicating we're at the end
           const hasMore = feedPosts.length === limit;

@@ -12,7 +12,7 @@ import usePresenceStore from "@/lib/store/usePresenceStore";
 import useChatStore from "@/lib/store/useChatStore";
 
 // Icons
-import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg";
+import MessagePlus from "public/icons/messages-square_plus.svg";
 
 export default function MessagesLeftPanel() {
   const supabase = createClient();
@@ -158,8 +158,8 @@ export default function MessagesLeftPanel() {
 
   return (
     <>
-      <nav className="sticky top-0 z-0 flex h-screen w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
-        <div className="flex w-full flex-col text-white">
+      <nav className="scrollbar-thin sticky top-0 z-0 flex h-[calc(100vh-3rem)] w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
+        <div className="flex h-full w-full flex-col text-white">
           <div className="w-full border-b border-blackLighter p-5 pr-5">
             <Search />
           </div>
@@ -188,7 +188,7 @@ export default function MessagesLeftPanel() {
               ))}
             </div>
 
-            <div style={{ height: "calc(100vh - 280px)" }} className="scrollbar-thin flex flex-col space-y-2 overflow-y-auto">
+            <div className="scrollbar-thin flex h-[calc(100vh-280px)] flex-col space-y-2 overflow-y-auto">
               <div className="flex flex-col">
                 {loading ? (
                   <MessagesLeftPanelSkeleton />
@@ -203,7 +203,9 @@ export default function MessagesLeftPanel() {
                         href={`/messages/u/${otherParticipant?.username || chat.id}?type=${chat.type}&id=${btoa(chat.id)}`}
                         onClick={() => handleChatClick(chat.id)}
                         className={`flex items-center gap-3 p-5 hover:bg-blackLight dark:hover:bg-blackLight ${
-                          pathname === `/messages/u/${otherParticipant?.username || chat.id}` ? "bg-blackLighter hover:bg-blackLighter dark:bg-blackLighter" : ""
+                          pathname === `/messages/u/${otherParticipant?.username || chat.id}`
+                            ? "bg-blackLighter hover:bg-blackLighter dark:bg-blackLighter"
+                            : ""
                         }`}
                       >
                         <div className="relative">
@@ -238,7 +240,7 @@ export default function MessagesLeftPanel() {
                             )}
                           </div>
                           <div className="flex items-center gap-1">
-                            <p className="line-clamp-1 flex-1 font-medium text-sm text-white/75">
+                            <p className="line-clamp-1 flex-1 text-sm font-medium text-white/75">
                               {getTypingUsers(chat.id).size > 0
                                 ? `${Array.from(getTypingUsers(chat.id)).length} typing...`
                                 : chat.latestMessage?.content || "No messages yet"}

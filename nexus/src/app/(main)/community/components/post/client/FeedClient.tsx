@@ -13,6 +13,15 @@ export default function FeedClient({ user_id }: { user_id: string }) {
   // For infinite scroll - detect when user scrolls to the bottom
   const { ref, inView } = useInView();
 
+  // Load posts on initial render
+  useEffect(() => {
+    if (!isLoading && posts.length === 0) {
+      // Initial load of global posts - pass user_id only for like/bookmark state
+      fetchFeed(user_id, 10, 0, true);
+      console.log("FeedClient: Loading initial posts");
+    }
+  }, [isLoading, posts.length, fetchFeed, user_id]);
+
   // Set up real-time subscription
   useEffect(() => {
     if (user_id) {
@@ -28,13 +37,15 @@ export default function FeedClient({ user_id }: { user_id: string }) {
   // Handle infinite scroll - fetch more posts when user scrolls to the bottom
   useEffect(() => {
     if (inView && hasMore && !isLoading && user_id) {
+      console.log("FeedClient: Loading more posts via infinite scroll");
       fetchFeed(user_id, 10, posts.length, false);
     }
-  }, [inView, hasMore, isLoading, user_id, fetchFeed]);
+  }, [inView, hasMore, isLoading, user_id, fetchFeed, posts.length]);
 
   // Pull-to-refresh functionality
   const handleRefresh = () => {
     if (user_id && !isLoading) {
+      console.log("FeedClient: Refreshing posts");
       fetchFeed(user_id, 10, 0, true);
     }
   };

@@ -77,8 +77,167 @@ export type RecommendedPost = {
 };
 
 /**
+ * Helper to handle retries for database operations
+ */
+async function withRetry<T>(operation: () => Promise<T>, retries = 3, delay = 1000): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    // Check if we should retry (ECONNRESET or similar network errors)
+    const isNetworkError = 
+      error instanceof Error && 
+      (error.message.includes('ECONNRESET') || 
+       error.message.includes('aborted') ||
+       error.message.includes('network'));
+    
+    if (isNetworkError && retries > 0) {
+      console.log(`Network error, retrying... (${retries} attempts left)`);
+      // Wait for the specified delay
+      await new Promise(resolve => setTimeout(resolve, delay));
+      // Retry with one fewer retries
+      return withRetry(operation, retries - 1, delay * 1.5);
+    }
+    
+    // If it's not a network error or we're out of retries, rethrow
+    throw error;
+  }
+}
+
+/**
+ * Get ALL posts from everyone without any filtering
+ * To be used in the main feed
+ * @param limit - Maximum number of posts to return
+ * @param offset - Number of posts to skip (for pagination)
+ */
+export async function getGlobalFeed(
+  limit: number = 10,
+  offset: number = 0
+): Promise<FeedPost[]> {
+  try {
+    const supabase = await createClient();
+
+    // Get ALL posts with pagination - with retry logic
+    const { data: postsData, error: postsError } = await withRetry(async () => {
+      const response = await supabase
+        .from('posts')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1);
+      
+      console.log("Posts data:", response);
+      
+      return response;
+    });
+    
+
+    if (postsError) {
+      console.error('Error fetching global posts:', postsError);
+      return [];
+    }
+
+    if (!postsData || postsData.length === 0) {
+      console.log("No posts found in global feed");
+      return [];
+    }
+    
+    console.log(`Found ${postsData.length} posts in global feed query`);
+
+    // Extract post IDs and user IDs
+    const postIds = postsData.map((post: any) => post.id);
+    const userIds = [...new Set(postsData.map((post: any) => post.user_id).filter(Boolean))] as string[];
+
+    // Get profiles
+    const { data: profiles, error: profilesError } = await withRetry(async () => {
+      const response = await supabase
+        .from('profiles')
+        .select('id, username, full_name, avatar_url')
+        .in('id', userIds);
+      
+      return response;
+    });
+
+    if (profilesError) {
+      console.error('Error fetching profiles:', profilesError);
+      return [];
+    }
+
+    const profileRecords = profiles as unknown as ProfileRecord[];
+
+    // Get content blocks
+    const { data: contentBlocks, error: contentBlocksError } = await withRetry(async () => {
+      const response = await supabase
+        .from('content_blocks')
+        .select('*')
+        .in('post_id', postIds)
+        .order('position', { ascending: true });
+      
+      return response;
+    });
+
+    if (contentBlocksError) {
+      console.error('Error fetching content blocks:', contentBlocksError);
+      return [];
+    }
+
+    // Format posts with author and content blocks
+    return postsData.map((post: any) => {
+      // Find the profile for this post
+      const profile = profileRecords.find(p => p.id === post.user_id);
+      
+      // Get content blocks for this post
+      const postContentBlocks = contentBlocks
+        ? contentBlocks
+            .filter((block: any) => block.post_id === post.id)
+            .sort((a: any, b: any) => a.position - b.position)
+            .map((block: any) => ({
+              id: block.id,
+              type: block.type as "text" | "image",
+              content: block.content,
+              position: block.position,
+            }))
+        : [];
+      
+      // Return formatted post
+      return {
+        ...post,
+        author: profile ? {
+          user_id: profile.id,
+          username: profile.username,
+          full_name: profile.full_name,
+          avatar_url: profile.avatar_url,
+        } : undefined,
+        contentBlocks: postContentBlocks,
+        // Default to false since there's no user context
+        has_liked: false,
+        has_bookmarked: false,
+        like_count: post.like_count || 0,
+        comment_count: post.comment_count || 0,
+        bookmark_count: post.bookmark_count || 0,
+        share_count: post.share_count || 0,
+      } as FeedPost;
+    });
+  } catch (error) {
+    console.error('Error in getGlobalFeed:', error);
+    return [];
+  }
+}
+
+/**
+ * Get all posts without any user-specific filtering
+ * @param limit - Maximum number of posts to return
+ * @param offset - Number of posts to skip (for pagination)
+ * @returns Array of posts with basic data (no user-specific like/bookmark info)
+ */
+export async function getAllPosts(
+  limit: number = 10,
+  offset: number = 0
+): Promise<FeedPost[]> {
+  return getGlobalFeed(limit, offset);
+}
+
+/**
  * Get the feed of posts for a specific user
- * @param userId - The user ID to get the feed for
+ * @param userId - The user ID for likes/bookmarks context - does NOT filter posts by this user
  * @param limit - Maximum number of posts to return
  * @param offset - Number of posts to skip (for pagination)
  * @returns Array of posts with associated data
@@ -89,115 +248,54 @@ export async function getUserFeed(
   offset: number = 0
 ): Promise<FeedPost[]> {
   try {
+    // First, get all posts without user context
+    const allPosts = await getAllPosts(limit, offset);
+    
+    // If no posts or no user ID, return the posts as-is
+    if (!allPosts.length || !userId) return allPosts;
+    
     const supabase = await createClient();
-
-    // Get posts with pagination
-    const { data: postsData, error: postsError } = await supabase
-      .from('posts')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .range(offset, offset + limit - 1);
-
-    if (postsError) {
-      console.error('Error fetching posts:', postsError);
-      return [];
-    }
-
-    if (!postsData.length) return [];
-
-    // Extract post IDs and user IDs
-    const postIds = postsData.map(post => post.id);
-    const userIds = [...new Set(postsData.map(post => post.user_id))];
-
-    // Get profiles
-    const { data: profiles, error: profilesError } = await supabase
-      .from('profiles')
-      .select('id, username, full_name, avatar_url')
-      .in('id', userIds);
-
-    if (profilesError) {
-      console.error('Error fetching profiles:', profilesError);
-      return [];
-    }
-
-    const profileRecords = profiles as unknown as ProfileRecord[];
-
-    // Get content blocks
-    const { data: contentBlocks, error: contentBlocksError } = await supabase
-      .from('content_blocks')
-      .select('*')
-      .in('post_id', postIds)
-      .order('position', { ascending: true });
-
-    if (contentBlocksError) {
-      console.error('Error fetching content blocks:', contentBlocksError);
-      return [];
-    }
-
-    // Check if current user has liked or bookmarked any posts
-    let likedPosts: Record<string, boolean> = {};
-    let bookmarkedPosts: Record<string, boolean> = {};
-
-    // If the user is logged in, get their likes and bookmarks
-    const { data: likes } = await supabase
-      .from('post_likes')
-      .select('post_id')
-      .eq('user_id', userId)
-      .in('post_id', postIds);
-
-    if (likes) {
-      likedPosts = likes.reduce((acc, like) => {
-        acc[like.post_id] = true;
-        return acc;
-      }, {} as Record<string, boolean>);
-    }
-
-    const { data: bookmarks } = await supabase
-      .from('bookmarks')
-      .select('post_id')
-      .eq('user_id', userId)
-      .in('post_id', postIds);
-
-    if (bookmarks) {
-      bookmarkedPosts = bookmarks.reduce((acc, bookmark) => {
-        acc[bookmark.post_id] = true;
-        return acc;
-      }, {} as Record<string, boolean>);
-    }
-
-    // Combine data to create feed items
-    const feedPosts: FeedPost[] = postsData.map(post => {
-      const authorProfile = profileRecords.find(profile => profile.id === post.user_id);
-      const postContentBlocks = contentBlocks
-        .filter(block => block.post_id === post.id)
-        .sort((a, b) => a.position - b.position);
-
-      return {
-        id: post.id,
-        title: post.title || '',
-        created_at: post.created_at || new Date().toISOString(),
-        author: {
-          user_id: post.user_id,
-          username: authorProfile?.username || 'unknown',
-          full_name: authorProfile?.full_name ?? null,
-          avatar_url: authorProfile?.avatar_url ?? null,
-        },
-        contentBlocks: postContentBlocks.map(block => ({
-          id: block.id,
-          type: block.type as "text" | "image",
-          content: block.content,
-          position: block.position,
-        })),
-        like_count: post.like_count || 0,
-        comment_count: post.comment_count || 0,
-        bookmark_count: post.bookmark_count || 0,
-        share_count: post.share_count || 0,
-        has_liked: likedPosts[post.id] || false,
-        has_bookmarked: bookmarkedPosts[post.id] || false,
-      };
+    const postIds = allPosts.map(post => post.id);
+    
+    // Get the user's likes for these posts - with retry
+    const { data: likes } = await withRetry(async () => {
+      const response = await supabase
+        .from('post_likes')
+        .select('post_id')
+        .eq('user_id', userId)
+        .in('post_id', postIds);
+      
+      return response;
     });
-
-    return feedPosts;
+    
+    // Get the user's bookmarks for these posts - with retry
+    const { data: bookmarks } = await withRetry(async () => {
+      const response = await supabase
+        .from('bookmarks')
+        .select('post_id')
+        .eq('user_id', userId)
+        .in('post_id', postIds);
+      
+      return response;
+    });
+    
+    // Create lookup maps for quick access
+    const likedPosts = likes ? likes.reduce((acc, like) => {
+      acc[like.post_id] = true;
+      return acc;
+    }, {} as Record<string, boolean>) : {};
+    
+    const bookmarkedPosts = bookmarks ? bookmarks.reduce((acc, bookmark) => {
+      acc[bookmark.post_id] = true;
+      return acc;
+    }, {} as Record<string, boolean>) : {};
+    
+    // Add user-specific data to the posts
+    return allPosts.map(post => ({
+      ...post,
+      has_liked: !!likedPosts[post.id],
+      has_bookmarked: !!bookmarkedPosts[post.id],
+    }));
   } catch (error) {
     console.error('Error in getUserFeed:', error);
     return [];
