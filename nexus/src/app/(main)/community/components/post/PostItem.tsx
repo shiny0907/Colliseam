@@ -9,6 +9,8 @@ import { Upvote, Comment, Share, Bookmark } from "@/app/(main)/ui/components/pos
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 import { useUser } from "@/lib/store/zustand/user";
 import ReactTimeago from "react-timeago";
+import CommentsModal from "@/app/(main)/community/components/comments/CommentsModal";
+import { Modal, ModalContent, useDisclosure } from "@heroui/react";
 
 interface FeedPost {
   id: string;
@@ -43,6 +45,8 @@ export default function PostItem({ post }: { post: FeedPost }) {
   const [likeCount, setLikeCount] = useState(post.like_count || 0);
   const [isLikeLoading, setIsLikeLoading] = useState(false);
   const [isBookmarkLoading, setIsBookmarkLoading] = useState(false);
+
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   // Handle upvote with optimistic UI update and API call
   const handleUpvote = async () => {
@@ -102,6 +106,11 @@ export default function PostItem({ post }: { post: FeedPost }) {
     }
   };
 
+  // Handle comment click
+  const handleCommentClick = () => {
+    onOpen();
+  };
+
   // Extract tags from post title or first text block (placeholder implementation)
   const tags = ["website", "comments", "ui/ux", "design"];
 
@@ -109,98 +118,117 @@ export default function PostItem({ post }: { post: FeedPost }) {
   const hasCodeBlock = post.contentBlocks.some((block) => block.type === "text" && block.content.includes("```"));
 
   return (
-    <div className="overflow-hidden rounded-lg border border-blackLighter bg-blackLight/50">
-      {/* Post Header - Author Info */}
-      <div className="flex items-center gap-3 p-4">
-        <Link href={`/profile/${post.author.username}`}>
-          <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-gray-600">
-            <Image
-              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${post.author.avatar_url}`}
-              alt={post.author.username}
-              fill
-              sizes="40px"
-              className="object-cover"
-            />
-          </div>
-        </Link>
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
-            <Link href={`/profile/${post.author.username}`} className="font-medium text-white hover:underline">
-              {post.author.username}
-            </Link>
-          </div>
-          <span className="text-xs font-bold text-white/50">
-            <ReactTimeago date={post.created_at} />
-          </span>
-        </div>
-      </div>
-
-      {/* Post Main Content */}
-      <div className="px-4 pb-2">
-        <div className={`${expanded ? "" : "relative max-h-96 overflow-hidden"}`}>
-          <PostRenderer contentBlocks={post.contentBlocks} />
-
-          {/* Show gradient overlay and Read All button if content is long */}
-          {!expanded && hasCodeBlock && <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-blackLight to-transparent"></div>}
-        </div>
-
-        {/* Read All button for long content */}
-        {hasCodeBlock && (
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="flex w-full items-center justify-center gap-2 border-t border-gray-800 py-3 text-sm text-gray-300 transition-colors hover:bg-gray-900"
-          >
-            {expanded ? "Show Less" : "Read All"}
-            <FiChevronDown className={`${expanded ? "rotate-180" : ""} transition-transform`} />
-          </button>
-        )}
-      </div>
-
-      {/* Tags */}
-      <div className="flex flex-wrap gap-2 px-4 pb-3">
-        {tags.map((tag, index) => (
-          <Link
-            key={index}
-            href={`/tag/${tag}`}
-            className="rounded-full bg-gray-800 px-2.5 py-1 text-xs text-blue-400 transition-colors hover:bg-gray-700"
-          >
-            {tag}
+    <>
+      <div className="overflow-hidden rounded-lg border border-blackLighter bg-blackLight/50">
+        {/* Post Header - Author Info */}
+        <div className="flex items-center gap-3 p-4">
+          <Link href={`/profile/${post.author.username}`}>
+            <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-gray-600">
+              <Image
+                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${post.author.avatar_url}`}
+                alt={post.author.username}
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
+            </div>
           </Link>
-        ))}
-      </div>
-
-      {/* Post Actions */}
-      <div className="flex items-center justify-between px-4 py-3">
-        <div className="flex items-center gap-6 text-gray-400">
-          <button
-            className={`group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
-            onClick={handleUpvote}
-            disabled={!user || isLikeLoading}
-          >
-            <Upvote upvoteState={upvoted} size="20px" />
-            <span className={`text-sm ${upvoted ? "text-primary" : "text-white/50 group-hover:text-primary"}`}>
-              {likeCount > 0 ? likeCount.toLocaleString() : ""}
+          <div className="flex flex-col">
+            <div className="flex items-center gap-2">
+              <Link href={`/profile/${post.author.username}`} className="font-medium text-white hover:underline">
+                {post.author.username}
+              </Link>
+            </div>
+            <span className="text-xs font-bold text-white/50">
+              <ReactTimeago date={post.created_at} />
             </span>
-          </button>
-          <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1">
-            <Comment size="20px" />
-            <span className="text-sm text-gray-400 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : ""}</span>
-          </button>
-          <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1">
-            <Share size="20px" />
-            <span className="text-sm text-gray-400 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : ""}</span>
-          </button>
+          </div>
         </div>
 
-        {/* Bookmark button */}
-        <button
-          className={`group text-gray-400 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
-          onClick={handleBookmark}
-          disabled={!user || isBookmarkLoading}
-        >
-          <Bookmark bookmarkState={bookmarked} size="20px" />
-        </button>
+        {/* Post Main Content */}
+        <div className="px-4 pb-2">
+          <div className={`${expanded ? "" : "relative max-h-96 overflow-hidden"}`}>
+            <PostRenderer contentBlocks={post.contentBlocks} />
+
+            {/* Show gradient overlay and Read All button if content is long */}
+            {!expanded && hasCodeBlock && (
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-blackLight to-transparent"></div>
+            )}
+          </div>
+
+          {/* Read All button for long content */}
+          {hasCodeBlock && (
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="flex w-full items-center justify-center gap-2 border-t border-gray-800 py-3 text-sm text-gray-300 transition-colors hover:bg-gray-900"
+            >
+              {expanded ? "Show Less" : "Read All"}
+              <FiChevronDown className={`${expanded ? "rotate-180" : ""} transition-transform`} />
+            </button>
+          )}
+        </div>
+
+        {/* Tags */}
+        <div className="flex flex-wrap gap-2 px-4 pb-3">
+          {tags.map((tag, index) => (
+            <Link
+              key={index}
+              href={`/tag/${tag}`}
+              className="rounded-full bg-gray-800 px-2.5 py-1 text-xs text-blue-400 transition-colors hover:bg-gray-700"
+            >
+              {tag}
+            </Link>
+          ))}
+        </div>
+
+        {/* Post Actions */}
+        <div className="flex items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-6 text-gray-400">
+            <button
+              className={`group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+              onClick={handleUpvote}
+              disabled={!user || isLikeLoading}
+            >
+              <Upvote upvoteState={upvoted} size="20px" />
+              <span className={`text-sm ${upvoted ? "text-primary" : "text-white/50 group-hover:text-primary"}`}>
+                {likeCount > 0 ? likeCount.toLocaleString() : ""}
+              </span>
+            </button>
+            <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1" onClick={handleCommentClick}>
+              <Comment size="20px" />
+              <span className="text-sm text-gray-400 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : ""}</span>
+            </button>
+            <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1">
+              <Share size="20px" />
+              <span className="text-sm text-gray-400 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : ""}</span>
+            </button>
+          </div>
+
+          {/* Bookmark button */}
+          <button
+            className={`group text-gray-400 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+            onClick={handleBookmark}
+            disabled={!user || isBookmarkLoading}
+          >
+            <Bookmark bookmarkState={bookmarked} size="20px" />
+          </button>
+        </div>
       </div>
-    </div>
+
+      <Modal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        size="2xl"
+        hideCloseButton
+        isDismissable={false}
+        scrollBehavior="inside"
+        classNames={{
+          backdrop: "bg-black/50 backdrop-blur-sm",
+          base: "bg-transparent shadow-none",
+        }}
+      >
+        <ModalContent>{(onClose) => <CommentsModal onClose={onClose} postId={post.id} />}</ModalContent>
+      </Modal>
+    </>
   );
 }
