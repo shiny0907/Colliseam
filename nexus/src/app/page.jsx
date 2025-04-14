@@ -57,7 +57,7 @@ export default function Home() {
       <main className="font-outfit relative bg-black text-white">
         <NavbarLanding />
 
-        <header className="font-outfit mb-6 flex h-[60vh] items-end justify-between px-10">
+        <header id="home" className="font-outfit mb-6 flex h-[60vh] items-end justify-between px-10">
           <h1 className="font-mont text-[5vw] font-semibold leading-tight">
             Find Collaborators.
             <br />
@@ -67,6 +67,9 @@ export default function Home() {
           </h1>
 
           <div className="flex w-[35vw] flex-col items-end gap-4">
+            {/* Early Access Tag */}
+            <span className="rounded-full bg-primary/15 px-3 py-1 text-sm font-medium text-primary">Join Early Access</span>
+
             <p className="font-outfit text-right text-2xl text-white/75">
               Join a network of developers and designers working on real-world projects. Gain experience, showcase your skills, and make meaningful
               connections.
@@ -80,7 +83,7 @@ export default function Home() {
               </Link>
 
               <Link href="/signup">
-                <SpecialButton borderWidth="border" bgColor="tranparent" borderColor="border-primary" textColor="text-primary">
+                <SpecialButton bgColor="bg-blackLight" textColor="text-white">
                   View Projects
                 </SpecialButton>
               </Link>
@@ -108,7 +111,7 @@ export default function Home() {
         <QuickfindSec />
 
         {/* Testimonial Section */}
-        <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
+        {/* <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
           <div className="text-center text-xl font-semibold 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
             <h1 className="font-mont my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h1>
           </div>
@@ -189,7 +192,7 @@ export default function Home() {
               <BiArrowBack className="size-4 rotate-180 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />
             </button>
           </div>
-        </section>
+        </section> */}
 
         <CTA />
 

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import ColliseamLogo from "public/brand/c_logo-withtextnbk.svg";
-import SpecialButton from "./SpecialButton";
 
 import { useLenis } from "@studio-freight/react-lenis";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
