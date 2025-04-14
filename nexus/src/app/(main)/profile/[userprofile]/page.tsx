@@ -15,6 +15,10 @@ type Props = {
 
 export default async function ProfilePage(props: Props) {
   const { userprofile } = await props.params;
+  if (userprofile === undefined) {
+    redirect("/login");
+  }
+  console.log("userprofile", userprofile);
   const supabase = await createClient();
   const {
     data: { user },
@@ -61,17 +65,6 @@ export default async function ProfilePage(props: Props) {
     throw profileError;
   }
 
-  if (profileData) {
-    console.log("User data loaded successfully!");
-  }
-  // } catch (error) {
-  //   console.log("Error loading user data! " + error);
-  // }
-
-  if (userprofile === "undefinied") {
-    redirect("/login");
-  }
-
   return (
     <>
       {profileExists ? (
@@ -79,7 +72,7 @@ export default async function ProfilePage(props: Props) {
           <BannerCard
             initialFollowing={!!followedUsers?.some((follower: any) => follower.follower_id === user.id)}
             isFollowedBy={!!followerUsers?.some((followed: any) => followed.followed_id === user.id)}
-            isSelf={user.id === user.id}
+            isSelf={user.id === profileData?.id}
           />
           <section className="flex min-h-screen gap-5">
             <BioCard

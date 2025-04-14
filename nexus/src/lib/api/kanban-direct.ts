@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient } from '@/utils/supabase/server';
+import { getProjectInfo } from '@/lib/api/projects';
 
 // Board Functions
 export async function getFullKanbanBoardDirect(boardId: string) {
@@ -713,7 +714,7 @@ export async function addTaskAssignee(taskId: string | number, userId: string | 
   }
 }
 
-export async function getTasks(user_id: string) {
+export async function getTasksByUserID(user_id: string) {
   try {
     /*
     name: "Landing",
@@ -723,16 +724,49 @@ export async function getTasks(user_id: string) {
     */
     const supabase = await createClient();
     
-    const { data: tasks, error: tasksError } = await supabase
-      .from("kanban_task")
-      .select("task_id, kanban_task!kanban_task_assignee_task_id_fkey(*)")
+    const { data: taskAssignments, error: tasksError } = await supabase
+      .from("kanban_task_assignee")
+      .select("task_id, kanban_task!kanban_task_assignee_task_id_fkey(id, title, due_date, priority, created_at, kanban_board!kanban_task_board_id_fkey(project_id))")
       .eq("user_id", user_id);
     
     if (tasksError) throw tasksError;
-    // @ts-expect-error
-    return { name: tasks.kanban_task.title, time: tasks.kanban_task.due_date, priority: tasks.kanban_task.priority, actions: "action", error: null };
+    
+    console.log("Raw task assignments:", taskAssignments);
+
+    // Create an array of promises
+    const taskPromises = taskAssignments.map(async assignment => {
+      const task = assignment.kanban_task;
+      const projectId = task?.kanban_board?.project_id;
+      
+      // Get project name safely
+      let projectName = "Project";
+      try {
+        if (projectId) {
+          const projectInfo = await getProjectInfo(projectId);
+          projectName = projectInfo?.name || "Project";
+        }
+      } catch (err) {
+        console.error("Error fetching project info:", err);
+      }
+      
+      return {
+        id: task?.id,
+        name: task?.title || "Untitled Task",
+        time: task?.due_date || "No due date",
+        priority: task?.priority || "medium",
+        actions: "action",
+        project: projectName
+      };
+    });
+
+    // Await all promises to resolve
+    const formattedTasks = await Promise.all(taskPromises);
+
+    console.log("Formatted tasks:", formattedTasks);
+    
+    return { tasks: formattedTasks, error: null };
   } catch (error){
-    console.error("Error feching tasks", error);
-    return { error };
+    console.error("Error fetching tasks", error);
+    return { tasks: [], error };
   }
 }

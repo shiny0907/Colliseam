@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { Select, SelectItem } from "@heroui/react";
 import { createClient } from "@/utils/supabase/client";
+import { storeUserSetupMetrics } from "@/lib/api/user/user_metrics";
 
 import Default from "public/images/default-jobs.jpg";
 import ConnectedNodes from "public/icons/profile-connected_nodes.svg";
@@ -14,6 +15,7 @@ import { IoIosSearch } from "react-icons/io";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { BlueLoadingSpinner } from "@/ui/Loading";
+import { updateProfileAvatar } from "@/lib/api/user/profile";
 
 export default function SetupProfile() {
   /*
@@ -152,56 +154,50 @@ export default function SetupProfile() {
     setQuestionNumber((prev) => prev + 1);
   }
   async function submit() {
-    if (!(await validateQuestion())) return;
+    setLoading(true);
 
     try {
       const supabase = createClient();
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
+      const { data } = await supabase.auth.getUser();
 
-      if (!user) throw userError;
-
-      let fileExtension = avatar?.name.split(".").pop();
-
-      let filePath = `${user?.id}-${Math.random()}.${fileExtension}`;
-      const { error: storageError } = await supabase.storage.from("avatars").upload(filePath, avatar!);
-      if (storageError) {
-        console.log("Error uploading avatar: ", storageError.message);
-        throw storageError;
+      if (!data.user) {
+        throw new Error("User not found");
       }
 
-      const { error: profileError } = await supabase.from("profiles").update({
-        display_name: displayname,
-        avatar_url: filePath,
-        skills: skills,
-        tags: tags,
-        setup: true,
+      const filePath = await updateProfileAvatar(data.user.id, avatar!);
+
+      // Update user's profile with setup data
+      await supabase
+        .from("profiles")
+        .update({
+          display_name: displayname,
+          username: username,
+          avatar_url: filePath,
+          setup: true,
+          skills,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", data?.user?.id!);
+
+      // Store detailed user metrics for personalization
+      await storeUserSetupMetrics(data?.user?.id!, {
+        role,
+        roleType,
+        skills,
+        tags,
+        projectPurpose,
+        developerYears,
+        designerYears,
+        projects,
       });
 
-      if (profileError) throw profileError;
-
-      const { error: dataPointsError } = await supabase.from("user_data_points").insert([
-        {
-          id: user?.id,
-          role: role,
-          skills: skills,
-          tags: tags,
-          interests: projects,
-          user_role: roleType,
-          years_experience: role === "Developer" ? developerYears : designerYears,
-          purpose: projectPurpose,
-          project_interests: projects.map((project: any) => project.name),
-        },
-      ]);
-
-      if (dataPointsError) throw dataPointsError;
+      toast.success("Profile updated successfully!");
+      setCreated(true);
     } catch (error) {
-      console.error("Error creating user profile and data points.", error);
+      toast.error("Error updating profile");
+      console.error(error);
+      setLoading(false);
     }
-
-    toast.success("Profile setup completed");
   }
 
   useEffect(() => {
@@ -265,9 +261,9 @@ export default function SetupProfile() {
           <SetupNames
             username={username}
             displayname={displayname}
+            avatar={avatar}
             setUsername={setUsername}
             setDisplayname={setDisplayname}
-            avatar={avatar}
             setAvatar={setAvatar}
           />
         )}

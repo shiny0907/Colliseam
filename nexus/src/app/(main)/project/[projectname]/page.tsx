@@ -16,10 +16,7 @@ type Props = {
 //   };
 // }
 
-export async function generateMetadata(
-  { params }: { params: Promise<{ projectname: string }> },
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ projectname: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { projectname } = await params;
 
   return {
@@ -34,6 +31,8 @@ export default async function ProjectPage({ params }: Props) {
   const { projectname } = await params;
 
   let projectExists = false;
+  const comingSoon = true;
+
   const { data: projectsData, error } = await supabase.from("projects").select("*");
 
   if (projectsData !== null) {
@@ -46,14 +45,14 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      {projectExists && (
+      {projectExists && !comingSoon && (
         <div className={`flex w-full justify-center`}>
           <Panel1 prjName={projectname} />
           <Panel2 prjName={projectname} />
         </div>
       )}
 
-      {projectExists === false && (
+      {projectExists === false && !comingSoon && (
         <div className="flex w-full flex-col items-center justify-center p-5">
           <div className="flex w-4/6 flex-col items-center text-center">
             <h1 className="text-3xl font-bold text-white">
@@ -70,6 +69,15 @@ export default async function ProjectPage({ params }: Props) {
               </Link>
               !
             </p>
+          </div>
+        </div>
+      )}
+
+      {comingSoon && (
+        <div className="flex w-full flex-col items-center justify-center p-5">
+          <div className="flex w-4/6 flex-col items-center text-center">
+            <h1 className="text-3xl font-bold text-white">Coming Soon</h1>
+            <p className="text-lg font-semibold text-white/75">This project is currently in development and will be available soon.</p>
           </div>
         </div>
       )}

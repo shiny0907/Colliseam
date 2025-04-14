@@ -37,12 +37,24 @@ export default function BannerCard({
   }, [followUpdated]);
 
   useEffect(() => {
-    if (profile?.avatar_url) {
-      fac.getColorAsync(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`).then((color) => {
-        setBannerBackground(color.hex);
-      });
+    // First check if we have a banner
+    if (profile?.banner_url) {
+      setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banner/${profile?.banner_url}`);
+    }
+    // If no banner, fall back to generating a color from avatar
+    else if (profile?.avatar_url) {
+      fac
+        .getColorAsync(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`)
+        .then((color) => {
+          setBannerBackground(color.hex);
+        })
+        .catch((error) => {
+          console.error("Error getting avatar color:", error);
+          setBannerBackground("#222222"); // Default fallback color
+        });
     } else {
-      setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banners/${profile?.banner_url}`);
+      // No banner or avatar available
+      setBannerBackground("#222222");
     }
   }, [profile?.banner_url, profile?.avatar_url]);
 
@@ -56,7 +68,11 @@ export default function BannerCard({
   return (
     <section
       style={{
-        background: bannerBackground ? (bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground) : "#000000",
+        background: bannerBackground
+          ? bannerBackground.startsWith("http")
+            ? `url(${bannerBackground}) center/cover no-repeat`
+            : bannerBackground
+          : "#000000",
       }}
       className="flex h-80 w-full rounded-2xl"
     >
@@ -65,7 +81,7 @@ export default function BannerCard({
       ) : (
         <div className="flex h-[22.5%] w-full items-center self-end rounded-b-2xl border border-blackLighter bg-black px-5 pt-3">
           <Image
-            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`}
+            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url || "default-avatar.png"}`}
             width={128}
             height={128}
             alt="Avatar"
@@ -78,7 +94,7 @@ export default function BannerCard({
           <div className="ml-auto flex pb-3">
             {isSelf ? (
               <button
-                onClick={() => router.push("/profile/edit")}
+                onClick={() => router.push("/settings/profile")}
                 className="mr-2 flex items-center rounded-full border border-white/50 px-4 py-2 text-sm font-bold text-white hover:bg-white hover:text-black"
               >
                 {/* <Edit size="1.5em" className="mr-1" /> */}

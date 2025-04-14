@@ -166,7 +166,7 @@ export default function ProjectLeftPanelClient({
   return (
     <>
       <aside className="scrollbar-thin h-full w-64 overflow-y-auto border-r border-blackLighter bg-black text-white">
-        <div className="flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
+        <div className="scrollbar-thin flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
           <div className="flex flex-col gap-5 p-2.5">
             {/* Static Links */}
             <div className="flex flex-col gap-1">

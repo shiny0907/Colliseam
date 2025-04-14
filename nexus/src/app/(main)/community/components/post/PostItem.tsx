@@ -35,7 +35,7 @@ interface FeedPost {
   has_bookmarked?: boolean;
 }
 
-export default function PostItem({ post }: { post: FeedPost }) {
+export default function PostItem({ post, className }: { post: FeedPost; className?: string }) {
   const { user } = useUser();
   const [expanded, setExpanded] = useState(false);
   const [upvoted, setUpvoted] = useState(post.has_liked || false);
@@ -245,7 +245,7 @@ export default function PostItem({ post }: { post: FeedPost }) {
 
   return (
     <>
-      <div className="shrink-0 overflow-hidden rounded-xl border border-blackLighter bg-[#151515]">
+      <div className={`shrink-0 overflow-hidden rounded-xl border border-blackLighter bg-[#151515] ${className}`}>
         {/* Post Header - Author Info */}
         <div className="flex items-center gap-3 p-5">
           <Link href={`/profile/${post.author.username}`}>
@@ -299,11 +299,7 @@ export default function PostItem({ post }: { post: FeedPost }) {
         {/* Tags */}
         <div className="flex flex-wrap gap-2 px-5">
           {tags.map((tag, index) => (
-            <Link
-              key={index}
-              href={`/tag/${tag}`}
-              className="rounded-full bg-primary/15 px-2.5 py-1.5 text-xs text-primary hover:bg-primary/50"
-            >
+            <Link key={index} href={`/tag/${tag}`} className="rounded-full bg-primary/15 px-2.5 py-1.5 text-xs text-primary hover:bg-primary/50">
               {tag}
             </Link>
           ))}
@@ -313,28 +309,32 @@ export default function PostItem({ post }: { post: FeedPost }) {
         <div className="flex items-center justify-between p-5">
           <div className="flex items-center gap-5 text-white/75">
             <button
-              className={`group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+              className={`group flex items-center gap-0.5 rounded-full bg-blackLight px-3 py-2 hover:bg-primary/15 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
               onClick={handleUpvote}
               disabled={!user || isLikeLoading}
             >
               <Upvote upvoteState={upvoted} size="20px" />
-              <span className={`text-sm ${upvoted ? "text-primary px-1" : "text-white/75 group-hover:text-primary px-1"}`}>
+              <span className={`text-sm ${upvoted ? "px-1 text-primary" : "px-1 text-white/75 group-hover:text-primary"}`}>
                 {likeCount > 0 ? likeCount.toLocaleString() : "0"}
               </span>
             </button>
-            <button className="group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2" onClick={handleCommentClick}>
+            <button className="group flex items-center gap-0.5 rounded-full bg-blackLight px-3 py-2 hover:bg-primary/15" onClick={handleCommentClick}>
               <Comment size="20px" />
-              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : "0"}</span>
+              <span className="px-1 text-sm text-white/75 group-hover:text-primary">
+                {post.comment_count ? post.comment_count.toLocaleString() : "0"}
+              </span>
             </button>
-            <button className="group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2">
+            <button className="group flex items-center gap-0.5 rounded-full bg-blackLight px-3 py-2 hover:bg-primary/15">
               <Share size="20px" />
-              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : "0"}</span>
+              <span className="px-1 text-sm text-white/75 group-hover:text-primary">
+                {post.share_count ? post.share_count.toLocaleString() : "0"}
+              </span>
             </button>
           </div>
 
           {/* Bookmark button */}
           <button
-            className={`group flex items-center rounded-full hover:bg-primary/15 bg-blackLight px-2 py-2 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+            className={`group flex items-center rounded-full bg-blackLight px-2 py-2 hover:bg-primary/15 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
             onClick={handleBookmark}
             disabled={!user || isBookmarkLoading}
           >

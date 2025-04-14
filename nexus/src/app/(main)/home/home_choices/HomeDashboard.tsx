@@ -1,24 +1,29 @@
 import { Suspense } from "react";
 import HomeDashboardSkeleton from "@/ui/skeleton/HomeDashboardSkeleton";
 import { createClient } from "@/utils/supabase/server";
-import ActivitySideNav from "@/app/(main)/home/components/ActivitySideNav";
 import { IoIosSearch } from "react-icons/io";
-
-import Link from "next/link";
-import Image from "next/image";
 
 import TaskTable from "@/app/(main)/project/components/TaskTable";
 
-import { RecentPosts } from "@/ui/standards/Cards";
+import PostItem from "@/app/(main)/community/components/post/PostItem";
+import { ProjectsCard } from "@/ui/standards/Cards";
+
+import { getTasksByUserID } from "@/lib/api/kanban-direct";
+import { getCustomFeed } from "@/lib/api/posts/feed";
+import { getPersonalizedRecommendations } from "@/lib/api/user/user_metrics";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomeDashboard() {
   const supabase = await createClient();
   let projects: any[] = [];
+  let reommendedProjects: any[] = [];
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  reommendedProjects = await getPersonalizedRecommendations(user?.id!, "projects");
 
   const { data: profileData, error: profileError } = await supabase.from("profiles").select("*").eq("id", user?.id!).single();
   if (profileError) {
@@ -41,6 +46,7 @@ export default async function HomeDashboard() {
     console.log("Error getting project data", memberOfProjectError);
   }
   console.log("Member of project data:", memberOfProjectData);
+
   if (memberOfProjectData && memberOfProjectData.length > 0) {
     // Extract projects from member data
     const memberProjects = memberOfProjectData.map((item) => item.projects);
@@ -59,6 +65,15 @@ export default async function HomeDashboard() {
       }
     }
   }
+
+  const { tasks, error } = await getTasksByUserID(user?.id!);
+  console.log("Tasks from getTasksByUserID:", tasks);
+
+  if (error) {
+    console.error("Error getting tasks (HomeDashboard):", error);
+  }
+
+  const posts = await getCustomFeed(user?.id!, "posted", 10);
 
   return (
     <Suspense fallback={<HomeDashboardSkeleton />}>
@@ -91,29 +106,56 @@ export default async function HomeDashboard() {
               <h1 className="text-2xl font-bold text-white">Projects</h1>
             </div>
             <div className="grid grid-flow-row grid-cols-2 gap-4 md:grid-cols-3">
-              {projects?.map((project) => <ProjectCard key={project.id} project={project} />)}
+              {projects?.map((project) => (
+                <ProjectsCard
+                  key={project.id}
+                  name={project.name}
+                  description={project.description}
+                  isPrivate={project.is_private}
+                  onGithub={project.on_github}
+                />
+              ))}
             </div>
           </DivTemplate>
 
           <DivTemplate>
             <div className="flex w-full items-end space-x-2">
               <h1 className="text-2xl font-bold text-white">Your Tasks</h1>
-              <p className="text-medium font-medium text-white/75">5</p>
+              <p className="text-medium font-medium text-white/75">{tasks?.length || 0}</p>
             </div>
-            <TaskTable />
+            <TaskTable tasks={tasks || []} />
           </DivTemplate>
 
           <DivTemplate>
             <div>
               <h1 className="text-2xl font-bold text-white">Recent Posts</h1>
             </div>
-            <div className="grid grid-flow-row grid-cols-2 gap-4 md:grid-cols-4">
-              {/* {projects?.map((project) => <RecentPosts key={project.id} username={project.owner} avatar_url={project.avatar_url} date={project.created_at} tags={project.tags} type={project.type} content={project.content} upvotes={project.upvotes} numComments={project.numComments} />)} */}
+            <div className="flex w-full shrink-0 gap-4 overflow-x-auto">
+              {posts.length > 0 && posts !== undefined ? (
+                posts.map((post) => (
+                  <div key={post.id} className="w-2/5">
+                    <PostItem post={post} />
+                  </div>
+                ))
+              ) : (
+                <p className="text-medium font-medium text-white/75">No posts found</p>
+              )}
             </div>
           </DivTemplate>
           <DivTemplate>
             <div>
               <h1 className="text-2xl font-bold text-white">Explore</h1>
+            </div>
+            <div className="grid grid-flow-row grid-cols-2 gap-4 md:grid-cols-3">
+              {reommendedProjects?.map((project) => (
+                <ProjectsCard
+                  key={project.id}
+                  name={project.name}
+                  description={project.description}
+                  isPrivate={project.is_private}
+                  onGithub={project.on_github}
+                />
+              ))}
             </div>
           </DivTemplate>
         </div>
@@ -125,26 +167,4 @@ export default async function HomeDashboard() {
 
 function DivTemplate({ children }: { children: React.ReactNode }) {
   return <div className="flex w-full flex-col space-y-4 py-8">{children}</div>;
-}
-
-function ProjectCard({ project }: { project: any }) {
-  return (
-    <Link
-      href={`/project/${project.name}`}
-      key={project.id}
-      className="w-max-[20rem] flex space-x-4 rounded-xl border border-blackLighter bg-[#151515] p-4 hover:bg-blackLight"
-    >
-      <Image
-        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/avatar.png`}
-        alt={project.name}
-        width={100}
-        height={100}
-        className="size-14 rounded-full"
-      />
-      <div>
-        <h1 className="text-lg font-bold text-white">{project.name}</h1>
-        <p className="text-sm font-semibold text-white/75">5 tasks</p>
-      </div>
-    </Link>
-  );
 }
