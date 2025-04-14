@@ -33,7 +33,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="border-t border-white/15 bg-[#151515] px-10 pt-10">
+    <footer id="contact" className="border-t border-white/15 bg-[#151515] px-10 pt-10">
       <main className="flex justify-between">
         <div>
           <h1 className="font-mont text-[3.2vw] font-semibold">Never miss what’s next</h1>

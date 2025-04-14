@@ -35,7 +35,7 @@ const NavbarLanding = () => {
       <nav className="flex w-full items-center justify-between rounded-full px-10 py-3 duration-300">
         <Image className="h-[35px] w-auto 2xl:h-[50px] 3xl:h-20" src={ColliseamLogo} alt="Colliseam Logo" />
         <ul className="flex gap-8 text-sm xl:text-lg 2xl:text-xl 3xl:text-2xl">
-          {["Why Us", "Features", "Quick Find", "Testimonials", "About"].map((link) => (
+          {["Why Us", "Features", "Quick Find", "Testimonials", "Contact"].map((link) => (
             <li
               key={link}
               className="cursor-pointer"
