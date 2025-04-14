@@ -19,7 +19,7 @@ export default async function Community() {
   }
   console.log("Profile Data:", profileData);
   return (
-    <div className="h-[calc(100vh-3rem)]">
+    <div className="scrollbar-thin h-[calc(100vh-3rem)]">
       <QuickPost user_id={user?.id || ""} username={profileData?.username!} avatar_url={profileData?.avatar_url!} />
       <Feed user_id={user?.id || ""} />
     </div>

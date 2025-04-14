@@ -111,8 +111,134 @@ export default function PostItem({ post }: { post: FeedPost }) {
     onOpen();
   };
 
-  // Extract tags from post title or first text block (placeholder implementation)
-  const tags = ["website", "comments", "ui/ux", "design"];
+  // Extract tags from post title and content
+  const extractTags = (): string[] => {
+    const commonWords = new Set([
+      "the",
+      "and",
+      "a",
+      "an",
+      "in",
+      "on",
+      "at",
+      "to",
+      "for",
+      "with",
+      "by",
+      "of",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "been",
+      "being",
+      "this",
+      "that",
+      "these",
+      "those",
+      "i",
+      "you",
+      "he",
+      "she",
+      "it",
+      "we",
+      "they",
+      "my",
+      "your",
+      "his",
+      "her",
+      "its",
+      "our",
+      "their",
+      "from",
+      "have",
+      "has",
+    ]);
+
+    // Get words from title
+    const titleWords = post.title
+      .toLowerCase()
+      .replace(/[^\w\s]/g, "") // Remove punctuation
+      .split(/\s+/) // Split by whitespace
+      .filter((word) => word.length > 3 && !commonWords.has(word));
+
+    // Get words from the first text content block (if exists)
+    let contentWords: string[] = [];
+    const firstTextBlock = post.contentBlocks.find((block) => block.type === "text");
+    if (firstTextBlock) {
+      contentWords = firstTextBlock.content
+        .toLowerCase()
+        .replace(/```[\s\S]*?```/g, "") // Remove code blocks
+        .replace(/[^\w\s]/g, "") // Remove punctuation
+        .split(/\s+/) // Split by whitespace
+        .filter((word) => word.length > 3 && !commonWords.has(word));
+    }
+
+    // Combine and deduplicate words
+    const allWords = [...new Set([...titleWords, ...contentWords])];
+
+    // Find tech-related words for better tags
+    const techKeywords = [
+      "react",
+      "javascript",
+      "typescript",
+      "node",
+      "html",
+      "css",
+      "nextjs",
+      "vue",
+      "angular",
+      "database",
+      "api",
+      "frontend",
+      "backend",
+      "fullstack",
+      "web",
+      "app",
+      "mobile",
+      "ui",
+      "ux",
+      "design",
+      "code",
+      "programming",
+      "developer",
+      "software",
+      "website",
+      "server",
+      "client",
+      "cloud",
+      "github",
+      "git",
+      "devops",
+      "aws",
+      "azure",
+      "deployment",
+      "docker",
+      "kubernetes",
+      "supabase",
+      "firebase",
+      "auth",
+      "authentication",
+      "state",
+      "components",
+      "hooks",
+      "redux",
+    ];
+
+    // Prioritize tech keywords from our content
+    const techTags = allWords.filter((word) => techKeywords.includes(word));
+
+    // If we have at least 2 tech tags, use those, otherwise use the first few words
+    if (techTags.length >= 2) {
+      return techTags.slice(0, 4);
+    } else {
+      // Combine tech tags with other significant words
+      return [...techTags, ...allWords.filter((word) => !techTags.includes(word))].slice(0, 4);
+    }
+  };
+
+  const tags = extractTags();
 
   // Find code blocks if any
   const hasCodeBlock = post.contentBlocks.some((block) => block.type === "text" && block.content.includes("```"));
@@ -143,11 +269,13 @@ export default function PostItem({ post }: { post: FeedPost }) {
               <ReactTimeago date={post.created_at} />
             </span>
           </div>
+          <div className="flex items-center gap-2"></div>
         </div>
 
         {/* Post Main Content */}
         <div className="px-4 pb-2">
           <div className={`${expanded ? "" : "relative max-h-96 overflow-hidden"}`}>
+            <h1 className="font-bold text-white">{post.title}</h1>
             <PostRenderer contentBlocks={post.contentBlocks} />
 
             {/* Show gradient overlay and Read All button if content is long */}

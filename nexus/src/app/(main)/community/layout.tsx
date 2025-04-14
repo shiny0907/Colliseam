@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-full w-full">
-      <div className="flex-grow overflow-x-hidden">{children}</div>
+      <div className="scrollbar-thin flex-grow overflow-x-hidden">{children}</div>
       <CommunitySideNav />
     </div>
   );

@@ -100,11 +100,11 @@ export async function togglePostLike(
 }
 
 /**
- * Toggle a user's bookmark on a post
- * @param postId The ID of the post to bookmark/unbookmark
- * @param userId The ID of the user performing the action
- * @param bookmarked Whether the post should be bookmarked (true) or unbookmarked (false)
- * @returns Success status
+ * Toggle bookmark status for a post
+ * @param postId ID of the post to bookmark/unbookmark
+ * @param userId ID of the user performing the action
+ * @param bookmarked Whether to bookmark (true) or unbookmark (false)
+ * @returns Operation success status
  */
 export async function togglePostBookmark(
   postId: string,
@@ -117,12 +117,12 @@ export async function togglePostBookmark(
     // Check if the user has already bookmarked the post
     const { data: existingBookmark, error: checkError } = await supabase
       .from('bookmarks')
-      .select('id')
+      .select('*')
       .eq('post_id', postId)
       .eq('user_id', userId)
-      .single();
+      .maybeSingle();
     
-    if (checkError && checkError.code !== 'PGRST116') { // Not found is ok
+    if (checkError) {
       console.error('Error checking bookmark status:', checkError);
       return { success: false };
     }

@@ -8,7 +8,7 @@ export default async function Feed({ user_id }: { user_id: string }) {
   const initialPosts = await getUserFeed(user_id, initialLimit, 0);
 
   return (
-    <div className="h-full">
+    <div className="scrollbar-thin h-full">
       {/* <QuickPost user_id={user_id} username={profileData.username!} avatar_url={profileData.avatar_url!} /> */}
       <FeedClient user_id={user_id} />
       <InitPosts posts={initialPosts} />

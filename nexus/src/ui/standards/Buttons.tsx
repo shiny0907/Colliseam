@@ -1,19 +1,39 @@
 import React from "react";
 export function PrimaryButton({
   children,
-  onClick,
   disabled,
   className,
+  ...props
 }: {
   children: React.ReactNode;
-  onClick?: () => void;
+  [key: string]: any;
   disabled?: boolean;
   className?: string;
 }) {
   return (
     <button
-      onClick={onClick}
-      className={`${disabled ? "disabled" : ""} hover:primaryHover rounded-full bg-primary px-3 py-2 text-base text-white ${className}`}
+      {...props}
+      className={`${disabled ? "disabled cursor-not-allowed opacity-50" : ""} hover:primaryHover rounded-full bg-primary px-3 py-2 text-base text-white ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+export function CancelButton({
+  children,
+  disabled,
+  className,
+  ...props
+}: {
+  children: React.ReactNode;
+  [key: string]: any;
+  disabled?: boolean;
+  className?: string;
+}) {
+  return (
+    <button
+      {...props}
+      className={`${disabled ? "disabled cursor-not-allowed opacity-50" : ""} hover:blackLighter rounded-full bg-blackLight px-3 py-2 text-base text-white ${className}`}
     >
       {children}
     </button>

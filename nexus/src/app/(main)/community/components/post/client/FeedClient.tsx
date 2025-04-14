@@ -81,7 +81,7 @@ export default function FeedClient({ user_id }: { user_id: string }) {
   }
 
   return (
-    <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-6 pb-12">
+    <div className="scrollbar-thin mx-auto mt-6 flex w-full max-w-2xl flex-col gap-6 overflow-y-auto pb-12">
       {/* Refresh button at the top */}
       <div className="flex justify-center">
         <button

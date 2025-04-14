@@ -7,10 +7,13 @@ import { useRouter } from "next/navigation";
 import { BlueLoadingSpinner } from "@/ui/Loading";
 import ProjectIcon from "public/icons/icon-folder_code.svg";
 import PostIcon from "public/icons/icon-flex_align_top_01.svg";
-import CreatePost from "@/app/(main)/ui/functionality/createpost/CreatePost";
 import AvatarChange from "@/ui/components/profile/AvatarChange";
 import { IoCheckmarkSharp } from "react-icons/io5";
 import TagInput from "@/ui/components/global/TagInput";
+import { BlackLightInput, PostInput, ContentBlock } from "@/ui/standards/Inputs";
+import { PrimaryButton, CancelButton } from "@/ui/standards/Buttons";
+import { createPost } from "@/lib/api/posts/post";
+import { useUser, useProfile } from "@/lib/store/zustand/user";
 
 export default function CreatePostOrProjectModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
@@ -174,13 +177,17 @@ function TransitionModal({
         <div className="flex-grow">{children}</div>
         <div className="flex justify-between">
           {questionNumber !== 2 && (
-            <button className="rounded-full bg-blackLight px-4 py-2  text-sm font-bold text-white" onClick={onClose}>
+            <button className="rounded-full bg-blackLight px-4 py-2 text-sm font-bold text-white" onClick={onClose}>
               Cancel
             </button>
           )}
           {questionNumber !== 2 && (
             <button
-              className={loading ? "disabled rounded-full bg-blackLighter px-4 py-2 text-sm font-bold text-white" : "rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"}
+              className={
+                loading
+                  ? "disabled rounded-full bg-blackLighter px-4 py-2 text-sm font-bold text-white"
+                  : "rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
+              }
               onClick={questionNumber === 2 ? submit : next}
             >
               {questionNumber === 2 ? "Submit" : "Next"}
@@ -201,7 +208,7 @@ function PostOrProjectModal({ choice, setChoice }: { choice: string; setChoice: 
         </div>
         <div className="flex h-full w-full items-center justify-center space-x-4">
           <div
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl bg-[#151515] border hover:bg-blackLight ${choice === "Post" ? "border-primary" : "border-blackLighter"}`}
+            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-[#151515] hover:bg-blackLight ${choice === "Post" ? "border-primary" : "border-blackLighter"}`}
           >
             <button onClick={() => setChoice("Post")} className="flex w-full flex-1 flex-col items-center justify-center space-y-4">
               <Image src={PostIcon} width={100} height={100} alt="Developer" />
@@ -210,7 +217,7 @@ function PostOrProjectModal({ choice, setChoice }: { choice: string; setChoice: 
           </div>
 
           <div
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl bg-[#151515] border hover:bg-blackLight ${choice === "Project" ? "border-primary" : "border-blackLighter"}`}
+            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-[#151515] hover:bg-blackLight ${choice === "Project" ? "border-primary" : "border-blackLighter"}`}
           >
             <button onClick={() => setChoice("Project")} className="flex w-full flex-1 flex-col items-center justify-center space-y-4">
               <Image src={ProjectIcon} width={100} height={100} alt="Designer" />
@@ -224,9 +231,199 @@ function PostOrProjectModal({ choice, setChoice }: { choice: string; setChoice: 
 }
 
 function PostModal({ onClose }: { onClose: () => void }) {
+  const { user } = useUser();
+  const { profile } = useProfile();
+  const [title, setTitle] = useState<string>("");
+  const [contentBlocks, setContentBlocks] = useState<ContentBlock[]>([]);
+  const [tags, setTags] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState<string>("");
+  const [isTagInputVisible, setIsTagInputVisible] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
+  // Add a tag to the list
+  const addTag = () => {
+    if (tagInput.trim() && !tags.includes(tagInput.trim())) {
+      setTags([...tags, tagInput.trim()]);
+      setTagInput("");
+    }
+  };
+
+  // Remove a tag from the list
+  const removeTag = (tagToRemove: string) => {
+    setTags(tags.filter((tag) => tag !== tagToRemove));
+  };
+
+  // Handle form submission
+  const handleSubmit = async () => {
+    if (!user || !profile) {
+      setError("You must be logged in to create a post");
+      return;
+    }
+
+    // Validate form
+    if (!title.trim()) {
+      setError("Post title is required");
+      return;
+    }
+
+    if (contentBlocks.length === 0 || !contentBlocks.some((block) => block.type === "text" && block.content.trim())) {
+      setError("Post content is required");
+      return;
+    }
+
+    if (tags.length === 0) {
+      setError("At least one tag is required");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      // Ensure we have properly sorted blocks
+      const sortedBlocks = [...contentBlocks].sort((a, b) => a.position - b.position);
+
+      // Create formatted content blocks to save
+      const formattedBlocks = sortedBlocks.map((block) => ({
+        type: block.type,
+        content: block.content,
+        position: block.position,
+      }));
+
+      const postId = await createPost({
+        title: title,
+        type: "text",
+        userId: user.id,
+        tagIds: tags, // Note: This would normally be tag IDs, not names
+        contentBlocks: formattedBlocks, // Send the formatted blocks with position
+      });
+
+      if (postId) {
+        // Reset form & close modal
+        onClose();
+
+        // Refresh the feed
+        router.refresh();
+      } else {
+        setError("Failed to create post");
+      }
+    } catch (err) {
+      setError("An error occurred while creating the post");
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <div>
-      <CreatePost closeCreatePost={onClose} />
+    <div className="flex h-full flex-col">
+      <div className="flex-1 overflow-y-auto p-4">
+        <h2 className="text-xl font-bold text-white">Create Post</h2>
+
+        <div className="mb-4 mt-2 flex items-center space-x-3">
+          <div className="relative overflow-hidden rounded-full">
+            {profile?.avatar_url ? (
+              <Image
+                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile.avatar_url}`}
+                alt={profile?.username || "User"}
+                width={40}
+                height={40}
+                className="size-10 rounded-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-gray-700">
+                <span className="text-sm font-medium text-white">{profile?.username?.[0]?.toUpperCase() || "?"}</span>
+              </div>
+            )}
+          </div>
+          <BlackLightInput
+            type="text"
+            placeholder="Post title..."
+            value={title}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)}
+            className="w-full rounded-full border border-blackLighter text-sm font-medium"
+          />
+        </div>
+
+        {/* Rich Content Editor */}
+        <div className="mb-4 w-full">
+          <PostInput
+            value={contentBlocks}
+            onChange={setContentBlocks}
+            placeholder="What would you like to share?"
+            className="w-full"
+            maxHeight="300px"
+          />
+        </div>
+
+        {/* Tags */}
+        <div className="mb-4 flex w-full flex-col space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              {isTagInputVisible ? (
+                <div className="flex items-center space-x-2">
+                  <BlackLightInput
+                    type="text"
+                    placeholder="Add tag"
+                    value={tagInput}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTagInput(e.target.value)}
+                    onKeyDown={(e: React.KeyboardEvent) => e.key === "Enter" && addTag()}
+                    className="w-32 rounded-full border border-blackLighter px-2 py-1 text-sm font-medium"
+                  />
+                  <button onClick={addTag} className="ml-1 rounded-full bg-primary px-3 py-1 text-sm text-white hover:bg-primary/80">
+                    Add
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={() => setIsTagInputVisible(true)}
+                  className="flex items-center space-x-1 rounded-full bg-blackLight px-3 py-1 text-sm text-white hover:bg-blackLighter"
+                >
+                  <span>+ Add Tags</span>
+                </button>
+              )}
+              <p className="text-xs text-gray-400">Minimum 1 tag required</p>
+            </div>
+          </div>
+
+          {/* Display tags */}
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <div key={tag} className="flex items-center rounded-full bg-gray-800 px-3 py-1 text-sm text-blue-400">
+                  {tag}
+                  <button onClick={() => removeTag(tag)} className="ml-2 text-gray-400 hover:text-white">
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Error message */}
+        {error && <p className="text-sm text-red-500">{error}</p>}
+      </div>
+
+      {/* Action buttons - now in a sticky footer */}
+      <div className="sticky bottom-0 border-t border-blackLighter bg-black p-4 shadow-lg">
+        <div className="flex justify-end space-x-3">
+          <CancelButton onClick={onClose} className="rounded-full bg-blackLight px-4 py-2 text-white hover:bg-blackLighter">
+            Cancel
+          </CancelButton>
+          <PrimaryButton
+            onClick={handleSubmit}
+            disabled={isSubmitting || !title.trim() || contentBlocks.length === 0 || tags.length === 0}
+            className={`rounded-full bg-primary px-4 py-2 text-white hover:bg-primary/80 ${
+              isSubmitting || !title.trim() || contentBlocks.length === 0 || tags.length === 0 ? "cursor-not-allowed opacity-50" : ""
+            }`}
+          >
+            {isSubmitting ? "Posting..." : "Create Post"}
+          </PrimaryButton>
+        </div>
+      </div>
     </div>
   );
 }
@@ -538,15 +735,12 @@ function ProjectModal({
             </div>
           </div>
           <div className="flex w-full justify-between">
-            <button onClick={onClose} className="rounded-full bg-blackLight px-4 py-2 text-white">
+            <PrimaryButton onClick={onClose} className="rounded-full bg-blackLight px-4 py-2 text-white">
               Cancel
-            </button>
-            <button
-              onClick={handleCreateProject}
-              className={`rounded-full bg-primary px-4 py-2 text-white ${loading ? "disabled cursor-not-allowed opacity-50" : ""}`}
-            >
+            </PrimaryButton>
+            <PrimaryButton onClick={handleCreateProject} disabled={loading} className={`rounded-full bg-primary px-4 py-2 text-white`}>
               Create
-            </button>
+            </PrimaryButton>
           </div>
         </div>
         {loading && <BlueLoadingSpinner />}
