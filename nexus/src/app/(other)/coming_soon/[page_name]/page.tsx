@@ -2,7 +2,7 @@ export default async function ComingSoon({ params }: { params: Promise<{ page_na
   const { page_name } = await params;
 
   return (
-    <div className="flex w-full flex-col items-center justify-center p-5">
+    <div className="flex h-screen w-full flex-col items-center justify-center p-5">
       <div className="flex w-4/6 flex-col items-center text-center">
         <h1 className="text-3xl font-bold text-white">Coming Soon</h1>
         <p className="text-lg font-semibold text-white/75">

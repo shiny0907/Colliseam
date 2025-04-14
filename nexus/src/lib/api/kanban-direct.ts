@@ -770,3 +770,44 @@ export async function getTasksByUserID(user_id: string) {
     return { tasks: [], error };
   }
 }
+
+export async function getProjectTasks(projectId: number) {
+  try {
+    const supabase = await createClient();
+    let projectTasks: any = {
+
+    };
+    
+    const { data: tasks, error: tasksError } = await supabase
+      .from("kanban_board")
+      .select("id, projects!kanban_board_project_id_fkey(id, name)")
+      .eq("project_id", projectId);
+    
+    if (tasksError) throw tasksError;
+
+    for (const task of tasks) {
+      const { data: taskAssignments, error: taskAssignmentsError } = await supabase
+        .from("kanban_task")
+        .select("id, title, due_date, created_at, priority ")
+        .eq("board_id", task.id);
+      
+      if (taskAssignmentsError) throw taskAssignmentsError;
+      
+      projectTasks.push( {
+        id: taskAssignments[0].id,
+        name: taskAssignments[0].title,
+        time: taskAssignments[0].due_date,
+        priority: taskAssignments[0].priority,
+        actions: "action",
+        project: task.projects.name,
+      });
+    }
+    
+    console.log("Raw tasks:", tasks);
+    
+    return { tasks, error: null };
+  } catch (error) {
+    console.error("Error fetching project tasks:", error);
+    return { tasks: [], error };
+  }
+}
