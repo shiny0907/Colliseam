@@ -1,11 +1,10 @@
 import { redirect } from "next/navigation";
 
-import ProfileDNE from "./ProfileDNE";
-import BannerCard from "../components/BannerCard";
-import BioCard from "../components/BioCard";
-import ProfileActivity from "../components/ProfileActivity";
+import ProfileDNE from "@/app/(main)/profile/[userprofile]/ProfileDNE";
+import BannerCard from "@/app/(main)/profile/components/BannerCard";
+import BioCard from "@/app/(main)/profile/components/BioCard";
+import ProfileActivity from "@/app/(main)/profile/components/ProfileActivity";
 import { createClient } from "@/utils/supabase/server";
-import { getPostIDs } from "@/lib/api/posts/post";
 import { getCustomFeed } from "@/lib/api/posts/feed";
 import { getProjects } from "@/lib/api/projects";
 
