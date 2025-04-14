@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-full w-full">
+    <div className="flex min-h-screen w-full overflow-y-hidden">
       <MessagesSidebar />
-      <div className="flex-grow">{children}</div>
+      <div className="flex-grow overflow-y-hidden">{children}</div>
     </div>
   );
 }

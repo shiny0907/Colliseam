@@ -319,16 +319,16 @@ export default function PostItem({ post }: { post: FeedPost }) {
             >
               <Upvote upvoteState={upvoted} size="20px" />
               <span className={`text-sm ${upvoted ? "text-primary px-1" : "text-white/75 group-hover:text-primary px-1"}`}>
-                {likeCount > 0 ? likeCount.toLocaleString() : ""}
+                {likeCount > 0 ? likeCount.toLocaleString() : "0"}
               </span>
             </button>
             <button className="group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2" onClick={handleCommentClick}>
               <Comment size="20px" />
-              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : ""}</span>
+              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : "0"}</span>
             </button>
             <button className="group flex items-center gap-0.5 rounded-full hover:bg-primary/15 bg-blackLight px-3 py-2">
               <Share size="20px" />
-              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : ""}</span>
+              <span className="text-sm text-white/75 px-1 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : "0"}</span>
             </button>
           </div>
 

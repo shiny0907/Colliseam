@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useUser } from "@/lib/store/zustand/user";
-import { createNotification, createBroadcastNotification } from "@/utils/notifications";
+import { createNotification, createBroadcastNotification } from "@/lib/api/notifications/notifications";
 import type { NotificationType, NotificationPriority } from "@/lib/types/notifications";
 
 const notificationTypes: NotificationType[] = [

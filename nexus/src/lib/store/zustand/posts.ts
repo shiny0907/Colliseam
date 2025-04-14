@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createClient } from "@/utils/supabase/client";
 import { devtools } from "zustand/middleware";
-import { getFeedPosts, getUserFeed, FeedPost } from "@/lib/api/posts/feed";
+import { getFeedPosts, getGlobalFeed, getFollowingFeed, getForYouFeed, getExploreFeed, FeedPost } from "@/lib/api/posts/feed";
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 
 export type PostBlock = {
@@ -30,6 +30,8 @@ type PostsState = {
   
   // Actions
   fetchFeed: (userId: string, limit?: number, page?: number, refresh?: boolean) => Promise<void>;
+  fetchFollowingFeed: (userId: string, limit?: number, page?: number, refresh?: boolean) => Promise<void>;
+  fetchExploreFeed: (userId: string, limit?: number, page?: number, refresh?: boolean) => Promise<void>;
   toggleLike: (postId: string, userId: string) => Promise<void>;
   toggleBookmark: (postId: string, userId: string) => Promise<void>;
   updatePost: (postId: string, updates: Partial<Post>) => void;
@@ -62,8 +64,10 @@ export const usePostsStore = create<PostsState>()(
           
           const currentPage = refresh ? 0 : get().page;
           const offset = currentPage * limit;
-          // Get posts from the feed API
-          const feedPosts = await getUserFeed(userId, limit, offset);
+          
+          // Use getForYouFeed for personalized content
+          const feedPosts = await getForYouFeed(userId, limit, offset);
+          console.log(`Store fetched ${feedPosts.length} posts from For You feed`);
           
           // Check if we have fewer posts than requested, indicating we're at the end
           const hasMore = feedPosts.length === limit;
@@ -78,6 +82,78 @@ export const usePostsStore = create<PostsState>()(
           console.error("Error fetching feed:", error);
           set({ 
             error: error instanceof Error ? error.message : "Failed to fetch posts",
+            isLoading: false 
+          });
+        }
+      },
+
+      fetchFollowingFeed: async (userId, limit = 10, page = 0, refresh = false) => {
+        if (get().isLoading) return;
+        
+        try {
+          set({ isLoading: true, error: null });
+          
+          // If refreshing, reset page to 0
+          if (refresh) {
+            set({ page: 0, posts: [] });
+          }
+          
+          const currentPage = refresh ? 0 : get().page;
+          const offset = currentPage * limit;
+          
+          // Get posts from followed users
+          const feedPosts = await getFollowingFeed(userId, limit, offset);
+          console.log(`Store fetched ${feedPosts.length} posts from Following feed`);
+          
+          // Check if we have fewer posts than requested, indicating we're at the end
+          const hasMore = feedPosts.length === limit;
+          
+          set((state) => ({
+            posts: refresh ? feedPosts : [...state.posts, ...feedPosts],
+            hasMore,
+            page: currentPage + 1,
+            isLoading: false,
+          }));
+        } catch (error) {
+          console.error("Error fetching following feed:", error);
+          set({ 
+            error: error instanceof Error ? error.message : "Failed to fetch posts from people you follow",
+            isLoading: false 
+          });
+        }
+      },
+
+      fetchExploreFeed: async (userId, limit = 10, page = 0, refresh = false) => {
+        if (get().isLoading) return;
+        
+        try {
+          set({ isLoading: true, error: null });
+          
+          // If refreshing, reset page to 0
+          if (refresh) {
+            set({ page: 0, posts: [] });
+          }
+          
+          const currentPage = refresh ? 0 : get().page;
+          const offset = currentPage * limit;
+          
+          // Get explore/trending posts
+          const feedPosts = await getExploreFeed(userId, limit, offset);
+          console.log(`Store fetched ${feedPosts.length} posts from Explore feed`);
+          
+          // Check if we have fewer posts than requested, indicating we're at the end
+          const hasMore = feedPosts.length === limit;
+          
+          set((state) => ({
+            posts: refresh ? feedPosts : [...state.posts, ...feedPosts],
+            hasMore,
+            page: currentPage + 1,
+            isLoading: false,
+          }));
+        } catch (error) {
+          console.error("Error fetching explore feed:", error);
+          set({ 
+            error: error instanceof Error ? error.message : "Failed to fetch trending posts",
             isLoading: false 
           });
         }
