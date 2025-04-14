@@ -8,6 +8,7 @@ import { FiChevronDown } from "react-icons/fi";
 import { Upvote, Comment, Share, Bookmark } from "@/app/(main)/ui/components/postIcons";
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 import { useUser } from "@/lib/store/zustand/user";
+import ReactTimeago from "react-timeago";
 
 interface FeedPost {
   id: string;
@@ -127,9 +128,10 @@ export default function PostItem({ post }: { post: FeedPost }) {
             <Link href={`/profile/${post.author.username}`} className="font-medium text-white hover:underline">
               {post.author.username}
             </Link>
-            <span className="text-xs text-gray-400">• {formatDistanceToNow(new Date(post.created_at), { addSuffix: true })}</span>
           </div>
-          {post.author.full_name && <span className="text-xs text-gray-400">{post.author.full_name}</span>}
+          <span className="text-xs font-bold text-white/50">
+            <ReactTimeago date={post.created_at} />
+          </span>
         </div>
       </div>
 

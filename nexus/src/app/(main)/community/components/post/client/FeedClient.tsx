@@ -1,53 +1,58 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getUserFeed } from "@/lib/api/posts/feed";
-import PostRenderer from "../PostRenderer";
-import Link from "next/link";
-import Image from "next/image";
-import { formatDistanceToNow } from "date-fns";
-import { avatar_link_template } from "@/lib/types/links";
+import { useEffect } from "react";
 import PostItem from "../PostItem";
-
-interface FeedPost {
-  id: string;
-  title: string;
-  created_at: string;
-  author: {
-    username: string;
-    avatar_url: string | null;
-    full_name: string | null;
-  };
-  contentBlocks: Array<{
-    id: string;
-    type: "text" | "image";
-    content: string;
-    position: number;
-  }>;
-}
+import { usePostsStore, Post } from "@/lib/store/zustand/posts";
+import { FiRefreshCw } from "react-icons/fi";
+import { useInView } from "react-intersection-observer";
+import { BlueLoadingSpinner } from "@/ui/Loading";
 
 export default function FeedClient({ user_id }: { user_id: string }) {
-  const [posts, setPosts] = useState<FeedPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { posts, isLoading, error, hasMore, fetchFeed, subscribeToRealtime, unsubscribeFromRealtime } = usePostsStore();
 
+  // For infinite scroll - detect when user scrolls to the bottom
+  const { ref, inView } = useInView();
+
+  // Set up real-time subscription
   useEffect(() => {
-    async function fetchPosts() {
-      try {
-        const fetchedPosts = await getUserFeed(user_id);
-        setPosts(fetchedPosts);
-      } catch (err) {
-        console.error("Error fetching posts:", err);
-        setError("Failed to load posts. Please try again later.");
-      } finally {
-        setLoading(false);
-      }
+    if (user_id) {
+      // Subscribe to real-time updates - these will complement server-loaded posts
+      subscribeToRealtime();
     }
 
-    fetchPosts();
-  }, [user_id]);
+    return () => {
+      unsubscribeFromRealtime();
+    };
+  }, [user_id, subscribeToRealtime, unsubscribeFromRealtime]);
 
-  if (loading) {
+  // Handle infinite scroll - fetch more posts when user scrolls to the bottom
+  useEffect(() => {
+    if (inView && hasMore && !isLoading && user_id) {
+      fetchFeed(user_id);
+    }
+  }, [inView, hasMore, isLoading, user_id, fetchFeed]);
+
+  // Pull-to-refresh functionality
+  const handleRefresh = () => {
+    if (user_id && !isLoading) {
+      fetchFeed(user_id, 10, 0, true);
+    }
+  };
+
+  if (error) {
+    return (
+      <div className="mx-auto mt-6 max-w-2xl rounded-lg bg-blackLight p-6 text-center">
+        <h2 className="mb-2 text-xl text-red-400">Error</h2>
+        <p className="text-white">{error}</p>
+        <button onClick={handleRefresh} className="mt-4 rounded-md bg-gray-800 px-4 py-2 transition-colors hover:bg-gray-700">
+          Try Again
+        </button>
+      </div>
+    );
+  }
+
+  // If no posts yet but still loading the first batch
+  if (posts.length === 0 && isLoading) {
     return (
       <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-4">
         {[1, 2, 3].map((i) => (
@@ -65,19 +70,8 @@ export default function FeedClient({ user_id }: { user_id: string }) {
     );
   }
 
-  if (error) {
-    return (
-      <div className="mx-auto mt-6 max-w-2xl rounded-lg bg-blackLight p-6 text-center">
-        <h2 className="mb-2 text-xl text-red-400">Error</h2>
-        <p className="text-white">{error}</p>
-        <button onClick={() => window.location.reload()} className="mt-4 rounded-md bg-gray-800 px-4 py-2 transition-colors hover:bg-gray-700">
-          Try Again
-        </button>
-      </div>
-    );
-  }
-
-  if (posts.length === 0) {
+  // If no posts and not loading anymore
+  if (posts.length === 0 && !isLoading) {
     return (
       <div className="mx-auto mt-6 max-w-2xl rounded-lg bg-blackLight p-6 text-center">
         <h2 className="mb-2 text-xl text-white">No Posts Yet</h2>
@@ -88,9 +82,32 @@ export default function FeedClient({ user_id }: { user_id: string }) {
 
   return (
     <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-6 pb-12">
-      {posts.map((post) => (
+      {/* Refresh button at the top */}
+      <div className="flex justify-center">
+        <button
+          onClick={handleRefresh}
+          disabled={isLoading}
+          className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-sm text-gray-400 transition-colors hover:bg-gray-800 hover:text-white disabled:opacity-50"
+        >
+          <FiRefreshCw className={`${isLoading ? "animate-spin" : ""}`} />
+          Refresh Feed
+        </button>
+      </div>
+
+      {/* Posts list */}
+      {posts.map((post: Post) => (
         <PostItem key={post.id} post={post} />
       ))}
+
+      {/* Loading indicator for infinite scroll */}
+      {isLoading && posts.length > 0 && (
+        <div className="flex justify-center p-4">
+          <BlueLoadingSpinner />
+        </div>
+      )}
+
+      {/* Invisible element to trigger infinite scroll */}
+      {hasMore && <div ref={ref} className="h-10" />}
     </div>
   );
 }

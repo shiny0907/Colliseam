@@ -118,14 +118,14 @@ export default function QuickPost({ user_id, username, avatar_url }: { user_id: 
             <div className="flex w-full justify-between">
               <div className="flex items-center space-x-2">
                 {isTagInputVisible ? (
-                  <div className="flex items-center">
+                  <div className="flex items-center space-x-2">
                     <BlackLightInput
                       type="text"
                       placeholder="Add tag"
                       value={tagInput}
                       onChange={(e: any) => setTagInput(e.target.value)}
                       onKeyDown={(e: any) => e.key === "Enter" && addTag()}
-                      className="w-32 rounded-lg border border-blackLighter px-2 py-1"
+                      className="w-32 rounded-full border border-blackLighter px-2 py-1"
                     />
                     <PrimaryButton onClick={addTag} className="ml-1 px-2 py-1 text-sm">
                       Add
