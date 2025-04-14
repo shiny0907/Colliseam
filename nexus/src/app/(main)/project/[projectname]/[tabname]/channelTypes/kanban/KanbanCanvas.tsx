@@ -24,11 +24,14 @@ interface KanbanTaskProps {
 
 const KanbanTask = ({ id, title, description, tags, assignees, dueDate, onClick, images }: KanbanTaskProps) => {
   return (
-    <div className="mb-3 cursor-pointer rounded-lg bg-[#151515] p-5 border border-blackLighter transition-colors hover:bg-blackLight" onClick={onClick}>
+    <div
+      className="mb-3 cursor-pointer rounded-lg border border-blackLighter bg-[#151515] p-5 transition-colors hover:bg-blackLight"
+      onClick={onClick}
+    >
       <div className="flex flex-col gap-2">
         <h3 className="truncate font-semibold text-white">{title}</h3>
 
-        {description && <p className="line-clamp-3 font-medium text-sm text-white/75">{description}</p>}
+        {description && <p className="line-clamp-3 text-sm font-medium text-white/75">{description}</p>}
 
         {tags.length > 0 && (
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -100,7 +103,7 @@ const KanbanColumn = ({ id, title, tasks, onAddTask, onTaskClick }: KanbanColumn
 
       {/* Add task button moved to top, under the title */}
       <Button
-        className="mb-3 p-5 w-full text-sm font-bold justify-center rounded-lg bg-[#151515] hover:bg-blackLight border border-blackLighter"
+        className="mb-3 w-full justify-center rounded-lg border border-blackLighter bg-[#151515] p-5 text-sm font-bold hover:bg-blackLight"
         onPress={onAddTask}
         startContent={<PlusIcon className="h-4 w-4" />}
         size="sm"
@@ -189,9 +192,9 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
 
   return (
     <>
-      <div className="flex h-full w-full flex-col bg-black text-white">
+      <div className="scrollbar-thin flex h-[calc(100vh-3rem)] w-full flex-col overflow-y-auto bg-black text-white">
         <div className="flex items-center justify-between border-b border-blackLighter p-4">
-          <h1 className="text-xl font-semibold">Front-end</h1>
+          {/* <h1 className="text-xl font-semibold">Front-end</h1> */}
           <div className="flex items-center space-x-2">
             <div className="flex -space-x-2">
               <Tooltip content="Shiny0907 (UI/UX Designer)">

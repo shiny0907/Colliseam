@@ -37,7 +37,7 @@ export default function CreateKanbanTask({ columnId, onClose }: CreateKanbanTask
   const [subtasks, setSubtasks] = useState<{ id: string; text: string; completed: boolean }[]>([]);
   const [projectMembers, setProjectMembers] = useState<{ id: string; username: string; avatar_url: string }[]>([]);
 
-  const { boards, currentBoardId, addTask } = useKanbanStore();
+  const { currentBoardId, addTask } = useKanbanStore();
   const supabase = createClientComponentClient();
   const params = useParams();
   const projectName = params.projectname as string;

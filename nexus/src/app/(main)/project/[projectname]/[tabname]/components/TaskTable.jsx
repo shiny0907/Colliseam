@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { HiDotsHorizontal } from "react-icons/hi";
 import Chip from "./Chip";
+import { useProfile } from "@/lib/store/zustand/user";
 
 import {
   Table,

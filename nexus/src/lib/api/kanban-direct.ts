@@ -353,6 +353,42 @@ export async function updateKanbanTaskDirect({
         }
       }
       
+      // If there are assignees, update them (remove existing, add new)
+      if (task.assignees && Array.isArray(task.assignees)) {
+        console.log("Processing assignees for existing task:", task.assignees);
+        
+        // First remove all existing assignee associations
+        await supabase
+          .from("kanban_task_assignee")
+          .delete()
+          .eq("task_id", taskIdNum);
+        
+        // Then add the new ones
+        if (task.assignees.length > 0) {
+          const assigneeLinks = task.assignees.map((assignee: any) => {
+            console.log("Processing assignee:", assignee);
+            // Ensure we're getting the correct id - some might use id, others user_id
+            const userId = assignee.id || assignee.user_id;
+            console.log("Using user ID:", userId);
+            
+            return {
+              task_id: taskIdNum,
+              user_id: parseIntSafe(userId),
+            };
+          });
+          
+          console.log("Inserting assignee links:", assigneeLinks);
+          const { data, error } = await supabase.from("kanban_task_assignee").insert(assigneeLinks);
+          if (error) {
+            console.error("Error inserting assignees:", error);
+          } else {
+            console.log("Successfully inserted assignees:", data);
+          }
+        }
+      } else {
+        console.log("No assignees to process for task:", taskId);
+      }
+      
       return { task: updatedTask, error: null };
     } else {
       // Create new task
@@ -392,6 +428,33 @@ export async function updateKanbanTaskDirect({
         }));
         
         await supabase.from("kanban_task_tag").insert(tagLinks);
+      }
+      
+      // If there are assignees, add them
+      if (task.assignees && Array.isArray(task.assignees) && task.assignees.length > 0) {
+        console.log("Processing assignees for new task:", task.assignees);
+        
+        const assigneeLinks = task.assignees.map((assignee: any) => {
+          console.log("Processing assignee:", assignee);
+          // Ensure we're getting the correct id - some might use id, others user_id
+          const userId = assignee.id || assignee.user_id;
+          console.log("Using user ID:", userId);
+          
+          return {
+            task_id: createdTask.id,
+            user_id: parseIntSafe(userId),
+          };
+        });
+        
+        console.log("Inserting assignee links:", assigneeLinks);
+        const { data, error } = await supabase.from("kanban_task_assignee").insert(assigneeLinks);
+        if (error) {
+          console.error("Error inserting assignees:", error);
+        } else {
+          console.log("Successfully inserted assignees:", data);
+        }
+      } else {
+        console.log("No assignees for new task");
       }
       
       return { task: createdTask, error: null };
@@ -624,6 +687,30 @@ export async function initializeKanbanBoard({ channelId, userId, name = "Kanban 
     };
   } catch (error) {
     console.error("Error initializing kanban board:", error);
+    return { error };
+  }
+}
+
+export async function getTasks(user_id: string) {
+  try {
+    /*
+    name: "Landing",
+    time: "Thurs 9:00PM",
+    priority: "mid",
+    actions: "action",
+    */
+    const supabase = await createClient();
+    
+    const { data: tasks, error: tasksError } = await supabase
+      .from("kanban_task")
+      .select("task_id, kanban_task!kanban_task_assignee_task_id_fkey(*)")
+      .eq("user_id", user_id);
+    
+    if (tasksError) throw tasksError;
+    // @ts-expect-error
+    return { name: tasks.kanban_task.title, time: tasks.kanban_task.due_date, priority: tasks.kanban_task.priority, actions: "action", error: null };
+  } catch (error){
+    console.error("Error feching tasks", error);
     return { error };
   }
 }
