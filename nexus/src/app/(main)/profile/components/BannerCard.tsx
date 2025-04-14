@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Loading from "../../ui/components/loading";
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
@@ -9,13 +10,22 @@ import { FaCheck } from "react-icons/fa6";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import { useFollowUpdate } from "@/app/(main)/utils/globalStates";
+import { useProfile } from "@/lib/store/zustand/user";
 
-export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, initialFollowing, isFollowedBy, isSelf }) {
-  const supabase = createClient();
+export default function BannerCard({
+  initialFollowing,
+  isFollowedBy,
+  isSelf,
+}: {
+  initialFollowing: boolean;
+  isFollowedBy: boolean;
+  isSelf: boolean;
+}) {
+  const { profile } = useProfile();
   const fac = new FastAverageColor();
   const router = useRouter();
 
-  const [bannerBackground, setBannerBackground] = useState(null);
+  const [bannerBackground, setBannerBackground] = useState<string | null>(null);
   const [disableButton, setDisableButton] = useState(false);
   const { followUpdated, setFollowUpdated } = useFollowUpdate();
   // const [dmCreated, setDmCreated] = useState(true);
@@ -27,81 +37,14 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
   }, [followUpdated]);
 
   useEffect(() => {
-    if (!bannerUrl) {
-      fac.getColorAsync(avatarUrl).then((color) => {
+    if (profile?.avatar_url) {
+      fac.getColorAsync(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`).then((color) => {
         setBannerBackground(color.hex);
       });
     } else {
-      setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banners/${bannerUrl}`);
+      setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banners/${profile?.banner_url}`);
     }
-  }, [bannerUrl, avatarUrl]);
-
-  const checkDMCreated = async () => {
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-    try {
-      // person you're trying to message is the recipient
-      // user who is recieving the message is the recipient
-
-      const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
-      const { data, error } = await supabase.from("active_messages").select("*").eq("recipient_id", profileData[0].id);
-
-      if (error) throw error;
-      if (profileError) throw profileError;
-
-      if (data.length > 0) {
-        disableBtn();
-        router.push(`/messages/u/${username}`);
-      } else {
-        goToCreateMessages();
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  async function goToCreateMessages() {
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-    try {
-      const { data: profileData, error: profileError } = await supabase.from("profiles").select("id").eq("username", username);
-      if (profileError) throw profileError;
-
-      const { data, error } = await supabase
-        .from("messages_list")
-        .insert([
-          {
-            id: user.id,
-            recipient_id: profileData[0].id,
-            blocked: false,
-          },
-        ])
-        .select();
-      if (error) throw error;
-
-      const { data: data2, error: error2 } = await supabase
-        .from("messages_list")
-        .insert([
-          {
-            id: profileData[0].id,
-            recipient_id: user.id,
-            blocked: false,
-          },
-        ])
-        .select();
-
-      if (error2) throw error2;
-
-      disableBtn();
-      router.push(`/messages/u/${username}`);
-    } catch (error) {
-      console.log(error);
-    }
-  }
+  }, [profile?.banner_url, profile?.avatar_url]);
 
   const disableBtn = () => {
     setDisableButton(true);
@@ -113,7 +56,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
   return (
     <section
       style={{
-        background: bannerBackground && bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground,
+        background: bannerBackground ? (bannerBackground.startsWith("http") ? `url(${bannerBackground})` : bannerBackground) : "#000000",
       }}
       className="flex h-80 w-full rounded-2xl"
     >
@@ -121,10 +64,16 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
         <Loading />
       ) : (
         <div className="flex h-[22.5%] w-full items-center self-end rounded-b-2xl border border-blackLighter bg-black px-5 pt-3">
-          <img src={avatarUrl} alt="Avatar" className="bottom-0 h-32 w-32 self-end rounded-full border-[3px] border-black" />
+          <Image
+            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`}
+            width={128}
+            height={128}
+            alt="Avatar"
+            className="size-30 bottom-0 self-end rounded-full border-[3px] border-black"
+          />
           <div className="ml-4 pb-2">
-            <h1 className="text-2xl font-bold text-white">{fullname}</h1>
-            <h2 className="pb-3 text-sm font-medium text-white opacity-75">@{username}</h2>
+            <h1 className="text-2xl font-bold text-white">{profile?.full_name}</h1>
+            <h2 className="pb-3 text-sm font-medium text-white opacity-75">@{profile?.username}</h2>
           </div>
           <div className="ml-auto flex pb-3">
             {isSelf ? (
@@ -137,7 +86,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
               </button>
             ) : (
               <UserFollowButton
-                targetUsername={username}
+                targetUsername={profile?.username!}
                 initialIsFollowing={initialFollowing}
                 initialIsFollowed={isFollowedBy}
                 reload={followUpdated}
@@ -147,7 +96,7 @@ export default function BannerCard({ bannerUrl, username, fullname, avatarUrl, i
               />
             )}
             <button
-              onClick={checkDMCreated}
+              onClick={() => {}}
               className={`${disableButton ? `disabled` : `enabled`} mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black`}
             >
               <Message size="1.25em" />

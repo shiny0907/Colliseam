@@ -14,3 +14,17 @@ export async function getProjectInfo(projectID: number) {
     console.log(error);
   }
 }
+
+export async function getProjects( userId: string ) {
+  try {
+    const supabase = await createClient();
+    const { data: projects, error: projectsError } = await supabase
+      .from("projects")
+      .select("*")
+      .eq("owner", userId);
+    if (projectsError) throw projectsError;
+    return projects;
+  } catch (error) {
+    console.log(error);
+  }
+}

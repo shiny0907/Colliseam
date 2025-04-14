@@ -3,7 +3,6 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
 import { usePostUpdate } from "@/app/(main)/utils/globalStates";
-import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
   searchQuery = "",

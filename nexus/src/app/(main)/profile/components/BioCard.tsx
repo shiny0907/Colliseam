@@ -1,7 +1,6 @@
 "use client";
 
 export default function BioCard({
-  name,
   title,
   subtitle,
   bio,
@@ -10,14 +9,23 @@ export default function BioCard({
   nexPoints,
   views,
   reached,
-  answers,
-  questions,
   skills,
-  availability,
-  hours,
-  topCommunities,
   connections,
   dateCreated,
+}: {
+  title: string;
+  subtitle: string;
+  bio: string;
+  numFollowers: number;
+  numFollowing: number;
+  nexPoints: number;
+  views: number;
+  reached: number;
+  answers: number;
+  questions: number;
+  skills: string[];
+  connections: { name: string; url: string }[];
+  dateCreated: string;
 }) {
   return (
     <div className="h-min w-96 rounded-2xl border border-blackLighter">

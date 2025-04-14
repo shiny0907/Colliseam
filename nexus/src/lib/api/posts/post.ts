@@ -185,3 +185,16 @@ export async function deletePost(postId: string, userId: string): Promise<boolea
     return false;
   }
 }
+
+export async function getPostIDs(userId: string): Promise<string[]> {
+  const supabase = await createClient();
+  const { data: postIds, error } = await supabase
+    .from("posts")
+    .select("id")
+    .eq("user_id", userId);
+  if (error) {
+    console.error("Error fetching post IDs:", error);
+    return [];
+  }
+  return postIds.map((post) => post.id);
+}

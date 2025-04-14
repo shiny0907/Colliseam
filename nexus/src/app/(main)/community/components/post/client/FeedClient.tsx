@@ -28,7 +28,7 @@ export default function FeedClient({ user_id }: { user_id: string }) {
   // Handle infinite scroll - fetch more posts when user scrolls to the bottom
   useEffect(() => {
     if (inView && hasMore && !isLoading && user_id) {
-      fetchFeed(user_id);
+      fetchFeed(user_id, 10, posts.length, false);
     }
   }, [inView, hasMore, isLoading, user_id, fetchFeed]);
 

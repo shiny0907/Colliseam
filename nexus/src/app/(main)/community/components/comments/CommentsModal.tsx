@@ -10,7 +10,6 @@ import { BlackLightInput } from "@/ui/standards/Inputs";
 import { BlueLoadingSpinner } from "@/ui/Loading";
 import { Comment } from "@/lib/api/posts/comments-client";
 import { getPostComments, createComment, deleteComment } from "@/lib/api/posts/comments-client";
-import ReactTimeAgo from "react-timeago";
 import CommentItem from "@/app/(main)/community/components/comments/CommentItem";
 
 export default function CommentsModal({ onClose, postId }: { onClose: () => void; postId: string }) {
@@ -143,11 +142,7 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
       }
 
       // Actually submit the comment using client-side function
-      const createdComment = await createComment(
-        postId,
-        newComment.trim(),
-        parentId
-      );
+      const createdComment = await createComment(postId, newComment.trim(), parentId);
 
       // Fetch the updated comments
       fetchComments();
@@ -181,7 +176,7 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
     try {
       // First, optimistically remove the comment from the UI
       const originalComments = [...comments];
-      
+
       const removeComment = (comments: Comment[]): Comment[] => {
         return comments
           .filter((comment) => comment.id !== commentId)
@@ -190,12 +185,12 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
             replies: comment.replies ? removeComment(comment.replies) : [],
           }));
       };
-      
+
       setComments(removeComment(comments));
-      
+
       // Then make the API call to delete it
       const success = await deleteComment(commentId);
-      
+
       if (!success) {
         // If the API call fails, restore the original comments state
         setComments(originalComments);

@@ -245,7 +245,7 @@ export default function PostItem({ post }: { post: FeedPost }) {
 
   return (
     <>
-      <div className="overflow-hidden rounded-lg border border-blackLighter bg-blackLight/50">
+      <div className="shrink-0 overflow-hidden rounded-lg border border-blackLighter bg-blackLight/50">
         {/* Post Header - Author Info */}
         <div className="flex items-center gap-3 p-4">
           <Link href={`/profile/${post.author.username}`}>
