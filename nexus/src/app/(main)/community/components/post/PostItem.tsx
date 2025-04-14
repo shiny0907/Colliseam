@@ -1,0 +1,204 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { formatDistanceToNow } from "date-fns";
+import PostRenderer from "@/app/(main)/community/components/post/PostRenderer";
+import { useState } from "react";
+import { FiChevronDown } from "react-icons/fi";
+import { Upvote, Comment, Share, Bookmark } from "@/app/(main)/ui/components/postIcons";
+import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
+import { useUser } from "@/lib/store/zustand/user";
+
+interface FeedPost {
+  id: string;
+  title: string;
+  created_at: string;
+  author: {
+    username: string;
+    avatar_url: string | null;
+    full_name: string | null;
+  };
+  contentBlocks: Array<{
+    id: string;
+    type: "text" | "image";
+    content: string;
+    position: number;
+  }>;
+  like_count?: number;
+  comment_count?: number;
+  bookmark_count?: number;
+  share_count?: number;
+  has_liked?: boolean;
+  has_bookmarked?: boolean;
+}
+
+export default function PostItem({ post }: { post: FeedPost }) {
+  const { user } = useUser();
+  const [expanded, setExpanded] = useState(false);
+  const [upvoted, setUpvoted] = useState(post.has_liked || false);
+  const [bookmarked, setBookmarked] = useState(post.has_bookmarked || false);
+
+  // Track local counts to handle optimistic UI updates
+  const [likeCount, setLikeCount] = useState(post.like_count || 0);
+  const [isLikeLoading, setIsLikeLoading] = useState(false);
+  const [isBookmarkLoading, setIsBookmarkLoading] = useState(false);
+
+  // Handle upvote with optimistic UI update and API call
+  const handleUpvote = async () => {
+    if (!user || isLikeLoading) return;
+
+    const newUpvoteState = !upvoted;
+    setUpvoted(newUpvoteState);
+
+    // Optimistic update for like count
+    setLikeCount((prev) => (newUpvoteState ? prev + 1 : Math.max(0, prev - 1)));
+
+    // Make API call to update like status in database
+    setIsLikeLoading(true);
+    try {
+      const result = await togglePostLike(post.id, user.id, newUpvoteState);
+
+      if (!result.success) {
+        // Revert optimistic update if API call fails
+        setUpvoted(!newUpvoteState);
+        setLikeCount((prev) => (!newUpvoteState ? prev + 1 : Math.max(0, prev - 1)));
+      } else {
+        // Use the server's count to ensure accuracy
+        setLikeCount(result.likeCount);
+      }
+    } catch (error) {
+      console.error("Error updating post like:", error);
+      // Revert optimistic update if API call fails
+      setUpvoted(!newUpvoteState);
+      setLikeCount((prev) => (!newUpvoteState ? prev + 1 : Math.max(0, prev - 1)));
+    } finally {
+      setIsLikeLoading(false);
+    }
+  };
+
+  // Handle bookmark with optimistic UI update and API call
+  const handleBookmark = async () => {
+    if (!user || isBookmarkLoading) return;
+
+    const newBookmarkState = !bookmarked;
+    setBookmarked(newBookmarkState);
+
+    // Make API call to update bookmark status in database
+    setIsBookmarkLoading(true);
+    try {
+      const result = await togglePostBookmark(post.id, user.id, newBookmarkState);
+
+      if (!result.success) {
+        // Revert optimistic update if API call fails
+        setBookmarked(!newBookmarkState);
+      }
+    } catch (error) {
+      console.error("Error updating post bookmark:", error);
+      // Revert optimistic update if API call fails
+      setBookmarked(!newBookmarkState);
+    } finally {
+      setIsBookmarkLoading(false);
+    }
+  };
+
+  // Extract tags from post title or first text block (placeholder implementation)
+  const tags = ["website", "comments", "ui/ux", "design"];
+
+  // Find code blocks if any
+  const hasCodeBlock = post.contentBlocks.some((block) => block.type === "text" && block.content.includes("```"));
+
+  return (
+    <div className="overflow-hidden rounded-lg border border-blackLighter bg-blackLight/50">
+      {/* Post Header - Author Info */}
+      <div className="flex items-center gap-3 p-4">
+        <Link href={`/profile/${post.author.username}`}>
+          <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-gray-600">
+            <Image
+              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${post.author.avatar_url}`}
+              alt={post.author.username}
+              fill
+              sizes="40px"
+              className="object-cover"
+            />
+          </div>
+        </Link>
+        <div className="flex flex-col">
+          <div className="flex items-center gap-2">
+            <Link href={`/profile/${post.author.username}`} className="font-medium text-white hover:underline">
+              {post.author.username}
+            </Link>
+            <span className="text-xs text-gray-400">• {formatDistanceToNow(new Date(post.created_at), { addSuffix: true })}</span>
+          </div>
+          {post.author.full_name && <span className="text-xs text-gray-400">{post.author.full_name}</span>}
+        </div>
+      </div>
+
+      {/* Post Main Content */}
+      <div className="px-4 pb-2">
+        <div className={`${expanded ? "" : "relative max-h-96 overflow-hidden"}`}>
+          <PostRenderer contentBlocks={post.contentBlocks} />
+
+          {/* Show gradient overlay and Read All button if content is long */}
+          {!expanded && hasCodeBlock && <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-blackLight to-transparent"></div>}
+        </div>
+
+        {/* Read All button for long content */}
+        {hasCodeBlock && (
+          <button
+            onClick={() => setExpanded(!expanded)}
+            className="flex w-full items-center justify-center gap-2 border-t border-gray-800 py-3 text-sm text-gray-300 transition-colors hover:bg-gray-900"
+          >
+            {expanded ? "Show Less" : "Read All"}
+            <FiChevronDown className={`${expanded ? "rotate-180" : ""} transition-transform`} />
+          </button>
+        )}
+      </div>
+
+      {/* Tags */}
+      <div className="flex flex-wrap gap-2 px-4 pb-3">
+        {tags.map((tag, index) => (
+          <Link
+            key={index}
+            href={`/tag/${tag}`}
+            className="rounded-full bg-gray-800 px-2.5 py-1 text-xs text-blue-400 transition-colors hover:bg-gray-700"
+          >
+            {tag}
+          </Link>
+        ))}
+      </div>
+
+      {/* Post Actions */}
+      <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center gap-6 text-gray-400">
+          <button
+            className={`group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+            onClick={handleUpvote}
+            disabled={!user || isLikeLoading}
+          >
+            <Upvote upvoteState={upvoted} size="20px" />
+            <span className={`text-sm ${upvoted ? "text-primary" : "text-white/50 group-hover:text-primary"}`}>
+              {likeCount > 0 ? likeCount.toLocaleString() : ""}
+            </span>
+          </button>
+          <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1">
+            <Comment size="20px" />
+            <span className="text-sm text-gray-400 group-hover:text-primary">{post.comment_count ? post.comment_count.toLocaleString() : ""}</span>
+          </button>
+          <button className="group flex items-center gap-2 rounded-full bg-blackLight px-3 py-1">
+            <Share size="20px" />
+            <span className="text-sm text-gray-400 group-hover:text-primary">{post.share_count ? post.share_count.toLocaleString() : ""}</span>
+          </button>
+        </div>
+
+        {/* Bookmark button */}
+        <button
+          className={`group text-gray-400 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
+          onClick={handleBookmark}
+          disabled={!user || isBookmarkLoading}
+        >
+          <Bookmark bookmarkState={bookmarked} size="20px" />
+        </button>
+      </div>
+    </div>
+  );
+}
