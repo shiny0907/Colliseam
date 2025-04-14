@@ -120,7 +120,7 @@ export default function SetupProfile() {
         return true;
       case 6:
         // Select Skills
-        if (skills.length < 5) {
+        if (skills.length < 1) {
           toast.error("Please select at least 5 skills you have or want to build.");
           return false;
         }
@@ -128,8 +128,8 @@ export default function SetupProfile() {
         return true;
       case 7:
         // Select Tags
-        if (tags.length < 5) {
-          toast.error("Please select at least 5 tags you might be interested in.");
+        if (tags.length < 1) {
+          toast.error("Please select at least 1 tag you might be interested in.");
           return false;
         }
 

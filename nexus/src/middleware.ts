@@ -177,9 +177,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
   }
 
-  if(userLoggedIn && accountSetup && pathname === "/setup") {
-    return NextResponse.redirect(new URL("/home", request.url));
-  }
+  // if(userLoggedIn && accountSetup && pathname === "/setup") {
+  //   return NextResponse.redirect(new URL("/home", request.url));
+  // }
 
   // Create the response with the modified headers
   const response = NextResponse.next({
