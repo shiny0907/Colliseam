@@ -21,6 +21,7 @@ import SpecialButton from "./ui/landingComponents/SpecialButton";
 import Link from "next/link";
 import Footer from "./ui/landingComponents/Footer";
 import QuickfindSec from "./ui/landingComponents/QuickfindSec";
+import CTA from "./ui/landingComponents/CTA";
 
 export default function Home() {
   //embla Slider
@@ -189,6 +190,8 @@ export default function Home() {
             </button>
           </div>
         </section>
+
+        <CTA />
 
         {/* Footer */}
         <Footer />
