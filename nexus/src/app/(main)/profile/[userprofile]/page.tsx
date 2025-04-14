@@ -13,7 +13,7 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default async function ProfileDetails(props: Props) {
+export default async function ProfilePage(props: Props) {
   const { userprofile } = await props.params;
   const supabase = await createClient();
   const {

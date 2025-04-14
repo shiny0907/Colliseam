@@ -67,7 +67,7 @@ export async function createPost(input: CreatePostInput): Promise<string | null>
 
       // Use RPC call instead of direct table access until schema is updated
       const { error: contentBlocksError } = await supabase
-        .rpc('insert_content_blocks', {
+        .rpc('insert_content_blocks' as any, {
           blocks: contentBlocksToInsert
         })
         .select();
