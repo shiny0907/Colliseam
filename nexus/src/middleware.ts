@@ -177,9 +177,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
   }
 
-  // if(userLoggedIn && accountSetup && pathname === "/setup") {
-  //   return NextResponse.redirect(new URL("/home", request.url));
-  // }
+  if(userLoggedIn && accountSetup && pathname === "/setup") {
+    return NextResponse.redirect(new URL("/home", request.url));
+  }
 
   // Create the response with the modified headers
   const response = NextResponse.next({
@@ -212,7 +212,7 @@ export const config = {
     "/setup",
     "/home/:path*",
     "/project/:path*",
-    // "/profile/:path*",
+    "/profile/:path*",
     "/messages/:path*",
     "/api/github/:path*",
     "/(api|trpc)(.*)",
