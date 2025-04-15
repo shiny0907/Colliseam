@@ -12,6 +12,7 @@ export default function LeftPnlProjects() {
   const supabase = createClient();
   const [projects, setProjects] = useState([]);
   const containerRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
 
   // Add function to handle project ordering
   const getOrderedProjects = (projectData) => {
@@ -76,6 +77,26 @@ export default function LeftPnlProjects() {
     localStorage.setItem('projectOrder', JSON.stringify(orderIds));
   };
 
+  const handleDragStart = () => {
+    setIsDragging(true);
+  };
+
+  const handleDragEnd = () => {
+    // Use setTimeout to ensure the click handler doesn't fire
+    setTimeout(() => {
+      setIsDragging(false);
+    }, 0);
+  };
+
+  const handleClick = (e, prj) => {
+    if (isDragging) {
+      e.preventDefault();
+      return;
+    }
+    // Navigate to project
+    router.push(`/projects/${prj.name}`);
+  };
+
   useEffect(() => {
     checkSignedIn();
   }, []);
@@ -94,6 +115,8 @@ export default function LeftPnlProjects() {
               value={prj}
               dragConstraints={containerRef} // Constrain dragging to the parent
               dragElastic={0.1} // Adds slight "bounce" effect for smoother dragging
+              onDragStart={handleDragStart}
+              onDragEnd={handleDragEnd}
             >
               <Tooltip
                 offset={25}
@@ -105,7 +128,10 @@ export default function LeftPnlProjects() {
                 }}
                 content={prj.name}
               >
-                <div className="group relative">
+                <div 
+                  className="group relative"
+                  onClick={(e) => handleClick(e, prj)}
+                >
                   <div
                     className={`${
                       isActive ? "h-[70%] scale-100 bg-primary" : "bg-white"
