@@ -43,7 +43,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <div className="relative flex h-screen md:flex md:flex-row">
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
       <div className="flex w-full flex-col overflow-hidden">
-        <TabNavigation className="sticky top-0 z-50" tabs={defaultTabs} />
+        <TabNavigation className="sticky top-0" tabs={defaultTabs} />
         <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
       {/* @ts-expect-error */}

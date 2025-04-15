@@ -13,6 +13,27 @@ export default function LeftPnlProjects() {
   const [projects, setProjects] = useState([]);
   const containerRef = useRef(null);
 
+  // Add function to handle project ordering
+  const getOrderedProjects = (projectData) => {
+    try {
+      // Get saved order from localStorage
+      const savedOrder = JSON.parse(localStorage.getItem('projectOrder') || '[]');
+      
+      if (savedOrder.length > 0) {
+        // Sort projects based on saved order
+        return projectData.sort((a, b) => {
+          const indexA = savedOrder.indexOf(a.id);
+          const indexB = savedOrder.indexOf(b.id);
+          return indexA - indexB;
+        });
+      }
+      return projectData;
+    } catch (error) {
+      console.error('Error reading saved order:', error);
+      return projectData;
+    }
+  };
+
   const checkSignedIn = async () => {
     try {
       const { data, error } = await supabase.auth.getUser();
@@ -27,6 +48,7 @@ export default function LeftPnlProjects() {
     }
   };
 
+  // Modify getProjects function
   const getProjects = async (userId) => {
     try {
       const { data: projectData, error: projectError } = await supabase
@@ -34,19 +56,24 @@ export default function LeftPnlProjects() {
         .select("project_id, projects!project_members_project_id_fkey (id, name, avatar_url)")
         .eq("user_id", userId);
 
-      if (projectError) {
-        throw projectError;
-      }
-      //   console.log("Projects:", projectData);
-      let project = projectData.map((prj) => prj.projects);
+      if (projectError) throw projectError;
 
-      //   console.log("Individual projects:", project);
-      if (projectData) {
-        setProjects(project || []);
-      }
+      let projects = projectData.map((prj) => prj.projects);
+      // Apply saved ordering
+      projects = getOrderedProjects(projects);
+      setProjects(projects || []);
     } catch (error) {
       console.error("Error fetching projects:", error.message);
     }
+  };
+
+  const handleReorder = (newOrder) => {
+    // Save the new projects order
+    setProjects(newOrder);
+    
+    // Save to localStorage
+    const orderIds = newOrder.map(project => project.id);
+    localStorage.setItem('projectOrder', JSON.stringify(orderIds));
   };
 
   useEffect(() => {
@@ -57,7 +84,7 @@ export default function LeftPnlProjects() {
 
   return (
     <section ref={containerRef} className="mt-5 flex flex-col gap-2 border-t border-t-blackLighter px-2.5 pt-3">
-      <Reorder.Group axis="y" onReorder={setProjects} values={projects} className="flex flex-col gap-2">
+      <Reorder.Group axis="y" onReorder={handleReorder} values={projects} className="flex flex-col gap-2">
         {projects.map((prj) => {
           const isActive = pathname.includes(prj.name);
 

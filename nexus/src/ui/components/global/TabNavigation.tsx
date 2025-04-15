@@ -96,6 +96,8 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
   const [draggedTab, setDraggedTab] = useState<number | null>(null)
   const [dragOverTab, setDragOverTab] = useState<number | null>(null)
   const lastPathRef = useRef<string>(pathname || HOME_TAB.href)
+  const [isLastTab, setIsLastTab] = useState(false)
+  const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
 
   // Helper function to ensure home tab is present
   const ensureHomeTab = useCallback((tabList: TabItem[]): TabItem[] => {
@@ -133,19 +135,20 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
           setActiveTabId(matchingTab.id)
         } else if (savedActiveTabId && parsedTabs.some((tab: TabItem) => tab.id === savedActiveTabId)) {
           setActiveTabId(savedActiveTabId)
-          // Navigate to the saved active tab
+          // Set pending navigation instead of immediate router.push
           const activeTab = parsedTabs.find((tab: TabItem) => tab.id === savedActiveTabId)
           if (activeTab) {
-            router.push(activeTab.href)
+            setPendingNavigation(activeTab.href)
           }
         } else {
           setActiveTabId(HOME_TAB.id)
-          router.push(HOME_TAB.href)
+          setPendingNavigation(HOME_TAB.href)
         }
       } catch (error) {
         console.error("Error parsing saved tabs:", error)
         setTabs([HOME_TAB])
         setActiveTabId(HOME_TAB.id)
+        setPendingNavigation(HOME_TAB.href)
       }
     } else {
       const tabsWithHome = ensureHomeTab(
@@ -156,8 +159,17 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
       )
       setTabs(tabsWithHome)
       setActiveTabId(HOME_TAB.id)
+      setPendingNavigation(HOME_TAB.href)
     }
-  }, [defaultTabs, ensureHomeTab, pathname, router])
+  }, [defaultTabs, ensureHomeTab, pathname])
+
+  // Add effect for handling navigation
+  useEffect(() => {
+    if (pendingNavigation) {
+      router.push(pendingNavigation)
+      setPendingNavigation(null)
+    }
+  }, [pendingNavigation, router])
 
   // Save tabs to localStorage whenever they change
   const saveTabsToLocalStorage = useCallback((currentTabs: TabItem[]) => {
@@ -302,9 +314,19 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
     setDragOverTab(null)
   }
 
+  useEffect(() => {
+    if (tabs.length <= 1) {
+      setIsLastTab(true)
+      return
+    }
+    else{
+      setIsLastTab(false)
+    }
+  })
+
   return (
     <div
-      className={cn("flex h-10 w-full items-center border-b border-blackLighter bg-black sticky top-0 z-50", className)}
+      className={cn("flex h-10 w-full items-center border-b border-blackLighter bg-black sticky top-0", className)}
     >
       <div
         ref={tabsContainerRef}
@@ -330,15 +352,18 @@ export default function TabNavigation({ tabs: defaultTabs = [], className }: Tab
           >
             {/* Tab icon based on URL */}
             <span className="flex items-center justify-center mr-1">{getIconForPath(tab.href, tab.id === activeTabId)}</span>
-            <span className="text-xs font-medium select-none">{tab.label}</span>
-            {/* Show close button for all tabs */}
-            <button
+            <span className="text-xs font-medium select-none pr-2">{tab.label}</span>
+            {/* Show close button for all tabs except last tab */}
+            {
+              isLastTab ? null :
+              <button
               onClick={(e) => handleCloseTab(e, tab.id, index)}
               className="flex items-center justify-center rounded-full p-1 pr-0 hover:bg-blackLighter"
               aria-label={`Close ${tab.label} tab`}
             >
               <X size={14} />
             </button>
+            }
           </div>
         ))}
         {/* Add plus button outside of tabs */}

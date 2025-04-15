@@ -8,10 +8,7 @@ export default function RateLimitPopup() {
   const [isVisible, setIsVisible] = useState(false);
 
   const handleGlobalError = (message) => {
-    if (typeof message === "object" && message?.message) {
-      setErrorMessage(message.message);
-    } 
-    else if (message === "HTTP Error (400): Rate limit exceeded, Please try again later"){
+    if (message === "HTTP Error (400): Rate limit exceeded, Please try again later"){
       setErrorMessage(message);
     }
     setIsVisible(true);

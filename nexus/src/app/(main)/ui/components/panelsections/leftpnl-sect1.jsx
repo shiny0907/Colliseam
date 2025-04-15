@@ -91,7 +91,7 @@ export default function LeftPnlSect1() {
         {/* Notification Drawer */}
         <button
           onClick={toggleState}
-          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-[#151515] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
+          className={`flex w-fit cursor-pointer items-center gap-3 rounded-xl p-2.5 font-normal text-white duration-200 ease-in-out ${isToggled ? "bg-[#2b2b2b] hover:bg-[#2b2b2b]" : "hover:bg-blackLight"}`}
         >
           <Tooltip
             offset={35}
