@@ -115,20 +115,20 @@ export default function Panel1Client({
           <>
             <button
               onClick={onOpen}
-              className="w-full rounded-full border border-blackLight px-4 py-2 duration-300 ease-in-out hover:bg-white hover:text-black"
+              className="w-full rounded-full border border-blackLighter px-4 py-2 duration-300 ease-in-out hover:bg-white hover:text-black"
             >
               <h1 className="text-sm font-bold">Request to Join</h1>
             </button>
           </>
         )}
         {!submitted && !questionaireExists && !isMember && !isOwner && isLoaded && (
-          <button onClick={changeVisibility} className="w-full rounded-full border border-blackLight px-4 py-2 hover:bg-white hover:text-black">
+          <button onClick={changeVisibility} className="w-full rounded-full border border-blackLighter px-4 py-2 hover:bg-white hover:text-black">
             <h1 className="text-sm font-bold">Requests Unavailable</h1>
           </button>
         )}
         {submitted && !isMember && isLoaded && (
           <button
-            className="disabled hover:text-blackhover:bg-white w-full rounded-full border border-blackLight px-4 py-2 hover:cursor-default hover:bg-white hover:text-black"
+            className="disabled hover:text-blackhover:bg-white w-full rounded-full border border-blackLighter px-4 py-2 hover:cursor-default hover:bg-white hover:text-black"
             title="Your application has been submitted. Please wait for the owner to accept or reject your request."
           >
             <h1 className="text-sm font-bold">Application Submitted</h1>
@@ -137,7 +137,7 @@ export default function Panel1Client({
         {isMember && isLoaded && (
           <Link
             href={`/project/${prjName}/dashboard`}
-            className="flex w-full items-center justify-center rounded-full border border-blackLight px-4 py-2 hover:bg-white hover:text-black"
+            className="flex w-full items-center justify-center rounded-full bg-blackLight px-4 py-2 hover:bg-blackLighter"
           >
             <h1 className="text-sm font-bold">Enter Project</h1>
           </Link>
@@ -152,8 +152,8 @@ export default function Panel1Client({
           offset={0}
         >
           <DropdownTrigger>
-            <button className="flex items-center justify-center rounded-full border border-blackLight p-2 font-semibold text-white hover:bg-white hover:text-black">
-              <HiDotsHorizontal className="text-2xl hover:text-black" />
+            <button className="flex items-center justify-center rounded-full bg-blackLight p-2 font-semibold text-white hover:bg-blackLighter">
+              <HiDotsHorizontal className="text-2xl" />
             </button>
           </DropdownTrigger>
           <DropdownMenu
@@ -163,7 +163,7 @@ export default function Panel1Client({
             }}
             classNames={{
               base: "p-0",
-              list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
+              list: "bg-black border border-blackLighter rounded-xl overflow-hidden p-2",
             }}
           >
             {!isOwner ? (
@@ -201,12 +201,12 @@ export default function Panel1Client({
         </Dropdown>
       </div>
       <div className={`${numRequests > 0 ? "" : "hidden"}`}>
-        {isMember && (role !== "member" && role !== "") && numRequests > 0 && (
+        {isMember && role !== "member" && role !== "" && numRequests > 0 && (
           <>
             <br />
             <button
               onClick={() => toggleVisibility(!isVisible)}
-              className="flex w-full items-center justify-center border border-blackLight px-4 py-2 hover:bg-white hover:text-black"
+              className="flex w-full items-center justify-center border border-blackLighter px-4 py-2 hover:bg-white hover:text-black"
             >
               <h1 className="text-sm font-bold">{numRequests} New Request</h1>
             </button>

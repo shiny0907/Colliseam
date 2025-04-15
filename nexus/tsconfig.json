@@ -58,5 +58,8 @@
     "src/app/components/universal/ErrorContext.js",
     "supabase/functions/ip-handler/index.js"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "src/app/api/kanban/**/*.ts"
+  ]
 }

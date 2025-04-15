@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <Analytics />
           <SpeedInsights />
         </main>
-        <RateLimitPopup />
+        {/* <RateLimitPopup /> */}
       </body>
     </html>
   );

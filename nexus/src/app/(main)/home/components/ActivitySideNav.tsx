@@ -4,7 +4,7 @@ import Calendar from "@/ui/components/activity/ActivityCalendar";
 
 export default function ActivitySideNav() {
   return (
-    <aside className="sticky top-0 z-0 flex h-screen w-80 flex-shrink-0 flex-col justify-between border-l border-blackLighter bg-black text-white">
+    <aside className="sticky bottom-0 top-0 z-0 flex h-[calc(100vh-3rem)] w-80 flex-shrink-0 flex-col justify-between border-l border-blackLighter bg-black text-white">
       <div className="flex flex-col">
         <div className="mt-4 flex items-center justify-center border-b border-blackLighter">
           <Calendar />

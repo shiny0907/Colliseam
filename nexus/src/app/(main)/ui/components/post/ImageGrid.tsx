@@ -1,4 +1,3 @@
-import { truncate } from "fs";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
 export default function ImageGrid({ images, postID }: { images: string[] | StaticImport[]; postID: number }) {

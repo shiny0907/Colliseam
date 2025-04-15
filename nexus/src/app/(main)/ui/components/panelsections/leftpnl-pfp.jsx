@@ -4,14 +4,12 @@ import { useState, useEffect } from "react";
 import { IoEllipsisHorizontal } from "react-icons/io5";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/zustand/user";
 import { useGithub } from "@/lib/store/zustand/github";
 
 export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
   const supabase = createClient();
   const router = useRouter();
   // const [isAdmin, setIsAdmin] = useState(false);
-  const { user } = useUser();
   const { clearGithub } = useGithub();
 
   // useEffect(() => {
@@ -104,7 +102,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
           </svg>
           My Profile
         </a>
-        <a href="/accounts/settings" className="flex rounded-lg p-2.5 duration-300 hover:bg-blackLight">
+        <a href="/settings" className="flex rounded-lg p-2.5 duration-300 hover:bg-blackLight">
           <svg width="23" height="22" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
             <path
               fillRule="evenodd"
@@ -151,7 +149,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
     <>
       {expanded && expandedNav}
       <div
-        className="leftPanelProfile hover: flex cursor-pointer items-center justify-center gap-3 border-t border-t-blackLighter p-2.5 hover:bg-[#333333]"
+        className="leftPanelProfile hover: flex cursor-pointer items-center justify-center gap-3 border-t border-t-blackLighter p-2.5 hover:bg-blackLight"
         onClick={() => setExpanded(!expanded)}
       >
         <Image

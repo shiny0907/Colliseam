@@ -1,8 +1,6 @@
 "use client";
-import React from "react";
-import Link from "next/link";
-
-import { HiDotsHorizontal } from "react-icons/hi";
+import { useEffect, useState, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import Chip from "@/app/(main)/project/[projectname]/[tabname]/components/Chip";
 
 import {
@@ -90,28 +88,41 @@ const Tasks = [
 ];
 
 export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
-  const renderCell = React.useCallback((task: any, columnKey: any) => {
-    const cellValue = task[columnKey];
+  const pathname = usePathname();
+  const [pageType, setPageType] = useState("Home");
+  const projectname = pathname.split("/")[1];
 
-    switch (columnKey) {
-      case "project":
-        return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h1>;
-      case "name":
-        return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h1>;
-      case "time":
-        return <h2 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h2>;
-      case "priority":
-        return <Chip priority={cellValue} />;
-      // case "actions":
+  useEffect(() => {
+    if (projectname) {
+      setPageType("Project");
+    }
+  }, [projectname]);
+
+  const renderCell = useCallback(
+    (task: any, columnKey: any) => {
+      const cellValue = task[columnKey];
+
+      switch (columnKey) {
+        case "project":
+          return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{pageType === "Project" ? projectname : cellValue}</h1>;
+        case "name":
+          return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{"cellValue"}</h1>;
+        case "time":
+          return <h2 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h2>;
+        case "priority":
+          return <Chip priority={cellValue} />;
+        // case "actions":
         // return (
         //   <div className="flex w-full justify-end">
         //     <DropdownMoreIcon />
         //   </div>
         // );
-      default:
-        return cellValue;
-    }
-  }, []);
+        default:
+          return cellValue;
+      }
+    },
+    [pageType],
+  );
 
   return (
     <Table classNames={{ td: "p-0 py-1 " }} removeWrapper aria-label="Individual User Tasks">
@@ -122,9 +133,21 @@ export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
           </TableColumn>
         )}
       </TableHeader>
-      <TableBody items={Tasks}>
-        {(item) => <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>}
-      </TableBody>
+      {tasks?.length! > 0 || tasks === undefined ? (
+        <TableBody items={tasks}>
+          {(item) => <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>}
+        </TableBody>
+      ) : (
+        <TableBody>
+          <TableRow>
+            <TableCell colSpan={columns.length} className="h-fit p-0">
+              <div className="flex items-center justify-center">
+                <p className="text-medium font-medium text-white/75">No tasks found</p>
+              </div>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      )}
     </Table>
   );
 }

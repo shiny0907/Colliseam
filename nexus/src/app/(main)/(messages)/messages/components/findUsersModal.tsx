@@ -4,23 +4,8 @@ import { useState } from "react";
 import { Autocomplete, AutocompleteItem, Avatar, Button } from "@heroui/react";
 import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
 import { useProfilesList } from "./useProfilesList";
-// import { createChat } from "@/utils/processes/messageFunctions";
 import { useUser } from "@/lib/store/zustand/user";
-import { createNotification } from "@/utils/notifications";
-
-async function handleMessageRequestNotification(userID: string, recipientID: string) {
-  await createNotification({
-    type: "message",
-    title: "New Message",
-    content: "Someone sent you a message",
-    receiverId: recipientID,
-    creatorId: userID,
-    entityType: "user",
-    entityId: recipientID,
-    priority: "medium",
-    actionUrl: `/messages`,
-  });
-}
+import { handleMessageRequestNotification, createChat } from "@/lib/api/messages";
 
 export default function FindUsersModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
@@ -28,24 +13,6 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
   const { items, hasMore, isLoading, onLoadMore } = useProfilesList({ fetchDelay: 1500 });
 
   const user = useUser((state) => state.user);
-
-  async function createChat(participants: any, type: string) {
-    try {
-      const response = await fetch("/api/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ participants, type }),
-      });
-
-      const data = await response.json();
-      console.log("Data:", data);
-      return data;
-    } catch (error) {
-      console.log(error);
-    }
-  }
 
   const goToCreateMessages = async (user_id: any, username: string) => {
     console.log("clicked");

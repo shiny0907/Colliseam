@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlueLoadingSpinner } from "@/ui/Loading";
 import { Select, SelectItem } from "@heroui/react";
-import AuthorizeGithubApp from "./components/AuthorizeGithubApp";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { toast } from "sonner";
 import { fetchRecommendedRepositories } from "@/lib/algorithms/recommendations";
@@ -17,12 +16,16 @@ import ClockBackwards from "public/icons/quickfind-clock_backward.svg";
 import Star from "public/icons/quickfind-star.svg";
 import Github from "public/icons/social-githubw.svg";
 import { IoIosSearch, IoMdInformationCircleOutline } from "react-icons/io";
+import { ProjectsCard, RepositoryCard } from "@/ui/standards/Cards";
 
 // Local storage key for search filter
-const SEARCH_FILTER_KEY = "nexus_quickfind_search_filter";
-const SEARCH_QUERY_KEY = "nexus_quickfind_search_query";
-const SEARCH_LANGUAGE_KEY = "nexus_quickfind_search_language";
-const SEARCH_TAGS_KEY = "nexus_quickfind_search_tags";
+const SEARCH_FILTER_KEY = "colliseam_quickfind_search_filter";
+const SEARCH_QUERY_KEY = "colliseam_quickfind_search_query";
+const SEARCH_LANGUAGE_KEY = "colliseam_quickfind_search_language";
+const SEARCH_TAGS_KEY = "colliseam_quickfind_search_tags";
+
+// Define search filter types
+type SearchFilterType = "Search by" | "Search by Colliseam" | "Search by Github" | "Search by Your Preferences" | "Search by Username";
 
 export const dynamic = "force-dynamic";
 
@@ -30,16 +33,13 @@ export default function QuickFind() {
   const supabase = createClient();
   const [loading, setLoading] = useState<boolean>(true);
   const [projects, setProjects] = useState<any[]>([]);
-  const [installationId, setInstallationID] = useState<string | null>(null);
   const [repositories, setRepositories] = useState<any[]>([]);
   const [allRepositories, setAllRepositories] = useState<any[]>([]);
-  const [searchByFilter, setSearchByFilter] = useState<string>("Search by");
+  const [searchByFilter, setSearchByFilter] = useState<SearchFilterType>("Search by");
   const [query, setQuery] = useState<string>("");
   const [language, setLanguage] = useState<string>("");
   const [tags, setTags] = useState<string>("");
   const [linked, setLinked] = useState<boolean>(false);
-  const [exists, setExists] = useState<boolean>(false);
-  const [installationChecked, setInstallationChecked] = useState(false);
   const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
   const [searchDisabled, setSearchDisabled] = useState(false);
   const [recommendedRepos, setRecommendedRepos] = useState<any[]>([]);
@@ -51,7 +51,7 @@ export default function QuickFind() {
   const router = useRouter();
 
   // Save search filter to localStorage whenever it changes
-  const updateSearchFilter = (filter: string) => {
+  const updateSearchFilter = (filter: SearchFilterType) => {
     setSearchByFilter(filter);
     // Save to localStorage
     if (typeof window !== "undefined") {
@@ -90,31 +90,6 @@ export default function QuickFind() {
     }
   };
 
-  async function setInstallationId() {
-    try {
-      const { data: userData, error: userDataError } = await supabase.auth.getUser();
-      if (userDataError) {
-        console.error("Error fetching user data:", userDataError);
-        throw userDataError;
-      }
-      const { data: installationData, error: installationError } = await supabase
-        .from("github_installations")
-        .select("*")
-        .eq("user_id", userData?.user.id)
-        .single();
-      if (installationError) {
-        console.error("Error fetching installation id:", installationError);
-        throw installationError;
-      }
-
-      if (installationData) {
-        setInstallationID(installationData.installation_id);
-      }
-    } catch (error) {
-      console.error("Error fetching installation id:", error);
-    }
-  }
-
   async function getProjects() {
     try {
       console.log("Fetching projects...");
@@ -131,40 +106,6 @@ export default function QuickFind() {
     }
   }
 
-  // Function to check if the user has a GitHub installation
-  const checkInstallation = useCallback(async () => {
-    if (!installationChecked) {
-      try {
-        setLoading(true);
-        const supabase = createClient();
-        const { data: userData } = await supabase.auth.getUser();
-
-        if (!userData?.user?.id) {
-          setLoading(false);
-          setInstallationChecked(true);
-          return;
-        }
-
-        // Use the user from state instead of fetching again if possible
-        setLinked(userData?.user?.user_metadata?.preffered_username ? true : false);
-
-        const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", userData.user.id).single();
-
-        if (error && error.code !== "PGRST116") {
-          // Not found error is acceptable
-          console.error("Error checking installation:", error);
-        }
-
-        setExists(!!data);
-      } catch (error) {
-        console.error("Error checking installation:", error);
-      } finally {
-        setLoading(false);
-        setInstallationChecked(true);
-      }
-    }
-  }, [installationChecked]);
-
   // Load saved search filter and query from localStorage on component mount
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -174,7 +115,7 @@ export default function QuickFind() {
       const savedTags = localStorage.getItem(SEARCH_TAGS_KEY);
 
       if (savedFilter) {
-        setSearchByFilter(savedFilter);
+        setSearchByFilter(savedFilter as SearchFilterType);
       }
 
       if (savedQuery) {
@@ -191,17 +132,12 @@ export default function QuickFind() {
     }
 
     getProjects();
-    setInstallationId();
   }, []);
 
   useEffect(() => {
     if (searchByFilter === "Search by Github") {
-      checkInstallation();
-
-      // If user has GitHub installed, fetch recommended repositories
-      if (exists || installationId) {
-        fetchUserRecommendedRepositories();
-      }
+      // Fetch recommended repositories directly without checking installation
+      fetchUserRecommendedRepositories();
     } else if (searchByFilter === "Search by Colliseam") {
       getProjects();
 
@@ -210,27 +146,39 @@ export default function QuickFind() {
         SearchProjects(query);
       }
     }
-  }, [searchByFilter, exists, installationId]);
+  }, [searchByFilter]);
 
   // Fetch repositories based on user preferences
   const fetchUserRecommendedRepositories = async () => {
     try {
-      if (!installationId || !user?.id) {
+      if (!user?.id) {
         return;
       }
 
       setLoadingRecommendations(true);
 
+      // Get installation ID from GitHub installations
+      const { data: installationData } = await supabase.from("github_installations").select("installation_id").eq("user_id", user.id).single();
+
+      if (!installationData?.installation_id) {
+        setLoadingRecommendations(false);
+        setLoading(false);
+        return;
+      }
+
       // Use the recommendation function from the library
-      const recommendedRepos = await fetchRecommendedRepositories(user.id, installationId, profile);
+      const recommendedRepos = await fetchRecommendedRepositories(
+        user.id,
+        installationData.installation_id,
+        profile ? JSON.stringify(profile) : null,
+      );
 
       setRecommendedRepos(recommendedRepos);
       setRepositories(recommendedRepos);
       setAllRepositories(recommendedRepos);
-      setLoadingRecommendations(false);
-      setLoading(false);
     } catch (error) {
       console.error("Error fetching recommended repositories:", error);
+    } finally {
       setLoadingRecommendations(false);
       setLoading(false);
     }
@@ -251,8 +199,17 @@ export default function QuickFind() {
         return;
       }
 
+      // Get installation ID from GitHub installations
+      const { data: installationData } = await supabase
+        .from("github_installations")
+        .select("installation_id")
+        .eq("user_id", userData.user.id)
+        .single();
+
       const queryString = query + " " + (tags && ` tags:${tags}`) + (language && ` language:${language}`);
-      const response = await fetch(`/api/github/search-repos?query=${queryString}&user_id=${userData.user.id}&installation_id=${installationId}`);
+      const response = await fetch(
+        `/api/github/search-repos?query=${queryString}&user_id=${userData.user.id}&installation_id=${installationData?.installation_id}`,
+      );
       const data = await response.json();
 
       setRepositories(data);
@@ -342,7 +299,9 @@ export default function QuickFind() {
                 placeholder="Filter"
                 selectedKeys={[searchByFilter]}
                 className="w-auto py-3"
-                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => updateSearchFilter(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                  updateSearchFilter(e.target.value as SearchFilterType)
+                }
                 // @ts-expect-error
                 renderValue={(items: string[]) => {
                   return items.length > 0 ? (
@@ -443,14 +402,6 @@ export default function QuickFind() {
             <BlueLoadingSpinner />
             <p className="text-white/50">Loading...</p>
           </div>
-        ) : searchByFilter === "Search by Github" && (!exists || !installationId) ? (
-          <div className="flex w-full flex-col items-center justify-center space-y-8 rounded-3xl border border-blackLight bg-black p-8 text-white">
-            <h2 className="text-2xl font-bold">GitHub Integration Required</h2>
-            <p className="text-center text-white/70">
-              To search GitHub repositories, you need to connect your GitHub account and authorize the Nexus GitHub App.
-            </p>
-            {!linked ? <AuthorizeGithubApp step2={true} className="w-auto px-6" /> : <AuthorizeGithubApp className="w-auto px-6" />}
-          </div>
         ) : (
           <div className="flex w-full flex-col justify-center space-x-4 space-y-2">
             <div className="flex w-full flex-col items-center justify-center space-y-2">
@@ -458,28 +409,29 @@ export default function QuickFind() {
                 <div className="mb-6 w-full">
                   <h2 className="mb-4 text-xl font-bold">Recommended Repositories Based on Your Profile</h2>
                   <p className="mb-6 text-white/70">
-                    These repositories are recommended based on your skills and preferences. Use the search bar above to find more repositories.{" "}
-                    <br />
-                    <span className="text-primary">
-                      Click <span className="font-semibold">"Show Filters"</span> to start a new search.
-                    </span>
+                    These repositories are recommended based on your skills and interests. They might be a good match for collaboration or
+                    learning.
                   </p>
+                  <div className="grid grid-cols-3 gap-4">
+                    {recommendedRepos.slice(0, 3).map((repo: any) => (
+                      <RepositoryCard
+                        key={repo.id}
+                        name={repo.name}
+                        description={repo.description || "No description"}
+                        isPrivate={repo.private}
+                        link={repo.html_url}
+                        stars={repo.stargazers_count.toString()}
+                        owner={repo.owner.login}
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
 
               <div className="flex w-full flex-col justify-center space-y-4">
                 <div className="grid grid-flow-row grid-cols-3 gap-4">
-                  {(searchByFilter === "Search by" || searchByFilter === "Search by Colliseam") &&
-                    projects?.map((project: any) => (
-                      <ProjectsCard
-                        key={project.id}
-                        name={project.name}
-                        description={project.description || "No description"}
-                        isPrivate={project.is_private}
-                        onGithub={project.on_github}
-                      />
-                    ))}
-                  {searchByFilter === "Search by Github" &&
+                  {searchByFilter === "Search by Github" ? (
+                    // GitHub repositories
                     repositories?.map((repo: any) => (
                       <RepositoryCard
                         key={repo.id}
@@ -490,7 +442,19 @@ export default function QuickFind() {
                         stars={repo.stargazers_count}
                         owner={repo.owner.login}
                       />
-                    ))}
+                    ))
+                  ) : (
+                    // Colliseam projects
+                    projects?.map((project: any) => (
+                      <ProjectsCard
+                        key={project.id}
+                        name={project.name}
+                        description={project.description || "No description"}
+                        isPrivate={project.is_private}
+                        onGithub={project.on_github}
+                      />
+                    ))
+                  )}
                 </div>
               </div>
             </div>
@@ -498,140 +462,5 @@ export default function QuickFind() {
         )}
       </div>
     </>
-  );
-}
-
-function ProjectsCard({ name, description, isPrivate, onGithub }: { name: string; description: string; isPrivate: boolean; onGithub: boolean }) {
-  const router = useRouter();
-  return (
-    <div
-      className={`flex h-[14rem] w-full cursor-pointer flex-col items-center justify-between rounded-xl bg-[#151515] p-5 text-white transition-all border border-blackLighter hover:bg-blackLight`}
-    >
-      <div className="">
-        <div className="flex flex-col space-y-4 text-left">
-          <div className="flex w-full justify-between">
-            {/* <h1 className="text-xl font-bold">{name}</h1> */}
-            <div className="flex items-center space-x-1">
-              <div className="max-w-[200px] truncate text-xl font-bold text-white">{name}</div>
-              {/* <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/25">{isPrivate ? "Private" : "Public"}</p> */}
-            </div>
-            {onGithub && <Image src={Github} alt={"Github"} width={20} height={20} />}
-          </div>
-          <div className="line-clamp-3 font-medium text-white/75">{description}</div>
-        </div>
-      </div>
-      <div className="flex space-x-2">{/* tags */}</div>
-      <div className="flex w-full justify-between">
-        <div className="flex space-x-2">
-          <div className="flex items-center space-x-1">
-            <Image
-              src={Collaborators}
-              alt={"Number of collaborators"}
-              width={20}
-              height={20}
-              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
-            />
-          </div>
-          {/* <div className="flex items-center space-x-1">
-            <Image
-              src={Star}
-              alt={"Number of stars on project"}
-              width={20}
-              height={20}
-              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
-            />
-          </div> */}
-        </div>
-        <button
-          onClick={() => router.push(`/project/${name}`)}
-          className="rounded-full bg-primary px-4 py-2 text-center text-sm font-bold text-white hover:bg-primaryHover"
-        >
-          Join
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function RepositoryCard({
-  name,
-  description,
-  isPrivate,
-  link,
-  stars,
-  owner,
-}: {
-  name: string;
-  description: string;
-  isPrivate: boolean;
-  link: string;
-  stars: string;
-  owner: string;
-}) {
-  const router = useRouter();
-  return (
-    <div
-    className={`flex h-[14rem] w-full cursor-pointer flex-col items-center justify-between rounded-xl bg-[#151515] p-5 text-white transition-all border border-blackLighter hover:bg-blackLight`}
-    >
-      <div className="flex w-full justify-between">
-        <div className="flex flex-col space-y-4 text-left">
-          <div className="flex w-full justify-between">
-            {/* <h1 className="text-xl font-bold">{name}</h1> */}
-            <div className="flex items-center space-x-1">
-              <div className="max-w-[200px] truncate text-xl font-bold text-white">{name}</div>
-            </div>
-            <div className="flex items-center space-x-1">
-              <button
-                onClick={() => router.push(`/projects/quickfind/repositories/insights/${name}?username=${owner}`)}
-                className="rounded-full p-1 text-2xl text-white hover:bg-blackLighter/50"
-              >
-                <IoMdInformationCircleOutline />
-              </button>
-            </div>
-          </div>
-          <div className="line-clamp-3 font-semibold text-white/50">{description}</div>
-        </div>
-      </div>
-      <div className="flex space-x-2">{/* tags */}</div>
-      <div className="flex w-full justify-between">
-        <div className="flex space-x-2">
-          <div className="flex items-center space-x-1">
-            <Image
-              src={ClockBackwards}
-              alt={"Time spent on project"}
-              width={20}
-              height={20}
-              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
-            />
-          </div>
-          <div className="flex items-center space-x-1">
-            <Image
-              src={Collaborators}
-              alt={"Number of collaborators"}
-              width={20}
-              height={20}
-              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
-            />
-          </div>
-          <div className="flex items-center space-x-1">
-            <Image
-              src={Star}
-              alt={"Number of stars on project"}
-              width={20}
-              height={20}
-              // className="rounded-full transition-all duration-100 ease-in-out hover:bg-blackLight"
-            />
-            <p className="mt-auto">{stars}</p>
-          </div>
-        </div>
-        <Link
-          href={`${link}`}
-          target="_blank"
-          className="rounded-full bg-primary px-4 py-2 text-center text-sm font-bold text-white hover:bg-primaryHover"
-        >
-          Checkout
-        </Link>
-      </div>
-    </div>
   );
 }

@@ -137,7 +137,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
 
       {showTitle && (
         <h1 className="ml-5 mr-3 flex items-center gap-2 text-xl font-bold">
-          Active Members
+          Members
           {isExpandable && (
             <BiChevronDown
               onClick={() => setIsExpanded((prev) => !prev)}
@@ -182,7 +182,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
               {users.map(({ username, avatarUrl, occupation, originalRole }, index) => (
                 <div
                   key={index}
-                  className="flex items-center space-x-3 py-2 pl-5 pr-3 hover:bg-blackLight"
+                  className="flex items-center space-x-3 py-3 pl-5 pr-3 hover:bg-blackLight"
                   onContextMenu={(e) => handleContextMenu(e, { username, role: originalRole })}
                 >
                   {avatarUrl && (
@@ -199,7 +199,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                       {username}
                     </Link>
                     <br />
-                    <span className="text-sm font-normal text-white/75">{occupation}</span>
+                    <span className="text-sm font-medium text-white/75">{occupation}</span>
                   </h1>
                 </div>
               ))}

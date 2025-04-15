@@ -2,6 +2,17 @@ import { create } from 'zustand';
 import { createClient } from '@/utils/supabase/client';
 import { toast } from 'sonner';
 import { v4 as uuidv4 } from 'uuid';
+import {
+  getFullKanbanBoardDirect,
+  getKanbanBoardByChannelIdDirect,
+  updateKanbanColumnDirect,
+  deleteKanbanColumnDirect,
+  updateKanbanTaskDirect,
+  deleteKanbanTaskDirect,
+  moveKanbanTaskDirect,
+  updateKanbanTagDirect,
+  deleteKanbanTagDirect
+} from '@/lib/api/kanban-direct';
 
 export type KanbanTag = {
   id: string;
@@ -19,7 +30,7 @@ export type KanbanUser = {
 export type KanbanTask = {
   id: string;
   title: string;
-  description: string;
+  description?: string;
   tags: KanbanTag[];
   assignees: KanbanUser[];
   dueDate?: string;
@@ -28,6 +39,7 @@ export type KanbanTask = {
   status?: string;
   images?: string[];
   checklist?: { id: string; text: string; completed: boolean }[];
+  position?: number;
 };
 
 export type KanbanColumn = {
@@ -35,6 +47,7 @@ export type KanbanColumn = {
   title: string;
   tasks: KanbanTask[];
   color?: string;
+  position?: number;
 };
 
 export type KanbanBoard = {
@@ -64,7 +77,15 @@ interface KanbanState {
   addTask: (boardId: string, columnId: string, task: Omit<KanbanTask, 'id' | 'createdAt'>) => void;
   updateTask: (boardId: string, columnId: string, taskId: string, updates: Partial<Omit<KanbanTask, 'id' | 'createdAt'>>) => void;
   deleteTask: (boardId: string, columnId: string, taskId: string) => void;
-  moveTask: (boardId: string, sourceColumnId: string, destinationColumnId: string, taskId: string) => void;
+  getTaskById: (taskId: string) => KanbanTask | null;
+  getColumnTasks: (columnId: string) => KanbanTask[];
+  moveTask: (
+    taskId: string,
+    sourceColumnId: string,
+    destinationColumnId: string,
+    sourceIndex: number,
+    destinationIndex: number
+  ) => void;
   
   // Tag actions
   addTag: (boardId: string, tag: Omit<KanbanTag, 'id'>) => void;
@@ -95,20 +116,20 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
       try {
         set({ isLoading: true, error: null });
         
-        // Call the API endpoint to get the full board data
-        const response = await fetch(`/api/kanban/board/${boardId}`);
-        if (!response.ok) throw new Error('Failed to fetch board data');
+        // Use the direct function instead of the API route
+        const { board, columns, tasksByColumn, tags, error } = await getFullKanbanBoardDirect(boardId);
         
-        const data = await response.json();
+        if (error || !board) throw error || new Error('Board not found');
         
         // Transform the data to match our store structure
-        const board: KanbanBoard = {
-          id: data.board.id.toString(),
-          columns: data.columns.map((column: any) => ({
+        const kanbanBoard: KanbanBoard = {
+          id: board.id.toString(),
+          columns: (columns || []).map((column: any) => ({
             id: column.id.toString(),
             title: column.title,
             color: column.color || '#3a3a3a',
-            tasks: (data.tasksByColumn[column.id] || []).map((task: any) => ({
+            position: column.position,
+            tasks: (tasksByColumn && tasksByColumn[column.id] ? tasksByColumn[column.id] : []).map((task: any) => ({
               id: task.id.toString(),
               title: task.title,
               description: task.description || '',
@@ -120,10 +141,11 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
               status: task.status,
               images: task.images || [],
               checklist: task.checklist || [],
+              position: task.position,
             })),
           })),
           users: [], // This would be populated from project members
-          availableTags: data.tags.map((tag: any) => ({
+          availableTags: (tags || []).map((tag: any) => ({
             id: tag.id.toString(),
             name: tag.name,
             color: tag.color,
@@ -133,34 +155,28 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
         set((state) => ({
           boards: {
             ...state.boards,
-            [boardId]: board,
+            [boardId]: kanbanBoard,
           },
           isLoading: false,
         }));
-        
       } catch (error) {
         console.error('Error fetching board:', error);
-        set({ 
-          error: error instanceof Error ? error.message : 'An unknown error occurred',
-          isLoading: false 
-        });
+        set({ error: 'Failed to fetch board data', isLoading: false });
+        toast.error('Failed to fetch board data');
       }
     },
     
     // Board actions
     createBoard: async (channelId: string) => {
       try {
-        const response = await fetch('/api/kanban/board', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ channelId, name: 'Kanban Board' }),
-        });
+        const response = await getKanbanBoardByChannelIdDirect(channelId);
         
-        if (!response.ok) throw new Error('Failed to create board');
+        if (!response || response.error) throw new Error('Failed to create board');
         
-        const data = await response.json();
-        await get().fetchBoard(data.board.id.toString());
-        set({ currentBoardId: data.board.id.toString() });
+        if (response.board) {
+          await get().fetchBoard(response.board.id.toString());
+          set({ currentBoardId: response.board.id.toString() });
+        }
         
       } catch (error) {
         console.error('Error creating board:', error);
@@ -180,19 +196,59 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     addColumn: async (boardId: string, title: string, color = '#3a3a3a') => {
       try {
         const board = get().boards[boardId];
-        if (!board) return;
+        if (!board) throw new Error('Board not found');
         
         const position = board.columns.length;
         
-        const response = await fetch('/api/kanban/column', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title, boardId, position, color }),
-        });
+        // Create a new column with a temporary ID
+        const tempColumnId = uuidv4();
         
-        if (!response.ok) throw new Error('Failed to add column');
+        // Optimistically update the UI
+        set((state) => ({
+          boards: {
+            ...state.boards,
+            [boardId]: {
+              ...board,
+              columns: [
+                ...board.columns,
+                {
+                  id: tempColumnId,
+                  title,
+                  color,
+                  tasks: [],
+                },
+              ],
+            },
+          },
+        }));
         
-        // The realtime subscription will update the state
+        // Make the API call
+        try {
+          // Use the direct function to create a column
+          const response = await updateKanbanColumnDirect(
+            boardId,
+            title,
+            '', // Empty string for columnId when creating a new column
+            position.toString(),
+            color
+          );
+          
+          if (!response) throw new Error('Failed to add column');
+          
+          // The realtime subscription will update the state with the real ID
+        } catch (error) {
+          // Revert the optimistic update on error
+          set((state) => ({
+            boards: {
+              ...state.boards,
+              [boardId]: {
+                ...board,
+                columns: board.columns.filter((col) => col.id !== tempColumnId),
+              },
+            },
+          }));
+          throw error;
+        }
       } catch (error) {
         console.error('Error adding column:', error);
         toast.error('Failed to add column');
@@ -201,15 +257,46 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     
     updateColumn: async (boardId: string, columnId: string, title: string, color?: string) => {
       try {
-        const response = await fetch(`/api/kanban/column/${columnId}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title, color }),
-        });
+        const board = get().boards[boardId];
+        if (!board) return;
         
-        if (!response.ok) throw new Error('Failed to update column');
+        const column = board.columns.find((col) => col.id === columnId);
+        if (!column) return;
         
-        // The realtime subscription will update the state
+        // Optimistically update the UI
+        set((state) => ({
+          boards: {
+            ...state.boards,
+            [boardId]: {
+              ...board,
+              columns: board.columns.map((col) =>
+                col.id === columnId ? { ...col, title, color: color || col.color } : col
+              ),
+            },
+          },
+        }));
+        
+        // Make the API call
+        try {
+          const position = column.position !== undefined ? column.position.toString() : "0";
+          const response = await updateKanbanColumnDirect(boardId, title, columnId, position, color);
+          
+          if (!response) throw new Error('Failed to update column');
+        } catch (error) {
+          // Revert the optimistic update on error
+          set((state) => ({
+            boards: {
+              ...state.boards,
+              [boardId]: {
+                ...board,
+                columns: board.columns.map((col) =>
+                  col.id === columnId ? column : col
+                ),
+              },
+            },
+          }));
+          throw error;
+        }
       } catch (error) {
         console.error('Error updating column:', error);
         toast.error('Failed to update column');
@@ -218,11 +305,9 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     
     deleteColumn: async (boardId: string, columnId: string) => {
       try {
-        const response = await fetch(`/api/kanban/column/${columnId}`, {
-          method: 'DELETE',
-        });
+        const response = await deleteKanbanColumnDirect(columnId);
         
-        if (!response.ok) throw new Error('Failed to delete column');
+        if (!response) throw new Error('Failed to delete column');
         
         // The realtime subscription will update the state
       } catch (error) {
@@ -232,7 +317,7 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     },
     
     // Task actions
-    addTask: async (boardId: string, columnId: string, task) => {
+    addTask: async (boardId: string, columnId: string, task: Omit<KanbanTask, 'id' | 'createdAt'>) => {
       try {
         const board = get().boards[boardId];
         if (!board) return;
@@ -240,52 +325,165 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
         const column = board.columns.find((col) => col.id === columnId);
         if (!column) return;
         
-        const position = column.tasks.length;
+        // Create a new task with a temporary ID
+        const tempTaskId = uuidv4();
+        const newTask = {
+          id: tempTaskId,
+          ...task,
+          createdAt: new Date().toISOString(),
+        };
         
-        const response = await fetch('/api/kanban/task', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: task.title,
-            description: task.description,
+        // Optimistically update the UI
+        set((state) => ({
+          boards: {
+            ...state.boards,
+            [boardId]: {
+              ...board,
+              columns: board.columns.map((col) =>
+                col.id === columnId
+                  ? { ...col, tasks: [...col.tasks, newTask] }
+                  : col
+              ),
+            },
+          },
+        }));
+        
+        // Make the API call
+        try {
+          const position = column.tasks.length;
+          
+          const response = await updateKanbanTaskDirect({
+            task,
             columnId,
             boardId,
-            position,
-            priority: task.priority,
-            status: task.status,
-            dueDate: task.dueDate,
-            tags: task.tags?.map((tag) => tag.id),
-            assignees: task.assignees?.map((user) => user.id),
-            images: task.images,
-            checklist: task.checklist,
-          }),
-        });
-        
-        if (!response.ok) throw new Error('Failed to add task');
-        
-        // The realtime subscription will update the state
+            position
+          });
+          
+          if (!response || !response.task) throw new Error('Failed to add task');
+          
+          console.log("Task created in database with ID:", response.task.id);
+          
+          // Update the task in the store with the real database ID
+          set((state) => {
+            const boardCopy = { ...state.boards[boardId] };
+            const columnsCopy = [...boardCopy.columns];
+            const columnIndex = columnsCopy.findIndex(col => col.id === columnId);
+            
+            if (columnIndex === -1) return state;
+            
+            const columnCopy = { ...columnsCopy[columnIndex] };
+            const tasksCopy = [...columnCopy.tasks];
+            const taskIndex = tasksCopy.findIndex(t => t.id === tempTaskId);
+            
+            if (taskIndex === -1) return state;
+            
+            // Replace the temporary ID with the real database ID
+            tasksCopy[taskIndex] = { 
+              ...tasksCopy[taskIndex], 
+              id: response.task.id.toString() 
+            };
+            
+            columnCopy.tasks = tasksCopy;
+            columnsCopy[columnIndex] = columnCopy;
+            boardCopy.columns = columnsCopy;
+            
+            return {
+              boards: {
+                ...state.boards,
+                [boardId]: boardCopy,
+              },
+            };
+          });
+          
+          // The realtime subscription will handle further updates
+        } catch (error) {
+          // Revert the optimistic update on error
+          set((state) => ({
+            boards: {
+              ...state.boards,
+              [boardId]: {
+                ...board,
+                columns: board.columns.map((col) =>
+                  col.id === columnId
+                    ? {
+                        ...col,
+                        tasks: col.tasks.filter((t) => t.id !== tempTaskId),
+                      }
+                    : col
+                ),
+              },
+            },
+          }));
+          throw error;
+        }
       } catch (error) {
         console.error('Error adding task:', error);
         toast.error('Failed to add task');
       }
     },
     
-    updateTask: async (boardId: string, columnId: string, taskId: string, updates) => {
+    updateTask: async (
+      boardId: string,
+      columnId: string,
+      taskId: string,
+      updates: Partial<Omit<KanbanTask, 'id' | 'createdAt'>>
+    ) => {
+      const board = get().boards[boardId];
+      if (!board) return;
+      
+      const columnIndex = board.columns.findIndex((col) => col.id === columnId);
+      if (columnIndex === -1) return;
+      
+      const column = board.columns[columnIndex];
+      const taskIndex = column.tasks.findIndex((task) => task.id === taskId);
+      if (taskIndex === -1) return;
+      
+      // Create a backup of the current state
+      const originalBoard = { ...board };
+      
       try {
-        const response = await fetch(`/api/kanban/task/${taskId}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ...updates,
-            tags: updates.tags?.map((tag) => tag.id),
-            assignees: updates.assignees?.map((user) => user.id),
-          }),
+        // Optimistically update the state
+        set((state) => {
+          const boardCopy = { ...state.boards[boardId] };
+          const columnsCopy = [...boardCopy.columns];
+          const columnCopy = { ...columnsCopy[columnIndex] };
+          const tasksCopy = [...columnCopy.tasks];
+          const taskCopy = { ...tasksCopy[taskIndex], ...updates };
+          
+          tasksCopy[taskIndex] = taskCopy;
+          columnCopy.tasks = tasksCopy;
+          columnsCopy[columnIndex] = columnCopy;
+          boardCopy.columns = columnsCopy;
+          
+          return {
+            boards: {
+              ...state.boards,
+              [boardId]: boardCopy,
+            },
+          };
         });
         
-        if (!response.ok) throw new Error('Failed to update task');
+        // Save to database
+        const response = await updateKanbanTaskDirect({
+          taskId,
+          columnId,
+          boardId,
+          task: {
+            ...column.tasks[taskIndex],
+            ...updates,
+          },
+        });
         
-        // The realtime subscription will update the state
+        if (!response) throw new Error('Failed to update task');
       } catch (error) {
+        // Revert the optimistic update on error
+        set((state) => ({
+          boards: {
+            ...state.boards,
+            [boardId]: { ...originalBoard },
+          },
+        }));
+        
         console.error('Error updating task:', error);
         toast.error('Failed to update task');
       }
@@ -293,11 +491,9 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     
     deleteTask: async (boardId: string, columnId: string, taskId: string) => {
       try {
-        const response = await fetch(`/api/kanban/task/${taskId}`, {
-          method: 'DELETE',
-        });
+        const response = await deleteKanbanTaskDirect(taskId);
         
-        if (!response.ok) throw new Error('Failed to delete task');
+        if (!response) throw new Error('Failed to delete task');
         
         // The realtime subscription will update the state
       } catch (error) {
@@ -306,28 +502,98 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
       }
     },
     
-    moveTask: async (boardId: string, sourceColumnId: string, destinationColumnId: string, taskId: string) => {
+    getTaskById: (taskId: string) => {
+      const { boards, currentBoardId } = get();
+      
+      if (!currentBoardId || !boards[currentBoardId]) return null;
+      
+      const board = boards[currentBoardId];
+      
+      for (const column of board.columns) {
+        const task = column.tasks.find(task => task.id === taskId);
+        if (task) return task;
+      }
+      
+      return null;
+    },
+    
+    getColumnTasks: (columnId: string) => {
+      const { boards, currentBoardId } = get();
+      
+      if (!currentBoardId || !boards[currentBoardId]) return [];
+      
+      const board = boards[currentBoardId];
+      const column = board.columns.find(col => col.id === columnId);
+      
+      return column ? column.tasks : [];
+    },
+    
+    moveTask: async (
+      taskId: string,
+      sourceColumnId: string,
+      destinationColumnId: string,
+      sourceIndex: number,
+      destinationIndex: number
+    ) => {
       try {
+        const boardId = get().currentBoardId;
+        if (!boardId) return;
+        
         const board = get().boards[boardId];
         if (!board) return;
         
+        const sourceColumn = board.columns.find((col) => col.id === sourceColumnId);
         const destinationColumn = board.columns.find((col) => col.id === destinationColumnId);
-        if (!destinationColumn) return;
         
-        const position = destinationColumn.tasks.length;
+        if (!sourceColumn || !destinationColumn) return;
         
-        const response = await fetch(`/api/kanban/task/${taskId}/move`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            columnId: destinationColumnId,
-            position,
-          }),
-        });
+        const task = sourceColumn.tasks.find((task) => task.id === taskId);
+        if (!task) return;
         
-        if (!response.ok) throw new Error('Failed to move task');
+        // Optimistically update the UI
+        const newSourceTasks = [...sourceColumn.tasks];
+        newSourceTasks.splice(sourceIndex, 1);
         
-        // The realtime subscription will update the state
+        const newDestinationTasks = [...destinationColumn.tasks];
+        newDestinationTasks.splice(destinationIndex, 0, task);
+        
+        set((state) => ({
+          boards: {
+            ...state.boards,
+            [boardId]: {
+              ...board,
+              columns: board.columns.map((col) => {
+                if (col.id === sourceColumnId) {
+                  return { ...col, tasks: newSourceTasks };
+                }
+                if (col.id === destinationColumnId) {
+                  return { ...col, tasks: newDestinationTasks };
+                }
+                return col;
+              }),
+            },
+          },
+        }));
+        
+        // Make the API call
+        try {
+          const response = await moveKanbanTaskDirect(
+            taskId,
+            destinationColumnId,
+            destinationIndex.toString()
+          );
+          
+          if (!response) throw new Error('Failed to move task');
+        } catch (error) {
+          // Revert the optimistic update on error
+          set((state) => ({
+            boards: {
+              ...state.boards,
+              [boardId]: { ...board },
+            },
+          }));
+          throw error;
+        }
       } catch (error) {
         console.error('Error moving task:', error);
         toast.error('Failed to move task');
@@ -337,17 +603,9 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     // Tag actions
     addTag: async (boardId: string, tag) => {
       try {
-        const response = await fetch('/api/kanban/tag', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: tag.name,
-            color: tag.color,
-            boardId,
-          }),
-        });
+        const response = await updateKanbanTagDirect(boardId, tag);
         
-        if (!response.ok) throw new Error('Failed to add tag');
+        if (!response) throw new Error('Failed to add tag');
         
         // The realtime subscription will update the state
       } catch (error) {
@@ -358,11 +616,9 @@ export const useKanbanStore = create<KanbanState>()((set, get) => {
     
     deleteTag: async (boardId: string, tagId: string) => {
       try {
-        const response = await fetch(`/api/kanban/tag/${tagId}`, {
-          method: 'DELETE',
-        });
+        const response = await deleteKanbanTagDirect(tagId);
         
-        if (!response.ok) throw new Error('Failed to delete tag');
+        if (!response) throw new Error('Failed to delete tag');
         
         // The realtime subscription will update the state
       } catch (error) {

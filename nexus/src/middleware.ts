@@ -173,6 +173,10 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  if(pathname.startsWith("/project")) {
+    return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
+  }
+
   if(userLoggedIn && accountSetup && pathname === "/setup") {
     return NextResponse.redirect(new URL("/home", request.url));
   }

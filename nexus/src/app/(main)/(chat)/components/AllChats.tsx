@@ -23,7 +23,7 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
   // console.log("Chat: ", chat);
 
   if (!theChat) {
-    return <div className="flex h-full w-full flex-col items-center justify-center text-white text-3xl font-bold">Chat not found</div>;
+    return <div className="flex h-full w-full flex-col items-center justify-center text-3xl font-bold text-white">Chat not found</div>;
   }
 
   // Get chat name based on type
@@ -44,7 +44,7 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden">
+    <div className="flex h-[calc(100vh-3rem)] flex-col overflow-hidden">
       <nav className="flex shrink-0 items-center justify-between border-b border-blackLighter p-5 text-white">
         <h1 className="text-xl font-bold text-white">{chatName}</h1>
       </nav>

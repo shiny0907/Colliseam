@@ -146,7 +146,8 @@ export default function ProjectLeftPanelClient({
   const projectIndex = pathSegments.findIndex((segment) => segment === "project");
   const currentTabRoute = pathSegments[projectIndex + 2] || "";
 
-  const openCreateChannelModal = () => {
+  const openCreateChannelModal = (categoryID: string) => {
+    setCategoryID(categoryID);
     onOpen();
   };
 
@@ -164,8 +165,8 @@ export default function ProjectLeftPanelClient({
 
   return (
     <>
-      <aside className="h-screen w-64 overflow-y-auto border-r border-blackLight bg-black text-white">
-        <div className="flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
+      <aside className="scrollbar-thin h-full w-64 overflow-y-auto border-r border-blackLighter bg-black text-white">
+        <div className="scrollbar-thin flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
           <div className="flex flex-col gap-5 p-2.5">
             {/* Static Links */}
             <div className="flex flex-col gap-1">
@@ -198,7 +199,7 @@ export default function ProjectLeftPanelClient({
                       {userRole === "owner" || userRole === "admin" || userRole === "moderator" ? (
                         <>
                           <button
-                            onClick={openCreateChannelModal}
+                            onClick={() => openCreateChannelModal(category.id)}
                             className="rounded-lg p-1 transition-colors hover:bg-blackLight hover:text-primary"
                             aria-label="Create channel"
                             title="Create new channel"
@@ -244,7 +245,7 @@ export default function ProjectLeftPanelClient({
                     </div>
                   </nav>
                   {/* Channels */}
-                  <div className="mx-2.5 flex w-11/12 flex-col gap-1">
+                  <div className="flex flex-col gap-1">
                     {categoryChannels?.map((channel) => (
                       <ChannelItem
                         key={channel.id}
@@ -262,14 +263,14 @@ export default function ProjectLeftPanelClient({
             })}
           </div>
         </div>
-        <div className="border-t border-blackLight">
-          <button onClick={onOpen2} className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-blackLighter">
+        <div className="border-t border-blackLighter">
+          <button onClick={onOpen2} className="flex w-full items-center justify-center space-x-2 p-5 hover:bg-blackLight">
             <FaPlus className="text-xl" />
             <h1 className="text-sm font-bold">New Category</h1>
           </button>
           <button
             onClick={() => router.push(`/project/${projectInfo?.name}`)}
-            className="flex h-[64.8px] w-full items-center justify-center space-x-2 hover:bg-blackLighter"
+            className="flex w-full items-center justify-center space-x-2 p-5 hover:bg-blackLight"
           >
             <FaArrowLeft className="text-xl" />
             <h1 className="text-sm font-bold">Back to Project Home</h1>

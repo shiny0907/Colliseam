@@ -12,7 +12,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       {/* <div className="top-0"> */}
       <QuickFindSideNav />
       {/* </div> */}
-      <div className="flex-grow">{children}</div>
+      <div className="flex-grow overflow-x-hidden">{children}</div>
     </div>
   );
 }

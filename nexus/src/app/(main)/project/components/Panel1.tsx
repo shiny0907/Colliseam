@@ -57,7 +57,7 @@ export default async function Panel1({ prjName }: { prjName: string }) {
   }
 
   return (
-    <div className="sticky top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLight text-white">
+    <div className="sticky top-0 flex h-screen w-96 flex-shrink-0 flex-col border-l border-blackLighter text-white">
       <div className="flex items-center px-5 pt-5">
         {/* <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "animate-pulse"} size-16 rounded-full bg-blackLighter`}> */}
         <Image
@@ -87,7 +87,10 @@ export default async function Panel1({ prjName }: { prjName: string }) {
             <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} />
             <Skeleton isLoaded={isLoaded} className={`${!isLoaded && "shimmer visible"} hidden rounded-full bg-blackLighter px-4 py-2`} /> */}
             {project.tags.map((tag, index) => (
-              <div key={index} className={`${!isLoaded && "hidden"} rounded-full bg-blackLight px-4 py-2 text-sm font-bold`}>
+              <div
+                key={index}
+                className={`${!isLoaded && "hidden"} rounded-full bg-primary/15 px-2.5 py-1.5 text-xs text-primary hover:bg-primary/50`}
+              >
                 {tag}
               </div>
             ))}
@@ -96,7 +99,7 @@ export default async function Panel1({ prjName }: { prjName: string }) {
         </div>
       </div>
       {/* </div> */}
-      <div className="w-full border-t border-t-blackLight" />
+      <div className="w-full border-t border-t-blackLighter" />
       {isLoaded && (
         <div className="flex w-full flex-col px-5 pt-5">
           <div className="flex flex-col gap-2">

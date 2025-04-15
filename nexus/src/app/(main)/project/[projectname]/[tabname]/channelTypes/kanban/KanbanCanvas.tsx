@@ -7,8 +7,9 @@ import { useKanbanStore } from "@/lib/store/zustand/kanban";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { DndContext, DragEndEvent, DragOverlay, DragStartEvent, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanColumn";
-import CreateKanbanTask from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateKanbanTask";
+import CreateKanbanSection from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/CreateKanbanColumn";
+import CreateKanbanTask from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/CreateKanbanTask";
+import ViewKanbanTask from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/ViewKanbanTask";
 
 interface KanbanTaskProps {
   id: string;
@@ -23,11 +24,14 @@ interface KanbanTaskProps {
 
 const KanbanTask = ({ id, title, description, tags, assignees, dueDate, onClick, images }: KanbanTaskProps) => {
   return (
-    <div className="mb-3 cursor-pointer rounded-lg bg-[#1a1a1a] p-4 transition-colors hover:bg-[#252525]" onClick={onClick}>
+    <div
+      className="mb-3 cursor-pointer rounded-lg border border-blackLighter bg-[#151515] p-5 transition-colors hover:bg-blackLight"
+      onClick={onClick}
+    >
       <div className="flex flex-col gap-2">
-        <h3 className="truncate font-medium text-white">{title}</h3>
+        <h3 className="truncate font-semibold text-white">{title}</h3>
 
-        {description && <p className="line-clamp-3 text-sm text-gray-400">{description}</p>}
+        {description && <p className="line-clamp-3 text-sm font-medium text-white/75">{description}</p>}
 
         {tags.length > 0 && (
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -94,12 +98,12 @@ const KanbanColumn = ({ id, title, tasks, onAddTask, onTaskClick }: KanbanColumn
     <div className="flex h-full w-72 flex-shrink-0 flex-col rounded-lg p-3">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="font-medium text-white">{title}</h2>
-        <span className="text-sm text-gray-400">{tasks.length}</span>
+        <span className="text-sm text-white/50">{tasks.length}</span>
       </div>
 
       {/* Add task button moved to top, under the title */}
       <Button
-        className="mb-3 w-full justify-center rounded-lg bg-[#1e1e1e] hover:bg-[#252525]"
+        className="mb-3 w-full justify-center rounded-lg border border-blackLighter bg-[#151515] p-5 text-sm font-bold hover:bg-blackLight"
         onPress={onAddTask}
         startContent={<PlusIcon className="h-4 w-4" />}
         size="sm"
@@ -127,17 +131,25 @@ const KanbanColumn = ({ id, title, tasks, onAddTask, onTaskClick }: KanbanColumn
 };
 
 export default function KanbanClient({ channelID }: { channelID: string }) {
-  const { isOpen: isColumnModalOpen, onOpen: onColumnModalOpen, onOpenChange: onColumnModalChange } = useDisclosure();
-  const { isOpen: isTaskModalOpen, onOpen: onTaskModalOpen, onOpenChange: onTaskModalChange } = useDisclosure();
-
   const [activeTask, setActiveTask] = useState<string | null>(null);
   const [selectedColumnId, setSelectedColumnId] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
-  const { boards, currentBoardId, addColumn } = useKanbanStore();
+  const { isOpen: isColumnModalOpen, onOpen: onColumnModalOpen, onClose: onColumnModalClose, onOpenChange: onColumnModalChange } = useDisclosure();
+
+  const { isOpen: isTaskModalOpen, onOpen: onTaskModalOpen, onClose: onTaskModalClose, onOpenChange: onTaskModalChange } = useDisclosure();
+
+  const {
+    isOpen: isViewTaskModalOpen,
+    onOpen: onViewTaskModalOpen,
+    onClose: onViewTaskModalClose,
+    onOpenChange: onViewTaskModalChange,
+  } = useDisclosure();
+
+  const { boards, currentBoardId, getColumnTasks } = useKanbanStore();
 
   const currentBoard = currentBoardId ? boards[currentBoardId] : null;
-  const columns = currentBoard?.columns || [];
+  const columnsList = currentBoard?.columns || [];
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -166,7 +178,7 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
   const handleTaskClick = (taskId: string) => {
     // Open task detail modal
     setSelectedTaskId(taskId);
-    // In a real app, you would open a task detail modal here
+    onViewTaskModalOpen();
   };
 
   const handleAddColumn = () => {
@@ -180,9 +192,9 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
 
   return (
     <>
-      <div className="flex h-full w-full flex-col bg-[#121212] text-white">
-        <div className="flex items-center justify-between border-b border-[#2a2a2a] p-4">
-          <h1 className="text-xl font-semibold">Front-end</h1>
+      <div className="scrollbar-thin flex h-[calc(100vh-3rem)] w-full flex-col overflow-y-auto bg-black text-white">
+        <div className="flex items-center justify-between border-b border-blackLighter p-4">
+          {/* <h1 className="text-xl font-semibold">Front-end</h1> */}
           <div className="flex items-center space-x-2">
             <div className="flex -space-x-2">
               <Tooltip content="Shiny0907 (UI/UX Designer)">
@@ -198,9 +210,9 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
         <div className="flex-1 overflow-x-auto overflow-y-auto p-4">
           <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
             <div className="flex h-full space-x-4">
-              {columns.length > 0 ? (
+              {columnsList.length > 0 ? (
                 <>
-                  {columns.map((column) => (
+                  {columnsList.map((column) => (
                     <KanbanColumn
                       key={column.id}
                       id={column.id}
@@ -226,7 +238,7 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
                 </div>
               )}
 
-              {columns.length > 0 && (
+              {columnsList.length > 0 && (
                 <Button
                   className="h-12 w-72 flex-shrink-0 justify-center rounded-lg bg-[#1e1e1e] hover:bg-[#252525]"
                   onPress={handleAddColumn}
@@ -256,13 +268,30 @@ export default function KanbanClient({ channelID }: { channelID: string }) {
         hideCloseButton
         scrollBehavior="inside"
         classNames={{
-          wrapper: "overflow-hidden",
-          body: "p-0",
+          wrapper: "overflow-hidden h-full ",
+          body: "p-0 bg-red-500",
           // footer: "border-t border-blackLighter",
           backdrop: "bg-black/50",
         }}
       >
         <ModalContent>{(onClose) => selectedColumnId && <CreateKanbanTask columnId={selectedColumnId} onClose={onClose} />}</ModalContent>
+      </Modal>
+
+      {/* Task View Modal */}
+      <Modal
+        isOpen={isViewTaskModalOpen}
+        onOpenChange={onViewTaskModalChange}
+        backdrop="opaque"
+        size="4xl"
+        hideCloseButton
+        scrollBehavior="inside"
+        classNames={{
+          wrapper: "overflow-hidden",
+          body: "p-0",
+          backdrop: "bg-black/50",
+        }}
+      >
+        <ModalContent>{(onClose) => selectedTaskId && <ViewKanbanTask taskId={selectedTaskId} onClose={onClose} />}</ModalContent>
       </Modal>
     </>
   );

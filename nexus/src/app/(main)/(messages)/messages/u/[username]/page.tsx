@@ -7,6 +7,5 @@ export default async function Messages(props: { searchParams: Promise<any> }) {
   const decodedId = encodedId ? atob(encodedId) : null;
   console.log("Decoded Chat ID:", decodedId);
 
-  // @ts-expect-error
-  return <AllChats chat_id={decodedId} isDiscussion={false} />;
+  return <AllChats chat_id={+decodedId!} isDiscussion={false} />;
 }
