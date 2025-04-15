@@ -1,14 +1,16 @@
 "use server"
 import { createClient } from "@/utils/supabase/server"
 import { createNotification } from "@/lib/api/notifications/notifications";
+
 export async function createChat(participants: any, type: string) {
+  console.log("Participants:", participants);
+  console.log("Type:", type);
     try {
-      const response = await fetch("/api/messages", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/messages?participants=${participants.join(",")}&type=${type}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ participants, type }),
       });
 
       const data = await response.json();

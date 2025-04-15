@@ -158,7 +158,7 @@ export default function MessagesLeftPanel() {
 
   return (
     <>
-      <nav className="scrollbar-thin sticky top-0 z-0 flex h-[calc(100vh-3rem)] w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
+      <nav className="scrollbar-thin sticky top-0 z-0 flex h-full w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
         <div className="flex h-full w-full flex-col text-white">
           <div className="w-full border-b border-blackLighter p-5 pr-5">
             <Search />
@@ -188,7 +188,7 @@ export default function MessagesLeftPanel() {
               ))}
             </div>
 
-            <div className="scrollbar-thin flex h-[calc(100vh-280px)] flex-col space-y-2 overflow-y-auto">
+            <div className="scrollbar-thin flex h-[calc(100vh-20rem)] flex-col space-y-2 overflow-y-auto">
               <div className="flex flex-col">
                 {loading ? (
                   <MessagesLeftPanelSkeleton />

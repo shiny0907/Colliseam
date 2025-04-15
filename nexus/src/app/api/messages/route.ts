@@ -1,5 +1,6 @@
 "use server";
 import { createClient } from "@/utils/supabase/server";
+import { supabase as serviceRole } from "@/utils/supabase/superclient";
 import { NextResponse, NextRequest } from "next/server";
 
 export async function GET(request: Request) {
@@ -99,20 +100,37 @@ export async function GET(request: Request) {
 export async function POST(request: NextRequest) {
   console.log("[API] POST /api/messages - Starting request");
   const supabase = await createClient();
-  const { participants, type = "direct_message" } = await request.json();
-  console.log("[API] Participants and type:", participants, type);
+  const { searchParams } = new URL(request.url);
+  const participants = searchParams.get("participants");
+  const typeParam = searchParams.get("type") || "direct_message";
+  
+  // Validate that type is one of the allowed values
+  const validTypes = ["direct_message", "project_chat", "discussion"] as const;
+  type ChatType = typeof validTypes[number];
+  
+  // Check if the type is valid
+  const type: ChatType = validTypes.includes(typeParam as ChatType) 
+    ? (typeParam as ChatType) 
+    : "direct_message";
+    
+  const participantsArray = participants ? participants.split(",") : [];
 
-  if (!participants || !Array.isArray(participants)) {
+  // const { participants, type = "direct_message" } = await request.json();
+  console.log("[API] Participants and type:", participantsArray, type);
+
+  if (!participantsArray || !Array.isArray(participantsArray)) {
     return NextResponse.json({ error: "Participants array is required" }, { status: 400 });
   }
 
+  console.log("Participants array:", participantsArray)
+
   try {
-    const { data: chatData, error: chatError } = await supabase.from("chats").insert([{ type }]).select().single();
+    const { data: chatData, error: chatError } = await serviceRole.from("chats").insert([{ type }]).select().single();
 
     if (chatError) throw chatError;
     console.log("[API] Chat created in messages api:", chatData);
-    const participantPromises = participants.map(async (userId) => {
-      const { data, error } = await supabase.from("chat_participants").insert([
+    const participantPromises = participantsArray.map(async (userId: string) => {
+      const { data, error } = await serviceRole.from("chat_participants").insert([
         {
           user_id: userId,
           chat_id: chatData.id,

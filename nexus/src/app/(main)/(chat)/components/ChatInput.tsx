@@ -153,7 +153,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   return (
     <div className="relative">
       {replyToMessage && (
-        <div className="absolute -top-14 left-0 right-0 flex items-center mx-5 justify-between rounded-t-xl bg-blackLight px-4 py-1">
+        <div className="absolute -top-14 left-0 right-0 mx-5 flex items-center justify-between rounded-t-xl bg-blackLight px-4 py-1">
           <div className="flex items-center">
             <p className="text-sm font-medium text-white/75">
               Replying to <span className="font-medium text-primary">{replyToMessage.profiles?.username}</span>
