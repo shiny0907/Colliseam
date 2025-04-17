@@ -340,9 +340,9 @@ export default function ListMessages({
     <div className="relative flex-1 overflow-hidden" onScroll={handleOnScroll}>
       {chat_id ? (
         <section className="flex h-full grow flex-col">
-          <div className="flex-1 overflow-y-auto">
+          <div className="scroll flex-1 overflow-y-auto">
             <div className="flex h-full flex-col justify-end">
-              <div className="scroll mx-5 flex h-full flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
+              <div className="mx-5 flex h-full flex-col gap-1" ref={scrollRef}>
                 {isLoading ? (
                   renderSkeleton()
                 ) : groupedMessages.length ? (
