@@ -197,6 +197,9 @@ export default function ListMessages({
     setTimeout(() => {
       chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
     }, 100);
+    setTimeout(() => {
+      chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 400);
   }, [messages, chat_id]);
 
   const handleOnScroll = () => {
