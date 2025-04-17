@@ -193,22 +193,10 @@ export default function ListMessages({
   }, [messages]);
 
   useEffect(() => {
-    if (messages.length > 0) {
-      const scrollContainer = scrollRef.current;
-      const chatEnd = chatEndRef.current;
-
-      if (scrollContainer && chatEnd) {
-        // Use requestAnimationFrame to ensure DOM has updated
-        requestAnimationFrame(() => {
-          chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
-
-          // Update show back to bottom button state
-          const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
-          const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-          setShowBackToBottomBtn(!isAtBottom);
-        });
-      }
-    }
+    const chatEnd = chatEndRef.current;
+    setTimeout(() => {
+      chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 100);
   }, [messages, chat_id]);
 
   const handleOnScroll = () => {
