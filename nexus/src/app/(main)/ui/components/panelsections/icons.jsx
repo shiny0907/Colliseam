@@ -63,7 +63,7 @@ export function NexusIcon() {
   );
 }
 
-export function Home({ size = 24 }) {
+export function Home({ size = 28 }) {
   return (
     <svg width={size} height={size} stroke="currentColor" strokeWidth={0} viewBox="0 0 24 24" className="fill-white">
       <path
@@ -74,7 +74,7 @@ export function Home({ size = 24 }) {
   );
 }
 
-export function HomeFilled({ size = 24 }) {
+export function HomeFilled({ size = 28 }) {
   return (
     <svg width={size} height={size} stroke="currentColor" strokeWidth={0} viewBox="0 0 24 24" className="fill-white stroke-white">
       <path
