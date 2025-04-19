@@ -44,7 +44,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
       <div className="flex w-full flex-col overflow-hidden">
         <TabNavigation className="sticky top-0" tabs={defaultTabs} />
-        <div className="flex-1 overflow-y-auto">{children}</div>
+        <div className="custom-scrollbar flex-1 overflow-y-auto">{children}</div>
       </div>
       {/* @ts-expect-error */}
       <InitUser user={user as User} profile={data} />

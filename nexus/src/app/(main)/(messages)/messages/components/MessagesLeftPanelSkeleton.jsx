@@ -9,7 +9,7 @@ import MessagePlus from "../../../../../../public/icons/messages-square_plus.svg
 export default function MessagesLeftPanel() {
   return (
     <>
-      <nav className="sticky top-0 z-0 flex h-screen w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
+      <nav className="h-calc[100vh -3rem] sticky top-0 z-0 flex w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
         <div className="flex w-full flex-col text-white">
           <div className="w-full border-b border-blackLighter p-5 pr-5">
             <Search />
@@ -30,13 +30,13 @@ export default function MessagesLeftPanel() {
             {/* Filter Messages */}
             <div className="flex gap-2 px-5 pb-5">
               {["All", "Unread", "Groups", "Users"].map((item, i) => (
-                <button key={item} className={`rounded-full px-4 py-2 text-sm font-bold bg-blackLight hover:bg-blackLighter`}>
+                <button key={item} className={`rounded-full bg-blackLight px-4 py-2 text-sm font-bold hover:bg-blackLighter`}>
                   {item}
                 </button>
               ))}
             </div>
 
-            <div className="top-0 flex flex-col px-5 space-y-1">
+            <div className="top-0 flex flex-col space-y-1 px-5">
               <div>
                 {/* Skeleton for each message */}
                 <div className={`flex animate-pulse items-center space-x-3 rounded-xl bg-blackLight p-3 text-white`}>

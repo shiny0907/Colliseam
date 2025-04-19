@@ -11,7 +11,7 @@ const Footer = () => {
   const sections = [
     {
       title: "Contact",
-      items: ["Sansevarino 95, Trento (TN)", "0123456789", "colliseam@colliseam.com"],
+      items: ["colliseam@colliseam.com"],
       isLink: false,
     },
     {

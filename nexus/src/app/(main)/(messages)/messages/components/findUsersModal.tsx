@@ -6,6 +6,7 @@ import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
 import { useProfilesList } from "./useProfilesList";
 import { useUser } from "@/lib/store/zustand/user";
 import { handleMessageRequestNotification, createChat } from "@/lib/api/messages";
+import { toast } from "sonner";
 
 export default function FindUsersModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
@@ -14,24 +15,34 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
 
   const user = useUser((state) => state.user);
 
-  const goToCreateMessages = async (user_id: any, username: string) => {
-    console.log("clicked");
+  async function goToCreateMessages(user_id: string, username: string) {
+    // console.log("clicked");
     try {
       let participants = [user?.id, user_id];
       let messageUser = await createChat(participants, "direct_message");
-      console.log("Message user result:", messageUser);
+      // console.log("Message user result:", messageUser);
 
-      console.log("Username", username);
-      console.log("Chat id:", messageUser?.chat?.id);
-      router.push(`/messages/u/${username}?type=direct_message&id=${btoa(messageUser?.chat?.id)}`);
-      await handleMessageRequestNotification(user?.id!, user_id);
-      onClose(); // Close the modal after successful navigation
-      router.refresh();
+      // console.log("Username", username);
+      // console.log("Chat id:", messageUser?.chat?.id);
+
+      // Only navigate if we have a valid chat ID
+      if (messageUser?.chat?.id) {
+        const encodedChatId = btoa(messageUser.chat.id.toString());
+        router.push(`/messages/u/${username}?type=direct_message&id=${encodedChatId}`);
+        await handleMessageRequestNotification(user?.id!, user_id);
+        onClose(); // Close the modal after successful navigation
+        router.refresh();
+      } else {
+        // console.error("Error: No chat ID returned from createChat");
+        // You could show an error message to the user here
+        toast.error("Failed to create chat. Please try again.");
+      }
     } catch (error) {
-      console.error("Error in goToCreateMessages:", error);
+      // console.error("Error in goToCreateMessages:", error);
       // You could show an error message to the user here
+      toast.error("An error occurred while creating the chat. Please try again.");
     }
-  };
+  }
 
   const [, scrollerRef] = useInfiniteScroll({
     hasMore,

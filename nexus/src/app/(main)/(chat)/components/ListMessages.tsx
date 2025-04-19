@@ -193,22 +193,13 @@ export default function ListMessages({
   }, [messages]);
 
   useEffect(() => {
-    if (messages.length > 0) {
-      const scrollContainer = scrollRef.current;
-      const chatEnd = chatEndRef.current;
-
-      if (scrollContainer && chatEnd) {
-        // Use requestAnimationFrame to ensure DOM has updated
-        requestAnimationFrame(() => {
-          chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
-
-          // Update show back to bottom button state
-          const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
-          const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
-          setShowBackToBottomBtn(!isAtBottom);
-        });
-      }
-    }
+    const chatEnd = chatEndRef.current;
+    setTimeout(() => {
+      chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 100);
+    setTimeout(() => {
+      chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 400);
   }, [messages, chat_id]);
 
   const handleOnScroll = () => {
@@ -340,9 +331,9 @@ export default function ListMessages({
     <div className="relative flex-1 overflow-hidden" onScroll={handleOnScroll}>
       {chat_id ? (
         <section className="flex h-full grow flex-col">
-          <div className="flex-1 overflow-y-auto">
+          <div className="scroll flex-1 overflow-y-auto">
             <div className="flex h-full flex-col justify-end">
-              <div className="scroll mx-5 flex h-full flex-col gap-1 overflow-y-scroll" ref={scrollRef}>
+              <div className="mx-5 flex h-full flex-col gap-1" ref={scrollRef}>
                 {isLoading ? (
                   renderSkeleton()
                 ) : groupedMessages.length ? (

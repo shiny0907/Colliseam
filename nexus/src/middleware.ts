@@ -173,7 +173,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if(pathname.startsWith("/project")) {
+  if(pathname.startsWith("/project") && !pathname.startsWith("/project/quickfind")) {
     return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
   }
 
