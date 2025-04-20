@@ -1,14 +1,14 @@
 "use client";
 import { useState } from "react";
 
-const MessageWithReadMore = ({ text, isEdit }) => {
+const MessageWithReadMore = ({ text, isEdit, isSender }) => {
   const [expanded, setExpanded] = useState(false);
 
   // Check if text is long enough to need truncation (more than ~500 characters)
   const needsTruncation = text && text.length > 500;
 
   return (
-    <div>
+    <div className={`${isSender ? "flex-row-reverse" : "flex-row"} flex`}>
       {!expanded ? (
         <div>
           {needsTruncation ? (

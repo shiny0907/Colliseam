@@ -481,7 +481,7 @@ export default function ListMessages({
                                             )}
                                           </article>
                                         )}
-                                        <MessageWithReadMore text={message.content} isEdit={message.is_edit} />
+                                        <MessageWithReadMore text={message.content} isEdit={message.is_edit} isSender={isSender}/>
                                         {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
                                         
                                       </div>
