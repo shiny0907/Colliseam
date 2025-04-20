@@ -85,7 +85,7 @@ export default function BannerCard({
             width={128}
             height={128}
             alt="Avatar"
-            className="size-30 bottom-0 self-end rounded-full border-[3px] border-black"
+            className="size-30 bottom-0 h-40 w-40 self-end rounded-full border-[3px] border-black"
           />
           <div className="ml-4 pb-2">
             <h1 className="text-2xl font-bold text-white">{profile?.full_name}</h1>

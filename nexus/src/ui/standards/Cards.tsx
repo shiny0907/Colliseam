@@ -72,6 +72,36 @@ export function ProjectsCard({
   );
 }
 
+export function ProjectCardWTask({ name, numTasks = 0 }: { name: string; numTasks: number }) {
+  const router = useRouter();
+  return (
+    <div
+      onClick={() => {
+        router.push(`/project/${name}`);
+      }}
+      className={`flex h-24 w-full cursor-pointer flex-col rounded-xl border border-blackLighter bg-blackLight p-5 text-white transition-all hover:bg-blackLight`}
+    >
+      <div className="flex items-center">
+        <div className="flex flex-col space-y-2 text-left">
+          <div className="flex w-full items-center space-x-4">
+            <Image
+              width={80}
+              height={80}
+              alt="Project avatar"
+              className="size-16 rounded-full"
+              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/avatar.png`}
+            />
+            <div className="flex flex-col">
+              <p className="truncate text-xl font-bold text-white">{name}</p>
+              <p className="text-base font-bold text-white/50">{numTasks} tasks</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function RepositoryCard({
   name,
   description,

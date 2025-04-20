@@ -1,15 +1,29 @@
 "use client";
-import React, { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
-import { PrimaryButton } from './Buttons';
+import React, { useRef, useState, useEffect } from "react";
+import Image from "next/image";
+import { PrimaryButton } from "./Buttons";
 
 export function BlackLightInput({ ...props }: { [key: string]: any }) {
-  return <input {...props} className={`bg-blackLight px-3 py-2 text-white focus:outline-none ${props.className || ""}`} />;
+  return (
+    <input
+      {...props}
+      className={`focus:border-1 bg-blackLight px-3 py-2 text-white focus:border-primary focus:outline-none ${props.className || ""}`}
+    />
+  );
+}
+
+export function BlackLightTextArea({ ...props }: { [key: string]: any }) {
+  return (
+    <textarea
+      {...props}
+      className={`focus:border-1 bg-blackLight px-3 py-2 text-white focus:border-primary focus:outline-none ${props.className || ""}`}
+    />
+  );
 }
 
 export type ContentBlock = {
   id: string;
-  type: 'text' | 'image';
+  type: "text" | "image";
   content: string;
   position: number; // Order for maintaining position
 };
@@ -23,13 +37,13 @@ type PostInputProps = {
   maxHeight?: string;
 };
 
-export function PostInput({ 
-  value, 
-  onChange, 
-  placeholder = 'Write something...', 
-  className = '',
+export function PostInput({
+  value,
+  onChange,
+  placeholder = "Write something...",
+  className = "",
   disabled = false,
-  maxHeight = '300px'
+  maxHeight = "300px",
 }: PostInputProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -37,7 +51,7 @@ export function PostInput({
   const [activeTextBlockId, setActiveTextBlockId] = useState<string | null>(null);
   const [cursorPosition, setCursorPosition] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  
+
   // Generate a unique ID for a new content block
   const generateId = () => {
     return Date.now().toString(36) + Math.random().toString(36).substring(2);
@@ -45,7 +59,7 @@ export function PostInput({
 
   // Get the next position value for a new block
   const getNextPosition = () => {
-    return value.length > 0 ? Math.max(...value.map(block => block.position)) + 1 : 0;
+    return value.length > 0 ? Math.max(...value.map((block) => block.position)) + 1 : 0;
   };
 
   // Sort blocks by position
@@ -54,12 +68,12 @@ export function PostInput({
   // Handle text changes
   const handleTextChange = (id: string, text: string) => {
     const newBlocks = value.map((block) => {
-      if (block.id === id && block.type === 'text') {
+      if (block.id === id && block.type === "text") {
         return { ...block, content: text };
       }
       return block;
     });
-    
+
     onChange(newBlocks);
   };
 
@@ -79,42 +93,42 @@ export function PostInput({
   // Handle key down in text blocks
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>, blockId: string, blockIndex: number) => {
     // Handle Enter key to split text block and insert a new one
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      
+
       const textArea = e.currentTarget;
       const cursorPos = textArea.selectionStart;
       const currentText = textArea.value;
-      
+
       const textBefore = currentText.substring(0, cursorPos);
       const textAfter = currentText.substring(cursorPos);
-      
+
       // Update the current block with text before cursor
-      const currentBlock = value.find(block => block.id === blockId);
-      if (!currentBlock || currentBlock.type !== 'text') return;
-      
+      const currentBlock = value.find((block) => block.id === blockId);
+      if (!currentBlock || currentBlock.type !== "text") return;
+
       // Find the current block's position
       const currentPosition = currentBlock.position;
-      
+
       // Generate a new block with text after cursor
       const newBlock: ContentBlock = {
         id: generateId(),
-        type: 'text',
+        type: "text",
         content: textAfter,
-        position: currentPosition + 0.5 // Insert between current and next
+        position: currentPosition + 0.5, // Insert between current and next
       };
-      
+
       // Update the current block with only text before cursor
-      const updatedBlocks = value.map(block => {
+      const updatedBlocks = value.map((block) => {
         if (block.id === blockId) {
           return { ...block, content: textBefore };
         }
         return block;
       });
-      
+
       // Add the new block
       onChange([...updatedBlocks, newBlock]);
-      
+
       // After the state updates, focus on the new block
       setTimeout(() => {
         const newTextArea = textareaRefs.current[newBlock.id];
@@ -123,49 +137,51 @@ export function PostInput({
         }
       }, 0);
     }
-    
+
     // Handle backspace at the beginning of a text block to merge with previous block
-    if (e.key === 'Backspace' && e.currentTarget.selectionStart === 0 && e.currentTarget.selectionEnd === 0) {
+    if (e.key === "Backspace" && e.currentTarget.selectionStart === 0 && e.currentTarget.selectionEnd === 0) {
       // Find the current block and its index in the sorted blocks
-      const currentBlock = value.find(block => block.id === blockId);
-      if (!currentBlock || currentBlock.type !== 'text') return;
-      
+      const currentBlock = value.find((block) => block.id === blockId);
+      if (!currentBlock || currentBlock.type !== "text") return;
+
       const sortedBlocksArray = sortedBlocks;
-      const currentBlockIndex = sortedBlocksArray.findIndex(block => block.id === blockId);
-      
+      const currentBlockIndex = sortedBlocksArray.findIndex((block) => block.id === blockId);
+
       // If this is not the first block, find the previous text block
       if (currentBlockIndex > 0) {
         // Look backwards for the previous text block
         let prevTextBlockIndex = -1;
         for (let i = currentBlockIndex - 1; i >= 0; i--) {
-          if (sortedBlocksArray[i].type === 'text') {
+          if (sortedBlocksArray[i].type === "text") {
             prevTextBlockIndex = i;
             break;
           }
         }
-        
+
         // If there's a previous text block, merge with it
         if (prevTextBlockIndex >= 0) {
           e.preventDefault(); // Prevent default backspace behavior
-          
+
           const prevBlock = sortedBlocksArray[prevTextBlockIndex];
           const newCursorPosition = prevBlock.content.length;
-          
+
           // Create new blocks array with the merged content
-          const updatedBlocks = value.map(block => {
-            if (block.id === prevBlock.id) {
-              // Merge the content of the current block into the previous block
-              return {
-                ...block,
-                content: block.content + currentBlock.content
-              };
-            }
-            return block;
-          }).filter(block => block.id !== currentBlock.id); // Remove the current block
-          
+          const updatedBlocks = value
+            .map((block) => {
+              if (block.id === prevBlock.id) {
+                // Merge the content of the current block into the previous block
+                return {
+                  ...block,
+                  content: block.content + currentBlock.content,
+                };
+              }
+              return block;
+            })
+            .filter((block) => block.id !== currentBlock.id); // Remove the current block
+
           // Update the state
           onChange(updatedBlocks);
-          
+
           // After the state updates, focus on the previous block and set cursor position
           setTimeout(() => {
             const prevTextArea = textareaRefs.current[prevBlock.id];
@@ -178,29 +194,29 @@ export function PostInput({
         }
       }
     }
-    
+
     // Handle arrow key navigation between blocks
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
       const textArea = e.currentTarget;
       const sortedBlocksArray = sortedBlocks;
-      const currentBlockIndex = sortedBlocksArray.findIndex(block => block.id === blockId);
-      
+      const currentBlockIndex = sortedBlocksArray.findIndex((block) => block.id === blockId);
+
       // Handle Up Arrow - Move to previous text block
-      if (e.key === 'ArrowUp' && textArea.selectionStart === 0) {
+      if (e.key === "ArrowUp" && textArea.selectionStart === 0) {
         // Find the previous text block
         let prevTextBlockIndex = -1;
         for (let i = currentBlockIndex - 1; i >= 0; i--) {
-          if (sortedBlocksArray[i].type === 'text') {
+          if (sortedBlocksArray[i].type === "text") {
             prevTextBlockIndex = i;
             break;
           }
         }
-        
+
         if (prevTextBlockIndex >= 0) {
           e.preventDefault();
           const prevBlock = sortedBlocksArray[prevTextBlockIndex];
           const prevTextArea = textareaRefs.current[prevBlock.id];
-          
+
           if (prevTextArea) {
             prevTextArea.focus();
             // Move cursor to end of previous block
@@ -209,23 +225,23 @@ export function PostInput({
           }
         }
       }
-      
+
       // Handle Down Arrow - Move to next text block
-      if (e.key === 'ArrowDown' && textArea.selectionStart === textArea.value.length) {
+      if (e.key === "ArrowDown" && textArea.selectionStart === textArea.value.length) {
         // Find the next text block
         let nextTextBlockIndex = -1;
         for (let i = currentBlockIndex + 1; i < sortedBlocksArray.length; i++) {
-          if (sortedBlocksArray[i].type === 'text') {
+          if (sortedBlocksArray[i].type === "text") {
             nextTextBlockIndex = i;
             break;
           }
         }
-        
+
         if (nextTextBlockIndex >= 0) {
           e.preventDefault();
           const nextBlock = sortedBlocksArray[nextTextBlockIndex];
           const nextTextArea = textareaRefs.current[nextBlock.id];
-          
+
           if (nextTextArea) {
             nextTextArea.focus();
             // Move cursor to beginning of next block
@@ -234,23 +250,23 @@ export function PostInput({
           }
         }
       }
-      
+
       // Handle Left Arrow at beginning - Move to previous text block
-      if (e.key === 'ArrowLeft' && textArea.selectionStart === 0) {
+      if (e.key === "ArrowLeft" && textArea.selectionStart === 0) {
         // Find the previous text block
         let prevTextBlockIndex = -1;
         for (let i = currentBlockIndex - 1; i >= 0; i--) {
-          if (sortedBlocksArray[i].type === 'text') {
+          if (sortedBlocksArray[i].type === "text") {
             prevTextBlockIndex = i;
             break;
           }
         }
-        
+
         if (prevTextBlockIndex >= 0) {
           e.preventDefault();
           const prevBlock = sortedBlocksArray[prevTextBlockIndex];
           const prevTextArea = textareaRefs.current[prevBlock.id];
-          
+
           if (prevTextArea) {
             prevTextArea.focus();
             // Move cursor to end of previous block
@@ -259,23 +275,23 @@ export function PostInput({
           }
         }
       }
-      
+
       // Handle Right Arrow at end - Move to next text block
-      if (e.key === 'ArrowRight' && textArea.selectionStart === textArea.value.length) {
+      if (e.key === "ArrowRight" && textArea.selectionStart === textArea.value.length) {
         // Find the next text block
         let nextTextBlockIndex = -1;
         for (let i = currentBlockIndex + 1; i < sortedBlocksArray.length; i++) {
-          if (sortedBlocksArray[i].type === 'text') {
+          if (sortedBlocksArray[i].type === "text") {
             nextTextBlockIndex = i;
             break;
           }
         }
-        
+
         if (nextTextBlockIndex >= 0) {
           e.preventDefault();
           const nextBlock = sortedBlocksArray[nextTextBlockIndex];
           const nextTextArea = textareaRefs.current[nextBlock.id];
-          
+
           if (nextTextArea) {
             nextTextArea.focus();
             // Move cursor to beginning of next block
@@ -294,16 +310,18 @@ export function PostInput({
 
   // Re-order blocks to ensure proper sorting
   const reorderBlocks = (blocks: ContentBlock[]) => {
-    return blocks.sort((a, b) => a.position - b.position).map((block, index) => ({
-      ...block,
-      position: index
-    }));
+    return blocks
+      .sort((a, b) => a.position - b.position)
+      .map((block, index) => ({
+        ...block,
+        position: index,
+      }));
   };
 
   // Process files (from any source: paste, drop, or file input)
   const processFiles = (files: FileList | null) => {
     if (!files || files.length === 0) return;
-    
+
     // Process in sequence to maintain order
     const processNextFile = (index: number, updatedBlocks: ContentBlock[]) => {
       if (index >= files.length) {
@@ -311,52 +329,52 @@ export function PostInput({
         onChange(reorderBlocks(updatedBlocks));
         return;
       }
-      
+
       const file = files[index];
-      if (!file.type.startsWith('image/')) {
+      if (!file.type.startsWith("image/")) {
         // Skip non-image files
         processNextFile(index + 1, updatedBlocks);
         return;
       }
-      
+
       const reader = new FileReader();
       reader.onload = (e) => {
-        if (typeof e.target?.result === 'string') {
+        if (typeof e.target?.result === "string") {
           // If there's an active text block with cursor position
           if (activeTextBlockId && cursorPosition !== null) {
-            const activeBlock = updatedBlocks.find(b => b.id === activeTextBlockId);
-            if (activeBlock && activeBlock.type === 'text') {
+            const activeBlock = updatedBlocks.find((b) => b.id === activeTextBlockId);
+            if (activeBlock && activeBlock.type === "text") {
               // Split the text at cursor position
               const textBefore = activeBlock.content.substring(0, cursorPosition);
               const textAfter = activeBlock.content.substring(cursorPosition);
-              
+
               // Create image block to insert at cursor position
               const imageBlock: ContentBlock = {
                 id: generateId(),
-                type: 'image',
+                type: "image",
                 content: e.target.result,
-                position: activeBlock.position + 0.5
+                position: activeBlock.position + 0.5,
               };
-              
+
               // Create new text block for content after cursor
               const afterTextBlock: ContentBlock = {
                 id: generateId(),
-                type: 'text',
+                type: "text",
                 content: textAfter,
-                position: activeBlock.position + 0.75
+                position: activeBlock.position + 0.75,
               };
-              
+
               // Update the active block with only text before cursor
-              const newBlocks = updatedBlocks.map(block => {
+              const newBlocks = updatedBlocks.map((block) => {
                 if (block.id === activeTextBlockId) {
                   return { ...block, content: textBefore };
                 }
                 return block;
               });
-              
+
               // Add the image block and text-after block
               updatedBlocks = [...newBlocks, imageBlock];
-              
+
               // Only add the after-text block if it has content
               if (textAfter.trim()) {
                 updatedBlocks.push(afterTextBlock);
@@ -366,20 +384,20 @@ export function PostInput({
             // No active text block, just append to the end
             const imageBlock: ContentBlock = {
               id: generateId(),
-              type: 'image',
+              type: "image",
               content: e.target.result,
-              position: getNextPosition()
+              position: getNextPosition(),
             };
             updatedBlocks.push(imageBlock);
           }
-          
+
           // Process the next file
           processNextFile(index + 1, updatedBlocks);
         }
       };
       reader.readAsDataURL(file);
     };
-    
+
     // Start processing files
     processNextFile(0, [...value]);
   };
@@ -388,14 +406,14 @@ export function PostInput({
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     processFiles(e.target.files);
     // Reset the input so the same file can be selected again
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   // Handle paste events
   useEffect(() => {
     const handlePaste = (e: ClipboardEvent) => {
       if (!containerRef.current?.contains(e.target as Node)) return;
-      
+
       // Handle image paste
       if (e.clipboardData?.files?.length) {
         e.preventDefault();
@@ -403,9 +421,9 @@ export function PostInput({
       }
     };
 
-    document.addEventListener('paste', handlePaste);
+    document.addEventListener("paste", handlePaste);
     return () => {
-      document.removeEventListener('paste', handlePaste);
+      document.removeEventListener("paste", handlePaste);
     };
   }, [value, activeTextBlockId, cursorPosition]);
 
@@ -432,26 +450,28 @@ export function PostInput({
 
   // Handle block removal
   const removeBlock = (id: string) => {
-    onChange(value.filter(block => block.id !== id));
+    onChange(value.filter((block) => block.id !== id));
   };
 
   // Create an empty text block if there are no blocks
   useEffect(() => {
     if (value.length === 0) {
-      onChange([{ 
-        id: generateId(), 
-        type: 'text', 
-        content: '',
-        position: 0
-      }]);
+      onChange([
+        {
+          id: generateId(),
+          type: "text",
+          content: "",
+          position: 0,
+        },
+      ]);
     }
   }, [value.length, onChange]);
 
   // Auto-focus the last text block when it's added
   useEffect(() => {
     if (sortedBlocks.length > 0) {
-      const lastTextBlock = [...sortedBlocks].reverse().find(block => block.type === 'text');
-      if (lastTextBlock && !value.some(b => b.id !== lastTextBlock.id && b.type === 'text')) {
+      const lastTextBlock = [...sortedBlocks].reverse().find((block) => block.type === "text");
+      if (lastTextBlock && !value.some((b) => b.id !== lastTextBlock.id && b.type === "text")) {
         const textarea = textareaRefs.current[lastTextBlock.id];
         if (textarea) {
           textarea.focus();
@@ -463,52 +483,48 @@ export function PostInput({
   }, []);
 
   return (
-    <div 
+    <div
       ref={containerRef}
-      className={`relative bg-blackLight rounded-lg ${className} ${isDragging ? 'border-2 border-primary' : 'border border-blackLighter'}`}
+      className={`focus:border-1 relative rounded-lg bg-blackLight focus:border-primary ${className} ${isDragging ? "border-2 border-primary" : "focus:border-1 border border-blackLighter focus:border-primary"}`}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      <div className="p-3 text-white overflow-y-auto" style={{ maxHeight }}>
+      <div className="overflow-y-auto p-3 text-white" style={{ maxHeight }}>
         {sortedBlocks.map((block, index) => (
           <div key={block.id} className="mb-2">
-            {block.type === 'text' ? (
+            {block.type === "text" ? (
               <textarea
-                ref={(el) => { textareaRefs.current[block.id] = el; }}
+                ref={(el) => {
+                  textareaRefs.current[block.id] = el;
+                }}
                 value={block.content}
                 onChange={(e) => handleTextChange(block.id, e.target.value)}
                 onFocus={(e) => handleTextFocus(block.id, e.target)}
                 onSelect={(e) => handleSelectionChange(block.id, e.target as HTMLTextAreaElement)}
                 onKeyDown={(e) => handleKeyDown(e, block.id, index)}
-                placeholder={index === 0 ? placeholder : ''}
-                className="w-full bg-transparent border-none outline-none resize-none text-white"
+                placeholder={index === 0 ? placeholder : ""}
+                className="w-full resize-none border-none bg-transparent text-white focus:outline-none"
                 rows={1}
                 style={{
-                  height: 'auto',
-                  minHeight: '1.5rem',
+                  height: "auto",
+                  minHeight: "1.5rem",
                 }}
                 onInput={(e) => {
                   // Auto-resize textarea
                   const target = e.target as HTMLTextAreaElement;
-                  target.style.height = 'auto';
+                  target.style.height = "auto";
                   target.style.height = `${target.scrollHeight}px`;
                 }}
                 disabled={disabled}
               />
             ) : (
-              <div className="relative group my-2">
-                <Image 
-                  src={block.content} 
-                  alt="Uploaded content"
-                  width={500}
-                  height={300}
-                  className="max-w-full rounded-md object-contain"
-                />
+              <div className="group relative my-2">
+                <Image src={block.content} alt="Uploaded content" width={500} height={300} className="max-w-full rounded-md object-contain" />
                 <button
                   onClick={() => removeBlock(block.id)}
-                  className="absolute top-2 right-2 bg-blackLight text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute right-2 top-2 rounded-full bg-blackLight p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
                   type="button"
                 >
                   ×
@@ -518,32 +534,18 @@ export function PostInput({
           </div>
         ))}
       </div>
-      
-      <div className="p-2 border-t border-blackLighter flex justify-between items-center">
-        <input
-          type="file"
-          ref={fileInputRef}
-          className="hidden"
-          accept="image/*"
-          onChange={handleFileSelect}
-          multiple
-          disabled={disabled}
-        />
-        <PrimaryButton 
-          onClick={handleUploadClick}
-          disabled={disabled}
-          className="text-sm py-1"
-        >
+
+      <div className="flex items-center justify-between border-t border-blackLighter p-2">
+        <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleFileSelect} multiple disabled={disabled} />
+        <PrimaryButton onClick={handleUploadClick} disabled={disabled} className="py-1 text-sm">
           Add Image
         </PrimaryButton>
-        <div className="text-xs text-white/50">
-          Tip: You can also paste images or drag and drop
-        </div>
+        <div className="text-xs text-white/50">Tip: You can also paste images or drag and drop</div>
       </div>
-      
+
       {isDragging && (
-        <div className="absolute inset-0 bg-blackLight/80 flex items-center justify-center rounded-lg">
-          <div className="text-white text-lg font-bold">Drop image here</div>
+        <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-blackLight/80">
+          <div className="text-lg font-bold text-white">Drop image here</div>
         </div>
       )}
     </div>

@@ -30,16 +30,17 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
         const encodedChatId = btoa(messageUser.chat.id.toString());
         router.push(`/messages/u/${username}?type=direct_message&id=${encodedChatId}`);
         await handleMessageRequestNotification(user?.id!, user_id);
-        onClose(); // Close the modal after successful navigation
+        onClose();
+
         router.refresh();
       } else {
         // console.error("Error: No chat ID returned from createChat");
-        // You could show an error message to the user here
+
         toast.error("Failed to create chat. Please try again.");
       }
     } catch (error) {
       // console.error("Error in goToCreateMessages:", error);
-      // You could show an error message to the user here
+
       toast.error("An error occurred while creating the chat. Please try again.");
     }
   }
@@ -85,26 +86,22 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
               radius="full"
               variant="bordered"
             >
-              {(item) => (
-                // @ts-expect-error
+              {(item: { id: number; username: string; avatar_url: string; aboutme: { title: string } }) => (
                 <AutocompleteItem key={item.id} textValue={item.username}>
                   <div className="flex items-center justify-between text-white">
                     <div className="flex items-center gap-2">
                       <Avatar
-                        // @ts-expect-error
                         alt={item.username}
-                        className="size-10 flex-shrink-0 rounded-full" // @ts-expect-error
+                        className="size-10 flex-shrink-0 rounded-full"
                         src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${item.avatar_url}`}
                       />
                       <div className="flex flex-col">
-                        {/* @ts-expect-error */}
-                        <span className="text-base font-bold">{item.username}</span> {/* @ts-expect-error */}
+                        <span className="text-base font-bold">{item.username}</span>
                         <span className="text-sm font-semibold opacity-75">{item.aboutme.title}</span>
                       </div>
                     </div>
                     <Button
-                      // @ts-expect-error
-                      onPress={() => goToCreateMessages(item.id, item.username)}
+                      onPress={() => goToCreateMessages(item.id.toString(), item.username)}
                       className="mr-0.5 rounded-full border-2 border-blackLighter text-sm font-medium text-white hover:bg-blackLight"
                     >
                       Message

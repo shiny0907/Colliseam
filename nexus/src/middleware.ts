@@ -173,9 +173,15 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if(pathname.startsWith("/project") && !pathname.startsWith("/project/quickfind")) {
-    return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
+  if(pathname === "/profile/undefined") {
+    if(userLoggedIn && accountSetup) {
+      return NextResponse.redirect(new URL("/_error", request.url));
+    }
   }
+
+  // if(pathname.startsWith("/project") && !pathname.startsWith("/projects/quickfind")) {
+  //   return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
+  // }
 
   if(userLoggedIn && accountSetup && pathname === "/setup") {
     return NextResponse.redirect(new URL("/home", request.url));
@@ -212,6 +218,7 @@ export const config = {
     "/setup",
     "/home/:path*",
     "/project/:path*",
+    "/projects/:path*",
     "/profile/:path*",
     "/messages/:path*",
     "/api/github/:path*",

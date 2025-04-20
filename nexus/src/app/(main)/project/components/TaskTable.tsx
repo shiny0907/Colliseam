@@ -1,48 +1,49 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import Chip from "@/app/(main)/project/[projectname]/[tabname]/components/Chip";
+import Chip from "@/app/(main)/project/components/Chip";
 
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableColumn,
-  TableRow,
-  TableCell,
-  Dropdown,
-  DropdownMenu,
-  DropdownItem,
-  DropdownTrigger,
-} from "@heroui/react";
+import { Table, TableHeader, TableBody, TableColumn, TableRow, TableCell } from "@heroui/react";
+import { formatDateTime } from "@/lib/api/time";
 
-const columns = [
-  {
-    label: "PROJECT",
-    key: "project",
-    width: 25,
-  },
-  {
-    label: "NAME",
-    key: "name",
-    width: 25,
-  },
-  {
-    label: "TIME",
-    key: "time",
-    width: 25,
-  },
-  {
-    label: "PRIORITY",
-    key: "priority",
-    width: 25,
-  },
-  // {
-  //   label: " ",
-  //   key: "actions",
-  //   width: 25,
-  // },
-];
+const getColumns = (isProject: boolean) => {
+  const baseColumns = [
+    {
+      label: "NAME",
+      key: "name",
+      width: 25,
+    },
+    {
+      label: "TIME",
+      key: "time",
+      width: 25,
+    },
+    {
+      label: "PRIORITY",
+      key: "priority",
+      width: 25,
+    },
+    // {
+    //   label: " ",
+    //   key: "actions",
+    //   width: 25,
+    // },
+  ];
+
+  // Only add project column when NOT in a project view
+  if (!isProject) {
+    return [
+      {
+        label: "PROJECT",
+        key: "project",
+        width: 25,
+      },
+      ...baseColumns,
+    ];
+  }
+
+  return baseColumns;
+};
 
 const Tasks = [
   {
@@ -87,7 +88,7 @@ const Tasks = [
   },
 ];
 
-export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
+export default function TaskTable({ tasks, isProject = false }: { tasks?: typeof Tasks; isProject?: boolean }) {
   const pathname = usePathname();
   const [pageType, setPageType] = useState("Home");
   const projectname = pathname.split("/")[1];
@@ -104,11 +105,19 @@ export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
 
       switch (columnKey) {
         case "project":
-          return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{pageType === "Project" ? projectname : cellValue}</h1>;
+          return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{isProject ? projectname : cellValue}</h1>;
         case "name":
-          return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{"cellValue"}</h1>;
+          return <h1 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h1>;
         case "time":
-          return <h2 className="whitespace-nowrap text-sm font-semibold text-white">{cellValue}</h2>;
+          const formattedTime = formatDateTime(cellValue);
+          return (
+            <div className="flex w-max items-center justify-center space-x-2 rounded-full bg-blackLight px-3 py-2 text-center">
+              <span className="text-xs font-medium text-white">{typeof formattedTime === "string" ? formattedTime : formattedTime.dayTime}</span>
+              {typeof formattedTime !== "string" && formattedTime.date && (
+                <span className="text-xs font-medium text-white">{formattedTime.date}</span>
+              )}
+            </div>
+          );
         case "priority":
           return <Chip priority={cellValue} />;
         // case "actions":
@@ -126,7 +135,7 @@ export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
 
   return (
     <Table classNames={{ td: "p-0 py-1 " }} removeWrapper aria-label="Individual User Tasks">
-      <TableHeader columns={columns}>
+      <TableHeader columns={getColumns(isProject)}>
         {(column) => (
           <TableColumn className="h-fit p-0" width={`${column.width}%`} key={column.key}>
             <span className="text-xs font-bold text-white/50">{column.label}</span>
@@ -140,7 +149,7 @@ export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
       ) : (
         <TableBody>
           <TableRow>
-            <TableCell colSpan={columns.length} className="h-fit p-0">
+            <TableCell colSpan={getColumns(isProject).length} className="h-fit p-0">
               <div className="flex items-center justify-center">
                 <p className="text-medium font-medium text-white/75">No tasks found</p>
               </div>
@@ -151,48 +160,3 @@ export default function TaskTable({ tasks }: { tasks?: typeof Tasks }) {
     </Table>
   );
 }
-
-// const DropdownMoreIcon = () => {
-//   return (
-//     <Dropdown
-//       placement="bottom-end"
-//       shouldBlockScroll={false}
-//       classNames={{
-//         content: "p-0",
-//       }}
-//       offset={0}
-//     >
-//       <DropdownTrigger>
-//         <button className="flex translate-x-2 items-center justify-center rounded-full p-2 text-2xl font-semibold text-white hover:bg-blackLight">
-//           <HiDotsHorizontal />
-//         </button>
-//       </DropdownTrigger>
-//       <DropdownMenu
-//         itemClasses={{
-//           base: "rounded-lg hover:bg-blackLight text-white",
-//           title: "text-sm font-semibold flex gap-1.5 items-center",
-//         }}
-//         classNames={{
-//           base: "p-0",
-//           list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
-//         }}
-//       >
-//         <DropdownItem key="contact-owner" className="text-white" textValue="Contact Owner">
-//           <Link href={``} className="flex w-full items-center space-x-2">
-//             <p className="mr-4">Contact Owner</p>
-//           </Link>
-//         </DropdownItem>
-
-//         <DropdownItem key="settings" className="text-white" textValue="Settings">
-//           <Link href={``} className="flex w-full items-center space-x-2">
-//             <p className="mr-4">Settings</p>
-//           </Link>
-//         </DropdownItem>
-
-//         <DropdownItem key="report" className="text-danger" textValue="Report">
-//           Report Project
-//         </DropdownItem>
-//       </DropdownMenu>
-//     </Dropdown>
-//   );
-// };

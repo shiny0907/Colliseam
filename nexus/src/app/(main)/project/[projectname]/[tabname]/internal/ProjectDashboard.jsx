@@ -5,17 +5,16 @@ import styles from "@/ui/styles.module.css";
 
 import RingChart from "../components/RingChart";
 import DashboardRightPanel from "../components/DashboardRightPanel";
-import TaskTable from "../components/TaskTable";
+import TaskTable from "@/app/(main)/project/components/TaskTable";
 import { FaChevronDown } from "react-icons/fa6";
 import { Skeleton } from "@heroui/react";
 import { getProjectTasks } from "@/lib/api/kanban-direct";
 import { useProject } from "@/app/(main)/project/context/ProjectContext";
 
-export default function Dashboard() {
+export default function Dashboard({ tasks }) {
   const supabase = createClient();
   const [username, setUsername] = useState("");
   const [usernameLoaded, setUsernameLoaded] = useState(false);
-  const [tasks, setTasks] = useState([]);
 
   const getGreeting = () => {
     const currentHour = new Date().getHours();
@@ -40,16 +39,6 @@ export default function Dashboard() {
 
   const [greeting, setGreeting] = useState("");
   const currentDate = getFormattedDate();
-
-  async function getTasks() {
-    const { project } = useProject();
-    const { tasks, error } = await getProjectTasks(project?.id);
-    if (error) {
-      console.error(error);
-      throw error;
-    }
-    setTasks(tasks);
-  }
 
   const getUsername = async () => {
     try {
@@ -76,7 +65,6 @@ export default function Dashboard() {
     };
     getUser();
     setGreeting(getGreeting());
-    getTasks();
   }, []);
 
   const [percentage, setPercentage] = useState(60);
@@ -149,7 +137,7 @@ export default function Dashboard() {
 
         <Skeleton isLoaded={usernameLoaded} className={`${!usernameLoaded && `mt-4 animate-pulse`} w-full rounded-lg bg-blackLight`}>
           <div className="mt-5">
-            <TaskTable tasks={tasks} />
+            <TaskTable tasks={tasks} isProject={true} />
           </div>
         </Skeleton>
       </div>

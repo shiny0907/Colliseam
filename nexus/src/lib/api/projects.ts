@@ -32,6 +32,21 @@ export async function getProjects( userId: string ) {
   }
 }
 
+export async function getProjectID( name: string ) {
+  try {
+    const supabase = await createClient();
+    const { data: project, error: projectError } = await supabase
+    .from("projects")
+    .select("id")
+    .eq("name", name)
+    .single();  
+    if (projectError) throw projectError;
+    return { projectID: project.id};
+  } catch (error) {
+    console.log(error);
+  }
+}
+
 export async function recommendColliseamProjects(userId: string) {
   try {
     const supabase = await createClient();

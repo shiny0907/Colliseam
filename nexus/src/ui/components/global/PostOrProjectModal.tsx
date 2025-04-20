@@ -10,7 +10,7 @@ import PostIcon from "public/icons/icon-flex_align_top_01.svg";
 import AvatarChange from "@/ui/components/profile/AvatarChange";
 import { IoCheckmarkSharp } from "react-icons/io5";
 import TagInput from "@/ui/components/global/TagInput";
-import { BlackLightInput, PostInput, ContentBlock } from "@/ui/standards/Inputs";
+import { BlackLightInput, PostInput, ContentBlock, BlackLightTextArea } from "@/ui/standards/Inputs";
 import { PrimaryButton, CancelButton } from "@/ui/standards/Buttons";
 import { createPost } from "@/lib/api/posts/post";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
@@ -353,7 +353,7 @@ function PostModal({ onClose }: { onClose: () => void }) {
             value={contentBlocks}
             onChange={setContentBlocks}
             placeholder="What would you like to share?"
-            className="w-full"
+            className="focus:border-1 w-full focus:border-primary"
             maxHeight="300px"
           />
         </div>
@@ -618,11 +618,11 @@ function ProjectModal({
           </div>
           <div className="flex flex-col justify-center space-y-2">
             <h1 className="text-lg font-semibold">Project Name</h1>
-            <input
+            <BlackLightInput
               type="text"
               placeholder="Type Here"
               value={projectName}
-              onChange={(e) => {
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 setProjectName(e.target.value);
                 if (errors.name) {
                   setErrors((prev) => ({ ...prev, name: null }));
@@ -635,10 +635,10 @@ function ProjectModal({
           </div>
           <div className="flex flex-col justify-center space-y-2">
             <h1 className="text-lg font-semibold">Project Description</h1>
-            <textarea
+            <BlackLightTextArea
               placeholder="Type Here"
               value={projectDescription}
-              onChange={(e) => {
+              onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
                 setProjectDescription(e.target.value);
                 if (errors.description) {
                   setErrors((prev) => ({ ...prev, description: null }));
