@@ -19,9 +19,26 @@ export async function getProfile(uuid: string): Promise<any> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("profiles").select(`*`).eq("id", uuid).single();
   if (error) {
+    console.log("Error fetching profile: ", error.message);
     throw error;
   }
   return data;
+}
+
+export async function profileExists(uuid?: string, username?: string): Promise<boolean> {
+  const supabase = await createClient();
+  if (!uuid && !username) {
+    return false;
+  }
+  const { data, error } = await supabase.from("profiles").select(`*`)
+    .eq("id", uuid!)
+    .eq("username", username!)
+    .single();
+  if (error) {
+    console.log("Error checking profile existence: ", error.message);
+    return false;
+  }
+  return !!data;
 }
 
 // Functions to update profiles:

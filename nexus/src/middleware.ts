@@ -4,6 +4,7 @@ import { updateSession } from "@/utils/supabase/middleware";
 
 import { createClient } from "@/utils/supabase/server";
 
+import { profileExists } from "@/lib/api/user/profile";
 
 function isMobileDevice(userAgent: string): boolean {
   const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
@@ -177,6 +178,12 @@ export async function middleware(request: NextRequest) {
     if(userLoggedIn && accountSetup) {
       return NextResponse.redirect(new URL("/_error", request.url));
     }
+  } else if(pathname.startsWith("/profile/")) {
+    const profileUsername = pathname.split("/")[2];
+    const uProfileExists: boolean = await profileExists(undefined, profileUsername);
+    if (!uProfileExists) {
+      return NextResponse.redirect(new URL("/_error", request.url));
+    }
   }
 
   // if(pathname.startsWith("/project") && !pathname.startsWith("/projects/quickfind")) {
@@ -202,7 +209,7 @@ function isProtectedRoute(pathname: string): boolean {
   const protectedPatterns = [
     /^\/home(\/.*)?$/,
     /^\/project(\/.*)?$/,
-    /^\/profile(\/.*)?$/,
+    // /^\/profile(\/.*)?$/,
     /^\/messages(\/.*)?$/,
     /^\/setup$/,
     /^\/?$/
@@ -219,7 +226,7 @@ export const config = {
     "/home/:path*",
     "/project/:path*",
     "/projects/:path*",
-    "/profile/:path*",
+    // "/profile/:path*",
     "/messages/:path*",
     "/api/github/:path*",
     "/(api|trpc)(.*)",

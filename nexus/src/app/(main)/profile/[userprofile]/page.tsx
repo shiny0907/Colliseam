@@ -66,50 +66,42 @@ export default async function ProfilePage(props: Props) {
   }
 
   return (
-    <>
-      {profileExists ? (
-        <div className="mx-auto flex flex-col gap-5 px-5 py-5 md:px-8">
-          <BannerCard
-            initialFollowing={!!followedUsers?.some((follower: any) => follower.follower_id === user.id)}
-            isFollowedBy={!!followerUsers?.some((followed: any) => followed.followed_id === user.id)}
-            isSelf={user.id === profileData?.id}
-          />
-          <section className="flex min-h-screen gap-5">
-            <BioCard
-              // @ts-expect-error
-              title={profileData?.aboutme?.title!}
-              // @ts-expect-error
-              subtitle={profileData?.aboutme?.subtitle!}
-              // @ts-expect-error
-              bio={profileData?.aboutme?.bio!}
-              numFollowers={followedUsers?.length!}
-              numFollowing={followerUsers?.length!}
-              nexPoints={profileData?.points!}
-              views={0}
-              reached={0}
-              answers={0}
-              questions={0}
-              skills={profileData?.skills!}
-              // @ts-expect-error
-              connections={profileData?.connections!}
-              dateCreated={profileData?.created_at!}
-            />
-            <ProfileActivity
-              userInfo={{
-                user_id: profileData?.id!,
-                postsPosted: postsPosted,
-                postsUpvoted: postsUpvoted,
-                postsSaved: postsSaved,
-                projects: projects,
-              }}
-            />
-          </section>
-        </div>
-      ) : (
-        <div className="flex h-full w-full items-center justify-center">
-          <ProfileDNE user={user} />
-        </div>
-      )}
-    </>
+    <div className="mx-auto flex flex-col gap-5 px-5 py-5 md:px-8">
+      <BannerCard
+        initialFollowing={!!followedUsers?.some((follower: any) => follower.follower_id === user.id)}
+        isFollowedBy={!!followerUsers?.some((followed: any) => followed.followed_id === user.id)}
+        isSelf={user.id === profileData?.id}
+      />
+      <section className="flex min-h-screen gap-5">
+        <BioCard
+          // @ts-expect-error
+          title={profileData?.aboutme?.title!}
+          // @ts-expect-error
+          subtitle={profileData?.aboutme?.subtitle!}
+          // @ts-expect-error
+          bio={profileData?.aboutme?.bio!}
+          numFollowers={followedUsers?.length!}
+          numFollowing={followerUsers?.length!}
+          nexPoints={profileData?.points!}
+          views={0}
+          reached={0}
+          answers={0}
+          questions={0}
+          skills={profileData?.skills!}
+          // @ts-expect-error
+          connections={profileData?.connections!}
+          dateCreated={profileData?.created_at!}
+        />
+        <ProfileActivity
+          userInfo={{
+            user_id: profileData?.id!,
+            postsPosted: postsPosted,
+            postsUpvoted: postsUpvoted,
+            postsSaved: postsSaved,
+            projects: projects,
+          }}
+        />
+      </section>
+    </div>
   );
 }
