@@ -7,28 +7,25 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
   function addEmojiToInput(emoji) {
     if (inputRef && inputRef.current) {
       const input = inputRef.current;
-      const start = input.selectionStart ?? newMessage.message.length;
-      const end = input.selectionEnd ?? newMessage.message.length;
-      const text = newMessage.message;
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const text = newMessage;
 
       // Insert the emoji at the cursor position
       const updatedText = text.slice(0, start) + emoji.native + text.slice(end);
 
-      // Update the state with the new message
-      setNewMessage((prevMessages) => ({
-        ...prevMessages,
-        message: updatedText,
-      }));
+      // Update the message
+      setNewMessage(updatedText);
 
       // Set the cursor position after the newly added emoji
-      input.focus();
-      input.setSelectionRange(start + emoji.native.length, start + emoji.native.length);
+      setTimeout(() => {
+        input.focus();
+        const newCursorPos = start + emoji.native.length;
+        input.setSelectionRange(newCursorPos, newCursorPos);
+      }, 0);
     } else {
       // If input is not focused, add emoji at the end
-      setNewMessage((prevMessages) => ({
-        ...prevMessages,
-        message: prevMessages.message + emoji.native,
-      }));
+      setNewMessage(newMessage + emoji.native);
     }
   }
 

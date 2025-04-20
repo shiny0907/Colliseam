@@ -10,6 +10,8 @@ import { useUser } from "@/lib/store/zustand/user";
 import { createClient } from "@/utils/supabase/client"; // Changed to use the client version
 
 import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
+import EmojiReaction from "@/app/(main)/(messages)/messages/components/EmojiReaction";
+import MessageReactions from "@/app/(main)/(messages)/messages/components/MessageReactions";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@heroui/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
@@ -30,6 +32,7 @@ export default function ListMessages({
   const chatEndRef = useRef<HTMLDivElement>(null) as React.MutableRefObject<HTMLDivElement>;
 
   const scrollRef = useRef<HTMLDivElement>(null) as React.MutableRefObject<HTMLDivElement>;
+
   const user = useUser.getState().user;
   const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage(
     (state) => state,
@@ -38,8 +41,23 @@ export default function ListMessages({
   const [groupedMessages, setGroupedMessages] = useState([]);
   const [showBackToBottomBtn, setShowBackToBottomBtn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   const supabase = createClient();
+  
+  const [activeEmojiMessageId, setActiveEmojiMessageId] = useState<string | null>(null);
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest(".emoji-picker") && !target.closest(".emoji-trigger")) {
+        setActiveEmojiMessageId(null);
+      }
+    };
+  
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, []);
+  
 
   // Reset optimisticIds when chat_id changes
   useEffect(() => {
@@ -346,8 +364,12 @@ export default function ListMessages({
                         className={`group mt-4 flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"}`}
                         key={groupIndex}
                       >
-                        <div className="flex w-full flex-row items-end gap-2" style={isSender ? { flexDirection: "row-reverse" } : {}}>
-                          {/* Profile Pic */}
+                        <div 
+                          className={`flex w-full flex-row items-end gap-2 ${
+                            groupIndex === groupedMessages.length - 1 ? "mb-5" : ""
+                          }`} 
+                          style={isSender ? { flexDirection: "row-reverse" } : {}}
+                        >
                           <Image
                             width={40}
                             height={40}
@@ -388,15 +410,28 @@ export default function ListMessages({
                                 return (
                                   <div className="group/small" key={message.id}>
                                     <div
-                                      className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} ${borderRadiusClass()}`}
+                                      className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 
+                                        ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} 
+                                        ${borderRadiusClass()}`}
                                       style={{ wordBreak: "break-word" }}
                                     >
                                       <div
-                                        className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}`}
+                                        className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}
+                                        ${
+                                          activeEmojiMessageId === message.id ? "flex" : "hidden group-hover/small:flex"
+                                        }
+                                        `}
                                       >
-                                        <button className="cursor-pointer opacity-75 hover:opacity-100">
-                                          <EmojiIcon />
-                                        </button>
+                                        <div
+                                        onClick={(e) => {
+                                          setActiveEmojiMessageId((prev) => (prev === message.id ? null : message.id));
+                                        }}
+                                        className="cursor-pointer opacity-75 hover:opacity-100 rounded-full "
+                                        role="button"
+                                        tabIndex={0}
+                                      >
+                                        <EmojiReaction message_id={message.id}/>
+                                      </div>
                                         <button className="cursor-pointer opacity-75 hover:opacity-100" onClick={() => setReplyToMessage(message)}>
                                           <ReplyIcon />
                                         </button>
@@ -437,7 +472,7 @@ export default function ListMessages({
                                       <div className="whitespace-pre-wrap text-white">
                                         {message.reply_to && (
                                           <article
-                                            className={`mb-1 flex items-center rounded-full p-2 pl-0 text-sm text-white/75 ${isSender ? "border-blackLight bg-blackLight/50" : "border-primary bg-primary/50"}`}
+                                            className={`-mx-1 -mt-0.5 mb-1.5 flex items-center rounded-t-2xl rounded-b-lg p-2 pl-0 text-sm text-white/75 ${isSender ? "border-blackLight bg-blackLight/50" : "border-primary bg-primary/50"}`}
                                           >
                                             {isSender ? (
                                               <ReplyMessage messageID={message.reply_to} className="text-white" />
@@ -448,8 +483,11 @@ export default function ListMessages({
                                         )}
                                         <MessageWithReadMore text={message.content} isEdit={message.is_edit} />
                                         {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
+                                        
                                       </div>
+                                         
                                     </div>
+                                    <MessageReactions message_id={message.id} isSender={isSender}/> 
                                   </div>
                                 );
                               })}

@@ -37,10 +37,18 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
       .from("chat_participants")
       .select("user_id, profiles!chat_participants_user_id_fkey(id, username)")
       .eq("chat_id", chat_id);
-    // console.log("Participants data:", participantsData);
 
-    // @ts-expect-error
-    chatName = participantsData?.map((participant) => participant?.profiles?.username).join(", ");
+    // Get the current user's ID from the server session
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    // Filter out the current user and get only the receiver's username
+    const receiver = participantsData?.find(
+      (participant) => participant.user_id !== user?.id
+    );
+    
+    chatName = receiver?.profiles?.username || "Chat";
   }
 
   return (

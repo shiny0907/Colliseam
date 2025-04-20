@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { BiPlus } from "react-icons/bi";
+import { IoCloseCircle } from "react-icons/io5";
 import { MdOutlineGifBox } from "react-icons/md";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import { createClient } from "@/utils/supabase/client";
@@ -16,6 +17,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   const [isUploading, setIsUploading] = useState(false);
   const { updateTypingStatus } = useChatStore();
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const inputRef = useRef<any>(null);
   const { user } = useUser.getState();
   const profile = useProfile.getState().profile;
@@ -80,6 +82,11 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Reset textarea height
+    if (inputRef.current) {
+      inputRef.current.style.height = 'auto';
+    }
 
     setNewMessage("");
     if (newMessage.trim()) {
@@ -151,73 +158,97 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   if (!chat_id) return null;
 
   return (
-    <div className="relative">
-      {replyToMessage && (
-        <div className="absolute -top-14 left-0 right-0 mx-5 flex items-center justify-between rounded-t-xl bg-blackLight px-4 py-1">
-          <div className="flex items-center">
-            <p className="text-sm font-medium text-white/75">
-              Replying to <span className="font-medium text-primary">{replyToMessage.profiles?.username}</span>
-            </p>
-          </div>
-          <button onClick={() => setReplyToMessage(undefined)} className="rounded-lg p-1 text-white/75 hover:bg-white/10">
-            ×
-          </button>
-        </div>
-      )}
-      <section
+    <div className="flex flex-col w-full">
+      <div 
         style={{ width: "calc(100% - 40px)" }}
-        className={`mx-auto mb-5 flex shrink-0 items-start rounded-3xl border border-blackLight bg-blackLight px-2 py-[6px]`}
+        className="mx-auto flex flex-col"
       >
-        <div className="flex gap-2">
-          <button>
-            <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-          </button>
-          <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+        <div 
+          className={`
+            transform transition-all duration-100 ease
+            ${replyToMessage 
+              ? 'opacity-100 translate-y-0 max-h-[60px]' 
+              : 'opacity-0 -translate-y-2 max-h-0 overflow-hidden'
+            }
+          `}
+        >
+          {replyToMessage && (
+            <div className="flex items-center justify-between bg-blackLight px-4 py-2 rounded-t-3xl border border-white/10 border-b-0">
+              <div className="flex items-center">
+                <p className="text-sm font-medium text-white/75">
+                  Replying to <span className="font-medium text-primary">{replyToMessage.profiles?.username}</span>
+                </p>
+              </div>
+              <button 
+                onClick={() => setReplyToMessage(undefined)}
+                className="text-lg p-1 text-white/75 hover:text-white transition-colors"
+              >
+                <IoCloseCircle />
+              </button>
+            </div>
+          )}
         </div>
 
-        <textarea
-          value={newMessage}
-          onChange={(e) => {
-            handleMessageChange(e);
-            e.target.style.height = "auto";
-            e.target.style.height = e.target.scrollHeight + "px";
+        <section
+          className={`
+            flex shrink-0 items-start bg-blackLight px-2 py-[6px] border border-white/10
+            transition-[border-radius] duration-200 ease
+            ${replyToMessage ? 'rounded-b-3xl' : 'rounded-3xl'}
+          `}
+        >
+          <div className="flex gap-2">
+            <button>
+              <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+            </button>
+            <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+          </div>
 
-            if (e.target.scrollHeight > 288) {
-              e.target.style.height = "288px";
-            }
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              // scrollToBottom();
-              if (newMessage.trim()) {
-                e.preventDefault();
-                handleSendMessage(e);
-              } else {
-                e.preventDefault();
+          <textarea
+            value={newMessage}
+            onChange={(e) => {
+              handleMessageChange(e);
+              e.target.style.height = "auto";
+              e.target.style.height = e.target.scrollHeight + "px";
+
+              if (e.target.scrollHeight > 288) {
+                e.target.style.height = "288px";
               }
-            }
-          }}
-          rows={1}
-          className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
-          placeholder="Message..."
-          ref={inputRef}
-        />
-
-        <div className="flex gap-2">
-          <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
-          <button>
-            <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
-          </button>
-          <EmojiPicker
-            showPicker={false}
-            // @ts-expect-error
-            setShowPicker={(showPicker) => console.log(showPicker)}
-            newMessage={newMessage}
-            setNewMessage={setNewMessage}
-            inputRef={inputRef}
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                // scrollToBottom();
+                if (newMessage.trim()) {
+                  e.preventDefault();
+                  handleSendMessage(e);
+                } else {
+                  e.preventDefault();
+                }
+              }
+            }}
+            rows={1}
+            className={`max-h-[288px] w-full resize-none bg-blackLight px-3 py-1 text-white placeholder:text-white/50 focus:outline-none ${styles.scroll}`}
+            placeholder="Message..."
+            ref={inputRef}
           />
-        </div>
-      </section>
+
+          <div className="flex gap-2">
+            <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+            <button >
+              <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+            </button>
+            <EmojiPicker
+              showPicker={showEmojiPicker}
+              // @ts-expect-error
+              setShowPicker={(showPicker) => setShowEmojiPicker(showPicker)}
+              newMessage={newMessage}
+              setNewMessage={setNewMessage}
+              inputRef={inputRef}
+              emojiSize={24}
+              emojiButtonSize={36}
+            />
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

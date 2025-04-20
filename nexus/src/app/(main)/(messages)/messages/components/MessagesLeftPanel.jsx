@@ -23,7 +23,6 @@ export default function MessagesLeftPanel() {
   const [selectedFilter, setSelectedFilter] = useState(0);
   const [usersData, setUsersData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [lastClickedChatId, setLastClickedChatId] = useState(null);
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
@@ -136,23 +135,18 @@ export default function MessagesLeftPanel() {
   }, [usersData.length]);
 
   const handleChatClick = (chatId) => {
-    setLastClickedChatId(chatId);
     clearUnread(chatId);
   };
 
   // Sort chats whenever usersData or lastClickedChatId changes
   const sortedChats = useMemo(() => {
     return [...usersData].sort((a, b) => {
-      // First priority: last clicked chat
-      if (a.id === lastClickedChatId) return -1;
-      if (b.id === lastClickedChatId) return 1;
-
-      // Second priority: latest message time
+      // Sort by latest message time
       const aTime = a.latestMessage?.created_at || a.created_at;
       const bTime = b.latestMessage?.created_at || b.created_at;
       return new Date(bTime) - new Date(aTime);
     });
-  }, [usersData, lastClickedChatId]);
+  }, [usersData]);
 
   if (loading) return <MessagesLeftPanelSkeleton />;
 
