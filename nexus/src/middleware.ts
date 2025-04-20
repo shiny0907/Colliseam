@@ -174,17 +174,17 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if(pathname === "/profile/undefined") {
-    if(userLoggedIn && accountSetup) {
-      return NextResponse.redirect(new URL("/_error", request.url));
-    }
-  } else if(pathname.startsWith("/profile/")) {
-    const profileUsername = pathname.split("/")[2];
-    const uProfileExists: boolean = await profileExists(undefined, profileUsername);
-    if (!uProfileExists) {
-      return NextResponse.redirect(new URL("/_error", request.url));
-    }
-  }
+  // if(pathname === "/profile/undefined") {
+  //   if(userLoggedIn && accountSetup) {
+  //     return NextResponse.redirect(new URL("/_error", request.url));
+  //   }
+  // } else if(pathname.startsWith("/profile/")) {
+  //   const profileUsername = pathname.split("/")[2];
+  //   const uProfileExists: boolean = await profileExists(undefined, profileUsername);
+  //   if (!uProfileExists) {
+  //     return NextResponse.redirect(new URL("/_error", request.url));
+  //   }
+  // }
 
   // if(pathname.startsWith("/project") && !pathname.startsWith("/projects/quickfind")) {
   //   return NextResponse.redirect(new URL("/coming_soon/projects", request.url));

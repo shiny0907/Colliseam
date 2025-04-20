@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import PostItem from "@/app/(main)/community/components/post/PostItem";
+import { useRouter } from "next/navigation";
 
 export default function ProfileActivity({ userInfo }) {
+  const router = useRouter();
   const [viewingPosts, setViewingPosts] = useState(true);
   const [viewingUpvoted, setViewingUpvoted] = useState(false);
   const [viewingSaved, setViewingSaved] = useState(false);

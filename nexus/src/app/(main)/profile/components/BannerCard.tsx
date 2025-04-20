@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Loading from "../../ui/components/loading";
 import { useState, useEffect } from "react";
-import { createClient } from "@/utils/supabase/client";
 import { FastAverageColor } from "fast-average-color";
 import { Follow, Portfolio, Message, Edit } from "../../ui/components/profileIcons";
 import { UserFollowButton } from "../../ui/components/followButtons";

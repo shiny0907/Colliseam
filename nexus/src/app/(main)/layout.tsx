@@ -23,20 +23,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
   } = await supabase.auth.getUser();
   const { data, error } = await supabase.from("profiles").select("*").eq("id", user?.id!).single();
 
-  try {
-    console.log("Username is: " + data?.username);
-    if (error) {
-      throw error;
-    }
-
-    if (user) {
-      console.log("User id is: " + user?.id);
-      console.log("User avatar url is: " + data?.avatar_url);
-    }
-  } catch (error) {
-    console.log("Error loading user data! " + (error as Error).message);
-  }
-
   const defaultTabs = [{ label: "Home", href: "/home" }];
 
   return (
