@@ -299,9 +299,9 @@ export default function PostItem({ post, className }: { post: FeedPost; classNam
         {/* Tags */}
         <div className="flex flex-wrap gap-2 px-5">
           {tags.map((tag, index) => (
-            <Link key={index} href={`/tag/${tag}`} className="rounded-full bg-primary/15 px-2.5 py-1.5 text-xs text-primary hover:bg-primary/50">
+            <div key={index} className="rounded-full bg-primary/15 px-2.5 py-1.5 text-xs text-primary hover:bg-primary/50">
               {tag}
-            </Link>
+            </div>
           ))}
         </div>
 
