@@ -72,12 +72,12 @@ export default function MessageReactions({ message_id , isSender }) {
 
 return (
     <div 
-    className="flex flex-wrap gap-1 -translate-y-2"
-    style={isSender ? { flexDirection: "row-reverse", marginRight: "12px" } : {marginLeft: "12px"}}
+    className="flex flex-wrap gap-1 translate-y-1"
+    style={isSender ? { flexDirection: "row-reverse", marginRight: "4px" } : {marginLeft: "4px"}}
     >
         {Object.entries(reactions).map(([emoji, users]) => (
         <Tooltip 
-          className='flex items-center bg-blackLighter rounded-xl px-2 py-1 text-sm cursor-pointer text-white'
+          className={`flex items-center bg-blackLighter rounded-xl px-2 py-1 text-sm cursor-pointer text-white`}
           key={emoji}
           content={getUsernames(users)}
           delay={0}
@@ -86,7 +86,7 @@ return (
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="flex items-center bg-blackLighter rounded-full px-2 py-1 text-sm cursor-pointer"
+            className={`flex items-center backdrop-blur-md ${isSender ? "bg-blackLighter/25" : "bg-blue-200/25"} rounded-full px-2 py-1 text-sm cursor-pointer`}
           >
             <span>{emoji}</span>
             <span className="ml-1 text-xs text-white/75">{users.length}</span>

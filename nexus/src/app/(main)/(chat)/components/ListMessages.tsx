@@ -485,9 +485,9 @@ export default function ListMessages({
                                         {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
                                         
                                       </div>
-                                         
+                                      <MessageReactions message_id={message.id} isSender={isSender}/>      
                                     </div>
-                                    <MessageReactions message_id={message.id} isSender={isSender}/> 
+                                    
                                   </div>
                                 );
                               })}

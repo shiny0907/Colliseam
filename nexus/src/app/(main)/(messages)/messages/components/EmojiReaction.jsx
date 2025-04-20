@@ -1,29 +1,20 @@
 import { useState } from 'react';
-import EmojiPicker from 'emoji-picker-react';
 import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 
-const REACTIONS = [
-  "1f44d", // 👍 
-  "2764-fe0f", // ❤️
-  "1f602", // 😂
-  "1f62e", // 😮
-  "1f622", // 😢
-  "1f621", // 😡
-];
+const REACTIONS = ["👍", "👎", "❤️", "😂", "😮", "😢", "😡"];
 
 export default function EmojiReaction({ message_id }) {
   const [showPicker, setShowPicker] = useState(false);
   const user = useUser.getState().user;
   const supabase = createClient();
 
-  const handleReaction = async (emojiData) => {
+  const handleReaction = async (emoji) => {
     if (!user) return;
 
     try {
-      // First get the current message to access its attachments
       const { data: messageData, error: fetchError } = await supabase
         .from('chat_messages')
         .select('attachments')
@@ -32,29 +23,24 @@ export default function EmojiReaction({ message_id }) {
 
       if (fetchError) throw fetchError;
 
-      // Get current reactions or initialize empty array
       const currentAttachments = messageData?.attachments || {};
       const currentReactions = currentAttachments.reactions || [];
 
-      // Check if user already reacted with this emoji
       const existingReactionIndex = currentReactions.findIndex(
-        r => r.user_id === user.id && r.emoji === emojiData.emoji
+        r => r.user_id === user.id && r.emoji === emoji
       );
 
       let updatedReactions;
       if (existingReactionIndex > -1) {
-        // Remove reaction if it already exists
         updatedReactions = currentReactions.filter((_, index) => index !== existingReactionIndex);
       } else {
-        // Add new reaction
         updatedReactions = [...currentReactions, {
           user_id: user.id,
-          emoji: emojiData.emoji,
+          emoji: emoji,
           created_at: new Date().toISOString()
         }];
       }
 
-      // Update the message with new reactions
       const { error: updateError } = await supabase
         .from('chat_messages')
         .update({
@@ -74,42 +60,34 @@ export default function EmojiReaction({ message_id }) {
 
   return (
     <div className="relative">
-        <button
+      <button
         onClick={(e) => {
-            e.stopPropagation(); // Prevent event bubbling to the parent div
-            setShowPicker(!showPicker);
+          e.stopPropagation();
+          setShowPicker(!showPicker);
         }}
         className="rounded-full p-1"
-        >
+      >
         <EmojiIcon className="h-4 w-4 text-white opacity-75 hover:opacity-100" />
-        </button>
-      
+      </button>
+
       <AnimatePresence>
         {showPicker && (
           <motion.div
-            className="absolute bottom-8 right-0 z-[500]"
+            className="absolute bottom-8 -left-28 z-[500] bg-gray-800 rounded-full p-2 flex space-x-2"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.15 }}
           >
-            <EmojiPicker
-                className="z-[500] translate-x-[45%]"
-                onEmojiClick={handleReaction}
-                reactionsDefaultOpen={true}
-                reactions={REACTIONS}
-                theme="dark"
-                emojiStyle="native"
-                width={280}
-                height={40}
-                allowExpandReactions={false}
-                skinTonesDisabled={true}
-                onReactionClick={handleReaction}
-                lazyLoadEmojis={true}
-                previewConfig={{ showPreview: false }}
-                searchDisabled={true}
-                suggestedEmojisMode={null}
-            />
+            {REACTIONS.map((emoji) => (
+              <button
+                key={emoji}
+                onClick={() => handleReaction(emoji)}
+                className="text-xl scale-125 hover:scale-150 transition-transform"
+              >
+                {emoji}
+              </button>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>
