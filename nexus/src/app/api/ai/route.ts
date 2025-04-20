@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { OpenAIService } from "@/lib/services/openai";
 import { GroqService } from "@/lib/services/groq";
 import { TogetherService } from "@/lib/services/together";
-import { createClient } from "@/utils/supabase/server";
 import { AIModel } from "@/lib/services/types";
 import { formatAIResponseToMarkdown } from "@/lib/services/mdx-ai";
 import { CompletionResponse } from "@/lib/services/providers/base";

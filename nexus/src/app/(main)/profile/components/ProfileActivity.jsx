@@ -17,14 +17,17 @@ export default function ProfileActivity({ userInfo }) {
     switch (whichPosts) {
       case "Posted":
         setPosts(userInfo.postsPosted);
+        setViewingProjects(false);
         break;
       case "Upvoted":
         setPosts(userInfo.postsUpvoted);
         setViewingUpvoted(true);
+        setViewingProjects(false);
         break;
       case "Saved":
         setPosts(userInfo.postsSaved);
         setViewingSaved(true);
+        setViewingProjects(false);
         break;
       case "Projects":
         setViewingProjects(true);
@@ -32,26 +35,57 @@ export default function ProfileActivity({ userInfo }) {
         break;
       default:
         setPosts(userInfo.postIDs);
+        setViewingProjects(false);
         break;
     }
-  }, [whichPosts, userInfo]);
+  }, [whichPosts, userInfo, viewingProjects]);
 
   const postTypes = ["Posted", "Upvoted", "Saved"];
+
+  useEffect(() => {
+    if (whichPosts === "Projects") {
+      setViewingProjects(true);
+      setViewingPosts(false);
+      setViewingUpvoted(false);
+      setViewingSaved(false);
+    }
+  }, [whichPosts]);
+
+  useEffect(() => {
+    if (whichPosts !== "Projects") {
+      setViewingProjects(false);
+    }
+  }, [whichPosts]);
+
+  function handleSwitch(type) {
+    if (type === "Posted") {
+      setViewingPosts(true);
+      setViewingUpvoted(false);
+      setViewingSaved(false);
+      setViewingProjects(false);
+    } else if (type === "Upvoted") {
+      setViewingUpvoted(true);
+      setViewingPosts(false);
+      setViewingSaved(false);
+      setViewingProjects(false);
+    } else if (type === "Saved") {
+      setViewingSaved(true);
+      setViewingPosts(false);
+      setViewingUpvoted(false);
+      setViewingProjects(false);
+    }
+    setWhichPosts(type);
+  }
 
   return (
     <div className="mb-auto flex w-[750px] flex-col overflow-hidden rounded-2xl border border-blackLighter bg-black">
       <nav className="flex items-center justify-evenly border-b border-blackLighter py-5">
-        <button className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-white/50"}`} onClick={() => setViewingPosts(true)}>
+        <button className={`h-full w-1/2 text-2xl font-bold ${viewingPosts ? "text-white" : "text-white/50"}`} onClick={() => handleSwitch("Posted")}>
           Feed
         </button>
         <button
           className={`h-full w-1/2 text-2xl font-bold ${!viewingPosts ? "text-white" : "text-white/50"}`}
-          onClick={() => {
-            setWhichPosts("Projects");
-            setViewingPosts(false);
-            setViewingUpvoted(false);
-            setViewingSaved(false);
-          }}
+          onClick={() => handleSwitch("Projects")}
         >
           Projects
         </button>
@@ -63,7 +97,7 @@ export default function ProfileActivity({ userInfo }) {
               <button
                 key={type}
                 className={`h-full items-center py-3 font-semibold ${whichPosts === type ? "border-b-[3px] text-white" : "text-white/50"}`}
-                onClick={() => setWhichPosts(type)}
+                onClick={() => handleSwitch(type)}
               >
                 {type}
               </button>
@@ -87,7 +121,7 @@ export default function ProfileActivity({ userInfo }) {
               <button
                 key={type}
                 className={`h-full items-center py-3 font-semibold ${whichPosts === type ? "border-b-[3px] text-white" : "text-white/50"}`}
-                onClick={() => setWhichPosts(type)}
+                onClick={() => handleSwitch(type)}
               >
                 {type}
               </button>
@@ -97,7 +131,7 @@ export default function ProfileActivity({ userInfo }) {
             {posts.length > 0 ? (
               posts.map((post) => <PostItem key={post.id} post={post} />)
             ) : (
-              <div className="flex justify-center py-5">No posts found</div>
+              <div className="flex justify-center py-5 text-white">No posts found</div>
             )}
           </div>
         </>
@@ -111,7 +145,7 @@ export default function ProfileActivity({ userInfo }) {
               <button
                 key={type}
                 className={`h-full items-center py-3 font-semibold ${whichPosts === type ? "border-b-[3px] text-white" : "text-white/50"}`}
-                onClick={() => setWhichPosts(type)}
+                onClick={() => handleSwitch(type)}
               >
                 {type}
               </button>
@@ -121,7 +155,7 @@ export default function ProfileActivity({ userInfo }) {
             {posts.length > 0 ? (
               posts.map((post) => <PostItem key={post.id} post={post} />)
             ) : (
-              <div className="flex justify-center py-5">No posts found</div>
+              <div className="flex justify-center py-5 text-white">No posts found</div>
             )}
           </div>
         </>
@@ -133,9 +167,13 @@ export default function ProfileActivity({ userInfo }) {
           <div className="scrollbar-thin flex h-[calc(100vh-200px)] shrink-0 flex-col space-y-4 overflow-y-auto p-4">
             {projects.length > 0 ? (
               projects.map((project) => (
-                <div key={project.id}>
-                  <h3 className="text-2xl font-bold">{project.name}</h3>
-                  <p>{project.description}</p>
+                <div
+                  key={project.id}
+                  onClick={() => router.push(`/project/${project.name}`)}
+                  className="rounded-xl border border-blackLighter bg-blackLight/50 p-5 hover:cursor-pointer hover:bg-blackLight"
+                >
+                  <h3 className="text-2xl font-bold text-white">{project.name}</h3>
+                  <p className="text-white/50">{project.description}</p>
                 </div>
               ))
             ) : (

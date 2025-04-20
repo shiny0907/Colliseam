@@ -2,6 +2,7 @@
 
 import { createClient } from "@/utils/supabase/server";
 
+
 // interface ProfileData {
 //   username: string | null;
 //   avatar_url: string | null;
@@ -12,6 +13,8 @@ import { createClient } from "@/utils/supabase/server";
 // //   phone_number: string | null;
 // }
 
+// Functions to get information about profiles:
+
 export async function getProfile(uuid: string): Promise<any> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("profiles").select(`*`).eq("id", uuid).single();
@@ -20,6 +23,8 @@ export async function getProfile(uuid: string): Promise<any> {
   }
   return data;
 }
+
+// Functions to update profiles:
 
 export async function updateProfile(user_id: string, data: any) {
   const supabase = await createClient();

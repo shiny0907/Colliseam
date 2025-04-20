@@ -22,7 +22,7 @@ export default function MyAccountSettings() {
   const [fullName, setFullName] = useState("");
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  
+
   // Debounce timers
   const displayNameTimerRef = useRef<NodeJS.Timeout | null>(null);
   const fullNameTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -87,12 +87,12 @@ export default function MyAccountSettings() {
 
   async function handleUpdateFullName(newFullName: string) {
     setFullName(newFullName);
-    
+
     // Clear any existing timer
     if (fullNameTimerRef.current) {
       clearTimeout(fullNameTimerRef.current);
     }
-    
+
     if (userId) {
       // Set a new timer to update after 1 second
       fullNameTimerRef.current = setTimeout(async () => {

@@ -19,7 +19,7 @@ export async function getFullKanbanBoardDirect(boardId: string) {
     
     if (boardError) throw boardError;
     
-    console.log("Fetched board:", board);
+    // console.log("Fetched board:", board);
     
     // Fetch columns for the board
     const { data: columns, error: columnsError } = await supabase
@@ -33,7 +33,7 @@ export async function getFullKanbanBoardDirect(boardId: string) {
       throw columnsError;
     }
     
-    console.log("Fetched columns:", columns);
+    // console.log("Fetched columns:", columns);
     
     // Create a mapping of tasks by column ID
     let tasksByColumn: Record<string, any[]> = {};
@@ -301,19 +301,14 @@ export async function updateKanbanTaskDirect({
     
     if (taskIdToUse) {
       // Update existing task
-      const updates: any = {
-        title: task.title,
-        description: task.description || '',
+      const updates = {
+        ...(task.title !== undefined && { title: task.title }),
+        ...(task.description !== undefined && { description: task.description }),
+        ...(task.dueDate !== undefined && { due_date: task.dueDate }),
+        ...(task.priority !== undefined && { priority: task.priority }),
+        ...(task.position !== undefined && { position: positionNum }),
+        ...(task.status !== undefined && { status: task.status }),
       };
-      
-      if (task.priority !== undefined) updates.priority = task.priority;
-      if (task.status !== undefined) updates.status = task.status;
-      if (task.dueDate !== undefined) updates.due_date = task.dueDate;
-      // Removing images as it might not exist in the database
-      // if (task.images !== undefined) updates.images = task.images;
-      // Removing checklist as it doesn't exist in the database
-      // if (task.checklist !== undefined) updates.checklist = task.checklist;
-      if (positionNum !== undefined) updates.position = positionNum;
       
       // Convert taskId to number safely
       const taskIdNum = parseIntSafe(taskIdToUse);
@@ -774,9 +769,7 @@ export async function getTasksByUserID(user_id: string) {
 export async function getProjectTasks(projectId: number) {
   try {
     const supabase = await createClient();
-    let projectTasks: any = {
-
-    };
+    let projectTasks: any = [];
     
     const { data: tasks, error: tasksError } = await supabase
       .from("kanban_board")
@@ -805,9 +798,88 @@ export async function getProjectTasks(projectId: number) {
     
     console.log("Raw tasks:", tasks);
     
-    return { tasks, error: null };
+    return { projectTasks: projectTasks , error: null };
   } catch (error) {
     console.error("Error fetching project tasks:", error);
     return { tasks: [], error };
+  }
+}
+
+export async function getUserProjectTasks(userId: string, projectId: string | number) {
+  try {
+    const supabase = await createClient();
+    
+    // Convert projectId to number if it's a string
+    const projectIdNum = typeof projectId === 'string' ? parseInt(projectId, 10) : projectId;
+    
+    // First get all boards associated with this project
+    const { data: projectBoards, error: boardsError } = await supabase
+      .from("kanban_board")
+      .select("id")
+      .eq("project_id", projectIdNum);
+    
+    if (boardsError) {
+      console.error("Error fetching project boards:", boardsError);
+      return { projectTasks: [], error: boardsError };
+    }
+    
+    if (!projectBoards || projectBoards.length === 0) {
+      console.log("No boards found for project:", projectIdNum);
+      return { projectTasks: [], error: null };
+    }
+    
+    // Get board IDs as an array
+    const boardIds = projectBoards.map(board => board.id);
+    console.log("Project boards:", boardIds);
+    
+    // Get all tasks assigned to this user with their details
+    const { data: assigneeTasks, error: assigneeTasksError } = await supabase
+      .from("kanban_task_assignee")
+      .select("task_id, kanban_task!kanban_task_assignee_task_id_fkey(id, title, description, due_date, priority, created_at, board_id, column_id, status)")
+      .eq("user_id", userId);
+    
+    if (assigneeTasksError) {
+      console.error("Error fetching user tasks:", assigneeTasksError);
+      return { projectTasks: [], error: assigneeTasksError };
+    }
+    
+    if (!assigneeTasks || assigneeTasks.length === 0) {
+      console.log("No tasks found for user:", userId);
+      return { projectTasks: [], error: null };
+    }
+    
+    console.log("All user tasks:", assigneeTasks);
+    
+    // Filter the tasks to only include those belonging to the boards in our project
+    const projectTasks = assigneeTasks.filter(task => 
+      task.kanban_task && boardIds.includes(task.kanban_task.board_id!)
+    );
+    
+    console.log(`Found ${projectTasks.length} tasks for user ${userId} in project ${projectIdNum}`);
+    
+    // Format the tasks for the frontend
+    const formattedTasks = projectTasks.map(task => {
+      const taskData = task.kanban_task;
+      return {
+        id: taskData.id,
+        name: taskData.title || "Untitled Task",
+        description: taskData.description || "",
+        time: taskData.due_date || "No due date",
+        priority: taskData.priority || "medium",
+        status: taskData.status || "in-progress",
+        actions: "action",
+        project: "Project", // This could be replaced with actual project name if needed
+        columnId: taskData.column_id,
+        boardId: taskData.board_id,
+        createdAt: taskData.created_at
+      };
+    });
+
+    console.log("Formatted tasks:", formattedTasks)
+    
+    return { projectTasks: formattedTasks, error: null };
+  } catch (error) {
+    console.error("Error in getUserProjectTasks:", error);
+    return { projectTasks: [], error };
   }
 }

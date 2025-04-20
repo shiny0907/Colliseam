@@ -6,9 +6,9 @@ import { IoIosSearch } from "react-icons/io";
 import TaskTable from "@/app/(main)/project/components/TaskTable";
 
 import PostItem from "@/app/(main)/community/components/post/PostItem";
-import { ProjectsCard } from "@/ui/standards/Cards";
+import { ProjectsCard, ProjectCardWTask } from "@/ui/standards/Cards";
 
-import { getTasksByUserID } from "@/lib/api/kanban-direct";
+import { getTasksByUserID, getProjectTasks } from "@/lib/api/kanban-direct";
 import { getCustomFeed } from "@/lib/api/posts/feed";
 import { getPersonalizedRecommendations } from "@/lib/api/user/user_metrics";
 
@@ -18,6 +18,7 @@ export default async function HomeDashboard() {
   const supabase = await createClient();
   let projects: any[] = [];
   let reommendedProjects: any[] = [];
+  let projectsWTasks: { id: number; name: string; numTasks: number }[] = [];
 
   const {
     data: { user },
@@ -73,6 +74,20 @@ export default async function HomeDashboard() {
     console.error("Error getting tasks (HomeDashboard):", error);
   }
 
+  for (const project of projects) {
+    const { projectTasks, error: projectTasksError } = await getProjectTasks(project.id);
+    if (projectTasksError) {
+      console.error("Error getting project tasks (HomeDashboard):", projectTasksError);
+    }
+    if (projectTasks && projectTasks.length > 0) {
+      projectsWTasks.push({
+        id: project.id,
+        name: project.name,
+        numTasks: projectTasks.length,
+      });
+    }
+  }
+
   const posts = await getCustomFeed(user?.id!, "posted", 10);
 
   return (
@@ -106,15 +121,7 @@ export default async function HomeDashboard() {
               <h1 className="text-2xl font-bold text-white">Projects</h1>
             </div>
             <div className="grid grid-flow-row grid-cols-2 gap-4 md:grid-cols-3">
-              {projects?.map((project) => (
-                <ProjectsCard
-                  key={project.id}
-                  name={project.name}
-                  description={project.description}
-                  isPrivate={project.is_private}
-                  onGithub={project.on_github}
-                />
-              ))}
+              {projectsWTasks?.map((project) => <ProjectCardWTask key={project.id} name={project.name} numTasks={project.numTasks} />)}
             </div>
           </DivTemplate>
 

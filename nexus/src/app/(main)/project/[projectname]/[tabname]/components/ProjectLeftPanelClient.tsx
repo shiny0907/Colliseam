@@ -91,11 +91,11 @@ function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname
         )}
         <span className="line-clamp-1">{channel.channel_name}</span>
       </div>
-      {unreadCount > 0 && (
+      {unreadCount > 0 ? (
         <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-white">
           {unreadCount > 99 ? "99+" : unreadCount}
         </div>
-      )}
+      ) : null}
     </Link>
   );
 }
@@ -167,10 +167,58 @@ export default function ProjectLeftPanelClient({
     <>
       <aside className="scrollbar-thin h-full w-64 overflow-y-auto border-r border-blackLighter bg-black text-white">
         <div className="scrollbar-thin flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
+          <div className="flex items-center justify-between border-b border-blackLight px-5 py-2 text-xl font-bold">
+            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-full bg-blackLight`}>
+              <h2>{projectInfo?.name}</h2>
+            </Skeleton>
+
+            <Dropdown
+              placement="bottom-end"
+              shouldBlockScroll={false}
+              classNames={{
+                content: "p-0",
+              }}
+              offset={0}
+            >
+              <DropdownTrigger>
+                <button className="flex translate-x-2 items-center justify-center rounded-full p-2.5 text-2xl font-semibold text-white hover:bg-blackLight">
+                  <HiDotsHorizontal />
+                </button>
+              </DropdownTrigger>
+              <DropdownMenu
+                itemClasses={{
+                  base: "rounded-lg hover:bg-blackLight text-white",
+                  title: "text-sm font-semibold flex gap-1.5 items-center",
+                }}
+                classNames={{
+                  base: "p-0",
+                  list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
+                }}
+              >
+                <DropdownItem key="contact-owner" className="text-white" textValue="Contact Owner">
+                  <Link href={``} className="flex w-full items-center space-x-2">
+                    <p className="mr-4">Contact Owner</p>
+                  </Link>
+                </DropdownItem>
+
+                {userRole === "owner" ? (
+                  <DropdownItem key="settings" className="text-white" textValue="Settings">
+                    <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
+                      <p className="mr-4">Settings</p>
+                    </Link>
+                  </DropdownItem>
+                ) : null}
+
+                <DropdownItem key="report" className="text-danger" color="danger">
+                  Report Project
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          </div>
           <div className="flex flex-col gap-5 p-2.5">
             {/* Static Links */}
+
             <div className="flex flex-col gap-1">
-              <h2 className="mb-1 px-2.5 text-xs font-semibold uppercase text-white/50">Project</h2>
               {staticLinks?.map((link) => (
                 <Link
                   key={link.key}

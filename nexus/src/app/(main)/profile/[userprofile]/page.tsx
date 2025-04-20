@@ -15,9 +15,9 @@ type Props = {
 
 export default async function ProfilePage(props: Props) {
   const { userprofile } = await props.params;
-  if (userprofile === undefined) {
-    redirect("/login");
-  }
+  // if (userprofile === undefined) {
+  //   redirect("/login");
+  // }
   console.log("userprofile", userprofile);
   const supabase = await createClient();
   const {

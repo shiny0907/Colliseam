@@ -112,20 +112,32 @@ export default function ViewKanbanTask({ taskId, onClose }: ViewKanbanTaskProps)
       // Try to find the actual database ID for this task
       const supabase = createClientComponentClient();
       try {
-        const { data: existingTask, error: fetchError } = await supabase.from("kanban_task").select("*").eq("id", Number(taskId)).single();
+        console.log("Fetching task from database with ID:", taskId);
+
+        // Don't use .single() as it will throw an error if the task doesn't exist
+        const { data: existingTasks, error: fetchError } = await supabase.from("kanban_task").select("*").eq("id", Number(taskId));
 
         if (fetchError) {
           console.error("Error fetching task from database:", fetchError);
-          console.log("Task might not exist in database with ID:", taskId);
+          // Just update the Zustand store if there was a database error
+          updateTask(currentBoardId || "", columnId, taskId, { status: newStatus });
+          setLoading(false);
+          return;
+        }
 
+        // Check if we found the task
+        if (!existingTasks || existingTasks.length === 0) {
+          console.log("Task not found in database with ID:", taskId);
           // Just update the Zustand store if the task isn't in the database yet
           updateTask(currentBoardId || "", columnId, taskId, { status: newStatus });
           setLoading(false);
           return;
         }
 
+        const existingTask = existingTasks[0];
         console.log("Found existing task in database:", existingTask);
 
+        console.log("Status to update:", newStatus);
         // Update in database with confirmed database ID
         await updateKanbanTaskDirect({
           taskId: existingTask.id.toString(),
@@ -358,7 +370,13 @@ export default function ViewKanbanTask({ taskId, onClose }: ViewKanbanTaskProps)
             <Button onPress={onClose} className="w-max rounded-full bg-blackLight px-4 py-2 font-medium text-white hover:bg-blackLighter">
               Cancel
             </Button>
-            <Button onPress={onClose} className="w-max rounded-full bg-primary px-4 py-2 font-medium text-white hover:bg-primaryHover">
+            <Button
+              onPress={() => {
+                handleStatusChange("done");
+                onClose();
+              }}
+              className="w-max rounded-full bg-primary px-4 py-2 font-medium text-white hover:bg-primaryHover"
+            >
               Mark as done
             </Button>
           </div>
