@@ -30,9 +30,9 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
   }
 
   const variants = {
-    hidden: { opacity: 0, y: 20 }, // Fade up
+    hidden: { opacity: 0, y: 20 }, 
     visible: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: 20 }, // Fade down
+    exit: { opacity: 0, y: 20 },
   };
 
   return (
@@ -51,7 +51,7 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
             animate="visible"
             exit="exit"
             variants={variants}
-            transition={{ duration: 0.1, ease: "easeInOut" }} // Quick transition
+            transition={{ duration: 0.1, ease: "easeInOut" }}
           >
             <Picker
               onClickOutside={() => setShowPicker(false)}

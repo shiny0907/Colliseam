@@ -83,7 +83,6 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Reset textarea height
     if (inputRef.current) {
       inputRef.current.style.height = 'auto';
     }

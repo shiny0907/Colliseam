@@ -6,12 +6,12 @@ import { useUser } from "@/lib/store/zustand/user";
 import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 
 const REACTIONS = [
-  "1f44d", // 👍 thumbs up
-  "2764-fe0f", // ❤️ heart
-  "1f602", // 😂 joy
-  "1f62e", // 😮 surprised
-  "1f622", // 😢 cry
-  "1f621", // 😡 angry
+  "1f44d", // 👍 
+  "2764-fe0f", // ❤️
+  "1f602", // 😂
+  "1f62e", // 😮
+  "1f622", // 😢
+  "1f621", // 😡
 ];
 
 export default function EmojiReaction({ message_id }) {
