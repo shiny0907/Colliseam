@@ -123,7 +123,7 @@ export default function LeftPnlProjects() {
                 placement="right"
                 showArrow={true}
                 classNames={{
-                  base: ["Tooltip before:border before:border-blackLight before:bg-black before:z-[99]"],
+                  base: ["Tooltip before:border before:border-blackLighter before:bg-black before:z-[99]"],
                   content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
                 }}
                 content={prj.name}
