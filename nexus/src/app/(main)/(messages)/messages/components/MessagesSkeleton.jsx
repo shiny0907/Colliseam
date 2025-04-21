@@ -32,7 +32,7 @@ export default function MessagesSkeleton() {
           <button>
             <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
           </button>
-          <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+          <div className="mr-1 w-[1px] rounded-full bg-blackLighter"></div>
         </div>
 
         <textarea
@@ -42,7 +42,7 @@ export default function MessagesSkeleton() {
         />
 
         <div className="flex gap-2">
-          <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+          <div className="mx-1 w-[1px] rounded-full bg-blackLighter"></div>
           <button>
             <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
           </button>
