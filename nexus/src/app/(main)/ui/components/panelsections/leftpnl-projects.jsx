@@ -105,7 +105,7 @@ export default function LeftPnlProjects() {
 
   return (
     <section ref={containerRef} className="mt-5 flex flex-col gap-2 border-t border-t-blackLighter px-2.5 pt-3">
-      <Reorder.Group axis="y" onReorder={handleReorder} values={projects} className="flex flex-col gap-2">
+      <Reorder.Group axis="y" onReorder={handleReorder} values={projects} className="flex flex-col gap-3">
         {projects.map((prj) => {
           const isActive = pathname.includes(prj.name);
 
@@ -124,7 +124,7 @@ export default function LeftPnlProjects() {
                 showArrow={true}
                 classNames={{
                   base: ["Tooltip before:border before:border-blackLight before:bg-black before:z-[99]"],
-                  content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
+                  content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
                 }}
                 content={prj.name}
               >

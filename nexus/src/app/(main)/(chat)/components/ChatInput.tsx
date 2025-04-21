@@ -160,7 +160,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
     <div className="flex flex-col w-full">
       <div 
         style={{ width: "calc(100% - 40px)" }}
-        className="mx-auto flex flex-col"
+        className="mx-auto mb-5 flex flex-col"
       >
         <div 
           className={`
@@ -172,7 +172,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
           `}
         >
           {replyToMessage && (
-            <div className="flex items-center justify-between bg-blackLight px-4 py-2 rounded-t-3xl border border-white/10 border-b-0">
+            <div className="flex items-center justify-between bg-blackLight px-4 py-2 rounded-t-3xl border border-blackLighter border-b-0">
               <div className="flex items-center">
                 <p className="text-sm font-medium text-white/75">
                   Replying to <span className="font-medium text-primary">{replyToMessage.profiles?.username}</span>
@@ -190,7 +190,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
 
         <section
           className={`
-            flex shrink-0 items-start bg-blackLight px-2 py-[6px] border border-white/10
+            flex shrink-0 items-start bg-blackLight px-2 py-[6px] border border-blackLighter focus-within:border-primary
             transition-[border-radius] duration-200 ease
             ${replyToMessage ? 'rounded-b-3xl' : 'rounded-3xl'}
           `}
@@ -199,7 +199,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
             <button>
               <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
             </button>
-            <div className="mr-1 w-[2px] rounded-full bg-white/10"></div>
+            <div className="mr-1 w-[1px] rounded-full bg-blackLighter"></div>
           </div>
 
           <textarea
@@ -231,7 +231,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
           />
 
           <div className="flex gap-2">
-            <div className="mx-1 w-[2px] rounded-full bg-white/10"></div>
+            <div className="mx-1 w-[1px] rounded-full bg-blackLighter"></div>
             <button >
               <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
             </button>

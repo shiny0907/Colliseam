@@ -28,7 +28,7 @@ export default function ProjectItem({ isPinned = false, name, title, image }) {
                         alt={`Project Icon for ${title} project`}
                         width={100}
                         height={100}
-                        className="pointer-events-none size-[51px] select-none rounded-full border border-blackLight object-cover"
+                        className="pointer-events-none size-[51px] select-none rounded-full border border-blackLighter object-cover"
                         draggable="false"
                         onDragStart={(e) => e.preventDefault()}
                     />

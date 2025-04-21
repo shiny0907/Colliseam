@@ -79,7 +79,7 @@ export function ProjectCardWTask({ name, numTasks = 0 }: { name: string; numTask
       onClick={() => {
         router.push(`/project/${name}`);
       }}
-      className={`flex h-24 w-full cursor-pointer flex-col rounded-xl border border-blackLighter bg-blackLight p-5 text-white transition-all hover:bg-blackLight`}
+      className={`flex h-24 w-full cursor-pointer flex-col rounded-xl border border-blackLighter justify-center bg-[#151515] p-5 text-white transition-all hover:bg-blackLight`}
     >
       <div className="flex items-center">
         <div className="flex flex-col space-y-2 text-left">
@@ -88,12 +88,12 @@ export function ProjectCardWTask({ name, numTasks = 0 }: { name: string; numTask
               width={80}
               height={80}
               alt="Project avatar"
-              className="size-16 rounded-full"
+              className="size-16 rounded-full border border-blackLighter"
               src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/avatar.png`}
             />
             <div className="flex flex-col">
               <p className="truncate text-xl font-bold text-white">{name}</p>
-              <p className="text-base font-bold text-white/50">{numTasks} tasks</p>
+              <p className="text-sm font-semibold text-white/75">{numTasks} tasks</p>
             </div>
           </div>
         </div>
