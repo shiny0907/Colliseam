@@ -177,10 +177,17 @@ export function Reply({ size = "20", color = "#fff" }) {
 
 export function Share({ size = "20", color = "#fff" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="stroke-current">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 12"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-big-up stroke-white/75 duration-100 group-hover:stroke-primary"
+    >
       <path
         d="M14.7501 5.59426L7.55008 0.824997L7.55008 3.525C1.24994 4.875 1.24994 11.175 1.24994 11.175C1.24994 11.175 3.94994 7.575 7.55008 8.025L7.55008 10.815L14.7501 5.59426Z"
-        strokeWidth="1.5"
+        strokeWidth="1.1"
         strokeLinejoin="round"
       />
     </svg>
