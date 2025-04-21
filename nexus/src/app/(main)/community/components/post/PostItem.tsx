@@ -307,7 +307,7 @@ export default function PostItem({ post, className }: { post: FeedPost; classNam
 
         {/* Post Actions */}
         <div className="flex items-center justify-between p-5">
-          <div className="flex items-center gap-5 text-white/75">
+          <div className="flex items-center gap-3 text-white/75">
             <button
               className={`group flex items-center gap-0.5 rounded-full bg-blackLight px-3 py-2 hover:bg-primary/15 ${!user ? "cursor-not-allowed opacity-50" : ""}`}
               onClick={handleUpvote}
