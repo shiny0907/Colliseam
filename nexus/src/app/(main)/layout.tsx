@@ -1,11 +1,9 @@
 import { createClient } from "@/utils/supabase/server";
-// import { VisibilityProvider } from "./ui/statemanagement/VisibilityContext";
-// import { GlobalStateProvider } from "./ui/statemanagement/GlobalContext";
 import React from "react";
 import LeftPanel from "./ui/components/leftpanel";
 import LoginModal from "../../ui/components/auth/LoginModal";
 import InitUser from "@/lib/store/initialize/InitUser";
-import TabNavigation from "@/ui/components/global/TabNavigation";
+import TabNavigationWrapper from "@/ui/components/global/TabNavigationWrapper";
 import { User } from "@supabase/supabase-js";
 import { Metadata } from "next";
 
@@ -29,7 +27,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <div className="relative flex h-screen md:flex md:flex-row">
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
       <div className="flex w-full flex-col overflow-hidden">
-        <TabNavigation className="sticky top-0" tabs={defaultTabs} />
+        {/* <TabNavigationWrapper defaultTabs={defaultTabs} /> */}
         <div className="custom-scrollbar flex-1 overflow-y-auto">{children}</div>
       </div>
       {/* @ts-expect-error */}

@@ -45,19 +45,19 @@ export async function middleware(request: NextRequest) {
 
   // Handle CORS for API routes
   const { pathname } = request.nextUrl;
-  
+
   // Special handling for login POST requests - bypass middleware for login redirects
   if (pathname === "/login" && request.method === "POST") {
     console.log("Login POST request detected, bypassing middleware checks");
     return NextResponse.next();
   }
-  
+
   if (pathname.includes("/api/") && !pathname.includes("/api/ai")) {
     // Get user subscription status for API routes
     const supabase = await createClient();
     const {
       data: { user },
-      error
+      error,
     } = await supabase.auth.getUser();
 
     let userSubscription = "free";
@@ -119,7 +119,7 @@ export async function middleware(request: NextRequest) {
   try {
     const {
       data: { user },
-      error
+      error,
     } = await supabase.auth.getUser();
 
     if (error) {
@@ -128,7 +128,7 @@ export async function middleware(request: NextRequest) {
     } else {
       userLoggedIn = !!user;
       console.log("User authentication status:", userLoggedIn ? "Logged in" : "Not logged in");
-      
+
       if (user) {
         const { data: userData, error: userError } = await supabase.from("profiles").select("setup").eq("id", user.id).single();
 
@@ -148,7 +148,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname === "/") {
-    if(userLoggedIn) {
+    if (userLoggedIn) {
       return NextResponse.redirect(new URL("/home", request.url));
     } else {
       return NextResponse.next();
@@ -166,7 +166,7 @@ export async function middleware(request: NextRequest) {
       console.log("Protected route access attempted without login, redirecting to login");
       return NextResponse.redirect(new URL("/login", request.url));
     }
-    
+
     // Check if account is set up for routes that require it
     if (pathname !== "/setup" && !accountSetup) {
       console.log("Account not set up, redirecting to setup");
@@ -174,23 +174,23 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // if(pathname === "/profile/undefined") {
-  //   if(userLoggedIn && accountSetup) {
-  //     return NextResponse.redirect(new URL("/_error", request.url));
-  //   }
-  // } else if(pathname.startsWith("/profile/")) {
-  //   const profileUsername = pathname.split("/")[2];
-  //   const uProfileExists: boolean = await profileExists(undefined, profileUsername);
-  //   if (!uProfileExists) {
-  //     return NextResponse.redirect(new URL("/_error", request.url));
-  //   }
-  // }
+  if (pathname === "/profile/undefined") {
+    if (userLoggedIn && accountSetup) {
+      return NextResponse.redirect(new URL("/_error", request.url));
+    }
+  } else if (pathname.startsWith("/profile/")) {
+    const profileUsername = pathname.split("/")[2];
+    // Only redirect if the profile doesn't exist
+    // We'll let the page component handle the proper rendering
+    console.log("Checking if profile exists:", profileUsername);
+    // No need to redirect here - let the page component handle non-existent profiles
+  }
 
   // if(pathname.startsWith("/project") && !pathname.startsWith("/projects/quickfind")) {
   //   return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
   // }
 
-  if(userLoggedIn && accountSetup && pathname === "/setup") {
+  if (userLoggedIn && accountSetup && pathname === "/setup") {
     return NextResponse.redirect(new URL("/home", request.url));
   }
 
@@ -209,13 +209,13 @@ function isProtectedRoute(pathname: string): boolean {
   const protectedPatterns = [
     /^\/home(\/.*)?$/,
     /^\/project(\/.*)?$/,
-    // /^\/profile(\/.*)?$/,
+    /^\/profile(\/.*)?$/, // Uncommented profile route
     /^\/messages(\/.*)?$/,
     /^\/setup$/,
-    /^\/?$/
+    /^\/?$/,
   ];
-  
-  return protectedPatterns.some(pattern => pattern.test(pathname));
+
+  return protectedPatterns.some((pattern) => pattern.test(pathname));
 }
 
 export const config = {
@@ -226,7 +226,7 @@ export const config = {
     "/home/:path*",
     "/project/:path*",
     "/projects/:path*",
-    // "/profile/:path*",
+    "/profile/:path*", // Uncommented the profile path
     "/messages/:path*",
     "/api/github/:path*",
     "/(api|trpc)(.*)",

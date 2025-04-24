@@ -15,6 +15,7 @@ type Props = {
 
 export default async function ProfilePage(props: Props) {
   const { userprofile } = await props.params;
+  console.log("User profile:", userprofile);
 
   if (!userprofile) {
     console.log("No username provided");
