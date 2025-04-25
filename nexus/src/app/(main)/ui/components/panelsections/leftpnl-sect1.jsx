@@ -166,7 +166,7 @@ export default function LeftPnlSect1() {
         <Modal
           isOpen={isOpen}
           onOpenChange={onOpenChange}
-          size="2xl"
+          size="4xl"
           hideCloseButton
           isDismissable={false}
           scrollBehavior="inside"

@@ -116,7 +116,7 @@ export default function CreatePostOrProjectModal({ onClose }: { onClose: () => v
   }
 
   return (
-    <div className="no-scrollbar flex h-screen w-full flex-col overflow-x-hidden rounded-2xl border border-blackLighter bg-black text-white">
+    <div className="no-scrollbar flex h-screen w-full flex-col overflow-x-hidden rounded-2xl border border-blackLighter bg-black px-4 text-white">
       <TransitionModal onClose={onClose} questionNumber={questionNumber} back={back} next={next} submit={submit}>
         {questionNumber === 1 && <PostOrProjectModal choice={choice} setChoice={setChoice} />}
         {questionNumber === 2 && choice === "Post" && <PostModal onClose={onClose} />}
@@ -600,161 +600,159 @@ function ProjectModal({
   }, [validateFields, createProject]);
 
   return (
-    <div className="h-full w-full text-white">
-      <div className="flex h-full w-full space-x-8">
-        <div className="flex w-1/3 flex-col space-y-4">
-          <div className="mr-auto flex flex-col items-center justify-center space-y-2">
-            <h1 className="text-lg font-semibold">Project Picture</h1>
-            <AvatarChange
-              avatar={projectAvatar}
-              setAvatar={setProjectAvatar}
-              avatarEntry={projectAvatarEntry}
-              newAvatarEntry={newProjectAvatarEntry}
-              size={20}
-              imgSize={20}
-              className="w-max"
-            />
-            {errors.avatar && <div className="text-sm text-red-500">{errors.avatar}</div>}
-          </div>
-          <div className="flex flex-col justify-center space-y-2">
-            <h1 className="text-lg font-semibold">Project Name</h1>
-            <BlackLightInput
-              type="text"
-              placeholder="Type Here"
-              value={projectName}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                setProjectName(e.target.value);
-                if (errors.name) {
-                  setErrors((prev) => ({ ...prev, name: null }));
-                }
-              }}
-              maxLength={20}
-              className={`w-full rounded-xl ${errors.name ? "border border-red-500" : ""} bg-blackLight px-4 py-2 text-white placeholder:text-white/50 focus:outline-none`}
-            />
-            {errors.name && <div className="text-sm text-red-500">{errors.name}</div>}
-          </div>
-          <div className="flex flex-col justify-center space-y-2">
-            <h1 className="text-lg font-semibold">Project Description</h1>
-            <BlackLightTextArea
-              placeholder="Type Here"
-              value={projectDescription}
-              onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
-                setProjectDescription(e.target.value);
-                if (errors.description) {
-                  setErrors((prev) => ({ ...prev, description: null }));
-                }
-              }}
-              maxLength={150}
-              rows={4}
-              className={`h-24 w-full resize-none rounded-xl ${errors.description ? "border border-red-500" : ""} bg-blackLight px-4 py-2 text-white placeholder:text-white/50 focus:outline-none`}
-            />
-            {errors.description && <div className="text-sm text-red-500">{errors.description}</div>}
-          </div>
-          <div className="flex w-full flex-col justify-center space-y-2">
-            <h1 className="text-lg font-semibold">Project Status</h1>
-            <div className="mr-auto flex w-full flex-col items-center space-y-2">
-              <label className="flex w-full cursor-pointer items-center justify-between">
-                <span className="text-sm font-semibold text-white">Public</span>
-                <input
-                  type="radio"
-                  name="projectStatus"
-                  value="Public"
-                  checked={projectStatus === "Public"}
-                  onChange={(e) => setProjectStatus(e.target.value)}
-                  className="hidden"
-                />
-                <div
-                  className={`flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-${projectStatus === "Public" ? "primary" : "blackLight"}`}
-                >
-                  {projectStatus === "Public" && <IoCheckmarkSharp className="h-4 w-4 text-white" />}
-                </div>
-              </label>
-              <label className="flex w-full cursor-pointer items-center justify-between">
-                <span className="text-sm font-semibold text-white">Private</span>
-                <input
-                  type="radio"
-                  name="projectStatus"
-                  value="Private"
-                  checked={projectStatus === "Private"}
-                  onChange={(e) => setProjectStatus(e.target.value)}
-                  className="hidden"
-                />
-                <div
-                  className={`flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-${projectStatus === "Private" ? "primary" : "blackLight"}`}
-                >
-                  {projectStatus === "Private" && <IoCheckmarkSharp className="h-4 w-4 text-white" />}
-                </div>
-              </label>
-            </div>
-          </div>
+    <div className="flex h-full w-full space-x-8">
+      <div className="flex w-2/5 flex-col space-y-4 border-r border-blackLight pr-4">
+        <div className="mr-auto flex flex-col items-center justify-center space-y-2">
+          <h1 className="text-lg font-semibold">Project Picture</h1>
+          <AvatarChange
+            avatar={projectAvatar}
+            setAvatar={setProjectAvatar}
+            avatarEntry={projectAvatarEntry}
+            newAvatarEntry={newProjectAvatarEntry}
+            // size={20}
+            // imgSize={20}
+            className="w-max"
+          />
+          {errors.avatar && <div className="text-sm text-red-500">{errors.avatar}</div>}
         </div>
-        <div className="flex h-full w-3/5 flex-col space-y-4">
-          <div className="flex h-full flex-col space-y-4">
-            <div className="flex flex-col justify-center space-y-2">
-              <h1 className="text-lg font-semibold">Tags</h1>
-              <TagInput
-                tags={tags}
-                setTags={(newTags) => {
-                  setTags(newTags);
-                  if (errors.tags && newTags.length > 0) {
-                    setErrors((prev) => ({ ...prev, tags: null }));
-                  }
-                }}
-                maxTags={5}
-                placeholder="Add up to 5 tags..."
+
+        <div className="flex flex-col justify-center space-y-2">
+          <h1 className="text-lg font-semibold">Project Name</h1>
+          <BlackLightInput
+            type="text"
+            placeholder="Type Here"
+            value={projectName}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              setProjectName(e.target.value);
+              if (errors.name) {
+                setErrors((prev) => ({ ...prev, name: null }));
+              }
+            }}
+            maxLength={20}
+            className={`w-full rounded-xl ${errors.name ? "border border-red-500" : ""} bg-blackLight px-4 py-2 text-white placeholder:text-white/50 focus:outline-none`}
+          />
+          {errors.name && <div className="text-sm text-red-500">{errors.name}</div>}
+        </div>
+        <div className="flex flex-col justify-center space-y-2">
+          <h1 className="text-lg font-semibold">Description</h1>
+          <BlackLightTextArea
+            placeholder="Type Here"
+            value={projectDescription}
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
+              setProjectDescription(e.target.value);
+              if (errors.description) {
+                setErrors((prev) => ({ ...prev, description: null }));
+              }
+            }}
+            maxLength={150}
+            rows={5}
+            className={`w-full resize-none rounded-xl ${errors.description ? "border border-red-500" : ""} bg-blackLight px-4 py-2 text-white placeholder:text-white/50 focus:outline-none`}
+          />
+          {errors.description && <div className="text-sm text-red-500">{errors.description}</div>}
+        </div>
+
+        <div className="flex w-full flex-col justify-center space-y-2">
+          <h1 className="text-lg font-semibold">Project Status</h1>
+          <div className="mr-auto flex w-full flex-col items-center space-y-2">
+            <label className="flex w-full cursor-pointer items-center justify-between">
+              <span className="text-sm font-semibold text-white">Public</span>
+              <input
+                type="radio"
+                name="projectStatus"
+                value="Public"
+                checked={projectStatus === "Public"}
+                onChange={(e) => setProjectStatus(e.target.value)}
+                className="hidden"
               />
-              {errors.tags && <div className="text-sm text-red-500">{errors.tags}</div>}
-            </div>
-            <div className="flex flex-col justify-center space-y-2">
-              <h1 className="text-lg font-semibold">
-                Questions <span className="text-sm text-white/50">(Optional)</span>
-              </h1>
-              {questionInputs.map((question, index) => (
-                <div key={index} className="mb-2 flex items-center space-x-2">
-                  <input
-                    type="text"
-                    placeholder={`Question ${index + 1}`}
-                    value={question}
-                    onChange={(e) => handleQuestionChange(e.target.value, index)}
-                    className={`w-full rounded-xl ${errors.questions ? "border border-red-500" : ""} bg-blackLight px-4 py-2 text-white placeholder:text-white/50 focus:outline-none`}
-                  />
-                  {index > 0 && (
-                    <button
-                      onClick={() => removeQuestionInput(index)}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/20 text-red-500 hover:bg-red-500/30"
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-              ))}
-              <button onClick={addQuestionInput} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-white">
-                Add Question
-              </button>
-              {errors.questions && <div className="text-sm text-red-500">{errors.questions}</div>}
-            </div>
-          </div>
-          <div className="flex w-full justify-between">
-            <PrimaryButton onClick={onClose} className="rounded-full bg-blackLight px-4 py-2 text-white">
-              Cancel
-            </PrimaryButton>
-            <PrimaryButton onClick={handleCreateProject} disabled={loading} className={`rounded-full bg-primary px-4 py-2 text-white`}>
-              Create
-            </PrimaryButton>
+              <div className={`flex h-4 w-4 items-center justify-center rounded-full bg-${projectStatus === "Public" ? "primary" : "blackLight"}`}>
+                {projectStatus === "Public" && <IoCheckmarkSharp className="size-3 text-white" />}
+              </div>
+            </label>
+            <label className="flex w-full cursor-pointer items-center justify-between">
+              <span className="text-sm font-semibold text-white">Private</span>
+              <input
+                type="radio"
+                name="projectStatus"
+                value="Private"
+                checked={projectStatus === "Private"}
+                onChange={(e) => setProjectStatus(e.target.value)}
+                className="hidden"
+              />
+              <div className={`flex h-4 w-4 items-center justify-center rounded-full bg-${projectStatus === "Private" ? "primary" : "blackLight"}`}>
+                {projectStatus === "Private" && <IoCheckmarkSharp className="size-3 text-white" />}
+              </div>
+            </label>
           </div>
         </div>
-        {loading && <BlueLoadingSpinner />}
-        {created && (
-          <div className="flex h-full w-full items-center justify-center">
-            <div className="flex flex-col items-center space-y-4">
-              <h1 className="text-2xl font-bold">Project Created!</h1>
-              <button onClick={onClose} className="rounded-full bg-primary px-4 py-2 text-white">
-                Close
-              </button>
-            </div>
-          </div>
-        )}
       </div>
+
+      <div className="flex h-full w-3/5 flex-col space-y-4">
+        <div className="flex h-full flex-col space-y-4">
+          <div className="flex flex-col justify-center space-y-2">
+            <h1 className="text-lg font-semibold">Tags</h1>
+            <TagInput
+              tags={tags}
+              setTags={(newTags) => {
+                setTags(newTags);
+                if (errors.tags && newTags.length > 0) {
+                  setErrors((prev) => ({ ...prev, tags: null }));
+                }
+              }}
+              maxTags={5}
+              placeholder="Add up to 5 tags..."
+            />
+            {errors.tags && <div className="text-sm text-red-500">{errors.tags}</div>}
+          </div>
+          <div className="flex flex-col justify-center space-y-2">
+            <h1 className="text-lg font-semibold">
+              Questions <span className="text-sm text-white/50">(Optional)</span>
+            </h1>
+            {questionInputs.map((question, index) => (
+              <div key={index} className="mb-2 flex items-center space-x-2">
+                <input
+                  type="text"
+                  placeholder={`Question ${index + 1}`}
+                  value={question}
+                  onChange={(e) => handleQuestionChange(e.target.value, index)}
+                  className={`w-full rounded-xl ${errors.questions ? "border border-red-500" : ""} bg-blackLight px-4 py-2 text-white placeholder:text-white/50 focus:outline-none`}
+                />
+                {index > 0 && (
+                  <button
+                    onClick={() => removeQuestionInput(index)}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/20 text-red-500 hover:bg-red-500/30"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            ))}
+            <button onClick={addQuestionInput} className="mt-2 w-max rounded-full bg-primary px-4 py-2 text-white">
+              Add Question
+            </button>
+            {errors.questions && <div className="text-sm text-red-500">{errors.questions}</div>}
+          </div>
+        </div>
+        <div className="flex w-full justify-between">
+          <PrimaryButton onClick={onClose} className="rounded-full bg-blackLight px-4 py-2 text-white">
+            Cancel
+          </PrimaryButton>
+          <PrimaryButton onClick={handleCreateProject} disabled={loading} className={`rounded-full bg-primary px-4 py-2 text-white`}>
+            Create
+          </PrimaryButton>
+        </div>
+      </div>
+
+      {loading && <BlueLoadingSpinner />}
+      {created && (
+        <div className="flex h-full w-full items-center justify-center">
+          <div className="flex flex-col items-center space-y-4">
+            <h1 className="text-2xl font-bold">Project Created!</h1>
+            <button onClick={onClose} className="rounded-full bg-primary px-4 py-2 text-white">
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
