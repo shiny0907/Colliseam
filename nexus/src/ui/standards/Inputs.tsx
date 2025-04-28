@@ -16,7 +16,7 @@ export function BlackLightTextArea({ ...props }: { [key: string]: any }) {
   return (
     <textarea
       {...props}
-      className={`focus:border-1 bg-blackLight px-3 py-2 text-white focus:border-primary focus:outline-none ${props.className || ""}`}
+      className={`scrollbar-thin focus:border-1 bg-blackLight px-3 py-2 text-white focus:border-primary focus:outline-none ${props.className || ""}`}
     />
   );
 }

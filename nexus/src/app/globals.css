@@ -543,7 +543,7 @@ em-emoji-picker {
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 12px;
+  width: 10px;
   height: 0px;
   transition: height 0.2s ease;
 }
@@ -554,10 +554,9 @@ em-emoji-picker {
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background-color: #444;
-  border-radius: 10px;
   margin: 1px;
   height: 1px;
-  border: 1px solid transparent; /* Push the visible thumb inward */
+  border: 1px solid transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
