@@ -160,6 +160,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
     <div className="flex flex-col w-full">
       <div 
         style={{ width: "calc(100% - 40px)" }}
+        // className="mx-auto mb-5 flex flex-col"
         className="mx-auto mb-5 flex flex-col"
       >
         <div 

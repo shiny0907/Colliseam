@@ -152,53 +152,66 @@ export default function MessagesLeftPanel() {
 
   return (
     <>
-      <nav className="scrollbar-thin sticky top-0 z-0 flex h-full w-96 flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white">
+      <nav className="scrollbar-thin top-0 z-10 flex h-full flex-shrink-0 flex-col items-center border-r border-r-blackLighter bg-black text-white
+        w-[30vw] max-w-[450px]">
         <div className="flex h-full w-full flex-col text-white">
-          <div className="w-full border-b border-blackLighter p-5 pr-5">
+          {/* Search section */}
+          <div className=" border-b border-blackLighter p-3 sm:p-4 lg:p-5">
             <Search />
           </div>
-          <div className="border-b border-blackLighter p-5">
-            <h1 className="text-xl font-bold">Friends</h1>
+
+          {/* Friends section */}
+          <div className="border-b border-blackLighter p-3 sm:p-4 lg:p-5">
+            <h1 className="text-lg sm:text-xl font-bold">Friends</h1>
           </div>
 
-          <div className="flex w-full p-5">
-            <h1 className="text-xl font-bold">Messages</h1>
+          {/* Messages header */}
+          <div className="flex w-full p-3 sm:p-4 lg:p-5">
+            <h1 className="text-lg sm:text-xl font-bold">Messages</h1>
             <button className="ml-auto" onClick={onOpen}>
-              <Image src={MessagePlus} width={23} height={23} alt="messageIcon" className="ml-auto" />
+              <Image 
+                src={MessagePlus} 
+                width={20} 
+                height={20} 
+                className="ml-auto sm:w-[23px] sm:h-[23px]" 
+                alt="messageIcon" 
+              />
             </button>
           </div>
 
           <div className="flex flex-col">
-            {/* Filter Messages */}
-            <div className="flex gap-2 px-5 pb-5">
+            {/* Filter buttons */}
+            <div className="flex gap-1 sm:gap-2 px-3 sm:px-4 lg:px-5 pb-3 sm:pb-4 lg:pb-5 overflow-x-auto">
               {["All", "Unread", "Groups", "Users"].map((item, i) => (
                 <button
                   key={item}
                   onClick={() => setSelectedFilter(i)}
-                  className={`rounded-full px-4 py-2 text-sm font-bold ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-blackLighter"}`}
+                  className={`rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold whitespace-nowrap
+                    ${i === selectedFilter ? "bg-primary" : "bg-blackLight hover:bg-blackLighter"}`}
                 >
                   {item}
                 </button>
               ))}
             </div>
 
-            <div className="scrollbar-thin flex h-[calc(100vh-20rem)] flex-col space-y-2 overflow-y-auto">
+            {/* Messages list */}
+            <div className="scrollbar-thin flex h-[calc(100vh-16rem)] sm:h-[calc(100vh-18rem)] lg:h-[calc(100vh-20rem)] 
+              flex-col space-y-1 sm:space-y-2 overflow-y-auto">
               <div className="flex flex-col">
                 {loading ? (
                   <MessagesLeftPanelSkeleton />
                 ) : (
                   sortedChats.map((chat) => {
-                    // Get the first participant for direct messages
                     const otherParticipant = chat.participants[0];
-
                     return (
                       <Link
                         key={chat.id}
                         href={`/messages/u/${otherParticipant?.username || chat.id}?type=${chat.type}&id=${btoa(chat.id)}`}
                         onClick={() => handleChatClick(chat.id)}
-                        className={`flex items-center gap-3 p-5 hover:bg-blackLight dark:hover:bg-blackLight ${
+                        className={`flex items-center gap-2 sm:gap-3 p-3 sm:p-4 lg:p-5 hover:bg-blackLight 
+                          border border-blackLighter ${
                           pathname === `/messages/u/${otherParticipant?.username || chat.id}`
-                            ? "bg-blackLighter hover:bg-blackLighter dark:bg-blackLighter"
+                            ? "bg-blackLighter border-white/50 hover:bg-blackLighter"
                             : ""
                         }`}
                       >

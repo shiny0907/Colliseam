@@ -1,69 +1,87 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from "framer-motion";
-import { createClient } from "@/utils/supabase/client";
-import { useUser } from "@/lib/store/zustand/user";
-import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
+"use client"
 
-const REACTIONS = ["👍", "👎", "❤️", "😂", "😮", "😢", "😡"];
+import { useState, useRef, useEffect } from "react"
+import { createClient } from "@/utils/supabase/client"
+import { useUser } from "@/lib/store/zustand/user"
+import { useMessage } from "@/lib/store/zustand/messages"
+import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons"
+import Picker from "@emoji-mart/react"
+import data from "@emoji-mart/data"
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function EmojiReaction({ message_id }) {
-  const [showPicker, setShowPicker] = useState(false);
-  const user = useUser.getState().user;
-  const supabase = createClient();
+  const [showPicker, setShowPicker] = useState(false)
+  const pickerRef = useRef(null)
+  const buttonRef = useRef(null)
+  const user = useUser.getState().user
+  const supabase = createClient()
+  const { messages, updateMessageReactions } = useMessage((state) => state)
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        pickerRef.current &&
+        !pickerRef.current.contains(event.target) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target)
+      ) {
+        setShowPicker(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
 
   const handleReaction = async (emoji) => {
-    if (!user) return;
+    if (!user) return
+
+    const message = messages.find((m) => m.id === message_id)
+    if (!message) return
+
+    const currentAttachments = message.attachments || {}
+    const currentReactions = currentAttachments.reactions || []
+
+    const existingReactionIndex = currentReactions.findIndex((r) => r.user_id === user.id && r.emoji === emoji)
+
+    let updatedReactions
+    if (existingReactionIndex >= 0) {
+      updatedReactions = currentReactions.filter((_, index) => index !== existingReactionIndex)
+    } else {
+      updatedReactions = [...currentReactions, { user_id: user.id, emoji, created_at: new Date().toISOString() }]
+    }
+
+    updateMessageReactions(message_id, updatedReactions)
+
+    setShowPicker(false)
 
     try {
-      const { data: messageData, error: fetchError } = await supabase
-        .from('chat_messages')
-        .select('attachments')
-        .eq('id', message_id)
-        .single();
-
-      if (fetchError) throw fetchError;
-
-      const currentAttachments = messageData?.attachments || {};
-      const currentReactions = currentAttachments.reactions || [];
-
-      const existingReactionIndex = currentReactions.findIndex(
-        r => r.user_id === user.id && r.emoji === emoji
-      );
-
-      let updatedReactions;
-      if (existingReactionIndex > -1) {
-        updatedReactions = currentReactions.filter((_, index) => index !== existingReactionIndex);
-      } else {
-        updatedReactions = [...currentReactions, {
-          user_id: user.id,
-          emoji: emoji,
-          created_at: new Date().toISOString()
-        }];
-      }
-
-      const { error: updateError } = await supabase
-        .from('chat_messages')
-        .update({
-          attachments: {
-            ...currentAttachments,
-            reactions: updatedReactions
-          }
-        })
-        .eq('id', message_id);
-
-      if (updateError) throw updateError;
-      setShowPicker(false);
+      await supabase.rpc("toggle_reaction", {
+        message_id_input: message_id,
+        user_id_input: user.id,
+        emoji_input: emoji,
+      })
     } catch (error) {
-      console.error('Error updating reaction:', error);
+      console.error("Error toggling reaction:", error)
+      updateMessageReactions(message_id, currentReactions)
     }
+  }
+
+  const variants = {
+    hidden: { opacity: 0, y: 20 }, 
+    visible: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: 20 },
   };
 
   return (
-    <div className="relative">
+    <div className="relative emoji-trigger z-50">
       <button
+        ref={buttonRef}
+        type="button"
         onClick={(e) => {
-          e.stopPropagation();
-          setShowPicker(!showPicker);
+          e.preventDefault()
+          e.stopPropagation()
+          setShowPicker((prev) => !prev)
         }}
         className="rounded-full p-1"
       >
@@ -71,26 +89,62 @@ export default function EmojiReaction({ message_id }) {
       </button>
 
       <AnimatePresence>
-        {showPicker && (
-          <motion.div
-            className="absolute bottom-8 -left-28 z-[500] bg-gray-800 rounded-full p-2 flex space-x-2"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.15 }}
-          >
-            {REACTIONS.map((emoji) => (
-              <button
-                key={emoji}
-                onClick={() => handleReaction(emoji)}
-                className="text-xl scale-125 hover:scale-150 transition-transform"
-              >
-                {emoji}
-              </button>
-            ))}
-          </motion.div>
+      {showPicker && (
+        <motion.div
+        className="absolute bottom-0 right-8"
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        variants={variants}
+        transition={{ duration: 0.1, ease: "easeInOut" }}
+        >
+        <div
+          ref={pickerRef}
+          className="w-fit fixed bottom-10 -translate-x-1/2 z-[9999] overflow-hidden rounded-xl"
+          style={{
+            height: "200px",
+            zIndex: 9999,
+          }}
+        >
+          <Picker
+            className="z-[9999]"
+            data={data}
+            onEmojiSelect={(emoji) => handleReaction(emoji.native)}
+            theme="dark"
+            previewPosition="none"
+            emojiButtonSize={30}
+            emojiSize={28}
+            perLine={10}
+            maxFrequentRows={1}
+            navPosition="bottom"
+            showPreview={false}
+            icons="solid"
+            autoFocus={true}
+          />
+        </div>
+        </motion.div>
         )}
       </AnimatePresence>
+      <style jsx global>{`
+        em-emoji-picker {
+          --z-index: 100;
+          position: relative;
+          --background-rgb: 34, 34, 34;
+          --font-size: 12px;
+          --rgb-accent: 34, 34, 34;
+          --rgb-background: 34, 34, 34;
+          --rgb-color: 255, 255, 255;
+          --rgb-input: 34, 34, 34; 
+        }
+        .emoji-mart {
+          z-index: 9999 !important;
+          position: relative;
+        }
+
+        .emoji-mart * {
+          z-index: 9999;
+        }
+      `}</style>
     </div>
-  );
+  )
 }

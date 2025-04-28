@@ -7,7 +7,7 @@ import MessageTimestamp from "../../project/[projectname]/[tabname]/components/M
 
 import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/store/zustand/messages";
 import { useUser } from "@/lib/store/zustand/user";
-import { createClient } from "@/utils/supabase/client"; // Changed to use the client version
+import { createClient } from "@/utils/supabase/client";
 
 import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import EmojiReaction from "@/app/(main)/(messages)/messages/components/EmojiReaction";
@@ -19,19 +19,23 @@ import { NotificationSound } from "@/utils/sounds";
 
 import ReplyMessage from "./ReplyMessage";
 
-const DEFAULT_AVATAR = "/default-avatar.png"; // Make sure to add a default avatar image to your public folder
+const DEFAULT_AVATAR = "/default-avatar.png";
 
 export default function ListMessages({
   chat_id,
 }: {
-  chat_id: number | null; // Add the chat_id prop: () => Promise<number>;
+  chat_id: number | null;
 }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
 
   const chatEndRef = useRef<HTMLDivElement>(null) as React.MutableRefObject<HTMLDivElement>;
-
   const scrollRef = useRef<HTMLDivElement>(null) as React.MutableRefObject<HTMLDivElement>;
+  
+  // Track if scroll to bottom should be prevented (for reactions)
+  const shouldPreventScroll = useRef(false);
+  // Keep track of last scroll position
+  const lastScrollPosition = useRef({ top: 0, height: 0 });
 
   const user = useUser.getState().user;
   const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage(
@@ -41,14 +45,15 @@ export default function ListMessages({
   const [groupedMessages, setGroupedMessages] = useState([]);
   const [showBackToBottomBtn, setShowBackToBottomBtn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-
+  const [activeEmojiMessageId, setActiveEmojiMessageId] = useState<string | null>(null);
+  
   const supabase = createClient();
   
-  const [activeEmojiMessageId, setActiveEmojiMessageId] = useState<string | null>(null);
+  // Close emoji picker when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      // Only close if clicking outside emoji picker and emoji trigger
       if (!target.closest(".emoji-picker") && !target.closest(".emoji-trigger")) {
         setActiveEmojiMessageId(null);
       }
@@ -58,8 +63,7 @@ export default function ListMessages({
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
   
-
-  // Reset optimisticIds when chat_id changes
+  // Reset state when chat_id changes
   useEffect(() => {
     if (chat_id) {
       // Clear previous chat state
@@ -72,6 +76,7 @@ export default function ListMessages({
 
       // Fetch initial messages for the new chat
       const fetchMessages = async () => {
+        setIsLoading(true);
         const { data } = await supabase
           .from("chat_messages")
           .select("*, profiles(*), replied_to_message:chat_messages!chat_messages_reply_to_fkey(*)")
@@ -80,7 +85,6 @@ export default function ListMessages({
 
         if (data) {
           data.forEach((msg: any) => {
-            // Convert any numeric IDs to strings if they exist in the database
             const message = {
               ...msg,
               id: msg.id.toString(),
@@ -89,13 +93,14 @@ export default function ListMessages({
             addMessage(message);
           });
         }
+        setIsLoading(false);
       };
 
       fetchMessages();
     }
   }, [chat_id, addMessage, supabase]);
 
-  // Function to group messages
+  // Group messages by sender and time
   const groupMessages = (messages: ChatMessage[]): ChatMessage[][] => {
     const grouped: any[][] = [];
     let currentGroup: any[] = [];
@@ -126,6 +131,7 @@ export default function ListMessages({
     return grouped;
   };
 
+  // Setup Supabase realtime subscription
   useEffect(() => {
     if (!chat_id) return;
 
@@ -141,17 +147,11 @@ export default function ListMessages({
           filter: `chat_id=eq.${chat_id}`,
         },
         async (payload) => {
-          // console.log("🟢 INSERT Event Received:", {
-          //   payload,
-          //   optimisticIds,
-          //   isOptimistic: optimisticIds.includes(payload.new.id?.toString()),
-          // });
-
           // Skip if this is our own optimistic message
           if (optimisticIds.includes(payload.new.id?.toString())) {
             return;
           }
-
+      
           // Add message from other users
           if (!messages.some((m) => m.id?.toString() === payload.new.id?.toString())) {
             const { error, data } = await supabase.from("profiles").select("id, username, avatar_url").eq("id", payload.new.sender_id).single();
@@ -162,6 +162,8 @@ export default function ListMessages({
                 ...payload.new,
                 profiles: data,
               };
+              // Set scroll behavior based on who sent the message
+              shouldPreventScroll.current = payload.new.sender_id !== user?.id;
               addMessage(newMessage as ChatMessage);
               // Only play sound if message is from someone else
               if (payload.new.sender_id !== user?.id) {
@@ -180,7 +182,6 @@ export default function ListMessages({
           table: "chat_messages",
         },
         async (payload) => {
-          // console.log("🔴 DELETE Event Received:", payload);
           optimisticDeleteMessage(payload.old.id);
         },
       )
@@ -193,44 +194,100 @@ export default function ListMessages({
           filter: `chat_id=eq.${chat_id}`,
         },
         async (payload) => {
-          // console.log("🔄 UPDATE Event Received:", payload);
-          optimisticEditMessage(payload.new as ChatMessage);
-        },
+          // When receiving an update, detect if it's a reaction (check if content hasn't changed)
+          const existingMessage = messages.find(m => m.id === payload.new.id);
+          if (existingMessage) {
+            // It's a reaction update, prevent scrolling
+            shouldPreventScroll.current = true;
+            
+            // Update the message
+            optimisticEditMessage(payload.new as ChatMessage);
+          }
+        }
       )
       .subscribe();
 
     return () => {
       channel.unsubscribe();
     };
-  }, [chat_id]);
+  }, [chat_id, messages, addMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, user]);
 
-  // Whenever `messages` change, recompute groups
+  // Update grouped messages when messages change
   useEffect(() => {
     //@ts-expect-error
     setGroupedMessages(groupMessages(messages));
   }, [messages]);
 
+  // Save scroll position before message updates
   useEffect(() => {
-    const chatEnd = chatEndRef.current;
-    setTimeout(() => {
-      chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
-    }, 100);
-    setTimeout(() => {
-      chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
-    }, 400);
-  }, [messages, chat_id]);
+    const saveScrollPosition = () => {
+      const scrollContainer = scrollRef.current;
+      if (scrollContainer) {
+        lastScrollPosition.current = {
+          top: scrollContainer.scrollTop,
+          height: scrollContainer.scrollHeight
+        };
+      }
+    };
 
+    // Save position whenever messages might update
+    saveScrollPosition();
+  }, [messages.length]);
+
+  // In the useEffect that handles scrolling
+useEffect(() => {
+  const chatEnd = chatEndRef.current;
+  const scrollContainer = scrollRef.current;
+  
+  // If we're adding an emoji reaction, maintain scroll position
+  if (shouldPreventScroll.current && scrollContainer) {
+    const newScrollHeight = scrollContainer.scrollHeight;
+    const oldScrollHeight = lastScrollPosition.current.height;
+    const heightDifference = newScrollHeight - oldScrollHeight;
+    
+    // Adjust scroll position to maintain the same view
+    if (heightDifference > 0) {
+      scrollContainer.scrollTop = lastScrollPosition.current.top + heightDifference;
+    } else {
+      scrollContainer.scrollTop = lastScrollPosition.current.top;
+    }
+    
+    // Reset flag after handling
+    shouldPreventScroll.current = false;
+    return;
+  }
+  
+  // For new messages, ensure we scroll to bottom when:
+  // 1. The current user is sending the message
+  // 2. They were already near the bottom
+  if (chatEnd && scrollContainer) {
+    const isUserNearBottom = scrollContainer.scrollHeight - scrollContainer.scrollTop <= scrollContainer.clientHeight + 200;
+    
+    // Get the last message and check if it's from the current user
+    const lastMessage = messages[messages.length - 1];
+    const isUserSentMessage = lastMessage && lastMessage.sender_id === user?.id;
+    
+    // Always scroll when the current user sends a message or when near bottom
+    if ((isUserSentMessage || isUserNearBottom) && !shouldPreventScroll.current) {
+      setTimeout(() => {
+        chatEnd.scrollIntoView({ behavior: "smooth", block: "end" });
+      }, 100);
+    }
+  }
+}, [groupedMessages, chat_id, messages, user?.id]);
+
+  // Detect when user scrolls away from bottom
   const handleOnScroll = () => {
     const scrollContainer = scrollRef.current;
-    const chatEnd = chatEndRef.current;
-
-    if (scrollContainer && chatEnd) {
-      const scrollPosition = scrollContainer.scrollTop + scrollContainer.offsetHeight;
-      const isAtBottom = scrollPosition >= scrollContainer.scrollHeight - 100;
+    
+    if (scrollContainer) {
+      const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+      const isAtBottom = scrollHeight - clientHeight - scrollTop < 100;
       setShowBackToBottomBtn(!isAtBottom);
     }
   };
 
+  // Loading skeleton
   const renderSkeleton = () => (
     <div className="animate-pulse space-y-4">
       {Array.from({ length: 5 }).map((_, index) => (
@@ -309,7 +366,7 @@ export default function ListMessages({
     };
   }, [user, chat_id]);
 
-  // Check if user has scrolled to bottom
+  // Check if user has scrolled to bottom and mark messages as read
   const handleScroll = useCallback(() => {
     const scrollContainer = scrollRef.current;
     if (!scrollContainer) return;
@@ -345,11 +402,16 @@ export default function ListMessages({
     }
   }, [messages]);
 
+  const handleEmojiClick = (messageId: string) => {
+    shouldPreventScroll.current = true;
+    setActiveEmojiMessageId((prev) => (prev === messageId ? null : messageId));
+  };
+
   return (
-    <div className="relative flex-1 overflow-hidden" onScroll={handleOnScroll}>
+    <div className="relative flex-1 overflow-hidden">
       {chat_id ? (
         <section className="flex h-full grow flex-col">
-          <div className="scroll flex-1 overflow-y-auto">
+          <div className="scroll flex-1 overflow-y-auto" onScroll={handleOnScroll}>
             <div className="flex h-full flex-col justify-end">
               <div className="mx-5 flex h-full flex-col gap-1" ref={scrollRef}>
                 {isLoading ? (
@@ -370,17 +432,20 @@ export default function ListMessages({
                           }`} 
                           style={isSender ? { flexDirection: "row-reverse" } : {}}
                         >
-                          <Image
-                            width={40}
-                            height={40}
-                            src={
-                              senderInfo?.avatar_url
-                                ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo.avatar_url}`
-                                : DEFAULT_AVATAR
-                            }
-                            alt={`${senderInfo?.username || "User"}'s profile`}
-                            className="size-10 rounded-full"
-                          />
+                          {/* Avatar image */}
+                          <div className="size-10 flex-shrink-0">
+                            <Image
+                              width={40}
+                              height={40}
+                              src={
+                                senderInfo?.avatar_url
+                                  ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo.avatar_url}`
+                                  : DEFAULT_AVATAR
+                              }
+                              alt={`${senderInfo?.username || "User"}'s profile`}
+                              className="size-10 rounded-full"
+                            />
+                          </div>
 
                           {/* Username | Date&Time | Messages */}
                           <div className="flex w-full flex-col">
@@ -388,7 +453,6 @@ export default function ListMessages({
                               className="flex w-full items-center gap-2 text-sm font-medium text-white/75"
                               style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
                             >
-                              {/* Add full name later */}
                               <p>{senderInfo?.username}</p>
                               <div className="hidden group-hover:block">{<MessageTimestamp date={messageGroup[0]?.created_at} />}</div>
                             </div>
@@ -408,31 +472,44 @@ export default function ListMessages({
                                 };
 
                                 return (
-                                  <div className="group/small" key={message.id}>
+                                  <div className="relative group/small" key={message.id}>
                                     <div
                                       className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 
                                         ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} 
                                         ${borderRadiusClass()}`}
                                       style={{ wordBreak: "break-word" }}
                                     >
+                                      {/* Message reaction buttons - always visible for active message */}
                                       <div
-                                        className={`absolute top-1/2 hidden -translate-y-1/2 gap-2 px-2 group-hover/small:flex ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}
-                                        ${
-                                          activeEmojiMessageId === message.id ? "flex" : "hidden group-hover/small:flex"
-                                        }
-                                        `}
+                                        className={`absolute top-1/2 -translate-y-1/2 flex gap-2 px-2 z-10
+                                          ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}
+                                          ${activeEmojiMessageId === message.id ? "" : "group-hover/small:flex hidden"}`}
                                       >
                                         <div
-                                        onClick={(e) => {
-                                          setActiveEmojiMessageId((prev) => (prev === message.id ? null : message.id));
-                                        }}
-                                        className="cursor-pointer opacity-75 hover:opacity-100 rounded-full "
-                                        role="button"
-                                        tabIndex={0}
-                                      >
-                                        <EmojiReaction message_id={message.id}/>
-                                      </div>
-                                        <button className="cursor-pointer opacity-75 hover:opacity-100" onClick={() => setReplyToMessage(message)}>
+                                          className="emoji-trigger cursor-pointer opacity-75 hover:opacity-100 rounded-full"
+                                          onMouseDown={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                          }}
+                                          onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            shouldPreventScroll.current = true;
+                                            handleEmojiClick(message.id);
+                                          }}
+                                        >
+                                          <EmojiReaction message_id={message.id} />
+                                        </div>
+                                        <button 
+                                          type="button" 
+                                          className="cursor-pointer opacity-75 hover:opacity-100"
+                                          onMouseDown={(e) => e.preventDefault()}
+                                          onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            setReplyToMessage(message);
+                                          }}
+                                        >
                                           <ReplyIcon />
                                         </button>
                                         <Dropdown>
@@ -483,11 +560,9 @@ export default function ListMessages({
                                         )}
                                         <MessageWithReadMore text={message.content} isEdit={message.is_edit} isSender={isSender}/>
                                         {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
-                                        
                                       </div>
-                                      <MessageReactions message_id={message.id} isSender={isSender}/>      
+                                      <MessageReactions message_id={message.id} isSender={isSender}/>
                                     </div>
-                                    
                                   </div>
                                 );
                               })}
@@ -507,16 +582,6 @@ export default function ListMessages({
               </div>
             </div>
           </div>
-
-          {/* {showBackToBottomBtn && (
-            <button
-              className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-primary px-3 py-2 text-sm text-white"
-              onClick={() => chatEndRef.current?.scrollIntoView({ behavior: "smooth" })}
-            >
-              <BiChevronDown className="text-xl" />
-              Back to bottom
-            </button>
-          )} */}
         </section>
       ) : (
         <div className="flex h-full items-center justify-center">

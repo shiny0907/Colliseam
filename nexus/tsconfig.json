@@ -57,7 +57,7 @@
     "src/app/components/universal/RateLimitPopup.jsx",
     "src/app/components/universal/ErrorContext.js",
     "supabase/functions/ip-handler/index.js"
-  ],
+, "src/app/(main)/(messages)/messages/components/EmojiReaction.jsx"  ],
   "exclude": [
     "node_modules",
     "src/app/api/kanban/**/*.ts"
