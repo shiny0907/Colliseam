@@ -12,7 +12,7 @@ import { v4 as uuidv4 } from "uuid";
 import { useTextareaMentions } from "@/ui/ds/Mentions";
 import { notifyMentions } from "@/lib/social";
 
-export default function ChatInput({ chat_id, where = "a chat" }: { chat_id: number; where?: string }) {
+export default function ChatInput({ chat_id, where = "a chat", blocked }: { chat_id: number; where?: string; blocked?: string }) {
   const [newMessage, setNewMessage] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const { updateTypingStatus } = useChatStore();
@@ -167,6 +167,12 @@ export default function ChatInput({ chat_id, where = "a chat" }: { chat_id: numb
   }, [replyToMessage]);
 
   if (!chat_id) return null;
+  if (blocked)
+    return (
+      <div className="shrink-0 px-3 pb-3 pt-1 md:px-6 md:pb-5">
+        <p className="rounded-3xl bg-blackLight px-5 py-3.5 text-center text-sm text-white/60">{blocked}</p>
+      </div>
+    );
 
   const canSend = newMessage.trim().length > 0;
   const replyingToMe = replyToMessage && replyToMessage.sender_id === user?.id;

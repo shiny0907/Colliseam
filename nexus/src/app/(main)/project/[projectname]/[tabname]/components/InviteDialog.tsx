@@ -11,6 +11,7 @@ import { Avatar, avatarUrl } from "@/ui/ds";
 import Dialog from "@/ui/ds/Dialog";
 import { allowed, readPrefs } from "@/lib/prefs";
 import { copyInviteLink } from "@/lib/invites";
+import { useBlocked } from "@/lib/useBlocked";
 
 type Person = { id: string; username: string; full_name: string | null; avatar_url: string | null; aboutme: any; settings?: unknown };
 
@@ -52,15 +53,16 @@ export default function InviteDialog({
     });
   }, [open, projectId, me?.id]);
 
+  const blocked = useBlocked();
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
     return people
-      .filter((p) => !members.has(p.id) && p.id !== me?.id)
+      .filter((p) => !members.has(p.id) && p.id !== me?.id && !blocked.has(p.id))
       .filter(
         (p) => !t || p.username?.toLowerCase().includes(t) || p.full_name?.toLowerCase().includes(t) || p.aboutme?.title?.toLowerCase().includes(t),
       )
       .slice(0, 30);
-  }, [people, members, q, me?.id]);
+  }, [people, members, q, me?.id, blocked]);
 
   const invite = async (p: Person) => {
     const now = new Date().toISOString();

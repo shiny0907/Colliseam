@@ -20,6 +20,7 @@ import { ProjectIcon } from "@/ui/ds/SearchBox";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { aboutOf, fits } from "@/lib/fits";
 import { fitsTime, hoursRank } from "@/lib/hours";
+import { useBlocked } from "@/lib/useBlocked";
 import { can, canOpenSettings, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
@@ -55,6 +56,7 @@ export default function ProjectPublic({ name }: { name: string }) {
   const { user } = useUser();
   const me = user?.id;
   const inviteCode = useSearchParams()?.get("invite") || "";
+  const blocked = useBlocked();
   const [project, setProject] = useState<Project | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [form, setForm] = useState<Questionnaire | null>(null);
@@ -145,7 +147,7 @@ export default function ProjectPublic({ name }: { name: string }) {
   const startJoin = (pick?: string) => {
     if (!me) return router.push(`/login?next=${encodeURIComponent(`/project/${name}${inviteCode ? `?invite=${inviteCode}` : ""}`)}`);
     if (!open) return toast.error(`${name} isn't taking new people right now`);
-    if (((project as any)?.bannedUsers || []).includes(me)) return toast.error(`You can't ask to join ${name}`);
+    if (((project as any)?.bannedUsers || []).includes(me) || (project && blocked.has(project.owner))) return toast.error(`You can't ask to join ${name}`);
     if (pick) setRole(pick);
     else if (!role && roles.length === 1) setRole(roles[0].role);
     setJoining(true);

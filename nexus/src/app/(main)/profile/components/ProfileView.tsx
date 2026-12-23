@@ -14,6 +14,8 @@ import { useUser } from "@/lib/store/zustand/user";
 import { openDirectChat } from "@/lib/openChat";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import PostItem from "@/app/(main)/community/components/post/PostItem";
+import Menu from "@/ui/ds/Menu";
+import { useBlock } from "@/ui/ds/Block";
 
 type Profile = {
   id: string;
@@ -49,6 +51,7 @@ export default function ProfileView(p: Props) {
   const [tab, setTab] = useState<"posts" | "projects" | "upvoted" | "saved" | "about">("posts");
   const [opening, setOpening] = useState(false);
   const [copied, setCopied] = useState(false);
+  const block = useBlock(p.profile);
   const name = p.profile.full_name || p.profile.username;
   const first = name.split(" ")[0];
   const hire = p.profile.availability?.status === "available" ? p.profile.availability : null;
@@ -158,7 +161,7 @@ export default function ProfileView(p: Props) {
               </span>
               {hire.hours && <span className="mt-0.5 block pl-4 text-xs text-white/55">{hire.hours}</span>}
             </span>
-            {!p.isSelf && (
+            {!p.isSelf && !block.state && (
               <button type="button" onClick={message} disabled={opening} className="ds-btn ds-btn-secondary ds-btn-sm shrink-0">
                 Message
               </button>
@@ -233,13 +236,21 @@ export default function ProfileView(p: Props) {
                 </>
               ) : (
                 <>
-                  <UserFollowButton targetUsername={p.profile.username} initialIsFollowing={p.following} initialIsFollowed={p.followsYou} />
-                  <button type="button" onClick={message} disabled={opening} className="ds-icon-btn ds-icon-btn-filled" aria-label={`Message ${name}`} title="Message">
-                    {opening ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} strokeWidth={1.75} />}
-                  </button>
-                  <button type="button" onClick={share} className="ds-icon-btn ds-icon-btn-filled" aria-label="Copy link to profile" title={copied ? "Link copied" : "Copy link"}>
-                    {copied ? <Check size={18} strokeWidth={2} className="text-[#8FB4FF]" /> : <MoreHorizontal size={18} strokeWidth={1.75} />}
-                  </button>
+                  {!block.state && (
+                    <>
+                      <UserFollowButton targetUsername={p.profile.username} initialIsFollowing={p.following} initialIsFollowed={p.followsYou} />
+                      <button type="button" onClick={message} disabled={opening} className="ds-icon-btn ds-icon-btn-filled" aria-label={`Message ${name}`} title="Message">
+                        {opening ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={18} strokeWidth={1.75} />}
+                      </button>
+                    </>
+                  )}
+                  <Menu
+                    label={`More for ${name}`}
+                    triggerClassName="ds-icon-btn ds-icon-btn-filled size-10"
+                    trigger={<MoreHorizontal size={18} strokeWidth={1.75} />}
+                    items={[{ label: copied ? "Link copied" : "Copy link to profile", icon: copied ? Check : Link2, onSelect: share }, "separator", block.item]}
+                  />
+                  {block.dialog}
                 </>
               )}
             </div>
@@ -254,6 +265,15 @@ export default function ProfileView(p: Props) {
             </p>
           </div>
           {p.about.title && <p className="mt-3 text-sm font-semibold text-white lg:hidden">{[p.about.title, p.about.subtitle].filter(Boolean).join(" · ")}</p>}
+          {block.state === "you" && (
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 rounded-xl bg-blackLight px-3.5 py-2.5 text-sm text-white/70">
+              You blocked {first}. You won&apos;t see each other&apos;s posts, and neither of you can message the other.
+              <button type="button" onClick={block.unblock} className="ds-link font-medium">
+                Unblock
+              </button>
+            </p>
+          )}
+          {block.state === "them" && <p className="mt-3 rounded-xl bg-blackLight px-3.5 py-2.5 text-sm text-white/70">You can&apos;t follow or message {first}.</p>}
           {p.about.bio && <p className="mt-3 max-w-2xl whitespace-pre-line text-[15px] leading-6 text-white/75">{p.about.bio}</p>}
         </div>
       </section>

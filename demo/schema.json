@@ -232,6 +232,7 @@
    "columns": {
     "channel_id": "string | null",
     "created_at": "string",
+    "name": "string | null",
     "discussion_parent": "number | null",
     "id": "number",
     "project_id": "number | null",
@@ -764,6 +765,7 @@
     "list_posts": "number[] | null",
     "points": "number | null",
     "posts_saved": "number[] | null",
+    "settings": "Json",
     "setup": "boolean",
     "skills": "string[] | null",
     "uemail": "string | null",
@@ -909,6 +911,7 @@
    "view": false,
    "columns": {
     "created_at": "string",
+    "custom_role": "string | null",
     "id": "number",
     "project_id": "number",
     "project_name": "string",
@@ -1031,6 +1034,7 @@
     "creator": "string | null",
     "header": "Database[\"public\"][\"Enums\"][\"type_stickynote_color\"] | null",
     "height": "number | null",
+    "style": "Json | null",
     "hover": "Database[\"public\"][\"Enums\"][\"type_stickynote_color\"] | null",
     "id": "number",
     "is_edited": "boolean | null",
@@ -1101,6 +1105,10 @@
     "private": "boolean | null",
     "repo_id": "number | null",
     "repo_name": "string | null",
+    "roles": "Json",
+    "invite_code": "string | null",
+    "hours_needed": "string | null",
+    "status": "string",
     "tags": "string[] | null",
     "thumbnail_url": "string | null"
    },
@@ -1263,6 +1271,29 @@
      "one": false
     }
    ]
+  },
+  "endorsements": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "from_id": "string",
+    "id": "number",
+    "note": "string",
+    "project_id": "number | null",
+    "project_name": "string | null",
+    "to_id": "string"
+   },
+   "rels": []
+  },
+  "user_blocks": {
+   "view": false,
+   "columns": {
+    "blocked_id": "string",
+    "blocker_id": "string",
+    "created_at": "string",
+    "id": "number"
+   },
+   "rels": []
   },
   "user_follows": {
    "view": false,

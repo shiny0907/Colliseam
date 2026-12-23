@@ -5,6 +5,7 @@
 import { createChat, handleMessageRequestNotification } from "@/lib/api/messages";
 import { createClient } from "@/utils/supabase/client";
 import { allowed, readPrefs } from "@/lib/prefs";
+import { blockBetween } from "@/lib/social";
 
 export async function openDirectChat(meId: string, other: { id: string; username: string }): Promise<string> {
   const chats = await fetch(`/api/messages?userId=${meId}`)
@@ -12,6 +13,9 @@ export async function openDirectChat(meId: string, other: { id: string; username
     .catch(() => ({}));
   const existing = (chats.chats || []).find((c: any) => c.type === "direct_message" && c.participants?.some((x: any) => x.id === other.id));
   let id = existing?.id;
+  const block = await blockBetween(meId, other.id);
+  if (block === "you") throw new Error(`You blocked @${other.username}. Unblock them from their profile first.`);
+  if (block === "them") throw new Error(`You can't message @${other.username}`);
   if (!id) {
     const supabase = createClient();
     const [{ data: them }, { data: follows }] = await Promise.all([

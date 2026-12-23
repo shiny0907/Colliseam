@@ -17,6 +17,7 @@ import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import ChipRow, { countValues } from "@/app/(main)/projects/discover/components/ChipRow";
 import { hoursRank } from "@/lib/hours";
+import { useBlocked } from "@/lib/useBlocked";
 import { allowed, readPrefs } from "@/lib/prefs";
 
 type Person = {
@@ -80,7 +81,8 @@ export default function People() {
     })();
   }, [me]);
 
-  const others = useMemo(() => (people || []).filter((p) => p.id !== me), [people, me]);
+  const blocked = useBlocked();
+  const others = useMemo(() => (people || []).filter((p) => p.id !== me && !blocked.has(p.id)), [people, me, blocked]);
   const roles = useMemo(() => countValues(others.map((p) => p.aboutme?.title || "").filter(Boolean)), [others]);
   const skills = useMemo(() => countValues(others.flatMap((p) => p.skills || [])), [others]);
 

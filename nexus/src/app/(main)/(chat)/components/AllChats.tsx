@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowLeft, UserRound, Hash } from "lucide-react";
+import { ArrowLeft, Hash } from "lucide-react";
 import ChatInput from "./ChatInput";
 import ChatMessages from "./ChatMessages";
 import { createClient } from "@/utils/supabase/server";
 import { avatarUrl } from "@/ui/ds";
 import { PresenceAvatar, PresenceLine } from "./PresenceBits";
 import GroupMenu from "./GroupMenu";
+import { BlockMenu } from "@/ui/ds/Block";
 
 type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } };
 
@@ -50,6 +51,18 @@ export default async function AllChats({ chat_id, isDiscussion, bare }: { chat_i
   if (isDM && first) {
     const { data: last } = await supabase.from("chat_messages").select("created_at").eq("chat_id", chat_id).eq("sender_id", first.id).order("created_at", { ascending: false }).limit(1);
     lastMessageAt = last?.[0]?.created_at || null;
+  }
+  // a block either way closes the DM: the history stays, the box goes
+  let blocked: "you" | "them" | null = null;
+  if (isDM && first) {
+    const {
+      data: { user: viewer },
+    } = await supabase.auth.getUser();
+    if (viewer) {
+      const { data: b } = await supabase.from("user_blocks").select("blocker_id").in("blocker_id", [viewer.id, first.id]).in("blocked_id", [viewer.id, first.id]);
+      const rows = (b as any[]) || [];
+      blocked = rows.some((r) => r.blocker_id === viewer.id) ? "you" : rows.length ? "them" : null;
+    }
   }
   const title =
     theChat.type === "discussion"
@@ -102,17 +115,13 @@ export default async function AllChats({ chat_id, isDiscussion, bare }: { chat_i
           )}
           {isDM ? <PresenceLine userId={first?.id} detail={subtitle} lastMessageAt={lastMessageAt} /> : <p className="truncate text-sm text-white/60">{subtitle}</p>}
         </div>
-        {isDM && first && (
-          <Link href={`/profile/${first.username}`} className="ds-icon-btn" aria-label="View profile" title="View profile">
-            <UserRound className="size-5" strokeWidth={1.75} />
-          </Link>
-        )}
+        {isDM && first && <BlockMenu person={first} />}
         {theChat.type === "group" && <GroupMenu chatId={chat_id} name={theChat.name || null} memberIds={others.map((p) => p.id)} />}
       </header>
       )}
 
       <ChatMessages chat_id={chat_id} />
-      <ChatInput chat_id={chat_id} where={isDM ? "a message" : theChat.type === "discussion" ? "a discussion" : theChat.type === "group" ? title || "a group chat" : "a chat"} />
+      <ChatInput chat_id={chat_id} blocked={blocked ? (blocked === "you" ? `You blocked ${(first?.full_name || first?.username || "").split(" ")[0]}. Unblock them from their profile to message again.` : "You can't message this person.") : undefined} where={isDM ? "a message" : theChat.type === "discussion" ? "a discussion" : theChat.type === "group" ? title || "a group chat" : "a chat"} />
     </div>
   );
 }

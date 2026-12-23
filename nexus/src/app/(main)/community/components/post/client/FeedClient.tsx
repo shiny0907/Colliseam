@@ -5,10 +5,12 @@ import { usePostsStore, Post } from "@/lib/store/zustand/posts";
 import { RefreshCw } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 import { BlueLoadingSpinner } from "@/ui/Loading";
+import { useBlocked } from "@/lib/useBlocked";
 
 export default function FeedClient({ user_id }: { user_id: string }) {
   const { posts, isLoading, error, hasMore, fetchFeed, fetchFollowingFeed, fetchExploreFeed, subscribeToRealtime, unsubscribeFromRealtime } = usePostsStore();
   const [feedFilter, setFeedFilter] = useState("For You");
+  const blocked = useBlocked();
 
   const feedFilters = ["For You", "Following", "Explore"];
 
@@ -135,7 +137,7 @@ export default function FeedClient({ user_id }: { user_id: string }) {
   } else {
     body = (
       <>
-        {posts.map((post: Post) => (
+        {posts.filter((post: Post) => !blocked.has((post as any).author?.user_id ?? (post as any).user_id)).map((post: Post) => (
           <PostItem key={post.id} post={post} />
         ))}
         {isLoading && (

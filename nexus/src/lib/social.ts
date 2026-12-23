@@ -17,6 +17,7 @@ type Note = {
 /** Drops a notification in someone's bell. Nobody is notified about their own actions. */
 export async function notify(n: Note) {
   if (n.to === n.from.id) return;
+  if (await blockBetween(n.from.id, n.to)) return;
   const now = new Date().toISOString();
   await createClient()
     .from("notifications")
