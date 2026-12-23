@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
+import { mutedTypes, usePrefs } from "@/lib/prefs";
 import type { Notification } from "@/lib/types/notifications";
 import { NotificationCard } from "./notification-card";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,9 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
       }
 
       if (notificationsData) {
-        setNotifications(notificationsData);
+        // kinds you turned off in Settings > Notifications never show
+        const muted = mutedTypes(await usePrefs.getState().load(user.id));
+        setNotifications(notificationsData.filter((n: any) => !muted.has(n.type)));
       }
     }
     setLoading(false);

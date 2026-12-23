@@ -484,7 +484,7 @@ function ProfileMenu({ avatar, username, fullName, status, onClose }) {
             <Link href={`/profile/${username}`} onClick={onClose} className={row}>
               <UserRound size={18} strokeWidth={1.75} /> My profile
             </Link>
-            <Link href="/profile/edit" onClick={onClose} className={row}>
+            <Link href="/settings/profile" onClick={onClose} className={row}>
               <PenSquare size={18} strokeWidth={1.75} /> Edit profile
             </Link>
             <Link href="/settings" onClick={onClose} className={row}>

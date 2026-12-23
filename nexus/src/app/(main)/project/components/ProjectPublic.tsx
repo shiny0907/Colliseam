@@ -196,8 +196,8 @@ export default function ProjectPublic({ name }: { name: string }) {
     if (!owner) return;
     try {
       router.push(await openDirectChat(me, { id: owner.id, username: owner.username }));
-    } catch {
-      toast.error("Couldn't open the chat");
+    } catch (e) {
+      toast.error((e as Error).message);
     }
   };
 

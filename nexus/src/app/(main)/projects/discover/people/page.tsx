@@ -16,6 +16,7 @@ import Menu from "@/ui/ds/Menu";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import ChipRow, { countValues } from "@/app/(main)/projects/discover/components/ChipRow";
+import { allowed, readPrefs } from "@/lib/prefs";
 
 type Person = {
   id: string;
@@ -25,6 +26,7 @@ type Person = {
   aboutme?: { title?: string; subtitle?: string; bio?: string } | null;
   skills?: string[] | null;
   availability?: { status?: string; hours?: string } | null;
+  settings?: unknown;
 };
 type Opening = { project: string; role: string }; // an open role in one of your projects
 type Fit = Opening;
@@ -50,8 +52,9 @@ export default function People() {
   useEffect(() => {
     const supabase = createClient();
     (async () => {
-      const { data } = await supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, skills, availability").limit(500);
-      setPeople(((data as Person[]) || []).filter((p) => p.username));
+      const { data } = await supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, skills, availability, settings").limit(500);
+      // people who turned off "Show me in Explore > People" stay out
+      setPeople(((data as Person[]) || []).filter((p) => p.username && readPrefs(p.settings).discoverable));
       if (!me) return;
       const [{ data: fo }, { data: fe }, { data: mine }] = await Promise.all([
         supabase.from("user_follows").select("followed_id").eq("follower_id", me),
@@ -136,8 +139,8 @@ export default function People() {
     if (!me) return router.push("/login");
     try {
       router.push(await openDirectChat(me, { id: p.id, username: p.username }));
-    } catch {
-      toast.error("Couldn't open the chat");
+    } catch (e) {
+      toast.error((e as Error).message);
     }
   };
 
@@ -191,6 +194,7 @@ export default function People() {
               followsYou={followers.has(p.id)}
               openings={openings.filter((o) => !teams.get(o.project)?.has(p.id))}
               invited={invited}
+              takesInvites={allowed(readPrefs(p.settings).invites, followers.has(p.id))}
               onInvite={(o) => invite(p, o)}
               onMessage={() => message(p)}
               signedIn={!!me}
@@ -220,6 +224,7 @@ function PersonCard({
   followsYou,
   openings,
   invited,
+  takesInvites,
   onInvite,
   onMessage,
   signedIn,
@@ -232,6 +237,7 @@ function PersonCard({
   followsYou: boolean;
   openings: Opening[];
   invited: Set<string>;
+  takesInvites: boolean;
   onInvite: (o: Opening) => void;
   onMessage: () => void;
   signedIn: boolean;
@@ -249,9 +255,9 @@ function PersonCard({
       const done = invited.has(`${p.id}:${o.project}`);
       return {
         label: o.role ? `${o.project} · ${o.role}` : o.project,
-        hint: done ? "Invited" : fit.some((f) => f.project === o.project && f.role === o.role) ? "Fits their profile" : undefined,
+        hint: !takesInvites ? "Not taking invites" : done ? "Invited" : fit.some((f) => f.project === o.project && f.role === o.role) ? "Fits their profile" : undefined,
         icon: fit.some((f) => f.project === o.project && f.role === o.role) ? Sparkles : Briefcase,
-        disabled: done,
+        disabled: done || !takesInvites,
         onSelect: () => onInvite(o),
       };
     });

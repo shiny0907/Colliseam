@@ -4,6 +4,7 @@
 // It opens after a short pause, above the name when there is room, and stays open while the pointer
 // is on it. Touch screens skip it (a tap opens the profile).
 import Link from "next/link";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -158,8 +159,9 @@ function Body({ d, isMe, onNavigate }: { d: CardData; isMe: boolean; onNavigate:
     try {
       router.push(await openDirectChat(me.id, d));
       onNavigate();
-    } catch {
+    } catch (e) {
       setOpening(false);
+      toast.error((e as Error).message);
     }
   };
 
@@ -171,7 +173,7 @@ function Body({ d, isMe, onNavigate }: { d: CardData; isMe: boolean; onNavigate:
         </Link>
         <div className="flex items-center gap-2">
           {isMe ? (
-            <Link href="/profile/edit" onClick={onNavigate} className="ds-btn ds-btn-secondary ds-btn-sm">
+            <Link href="/settings/profile" onClick={onNavigate} className="ds-btn ds-btn-secondary ds-btn-sm">
               Edit profile
             </Link>
           ) : (

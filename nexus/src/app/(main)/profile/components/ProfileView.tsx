@@ -82,8 +82,8 @@ export default function ProfileView(p: Props) {
     setOpening(true);
     try {
       router.push(await openDirectChat(me.id, p.profile));
-    } catch {
-      toast.error("Could not open the chat. Please try again.");
+    } catch (e) {
+      toast.error((e as Error).message);
       setOpening(false);
     }
   };
@@ -223,7 +223,7 @@ export default function ProfileView(p: Props) {
                       Your portfolio
                     </a>
                   )}
-                  <Link href="/profile/edit" className="ds-btn ds-btn-secondary">
+                  <Link href="/settings/profile" className="ds-btn ds-btn-secondary">
                     <PenSquare size={16} strokeWidth={1.75} />
                     Edit profile
                   </Link>

@@ -1,11 +1,18 @@
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
+import { mutedTypes, usePrefs } from "@/lib/prefs";
 
 export function useUnreadNotifications() {
   const [unreadCount, setUnreadCount] = useState(0);
   const { user } = useUser();
   const supabase = createClient();
+  // count again when you turn a kind of notification on or off in Settings
+  const prefs = usePrefs((st) => st.prefs);
+  useEffect(() => {
+    if (user && prefs) fetchUnreadCount();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefs]);
 
   useEffect(() => {
     if (!user) return;
@@ -64,14 +71,13 @@ export function useUnreadNotifications() {
   const fetchUnreadCount = async () => {
     if (!user) return;
 
-    const { count } = await supabase
-      .from("notifications")
-      .select("*", { count: "exact", head: true })
-      .eq("receiver_id", user.id)
-      .eq("is_read", false)
-      .eq("is_archived", false);
-
-    setUnreadCount(count || 0);
+    const [{ data }, prefs] = await Promise.all([
+      supabase.from("notifications").select("type").eq("receiver_id", user.id).eq("is_read", false).eq("is_archived", false),
+      usePrefs.getState().load(user.id),
+    ]);
+    // kinds you turned off in Settings > Notifications don't count
+    const muted = mutedTypes(prefs);
+    setUnreadCount(((data as any[]) || []).filter((n) => !muted.has(n.type)).length);
   };
 
   return unreadCount;

@@ -129,8 +129,8 @@ export default function ProjectRequests() {
     if (!me || !r.person) return;
     try {
       router.push(await openDirectChat(me, { id: r.person.id, username: r.person.username }));
-    } catch {
-      toast.error("Couldn't open the chat");
+    } catch (e) {
+      toast.error((e as Error).message);
     }
   };
 

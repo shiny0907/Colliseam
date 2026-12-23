@@ -1,6 +1,7 @@
 "use client";
 // Invite people to a project: search anyone on Colliseam by name or username and send them an
-// invite (it lands in their notifications). People already on the team are left out.
+// invite (it lands in their notifications). People already on the team are left out, and people who
+// don't take invites from you (Settings > Privacy) say so instead of showing the button.
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Check, Link2, Search } from "lucide-react";
@@ -8,14 +9,26 @@ import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import Dialog from "@/ui/ds/Dialog";
+import { allowed, readPrefs } from "@/lib/prefs";
 
-type Person = { id: string; username: string; full_name: string | null; avatar_url: string | null; aboutme: any };
+type Person = { id: string; username: string; full_name: string | null; avatar_url: string | null; aboutme: any; settings?: unknown };
 
-export default function InviteDialog({ open, onClose, projectId, project }: { open: boolean; onClose: () => void; projectId: number; project: string }) {
+export default function InviteDialog({
+  open,
+  onClose,
+  projectId,
+  project,
+}: {
+  open: boolean;
+  onClose: () => void;
+  projectId: number;
+  project: string;
+}) {
   const me = useUser((s) => s.user);
   const [people, setPeople] = useState<Person[]>([]);
   const [members, setMembers] = useState<Set<string>>(new Set());
   const [invited, setInvited] = useState<Set<string>>(new Set());
+  const [fans, setFans] = useState<Set<string>>(new Set()); // people who follow you
   const [q, setQ] = useState("");
 
   useEffect(() => {
@@ -23,19 +36,26 @@ export default function InviteDialog({ open, onClose, projectId, project }: { op
     setQ("");
     const supabase = createClient();
     Promise.all([
-      supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme").limit(500),
+      supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, settings").limit(500),
       supabase.from("project_members").select("user_id").eq("project_id", projectId),
-    ]).then(([p, m]) => {
+      supabase
+        .from("user_follows")
+        .select("follower_id")
+        .eq("followed_id", me?.id || ""),
+    ]).then(([p, m, f]) => {
       setPeople((p.data || []) as Person[]);
       setMembers(new Set((m.data || []).map((r: any) => r.user_id)));
+      setFans(new Set((f.data || []).map((r: any) => r.follower_id)));
     });
-  }, [open, projectId]);
+  }, [open, projectId, me?.id]);
 
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
     return people
       .filter((p) => !members.has(p.id) && p.id !== me?.id)
-      .filter((p) => !t || p.username?.toLowerCase().includes(t) || p.full_name?.toLowerCase().includes(t) || p.aboutme?.title?.toLowerCase().includes(t))
+      .filter(
+        (p) => !t || p.username?.toLowerCase().includes(t) || p.full_name?.toLowerCase().includes(t) || p.aboutme?.title?.toLowerCase().includes(t),
+      )
       .slice(0, 30);
   }, [people, members, q, me?.id]);
 
@@ -91,6 +111,7 @@ export default function InviteDialog({ open, onClose, projectId, project }: { op
         {list.length ? (
           list.map((p) => {
             const sent = invited.has(p.id);
+            const takes = allowed(readPrefs(p.settings).invites, fans.has(p.id));
             return (
               <div key={p.id} className="flex items-center gap-3 rounded-xl px-2 py-2">
                 <Avatar src={avatarUrl(p.avatar_url)} size="md" />
@@ -98,15 +119,24 @@ export default function InviteDialog({ open, onClose, projectId, project }: { op
                   <span className="truncate text-sm font-semibold text-white">{p.full_name || p.username}</span>
                   <span className="truncate text-xs text-white/50">{p.aboutme?.title || `@${p.username}`}</span>
                 </div>
-                <button type="button" onClick={() => invite(p)} disabled={sent} className={sent ? "ds-btn ds-btn-sm ds-btn-tertiary" : "ds-btn ds-btn-sm ds-btn-secondary"}>
-                  {sent ? (
-                    <>
-                      <Check size={15} /> Invited
-                    </>
-                  ) : (
-                    "Invite"
-                  )}
-                </button>
+                {!takes ? (
+                  <span className="shrink-0 text-xs font-medium text-white/40">Not taking invites</span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => invite(p)}
+                    disabled={sent}
+                    className={sent ? "ds-btn ds-btn-sm ds-btn-tertiary" : "ds-btn ds-btn-sm ds-btn-secondary"}
+                  >
+                    {sent ? (
+                      <>
+                        <Check size={15} /> Invited
+                      </>
+                    ) : (
+                      "Invite"
+                    )}
+                  </button>
+                )}
               </div>
             );
           })
