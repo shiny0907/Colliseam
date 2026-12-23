@@ -1,11 +1,12 @@
 "use client";
-// A person's profile: header (banner, picture, name, role, bio, counts, actions), then one row of tabs
-// (Posts, Projects, and for yourself Upvoted and Saved) beside an About column (skills, links, joined).
+// A person's profile, after the User Profile frames in Figma: a header (banner, picture, name, short bio,
+// actions), one row of tabs (Posts, Projects, and for yourself Upvoted and Saved), and beside them one info
+// card (role, counts, NexPoints, skills, availability, connections, joined).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { CalendarDays, Check, FolderOpen, Link2, Loader2, MessageCircle, MoreHorizontal, PenSquare, Share2 } from "lucide-react";
+import { Check, ExternalLink, FolderOpen, Github, Globe, Link2, Linkedin, Loader2, MessageCircle, MoreHorizontal, PenSquare, Share2, Twitter } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { Avatar, avatarUrl, storageUrl } from "@/ui/ds";
 import { usePresence } from "@/lib/store/usePresenceStore";
@@ -22,6 +23,8 @@ type Profile = {
   banner_url?: string | null;
   points?: number | null;
   created_at?: string | null;
+  website?: string | null;
+  availability?: { status?: string; hours?: string } | null;
 };
 type Props = {
   profile: Profile;
@@ -43,24 +46,35 @@ export default function ProfileView(p: Props) {
   const router = useRouter();
   const me = useUser((s) => s.user);
   const { status, text: presence } = usePresence(p.profile.id);
-  const [tab, setTab] = useState<"posts" | "projects" | "upvoted" | "saved">("posts");
+  const [tab, setTab] = useState<"posts" | "projects" | "upvoted" | "saved" | "about">("posts");
   const [opening, setOpening] = useState(false);
   const [copied, setCopied] = useState(false);
   const name = p.profile.full_name || p.profile.username;
-  const role = [p.about.title, p.about.subtitle].filter(Boolean).join(" · ");
+  const first = name.split(" ")[0];
+  const hire = p.profile.availability?.status === "available" ? p.profile.availability : null;
+  const portfolio = p.profile.website ? (/^https?:/.test(p.profile.website) ? p.profile.website : `https://${p.profile.website}`) : "";
   const banner = storageUrl("banner", p.profile.banner_url);
   const joined = p.profile.created_at ? new Date(p.profile.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" }) : "";
 
   const tabs = [
     { id: "posts", label: "Posts", count: p.posts.posted.length },
     { id: "projects", label: "Projects", count: p.projects.length },
+    { id: "about", label: "About", count: 0, narrow: true },
     ...(p.isSelf
       ? [
           { id: "upvoted", label: "Upvoted", count: p.posts.upvoted.length },
           { id: "saved", label: "Saved", count: p.posts.saved.length },
         ]
       : []),
-  ] as const;
+  ] as { id: string; label: string; count: number; narrow?: boolean }[];
+
+  // the About tab exists only below lg; if the window grows past it, go back to Posts
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => mq.matches && setTab((t) => (t === "about" ? "posts" : t));
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // open your chat with them, or start one
   const message = async () => {
@@ -94,12 +108,101 @@ export default function ProfileView(p: Props) {
   };
 
   const list = tab === "posts" ? p.posts.posted : tab === "upvoted" ? p.posts.upvoted : tab === "saved" ? p.posts.saved : [];
-  const empty = {
+  const empty = ({
     posts: p.isSelf ? ["You have not posted yet", "Share what you are building in Community."] : [`${name.split(" ")[0]} has not posted yet`, ""],
     upvoted: ["Nothing upvoted yet", "Posts you upvote show up here."],
     saved: ["Nothing saved yet", "Save posts with the bookmark to find them here."],
     projects: p.isSelf ? ["No projects yet", "Start one and find people to build it with."] : [`${name.split(" ")[0]} has no projects yet`, ""],
-  }[tab];
+  } as Record<string, string[]>)[tab] || ["", ""];
+
+  const info = (cls: string) => (
+    <aside className={twMerge("ds-card flex-col", cls)}>
+      <div className="px-5 pb-5 pt-5">
+        {p.about.title && <h2 className="ds-h2 leading-tight">{p.about.title}</h2>}
+        {p.about.subtitle && <p className="mt-1 text-sm text-white/55">{p.about.subtitle}</p>}
+        <div className={twMerge("flex flex-wrap gap-x-4 gap-y-1 text-sm", (p.about.title || p.about.subtitle) && "mt-3")}>
+          <span>
+            <b className="font-semibold text-white">{fmt(p.followers)}</b> <span className="text-white/55">{p.followers === 1 ? "follower" : "followers"}</span>
+          </span>
+          <span>
+            <b className="font-semibold text-white">{fmt(p.followingCount)}</b> <span className="text-white/55">following</span>
+          </span>
+        </div>
+      </div>
+
+      <dl className="flex flex-col gap-2.5 border-t border-blackLighter px-5 py-4 text-sm">
+        {[
+          ["NexPoints", (p.profile.points || 0).toLocaleString()],
+          ["Posts", p.posts.posted.length.toLocaleString()],
+          ["Projects", p.projects.length.toLocaleString()],
+        ].map(([k, v]) => (
+          <div key={k} className="flex items-center justify-between">
+            <dt className="font-medium text-white/80">{k}</dt>
+            <dd className="font-semibold tabular-nums text-white">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {p.skills.length > 0 && (
+        <section className="border-t border-blackLighter px-5 py-4">
+          <h3 className="mb-3 text-sm font-semibold text-white">Skills</h3>
+          <div className="flex flex-wrap gap-2">
+            {p.skills.map((s) => (
+              <span key={s} className="ds-chip">
+                {s}
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {hire && (
+        <section className="border-t border-blackLighter px-5 py-4">
+          <h3 className="mb-3 text-sm font-semibold text-white">{p.isSelf ? "Availability" : `Work with ${first}`}</h3>
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-blackLighter px-3.5 py-3">
+            <span className="min-w-0">
+              <span className="flex items-center gap-2 text-sm font-medium text-white">
+                <span className="size-2 shrink-0 rounded-full bg-[#22C55E]" />
+                Open to projects
+              </span>
+              {hire.hours && <span className="mt-0.5 block pl-4 text-xs text-white/55">{hire.hours}</span>}
+            </span>
+            {!p.isSelf && (
+              <button type="button" onClick={message} disabled={opening} className="ds-btn ds-btn-secondary ds-btn-sm shrink-0">
+                Message
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {p.links.length > 0 && (
+        <section className="border-t border-blackLighter px-5 py-4">
+          <h3 className="mb-3 text-sm font-semibold text-white">Connections</h3>
+          <div className="flex flex-col gap-2">
+            {p.links.map((l) => {
+              const Icon = linkIcon(l.name, l.url);
+              return (
+                <a
+                  key={l.url}
+                  href={/^https?:/.test(l.url) ? l.url : `https://${l.url}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-xl border border-blackLighter px-3.5 py-2.5 text-sm transition-colors hover:border-[#3D3D3D] hover:bg-white/[0.03]"
+                >
+                  <Icon size={16} strokeWidth={1.75} className="shrink-0 text-white/70" />
+                  <span className="min-w-0 flex-1 truncate font-medium text-white">{l.name || l.url.replace(/^https?:\/\//, "")}</span>
+                  <ExternalLink size={14} strokeWidth={1.75} className="shrink-0 text-white/40 transition-colors group-hover:text-white/80" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {joined && <p className="border-t border-blackLighter px-5 py-3.5 text-center text-xs text-white/50">Joined {joined}</p>}
+    </aside>
+  );
 
   return (
     <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-5 px-4 pb-24 pt-4 text-white md:px-8 md:pt-6">
@@ -123,6 +226,12 @@ export default function ProfileView(p: Props) {
             <div className="flex items-center gap-2 pt-3">
               {p.isSelf ? (
                 <>
+                  {portfolio && (
+                    <a href={portfolio} target="_blank" rel="noopener noreferrer" className="ds-btn ds-btn-outline max-sm:hidden">
+                      <Globe size={16} strokeWidth={1.75} />
+                      Your portfolio
+                    </a>
+                  )}
                   <Link href="/profile/edit" className="ds-btn ds-btn-secondary">
                     <PenSquare size={16} strokeWidth={1.75} />
                     Edit profile
@@ -153,20 +262,8 @@ export default function ProfileView(p: Props) {
               {p.followsYou && !p.isSelf && <span className="ml-2 rounded-md bg-blackLight px-1.5 py-0.5 text-xs font-medium text-white/70">Follows you</span>}
             </p>
           </div>
-          {role && <p className="mt-3 text-[15px] font-semibold text-white">{role}</p>}
-          {p.about.bio && <p className="mt-1.5 max-w-2xl whitespace-pre-line text-[15px] leading-6 text-white/75">{p.about.bio}</p>}
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <span>
-              <b className="font-semibold text-white">{fmt(p.followers)}</b> <span className="text-white/55">followers</span>
-            </span>
-            <span>
-              <b className="font-semibold text-white">{fmt(p.followingCount)}</b> <span className="text-white/55">following</span>
-            </span>
-            <span>
-              <b className="font-semibold text-white">{fmt(p.profile.points || 0)}</b> <span className="text-white/55">NexPoints</span>
-            </span>
-          </div>
+          {p.about.title && <p className="mt-3 text-sm font-semibold text-white lg:hidden">{[p.about.title, p.about.subtitle].filter(Boolean).join(" · ")}</p>}
+          {p.about.bio && <p className="mt-3 max-w-2xl whitespace-pre-line text-[15px] leading-6 text-white/75">{p.about.bio}</p>}
         </div>
       </section>
 
@@ -176,7 +273,7 @@ export default function ProfileView(p: Props) {
           <div className="ds-card px-5 pt-4 md:px-6" role="tablist" aria-label="Profile">
             <div className="ds-utabs scrollbar-none -mb-px gap-4 overflow-x-auto border-0 sm:gap-6">
               {tabs.map((t) => (
-                <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id as typeof tab)} className={twMerge("ds-utab mb-0 shrink-0 whitespace-nowrap pb-4", tab === t.id && "ds-utab-active")}>
+                <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id as typeof tab)} className={twMerge("ds-utab mb-0 shrink-0 whitespace-nowrap pb-4", tab === t.id && "ds-utab-active", t.narrow && "lg:hidden")}>
                   {t.label}
                   {t.count > 0 && <span className="ml-1.5 font-medium text-white/40">{t.count}</span>}
                 </button>
@@ -184,7 +281,9 @@ export default function ProfileView(p: Props) {
             </div>
           </div>
 
-          {tab === "projects" ? (
+          {tab === "about" ? (
+            info("flex lg:hidden")
+          ) : tab === "projects" ? (
             p.projects.length ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 {p.projects.map((pr) => (
@@ -220,38 +319,8 @@ export default function ProfileView(p: Props) {
           )}
         </section>
 
-        {/* ---------- about ---------- */}
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-          {p.skills.length > 0 && (
-            <section className="ds-card ds-card-pad">
-              <h2 className="ds-h3 mb-3">Skills</h2>
-              <div className="flex flex-wrap gap-2">
-                {p.skills.map((s) => (
-                  <span key={s} className="ds-chip">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </section>
-          )}
-          {(p.links.length > 0 || joined) && (
-            <section className="ds-card ds-card-pad flex flex-col gap-3">
-              <h2 className="ds-h3">About</h2>
-              {p.links.map((l) => (
-                <a key={l.url} href={/^https?:/.test(l.url) ? l.url : `https://${l.url}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-[#8FB4FF] hover:underline">
-                  <Link2 size={16} strokeWidth={1.75} className="shrink-0 text-white/50" />
-                  <span className="truncate">{l.name || l.url.replace(/^https?:\/\//, "")}</span>
-                </a>
-              ))}
-              {joined && (
-                <p className="flex items-center gap-2.5 text-sm text-white/60">
-                  <CalendarDays size={16} strokeWidth={1.75} className="shrink-0 text-white/50" />
-                  Joined {joined}
-                </p>
-              )}
-            </section>
-          )}
-        </aside>
+        {/* ---------- info card (beside the tabs on wide screens; its own About tab on smaller ones) ---------- */}
+        {info("hidden self-start lg:sticky lg:top-6 lg:flex")}
       </div>
     </div>
   );
@@ -261,6 +330,15 @@ function PresenceStatusDot({ status }: { status: string }) {
   if (status === "offline") return null;
   const color = { active: "bg-[#22C55E]", away: "bg-[#F5A524]", dnd: "bg-[#F04848]" }[status];
   return <span className={twMerge("absolute bottom-1.5 right-1.5 size-5 rounded-full border-4 border-[#151515] md:bottom-2 md:right-2 md:size-6", color)} title={status} />;
+}
+
+function linkIcon(name: string, url: string) {
+  const k = (name + " " + url).toLowerCase();
+  if (k.includes("github")) return Github;
+  if (k.includes("linkedin")) return Linkedin;
+  if (k.includes("twitter") || /\bx\.com/.test(k)) return Twitter;
+  if (k.includes("portfolio") || k.includes("website")) return Globe;
+  return Link2;
 }
 
 function Empty({ icon, title, text, action }: { icon: React.ReactNode; title: string; text?: string; action?: { href: string; label: string } }) {
