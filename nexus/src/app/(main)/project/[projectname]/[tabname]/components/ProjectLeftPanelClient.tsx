@@ -4,10 +4,9 @@
 // categories, and rename or delete categories.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ChevronDown, Flag, Inbox, Link2, LogOut, MessageSquare, MessagesSquare, Pencil, Plus, StickyNote, SquareKanban, Trash2, ExternalLink } from "lucide-react";
+import { ChevronDown, Flag, Inbox, Link2, LogOut, Pencil, Plus, Trash2, ExternalLink, UserPlus, FolderPlus } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
@@ -18,10 +17,8 @@ import Menu from "@/ui/ds/Menu";
 import Dialog from "@/ui/ds/Dialog";
 import Select from "@/ui/ds/Select";
 import { ProjectIcon } from "@/ui/ds/SearchBox";
-import KanbanIcon from "public/icons/project-kanban.svg";
-import DiscussionIcon from "public/icons/project-discussion.svg";
-import ChatIcon from "public/icons/project-chat.svg";
-import StickyIcon from "public/icons/project-stickynotes.svg";
+import { KIND_ICON, PAGE_ICON } from "@/lib/channelIcons";
+import InviteDialog from "./InviteDialog";
 
 interface Category {
   id: string;
@@ -58,17 +55,22 @@ interface Props {
   discussionsInfo?: any[];
 }
 
-const ICON: Record<ChannelKind, any> = { chat: ChatIcon, discussion: DiscussionIcon, kanban: KanbanIcon, sticky: StickyIcon, other: ChatIcon };
-const KIND_ICON = { chat: MessageSquare, discussion: MessagesSquare, kanban: SquareKanban, sticky: StickyNote };
 const LABELS: Record<string, string> = { dashboard: "Dashboard", announcement: "Announcements", feed: "Project feed", calendar: "Calendar" };
 
 const idFor = (category: Category, c: Channel) => (channelKind(c.channel_type) === "discussion" ? btoa(String(category.id)) : btoa(String(c.id)));
 const channelHref = (project: string, category: Category, c: Channel) =>
   `/project/${encodeURIComponent(project)}/${encodeURIComponent(category.category_name)}/${channelKind(c.channel_type) === "discussion" ? "Discussion" : encodeURIComponent(c.channel_name)}/?type=${encodeURIComponent(c.channel_type)}&id=${idFor(category, c)}`;
 
-function ChannelRow({ channel, category, project, active }: { channel: Channel; category: Category; project: string; active: boolean }) {
+function ChannelRow({ channel, category, project, active, canManage, onRename, onDelete }: { channel: Channel; category: Category; project: string; active: boolean; canManage: boolean; onRename: () => void; onDelete: () => void }) {
   const unread = useUnreadChannelMessages(String(channel.id));
+  const [menu, setMenu] = useState(false);
+  const Icon = KIND_ICON[channelKind(channel.channel_type)];
+  const copy = () => {
+    navigator.clipboard?.writeText(location.origin + channelHref(project, category, channel));
+    toast.success("Link copied");
+  };
   return (
+    <div className="group/row relative">
     <Link
       href={channelHref(project, category, channel)}
       aria-current={active ? "page" : undefined}
@@ -77,10 +79,25 @@ function ChannelRow({ channel, category, project, active }: { channel: Channel; 
         active ? "bg-blackLight text-white" : unread ? "text-white hover:bg-blackLight" : "text-white/65 hover:bg-blackLight hover:text-white",
       )}
     >
-      <Image src={ICON[channelKind(channel.channel_type)]} alt="" className={twMerge("size-5 shrink-0", !active && !unread && "opacity-70 group-hover:opacity-100")} />
+      <Icon size={18} strokeWidth={1.75} className={twMerge("shrink-0", active || unread ? "text-white" : "text-white/55 group-hover:text-white")} aria-hidden />
       <span className={twMerge("min-w-0 flex-1 truncate", unread > 0 && "font-semibold")}>{channel.channel_name}</span>
-      {unread > 0 && <span className="ds-badge">{unread > 99 ? "99+" : unread}</span>}
+      {unread > 0 && <span className={twMerge("ds-badge", "group-hover/row:invisible", menu && "invisible")}>{unread > 99 ? "99+" : unread}</span>}
     </Link>
+      <span className={twMerge("absolute right-1 top-1/2 -translate-y-1/2 transition-opacity focus-within:opacity-100 group-hover/row:opacity-100", menu ? "opacity-100" : "opacity-0")}>
+        <Menu
+          label={`${channel.channel_name} options`}
+          width={200}
+          triggerClassName="size-7"
+          onOpenChange={setMenu}
+          items={[
+            { label: "Copy link", icon: Link2, onSelect: copy },
+            canManage && "separator",
+            canManage && { label: "Rename channel", icon: Pencil, onSelect: onRename },
+            canManage && { label: "Delete channel", icon: Trash2, danger: true, onSelect: onDelete },
+          ]}
+        />
+      </span>
+    </div>
   );
 }
 
@@ -135,6 +152,11 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
   const [renaming, setRenaming] = useState<Category | null>(null);
   const [deleting, setDeleting] = useState<Category | null>(null);
   const [leaving, setLeaving] = useState(false);
+  const [inviting, setInviting] = useState(false);
+  const [renamingChannel, setRenamingChannel] = useState<{ c: Channel; cat: Category } | null>(null);
+  const [deletingChannel, setDeletingChannel] = useState<{ c: Channel; cat: Category } | null>(null);
+  const [deletingProject, setDeletingProject] = useState(false);
+  const [confirmName, setConfirmName] = useState("");
 
   const copyInvite = () => {
     navigator.clipboard?.writeText(`${location.origin}/project/${encodeURIComponent(project)}`);
@@ -151,13 +173,44 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
 
   const items = [
     { label: "Project page", icon: ExternalLink, href: `/project/${encodeURIComponent(project)}` },
+    { label: "Invite people", icon: UserPlus, onSelect: () => setInviting(true) },
     { label: "Copy invite link", icon: Link2, onSelect: copyInvite },
     ["owner", "admin"].includes(userRole) && { label: "Requests to join", icon: Inbox, href: `/project/${encodeURIComponent(project)}/requests`, hint: requests ? `${requests} waiting` : undefined },
-    canManage && { label: "New category", icon: Plus, onSelect: () => setNewCategory(true) },
-    userRole !== "owner" && "separator",
+    canManage && "separator",
+    canManage && { label: "New channel", icon: Plus, onSelect: () => setNewChannel(String(categoriesInfo?.[0]?.id ?? "")) },
+    canManage && { label: "New category", icon: FolderPlus, onSelect: () => setNewCategory(true) },
+    "separator",
     userRole !== "owner" && { label: "Leave project", icon: LogOut, danger: true, onSelect: () => setLeaving(true) },
     userRole !== "owner" && { label: "Report project", icon: Flag, danger: true, onSelect: () => toast.success("Thanks for reporting. We'll take a look.") },
+    userRole === "owner" && { label: "Delete project", icon: Trash2, danger: true, onSelect: () => (setConfirmName(""), setDeletingProject(true)) },
   ] as any[];
+
+  const renameChannel = async (name: string) => {
+    const { c, cat } = renamingChannel!;
+    const clean = channelKind(c.channel_type) === "chat" ? name.toLowerCase().replace(/\s+/g, "-") : name;
+    const { error } = await createClient().from("project_channels").update({ channel_name: clean } as any).eq("id", Number(c.id));
+    if (error) throw error;
+    toast.success("Channel renamed");
+    if (activeId === idFor(cat, c)) router.replace(channelHref(project, cat, { ...c, channel_name: clean }));
+    router.refresh();
+  };
+  const deleteChannel = async () => {
+    const { c, cat } = deletingChannel!;
+    setDeletingChannel(null);
+    const { error } = await createClient().from("project_channels").delete().eq("id", Number(c.id));
+    if (error) return toast.error("Couldn't delete the channel");
+    toast(`Deleted ${c.channel_name}`);
+    if (activeId === idFor(cat, c)) router.push(`/project/${encodeURIComponent(project)}/dashboard`);
+    router.refresh();
+  };
+  const deleteProject = async () => {
+    const { error } = await createClient().from("projects").delete().eq("id", Number(projectInfo.id));
+    if (error) return toast.error("Couldn't delete the project");
+    setDeletingProject(false);
+    toast(`Deleted ${project}`);
+    router.push("/home");
+    router.refresh();
+  };
 
   const deletingCount = (byCategory.get(String(deleting?.id)) || []).length;
 
@@ -188,7 +241,10 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                     active ? "bg-blackLight text-white" : "text-white/65 hover:bg-blackLight hover:text-white",
                   )}
                 >
-                  <Image src={link.icon} alt="" className={twMerge("size-5 shrink-0", !active && "opacity-70 group-hover:opacity-100")} />
+                  {(() => {
+                    const Icon = PAGE_ICON[link.key as keyof typeof PAGE_ICON] || PAGE_ICON.dashboard;
+                    return <Icon size={18} strokeWidth={1.75} className={twMerge("shrink-0", active ? "text-white" : "text-white/55 group-hover:text-white")} aria-hidden />;
+                  })()}
                   <span>{LABELS[link.key] || link.name}</span>
                 </Link>
               );
@@ -232,7 +288,18 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
                 </div>
                 {!closed &&
                   (channels.length ? (
-                    channels.map((c) => <ChannelRow key={c.id} channel={c} category={category} project={project} active={activeId === idFor(category, c)} />)
+                    channels.map((c) => (
+                      <ChannelRow
+                        key={c.id}
+                        channel={c}
+                        category={category}
+                        project={project}
+                        active={activeId === idFor(category, c)}
+                        canManage={canManage}
+                        onRename={() => setRenamingChannel({ c, cat: category })}
+                        onDelete={() => setDeletingChannel({ c, cat: category })}
+                      />
+                    ))
                   ) : canManage ? (
                     <button type="button" onClick={() => setNewChannel(String(category.id))} className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm text-white/40 transition-colors hover:bg-blackLight hover:text-white/70">
                       <Plus size={16} /> Add a channel
@@ -343,6 +410,46 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
         }
       >
         You&apos;ll lose access to its channels, tasks and files. To come back, you&apos;ll need to ask again.
+      </Dialog>
+      <InviteDialog open={inviting} onClose={() => setInviting(false)} projectId={Number(projectInfo?.id)} project={project} />
+      <NameDialog open={!!renamingChannel} onClose={() => setRenamingChannel(null)} title="Rename channel" label="Channel name" initial={renamingChannel?.c.channel_name} submit="Save" onSubmit={renameChannel} />
+      <Dialog
+        open={!!deletingChannel}
+        onClose={() => setDeletingChannel(null)}
+        title={`Delete ${deletingChannel?.c.channel_name}?`}
+        footer={
+          <>
+            <button type="button" onClick={() => setDeletingChannel(null)} className="ds-btn ds-btn-tertiary">
+              Cancel
+            </button>
+            <button type="button" onClick={deleteChannel} className="ds-btn ds-btn-danger">
+              Delete
+            </button>
+          </>
+        }
+      >
+        Everything in it is deleted for everyone. This can&apos;t be undone.
+      </Dialog>
+      <Dialog
+        open={deletingProject}
+        onClose={() => setDeletingProject(false)}
+        title={`Delete ${project}?`}
+        footer={
+          <>
+            <button type="button" onClick={() => setDeletingProject(false)} className="ds-btn ds-btn-tertiary">
+              Cancel
+            </button>
+            <button type="button" onClick={deleteProject} disabled={confirmName.trim() !== project} className="ds-btn ds-btn-danger">
+              Delete project
+            </button>
+          </>
+        }
+      >
+        <p className="ds-meta">Every channel, task, note and file goes with it, for the whole team. This can&apos;t be undone.</p>
+        <label className="mt-4 block pb-2">
+          <span className="mb-2 block text-sm font-semibold text-white">Type {project} to confirm</span>
+          <input value={confirmName} onChange={(e) => setConfirmName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && confirmName.trim() === project && deleteProject()} placeholder={project} className="ds-input" />
+        </label>
       </Dialog>
     </>
   );
