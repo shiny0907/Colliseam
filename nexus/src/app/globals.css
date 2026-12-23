@@ -52,24 +52,6 @@
   --sticky-white-bg: 240 240 240;
 }
 
-:root.light {
-  --primary: 142 158 241;
-  --cyan: 255 61 0;
-  --purple: 112 165 0;
-
-  --black: 238 238 238;
-  --blackLight: 221 221 221;
-  --blackLighter: 204 204 204;
-
-  --white: 0 0 0;
-  --gray: 55 44 32;
-  --gray2: 114 105 95;
-
-  --danger: 234 154 149;
-
-  --bodybg: 238 238 238;
-}
-
 /* Utility Classes */
 .font-outfit {
   font-family: "Outfit";

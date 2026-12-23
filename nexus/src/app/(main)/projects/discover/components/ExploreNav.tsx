@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 const TABS = [
   { name: "Projects", href: "/projects/discover" },
   { name: "People", href: "/projects/discover/people" },
-  { name: "Your projects", href: "/projects/discover/view-projects" },
   { name: "Compatibility", href: "/projects/discover/compatibility" },
   { name: "How it works", href: "/projects/discover/help" },
 ];

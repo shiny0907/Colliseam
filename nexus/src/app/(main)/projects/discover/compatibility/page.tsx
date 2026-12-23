@@ -119,11 +119,13 @@ export default function Compatibility() {
           ))}
         </div>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-2 text-sm text-white/60">
-            <Crown size={15} strokeWidth={1.75} className={isProUser ? "text-[#EFFF38]" : "text-white/40"} />
-            {isProUser ? "Pro is on: private repositories are included" : "Private repositories need Pro"}
-          </p>
-          <button onClick={calculate} disabled={loading} className="ds-btn ds-btn-primary">
+          {!isProUser && (
+            <p className="flex items-center gap-2 text-sm text-white/60">
+              <Crown size={15} strokeWidth={1.75} className="text-white/40" />
+              Private repositories need Pro
+            </p>
+          )}
+          <button onClick={calculate} disabled={loading} className="ds-btn ds-btn-primary sm:ml-auto">
             {loading ? "Comparing..." : "Compare"}
           </button>
         </div>

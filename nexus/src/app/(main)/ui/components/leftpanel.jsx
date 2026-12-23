@@ -18,7 +18,6 @@ import {
   House,
   LogOut,
   MessageCircle,
-  Moon,
   PenSquare,
   Plus,
   Search,
@@ -388,7 +387,6 @@ function ProfileMenu({ avatar, username, fullName, status, onClose }) {
   const ref = useRef(null);
   const supabase = createClient();
   const { clearGithub } = useGithub();
-  const [light, setLight] = useState(false);
   const [picking, setPicking] = useState(false);
   const choice = usePresenceStore((s) => s.choice);
   const setChoice = usePresenceStore((s) => s.setChoice);
@@ -396,7 +394,6 @@ function ProfileMenu({ avatar, username, fullName, status, onClose }) {
   const statusLabel = choice === "auto" && status === "away" ? "Away (idle)" : current.label;
 
   useEffect(() => {
-    setLight(document.documentElement.classList.contains("light"));
     const close = (e) => {
       if (ref.current && !ref.current.contains(e.target) && !e.target.closest(".profile-menu-toggle")) onClose();
     };
@@ -493,25 +490,6 @@ function ProfileMenu({ avatar, username, fullName, status, onClose }) {
             <Link href="/settings" onClick={onClose} className={row}>
               <Settings size={18} strokeWidth={1.75} /> Settings
             </Link>
-            <button
-              className={row}
-              role="menuitemcheckbox"
-              aria-checked={!light}
-              onClick={() => {
-                document.documentElement.classList.toggle("light");
-                setLight((v) => !v);
-              }}
-            >
-              <Moon size={18} strokeWidth={1.75} /> Dark mode
-              <span
-                className={twMerge(
-                  "ml-auto flex h-5 w-9 items-center rounded-full p-0.5 transition-colors",
-                  light ? "bg-blackLighter" : "bg-primary",
-                )}
-              >
-                <span className={twMerge("size-4 rounded-full bg-white transition-transform", !light && "translate-x-4")} />
-              </span>
-            </button>
           </div>
           <div className="-mx-1.5 mt-1 border-t border-blackLighter px-1.5 pt-1.5">
             <button className={twMerge(row, "text-[#FF8080] hover:text-[#FF8080]")} onClick={logout}>
