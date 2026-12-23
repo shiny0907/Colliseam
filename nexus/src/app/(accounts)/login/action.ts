@@ -129,7 +129,7 @@ export async function ResetPassword(email: string) {
   }
 
   revalidatePath("/confirmation", "layout");
-  redirect(`/confirmation?message=${email}`);
+  redirect(`/confirmation?for=reset&message=${encodeURIComponent(email)}`);
 }
 
 export async function sendResetPassword(formData: FormData, searchParams: any) {
@@ -160,6 +160,6 @@ export async function sendResetPassword(formData: FormData, searchParams: any) {
   if (data) {
     const { error } = await supabase.auth.signOut();
     revalidatePath("/login");
-    return redirect("/login");
+    return redirect("/login?reset=done");
   }
 }

@@ -204,6 +204,9 @@ input:-internal-autofill-selected {
   -webkit-box-shadow: 0 0 0 1000px rgb(var(--blackLight)) inset;
   -webkit-text-fill-color: rgb(var(--white));
   caret-color: rgb(var(--white));
+  /* Chrome paints its own light background on filled fields; hold it off so it never shows at the rounded edges */
+  transition: background-color 600000s 0s, color 600000s 0s;
+  background-clip: padding-box;
 }
 
 /* Chrome, Safari, Edge, Opera */

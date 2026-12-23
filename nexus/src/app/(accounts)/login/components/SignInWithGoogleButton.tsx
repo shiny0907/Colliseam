@@ -1,24 +1,30 @@
 "use client";
-//@ts-nocheck
-
 import Image from "next/image";
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 import Google from "public/icons/accounts-google.png";
 import { signInWithGoogle } from "@/app/(accounts)/login/action";
 
 export default function SignInWithGoogleButton({ className }: { className?: string }) {
+  const [busy, setBusy] = useState(false);
   return (
     <button
-      className={`${className} flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5 hover:border-white/50 hover:bg-white/10 ${className}`}
+      type="button"
+      disabled={busy}
+      className={twMerge("ds-btn ds-btn-tertiary h-11 w-full", className)}
       onClick={async () => {
+        setBusy(true);
         try {
           await signInWithGoogle();
         } catch (error) {
           console.error("Failed to sign in with Google:", error);
+          setBusy(false);
         }
       }}
     >
-      <Image src={Google} className="size-6" alt="Google Logo" />
-      Sign In With Google
+      {busy ? <Loader2 className="size-5 animate-spin" /> : <Image src={Google} className="size-5" alt="" />}
+      Continue with Google
     </button>
   );
 }

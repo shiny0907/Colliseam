@@ -1,17 +1,28 @@
 "use client";
-
-import { FaGithub, FaChevronLeft } from "react-icons/fa";
+import { useState } from "react";
+import { Github, Loader2 } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 import { signInWithGithub } from "@/app/(accounts)/login/action";
 
 export default function SignInWithGithubButton({ className }: { className?: string }) {
+  const [busy, setBusy] = useState(false);
   return (
     <button
-      className={`${className} flex w-[47%] items-center justify-center gap-3 rounded-full border border-white/25 py-2.5 hover:border-white/50 hover:bg-white/10`}
-      onClick={() => {
-        signInWithGithub();
+      type="button"
+      disabled={busy}
+      className={twMerge("ds-btn ds-btn-tertiary h-11 w-full", className)}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          await signInWithGithub();
+        } catch (error) {
+          console.error("Failed to sign in with GitHub:", error);
+          setBusy(false);
+        }
       }}
     >
-      <FaGithub className="size-6" /> Sign In With Github
+      {busy ? <Loader2 className="size-5 animate-spin" /> : <Github className="size-5" strokeWidth={1.75} />}
+      Continue with GitHub
     </button>
   );
 }
