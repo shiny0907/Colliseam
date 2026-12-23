@@ -11,6 +11,7 @@ import { avatarUrl, storageUrl } from "@/ui/ds";
 import Select from "@/ui/ds/Select";
 import Switch from "@/ui/ds/Switch";
 import { forgetHoverCard } from "@/ui/ds/UserHoverCard";
+import { HOURS } from "@/lib/hours";
 import { Field, SaveBar, SettingRow, SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
 
 type LinkRow = { name: string; url: string };
@@ -26,7 +27,6 @@ type Form = {
   links: LinkRow[];
 };
 
-const HOURS = ["Up to 5 hrs/week", "5-10 hrs/week", "10-20 hrs/week", "20-30 hrs/week", "30+ hrs/week"];
 const MAX_SKILLS = 15;
 const MAX_LINKS = 5;
 

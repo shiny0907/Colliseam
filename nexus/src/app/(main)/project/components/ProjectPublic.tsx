@@ -19,6 +19,7 @@ import PostCard, { type PostCardData } from "@/ui/ds/PostCard";
 import { ProjectIcon } from "@/ui/ds/SearchBox";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { aboutOf, fits } from "@/lib/fits";
+import { fitsTime, hoursRank } from "@/lib/hours";
 import { can, canOpenSettings, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
@@ -35,6 +36,9 @@ type Project = {
   thumbnail_url?: string | null;
   created_at: string;
   repo_name?: string | null;
+  status?: "recruiting" | "full" | "finished" | null;
+  hours_needed?: string | null;
+  invite_code?: string | null;
 };
 type Questionnaire = { id: number; msg_from_owner?: string | null; questions?: string[] | null };
 type Request = { id: number; user_id: string; status: string; created_at: string; answers?: string[] };
@@ -79,7 +83,7 @@ export default function ProjectPublic({ name }: { name: string }) {
     ]);
     const rows = (pm as any[]) || [];
     const ids = rows.map((r) => r.user_id).concat(me ? [me] : []);
-    const { data: people } = await supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, skills").in("id", ids);
+    const { data: people } = await supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, skills, availability").in("id", ids);
     const byId = new Map(((people as any[]) || []).map((x) => [x.id, x as Person]));
     setMembers(
       rows
@@ -118,6 +122,10 @@ export default function ProjectPublic({ name }: { name: string }) {
   const owner = members.find((m) => m.role === "owner");
   const isMember = !!me && members.some((m) => m.id === me);
   const isOwner = !!me && project?.owner === me;
+  const open = (project?.status || "recruiting") === "recruiting";
+  // whether the project's time ask fits the hours on your profile (null when either side doesn't say)
+  const myHours = (myProfile as any)?.availability?.status === "available" ? (myProfile as any)?.availability?.hours : null;
+  const timeFit = !isMember && myHours && project?.hours_needed && hoursRank(project.hours_needed) >= 0 ? fitsTime(myHours, project.hours_needed) : null;
   const myInfo = members.find((m) => m.id === me)?.info;
   const canManage = can(myInfo, "settings"); // edit the project's details, roles and join questions
   const canReview = can(myInfo, "requests");
@@ -133,6 +141,7 @@ export default function ProjectPublic({ name }: { name: string }) {
 
   const startJoin = (pick?: string) => {
     if (!me) return router.push(`/login?next=${encodeURIComponent(`/project/${name}`)}`);
+    if ((project?.status || "recruiting") !== "recruiting") return toast.error(`${name} isn't taking new people right now`);
     if (((project as any)?.bannedUsers || []).includes(me)) return toast.error(`You can't ask to join ${name}`);
     if (pick) setRole(pick);
     else if (!role && roles.length === 1) setRole(roles[0].role);
@@ -256,7 +265,11 @@ export default function ProjectPublic({ name }: { name: string }) {
                   <ProjectIcon project={project} size="size-16 sm:size-[72px] rounded-[11px]" />
                 </span>
               </div>
-              <h1 className="text-2xl font-bold leading-8 text-white sm:text-[28px] sm:leading-9">{project.name}</h1>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h1 className="text-2xl font-bold leading-8 text-white sm:text-[28px] sm:leading-9">{project.name}</h1>
+                {project.status === "full" && <span className="ds-tag">Team is full</span>}
+                {project.status === "finished" && <span className="ds-tag">Finished</span>}
+              </div>
               {owner && (
                 <p className="mt-1 text-sm text-white/60">
                   by{" "}
@@ -289,6 +302,8 @@ export default function ProjectPublic({ name }: { name: string }) {
                   <span className="ds-btn ds-btn-tertiary pointer-events-none">
                     <Clock size={16} /> Request sent
                   </span>
+                ) : !open ? (
+                  <span className="ds-btn ds-btn-tertiary pointer-events-none opacity-70">{project.status === "finished" ? "This project is finished" : "Not taking new people"}</span>
                 ) : (
                   <button type="button" onClick={() => startJoin()} className="ds-btn ds-btn-primary">
                     {me ? "Ask to join" : "Log in to join"}
@@ -327,7 +342,8 @@ export default function ProjectPublic({ name }: { name: string }) {
             </Link>
           )}
 
-          {/* open roles */}
+          {/* open roles: hidden from visitors while the team isn't recruiting */}
+          {(open || canManage) && (
           <section>
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="ds-h2">Looking for</h2>
@@ -340,10 +356,18 @@ export default function ProjectPublic({ name }: { name: string }) {
                 )}
               </div>
             </div>
+            {!open && (
+              <p className="mb-3 text-sm text-white/60">
+                Visitors don&apos;t see these while {project.name} is {project.status === "finished" ? "finished" : "full"}.{" "}
+                <Link href={settingsHref} className="font-medium text-[#8FB4FF] hover:underline">
+                  Change the status
+                </Link>
+              </p>
+            )}
             {roles.length ? (
               <div className="grid gap-3 sm:grid-cols-2">
                 {roles.map((r) => {
-                  const fit = !isMember && fits(r.role, about);
+                  const fit = open && !isMember && fits(r.role, about);
                   return (
                     <div key={r.role} className="ds-card flex flex-col gap-3 p-4">
                       <div className="flex items-start justify-between gap-2">
@@ -357,7 +381,7 @@ export default function ProjectPublic({ name }: { name: string }) {
                           </span>
                         )}
                       </div>
-                      {!isMember && !mine && (
+                      {!isMember && !mine && open && (
                         <button type="button" onClick={() => startJoin(r.role)} className="ds-btn ds-btn-tertiary ds-btn-sm self-start">
                           Apply as {r.role}
                         </button>
@@ -382,6 +406,7 @@ export default function ProjectPublic({ name }: { name: string }) {
               </p>
             )}
           </section>
+          )}
 
           {/* posts */}
           <section>
@@ -436,7 +461,14 @@ export default function ProjectPublic({ name }: { name: string }) {
             <dl className="flex flex-col gap-2.5 text-sm">
               <Row icon={CalendarDays} label="Started" value={since(project.created_at)} />
               <Row icon={UsersRound} label="Members" value={String(members.length)} />
-              <Row icon={Sparkles} label="Open roles" value={roles.length ? String(roles.length) : "None"} />
+              <Row icon={Sparkles} label="Open roles" value={open ? (roles.length ? String(roles.length) : "None") : "Not recruiting"} />
+              {project.hours_needed && (
+                <Row
+                  icon={Clock}
+                  label="Time"
+                  value={`${project.hours_needed.replace(" hrs/week", "h a week")}${timeFit === true ? " · fits you" : timeFit === false ? " · more than you have" : ""}`}
+                />
+              )}
               {project.repo_name && <Row icon={Link2} label="Code" value={project.repo_name} />}
             </dl>
           </section>

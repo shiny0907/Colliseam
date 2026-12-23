@@ -80,11 +80,12 @@ const projectDefs = [
   ['Lumen Notes', 'priya', 'A markdown notes app that links ideas automatically, so your notes become a map.', ['Productivity', 'Open Source'], ['Rust Developer'], 'diego jordan'],
   ...moreProjects,
 ];
+const HOURS_NEEDED = ["Up to 5 hrs/week","5-10 hrs/week","10-20 hrs/week","20-30 hrs/week"];
 const projects = [], project_members = [];
 let pmid = 1;
 projectDefs.forEach(([name, owner, description, tags, looking, members], i) => {
   const id = i + 1;
-  projects.push({ id, name, description, owner: U[owner], owner_username: P[U[owner]].username, private: false, tags, looking_for: looking.map(role => ({ role, count: 1 })), avatar_url: `projects/${id}/avatar.png`, thumbnail_url: `projects/${id}/thumbnail.png`, on_github: i % 2 === 0, repo_id: null, repo_name: null, budget: null, bannedUsers: [], roles: [], created_at: ago(300 - i * 30) });
+  projects.push({ id, name, description, owner: U[owner], owner_username: P[U[owner]].username, private: false, tags, looking_for: looking.map(role => ({ role, count: 1 })), avatar_url: `projects/${id}/avatar.png`, thumbnail_url: `projects/${id}/thumbnail.png`, on_github: i % 2 === 0, repo_id: null, repo_name: null, budget: null, bannedUsers: [], roles: [], status: 'recruiting', hours_needed: HOURS_NEEDED[i % HOURS_NEEDED.length], invite_code: name === 'StudySync' ? 'study-k7f2' : null, created_at: ago(300 - i * 30) });
   project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[owner], role: 'owner', custom_role: null, created_at: ago(300 - i * 30) });
   members.split(' ').forEach((m, j) => project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[m], role: j === 0 && owner === 'shiny' ? 'admin' : 'member', custom_role: null, created_at: ago(280 - i * 30 - j * 3) }));
 });
@@ -96,6 +97,17 @@ projects[0].roles = [
 ];
 project_members.find(m => m.project_id === 1 && m.user_id === U.amara).custom_role = 'r-design';
 project_members.find(m => m.project_id === 1 && m.user_id === U.diego).custom_role = 'r-tech';
+// a couple of projects that aren't taking people, so Discover's status filter has something to hide
+projects[4].status = 'full';
+projects[6].status = 'finished';
+
+// "Worked with": teammates vouching for each other (profile > Worked with)
+const endorsements = [
+  { id: 1, from_id: U.maya, to_id: U.shiny, project_id: 1, project_name: 'StudySync', note: 'Shining turns a messy brief into a clear flow in a day. Every handoff came with specs I could build from without asking.', created_at: ago(12) },
+  { id: 2, from_id: U.diego, to_id: U.shiny, project_id: 1, project_name: 'StudySync', note: 'Best designer I have shipped with. Fast feedback, and always open to what is hard to build.', created_at: ago(30) },
+  { id: 3, from_id: U.shiny, to_id: U.maya, project_id: 1, project_name: 'StudySync', note: 'Maya keeps the whole team moving. Her design system work saved us weeks.', created_at: ago(20) },
+];
+const user_blocks = [];
 
 // StudySync, the demo's own project, gets a full workspace
 const project_categories = [
@@ -343,7 +355,7 @@ export const seed = {
   project_discussions, announcements, project_stickynotes, kanban_board, kanban_column, kanban_tag, kanban_task,
   kanban_task_tag, kanban_task_assignee, chats, chat_participants, chat_messages, tags, posts, content_blocks, post_tags,
   post_likes, comments, media, bookmarks, notifications, communities, top_topics, user_data_points, tag_follows,
-  project_questionaire, project_questionaire_responses,
+  project_questionaire, project_questionaire_responses, endorsements, user_blocks,
 };
 
 // ---------- database functions the app calls ----------

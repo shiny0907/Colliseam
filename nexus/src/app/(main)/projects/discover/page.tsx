@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, Github, Search, SlidersHorizontal, UsersRound, X } from "lucide-react";
+import { ArrowRight, Github, Search, SlidersHorizontal, UsersRound, X, Clock } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
@@ -13,6 +13,7 @@ import { fetchRecommendedRepositories } from "@/lib/algorithms/recommendations";
 import { ProjectAvatar, RepositoryCard } from "@/ui/standards/Cards";
 import { avatarUrl } from "@/ui/ds";
 import SearchBox from "@/ui/ds/SearchBox";
+import { fitsTime } from "@/lib/hours";
 import ChipRow, { countValues } from "@/app/(main)/projects/discover/components/ChipRow";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,8 @@ type Project = {
   is_private?: boolean;
   avatar_url?: string;
   created_at?: string;
+  status?: "recruiting" | "full" | "finished" | null;
+  hours_needed?: string | null;
 };
 type Member = { project_id: number; user_id: string; profiles?: { username: string; avatar_url?: string } | null };
 
@@ -45,6 +48,20 @@ export default function Discover() {
   const [pickedTags, setPickedTags] = useState<string[]>([]);
   const [topic, setTopic] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
+  // only teams taking people, unless you ask for all; and optionally only ones your hours fit
+  const [showAll, setShowAll] = useState(false);
+  const [fitTime, setFitTime] = useState(false);
+  const [myHours, setMyHours] = useState("");
+  useEffect(() => {
+    if (!user?.id) return;
+    supabase
+      .from("profiles")
+      .select("availability")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => setMyHours((data as any)?.availability?.status === "available" ? (data as any)?.availability?.hours || "" : ""));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -79,6 +96,8 @@ export default function Discover() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
+      if (!showAll && (p.status || "recruiting") !== "recruiting") return false;
+      if (fitTime && !fitsTime(myHours, p.hours_needed)) return false;
       if (topic && !(p.tags || []).includes(topic)) return false;
       if (role && !(p.looking_for || []).some((r) => r.role === role)) return false;
       if (!q) return true;
@@ -86,7 +105,8 @@ export default function Discover() {
         .filter(Boolean)
         .some((v) => String(v).toLowerCase().includes(q));
     });
-  }, [projects, query, topic, role]);
+  }, [projects, query, topic, role, showAll, fitTime, myHours]);
+  const hidden = projects.filter((p) => (p.status || "recruiting") !== "recruiting").length;
 
   const selected = filtered.find((p) => p.id === selectedId) || filtered[0];
 
@@ -180,17 +200,39 @@ export default function Discover() {
           <div className="flex flex-col gap-2">
             <ChipRow label="Topic" values={topics} value={topic} onChange={setTopic} />
             <ChipRow label="Looking for" values={roles} value={role} onChange={setRole} />
+            <div className="flex items-start gap-3">
+              <span className="ds-overline w-24 shrink-0 pt-1.5">Show</span>
+              <div className="flex flex-wrap gap-2">
+              {myHours ? (
+                <button type="button" onClick={() => setFitTime((v) => !v)} aria-pressed={fitTime} className={twMerge("ds-chip", fitTime && "ds-chip-active")}>
+                  <Clock size={12} strokeWidth={2} /> Fits my time ({myHours.replace(" hrs/week", "h a week")})
+                </button>
+              ) : (
+                user && (
+                  <Link href="/settings/profile" className="ds-chip">
+                    <Clock size={12} strokeWidth={2} /> Add your hours to match by time
+                  </Link>
+                )
+              )}
+              {hidden > 0 && (
+                <button type="button" onClick={() => setShowAll((v) => !v)} aria-pressed={showAll} className={twMerge("ds-chip", showAll && "ds-chip-active")}>
+                  Full and finished too ({hidden})
+                </button>
+              )}
+            </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-sm text-white/60">
               <span className="font-semibold text-white">{filtered.length}</span> {filtered.length === 1 ? "project" : "projects"}
-              {(topic || role || query) && (
+              {(topic || role || query || fitTime) && (
                 <button
                   onClick={() => {
                     setTopic(null);
                     setRole(null);
                     setQuery("");
+                    setFitTime(false);
                   }}
                   className="ds-link ml-3"
                 >
@@ -299,7 +341,11 @@ function ProjectRow({ project: p, memberCount, active, onSelect }: { project: Pr
               {p.owner_username ? `by @${p.owner_username}` : "Public project"} · {memberCount} {memberCount === 1 ? "member" : "members"}
             </p>
           </div>
-          {p.on_github && <Github size={16} strokeWidth={1.75} className="mt-1 shrink-0 text-white/40" aria-label="On GitHub" />}
+          <div className="flex shrink-0 items-center gap-2">
+            {p.status === "full" && <span className="ds-tag">Full</span>}
+            {p.status === "finished" && <span className="ds-tag">Finished</span>}
+            {p.on_github && <Github size={16} strokeWidth={1.75} className="shrink-0 text-white/40" aria-label="On GitHub" />}
+          </div>
         </div>
         {p.description && <p className="line-clamp-2 text-sm leading-6 text-white/70">{p.description}</p>}
         <div className="flex flex-wrap gap-1.5">
@@ -308,6 +354,11 @@ function ProjectRow({ project: p, memberCount, active, onSelect }: { project: Pr
               <UsersRound size={12} strokeWidth={2} /> {r.role}
             </span>
           ))}
+          {p.hours_needed && (
+            <span className="ds-tag" title="Time each person should have">
+              <Clock size={11} strokeWidth={2} /> {p.hours_needed.replace(" hrs/week", "h a week")}
+            </span>
+          )}
           {(p.tags || []).slice(0, 3).map((t) => (
             <span key={t} className="ds-tag">
               {t}

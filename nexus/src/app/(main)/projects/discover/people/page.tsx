@@ -16,6 +16,7 @@ import Menu from "@/ui/ds/Menu";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import ChipRow, { countValues } from "@/app/(main)/projects/discover/components/ChipRow";
+import { hoursRank } from "@/lib/hours";
 import { allowed, readPrefs } from "@/lib/prefs";
 
 type Person = {
@@ -32,6 +33,8 @@ type Opening = { project: string; role: string }; // an open role in one of your
 type Fit = Opening;
 
 const open = (p: Person) => p.availability?.status === "available";
+// time filter: chip label -> lowest hours band that counts (see lib/hours)
+const TIME: Record<string, number> = { "5+ hrs a week": 1, "10+ hrs a week": 2, "20+ hrs a week": 3, "30+ hrs a week": 4 };
 
 export default function People() {
   const router = useRouter();
@@ -47,6 +50,7 @@ export default function People() {
   const [role, setRole] = useState<string | null>(null);
   const [skill, setSkill] = useState<string | null>(null);
   const [onlyOpen, setOnlyOpen] = useState(false);
+  const [time, setTime] = useState<string | null>(null);
   const [invited, setInvited] = useState<Set<string>>(new Set()); // `${userId}:${project}`
 
   useEffect(() => {
@@ -93,6 +97,7 @@ export default function People() {
         if (onlyOpen && !open(p)) return false;
         if (role && p.aboutme?.title !== role) return false;
         if (skill && !(p.skills || []).includes(skill)) return false;
+        if (time && !(open(p) && hoursRank(p.availability?.hours) >= TIME[time])) return false;
         if (!ws.length) return true;
         const hay = [p.full_name, p.username, p.aboutme?.title, p.aboutme?.subtitle, p.aboutme?.bio, ...(p.skills || [])].filter(Boolean).join(" ").toLowerCase();
         return ws.every((w) => hay.includes(w));
@@ -100,13 +105,16 @@ export default function People() {
       .map((p) => ({ p, fit: fitsOf(p) }))
       .sort((a, b) => Number(!!b.fit.length) - Number(!!a.fit.length) || Number(open(b.p)) - Number(open(a.p)) || (a.p.full_name || a.p.username).localeCompare(b.p.full_name || b.p.username));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [others, query, role, skill, onlyOpen, openings, teams]);
+  }, [others, query, role, skill, time, onlyOpen, openings, teams]);
 
-  const filtering = !!(query || role || skill || onlyOpen);
+  // only offer time bands someone actually fills
+  const times = useMemo(() => Object.keys(TIME).filter((t) => others.some((p) => open(p) && hoursRank(p.availability?.hours) >= TIME[t])), [others]);
+  const filtering = !!(query || role || skill || time || onlyOpen);
   const clear = () => {
     setQuery("");
     setRole(null);
     setSkill(null);
+    setTime(null);
     setOnlyOpen(false);
   };
 
@@ -159,6 +167,7 @@ export default function People() {
       <div className="flex flex-col gap-2">
         <ChipRow label="Role" values={roles} value={role} onChange={setRole} />
         <ChipRow label="Skill" values={skills} value={skill} onChange={setSkill} />
+        <ChipRow label="Time" values={times} value={time} onChange={setTime} />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -205,7 +214,7 @@ export default function People() {
         <div className="ds-empty">
           <UsersRound size={28} strokeWidth={1.5} className="text-white/40" />
           <p className="text-sm font-semibold text-white">No one matches</p>
-          <p className="text-sm text-white/60">Try another role or skill, or clear the filters.</p>
+          <p className="text-sm text-white/60">Try another role, skill or time, or clear the filters.</p>
           <button onClick={clear} className="ds-btn ds-btn-tertiary ds-btn-sm mt-2">
             Clear filters
           </button>

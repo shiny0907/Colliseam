@@ -25,6 +25,9 @@ export type Project = {
   owner_username: string | null;
   bannedUsers: string[] | null;
   roles: unknown;
+  status: "recruiting" | "full" | "finished" | null;
+  hours_needed: string | null;
+  invite_code: string | null;
 };
 type Ctx = { project: Project; role: RoleInfo; me: string; setProject: (p: Project) => void; reload: () => Promise<void> };
 
@@ -42,7 +45,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const reload = useCallback(async () => {
     if (!me) return;
     const supabase = createClient();
-    const { data: p } = await supabase.from("projects").select("id, name, description, tags, looking_for, private, avatar_url, thumbnail_url, owner, owner_username, bannedUsers, roles").eq("name", name).maybeSingle();
+    const { data: p } = await supabase.from("projects").select("id, name, description, tags, looking_for, private, avatar_url, thumbnail_url, owner, owner_username, bannedUsers, roles, status, hours_needed, invite_code").eq("name", name).maybeSingle();
     if (!p) return setRole("none");
     const { data: m } = await supabase.from("project_members").select("role, custom_role").eq("project_id", (p as any).id).eq("user_id", me).maybeSingle();
     const mine = (p as any).owner === me ? roleOf(p, { role: "owner" }) : roleOf(p, m as any);

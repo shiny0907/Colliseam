@@ -8,18 +8,26 @@ import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { storageUrl } from "@/ui/ds";
 import Switch from "@/ui/ds/Switch";
+import Select from "@/ui/ds/Select";
+import { HOURS } from "@/lib/hours";
 import { Field, SaveBar, SettingRow, SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
 import availableTags from "@/utils/data/availableTags.json";
 import { useProjectSettings } from "./Shell";
 
-type Form = { description: string; tags: string[]; listed: boolean };
+type Status = "recruiting" | "full" | "finished";
+type Form = { description: string; tags: string[]; listed: boolean; status: Status; hours: string };
+const STATUSES: { value: Status; label: string; about: string }[] = [
+  { value: "recruiting", label: "Recruiting", about: "Shows in Discover and takes requests to join." },
+  { value: "full", label: "Team is full", about: "Marked Full and left out of Discover unless people ask to see full teams. Nobody can ask to join." },
+  { value: "finished", label: "Finished", about: "The work is done. It moves out of Discover, and the team is asked to vouch for each other." },
+];
 const MIN_TAGS = 3;
 const MAX_TAGS = 10;
 
 export default function GeneralSettings() {
   const router = useRouter();
   const { project, setProject } = useProjectSettings();
-  const initial = useMemo<Form>(() => ({ description: project.description || "", tags: project.tags || [], listed: !project.private }), [project]);
+  const initial = useMemo<Form>(() => ({ description: project.description || "", tags: project.tags || [], listed: !project.private, status: (project.status || "recruiting") as Status, hours: project.hours_needed || "" }), [project]);
   const [form, setForm] = useState<Form>(initial);
   const [files, setFiles] = useState<{ avatar?: File; cover?: File }>({});
   const [find, setFind] = useState("");
@@ -60,7 +68,7 @@ export default function GeneralSettings() {
     if (tagError || descError) return toast.error("Fix the fields marked in red first");
     setSaving(true);
     try {
-      const patch: Record<string, any> = { description: form.description.trim(), tags: form.tags, private: !form.listed };
+      const patch: Record<string, any> = { description: form.description.trim(), tags: form.tags, private: !form.listed, status: form.status, hours_needed: form.hours || null };
       if (files.avatar) patch.avatar_url = await upload("avatar", files.avatar);
       if (files.cover) patch.thumbnail_url = await upload("cover", files.cover);
       const { error } = await createClient().from("projects").update(patch as any).eq("id", project.id);
@@ -156,6 +164,23 @@ export default function GeneralSettings() {
           </div>
         )}
         {tagError && <p className="mt-3 text-[13px] text-[#FF8080]">{tagError}</p>}
+      </SettingsSection>
+
+      <SettingsSection title="Status" description="Where the project is at. People looking for a team only see projects that are recruiting.">
+        <div className="flex flex-col gap-2" role="radiogroup" aria-label="Status">
+          {STATUSES.map((s) => (
+            <label key={s.value} className={twMerge("flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition-colors", form.status === s.value ? "border-primary/60 bg-primary/[0.06]" : "border-blackLighter hover:border-white/20")}>
+              <input type="radio" name="status" className="ds-radio mt-0.5" checked={form.status === s.value} onChange={() => set("status", s.value)} />
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold">{s.label}</span>
+                <span className="ds-meta block">{s.about}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <SettingRow className="mt-4 flex-col items-stretch sm:flex-row sm:items-center" title="Time needed" description="About how much time each person should have. People see whether it fits the hours on their profile.">
+          <Select value={form.hours} onChange={(v) => set("hours", v)} label="Time needed" className="w-full sm:w-48" options={[{ value: "", label: "Not saying" }, ...HOURS.map((h) => ({ value: h, label: h }))]} />
+        </SettingRow>
       </SettingsSection>
 
       <SettingsSection title="Visibility">

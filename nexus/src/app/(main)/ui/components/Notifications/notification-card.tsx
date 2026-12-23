@@ -10,10 +10,12 @@ import {
   CheckCircle2,
   ClipboardList,
   Flag,
+  HeartHandshake,
   Mail,
   Megaphone,
   MessageSquare,
   PencilLine,
+  Radar,
   UserPlus,
   UsersRound,
   X,
@@ -36,6 +38,8 @@ const KIND: Record<string, { icon: any; tint: string }> = {
   milestone_reached: { icon: Flag, tint: "bg-[#16A34A]" },
   deadline_approaching: { icon: CalendarClock, tint: "bg-danger" },
   system_announcement: { icon: Megaphone, tint: "bg-blackLighter" },
+  project_match: { icon: Radar, tint: "bg-[#16A34A]" },
+  endorsement: { icon: HeartHandshake, tint: "bg-[#DB2777]" },
 };
 
 export function shortTime(date: string | Date) {

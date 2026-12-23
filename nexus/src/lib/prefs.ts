@@ -5,13 +5,14 @@ import { create } from "zustand";
 import { createClient } from "@/utils/supabase/client";
 
 export type Audience = "everyone" | "following" | "nobody";
-export type NotifyKey = "messages" | "mentions" | "likes" | "follows" | "invites" | "requests" | "projects" | "tasks";
+export type NotifyKey = "messages" | "mentions" | "likes" | "follows" | "invites" | "requests" | "projects" | "tasks" | "alerts" | "vouches";
 
 export type Prefs = {
   notify: Record<NotifyKey, boolean>;
   messages: Audience;
   invites: Audience;
   discoverable: boolean;
+  alerts: string[]; // open roles you watch ("UX Researcher"); a project that starts looking for one notifies you
 };
 
 export const NOTIFY: { key: NotifyKey; label: string; description: string; types: string[] }[] = [
@@ -23,19 +24,22 @@ export const NOTIFY: { key: NotifyKey; label: string; description: string; types
   { key: "requests", label: "Requests to join", description: "Someone asks to join a project you run", types: ["project_request"] },
   { key: "projects", label: "Project news", description: "You're accepted into a project, and other news from your teams", types: ["project_update", "announcement"] },
   { key: "tasks", label: "Tasks", description: "A task is assigned to you", types: ["task_assigned", "task"] },
+  { key: "alerts", label: "Project alerts", description: "A project starts looking for a role you're watching", types: ["project_match"] },
+  { key: "vouches", label: "Vouches", description: "A teammate vouches for you", types: ["endorsement"] },
 ];
 
 export const DEFAULT_PREFS: Prefs = {
-  notify: { messages: true, mentions: true, likes: true, follows: true, invites: true, requests: true, projects: true, tasks: true },
+  notify: { messages: true, mentions: true, likes: true, follows: true, invites: true, requests: true, projects: true, tasks: true, alerts: true, vouches: true },
   messages: "everyone",
   invites: "everyone",
   discoverable: true,
+  alerts: [],
 };
 
 /** Fills in anything missing, so older or empty settings still read correctly. */
 export function readPrefs(raw: unknown): Prefs {
   const s = raw && typeof raw === "object" ? (raw as Partial<Prefs>) : {};
-  return { ...DEFAULT_PREFS, ...s, notify: { ...DEFAULT_PREFS.notify, ...(s.notify || {}) } };
+  return { ...DEFAULT_PREFS, ...s, notify: { ...DEFAULT_PREFS.notify, ...(s.notify || {}) }, alerts: Array.isArray(s.alerts) ? s.alerts.filter((x) => typeof x === "string").slice(0, 10) : [] };
 }
 
 /** Notification types you turned off. */
