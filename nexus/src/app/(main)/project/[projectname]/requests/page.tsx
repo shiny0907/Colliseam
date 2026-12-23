@@ -24,7 +24,8 @@ const TABS: [Tab, string][] = [
 ];
 
 const roleOf = (r: Req) => r.answers.map((a) => /^Role: (.+)$/.exec(a)?.[1]).find(Boolean) || "";
-const replies = (r: Req) => r.answers.filter((a) => !/^Role: /.test(a));
+const replies = (r: Req) => r.answers.filter((a) => !/^(Role|Via): /.test(a));
+const viaInvite = (r: Req) => r.answers.includes("Via: invite link");
 // answers sent since questions could change carry their question ("Q: ...\nA: ..."); older ones go by position
 const qa = (a: string, i: number, questions: string[]) => {
   const m = /^Q: (.*)\nA: ([\s\S]*)$/.exec(a);
@@ -219,6 +220,7 @@ function RequestCard({ r, questions, busy, onAccept, onDecline, onMessage, onUnd
               <span className="font-semibold text-white">Someone</span>
             )}
             {role && <span className="ds-tag hover:bg-primary/15">{role}</span>}
+            {viaInvite(r) && <span className="ds-meta">via invite link</span>}
           </div>
           <p className="truncate text-sm text-white/50">
             {title ? `${title} · ` : ""}@{p?.username} · {ago(r.created_at)}

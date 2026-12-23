@@ -10,6 +10,7 @@ import { useUser } from "@/lib/store/zustand/user";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import Dialog from "@/ui/ds/Dialog";
 import { allowed, readPrefs } from "@/lib/prefs";
+import { copyInviteLink } from "@/lib/invites";
 
 type Person = { id: string; username: string; full_name: string | null; avatar_url: string | null; aboutme: any; settings?: unknown };
 
@@ -83,10 +84,7 @@ export default function InviteDialog({
     setInvited((s) => new Set(s).add(p.id));
   };
 
-  const copy = () => {
-    navigator.clipboard?.writeText(`${location.origin}/project/${encodeURIComponent(project)}`);
-    toast.success("Link copied. Anyone with it can ask to join.");
-  };
+  const copy = () => copyInviteLink(projectId, project, toast);
 
   return (
     <Dialog

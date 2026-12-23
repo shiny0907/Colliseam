@@ -4,7 +4,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, ChevronRight, Inbox, MessageCircleQuestion, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronRight, Copy, Inbox, MessageCircleQuestion, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { inviteUrl, resetInvite } from "@/lib/invites";
 import { createClient } from "@/utils/supabase/client";
 import { Field, SaveBar, SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
 import { useProjectSettings } from "../Shell";
@@ -20,7 +21,27 @@ const SUGGESTED = [
 type Form = { msg: string; questions: string[] };
 
 export default function JoiningSettings() {
-  const { project } = useProjectSettings();
+  const { project, setProject } = useProjectSettings();
+  const [origin, setOrigin] = useState("");
+  const [making, setMaking] = useState(false);
+  useEffect(() => setOrigin(location.origin), []);
+  const link = project.invite_code ? `${origin}/invite/${project.invite_code}` : "";
+  const copy = () => {
+    if (!project.invite_code) return;
+    navigator.clipboard?.writeText(inviteUrl(project.invite_code));
+    toast.success("Invite link copied");
+  };
+  const remake = async () => {
+    if (making) return;
+    setMaking(true);
+    const had = !!project.invite_code;
+    const code = await resetInvite(project.id, project.name);
+    setMaking(false);
+    if (!code) return toast.error("Couldn't make a link. Try again.");
+    setProject({ ...project, invite_code: code });
+    navigator.clipboard?.writeText(inviteUrl(code));
+    toast.success(had ? "New link copied. The old one stopped working." : "Invite link made and copied");
+  };
   const [rowId, setRowId] = useState<number | null>(null);
   const [saved, setSaved] = useState<Form | null>(null);
   const [form, setForm] = useState<Form>({ msg: "", questions: [] });
@@ -91,6 +112,29 @@ export default function JoiningSettings() {
           <ChevronRight size={18} className="text-white/40" />
         </Link>
       )}
+
+      <SettingsSection
+        title="Invite link"
+        description="Send it to people you want on the team. It opens the join form for them, even when you aren't recruiting. They still answer your questions."
+      >
+        {link ? (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} aria-label="Invite link" className="ds-input min-w-0 flex-1 text-white/80" />
+            <div className="flex gap-2">
+              <button type="button" onClick={copy} className="ds-btn ds-btn-secondary flex-1 sm:flex-none">
+                <Copy size={16} /> Copy
+              </button>
+              <button type="button" onClick={remake} disabled={making} className="ds-btn ds-btn-tertiary flex-1 sm:flex-none" title="Make a new link. The old one stops working.">
+                <RefreshCw size={16} /> New link
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button type="button" onClick={remake} disabled={making} className="ds-btn ds-btn-secondary">
+            Make an invite link
+          </button>
+        )}
+      </SettingsSection>
 
       <SettingsSection title="Note from the team" description="Shown above the questions. Say what the project needs and what joining looks like.">
         <Field count={form.msg.length} max={300}>

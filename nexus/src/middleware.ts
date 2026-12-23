@@ -160,7 +160,9 @@ export async function middleware(request: NextRequest) {
   } else if (isProtectedRoute(pathname)) {
     if (!userLoggedIn) {
       console.log("Protected route access attempted without login, redirecting to login");
-      return NextResponse.redirect(new URL("/login", request.url));
+      const login = new URL("/login", request.url);
+      if (pathname !== "/") login.searchParams.set("next", pathname + request.nextUrl.search);
+      return NextResponse.redirect(login);
     }
 
     // Check if account is set up for routes that require it

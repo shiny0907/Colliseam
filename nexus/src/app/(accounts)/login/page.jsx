@@ -113,7 +113,9 @@ export default function LoginPage() {
       } else {
         console.log("Login successful, redirecting to home page...");
         // Handle the redirect on the client side
-        router.push("/home");
+        // back to where you were headed (an invite link, a project), only for paths on this site
+        const next = new URLSearchParams(window.location.search).get("next") || "";
+        router.push(next.startsWith("/") && !next.startsWith("//") ? next : "/home");
         // Keep the loading state active during navigation
       }
     } catch (error) {

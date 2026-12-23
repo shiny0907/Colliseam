@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { copyInviteLink } from "@/lib/invites";
 import { can, canOpenSettings, roleOf } from "@/lib/projectRoles";
 import { ChevronDown, Flag, Inbox, Link2, LogOut, Pencil, Plus, Trash2, ExternalLink, UserPlus, FolderPlus, Settings } from "lucide-react";
 import { twMerge } from "tailwind-merge";
@@ -164,10 +165,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
   const [deletingProject, setDeletingProject] = useState(false);
   const [confirmName, setConfirmName] = useState("");
 
-  const copyInvite = () => {
-    navigator.clipboard?.writeText(`${location.origin}/project/${encodeURIComponent(project)}`);
-    toast.success("Link copied. Anyone with it can ask to join.");
-  };
+  const copyInvite = () => copyInviteLink(Number(projectInfo.id), project, toast);
 
   const leave = async () => {
     if (!user) return;

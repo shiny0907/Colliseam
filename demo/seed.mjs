@@ -85,7 +85,7 @@ const projects = [], project_members = [];
 let pmid = 1;
 projectDefs.forEach(([name, owner, description, tags, looking, members], i) => {
   const id = i + 1;
-  projects.push({ id, name, description, owner: U[owner], owner_username: P[U[owner]].username, private: false, tags, looking_for: looking.map(role => ({ role, count: 1 })), avatar_url: `projects/${id}/avatar.png`, thumbnail_url: `projects/${id}/thumbnail.png`, on_github: i % 2 === 0, repo_id: null, repo_name: null, budget: null, bannedUsers: [], roles: [], status: 'recruiting', hours_needed: HOURS_NEEDED[i % HOURS_NEEDED.length], invite_code: name === 'StudySync' ? 'study-k7f2' : null, created_at: ago(300 - i * 30) });
+  projects.push({ id, name, description, owner: U[owner], owner_username: P[U[owner]].username, private: false, tags, looking_for: looking.map(role => ({ role, count: 1 })), avatar_url: `projects/${id}/avatar.png`, thumbnail_url: `projects/${id}/thumbnail.png`, on_github: i % 2 === 0, repo_id: null, repo_name: null, budget: null, bannedUsers: [], roles: [], status: 'recruiting', hours_needed: HOURS_NEEDED[i % HOURS_NEEDED.length], invite_code: { StudySync: 'study-k7f2', CampusMarket: 'campus-q8m1' }[name] || null, created_at: ago(300 - i * 30) });
   project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[owner], role: 'owner', custom_role: null, created_at: ago(300 - i * 30) });
   members.split(' ').forEach((m, j) => project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[m], role: j === 0 && owner === 'shiny' ? 'admin' : 'member', custom_role: null, created_at: ago(280 - i * 30 - j * 3) }));
 });

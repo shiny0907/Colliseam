@@ -3,8 +3,8 @@
 // which roles are open, and lets you ask to join (pick a role, answer the owner's questions).
 // Members and the owner see the same page with a way into the workspace instead.
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowRight, CalendarDays, Check, Clock, Flag, Inbox, Link2, LogOut, MessageCircle, Pencil, Settings, Sparkles, UsersRound, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
@@ -54,6 +54,7 @@ export default function ProjectPublic({ name }: { name: string }) {
   const router = useRouter();
   const { user } = useUser();
   const me = user?.id;
+  const inviteCode = useSearchParams()?.get("invite") || "";
   const [project, setProject] = useState<Project | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [form, setForm] = useState<Questionnaire | null>(null);
@@ -122,7 +123,9 @@ export default function ProjectPublic({ name }: { name: string }) {
   const owner = members.find((m) => m.role === "owner");
   const isMember = !!me && members.some((m) => m.id === me);
   const isOwner = !!me && project?.owner === me;
-  const open = (project?.status || "recruiting") === "recruiting";
+  // an invite link from the team works even when the project isn't recruiting
+  const invited = !!inviteCode && !!project?.invite_code && project.invite_code === inviteCode && !isMember;
+  const open = (project?.status || "recruiting") === "recruiting" || invited;
   // whether the project's time ask fits the hours on your profile (null when either side doesn't say)
   const myHours = (myProfile as any)?.availability?.status === "available" ? (myProfile as any)?.availability?.hours : null;
   const timeFit = !isMember && myHours && project?.hours_needed && hoursRank(project.hours_needed) >= 0 ? fitsTime(myHours, project.hours_needed) : null;
@@ -140,13 +143,22 @@ export default function ProjectPublic({ name }: { name: string }) {
   };
 
   const startJoin = (pick?: string) => {
-    if (!me) return router.push(`/login?next=${encodeURIComponent(`/project/${name}`)}`);
-    if ((project?.status || "recruiting") !== "recruiting") return toast.error(`${name} isn't taking new people right now`);
+    if (!me) return router.push(`/login?next=${encodeURIComponent(`/project/${name}${inviteCode ? `?invite=${inviteCode}` : ""}`)}`);
+    if (!open) return toast.error(`${name} isn't taking new people right now`);
     if (((project as any)?.bannedUsers || []).includes(me)) return toast.error(`You can't ask to join ${name}`);
     if (pick) setRole(pick);
     else if (!role && roles.length === 1) setRole(roles[0].role);
     setJoining(true);
   };
+
+  // an invite link opens the join form once everything has loaded (posts load last)
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (!invited || !me || mine || posts === null || autoOpened.current) return;
+    autoOpened.current = true;
+    startJoin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [invited, me, mine, posts]);
 
   const send = async () => {
     if (!project || !me || !ready) return;
@@ -154,7 +166,7 @@ export default function ProjectPublic({ name }: { name: string }) {
     const supabase = createClient();
     const now = new Date().toISOString();
     // each answer carries its question, so it still reads right if the owner changes the questions later
-    const body = [...questions.map((q, i) => `Q: ${q}\nA: ${answers[i].trim()}`), ...(role ? [`Role: ${role}`] : [])];
+    const body = [...questions.map((q, i) => `Q: ${q}\nA: ${answers[i].trim()}`), ...(role ? [`Role: ${role}`] : []), ...(invited ? ["Via: invite link"] : [])];
     const { data, error } = await supabase
       .from("project_questionaire_responses")
       .insert({ questionaire_id: form?.id ?? null, project_id: project.id, project_name: project.name, user_id: me, answers: body, status: "pending", created_at: now, updatedAt: now } as any)
@@ -255,6 +267,20 @@ export default function ProjectPublic({ name }: { name: string }) {
     <div className="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-4 sm:px-6 sm:pt-6">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <main className="flex min-w-0 flex-col gap-6">
+          {invited && (
+            <div className="ds-card flex items-center gap-3 border-primary/40 bg-primary/10 px-4 py-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/20 text-[#8FB4FF]">
+                <Link2 size={17} />
+              </span>
+              <p className="min-w-0 flex-1 text-sm text-white/80">
+                <span className="font-semibold text-white">You&apos;re invited to join {project.name}.</span>{" "}
+                {mine ? "Your request is with the team." : "Ask to join below and answer a few questions. The team adds you from there."}
+              </p>
+            </div>
+          )}
+          {!!inviteCode && !invited && !isMember && project.invite_code !== inviteCode && (
+            <p className="ds-card px-4 py-3 text-sm text-white/60">This invite link is out of date. Ask the team for a new one{open ? ", or ask to join below" : ""}.</p>
+          )}
           {/* header */}
           <section className="ds-card overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
