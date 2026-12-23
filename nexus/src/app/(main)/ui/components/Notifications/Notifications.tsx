@@ -155,7 +155,7 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
         <div className="flex items-center justify-between gap-3">
           <div className="ds-tabs">
             {(["all", "unread"] as const).map((f) => (
-              <button key={f} onClick={() => setFilter(f)} className={cn("ds-tab ds-btn-sm", filter === f && "ds-tab-active")}>
+              <button key={f} onClick={() => setFilter(f)} className={cn("ds-tab", filter === f && "ds-tab-active")}>
                 {f === "all" ? "All" : "Unread"}
                 {f === "unread" && unreadCount > 0 && filter !== "unread" && (
                   <span className="ds-badge ml-0.5 h-4 min-w-4 text-[10px] leading-4">{unreadCount}</span>

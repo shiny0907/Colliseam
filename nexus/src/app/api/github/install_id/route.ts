@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     const { data, error } = await supabase.from("github_installations").select("*").eq("user_id", user_id!).single();
     console.log("Data from GET:", data, error);
     if (error) {
-      console.error("Error getting github installation id (projects/quickfind API):", error.message);
+      console.error("Error getting github installation id (projects/discover API):", error.message);
       return NextResponse.json({ error: `Failed to get installation id (api): ${error.message}` }, { status: 500 });
     }
 
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     ]);
 
     if (error) {
-      console.error("Error storing installation id (projects/quickfind API):", error.message);
+      console.error("Error storing installation id (projects/discover API):", error.message);
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 

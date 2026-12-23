@@ -6,7 +6,7 @@ import { useUser } from "@/lib/store/zustand/user";
 import Link from "next/link";
 import Search from "@/app/(main)/home/components/search";
 import { motion } from "framer-motion";
-import AuthorizeGithubAppButton from "@/app/(main)/projects/quickfind/components/AuthorizeGithubApp";
+import AuthorizeGithubAppButton from "@/app/(main)/projects/discover/components/AuthorizeGithubApp";
 import LinesEllipsis from "react-lines-ellipsis";
 
 import { BlueLoadingSpinner } from "@/ui/Loading";

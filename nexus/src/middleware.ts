@@ -182,7 +182,7 @@ export async function middleware(request: NextRequest) {
     // No need to redirect here - let the page component handle non-existent profiles
   }
 
-  // if(pathname.startsWith("/project") && !pathname.startsWith("/projects/quickfind")) {
+  // if(pathname.startsWith("/project") && !pathname.startsWith("/projects/discover")) {
   //   return NextResponse.redirect(new URL("/coming_soon/projects", request.url));
   // }
 

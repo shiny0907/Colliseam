@@ -25,7 +25,7 @@ const ICON = { size: 22, strokeWidth: 1.75 };
 
 export const NAV = [
   { href: "/home", label: "Home", icon: House },
-  { href: "/projects/quickfind", match: "/projects", label: "Explore", icon: Search },
+  { href: "/projects/discover", match: "/projects", label: "Explore", icon: Search },
   { href: "/community", label: "Community", icon: Users },
   { href: "/messages", label: "Messages", icon: MessageCircle },
 ];

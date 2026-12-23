@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import QuickFindSideNav from "@/app/(main)/projects/quickfind/components/QuickFindSideNav";
 import GithubAppAuthorization from "@/ui/components/auth/GithubAppAuthorization";
 
 export const metadata: Metadata = {

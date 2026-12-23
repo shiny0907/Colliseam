@@ -26,7 +26,9 @@ export function ProjectsCard({
   avatar,
   tags,
   members,
+  badge,
 }: {
+  badge?: string;
   name: string;
   description: string;
   isPrivate?: boolean;
@@ -47,6 +49,7 @@ export function ProjectsCard({
           </p>
         </div>
         {onGithub && <Github size={18} strokeWidth={1.75} className="shrink-0 text-white/50" aria-label="On GitHub" />}
+        {badge && <span className="ds-chip">{badge}</span>}
       </div>
       {description && <p className="line-clamp-3 text-sm leading-6 text-white/70">{description}</p>}
       {tags && tags.length > 0 && (
@@ -112,7 +115,7 @@ export function RepositoryCard({
           </p>
         </div>
         <Link
-          href={`/projects/quickfind/repositories/insights/${name}?username=${owner}`}
+          href={`/projects/discover/repositories/insights/${name}?username=${owner}`}
           className="ds-icon-btn ds-icon-btn-sm"
           aria-label="Repository insights"
           title="Insights"

@@ -1,7 +1,8 @@
 // Living style guide: every token and component of the Colliseam design system.
-import { Bell, Bookmark, Compass, Home, Mail, Plus, Search, Settings, Trash2, UserMinus, Users } from "lucide-react";
+import { Bell, Bookmark, Compass, Home, Mail, Plus, Search, Settings, Trash2, UserMinus, Users, UsersRound } from "lucide-react";
 import { Avatar, AvatarStack, Button, Card, Chip, EmptyState, IconButton, PageHeader, SectionHeader, Tag, avatarUrl } from "@/ui/ds";
 import PostCard from "@/ui/ds/PostCard";
+import { PriorityChip } from "@/ui/ds/Tasks";
 
 export const metadata = { title: "Colliseam | Design System" };
 
@@ -119,15 +120,30 @@ export default function DesignSystem() {
       <section className="ds-section">
         <SectionHeader title="Tags, chips and tabs" />
         <Card className="flex flex-col gap-5">
-          <div className="flex flex-wrap gap-2">
-            {["design", "ui/ux", "react", "figma", "website"].map((t) => <Tag key={t}>{t}</Tag>)}
+          <p className="ds-small text-white/60">Three small pills, one size, one meaning each. Tabs are bigger because they switch the whole view.</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ds-overline w-28">Tag: topics</span>
+            {["Design", "UI/UX", "React", "Figma"].map((t) => <Tag key={t}>{t}</Tag>)}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Chip primary>Tips & Tricks</Chip>
-            <Chip>Discussion</Chip>
-            <Chip>Figma</Chip>
-            <span className="ds-badge">4</span>
-            <span className="ds-badge ds-badge-muted">12</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ds-overline w-28">Chip: labels</span>
+            <Chip>Tips & Tricks</Chip>
+            <Chip>Owner</Chip>
+            <span className="ds-chip"><UsersRound size={12} strokeWidth={2} /> UI Designer</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ds-overline w-28">Chip: filters</span>
+            <button className="ds-chip ds-chip-active">Mobile</button>
+            <button className="ds-chip">Web App</button>
+            <button className="ds-chip">AI</button>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ds-overline w-28">Priority</span>
+            <PriorityChip priority="high" />
+            <PriorityChip priority="medium" />
+            <PriorityChip priority="low" />
+            <span className="ds-badge ml-4">4</span>
+            <span className="ds-caption">count badge</span>
           </div>
           <div className="ds-tabs">
             <span className="ds-tab ds-tab-active">For You</span>

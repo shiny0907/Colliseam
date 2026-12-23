@@ -92,7 +92,7 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
               <Link href={profile} className="truncate text-base font-semibold text-white hover:underline">
                 {name}
               </Link>
-              {post.type && <span className="ds-chip ds-chip-primary px-2.5 py-0.5">{post.type}</span>}
+              {post.type && <span className="ds-chip">{post.type}</span>}
             </div>
             <p className="ds-meta truncate">
               @{post.author.username} · <ReactTimeago date={post.createdAt} />

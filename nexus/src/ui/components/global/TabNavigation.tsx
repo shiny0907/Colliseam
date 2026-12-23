@@ -73,7 +73,7 @@ const getIconForPath = (path: string, tabid: boolean) => {
     return <Settings size={14} />;
   } else if (cleanPath.includes("profile") || cleanPath.includes("user")) {
     return <User size={14} />;
-  } else if (cleanPath.includes("quickfind")) {
+  } else if (cleanPath.includes("discover")) {
     return tabid ? <MagnifyingGlassFilled size={14} /> : <MagnifyingGlassThin size={14} />;
   } else if (cleanPath.includes("explore")) {
     return tabid ? <ExploreFilled size={14} /> : <Explore size={14} />;

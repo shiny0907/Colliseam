@@ -135,7 +135,7 @@ export default function QuickPost({ user_id, username, avatar_url }: { user_id: 
                   className="h-7 w-40 rounded-full border border-blackLighter bg-black px-3 text-xs text-white outline-none placeholder:text-white/40 focus:border-primary/60"
                 />
               ) : (
-                <button onClick={() => setIsTagInputVisible(true)} className="ds-chip transition-colors hover:bg-blackLighter hover:text-white">
+                <button onClick={() => setIsTagInputVisible(true)} className="ds-chip">
                   <Hash size={12} strokeWidth={2} /> {tags.length ? "Add tag" : "Add a tag"}
                 </button>
               )}

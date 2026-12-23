@@ -706,14 +706,22 @@ em-emoji-picker {
   }
 
   /* ---------- Tags and chips ---------- */
+  /* Three small pill kinds, one size (24px tall), one meaning each:
+     ds-tag   blue tint  topics and hashtags, nothing else
+     ds-chip  gray       labels (post type, role, Owner) and filter options; a chosen filter adds ds-chip-active
+     PriorityChip (ui/ds/Tasks) colored dot, task status only */
   .ds-tag {
-    @apply inline-flex items-center whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-1 text-xs font-medium leading-4 text-[#8FB4FF] transition-colors hover:bg-primary/25;
+    @apply inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-full bg-primary/15 px-2.5 text-xs font-medium text-[#8FB4FF] transition-colors hover:bg-primary/25;
   }
   .ds-chip {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-blackLight px-3 py-1 text-xs font-medium leading-5 text-white/80;
+    @apply inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-full bg-blackLight px-2.5 text-xs font-medium text-white/80;
   }
+  button.ds-chip {
+    @apply transition-colors hover:bg-blackLighter hover:text-white;
+  }
+  .ds-chip-active,
   .ds-chip-primary {
-    @apply bg-primary text-white;
+    @apply bg-primary text-white hover:bg-primaryHover hover:text-white;
   }
   .ds-badge {
     @apply inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-bold leading-5 text-white;

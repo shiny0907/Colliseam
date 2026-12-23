@@ -111,14 +111,14 @@ export default async function HomeDashboard() {
                 {tasks?.length ? ` · ${tasks.length} open ${tasks.length === 1 ? "task" : "tasks"}` : ""}
               </p>
             </div>
-            <form action="/projects/quickfind" className="ds-search lg:max-w-sm">
+            <form action="/projects/discover" className="ds-search lg:max-w-sm">
               <Search size={18} strokeWidth={1.75} />
               <input name="q" placeholder="Search projects and people" aria-label="Search" />
             </form>
           </header>
 
           <section className="ds-section">
-            <SectionTitle title="Your projects" count={projects.length} href="/projects/quickfind" link="Find more" />
+            <SectionTitle title="Your projects" count={projects.length} href="/projects/discover" link="Find more" />
             {projects.length ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {projects.map((project) => (
@@ -158,7 +158,7 @@ export default async function HomeDashboard() {
 
           {reommendedProjects?.length > 0 && (
             <section className="ds-section">
-              <SectionTitle title="Projects for you" href="/projects/quickfind" link="Explore" />
+              <SectionTitle title="Projects for you" href="/projects/discover" link="Explore" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {reommendedProjects.map((project) => (
                   <ProjectsCard
