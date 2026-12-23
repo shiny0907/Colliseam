@@ -3,12 +3,16 @@
 // is, and that page's own buttons on the right. Always 56px tall, so switching channels never jumps.
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, type LucideIcon } from "lucide-react";
+import { ArrowLeft, PanelLeft, type LucideIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 export default function ChannelHeader({ icon: Icon, name, note, back, children, className }: { icon: LucideIcon; name: ReactNode; note?: ReactNode; back?: { href: string; label: string }; children?: ReactNode; className?: string }) {
   return (
     <header className={twMerge("flex h-14 shrink-0 items-center gap-2.5 border-b border-blackLighter px-4 md:px-5", className)}>
+      {/* phones: the channel list is a drawer */}
+      <button type="button" onClick={() => window.dispatchEvent(new Event("colliseam:channels"))} className="ds-icon-btn ds-icon-btn-sm -ml-1.5 md:hidden" aria-label="Channels" title="Channels">
+        <PanelLeft size={18} strokeWidth={1.75} />
+      </button>
       {back && (
         <Link href={back.href} className="ds-icon-btn ds-icon-btn-sm -ml-1.5" aria-label={back.label} title={back.label}>
           <ArrowLeft size={18} strokeWidth={1.75} />

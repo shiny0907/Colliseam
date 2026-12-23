@@ -1,17 +1,21 @@
 "use client";
 // The workspace frame: the channel sidebar beside the page on wide screens. On phones the sidebar is a
-// drawer, opened from a bar at the top that names the project.
+// drawer, opened by the channels button in each page's header (ChannelHeader sends "colliseam:channels").
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { PanelLeft } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-export default function WorkspaceShell({ sidebar, project, children }: { sidebar: ReactNode; project: string; children: ReactNode }) {
+export default function WorkspaceShell({ sidebar, children }: { sidebar: ReactNode; project?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const search = useSearchParams();
   // picking a page or channel closes the drawer
   useEffect(() => setOpen(false), [pathname, search]);
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener("colliseam:channels", show);
+    return () => window.removeEventListener("colliseam:channels", show);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -26,12 +30,6 @@ export default function WorkspaceShell({ sidebar, project, children }: { sidebar
         {sidebar}
       </div>
       <div className="flex h-full min-w-0 flex-1 flex-col">
-        <div className="flex h-12 shrink-0 items-center gap-2 border-b border-blackLighter px-2 md:hidden">
-          <button type="button" onClick={() => setOpen(true)} className="ds-icon-btn ds-icon-btn-md" aria-label="Channels" aria-expanded={open}>
-            <PanelLeft size={18} />
-          </button>
-          <span className="truncate font-semibold text-white">{project}</span>
-        </div>
         <div className="scroll min-h-0 flex-1 overflow-y-auto">{children}</div>
       </div>
     </div>
