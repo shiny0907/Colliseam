@@ -11,7 +11,8 @@ import { useUser } from "@/lib/store/zustand/user";
 import { can, canOpenSettings, roleOf, type Perm, type RoleInfo } from "@/lib/projectRoles";
 import { SettingsShell, type SettingsGroup } from "@/ui/ds/Settings";
 
-export type Role = { role: string; count?: number };
+// team_role: the custom role (projects.roles id) someone gets when they're accepted for this opening
+export type Role = { role: string; count?: number; team_role?: string };
 export type Project = {
   id: number;
   name: string;

@@ -12,7 +12,8 @@ import { useUser } from "@/lib/store/zustand/user";
 import { openDirectChat } from "@/lib/openChat";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
-import { can, roleOf as projectRoleOf } from "@/lib/projectRoles";
+import { assignment, can, customRoles, roleOf as projectRoleOf } from "@/lib/projectRoles";
+import { postToGeneral } from "@/lib/social";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
 type Req = { id: number; user_id: string; status: string; created_at: string; updatedAt?: string; answers: string[]; person?: Person };
@@ -103,13 +104,18 @@ export default function ProjectRequests() {
     if (!project) return;
     setBusy(r.id);
     const supabase = createClient();
+    // the opening they applied for may give a team role
+    const role = roleOf(r);
+    const { data: pr } = await supabase.from("projects").select("looking_for, roles").eq("id", project.id).maybeSingle();
+    const opening = (((pr as any)?.looking_for as { role: string; team_role?: string }[]) || []).find((x) => x.role === role);
+    const team = opening?.team_role ? customRoles(pr).find((t) => t.id === opening.team_role) : undefined;
+    const give = team ? assignment(team.id) : { role: "member", custom_role: null };
     const { data: there } = await supabase.from("project_members").select("id").eq("project_id", project.id).eq("user_id", r.user_id).maybeSingle();
     if (!there)
-      await supabase.from("project_members").insert({ project_id: project.id, project_name: project.name, user_id: r.user_id, role: "member", created_at: new Date().toISOString() } as any);
+      await supabase.from("project_members").insert({ project_id: project.id, project_name: project.name, user_id: r.user_id, ...give, created_at: new Date().toISOString() } as any);
+    else if (team) await supabase.from("project_members").update({ custom_role: team.id } as any).eq("id", (there as any).id);
     // the role they were taken on for has one spot fewer
-    const role = roleOf(r);
     if (role) {
-      const { data: pr } = await supabase.from("projects").select("looking_for").eq("id", project.id).maybeSingle();
       const open = (((pr as any)?.looking_for as { role: string; count?: number }[]) || [])
         .map((x) => (x.role === role ? { ...x, count: (x.count || 1) - 1 } : x))
         .filter((x) => (x.count ?? 1) > 0);
@@ -117,6 +123,11 @@ export default function ProjectRequests() {
     }
     await setStatus(r, "accepted");
     await tell(r, `You're in! You joined ${project.name}${roleOf(r) ? ` as ${roleOf(r)}` : ""}.`);
+    // say hello to the team in #general
+    if (me && !there) {
+      const who = r.person?.full_name || r.person?.username || "someone new";
+      await postToGeneral(project.id, me, `Everyone, say hi to ${who}${r.person?.username ? ` (@${r.person.username})` : ""}! They're joining${role ? ` as ${role}` : ""}${team ? ` with the ${team.name} role` : ""}. 👋`);
+    }
     setBusy(null);
     toast.success(`${r.person?.full_name || r.person?.username || "They"} joined ${project.name}`);
   };

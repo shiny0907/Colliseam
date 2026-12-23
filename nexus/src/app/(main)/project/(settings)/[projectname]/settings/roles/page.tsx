@@ -1,12 +1,16 @@
 "use client";
 // Open roles: the "Looking for" list on the project page and in Discover. Each role has a number of spots;
-// accepting someone for a role takes one spot, and a role with no spots left disappears.
+// accepting someone for a role takes one spot, and a role with no spots left disappears. An opening can
+// also name the team role (Settings > Roles) people get when they're accepted for it.
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Minus, Plus, Trash2, UserRoundSearch } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { SaveBar, SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
+import Select from "@/ui/ds/Select";
+import { customRoles } from "@/lib/projectRoles";
 import { useProjectSettings, type Role } from "../Shell";
 
 const SUGGESTED = ["UI/UX Designer", "Product Designer", "Frontend Developer", "Backend Developer", "Full-stack Developer", "Mobile Developer", "UX Researcher", "Product Manager", "Graphic Designer", "Data Scientist"];
@@ -16,12 +20,14 @@ const MAX_SPOTS = 9;
 export default function RolesSettings() {
   const router = useRouter();
   const { project, setProject } = useProjectSettings();
-  const initial = useMemo<Role[]>(() => (project.looking_for || []).filter((r) => r?.role).map((r) => ({ role: r.role, count: r.count || 1 })), [project]);
+  const teamRoles = useMemo(() => customRoles(project), [project]);
+  const tidy = (r: Role): Role => ({ role: r.role.trim(), count: r.count || 1, ...(r.team_role && teamRoles.some((t) => t.id === r.team_role) ? { team_role: r.team_role } : {}) });
+  const initial = useMemo<Role[]>(() => (project.looking_for || []).filter((r) => r?.role).map(tidy), [project]); // eslint-disable-line react-hooks/exhaustive-deps
   const [roles, setRoles] = useState<Role[]>(initial);
   const [saving, setSaving] = useState(false);
   useEffect(() => setRoles(initial), [initial]);
 
-  const clean = roles.map((r) => ({ role: r.role.trim(), count: r.count || 1 }));
+  const clean = roles.map(tidy);
   const dirty = JSON.stringify(clean) !== JSON.stringify(initial);
   const names = clean.map((r) => r.role.toLowerCase());
   const errorAt = (i: number) => (!clean[i].role ? "Name the role, or remove it." : names.indexOf(names[i]) !== i ? "This role is already on the list." : "");
@@ -57,7 +63,7 @@ export default function RolesSettings() {
         }
       >
         {roles.length ? (
-          <div className="flex flex-col gap-2">
+          <div className={teamRoles.length ? "flex flex-col gap-4" : "flex flex-col gap-2"}>
             {roles.map((r, i) => (
               <div key={i}>
                 <div className="flex items-center gap-2">
@@ -73,8 +79,9 @@ export default function RolesSettings() {
                     <button type="button" onClick={() => update(i, { count: Math.max(1, (r.count || 1) - 1) })} disabled={(r.count || 1) <= 1} className="ds-icon-btn size-8 disabled:opacity-30" aria-label="One spot fewer">
                       <Minus size={14} />
                     </button>
-                    <span className="w-14 text-center text-sm font-medium tabular-nums">
-                      {r.count || 1} {(r.count || 1) === 1 ? "spot" : "spots"}
+                    <span className="w-7 text-center text-sm font-medium tabular-nums sm:w-14">
+                      {r.count || 1}
+                      <span className="hidden sm:inline"> {(r.count || 1) === 1 ? "spot" : "spots"}</span>
                     </span>
                     <button type="button" onClick={() => update(i, { count: Math.min(MAX_SPOTS, (r.count || 1) + 1) })} disabled={(r.count || 1) >= MAX_SPOTS} className="ds-icon-btn size-8 disabled:opacity-30" aria-label="One more spot">
                       <Plus size={14} />
@@ -84,6 +91,18 @@ export default function RolesSettings() {
                     <Trash2 size={16} strokeWidth={1.75} />
                   </button>
                 </div>
+                {teamRoles.length > 0 && (
+                  <div className="mt-2 flex items-center gap-3 pl-4">
+                    <span className="ds-meta shrink-0">Joins as</span>
+                    <Select
+                      value={r.team_role || ""}
+                      onChange={(v) => update(i, { team_role: v || undefined })}
+                      options={[{ value: "", label: "Member" }, ...teamRoles.map((t) => ({ value: t.id, label: t.name }))]}
+                      label={`Team role for ${r.role || "this role"}`}
+                      className="h-8 w-44 text-sm"
+                    />
+                  </div>
+                )}
                 {errorAt(i) && r.role !== undefined && (r.role.trim() || dirty) && <p className="mt-1 pl-4 text-[13px] text-[#FF8080]">{errorAt(i)}</p>}
               </div>
             ))}
@@ -94,6 +113,14 @@ export default function RolesSettings() {
             <p className="text-sm font-semibold">No open roles</p>
             <p className="ds-meta mt-0.5">Add the people you need, or pick one below.</p>
           </div>
+        )}
+
+        {roles.length > 0 && (
+          <p className="ds-caption mt-4">
+        {teamRoles.length
+          ? "People you accept for a role get its team role, and the team gets a welcome message for them in #general."
+          : <>Make team roles in <Link href={`/project/${encodeURIComponent(project.name)}/settings/permissions`} className="text-[#8FB4FF] hover:underline">Roles</Link> to give people one when they join.</>}
+          </p>
         )}
 
         {roles.length < MAX_ROLES && (

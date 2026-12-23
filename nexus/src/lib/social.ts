@@ -64,3 +64,27 @@ export async function setBlocked(me: string, other: string, block: boolean) {
     ? supabase.from("user_blocks").insert({ blocker_id: me, blocked_id: other } as any)
     : supabase.from("user_blocks").delete().eq("blocker_id", me).eq("blocked_id", other);
 }
+
+/** Posts a message as `sender` in the project's #general chat (or its first chat channel). */
+export async function postToGeneral(projectId: number, sender: string, content: string) {
+  const supabase = createClient();
+  const { data: chans } = await supabase.from("project_channels").select("id, channel_id, channel_name, channel_type").eq("project_id", projectId);
+  const chats = ((chans as any[]) || []).filter((c) => String(c.channel_type).toLowerCase() === "chat");
+  const ch = chats.find((c) => String(c.channel_name).toLowerCase() === "general") || chats[0];
+  if (!ch) return false;
+  let key = ch.channel_id as string | null;
+  if (!key) {
+    key = `ch-${ch.id}`;
+    await supabase.from("project_channels").update({ channel_id: key } as any).eq("id", ch.id);
+  }
+  const { data: found } = await supabase.from("chats").select("id").eq("channel_id", key).maybeSingle();
+  let chatId = (found as any)?.id as number | undefined;
+  if (!chatId) {
+    const now = new Date().toISOString();
+    const { data: made } = await supabase.from("chats").insert({ type: "project_chat", project_id: projectId, channel_id: key, created_at: now, updated_at: now } as any).select("id").single();
+    chatId = (made as any)?.id;
+  }
+  if (!chatId) return false;
+  const { error } = await supabase.from("chat_messages").insert({ id: crypto.randomUUID(), content, chat_id: chatId, sender_id: sender, reply_to: null } as any);
+  return !error;
+}
