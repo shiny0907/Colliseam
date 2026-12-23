@@ -5,8 +5,7 @@ import { useState, useEffect } from "react";
 import { FastAverageColor } from "fast-average-color";
 import { Follow, Portfolio, Message, Edit } from "../../ui/components/profileIcons";
 import { UserFollowButton } from "../../ui/components/followButtons";
-import { FaCheck } from "react-icons/fa6";
-import { IoEllipsisHorizontal } from "react-icons/io5";
+import { Ellipsis } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useFollowUpdate } from "@/app/(main)/utils/globalStates";
 import { useProfile } from "@/lib/store/zustand/user";
@@ -122,7 +121,7 @@ export default function BannerCard({
             </button>
 
             <button className="mr-2 flex items-center justify-center rounded-full border border-white/50 p-2 font-bold text-white hover:bg-white hover:text-black">
-              <IoEllipsisHorizontal size="1.25em" />
+              <Ellipsis size="1.25em" />
             </button>
           </div>
         </div>

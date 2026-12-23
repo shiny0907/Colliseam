@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BiChevronDown } from "react-icons/bi";
+import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import styles from "@/ui/styles.module.css";
 import RefreshCache from "@/ui/refresh-cache";
@@ -139,7 +139,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
         <h1 className="ml-5 mr-3 flex items-center gap-2 text-xl font-bold">
           Members
           {isExpandable && (
-            <BiChevronDown
+            <ChevronDown size="1em"
               onClick={() => setIsExpanded((prev) => !prev)}
               className={`cursor-pointer text-2xl duration-200 ${isExpanded ? "" : "rotate-180"}`}
             />

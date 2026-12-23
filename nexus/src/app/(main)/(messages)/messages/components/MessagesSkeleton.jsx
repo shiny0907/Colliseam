@@ -1,8 +1,7 @@
 "use client";
 import styles from "@/ui/styles.module.css";
 // Icons
-import { BiPlus } from "react-icons/bi";
-import { MdOutlineGifBox } from "react-icons/md";
+import { ImagePlay, Plus } from "lucide-react";
 
 // Components
 import MessagesNav from "./MessagesNav";
@@ -30,7 +29,7 @@ export default function MessagesSkeleton() {
       <section style={{ borderRadius: "25px" }} className="mx-5 mb-5 flex items-start border border-black bg-blackLight px-2 py-[6px]">
         <div className="flex gap-2">
           <button>
-            <BiPlus className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+            <Plus size="1em" className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
           </button>
           <div className="mr-1 w-[1px] rounded-full bg-blackLighter"></div>
         </div>
@@ -44,7 +43,7 @@ export default function MessagesSkeleton() {
         <div className="flex gap-2">
           <div className="mx-1 w-[1px] rounded-full bg-blackLighter"></div>
           <button>
-            <MdOutlineGifBox className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
+            <ImagePlay size="1em" className="box-content h-[24px] w-[24px] rounded-full p-1 text-white opacity-75 hover:bg-blackLighter hover:opacity-100" />
           </button>
         </div>
       </section>

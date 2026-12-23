@@ -1,5 +1,5 @@
 "use client";
-import { FiPlus } from "react-icons/fi";
+import { Plus } from "lucide-react";
 import Search from "@/app/(main)/home/components/search";
 import CreateProjectPost from "@/app/(main)/ui/functionality/createprojectpost";
 import PersonalizedFeed from "@/app/(main)/(explore)/components/personalizedFeed";
@@ -33,7 +33,7 @@ export default function Panel2Client({ project = [], userID }) {
                 onClick={onOpen}
                 className="flex w-[35%] place-items-center items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primaryHover"
               >
-                <FiPlus className="mr-2 h-[24px] w-[24px] text-sm font-bold" />
+                <Plus size="1em" className="mr-2 h-[24px] w-[24px] text-sm font-bold" />
                 New Project Post
               </button>
             )}

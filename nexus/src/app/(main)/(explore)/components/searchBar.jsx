@@ -3,8 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import { Autocomplete, AutocompleteItem, AutocompleteSection } from "@heroui/react";
 import { useAsyncList } from "@react-stately/data";
 import { SearchIcon } from "@/app/(main)/ui/components/miscIcons";
-import { IoIosSearch } from "react-icons/io";
-import { BiX } from "react-icons/bi";
+import { Search, X } from "lucide-react";
 import Image from "next/image";
 
 function useDebounce(value, delay) {
@@ -127,7 +126,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
         <div className="flex items-center justify-center gap-1 py-2">
           <button onClick={() => onSearch(search)}>
             {/* <SearchIcon size="28" /> */}
-            <IoIosSearch className="text-2xl opacity-75" />
+            <Search size="1em" className="text-2xl opacity-75" />
           </button>
           {selectedTags.map((tag) => (
             <button
@@ -136,7 +135,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
               className="flex items-center justify-center whitespace-nowrap text-nowrap rounded-full bg-blackLighter px-2 py-1 text-sm text-white"
             >
               {tag.name}
-              <BiX className="ml-1" />
+              <X size="1em" className="ml-1" />
             </button>
           ))}
         </div>

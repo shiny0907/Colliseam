@@ -1,11 +1,11 @@
-import { IoIosSearch } from "react-icons/io";
+import { Search } from "lucide-react";
 
 export default function Search() {
   return (
     <nav className="flex items-center justify-between gap-5">
       <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
         <label className="cursor-pointer" htmlFor="searchInput">
-          <IoIosSearch className="ml-3 text-2xl opacity-75 text-white" />
+          <Search size="1em" className="ml-3 text-2xl opacity-75 text-white" />
         </label>
         <input id="searchInput" placeholder="Search" type="text" className="flex-1 border-none text-white bg-transparent py-2 outline-none" />
       </div>

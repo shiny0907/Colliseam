@@ -5,19 +5,7 @@ import type React from "react";
 import { cn } from "@heroui/react";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState, useCallback, useRef } from "react";
-import {
-  Home,
-  HomeFilled,
-  Explore,
-  ExploreFilled,
-  Messages,
-  MessagesFilled,
-  Bell,
-  MagnifyingGlassThin,
-  MagnifyingGlassFilled,
-} from "@/app/(main)/ui/components/panelsections/icons.jsx";
-
-import { Settings, User, Globe, X, Plus } from "lucide-react";
+import { Compass, Globe, House, MessageCircle, Plus, Search, Settings, User, X } from "lucide-react";
 
 interface TabNavigationProps {
   tabs: {
@@ -66,17 +54,17 @@ const getIconForPath = (path: string, tabid: boolean) => {
 
   // Check for specific paths
   if (cleanPath === "" || cleanPath === "home") {
-    return tabid ? <HomeFilled size={14} /> : <Home size={14} />;
+    return <House size={14} strokeWidth={tabid ? 2.25 : 1.75} />;
   } else if (cleanPath.includes("message")) {
-    return tabid ? <MessagesFilled size={14} /> : <Messages size={14} />;
+    return <MessageCircle size={14} strokeWidth={tabid ? 2.25 : 1.75} />;
   } else if (cleanPath.includes("setting")) {
     return <Settings size={14} />;
   } else if (cleanPath.includes("profile") || cleanPath.includes("user")) {
     return <User size={14} />;
   } else if (cleanPath.includes("discover")) {
-    return tabid ? <MagnifyingGlassFilled size={14} /> : <MagnifyingGlassThin size={14} />;
+    return <Search size={14} strokeWidth={tabid ? 2.25 : 1.75} />;
   } else if (cleanPath.includes("explore")) {
-    return tabid ? <ExploreFilled size={14} /> : <Explore size={14} />;
+    return <Compass size={14} strokeWidth={tabid ? 2.25 : 1.75} />;
   }
 
   // Default icon for unknown paths

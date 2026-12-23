@@ -4,7 +4,7 @@ import { createClient } from "@/utils/supabase/client";
 import { Modal, ModalContent, ModalHeader, ModalBody, Button } from "@heroui/react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { Eye, EyeOff } from "lucide-react";
 import SignInWithGithubButton from "@/app/(accounts)/login/components/SignInWithGithubButton";
 import SignInWithGoogleButton from "@/app/(accounts)/login/components/SignInWithGoogleButton";
 
@@ -86,13 +86,13 @@ export default function LoginModal({ isSignedIn }: { isSignedIn: boolean }) {
 
             <div className="group mb-4">
               <div className="relative">
-                <IoEyeOutline
+                <Eye size="1em"
                   onClick={() => setShowPassword((prev) => !prev)}
                   className={`${
                     showPassword ? "" : "pointer-events-none opacity-0"
                   } absolute right-4 top-1/2 size-8 -translate-y-1/2 cursor-pointer p-[.3rem] duration-300`}
                 />
-                <IoEyeOffOutline
+                <EyeOff size="1em"
                   onClick={() => setShowPassword((prev) => !prev)}
                   className={`${
                     showPassword ? "pointer-events-none opacity-0" : ""

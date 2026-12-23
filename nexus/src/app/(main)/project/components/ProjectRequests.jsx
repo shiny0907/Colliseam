@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import ConvertUserInfo from "@/app/(main)/project/[projectname]/[tabname]/components/convertUserInfo";
-import { FaArrowLeft } from "react-icons/fa6";
+import { ArrowLeft } from "lucide-react";
 import ReactTimeago from "react-timeago";
 import { declineRequest } from "@/utils/processes/projectFunctions";
 import RequestPanelDemo from "@/app/(main)/project/components/RequestPanelDemo";
@@ -107,7 +107,7 @@ export default function ProjectRequests({ back, currentState }) {
         <div className="flex w-full flex-col">
           <div className="flex w-full items-center border-b border-blackLighter p-5">
             <button onClick={() => back(!currentState)} className="flex items-center space-x-4">
-              <FaArrowLeft className="text-2xl" />
+              <ArrowLeft size="1em" className="text-2xl" />
               <h1 className="text-2xl font-bold">Back to Feed</h1>
             </button>
           </div>

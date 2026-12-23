@@ -8,7 +8,7 @@ import { BlueLoadingSpinner } from "@/ui/Loading";
 import ProjectIcon from "public/icons/icon-folder_code.svg";
 import PostIcon from "public/icons/icon-flex_align_top_01.svg";
 import AvatarChange from "@/ui/components/profile/AvatarChange";
-import { IoCheckmarkSharp } from "react-icons/io5";
+import { Check } from "lucide-react";
 import TagInput from "@/ui/components/global/TagInput";
 import { BlackLightInput, PostInput, ContentBlock, BlackLightTextArea } from "@/ui/standards/Inputs";
 import { PrimaryButton, CancelButton } from "@/ui/standards/Buttons";
@@ -665,7 +665,7 @@ function ProjectModal({
                 className="hidden"
               />
               <div className={`flex h-4 w-4 items-center justify-center rounded-full bg-${projectStatus === "Public" ? "primary" : "blackLight"}`}>
-                {projectStatus === "Public" && <IoCheckmarkSharp className="size-3 text-white" />}
+                {projectStatus === "Public" && <Check size="1em" className="size-3 text-white" />}
               </div>
             </label>
             <label className="flex w-full cursor-pointer items-center justify-between">
@@ -679,7 +679,7 @@ function ProjectModal({
                 className="hidden"
               />
               <div className={`flex h-4 w-4 items-center justify-center rounded-full bg-${projectStatus === "Private" ? "primary" : "blackLight"}`}>
-                {projectStatus === "Private" && <IoCheckmarkSharp className="size-3 text-white" />}
+                {projectStatus === "Private" && <Check size="1em" className="size-3 text-white" />}
               </div>
             </label>
           </div>

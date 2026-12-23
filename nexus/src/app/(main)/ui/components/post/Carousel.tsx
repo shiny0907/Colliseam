@@ -1,13 +1,9 @@
 "use client";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 import { useState } from "react";
-import { PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
-import { IconContext } from "react-icons";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function Carousel({ images, postID }: { images: string[]; postID: number }) {
-  const carretStyleLeft = {
-    className: "text-xl text-white",
-  };
 
   let [imageIndex, changeIndex] = useState(1);
 
@@ -42,14 +38,10 @@ export default function Carousel({ images, postID }: { images: string[]; postID:
         })}
       </div>
       <button className="absolute left-2 top-[50%] rounded-full bg-[#000000]/50 p-1 hover:bg-[#000000]/75" onClick={() => carretClicked(-1)}>
-        <IconContext.Provider value={carretStyleLeft}>
-          <PiCaretLeftBold />
-        </IconContext.Provider>
+        <ChevronLeft size="1em" className="text-xl text-white" />
       </button>
       <button className="absolute right-2 top-[50%] rounded-full bg-[#000000]/50 p-1 hover:bg-[#000000]/75" onClick={() => carretClicked(+1)}>
-        <IconContext.Provider value={carretStyleLeft}>
-          <PiCaretRightBold />
-        </IconContext.Provider>
+        <ChevronRight size="1em" className="text-xl text-white" />
       </button>
       <p className="absolute bottom-2 right-2 rounded-xl bg-[#000000]/50 px-2 py-1 text-sm text-white hover:bg-[#000000]/75">
         {imageIndex}/{images.length}

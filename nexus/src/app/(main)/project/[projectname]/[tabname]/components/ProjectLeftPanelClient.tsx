@@ -43,7 +43,6 @@ interface ProjectInfo {
 interface StaticLink {
   name: string;
   url: string;
-  icon: any;
   key: string;
 }
 interface Props {
@@ -54,7 +53,6 @@ interface Props {
   userCustomRole?: string | null;
   staticLinks: StaticLink[];
   loaded?: boolean;
-  icons?: any;
   discussionsInfo?: any[];
 }
 

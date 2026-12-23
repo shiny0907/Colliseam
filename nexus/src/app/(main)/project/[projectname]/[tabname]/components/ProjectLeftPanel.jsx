@@ -1,14 +1,5 @@
 import { createClient } from "@/utils/supabase/server";
 import { headers } from "next/headers";
-import Calender from "../../../../../../../public/icons/project-calendar.svg";
-import Feed from "../../../../../../../public/icons/project-feed.svg";
-import Dashboard from "../../../../../../../public/icons/project-dashboard.svg";
-import Announcement from "../../../../../../../public/icons/project-announcements.svg";
-import chat from "../../../../../../../public/icons/project-chat.svg";
-import kanban from "../../../../../../../public/icons/project-kanban.svg";
-import discussion from "../../../../../../../public/icons/project-discussion.svg";
-import speaker from "../../../../../../../public/icons/project-speaker.svg";
-import stickynotes from "../../../../../../../public/icons/project-stickynotes.svg";
 
 import ProjectLeftPanelClient from "./ProjectLeftPanelClient";
 
@@ -114,37 +105,25 @@ export default async function ProjectLeftPanel() {
     {
       name: "Dashboard",
       url: "Dashboard",
-      icon: Dashboard,
       key: "dashboard",
     },
     {
       name: "Announcement",
       url: "Announcement",
-      icon: Announcement,
       key: "announcement",
     },
     {
       name: "Project Feed",
       url: "Feed",
-      icon: Feed,
       key: "feed",
     },
     {
       name: "Calendar",
       url: "Calendar",
-      icon: Calender,
       key: "calendar",
     },
   ];
 
-  const icons = {
-    chat: chat,
-    kanban: kanban,
-    discussion: discussion,
-    speaker: speaker,
-    stickynotes: stickynotes,
-    Dashboard: Dashboard,
-  };
 
   return (
     <div className="h-full">
@@ -155,7 +134,6 @@ export default async function ProjectLeftPanel() {
         userRole={userRole}
         userCustomRole={userCustomRole}
         staticLinks={staticLinks}
-        icons={icons}
         discussionsInfo={discussionChannelsData}
         loaded={isLoaded}
       />

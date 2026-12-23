@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BsX } from "react-icons/bs";
+import { X } from "lucide-react";
 import { motion, useDragControls } from "framer-motion";
 
 export default function Gallery({ files, setFiles }: { files: File[]; setFiles: Function }) {
@@ -75,7 +75,7 @@ export default function Gallery({ files, setFiles }: { files: File[]; setFiles: 
                 onClick={() => fileHandler(file.name)}
                 className="pointer-events-auto absolute right-0 top-0 -translate-y-1/3 translate-x-1/3 rounded-full bg-[#222222] p-1 text-xl"
               >
-                <BsX />
+                <X size="1em" />
               </button>
             </div>
           );

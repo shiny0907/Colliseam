@@ -4,7 +4,7 @@ import Link from "next/link";
 import { headerData } from "./types";
 import TimeAgo from "react-timeago";
 import { ProfileTooltip, TagTooltip } from "../CustomTooltip";
-import { BiDotsHorizontalRounded } from "react-icons/bi";
+import { Ellipsis } from "lucide-react";
 import { Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Modal, ModalContent, useDisclosure, ScrollShadow } from "@heroui/react";
 import { Share, Edit, Unhappy, Copy, Delete, Report } from "@/app/(main)/ui/components/postIcons";
 import { createClient } from "@/utils/supabase/client";
@@ -120,7 +120,7 @@ export default function PostHeader({
       >
         <DropdownTrigger>
           <button className="group flex h-9 w-9 flex-shrink-0 -translate-y-2 items-center justify-center self-start rounded-full duration-100 hover:bg-primary/10">
-            <BiDotsHorizontalRounded className="h-5 w-5 opacity-75 duration-100 group-hover:fill-primary group-hover:opacity-100" />
+            <Ellipsis size="1em" className="h-5 w-5 opacity-75 duration-100 group-hover:fill-primary group-hover:opacity-100" />
           </button>
         </DropdownTrigger>
         <DropdownMenu

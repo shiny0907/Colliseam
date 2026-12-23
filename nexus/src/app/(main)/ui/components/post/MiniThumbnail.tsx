@@ -1,14 +1,10 @@
 //@ts-nocheck
 "use client";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
-import { MdPhotoLibrary } from "react-icons/md";
-import { IconContext } from "react-icons";
+import { Images } from "lucide-react";
 import Image from "next/image";
 
 export default function MiniThumbnail({ image, length }: { image: string | StaticImport; length: number }) {
-  const iconStyle = {
-    className: "text-lg",
-  };
   return (
     <div className="relative">
       <div className="relative h-[5.5rem] w-full">
@@ -22,9 +18,7 @@ export default function MiniThumbnail({ image, length }: { image: string | Stati
       {length > 1 && (
         <div className="absolute bottom-1 right-1 flex flex-row rounded-xl bg-black px-2 py-1 text-white">
           <p className="mr-1 text-sm">{length}</p>
-          <IconContext.Provider value={iconStyle}>
-            <MdPhotoLibrary />
-          </IconContext.Provider>
+          <Images size="1em" className="text-lg" />
         </div>
       )}
     </div>

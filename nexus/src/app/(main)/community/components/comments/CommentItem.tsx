@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ReactTimeAgo from "react-timeago";
 import { Comment } from "@/lib/api/posts/comments";
-import { FiCornerDownRight, FiTrash } from "react-icons/fi";
+import { CornerDownRight, Trash2 } from "lucide-react";
 import { useUser } from "@/lib/store/zustand/user";
 
 interface CommentItemProps {
@@ -72,7 +72,7 @@ export default function CommentItem({
                   onClick={() => onReply(comment)}
                   className="mt-2 flex items-center space-x-1 text-xs text-gray-400 hover:text-primary"
                 >
-                  <FiCornerDownRight size={12} />
+                  <CornerDownRight size={12} />
                   <span>Reply</span>
                 </button>
               )}
@@ -87,7 +87,7 @@ export default function CommentItem({
                 className="rounded p-1 text-gray-400 hover:bg-gray-800 hover:text-red-400"
                 title="Delete comment"
               >
-                <FiTrash size={14} />
+                <Trash2 size={14} />
               </button>
             </div>
           )}

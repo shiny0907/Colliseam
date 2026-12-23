@@ -3,7 +3,6 @@ import { toast } from "sonner";
 import { ChatMessage, useMessage } from "@/lib/store/zustand/messages";
 import { createClient } from "@/utils/supabase/client";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Input, useDisclosure } from "@heroui/react";
-import { FaPencil } from "react-icons/fa6";
 import { useRef } from "react";
 
 import Image from "next/image";

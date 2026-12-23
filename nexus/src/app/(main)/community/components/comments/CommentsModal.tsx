@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useUser } from "@/lib/store/zustand/user";
 import { useProfile } from "@/lib/store/zustand/user";
-import { FiX, FiSend, FiMessageSquare, FiCornerDownRight } from "react-icons/fi";
+import { CornerDownRight, MessageSquare, Send, X } from "lucide-react";
 import { BlackLightInput } from "@/ui/standards/Inputs";
 import { BlueLoadingSpinner } from "@/ui/Loading";
 import { Comment } from "@/lib/api/posts/comments-client";
@@ -246,7 +246,7 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
       <div className="sticky top-0 flex items-center justify-between border-b border-blackLighter bg-black p-4">
         <h1 className="text-xl font-bold">Comments</h1>
         <button onClick={onClose} className="rounded-full p-2 text-gray-400 hover:bg-gray-800 hover:text-white">
-          <FiX size={20} />
+          <X size={20} />
         </button>
       </div>
 
@@ -265,7 +265,7 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
           </div>
         ) : comments.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <FiMessageSquare size={40} className="mb-4 text-gray-600" />
+            <MessageSquare size={40} className="mb-4 text-gray-600" />
             <p className="text-lg text-gray-400">No comments yet</p>
             <p className="mt-2 text-sm text-gray-500">Be the first to share your thoughts!</p>
           </div>
@@ -280,13 +280,13 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
         {replyTo && (
           <div className="mb-2 flex items-center justify-between rounded-md bg-gray-800 p-2 text-sm">
             <div className="flex items-center space-x-2">
-              <FiCornerDownRight className="text-gray-400" />
+              <CornerDownRight size="1em" className="text-gray-400" />
               <span className="text-gray-300">
                 Replying to <span className="font-medium text-primary">{replyTo.author?.username}</span>
               </span>
             </div>
             <button onClick={handleCancelReply} className="rounded-full p-1 text-gray-400 hover:text-white">
-              <FiX size={14} />
+              <X size={14} />
             </button>
           </div>
         )}
@@ -323,7 +323,7 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
             disabled={isSubmitting || !newComment.trim() || !user}
             className="rounded-full bg-primary p-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSubmitting ? <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/50 border-t-white" /> : <FiSend size={16} />}
+            {isSubmitting ? <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/50 border-t-white" /> : <Send size={16} />}
           </button>
         </form>
 

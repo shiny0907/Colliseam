@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import RequestPanel from "@/app/(main)/project/components/RequestPanel";
 import QuestionaireDNE from "@/app/(main)/project/components/QuestionaireDNE";
-import { HiDotsHorizontal } from "react-icons/hi";
+import { Ellipsis } from "lucide-react";
 import { Report, Settings } from "@/app/(main)/ui/components/postIcons";
 import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem } from "@heroui/react";
 import { useVisibility } from "@/lib/store/zustand/visibility";
@@ -153,7 +153,7 @@ export default function Panel1Client({
         >
           <DropdownTrigger>
             <button className="flex items-center justify-center rounded-full bg-blackLight p-2 font-semibold text-white hover:bg-blackLighter">
-              <HiDotsHorizontal className="text-2xl" />
+              <Ellipsis size="1em" className="text-2xl" />
             </button>
           </DropdownTrigger>
           <DropdownMenu

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 
-import { LuEye } from "react-icons/lu";
+import { Eye } from "lucide-react";
 
 import { kickMember } from "@/utils/processes/projectFunctions";
 import { useProject } from "@/app/(main)/project/context/ProjectContext.tsx";
@@ -20,7 +20,7 @@ const RightClickMenuItem = ({ item, method, onClose }) => {
       }}
     >
       {item.key === "profile" ? (
-        <LuEye className="size-5" />
+        <Eye size="1em" className="size-5" />
       ) : (
         <img src={`/icons/RightClickMenu/${item.key}.svg`} alt={item.label} className="size-5" />
       )}

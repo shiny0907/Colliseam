@@ -1,7 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { FiPaperclip } from "react-icons/fi";
-import { BiX } from "react-icons/bi";
+import { Paperclip, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Autocomplete, AutocompleteItem } from "@heroui/react";
 import { useAsyncList } from "@react-stately/data";
@@ -137,7 +136,7 @@ export default function CreateProjectPost({ onClose, projectID }) {
                 <li key={tagIndex} className="flex flex-row rounded-full bg-black px-2 py-1">
                   <p className="text-sm font-medium">{tag}</p>
                   <button onClick={() => changeTags(chosenTags.filter((chosenTag) => chosenTag !== tag))}>
-                    <BiX className="ml-1 text-lg text-white" />
+                    <X size="1em" className="ml-1 text-lg text-white" />
                   </button>
                 </li>
               );
@@ -167,57 +166,57 @@ export default function CreateProjectPost({ onClose, projectID }) {
           {/* ToolBar */}
           <nav className="mb-2 flex h-7 items-center gap-3 text-xl text-[#ffffff77]">
             <label className="group cursor-pointer">
-              <FiPaperclip className="duration-200 hover:scale-110 group-hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 group-hover:text-white" />
               <input type="file" multiple ref={filesEntry} className="hidden" onChange={newFileEntry} />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            {/* Divider */}
-            <span className="h-full w-[1.5px] bg-white/75"></span>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
-            </label>
-            <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             {/* Divider */}
             <span className="h-full w-[1.5px] bg-white/75"></span>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
             <label>
-              <FiPaperclip className="duration-200 hover:scale-110 hover:text-white" />
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            {/* Divider */}
+            <span className="h-full w-[1.5px] bg-white/75"></span>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
+            </label>
+            <label>
+              <Paperclip size="1em" className="duration-200 hover:scale-110 hover:text-white" />
             </label>
           </nav>
 
@@ -228,7 +227,7 @@ export default function CreateProjectPost({ onClose, projectID }) {
                 <li key={fileIndex} className="flex flex-row rounded-full bg-black px-2 py-1">
                   <p className="text-sm font-medium">{file.name}</p>
                   <button onClick={() => deleteFile(file.name)}>
-                    <BiX className="ml-1 text-lg text-white" />
+                    <X size="1em" className="ml-1 text-lg text-white" />
                   </button>
                 </li>
               );

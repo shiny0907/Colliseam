@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { HiDotsHorizontal } from "react-icons/hi";
+import { Ellipsis } from "lucide-react";
 import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "@/app/(main)/project/[projectname]/[tabname]/components/MessageTimestamp";
@@ -40,7 +40,7 @@ export default function MessageComponent({ messageGroup, currentUserId, onDelete
                   <ReplyIcon />
                 </button>
                 <button className={styles.actionButton} onClick={() => onDelete(message.id)}>
-                  <HiDotsHorizontal />
+                  <Ellipsis size="1em" />
                 </button>
               </div>
             )}

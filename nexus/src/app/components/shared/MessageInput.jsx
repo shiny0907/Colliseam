@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { BiPlus } from "react-icons/bi";
-import { MdOutlineGifBox } from "react-icons/md";
+import { ImagePlay, Plus } from "lucide-react";
 import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
 import EmojiPicker from "@/app/(main)/(messages)/messages/components/EmojiPicker";
 import styles from "@/ui/styles.module.css";
@@ -37,7 +36,7 @@ export default function MessageInput({ onSend, placeholder = "Type a message..."
     <div className={styles.messageInputContainer}>
       <form onSubmit={handleSubmit} className={styles.messageForm}>
         <button type="button" className={styles.attachButton}>
-          <BiPlus />
+          <Plus size="1em" />
         </button>
 
         <textarea
@@ -55,7 +54,7 @@ export default function MessageInput({ onSend, placeholder = "Type a message..."
             <EmojiIcon />
           </button>
           <button type="button" className={styles.gifButton}>
-            <MdOutlineGifBox />
+            <ImagePlay size="1em" />
           </button>
         </div>
 
