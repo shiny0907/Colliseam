@@ -1,63 +1,28 @@
 import React from "react";
+import { twMerge } from "tailwind-merge";
 
-export function PrimaryButton({
-  children,
-  disabled,
-  className,
-  ...props
-}: {
-  children: React.ReactNode;
-  [key: string]: any;
-  disabled?: boolean;
-  className?: string;
-}) {
+// The team's button names, drawn with the design system (ds-btn classes in app/globals.css).
+type Props = { children: React.ReactNode; disabled?: boolean; className?: string; [key: string]: any };
+
+export function PrimaryButton({ children, disabled, className, ...props }: Props) {
   return (
-    <button
-      {...props}
-      className={`${disabled ? "disabled cursor-not-allowed opacity-50" : ""} hover:primaryHover rounded-full bg-primary px-3 py-2 text-base text-white ${className}`}
-    >
+    <button {...props} disabled={disabled} className={twMerge("ds-btn ds-btn-primary", className)}>
       {children}
     </button>
   );
 }
 
-export function RegularButton({
-  children,
-  disabled,
-  className,
-  ...props
-}: {
-  children: React.ReactNode;
-  [key: string]: any;
-  disabled?: boolean;
-  className?: string;
-}) {
+export function RegularButton({ children, disabled, className, ...props }: Props) {
   return (
-    <button
-      {...props}
-      className={`${disabled ? "disabled cursor-not-allowed opacity-50" : ""} rounded-full px-3 py-2 text-base text-white ${className}`}
-    >
+    <button {...props} disabled={disabled} className={twMerge("ds-btn ds-btn-ghost", className)}>
       {children}
     </button>
   );
 }
 
-export function CancelButton({
-  children,
-  disabled,
-  className,
-  ...props
-}: {
-  children: React.ReactNode;
-  [key: string]: any;
-  disabled?: boolean;
-  className?: string;
-}) {
+export function CancelButton({ children, disabled, className, ...props }: Props) {
   return (
-    <button
-      {...props}
-      className={`${disabled ? "disabled cursor-not-allowed opacity-50" : ""} hover:blackLighter rounded-full bg-blackLight px-3 py-2 text-base text-white ${className}`}
-    >
+    <button {...props} disabled={disabled} className={twMerge("ds-btn ds-btn-tertiary", className)}>
       {children}
     </button>
   );

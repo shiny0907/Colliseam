@@ -12,7 +12,7 @@ export default async function Feed({ user_id }: { user_id: string }) {
   console.log(`Feed component loaded with ${initialPosts.length} posts`);
 
   return (
-    <div className="scrollbar-thin h-full">
+    <div className="w-full">
       {/* <QuickPost user_id={user_id} username={profileData.username!} avatar_url={profileData.avatar_url!} /> */}
       <FeedClient user_id={user_id} />
       <InitPosts posts={initialPosts} />

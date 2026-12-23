@@ -300,7 +300,14 @@ export const rpc = {
     });
   },
   get_personal_post_ids: (a, db) => [{ posts_upvoted: db.post_likes.filter(l => l.user_id === a.target_user).map(l => l.post_id), posts_downvoted: [], posts_saved: db.bookmarks.filter(b => b.user_id === a.target_user).map(b => b.post_id) }],
-  is_following: (a, db) => db.user_follows.some(f => f.follower_id === (a.follower_id || a.p_follower_id) && f.followed_id === (a.followed_id || a.p_followed_id)),
+  is_following: (a, db) => {
+    // Called two ways: with both ids, or with just target_username (then the follower is the demo user)
+    if (a.target_username) {
+      const t = db.profiles.find(p => p.username === a.target_username);
+      return !!t && db.user_follows.some(f => f.follower_id === DEMO_USER.id && f.followed_id === t.id);
+    }
+    return db.user_follows.some(f => f.follower_id === (a.follower_id || a.p_follower_id) && f.followed_id === (a.followed_id || a.p_followed_id));
+  },
   get_friends: (a, db) => db.profiles.filter(p => p.id !== DEMO_USER.id).slice(0, 8),
   get_user_feed: (a, db) => withProfile(db.posts, db).sort((x, y) => y.created_at.localeCompare(x.created_at)),
   get_recommended_posts: (a, db) => withProfile(db.posts, db),
@@ -313,6 +320,13 @@ export const rpc = {
   search_data: (a, db) => { const q = String(a.search_query || a.query || a.search_term || '').toLowerCase(); return db.profiles.filter(p => (p.username + p.full_name).toLowerCase().includes(q)); },
   search_data_strict: (a, db) => rpc.search_data(a, db),
   mark_messages_as_read: () => null, mark_notification_read: () => null, archive_notifications: () => null,
-  toggle_follow: () => true, toggle_tag_follow: () => true, change_points: () => null, upsert_user_metric: () => null,
+  toggle_follow: (a, db) => {
+    const t = db.profiles.find(p => p.username === a.target_username);
+    if (!t) return false;
+    const i = db.user_follows.findIndex(f => f.follower_id === DEMO_USER.id && f.followed_id === t.id);
+    if (i >= 0) { db.user_follows.splice(i, 1); return false; }
+    db.user_follows.push({ id: Date.now(), follower_id: DEMO_USER.id, followed_id: t.id, created_at: new Date().toISOString() });
+    return true;
+  }, toggle_tag_follow: () => true, change_points: () => null, upsert_user_metric: () => null,
   update_post_like_count: () => null, update_post_comment_count: () => null, update_post_share_count: () => null, update_post_bookmark_count: () => null,
 };

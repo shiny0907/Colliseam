@@ -2,10 +2,9 @@
 import { useEffect, useState } from "react";
 import PostItem from "../PostItem";
 import { usePostsStore, Post } from "@/lib/store/zustand/posts";
-import { FiRefreshCw } from "react-icons/fi";
+import { RefreshCw } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 import { BlueLoadingSpinner } from "@/ui/Loading";
-import { PrimaryButton, RegularButton } from "@/ui/standards/Buttons";
 
 export default function FeedClient({ user_id }: { user_id: string }) {
   const { posts, isLoading, error, hasMore, fetchFeed, fetchFollowingFeed, fetchExploreFeed, subscribeToRealtime, unsubscribeFromRealtime } = usePostsStore();
@@ -72,86 +71,81 @@ export default function FeedClient({ user_id }: { user_id: string }) {
     }
   };
 
+  const header = (
+    <div className="flex items-center justify-between gap-3">
+      <div className="ds-tabs" role="tablist">
+        {feedFilters.map((filter) => (
+          <button
+            key={filter}
+            role="tab"
+            aria-selected={feedFilter === filter}
+            onClick={() => handleFilterChange(filter)}
+            className={`ds-tab ${feedFilter === filter ? "ds-tab-active" : ""}`}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+      <button onClick={handleRefresh} disabled={isLoading} className="ds-icon-btn" title="Refresh" aria-label="Refresh feed">
+        <RefreshCw size={18} strokeWidth={1.75} className={isLoading ? "animate-spin" : ""} />
+      </button>
+    </div>
+  );
+
+  let body;
   if (error) {
-    return (
-      <div className="mx-auto mt-6 max-w-2xl rounded-lg bg-blackLight p-6 text-center">
-        <h2 className="mb-2 text-xl text-red-400">Error</h2>
-        <p className="text-white">{error}</p>
-        <button onClick={handleRefresh} className="mt-4 rounded-md bg-gray-800 px-4 py-2 transition-colors hover:bg-gray-700">
-          Try Again
+    body = (
+      <div className="ds-empty">
+        <p className="text-sm font-semibold text-white">The feed did not load</p>
+        <p className="text-sm text-white/60">{error}</p>
+        <button onClick={handleRefresh} className="ds-btn ds-btn-tertiary ds-btn-sm mt-2">
+          Try again
         </button>
       </div>
     );
-  }
-
-  // If no posts yet but still loading the first batch
-  if (posts.length === 0 && isLoading) {
-    return (
-      <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-4">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="animate-pulse rounded-lg bg-blackLight p-4">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-gray-700"></div>
-              <div className="h-4 w-1/4 rounded bg-gray-700"></div>
-            </div>
-            <div className="mb-2 h-4 w-3/4 rounded bg-gray-700"></div>
-            <div className="mb-2 h-4 w-2/3 rounded bg-gray-700"></div>
-            <div className="mb-2 h-32 w-full rounded bg-gray-700"></div>
+  } else if (posts.length === 0 && isLoading) {
+    body = [1, 2, 3].map((i) => (
+      <div key={i} className="ds-card flex animate-pulse flex-col gap-4 p-6">
+        <div className="flex items-center gap-3">
+          <div className="size-10 rounded-full bg-blackLight" />
+          <div className="flex flex-col gap-2">
+            <div className="h-3.5 w-32 rounded-full bg-blackLight" />
+            <div className="h-3 w-20 rounded-full bg-blackLight" />
           </div>
-        ))}
+        </div>
+        <div className="h-4 w-3/4 rounded-full bg-blackLight" />
+        <div className="h-3.5 w-full rounded-full bg-blackLight" />
+        <div className="h-3.5 w-2/3 rounded-full bg-blackLight" />
+      </div>
+    ));
+  } else if (posts.length === 0) {
+    body = (
+      <div className="ds-empty">
+        <p className="text-sm font-semibold text-white">No posts yet</p>
+        <p className="text-sm text-white/60">Be the first to post, or follow people to fill this feed.</p>
       </div>
     );
-  }
-
-  // If no posts and not loading anymore
-  if (posts.length === 0 && !isLoading) {
-    return (
-      <div className="mx-auto mt-6 max-w-2xl rounded-lg bg-blackLight p-6 text-center">
-        <h2 className="mb-2 text-xl text-white">No Posts Yet</h2>
-        <p className="text-gray-400">Be the first to create a post or follow some users to see their posts here.</p>
-      </div>
+  } else {
+    body = (
+      <>
+        {posts.map((post: Post) => (
+          <PostItem key={post.id} post={post} />
+        ))}
+        {isLoading && (
+          <div className="flex justify-center p-4">
+            <BlueLoadingSpinner />
+          </div>
+        )}
+        {hasMore && <div ref={ref} className="h-10" />}
+        {!hasMore && <p className="py-6 text-center text-sm text-white/40">You are all caught up.</p>}
+      </>
     );
   }
 
   return (
-    <div className="scrollbar-thin mx-auto mt-5 flex w-full max-w-3xl flex-col gap-5 overflow-y-auto pb-12">
-      {/* Refresh button at the top */}
-      <div className="flex justify-between">
-        <div className="flex gap-2">
-          {feedFilters.map((filter) => (
-            <RegularButton
-              key={filter}
-              onClick={() => handleFilterChange(filter)}
-              className={`rounded-full px-4 py-2 text-xs ${feedFilter === filter ? "bg-primary font-semibold text-white" : "bg-blackLight text-white/50"}`}
-            >
-              {filter}
-            </RegularButton>
-          ))}
-        </div>
-        <button
-          onClick={handleRefresh}
-          disabled={isLoading}
-          className="flex items-center gap-2 rounded-full bg-blackLight px-4 py-2 text-sm text-gray-400 transition-colors hover:bg-gray-800 hover:text-white disabled:opacity-50"
-        >
-          <FiRefreshCw className={`${isLoading ? "animate-spin" : ""}`} />
-          Refresh Feed
-        </button>
-      </div>
-
-      {/* Posts list */}
-      {posts.map((post: Post) => (
-        <PostItem key={post.id} post={post} />
-      ))}
-
-      {/* Loading indicator for infinite scroll */}
-      {isLoading && posts.length > 0 && (
-        <div className="flex justify-center p-4">
-          <BlueLoadingSpinner />
-        </div>
-      )}
-
-      {/* Invisible element to trigger infinite scroll */}
-      {hasMore && <div ref={ref} className="h-10" />}
+    <div className="flex w-full flex-col gap-4">
+      {header}
+      {body}
     </div>
   );
 }

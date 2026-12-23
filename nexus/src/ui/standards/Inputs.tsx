@@ -1,13 +1,13 @@
 "use client";
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { PrimaryButton } from "./Buttons";
+import { ImagePlus, X } from "lucide-react";
 
 export function BlackLightInput({ ...props }: { [key: string]: any }) {
   return (
     <input
       {...props}
-      className={`focus:border-1 bg-blackLight px-3 py-2 text-white focus:border-primary focus:outline-none ${props.className || ""}`}
+      className={`ds-input ${props.className || ""}`}
     />
   );
 }
@@ -16,7 +16,7 @@ export function BlackLightTextArea({ ...props }: { [key: string]: any }) {
   return (
     <textarea
       {...props}
-      className={`scrollbar-thin focus:border-1 bg-blackLight px-3 py-2 text-white focus:border-primary focus:outline-none ${props.className || ""}`}
+      className={`ds-textarea scrollbar-thin ${props.className || ""}`}
     />
   );
 }
@@ -35,6 +35,8 @@ type PostInputProps = {
   className?: string;
   disabled?: boolean;
   maxHeight?: string;
+  /** Extra controls at the right end of the toolbar (for example tags and a Post button). */
+  footer?: React.ReactNode;
 };
 
 export function PostInput({
@@ -44,6 +46,7 @@ export function PostInput({
   className = "",
   disabled = false,
   maxHeight = "300px",
+  footer,
 }: PostInputProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -485,13 +488,13 @@ export function PostInput({
   return (
     <div
       ref={containerRef}
-      className={`focus:border-1 relative rounded-lg bg-blackLight focus:border-primary ${className} ${isDragging ? "border-2 border-primary" : "focus:border-1 border border-blackLighter focus:border-primary"}`}
+      className={`relative rounded-2xl border bg-blackLight transition-colors ${isDragging ? "border-primary" : "border-transparent focus-within:border-primary/60"} ${className}`}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      <div className="overflow-y-auto p-3 text-white" style={{ maxHeight }}>
+      <div className="overflow-y-auto px-4 pb-1 pt-3 text-white" style={{ maxHeight }}>
         {sortedBlocks.map((block, index) => (
           <div key={block.id} className="mb-2">
             {block.type === "text" ? (
@@ -505,7 +508,7 @@ export function PostInput({
                 onSelect={(e) => handleSelectionChange(block.id, e.target as HTMLTextAreaElement)}
                 onKeyDown={(e) => handleKeyDown(e, block.id, index)}
                 placeholder={index === 0 ? placeholder : ""}
-                className="w-full resize-none border-none bg-transparent text-white focus:outline-none"
+                className="w-full resize-none border-none bg-transparent text-[15px] leading-6 text-white placeholder:text-white/40 focus:outline-none"
                 rows={1}
                 style={{
                   height: "auto",
@@ -521,13 +524,14 @@ export function PostInput({
               />
             ) : (
               <div className="group relative my-2">
-                <Image src={block.content} alt="Uploaded content" width={500} height={300} className="max-w-full rounded-md object-contain" />
+                <Image src={block.content} alt="Uploaded content" width={500} height={300} className="max-w-full rounded-xl object-contain" />
                 <button
                   onClick={() => removeBlock(block.id)}
-                  className="absolute right-2 top-2 rounded-full bg-blackLight p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                  className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur transition-colors hover:bg-black"
                   type="button"
+                  aria-label="Remove picture"
                 >
-                  ×
+                  <X size={16} />
                 </button>
               </div>
             )}
@@ -535,17 +539,24 @@ export function PostInput({
         ))}
       </div>
 
-      <div className="flex items-center justify-between border-t border-blackLighter p-2">
+      <div className="flex flex-wrap items-center gap-2 px-2 pb-2">
         <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleFileSelect} multiple disabled={disabled} />
-        <PrimaryButton onClick={handleUploadClick} disabled={disabled} className="py-1 text-sm">
-          Add Image
-        </PrimaryButton>
-        <div className="text-xs text-white/50">Tip: You can also paste images or drag and drop</div>
+        <button
+          type="button"
+          onClick={handleUploadClick}
+          disabled={disabled}
+          className="ds-icon-btn ds-icon-btn-sm"
+          title="Add pictures (you can also paste or drop them)"
+          aria-label="Add pictures"
+        >
+          <ImagePlus size={18} strokeWidth={1.75} />
+        </button>
+        {footer && <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">{footer}</div>}
       </div>
 
       {isDragging && (
-        <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-blackLight/80">
-          <div className="text-lg font-bold text-white">Drop image here</div>
+        <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-blackLight/90">
+          <div className="text-sm font-semibold text-white">Drop the picture here</div>
         </div>
       )}
     </div>

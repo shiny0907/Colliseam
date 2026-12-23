@@ -1,13 +1,12 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 // components
-import { PrimaryButton } from "@/ui/standards/Buttons";
-import { BlackLightInput, PostInput, ContentBlock } from "@/ui/standards/Inputs";
+import { Hash, X } from "lucide-react";
+import { PostInput, ContentBlock } from "@/ui/standards/Inputs";
+import { avatarUrl } from "@/ui/ds";
 //
-import { avatar_link_template } from "@/lib/types/links";
 import { createPost } from "@/lib/api/posts/post";
 
 export default function QuickPost({ user_id, username, avatar_url }: { user_id: string; username: string; avatar_url: string }) {
@@ -99,72 +98,59 @@ export default function QuickPost({ user_id, username, avatar_url }: { user_id: 
   };
 
   return (
-    <div className="flex h-auto w-full items-center justify-center border-b border-blackLight pb-4">
-      <div className="flex w-3/4 flex-col items-center justify-center py-4">
-        <div className="flex w-full space-x-4">
-          <div className="pt-3">
-            <Image
-              width={40}
-              height={40}
-              src={`http://localhost:54321/storage/v1/object/public/avatars/${avatar_url}`}
-              alt={username}
-              className="h-12 w-12 rounded-full"
-            />
-          </div>
-          <div className="flex w-full flex-col space-y-3">
-            {/* Rich content editor (text + images) */}
-            <PostInput value={contentBlocks} onChange={setContentBlocks} placeholder="What's on your mind?" className="w-full" maxHeight="250px" />
-
-            <div className="flex w-full justify-between">
-              <div className="flex items-center space-x-2">
-                {isTagInputVisible ? (
-                  <div className="flex items-center space-x-2">
-                    <BlackLightInput
-                      type="text"
-                      placeholder="Add tag"
-                      value={tagInput}
-                      onChange={(e: any) => setTagInput(e.target.value)}
-                      onKeyDown={(e: any) => e.key === "Enter" && addTag()}
-                      className="w-32 rounded-full border border-blackLighter px-2 py-1"
-                    />
-                    <PrimaryButton onClick={addTag} className="ml-1 px-2 py-1 text-sm">
-                      Add
-                    </PrimaryButton>
-                  </div>
-                ) : (
-                  <PrimaryButton onClick={() => setIsTagInputVisible(true)} className="font-bold">
-                    + Add Tags
-                  </PrimaryButton>
-                )}
-                <p className="text-sm font-bold text-white/50">Minimum 1</p>
-              </div>
-              <PrimaryButton
+    <div className="ds-card flex gap-3 p-4 md:gap-4 md:p-5">
+      <img src={avatarUrl(avatar_url)} alt="" className="hidden size-10 shrink-0 rounded-full bg-blackLight object-cover sm:block" />
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <PostInput
+          value={contentBlocks}
+          onChange={setContentBlocks}
+          placeholder="Share what you are building..."
+          className="w-full"
+          maxHeight="250px"
+          footer={
+            <>
+              {tags.map((tag) => (
+                <span key={tag} className="ds-tag gap-1 pr-1.5">
+                  #{tag}
+                  <button onClick={() => removeTag(tag)} className="rounded-full p-0.5 hover:bg-primary/30" aria-label={`Remove ${tag}`}>
+                    <X size={12} strokeWidth={2.5} />
+                  </button>
+                </span>
+              ))}
+              {isTagInputVisible ? (
+                <input
+                  autoFocus
+                  type="text"
+                  placeholder="Tag name, then Enter"
+                  value={tagInput}
+                  onChange={(e) => setTagInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") addTag();
+                    if (e.key === "Escape") setIsTagInputVisible(false);
+                  }}
+                  onBlur={() => {
+                    addTag();
+                    setIsTagInputVisible(false);
+                  }}
+                  className="h-7 w-40 rounded-full border border-blackLighter bg-black px-3 text-xs text-white outline-none placeholder:text-white/40 focus:border-primary/60"
+                />
+              ) : (
+                <button onClick={() => setIsTagInputVisible(true)} className="ds-chip transition-colors hover:bg-blackLighter hover:text-white">
+                  <Hash size={12} strokeWidth={2} /> {tags.length ? "Add tag" : "Add a tag"}
+                </button>
+              )}
+              <button
                 onClick={handleSubmit}
                 disabled={isSubmitting || contentBlocks.length === 0 || tags.length === 0}
-                className={`font-bold ${isSubmitting ? "opacity-50" : ""}`}
+                className="ds-btn ds-btn-primary ds-btn-sm ml-auto px-4"
+                title={tags.length === 0 ? "Add at least one tag" : undefined}
               >
                 {isSubmitting ? "Posting..." : "Post"}
-              </PrimaryButton>
-            </div>
-
-            {/* Display tags */}
-            {tags.length > 0 && (
-              <div className="mt-1 flex flex-wrap gap-1">
-                {tags.map((tag) => (
-                  <div key={tag} className="flex items-center rounded-full bg-blackLight px-2 py-1 text-xs">
-                    {tag}
-                    <button onClick={() => removeTag(tag)} className="ml-1 text-white/50 hover:text-white">
-                      ×
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Display error */}
-            {error && <p className="text-sm text-red-500">{error}</p>}
-          </div>
-        </div>
+              </button>
+            </>
+          }
+        />
+        {error && <p className="text-sm text-[#FF8080]">{error}</p>}
       </div>
     </div>
   );
