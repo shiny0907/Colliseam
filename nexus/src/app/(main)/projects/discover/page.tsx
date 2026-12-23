@@ -241,9 +241,10 @@ export default function Discover() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-sm text-white/60">
-              <span className="font-semibold text-white">{filtered.length}</span> {filtered.length === 1 ? "project" : "projects"}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/60">
+              <span>
+              <span className="font-semibold text-white">{filtered.length}</span> {filtered.length === 1 ? "project" : "projects"}</span>
               {(topic || role || query || fitTime) && (
                 <button
                   onClick={() => {
@@ -252,18 +253,24 @@ export default function Discover() {
                     setQuery("");
                     setFitTime(false);
                   }}
-                  className="ds-link ml-3"
+                  className="ds-link"
                 >
                   Clear filters
                 </button>
               )}
               {role && prefs && (
-                <button type="button" onClick={toggleAlert} aria-pressed={watchingRole} className="ml-3 inline-flex items-center gap-1 font-medium text-[#8FB4FF] hover:text-white">
-                  {watchingRole ? <BellRing size={14} /> : <Bell size={14} />}
-                  {watchingRole ? `Watching ${role}` : `Alert me about new ${role} roles`}
+                <button
+                  type="button"
+                  onClick={toggleAlert}
+                  aria-pressed={watchingRole}
+                  title={watchingRole ? `You'll hear when a project starts looking for a ${role}. Click to stop.` : `Get a notification when a project starts looking for a ${role}`}
+                  className={twMerge("ds-chip h-7 gap-1.5 px-3 text-xs", watchingRole && "ds-chip-active")}
+                >
+                  {watchingRole ? <BellRing size={13} /> : <Bell size={13} />}
+                  Alert me about new {role} roles
                 </button>
               )}
-            </p>
+            </div>
             <Link href="/projects/create" className="text-sm text-white/60 transition-colors hover:text-white">
               Can't find the right one? <span className="ds-link">Start your own</span>
             </Link>
