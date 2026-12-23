@@ -84,10 +84,18 @@ const projects = [], project_members = [];
 let pmid = 1;
 projectDefs.forEach(([name, owner, description, tags, looking, members], i) => {
   const id = i + 1;
-  projects.push({ id, name, description, owner: U[owner], owner_username: P[U[owner]].username, private: false, tags, looking_for: looking.map(role => ({ role, count: 1 })), avatar_url: `projects/${id}/avatar.png`, thumbnail_url: `projects/${id}/thumbnail.png`, on_github: i % 2 === 0, repo_id: null, repo_name: null, budget: null, bannedUsers: [], created_at: ago(300 - i * 30) });
-  project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[owner], role: 'owner', created_at: ago(300 - i * 30) });
-  members.split(' ').forEach((m, j) => project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[m], role: j === 0 && owner === 'shiny' ? 'admin' : 'member', created_at: ago(280 - i * 30 - j * 3) }));
+  projects.push({ id, name, description, owner: U[owner], owner_username: P[U[owner]].username, private: false, tags, looking_for: looking.map(role => ({ role, count: 1 })), avatar_url: `projects/${id}/avatar.png`, thumbnail_url: `projects/${id}/thumbnail.png`, on_github: i % 2 === 0, repo_id: null, repo_name: null, budget: null, bannedUsers: [], roles: [], created_at: ago(300 - i * 30) });
+  project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[owner], role: 'owner', custom_role: null, created_at: ago(300 - i * 30) });
+  members.split(' ').forEach((m, j) => project_members.push({ id: pmid++, project_id: id, project_name: name, user_id: U[m], role: j === 0 && owner === 'shiny' ? 'admin' : 'member', custom_role: null, created_at: ago(280 - i * 30 - j * 3) }));
 });
+// StudySync's custom roles (Project settings > Roles): a design lead who runs channels and announcements,
+// and a tech lead who runs channels and reviews requests to join
+projects[0].roles = [
+  { id: 'r-design', name: 'Design lead', color: '#B794F6', perms: ['channels', 'announcements'] },
+  { id: 'r-tech', name: 'Tech lead', color: '#68D391', perms: ['channels', 'requests'] },
+];
+project_members.find(m => m.project_id === 1 && m.user_id === U.amara).custom_role = 'r-design';
+project_members.find(m => m.project_id === 1 && m.user_id === U.diego).custom_role = 'r-tech';
 
 // StudySync, the demo's own project, gets a full workspace
 const project_categories = [

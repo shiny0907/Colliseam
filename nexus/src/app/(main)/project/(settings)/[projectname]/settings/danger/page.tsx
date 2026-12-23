@@ -39,7 +39,7 @@ export default function DangerSettings() {
       });
   }, [project.id, me]);
 
-  if (role !== "owner")
+  if (role.id !== "owner")
     return <SettingsHeader title="Danger zone" description={`Only the owner of ${project.name} can transfer or delete it.`} />;
 
   const target = team.find((p) => p.id === to);
@@ -52,8 +52,8 @@ export default function DangerSettings() {
     const supabase = createClient();
     const { error } = await supabase.from("projects").update({ owner: target.id, owner_username: target.username } as any).eq("id", project.id);
     if (!error) {
-      await supabase.from("project_members").update({ role: "owner" } as any).eq("project_id", project.id).eq("user_id", target.id);
-      await supabase.from("project_members").update({ role: "admin" } as any).eq("project_id", project.id).eq("user_id", me);
+      await supabase.from("project_members").update({ role: "owner", custom_role: null } as any).eq("project_id", project.id).eq("user_id", target.id);
+      await supabase.from("project_members").update({ role: "admin", custom_role: null } as any).eq("project_id", project.id).eq("user_id", me);
     }
     setBusy(false);
     if (error) return toast.error("Couldn't transfer the project");

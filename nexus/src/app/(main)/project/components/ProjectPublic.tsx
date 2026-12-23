@@ -19,9 +19,10 @@ import PostCard, { type PostCardData } from "@/ui/ds/PostCard";
 import { ProjectIcon } from "@/ui/ds/SearchBox";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { aboutOf, fits } from "@/lib/fits";
+import { can, canOpenSettings, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
-type Member = Person & { role: string; joined: string };
+type Member = Person & { role: string; info: RoleInfo; joined: string };
 type Role = { role: string; count?: number };
 type Project = {
   id: number;
@@ -41,7 +42,7 @@ type Request = { id: number; user_id: string; status: string; created_at: string
 const REPORT_REASONS = ["Spam or a scam", "Not a real project", "Hateful or harassing", "Something else"];
 
 
-const roleLabel = (m: Member) => (m.role === "owner" ? "Owner" : m.role === "admin" ? "Admin" : "");
+const roleLabel = (m: Member) => (m.info.id === "member" ? "" : m.info.name);
 const titleOf = (p?: Person | null) => (p?.aboutme && typeof p.aboutme === "object" ? (p.aboutme.title as string) || "" : "");
 const since = (d: string) => new Date(d).toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
@@ -73,25 +74,25 @@ export default function ProjectPublic({ name }: { name: string }) {
     const proj = p as unknown as Project;
     setProject(proj);
     const [{ data: pm }, { data: q }] = await Promise.all([
-      supabase.from("project_members").select("user_id, role, created_at").eq("project_id", proj.id),
+      supabase.from("project_members").select("user_id, role, custom_role, created_at").eq("project_id", proj.id),
       supabase.from("project_questionaire").select("id, msg_from_owner, questions").eq("project_id", proj.id).maybeSingle(),
     ]);
     const rows = (pm as any[]) || [];
     const ids = rows.map((r) => r.user_id).concat(me ? [me] : []);
     const { data: people } = await supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, skills").in("id", ids);
     const byId = new Map(((people as any[]) || []).map((x) => [x.id, x as Person]));
-    const order = { owner: 0, admin: 1 } as Record<string, number>;
     setMembers(
       rows
         .filter((r) => byId.has(r.user_id))
-        .map((r) => ({ ...(byId.get(r.user_id) as Person), role: r.role, joined: r.created_at }))
-        .sort((a, b) => (order[a.role] ?? 2) - (order[b.role] ?? 2) || a.joined.localeCompare(b.joined)),
+        .map((r) => ({ ...(byId.get(r.user_id) as Person), role: r.role, info: roleOf(proj, proj.owner === r.user_id ? { role: "owner" } : r)!, joined: r.created_at }))
+        .sort((a, b) => a.info.rank - b.info.rank || a.joined.localeCompare(b.joined)),
     );
     if (me) setMyProfile(byId.get(me) || null);
     setForm((q as Questionnaire) || null);
 
     if (me) {
-      const isOwner = proj.owner === me;
+      const mineRow = rows.find((r) => r.user_id === me);
+      const isOwner = can(roleOf(proj, proj.owner === me ? { role: "owner" } : mineRow), "requests"); // can review requests
       const { data: reqs } = isOwner
         ? await supabase.from("project_questionaire_responses").select("id, user_id, status, created_at").eq("project_id", proj.id).eq("status", "pending")
         : await supabase.from("project_questionaire_responses").select("id, user_id, status, created_at, answers").eq("project_id", proj.id).eq("user_id", me).eq("status", "pending");
@@ -117,7 +118,9 @@ export default function ProjectPublic({ name }: { name: string }) {
   const owner = members.find((m) => m.role === "owner");
   const isMember = !!me && members.some((m) => m.id === me);
   const isOwner = !!me && project?.owner === me;
-  const canManage = isOwner || (!!me && members.some((m) => m.id === me && m.role === "admin"));
+  const myInfo = members.find((m) => m.id === me)?.info;
+  const canManage = can(myInfo, "settings"); // edit the project's details, roles and join questions
+  const canReview = can(myInfo, "requests");
   const roles = useMemo(() => (project?.looking_for || []).filter((r) => r?.role), [project]);
   const about = useMemo(() => aboutOf(myProfile), [myProfile]);
   const questions = form?.questions || [];
@@ -228,9 +231,9 @@ export default function ProjectPublic({ name }: { name: string }) {
   const settingsHref = `/project/${encodeURIComponent(project.name)}/settings`;
   const menu = [
     { label: "Copy link", icon: Link2, onSelect: copyLink },
-    canManage && { label: "Project settings", icon: Settings, href: settingsHref },
+    canOpenSettings(myInfo) && { label: "Project settings", icon: Settings, href: settingsHref },
     canManage && { label: "Edit join questions", icon: Pencil, href: `${settingsHref}/joining` },
-    isOwner && requests.length > 0 && { label: "Review requests", icon: Inbox, href: requestsHref },
+    canReview && requests.length > 0 && { label: "Review requests", icon: Inbox, href: requestsHref },
     mine && "separator",
     mine && { label: "Withdraw request", icon: X, onSelect: withdraw, danger: true },
     isMember && !isOwner && "separator",
@@ -307,7 +310,7 @@ export default function ProjectPublic({ name }: { name: string }) {
           </section>
 
           {/* the owner's view: people waiting */}
-          {isOwner && requests.length > 0 && (
+          {canReview && requests.length > 0 && (
             <Link href={requestsHref} className="ds-card ds-card-hover flex items-center gap-4 px-4 py-4 md:px-6">
               <span className="flex -space-x-2">
                 {requests.slice(0, 3).map((r) => (
@@ -416,7 +419,11 @@ export default function ProjectPublic({ name }: { name: string }) {
                         </span>
                         <span className="block truncate text-xs text-white/50">{titleOf(m) || `@${m.username}`}</span>
                       </span>
-                      {roleLabel(m) && <span className="ds-chip shrink-0">{roleLabel(m)}</span>}
+                      {roleLabel(m) && (
+                        <span className="ds-chip shrink-0" style={m.info.builtIn ? undefined : { color: m.info.color, background: `${m.info.color}1f` }}>
+                          {roleLabel(m)}
+                        </span>
+                      )}
                     </Link>
                   </UserHoverCard>
                 </li>

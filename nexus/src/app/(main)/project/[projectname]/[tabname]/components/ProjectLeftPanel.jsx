@@ -93,16 +93,18 @@ export default async function ProjectLeftPanel() {
 
   const { data: projectMembers, error: projectMembersError } = await supabase
     .from("project_members")
-    .select("user_id, role")
+    .select("user_id, role, custom_role")
     .eq("project_name", projectName);
   if (projectMembersError) {
     throw projectMembersError;
   }
   let userRole = "member";
+  let userCustomRole = null;
 
   projectMembers.forEach((member) => {
     if (member.user_id === user.id) {
       userRole = member.role;
+      userCustomRole = member.custom_role || null;
     }
   });
 
@@ -151,6 +153,7 @@ export default async function ProjectLeftPanel() {
         categoriesInfo={categories}
         channelsInfo={channelsInfo}
         userRole={userRole}
+        userCustomRole={userCustomRole}
         staticLinks={staticLinks}
         icons={icons}
         discussionsInfo={discussionChannelsData}

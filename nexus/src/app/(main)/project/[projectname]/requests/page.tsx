@@ -12,6 +12,7 @@ import { useUser } from "@/lib/store/zustand/user";
 import { openDirectChat } from "@/lib/openChat";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
+import { can, roleOf as projectRoleOf } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
 type Req = { id: number; user_id: string; status: string; created_at: string; updatedAt?: string; answers: string[]; person?: Person };
@@ -45,11 +46,11 @@ export default function ProjectRequests() {
   const load = useCallback(async () => {
     if (!me) return;
     const supabase = createClient();
-    const { data: p } = await supabase.from("projects").select("id, name, owner").eq("name", name).maybeSingle();
+    const { data: p } = await supabase.from("projects").select("id, name, owner, roles").eq("name", name).maybeSingle();
     if (!p) return setAllowed(false);
     setProject(p as any);
-    const { data: mine } = await supabase.from("project_members").select("role").eq("project_id", (p as any).id).eq("user_id", me).maybeSingle();
-    const ok = (p as any).owner === me || (mine as any)?.role === "admin";
+    const { data: mine } = await supabase.from("project_members").select("role, custom_role").eq("project_id", (p as any).id).eq("user_id", me).maybeSingle();
+    const ok = can(projectRoleOf(p, (p as any).owner === me ? { role: "owner" } : (mine as any)), "requests");
     setAllowed(ok);
     if (!ok) return;
     const [{ data: q }, { data: rs }] = await Promise.all([

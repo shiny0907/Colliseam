@@ -1,11 +1,11 @@
 "use client";
-// Members: everyone on the project and what they can do. The owner makes people admins; owners and admins
-// can remove members, and banning keeps someone from asking to join again.
+// Members: everyone on the project and their role. The role chip on each row changes it: the owner can give
+// any role (Admin too); people who can manage members give the others. Banning keeps someone from asking again.
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Ban, MessageCircle, Search, ShieldCheck, ShieldOff, UserMinus, UserPlus, UserRound } from "lucide-react";
+import { Ban, ChevronDown, MessageCircle, Search, Shield, UserMinus, UserPlus, UserRound } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { openDirectChat } from "@/lib/openChat";
 import { Avatar, avatarUrl } from "@/ui/ds";
@@ -14,11 +14,11 @@ import Menu, { type MenuItem } from "@/ui/ds/Menu";
 import { SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
 import InviteDialog from "@/app/(main)/project/[projectname]/[tabname]/components/InviteDialog";
 import { useProjectSettings } from "../Shell";
+import { BUILT_IN, assignment, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name: string | null; avatar_url: string | null };
-type Member = Person & { role: string; joined: string };
+type Member = Person & { role: RoleInfo; joined: string };
 const nameOf = (p: Person) => p.full_name || p.username;
-const ROLE: Record<string, string> = { owner: "Owner", admin: "Admin", member: "Member" };
 const since = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 export default function MembersSettings() {
@@ -32,17 +32,16 @@ export default function MembersSettings() {
 
   const load = useCallback(async () => {
     const supabase = createClient();
-    const { data: rows } = await supabase.from("project_members").select("user_id, role, created_at").eq("project_id", project.id);
+    const { data: rows } = await supabase.from("project_members").select("user_id, role, custom_role, created_at").eq("project_id", project.id);
     const bannedIds = (project.bannedUsers || []) as string[];
     const ids = [...((rows as any[]) || []).map((r) => r.user_id), ...bannedIds];
     const { data: people } = ids.length ? await supabase.from("profiles").select("id, username, full_name, avatar_url").in("id", ids) : { data: [] };
     const byId = new Map(((people as any[]) || []).map((p) => [p.id, p as Person]));
-    const order: Record<string, number> = { owner: 0, admin: 1 };
     setMembers(
       ((rows as any[]) || [])
         .filter((r) => byId.has(r.user_id))
-        .map((r) => ({ ...(byId.get(r.user_id) as Person), role: project.owner === r.user_id ? "owner" : r.role === "admin" ? "admin" : "member", joined: r.created_at }))
-        .sort((a, b) => (order[a.role] ?? 2) - (order[b.role] ?? 2) || nameOf(a).localeCompare(nameOf(b))),
+        .map((r) => ({ ...(byId.get(r.user_id) as Person), role: roleOf(project, project.owner === r.user_id ? { role: "owner" } : r)!, joined: r.created_at }))
+        .sort((a, b) => a.role.rank - b.role.rank || nameOf(a).localeCompare(nameOf(b))),
     );
     setBanned(bannedIds.map((id) => byId.get(id)).filter(Boolean) as Person[]);
   }, [project]);
@@ -56,12 +55,18 @@ export default function MembersSettings() {
     return (members || []).filter((m) => !t || nameOf(m).toLowerCase().includes(t) || m.username.toLowerCase().includes(t));
   }, [members, q]);
 
-  const setRole = async (m: Member, role: "admin" | "member") => {
-    const { error } = await createClient().from("project_members").update({ role } as any).eq("project_id", project.id).eq("user_id", m.id);
+  const setRole = async (m: Member, to: RoleInfo) => {
+    if (to.id === m.role.id) return;
+    const { error } = await createClient().from("project_members").update(assignment(to.id) as any).eq("project_id", project.id).eq("user_id", m.id);
     if (error) return toast.error("Couldn't change their role");
-    setMembers((ms) => ms && ms.map((x) => (x.id === m.id ? { ...x, role } : x)));
-    toast.success(role === "admin" ? `${nameOf(m)} is now an admin` : `${nameOf(m)} is a member again`);
+    setMembers((ms) => ms && ms.map((x) => (x.id === m.id ? { ...x, role: to } : x)).sort((a, b) => a.role.rank - b.role.rank || nameOf(a).localeCompare(nameOf(b))));
+    toast.success(`${nameOf(m)} is ${to.id === "member" ? "a member" : to.id === "admin" ? "an admin" : `now ${to.name}`}`);
   };
+
+  // who can change whose role: the owner, anyone's but their own; admins and roles that manage members,
+  // anyone below Admin, and they can't hand out Admin
+  const choices: RoleInfo[] = [...(myRole.id === "owner" ? [BUILT_IN.admin] : []), ...customRoles(project).map((c) => roleOf(project, { role: "member", custom_role: c.id })!), BUILT_IN.member];
+  const canManage = (m: Member) => m.id !== me && m.role.id !== "owner" && can(myRole, "members") && (myRole.id === "owner" || m.role.id !== "admin");
 
   const remove = async () => {
     if (!removing) return;
@@ -99,14 +104,10 @@ export default function MembersSettings() {
 
   const itemsFor = (m: Member): MenuItem[] => {
     const isMe = m.id === me;
-    // admins can't act on the owner or other admins; nobody acts on themselves here
-    const canAct = !isMe && m.role !== "owner" && (myRole === "owner" || m.role === "member");
+    const canAct = canManage(m);
     return [
       { label: "View profile", icon: UserRound, href: `/profile/${m.username}` },
       !isMe && { label: "Message", icon: MessageCircle, onSelect: () => message(m) },
-      myRole === "owner" && !isMe && m.role !== "owner" && "separator",
-      myRole === "owner" && !isMe && m.role === "member" && { label: "Make admin", icon: ShieldCheck, onSelect: () => setRole(m, "admin") },
-      myRole === "owner" && !isMe && m.role === "admin" && { label: "Remove admin", icon: ShieldOff, onSelect: () => setRole(m, "member") },
       canAct && "separator",
       canAct && { label: "Remove from project", icon: UserMinus, danger: true, onSelect: () => setRemoving({ m, ban: false }) },
       canAct && { label: "Remove and ban", icon: Ban, danger: true, onSelect: () => setRemoving({ m, ban: true }) },
@@ -117,7 +118,16 @@ export default function MembersSettings() {
     <>
       <SettingsHeader
         title="Members"
-        description="Admins can change settings, manage channels and review requests. Only the owner can make admins."
+        description={
+          <>
+            Change someone&apos;s role with the chip on their row. Only the owner can make admins.{" "}
+            {(myRole.id === "owner" || myRole.id === "admin") && (
+              <Link href={`/project/${encodeURIComponent(project.name)}/settings/permissions`} className="font-medium text-[#8FB4FF] hover:underline">
+                Make or edit roles
+              </Link>
+            )}
+          </>
+        }
       />
 
       <SettingsSection
@@ -143,8 +153,8 @@ export default function MembersSettings() {
         ) : (
           <ul className="-mx-2 flex flex-col">
             {shown.map((m) => (
-              <li key={m.id} data-menu-host className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white/[0.04]">
-                <Link href={`/profile/${m.username}`} className="flex min-w-0 flex-1 items-center gap-3">
+              <li key={m.id} data-menu-host className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl px-2 py-2 transition-colors hover:bg-white/[0.04]">
+                <Link href={`/profile/${m.username}`} className="order-1 flex min-w-0 flex-1 items-center gap-3">
                   <Avatar src={avatarUrl(m.avatar_url)} alt="" size="md" />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">
@@ -156,8 +166,29 @@ export default function MembersSettings() {
                     </span>
                   </span>
                 </Link>
-                {m.role !== "member" && <span className="ds-tag bg-primary/15 text-[#8FB4FF]">{ROLE[m.role]}</span>}
+                <div className="order-3 basis-full pl-[52px] empty:hidden sm:order-2 sm:basis-auto sm:pl-0">
+                {canManage(m) ? (
+                  <Menu
+                    label={`Role for ${nameOf(m)}`}
+                    context={false}
+                    width={220}
+                    trigger={
+                      <span className="flex items-center gap-1.5">
+                        <span className="size-2 rounded-full" style={{ background: m.role.color }} />
+                        {m.role.name}
+                        <ChevronDown size={13} className="text-white/50" />
+                      </span>
+                    }
+                    triggerClassName="h-7 w-auto rounded-full border border-white/10 px-2.5 text-xs font-semibold text-white/85 transition-colors hover:border-white/25 hover:bg-white/[0.04]"
+                    items={choices.map((c) => ({ label: c.name, checked: c.id === m.role.id, onSelect: () => setRole(m, c) }))}
+                  />
+                ) : (
+                  <RoleTag role={m.role} />
+                )}
+                </div>
+                <div className="order-2 sm:order-3">
                 <Menu items={itemsFor(m)} label={`Options for ${nameOf(m)}`} triggerClassName="ds-icon-btn-sm" width={220} />
+                </div>
               </li>
             ))}
             {!shown.length && <li className="ds-meta px-2 py-6 text-center">Nobody called &quot;{q}&quot; on the team.</li>}
@@ -205,5 +236,15 @@ export default function MembersSettings() {
           : `They lose access to ${project.name}'s channels, tasks and files. They can ask to join again.`}
       </Dialog>
     </>
+  );
+}
+
+// a role shown, not changeable: colored for Owner, Admin and custom roles; Member stays quiet
+function RoleTag({ role }: { role: RoleInfo }) {
+  if (role.id === "member") return null;
+  return (
+    <span className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold" style={{ background: `${role.color.slice(0, 7)}22`, color: role.color }}>
+      {role.name}
+    </span>
   );
 }

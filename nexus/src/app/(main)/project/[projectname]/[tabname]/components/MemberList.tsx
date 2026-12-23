@@ -1,12 +1,13 @@
 "use client";
-// A project's members, grouped Owner / Admins / Members. Each row has a … menu, and what it offers
-// depends on who is looking: everyone can open a profile, message and follow; the owner can make
-// someone an admin or take it away; the owner and admins can remove people below them.
+// A project's members, grouped by role: Owner, Admins, each custom role (in its color), then Members.
+// Each row has a … menu, and what it offers depends on who is looking: everyone can open a profile,
+// message and follow; people who manage members change roles (only the owner gives Admin) and remove
+// people below them.
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Flag, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, UserRound, UserCheck } from "lucide-react";
+import { Flag, MessageCircle, UserMinus, UserPlus, UserRound, UserCheck } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { openDirectChat } from "@/lib/openChat";
@@ -15,12 +16,9 @@ import Menu, { type MenuItem } from "@/ui/ds/Menu";
 import Dialog from "@/ui/ds/Dialog";
 import UserHoverCard, { forgetHoverCard } from "@/ui/ds/UserHoverCard";
 import type { Member } from "@/lib/workspace";
+import { BUILT_IN, assignment, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
-const GROUPS: { role: Member["role"]; label: string }[] = [
-  { role: "owner", label: "Owner" },
-  { role: "admin", label: "Admins" },
-  { role: "member", label: "Members" },
-];
+const PLURAL: Record<string, string> = { owner: "Owner", admin: "Admins", member: "Members" };
 const nameOf = (m: Member) => m.full_name || m.username;
 
 export default function MemberList({ members: initial, projectId, projectName }: { members: Member[]; projectId: number; projectName: string }) {
@@ -33,7 +31,20 @@ export default function MemberList({ members: initial, projectId, projectName }:
   const [menuFor, setMenuFor] = useState<string | null>(null);
   useEffect(() => setMembers(initial), [initial]);
 
-  const myRole = members.find((m) => m.id === me?.id)?.role;
+  const mine = members.find((m) => m.id === me?.id)?.roleInfo;
+  const [project, setProject] = useState<{ roles?: unknown } | null>(null);
+  useEffect(() => {
+    supabase
+      .from("projects")
+      .select("roles")
+      .eq("id", projectId)
+      .maybeSingle()
+      .then(({ data }) => setProject((data as any) || null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [projectId]);
+  const choices: RoleInfo[] = [...(mine?.id === "owner" ? [BUILT_IN.admin] : []), ...customRoles(project).map((c) => roleOf(project, { role: "member", custom_role: c.id })!), BUILT_IN.member];
+  // the owner manages anyone; others who manage members, anyone below Admin; never yourself or the owner
+  const canManage = (m: Member) => m.id !== me?.id && m.roleInfo.id !== "owner" && can(mine, "members") && (mine?.id === "owner" || m.roleInfo.id !== "admin");
 
   useEffect(() => {
     if (!me?.id) return;
@@ -45,11 +56,13 @@ export default function MemberList({ members: initial, projectId, projectName }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me?.id]);
 
-  const setRole = async (m: Member, role: Member["role"]) => {
-    const { error } = await supabase.from("project_members").update({ role }).eq("project_id", projectId).eq("user_id", m.id);
+  const setRole = async (m: Member, to: RoleInfo) => {
+    if (to.id === m.roleInfo.id) return;
+    const a = assignment(to.id);
+    const { error } = await supabase.from("project_members").update(a as any).eq("project_id", projectId).eq("user_id", m.id);
     if (error) return toast.error("Couldn't change their role");
-    setMembers((ms) => ms.map((x) => (x.id === m.id ? { ...x, role } : x)));
-    toast.success(role === "admin" ? `${nameOf(m)} is now an admin` : `${nameOf(m)} is no longer an admin`);
+    setMembers((ms) => ms.map((x) => (x.id === m.id ? { ...x, role: a.role as Member["role"], roleInfo: to } : x)));
+    toast.success(`${nameOf(m)} is ${to.id === "member" ? "a member" : to.id === "admin" ? "an admin" : `now ${to.name}`}`);
     router.refresh();
   };
 
@@ -86,16 +99,14 @@ export default function MemberList({ members: initial, projectId, projectName }:
 
   const itemsFor = (m: Member): MenuItem[] => {
     const self = m.id === me?.id;
-    const canRemove = !self && m.role !== "owner" && (myRole === "owner" || (myRole === "admin" && m.role === "member"));
+    const canRemove = canManage(m);
     const follows = following.has(m.id);
     return [
       { label: "View profile", icon: UserRound, href: `/profile/${m.username}` },
       !self && { label: "Message", icon: MessageCircle, onSelect: () => message(m) },
       !self && { label: follows ? "Unfollow" : "Follow", icon: follows ? UserCheck : UserPlus, onSelect: () => follow(m) },
-      myRole === "owner" && m.role === "member" && "separator",
-      myRole === "owner" && m.role === "member" && { label: "Make admin", icon: ShieldCheck, hint: "Can manage channels and requests", onSelect: () => setRole(m, "admin") },
-      myRole === "owner" && m.role === "admin" && "separator",
-      myRole === "owner" && m.role === "admin" && { label: "Remove admin", icon: ShieldOff, onSelect: () => setRole(m, "member") },
+      canRemove && "separator",
+      ...(canRemove ? choices.map((c) => ({ label: c.name, checked: c.id === m.roleInfo.id, onSelect: () => setRole(m, c) })) : []),
       (canRemove || !self) && "separator",
       canRemove && { label: "Remove from project", icon: UserMinus, danger: true, onSelect: () => setRemoving(m) },
       !self && { label: "Report", icon: Flag, danger: true, onSelect: () => toast.success("Thanks for reporting. We'll take a look.") },
@@ -104,13 +115,13 @@ export default function MemberList({ members: initial, projectId, projectName }:
 
   return (
     <div className="flex flex-col gap-5">
-      {GROUPS.map(({ role, label }) => {
-        const list = members.filter((m) => m.role === role);
-        if (!list.length) return null;
+      {[...new Map(members.map((m) => [m.roleInfo.id, m.roleInfo])).values()].map((role) => {
+        const list = members.filter((m) => m.roleInfo.id === role.id);
         return (
-          <section key={role} className="flex flex-col gap-1">
-            <h3 className="ds-overline px-2 pb-1">
-              {label} <span className="text-white/35">{list.length}</span>
+          <section key={role.id} className="flex flex-col gap-1">
+            <h3 className="ds-overline flex items-center gap-1.5 px-2 pb-1" style={role.builtIn ? undefined : { color: role.color }}>
+              {!role.builtIn && <span className="size-1.5 rounded-full" style={{ background: role.color }} />}
+              {PLURAL[role.id] || role.name} <span className="text-white/35">{list.length}</span>
             </h3>
             {list.map((m) => (
               <div key={m.id} data-menu-host className="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-blackLight">

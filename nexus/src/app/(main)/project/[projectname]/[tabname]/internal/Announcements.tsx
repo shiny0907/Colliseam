@@ -11,6 +11,7 @@ import type { Member } from "@/lib/workspace";
 import { Avatar, avatarUrl, EmptyState } from "@/ui/ds";
 import Menu from "@/ui/ds/Menu";
 import Dialog from "@/ui/ds/Dialog";
+import { can } from "@/lib/projectRoles";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 
 type Post = { id: string; user_id: string; content: string; created_at: string };
@@ -28,8 +29,7 @@ export default function Announcements({ projectId, items, members }: { projectId
   const [draft, setDraft] = useState("");
   const [deleting, setDeleting] = useState<Post | null>(null);
   const M = new Map(members.map((m) => [m.id, m]));
-  const myRole = members.find((m) => m.id === me?.id)?.role;
-  const canPost = myRole === "owner" || myRole === "admin";
+  const canPost = can(members.find((m) => m.id === me?.id)?.roleInfo, "announcements");
 
   const post = async () => {
     const content = text.trim();

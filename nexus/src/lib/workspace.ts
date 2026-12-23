@@ -1,6 +1,7 @@
 // Server helpers for a project's workspace: one channel's details, and the project's members with
-// their profiles, owner first, then admins, then everyone else.
+// their profiles and roles: owner first, then admins, then custom roles (lib/projectRoles), then everyone else.
 import { createClient } from "@/utils/supabase/server";
+import { roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 export type Member = {
   id: string;
@@ -8,11 +9,10 @@ export type Member = {
   full_name: string | null;
   avatar_url: string | null;
   title: string | null;
-  role: "owner" | "admin" | "member";
+  role: "owner" | "admin" | "member"; // access level
+  roleInfo: RoleInfo; // what they show as and can do: Owner, Admin, a custom role, or Member
   joined: string | null;
 };
-
-const RANK = { owner: 0, admin: 1, member: 2 } as const;
 
 export async function channelInfo(id: number) {
   const supabase = await createClient();
@@ -22,7 +22,10 @@ export async function channelInfo(id: number) {
 
 export async function projectMembers(projectId: number): Promise<Member[]> {
   const supabase = await createClient();
-  const { data: rows } = await supabase.from("project_members").select("user_id, role, created_at").eq("project_id", projectId);
+  const [{ data: rows }, { data: project }] = await Promise.all([
+    supabase.from("project_members").select("user_id, role, custom_role, created_at").eq("project_id", projectId),
+    supabase.from("projects").select("owner, roles").eq("id", projectId).maybeSingle(),
+  ]);
   const ids = (rows || []).map((r: any) => r.user_id);
   if (!ids.length) return [];
   const { data: profiles } = await supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme").in("id", ids);
@@ -31,11 +34,12 @@ export async function projectMembers(projectId: number): Promise<Member[]> {
     .map((r: any) => {
       const p: any = byId.get(r.user_id);
       if (!p) return null;
-      const role = (["owner", "admin"].includes(r.role) ? r.role : "member") as Member["role"];
-      return { id: p.id, username: p.username, full_name: p.full_name, avatar_url: p.avatar_url, title: p.aboutme?.title || null, role, joined: r.created_at || null };
+      const role = ((project as any)?.owner === r.user_id ? "owner" : ["owner", "admin"].includes(r.role) ? r.role : "member") as Member["role"];
+      const roleInfo = roleOf(project, { role, custom_role: r.custom_role })!;
+      return { id: p.id, username: p.username, full_name: p.full_name, avatar_url: p.avatar_url, title: p.aboutme?.title || null, role, roleInfo, joined: r.created_at || null };
     })
     .filter(Boolean)
-    .sort((a: any, b: any) => RANK[a.role as Member["role"]] - RANK[b.role as Member["role"]] || (a.full_name || a.username).localeCompare(b.full_name || b.username)) as Member[];
+    .sort((a: any, b: any) => a.roleInfo.rank - b.roleInfo.rank || a.roleInfo.name.localeCompare(b.roleInfo.name) || (a.full_name || a.username).localeCompare(b.full_name || b.username)) as Member[];
 }
 
 export type ProjectTask = {

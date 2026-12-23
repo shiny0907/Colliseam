@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { can, canOpenSettings, roleOf } from "@/lib/projectRoles";
 import { ChevronDown, Flag, Inbox, Link2, LogOut, Pencil, Plus, Trash2, ExternalLink, UserPlus, FolderPlus, Settings } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
@@ -49,6 +50,7 @@ interface Props {
   categoriesInfo: Category[];
   channelsInfo: Channel[];
   userRole: string;
+  userCustomRole?: string | null;
   staticLinks: StaticLink[];
   loaded?: boolean;
   icons?: any;
@@ -101,13 +103,16 @@ function ChannelRow({ channel, category, project, active, canManage, onRename, o
   );
 }
 
-export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, userRole, staticLinks }: Props) {
+export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, userRole, userCustomRole, staticLinks }: Props) {
   const router = useRouter();
   const pathname = usePathname() || "";
   const search = useSearchParams();
   const { user } = useUser();
   const project = projectInfo?.name || "";
-  const canManage = ["owner", "admin", "moderator"].includes(userRole);
+  // what your role lets you do here (lib/projectRoles): custom roles can manage channels, review requests...
+  const mine = roleOf(projectInfo, { role: userRole, custom_role: userCustomRole });
+  const canManage = can(mine, "channels");
+  const canReview = can(mine, "requests");
   const tab = decodeURIComponent(pathname.split("/")[3] || "").toLowerCase();
   // a discussion thread names its channel in c (its id is the thread's chat)
   const activeId = search?.get("c") || search?.get("id") || "";
@@ -129,14 +134,14 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
 
   const [requests, setRequests] = useState(0);
   useEffect(() => {
-    if (!["owner", "admin"].includes(userRole) || !projectInfo?.id) return;
+    if (!canReview || !projectInfo?.id) return;
     createClient()
       .from("project_questionaire_responses")
       .select("id")
       .eq("project_id", Number(projectInfo.id))
       .eq("status", "pending")
       .then(({ data }) => setRequests((data || []).length));
-  }, [userRole, projectInfo?.id]);
+  }, [canReview, projectInfo?.id]);
 
   const byCategory = useMemo(() => {
     const m = new Map<string, Channel[]>();
@@ -176,8 +181,8 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
     { label: "Project page", icon: ExternalLink, href: `/project/${encodeURIComponent(project)}` },
     { label: "Invite people", icon: UserPlus, onSelect: () => setInviting(true) },
     { label: "Copy invite link", icon: Link2, onSelect: copyInvite },
-    ["owner", "admin"].includes(userRole) && { label: "Requests to join", icon: Inbox, href: `/project/${encodeURIComponent(project)}/requests`, hint: requests ? `${requests} waiting` : undefined },
-    ["owner", "admin"].includes(userRole) && { label: "Project settings", icon: Settings, href: `/project/${encodeURIComponent(project)}/settings` },
+    canReview && { label: "Requests to join", icon: Inbox, href: `/project/${encodeURIComponent(project)}/requests`, hint: requests ? `${requests} waiting` : undefined },
+    canOpenSettings(mine) && { label: "Project settings", icon: Settings, href: `/project/${encodeURIComponent(project)}/settings` },
     canManage && "separator",
     canManage && { label: "New channel", icon: Plus, onSelect: () => setNewChannel(String(categoriesInfo?.[0]?.id ?? "")) },
     canManage && { label: "New category", icon: FolderPlus, onSelect: () => setNewCategory(true) },

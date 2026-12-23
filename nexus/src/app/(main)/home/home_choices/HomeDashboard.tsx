@@ -10,6 +10,7 @@ import { avatarUrl } from "@/ui/ds";
 import { dueParts, TaskList } from "@/ui/ds/Tasks";
 import { ProjectIcon } from "@/ui/ds/SearchBox";
 import ShowMore from "@/app/(main)/home/components/ShowMore";
+import { can, roleOf } from "@/lib/projectRoles";
 
 export const dynamic = "force-dynamic";
 
@@ -27,10 +28,10 @@ export default async function HomeDashboard() {
 
   const [{ data: profile }, { data: mine }, { tasks }] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", me).maybeSingle(),
-    supabase.from("project_members").select("project_id, role").eq("user_id", me),
+    supabase.from("project_members").select("project_id, role, custom_role").eq("user_id", me),
     getTasksByUserID(me),
   ]);
-  const roleIn = new Map(((mine as any[]) || []).map((m) => [m.project_id, m.role as string]));
+  const roleIn = new Map(((mine as any[]) || []).map((m) => [m.project_id, m as { role: string; custom_role: string | null }]));
   const ids = [...roleIn.keys()];
 
   const [{ data: all }, { data: teams }, { data: waiting }] = await Promise.all([
@@ -51,7 +52,8 @@ export default async function HomeDashboard() {
   const countFor = (name: string) => open.filter((t) => t.project === name).length;
 
   // requests waiting in projects you own or run
-  const canReview = projects.filter((p) => ["owner", "admin"].includes(roleIn.get(p.id) || ""));
+  const infoIn = (p: Project) => roleOf(p, (p as any).owner === me ? { role: "owner" } : roleIn.get(p.id));
+  const canReview = projects.filter((p) => can(infoIn(p), "requests"));
   const requests = canReview.map((p) => ({ p, n: ((waiting as any[]) || []).filter((w) => w.project_id === p.id).length })).filter((r) => r.n > 0);
 
   // projects you're not on, roles that fit you first
@@ -148,7 +150,6 @@ export default async function HomeDashboard() {
               const team = teamOf(p.id);
               const next = nextFor(p.name);
               const d = dueParts(next?.time);
-              const role = roleIn.get(p.id);
               const n = countFor(p.name);
               return (
                 <Link key={p.id} href={`/project/${enc(p.name)}/dashboard`} className="ds-card ds-card-hover flex flex-col gap-4 p-4">
@@ -157,7 +158,7 @@ export default async function HomeDashboard() {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold text-white">{p.name}</span>
                       <span className="block text-xs text-white/50">
-                        {role === "owner" ? "Owner" : role === "admin" ? "Admin" : "Member"} · {n} {n === 1 ? "task" : "tasks"} for you
+                        {infoIn(p)?.name || "Member"} · {n} {n === 1 ? "task" : "tasks"} for you
                       </span>
                     </span>
                   </span>
