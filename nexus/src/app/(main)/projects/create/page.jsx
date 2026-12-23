@@ -18,6 +18,7 @@ import Select from "@/ui/ds/Select";
 
 // import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
 import { addProjectMember } from "@/utils/processes/projectFunctions";
+import { sendProjectAlerts } from "@/lib/social";
 
 // Force dynamic rendering to prevent build-time Supabase errors
 export const dynamic = "force-dynamic";
@@ -231,7 +232,8 @@ export default function CreateProject() {
       data: { user },
       error: userError,
     } = await supabase.auth.getUser();
-    const { data: myProfile } = await supabase.from("profiles").select("username").eq("id", user?.id).maybeSingle();
+    const { data: myProfile } = await supabase.from("profiles").select("username, avatar_url").eq("id", user?.id).maybeSingle();
+    let madeRow = null;
     try {
       const { data: made, error: createProjectError } = await supabase
         .from("projects")
@@ -255,6 +257,7 @@ export default function CreateProject() {
         createProjectErrorRef.current = createProjectError;
         throw createProjectError;
       }
+      madeRow = made?.[0] || null;
       console.log("Create Questionaire reached");
       await createQuestionaire(made?.[0]?.id);
 
@@ -282,6 +285,9 @@ export default function CreateProject() {
       }
     }
     await addProjectMember(projectName, null, user?.id, "owner");
+    // people watching for these roles hear about the new project
+    if (madeRow && user?.id)
+      await sendProjectAlerts(madeRow, roles.map((r) => r.role), { id: user.id, username: myProfile?.username || "", avatar_url: myProfile?.avatar_url }).catch(() => 0);
 
     router.push(`/project/${projectName}`);
     // await createProjectMessageTable(projectName + "_project_groupchat", projectName);

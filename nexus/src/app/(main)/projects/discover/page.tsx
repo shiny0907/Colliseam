@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, Github, Search, SlidersHorizontal, UsersRound, X, Clock } from "lucide-react";
+import { ArrowRight, Bell, BellRing, Github, Search, SlidersHorizontal, UsersRound, X, Clock } from "lucide-react";
+import { usePrefs } from "@/lib/prefs";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
@@ -48,6 +49,23 @@ export default function Discover() {
   const [pickedTags, setPickedTags] = useState<string[]>([]);
   const [topic, setTopic] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
+  // project alerts: watch the picked role to hear about new openings (Settings > Notifications lists them)
+  const { prefs, load: loadPrefs, save: savePrefs } = usePrefs();
+  const myId = useUser((s) => s.user?.id);
+  useEffect(() => {
+    if (myId) loadPrefs(myId);
+  }, [myId, loadPrefs]);
+  const watchingRole = !!role && !!prefs?.alerts.some((a) => a.toLowerCase() === role.toLowerCase());
+  const toggleAlert = async () => {
+    if (!role || !prefs) return;
+    const alerts = watchingRole ? prefs.alerts.filter((a) => a.toLowerCase() !== role.toLowerCase()) : [...prefs.alerts, role].slice(-10);
+    try {
+      await savePrefs({ alerts });
+      toast.success(watchingRole ? `Stopped watching ${role}` : `We'll tell you when a project starts looking for a ${role}`);
+    } catch {
+      toast.error("Couldn't save that. Try again.");
+    }
+  };
   // only teams taking people, unless you ask for all; and optionally only ones your hours fit
   const [showAll, setShowAll] = useState(false);
   const [fitTime, setFitTime] = useState(false);
@@ -237,6 +255,12 @@ export default function Discover() {
                   className="ds-link ml-3"
                 >
                   Clear filters
+                </button>
+              )}
+              {role && prefs && (
+                <button type="button" onClick={toggleAlert} aria-pressed={watchingRole} className="ml-3 inline-flex items-center gap-1 font-medium text-[#8FB4FF] hover:text-white">
+                  {watchingRole ? <BellRing size={14} /> : <Bell size={14} />}
+                  {watchingRole ? `Watching ${role}` : `Alert me about new ${role} roles`}
                 </button>
               )}
             </p>

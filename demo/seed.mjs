@@ -46,6 +46,10 @@ for (const [key, username, full_name, bio, skills] of people) {
   });
 }
 const P = Object.fromEntries(profiles.map(p => [p.id, p]));
+// project alerts (Settings > Notifications): roles people watch
+const watch = (username, alerts) => { const p = profiles.find(x => x.username === username); if (p) p.settings = { ...(p.settings || {}), alerts }; };
+watch(DEMO_USER.username, ['Product Designer', 'Data Visualization']);
+watch('bencarter', ['UX Researcher', 'Product Designer']);
 const users = profiles.map(p => ({ id: p.id, username: p.username, email: p.uemail, status: 'active', subscription: p.id === U.shiny ? 'pro' : 'free', num_prompts: 0, total_tokens_used: '0', estimated_costs: '0', role_id: p.admin ? 'role-admin' : 'role-user', metadata: {}, last_active: ago(0, 1), created_at: p.created_at, updated_at: p.updated_at }));
 const roles = [
   { id: 'role-admin', name: 'admin', description: 'Administrator', permissions: { all: true }, created_at: ago(400), updated_at: ago(400) },
@@ -327,6 +331,7 @@ const notifications = [
   note('task_assigned', 'diego', 'Task assigned', 'You were assigned "Weekly availability heat map"', 2, { entity_id: '2', entity_type: 'task' }),
   note('mention', 'amara', 'Mentioned you', 'amaraux mentioned you in Design Discussion', 3),
   note('follow', 'hana', 'New follower', 'hanasato started following you', 5),
+  note('project_match', 'hana', 'Project alert', 'EcoTrack opened a role you watch: Data Visualization', 4, { entity_id: '6', entity_type: 'project', action_url: '/project/EcoTrack' }),
 ];
 
 // ---------- joining projects ----------

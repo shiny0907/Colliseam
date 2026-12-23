@@ -11,6 +11,7 @@ import { createClient } from "@/utils/supabase/client";
 import { SaveBar, SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
 import Select from "@/ui/ds/Select";
 import { customRoles } from "@/lib/projectRoles";
+import { sendProjectAlerts } from "@/lib/social";
 import { useProjectSettings, type Role } from "../Shell";
 
 const SUGGESTED = ["UI/UX Designer", "Product Designer", "Frontend Developer", "Backend Developer", "Full-stack Developer", "Mobile Developer", "UX Researcher", "Product Manager", "Graphic Designer", "Data Scientist"];
@@ -19,7 +20,7 @@ const MAX_SPOTS = 9;
 
 export default function RolesSettings() {
   const router = useRouter();
-  const { project, setProject } = useProjectSettings();
+  const { project, setProject, me } = useProjectSettings();
   const teamRoles = useMemo(() => customRoles(project), [project]);
   const tidy = (r: Role): Role => ({ role: r.role.trim(), count: r.count || 1, ...(r.team_role && teamRoles.some((t) => t.id === r.team_role) ? { team_role: r.team_role } : {}) });
   const initial = useMemo<Role[]>(() => (project.looking_for || []).filter((r) => r?.role).map(tidy), [project]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -43,7 +44,15 @@ export default function RolesSettings() {
     setSaving(false);
     if (error) return toast.error("Couldn't save. Try again.");
     setProject({ ...project, looking_for: clean });
-    toast.success(clean.length ? "Open roles saved" : "No open roles: the project isn't looking for anyone now");
+    // roles that are new on the list alert the people watching for them
+    const before = new Set(initial.map((r) => r.role.toLowerCase()));
+    const added = clean.map((r) => r.role).filter((r) => !before.has(r.toLowerCase()));
+    let told = 0;
+    if (added.length && (project.status || "recruiting") === "recruiting" && !project.private) {
+      const { data: mine } = await createClient().from("profiles").select("username, avatar_url").eq("id", me).maybeSingle();
+      told = await sendProjectAlerts(project, added, { id: me, username: (mine as any)?.username || "", avatar_url: (mine as any)?.avatar_url }).catch(() => 0);
+    }
+    toast.success(clean.length ? `Open roles saved${told ? `. We told ${told === 1 ? "1 person who watches" : `${told} people who watch`} for ${added.length === 1 ? "that role" : "these roles"}` : ""}` : "No open roles: the project isn't looking for anyone now");
     router.refresh();
   };
 

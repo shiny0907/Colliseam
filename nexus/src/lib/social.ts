@@ -2,6 +2,7 @@
 // Small shared pieces for people reaching people: sending a notification, and blocks.
 import { createClient } from "@/utils/supabase/client";
 import { avatarUrl } from "@/ui/ds";
+import { readPrefs } from "@/lib/prefs";
 
 type Note = {
   type: "mention" | "project_match" | "endorsement" | "project_update" | "project_invite" | "message";
@@ -87,4 +88,38 @@ export async function postToGeneral(projectId: number, sender: string, content: 
   if (!chatId) return false;
   const { error } = await supabase.from("chat_messages").insert({ id: crypto.randomUUID(), content, chat_id: chatId, sender_id: sender, reply_to: null } as any);
   return !error;
+}
+
+/**
+ * Project alerts: tells everyone watching one of `roles` (Settings > Notifications) that the project is looking
+ * for it. Leaves out the team, the sender and anyone blocked either way. Returns how many people were told.
+ * (Reads profiles in the browser, fine for the demo; a real launch would do this in a database function.)
+ */
+export async function sendProjectAlerts(project: { id: number; name: string }, roles: string[], from: Note["from"]) {
+  const wanted = new Map(roles.filter(Boolean).map((r) => [r.trim().toLowerCase(), r.trim()]));
+  if (!wanted.size) return 0;
+  const supabase = createClient();
+  const [{ data: people }, { data: team }, blocked] = await Promise.all([
+    supabase.from("profiles").select("id, settings").limit(1000),
+    supabase.from("project_members").select("user_id").eq("project_id", project.id),
+    blockedIds(from.id),
+  ]);
+  const onTeam = new Set(((team as any[]) || []).map((m) => m.user_id));
+  let told = 0;
+  for (const p of (people as any[]) || []) {
+    if (p.id === from.id || onTeam.has(p.id) || blocked.has(p.id)) continue;
+    const hit = readPrefs(p.settings).alerts.map((a) => wanted.get(a.trim().toLowerCase())).find(Boolean);
+    if (!hit) continue;
+    await notify({
+      type: "project_match",
+      to: p.id,
+      from,
+      title: "Project alert",
+      content: `${project.name} opened a role you watch: ${hit}`,
+      url: `/project/${encodeURIComponent(project.name)}`,
+      entity: { type: "project", id: String(project.id) },
+    });
+    told++;
+  }
+  return told;
 }
