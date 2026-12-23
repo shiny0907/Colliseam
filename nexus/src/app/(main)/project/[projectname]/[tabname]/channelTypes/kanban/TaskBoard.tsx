@@ -244,18 +244,21 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
   };
 
   // ---------- moving around the board ----------
-  // A mouse wheel scrolls the board sideways, unless the pointer is on a column that can still scroll up or down.
+  // The mouse wheel, one direction at a time: on a column whose cards scroll, it only ever scrolls that column (from its
+  // header and Add task too, and never on into the board once the cards end); everywhere else it slides the board
+  // sideways. Shift + wheel and trackpads scroll sideways as usual.
   useEffect(() => {
     const b = boardRef.current;
     if (!b) return;
     const wheel = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || b.scrollWidth <= b.clientWidth) return;
-      const list = (e.target as HTMLElement).closest<HTMLElement>("[data-list]");
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const list = (e.target as HTMLElement).closest("[data-col]")?.querySelector<HTMLElement>("[data-list]");
       if (list && list.scrollHeight > list.clientHeight) {
-        const atTop = list.scrollTop <= 0;
-        const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
-        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atEnd)) return;
+        e.preventDefault();
+        list.scrollTop += e.deltaY;
+        return;
       }
+      if (b.scrollWidth <= b.clientWidth) return;
       const max = b.scrollWidth - b.clientWidth;
       if ((e.deltaY < 0 && b.scrollLeft <= 0) || (e.deltaY > 0 && b.scrollLeft >= max)) return;
       e.preventDefault();
