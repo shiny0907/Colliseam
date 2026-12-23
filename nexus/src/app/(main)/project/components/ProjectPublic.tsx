@@ -18,6 +18,7 @@ import Menu from "@/ui/ds/Menu";
 import PostCard, { type PostCardData } from "@/ui/ds/PostCard";
 import { ProjectIcon } from "@/ui/ds/SearchBox";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
+import { aboutOf, fits } from "@/lib/fits";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
 type Member = Person & { role: string; joined: string };
@@ -39,19 +40,6 @@ type Request = { id: number; user_id: string; status: string; created_at: string
 
 const REPORT_REASONS = ["Spam or a scam", "Not a real project", "Hateful or harassing", "Something else"];
 
-// does a role fit what you said you do? (your title, subtitle and skills)
-const FITS: [RegExp, RegExp][] = [
-  [/(?<!sound |audio |game )design|\bux\b|\bui\b/i, /design|figma|\bux\b|\bui\b|prototyp/i],
-  [/artist|illustrat|pixel/i, /illustrat|pixel|procreate|\bart\b/i],
-  [/front.?end|web/i, /react|front.?end|typescript|javascript|next|css/i],
-  [/back.?end|rust|server/i, /node|back.?end|python|rust|\bgo\b|sql|api/i],
-  [/ios|android|mobile/i, /swift|ios|mobile|react native|kotlin|flutter/i],
-  [/\bml\b|machine|data/i, /python|\bml\b|machine|data|pytorch|tensorflow/i],
-  [/sound|audio|music/i, /audio|sound|music/i],
-  [/research/i, /research|interview|usability/i],
-  [/\bqa\b|test/i, /test|\bqa\b|cypress|playwright/i],
-];
-const fits = (role: string, about: string) => !!about && FITS.some(([r, s]) => r.test(role) && s.test(about));
 
 const roleLabel = (m: Member) => (m.role === "owner" ? "Owner" : m.role === "admin" ? "Admin" : "");
 const titleOf = (p?: Person | null) => (p?.aboutme && typeof p.aboutme === "object" ? (p.aboutme.title as string) || "" : "");
@@ -130,7 +118,7 @@ export default function ProjectPublic({ name }: { name: string }) {
   const isMember = !!me && members.some((m) => m.id === me);
   const isOwner = !!me && project?.owner === me;
   const roles = useMemo(() => (project?.looking_for || []).filter((r) => r?.role), [project]);
-  const about = useMemo(() => [titleOf(myProfile), myProfile?.aboutme?.subtitle, ...(myProfile?.skills || [])].filter(Boolean).join(" "), [myProfile]);
+  const about = useMemo(() => aboutOf(myProfile), [myProfile]);
   const questions = form?.questions || [];
   const ready = (!roles.length || !!role) && questions.every((_, i) => (answers[i] || "").trim());
 
