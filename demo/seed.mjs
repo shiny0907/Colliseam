@@ -81,7 +81,7 @@ const projectDefs = [
   ['Beatboard', 'sofia', 'A shared canvas where producers drop loops, comment on timing and build tracks together.', ['Music', 'Collaboration', 'Web Audio'], ['Audio Developer'], 'leo noah'],
   ['CampusMarket', 'diego', 'A safe marketplace for students to buy, sell and swap textbooks and dorm gear.', ['Marketplace', 'Students', 'Next.js'], ['Designer', 'QA Tester'], 'jordan priya noah'],
   ['EcoTrack', 'hana', 'Track your carbon footprint with simple daily check-ins and friendly team challenges.', ['Sustainability', 'Data', 'Health'], ['Data Visualization', 'Frontend Developer'], 'amara ethan'],
-  ['Lumen Notes', 'priya', 'A markdown notes app that links ideas automatically, so your notes become a map.', ['Productivity', 'Open Source'], ['Rust Developer'], 'diego jordan'],
+  ['Lumen Notes', 'priya', 'A markdown notes app that links ideas automatically, so your notes become a map.', ['Productivity', 'Open Source'], ['Rust Developer'], 'diego jordan shiny'],
   ...moreProjects,
 ];
 const HOURS_NEEDED = ["Up to 5 hrs/week","5-10 hrs/week","10-20 hrs/week","20-30 hrs/week"];

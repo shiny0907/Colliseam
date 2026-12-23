@@ -21,7 +21,7 @@ import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { aboutOf, fits } from "@/lib/fits";
 import { fitsTime, hoursRank } from "@/lib/hours";
 import { useBlocked } from "@/lib/useBlocked";
-import { VouchDialog } from "@/ui/ds/Vouch";
+import { VouchDialog, VOUCHES_EVENT } from "@/ui/ds/Vouch";
 import { can, canOpenSettings, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
@@ -60,6 +60,22 @@ export default function ProjectPublic({ name }: { name: string }) {
   const blocked = useBlocked();
   const [vouchFor, setVouchFor] = useState<Person | null>(null);
   const [project, setProject] = useState<Project | null>(null);
+  // who you have already vouched for on this project (the finished card shows it like Following)
+  const [vouched, setVouched] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const pid = project?.id;
+    if (!me || !pid || project?.status !== "finished") return;
+    const load = () =>
+      createClient()
+        .from("endorsements")
+        .select("to_id")
+        .eq("from_id", me)
+        .eq("project_id", pid)
+        .then(({ data }) => setVouched(new Set(((data as any[]) || []).map((v) => v.to_id))));
+    load();
+    window.addEventListener(VOUCHES_EVENT, load);
+    return () => window.removeEventListener(VOUCHES_EVENT, load);
+  }, [me, project?.id, project?.status]);
   const [members, setMembers] = useState<Member[]>([]);
   const [form, setForm] = useState<Questionnaire | null>(null);
   const [mine, setMine] = useState<Request | null>(null);
@@ -384,8 +400,14 @@ export default function ProjectPublic({ name }: { name: string }) {
                     <div key={m.id} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5">
                       <Avatar src={avatarUrl(m.avatar_url)} alt="" size="sm" />
                       <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">{m.full_name || m.username}</span>
-                      <button type="button" onClick={() => setVouchFor(m)} className="ds-btn ds-btn-tertiary ds-btn-sm shrink-0">
-                        Vouch
+                      <button type="button" onClick={() => setVouchFor(m)} className="ds-btn ds-btn-tertiary ds-btn-sm shrink-0" aria-label={vouched.has(m.id) ? `Edit your vouch for ${m.full_name || m.username}` : `Vouch for ${m.full_name || m.username}`}>
+                        {vouched.has(m.id) ? (
+                          <>
+                            <Check size={14} strokeWidth={2.5} /> Vouched
+                          </>
+                        ) : (
+                          "Vouch"
+                        )}
                       </button>
                     </div>
                   ))}
