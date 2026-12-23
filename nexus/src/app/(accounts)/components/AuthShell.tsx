@@ -13,7 +13,21 @@ const POINTS = [
   { icon: FolderKanban, text: "Build it together: chat, tasks and files in one place" },
 ];
 
-export default function AuthShell({ headline, back = "/", children }: { headline: ReactNode; back?: string; children: ReactNode }) {
+export default function AuthShell({
+  headline,
+  back = "/",
+  nav,
+  wide = false,
+  children,
+}: {
+  headline: ReactNode;
+  back?: string;
+  /** Replaces the Back link (setup has Sign out there instead). */
+  nav?: ReactNode;
+  /** A wider column that starts at the top, for steps whose height changes (setup). */
+  wide?: boolean;
+  children: ReactNode;
+}) {
   // the bright spot drifts toward the pointer
   const bubble = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -85,14 +99,16 @@ export default function AuthShell({ headline, back = "/", children }: { headline
 
       <section className="flex min-w-0 flex-1 flex-col px-5 py-4 sm:px-10 sm:py-6">
         <nav className="flex items-center justify-between">
-          <Link href={back} className="ds-btn ds-btn-ghost -ml-3 px-3">
-            <ArrowLeft size={16} strokeWidth={2} /> Back
-          </Link>
+          {nav ?? (
+            <Link href={back} className="ds-btn ds-btn-ghost -ml-3 px-3">
+              <ArrowLeft size={16} strokeWidth={2} /> Back
+            </Link>
+          )}
           <Link href="/" aria-label="Colliseam home">
             <Image src={ColliseamLogo} width={140} alt="Colliseam" priority />
           </Link>
         </nav>
-        <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">{children}</div>
+        <div className={wide ? "mx-auto flex w-full max-w-[560px] flex-1 flex-col py-8 lg:pt-[9vh]" : "mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10"}>{children}</div>
       </section>
     </main>
   );

@@ -89,7 +89,7 @@ export default function Select({ value, onChange, options, label, className }: {
         onKeyDown={key}
         className={twMerge("ds-input flex w-full cursor-pointer items-center justify-between gap-3 text-left", open && "border-primary/60")}
       >
-        <span className="truncate">{current?.label ?? label}</span>
+        <span className={twMerge("truncate", !current && "text-white/45")}>{current?.label ?? label}</span>
         <ChevronDown size={16} className={twMerge("shrink-0 text-white/50 transition-transform", open && "rotate-180")} />
       </button>
       {open &&

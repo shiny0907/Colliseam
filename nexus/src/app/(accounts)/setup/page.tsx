@@ -1,696 +1,470 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
-import Image from "next/image";
-import { Select, SelectItem } from "@heroui/react";
-import { createClient } from "@/utils/supabase/client";
-import { storeUserSetupMetrics } from "@/lib/api/user/user_metrics";
-
-import Default from "public/images/default-jobs.jpg";
-import ConnectedNodes from "public/icons/profile-connected_nodes.svg";
-import AngledBrackets from "public/icons/profile-angled_brackets.svg";
-import ProfilePlus from "public/icons/profile-plus_w_circle.svg";
-import { availableTags } from "@/utils/data/tags";
-import { availableSkills } from "@/utils/data/skills";
-import { IoIosSearch } from "react-icons/io";
-import { toast } from "sonner";
+// Setting up a profile, right after signing up: who you are, what you do, what you're here for, then the skills
+// and topics that matching runs on. Same frame as signing in. Every answer lands where the rest of the app
+// reads it: the profile's title and time (Explore > People, Discover's "Fits my time"), skills, and the
+// interest metrics that recommendations use.
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { BlueLoadingSpinner } from "@/ui/Loading";
+import { toast } from "sonner";
+import { Check, Code2, ImagePlus, Loader2, LogOut, PenTool, Plus, Rocket, Search, Sparkles, UsersRound, X } from "lucide-react";
+import AuthShell, { AuthField } from "../components/AuthShell";
+import Select from "@/ui/ds/Select";
+import { ProjectAvatar } from "@/ui/standards/Cards";
+import { avatarUrl } from "@/ui/ds";
+import { createClient } from "@/utils/supabase/client";
 import { updateProfileAvatar } from "@/lib/api/user/profile";
+import { storeUserSetupMetrics } from "@/lib/api/user/user_metrics";
+import { availableSkills } from "@/utils/data/skills";
+import { availableTags } from "@/utils/data/tags";
+import { HOURS } from "@/lib/hours";
+
+const ROLES = [
+  {
+    value: "Designer",
+    icon: PenTool,
+    blurb: "Product, UI, UX, visual, motion",
+    specialties: ["Product Designer", "UI Designer", "UX Designer", "UX Researcher", "Graphic Designer", "Motion Designer", "3D Designer", "Pixel Artist"],
+    skills: ["Figma", "Prototyping", "Wireframing", "User Research", "Design Systems", "Interaction Design", "Visual Design", "Usability Testing", "Typography", "Illustration", "Motion Design", "Accessibility"],
+  },
+  {
+    value: "Developer",
+    icon: Code2,
+    blurb: "Web, mobile, backend, games, ML",
+    specialties: ["Frontend Developer", "Backend Developer", "Full Stack Developer", "Mobile Developer", "iOS Developer", "Game Developer", "ML Engineer", "DevOps Engineer"],
+    skills: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python", "SQL", "Git", "Tailwind CSS", "Swift", "Kotlin", "Docker"],
+  },
+  {
+    value: "Other",
+    label: "Something else",
+    icon: Sparkles,
+    blurb: "Product, data, sound, writing",
+    specialties: ["Product Manager", "Data Analyst", "Sound Designer", "Writer", "Marketing", "QA Tester", "Community Manager"],
+    skills: ["Product Management", "Project Management", "Data Analysis", "Copywriting", "Marketing", "User Research", "Agile", "Notion", "Communication", "Leadership"],
+  },
+];
+
+const YEARS = [
+  { value: "0", label: "Just starting out" },
+  { value: "1", label: "1 year" },
+  { value: "2", label: "2 years" },
+  { value: "3", label: "3 years" },
+  { value: "4", label: "4 years" },
+  { value: "5", label: "5 to 9 years" },
+  { value: "10", label: "10 years or more" },
+];
+
+const GOALS = [
+  { value: "Create Projects", icon: Rocket, title: "Start a project", text: "I have an idea and need people to build it with." },
+  { value: "Join Projects", icon: UsersRound, title: "Join a team", text: "I want to help build someone else's project." },
+  { value: "Both", icon: Sparkles, title: "Both", text: "Start my own and join others when one fits." },
+];
+
+// what a project is about, not what it's built with (tools go in skills); search reaches every tag
+const TOPICS = ["Education", "Health", "Games", "Music", "Social", "Productivity", "Sustainability", "Accessibility", "AI", "Open Source", "Mobile", "Web App", "Finance", "Art", "Food", "Outdoors", "Students", "Marketplace", "Data", "Collaboration"];
+
+const MAX_SKILLS = 15;
+const MIN_SKILLS = 3;
+const MAX_TOPICS = 10;
+const ALL_SKILLS = Array.from(new Set(availableSkills));
+const ALL_TAGS = Array.from(new Set(availableTags));
+
+type Step = "you" | "role" | "goal" | "projects" | "skills" | "topics";
+type Project = { id: number; name: string; description?: string | null; tags?: string[] | null; status?: string | null; avatar_url?: string | null; looking_for?: { role: string }[] | null };
+
+const cleanUsername = (v: string) => v.replace(/[^a-zA-Z0-9_.]/g, "").slice(0, 20);
 
 export default function SetupProfile() {
-  /*
-        Question 1: Username, Displayname, Avatar
-        Question 2: What's your Role
-            - Question 3 (2.1): What describes you best?
-        Question 4: What are you here for? (Create Project, Join Existing)
-            - Question 5 (4.1): Select Projects
-        
-        Question 6: What are your skills + years of experience? 
-        Question 7: Select tags you might be interested in.
-        Question 8: Everything is set
-    */
+  const router = useRouter();
+  const [step, setStep] = useState<Step>("you");
+  const [error, setError] = useState<ReactNode>(null);
+  const [busy, setBusy] = useState(false);
 
-  const [questionNumber, setQuestionNumber] = useState(1);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [name, setName] = useState("");
   const [username, setUsername] = useState("");
-  const [displayname, setDisplayname] = useState("");
   const [avatar, setAvatar] = useState<File | null>(null);
 
   const [role, setRole] = useState("");
-  const [roleType, setRoleType] = useState("");
-  const [developerYears, setDeveloperYears] = useState(0);
-  const [designerYears, setDesignerYears] = useState(0);
+  const [specialty, setSpecialty] = useState("");
+  const [years, setYears] = useState("");
 
-  const [projectPurpose, setProjectPurpose] = useState("");
-
-  const [projects, setProjects] = useState<any>([]);
-  const [availableProjects, setAvailableProjects] = useState<any>([]);
+  const [goal, setGoal] = useState("");
+  const [hours, setHours] = useState("");
+  const [picked, setPicked] = useState<number[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
 
   const [skills, setSkills] = useState<string[]>([]);
+  const [topics, setTopics] = useState<string[]>([]);
 
-  const [tags, setTags] = useState<string[]>([]);
+  const steps: Step[] = goal === "Create Projects" ? ["you", "role", "goal", "skills", "topics"] : ["you", "role", "goal", "projects", "skills", "topics"];
+  const index = steps.indexOf(step);
+  const last = index === steps.length - 1;
+  const roleInfo = ROLES.find((r) => r.value === role);
 
-  const [loading, setLoading] = useState(false);
+  // start from what the account already knows: a name from Google or GitHub, a username from the email
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      const u = data.user;
+      if (!u) return;
+      setUserId(u.id);
+      const meta = (u.user_metadata || {}) as Record<string, string>;
+      setName((n) => n || meta.full_name || meta.name || "");
+      setUsername((n) => n || cleanUsername(meta.user_name || meta.preferred_username || (u.email || "").split("@")[0]));
+    });
+    supabase
+      .from("projects")
+      .select("id, name, description, tags, status, avatar_url, looking_for")
+      .then(({ data }) => setProjects((data as Project[]) || []));
+  }, []);
 
-  const [created, setCreated] = useState(false);
+  // a message goes away as soon as the answer changes
+  useEffect(() => setError(null), [step, name, username, role, specialty, years, goal, skills, topics]);
 
-  async function validateQuestion() {
-    switch (questionNumber) {
-      case 1:
-        if (username.trim() === "" && displayname.trim() === "") {
-          toast.error("Please enter your Username and Display name");
-          return false;
-        }
-        if (username.trim() === "") {
-          toast.error("Please enter your Username");
-          return false;
-        } else if (displayname.trim() === "") {
-          toast.error("Please enter your Display name");
-          return false;
-        }
-
-        if (username.length < 4) {
-          toast.error("Username must be at least 4 characters long");
-          return false;
-        }
-
-        if (displayname.length < 4) {
-          toast.error("Display name must be at least 4 characters long");
-          return false;
-        }
-
-        // if (avatar === null) {
-        //   toast.error("Please upload an avatar");
-        //   return false;
-        // }
-        return true;
-      case 2:
-        if (role === "") {
-          toast.error("Please select your role");
-          return false;
-        }
-        if (role === "Developer" && developerYears === 0) {
-          toast.error("Please select your years of experience");
-          return false;
-        }
-        if (role === "Designer" && designerYears === 0) {
-          toast.error("Please select your years of experience");
-          return false;
-        }
-        return true;
-      case 3:
-        // what describes you best?
-        if (roleType === "") {
-          toast.error("Please select your role specialty.");
-          return false;
-        }
-        return true;
-      case 4:
-        // What are you here for?
-        if (projectPurpose === "") {
-          toast.error("Please select what you are here for.");
-          return false;
-        }
-        return true;
-      case 5:
-        // Select Projects
-        if (projects.length === 0) {
-          toast.error("Please select at least one project you may be interested in.");
-          return false;
-        }
-        return true;
-      case 6:
-        // Select Skills
-        if (skills.length < 1) {
-          toast.error("Please select at least 5 skills you have or want to build.");
-          return false;
-        }
-
-        return true;
-      case 7:
-        // Select Tags
-        if (tags.length < 1) {
-          toast.error("Please select at least 1 tag you might be interested in.");
-          return false;
-        }
-
-        if (tags.length > 10) {
-          toast.error("Please select at most 10 tags you might be interested in.");
-          return false;
-        }
-        return true;
-      case 8:
-        return true;
+  async function check(): Promise<ReactNode | null> {
+    switch (step) {
+      case "you": {
+        if (name.trim().length < 2) return "Add your name, at least 2 letters.";
+        if (username.length < 3) return "Pick a username, at least 3 characters.";
+        const supabase = createClient();
+        const { data } = await supabase.from("profiles").select("id").ilike("username", username).limit(1);
+        if (data?.some((p: any) => p.id !== userId)) return `@${username} is taken. Try another.`;
+        return null;
+      }
+      case "role":
+        if (!role) return "Pick what you do.";
+        if (!specialty) return "Pick the one that fits you best.";
+        if (!years) return "Add how long you've been doing it.";
+        return null;
+      case "goal":
+        if (!goal) return "Pick what you're here for.";
+        return null;
+      case "skills":
+        if (skills.length < MIN_SKILLS) return `Pick at least ${MIN_SKILLS} skills, so we can match you.`;
+        return null;
+      case "topics":
+        if (!topics.length) return "Pick at least one topic.";
+        return null;
     }
+    return null;
   }
 
-  async function back() {
-    if (questionNumber === 1) return;
-    if (!(await validateQuestion())) return;
-    setQuestionNumber((prev) => prev - 1);
-  }
   async function next() {
-    if (questionNumber === 8) return;
-    if (!(await validateQuestion())) return;
-    setQuestionNumber((prev) => prev + 1);
+    setBusy(true);
+    const problem = await check();
+    setBusy(false);
+    if (problem) return setError(problem);
+    if (last) return finish();
+    setStep(steps[index + 1]);
+    window.scrollTo({ top: 0 });
   }
-  async function submit() {
-    setLoading(true);
 
+  function back() {
+    if (index > 0) setStep(steps[index - 1]);
+  }
+
+  async function finish() {
+    setBusy(true);
     try {
       const supabase = createClient();
       const { data } = await supabase.auth.getUser();
+      const user = data.user;
+      if (!user) throw new Error("Signed out");
 
-      if (!data.user) {
-        throw new Error("User not found");
-      }
-
-      const filePath = await updateProfileAvatar(data.user.id, avatar!);
-
-      // Update user's profile with setup data
-      await supabase
+      const avatar_url = avatar ? await updateProfileAvatar(user.id, avatar) : null;
+      const n = Number(years);
+      const { error: saveError } = await supabase
         .from("profiles")
         .update({
-          display_name: displayname,
-          username: username,
-          avatar_url: filePath,
-          setup: true,
+          display_name: name.trim(),
+          full_name: name.trim(),
+          username,
+          ...(avatar_url ? { avatar_url } : {}),
           skills,
+          aboutme: { title: specialty, subtitle: skills.slice(0, 2).join(" · "), bio: "" },
+          availability: hours ? { status: "available", hours } : { status: "available" },
+          setup: true,
           updated_at: new Date().toISOString(),
         })
-        .eq("id", data?.user?.id!);
+        .eq("id", user.id);
+      if (saveError) throw saveError;
 
-      // Store detailed user metrics for personalization
-      await storeUserSetupMetrics(data?.user?.id!, {
+      // recommendations read these; a failure here shouldn't stop someone getting in
+      await storeUserSetupMetrics(user.id, {
         role,
-        roleType,
+        roleType: specialty,
         skills,
-        tags,
-        projectPurpose,
-        developerYears,
-        designerYears,
-        projects,
-      });
+        tags: topics,
+        projectPurpose: goal,
+        developerYears: role === "Developer" ? n : 0,
+        designerYears: role === "Designer" ? n : 0,
+        projects: projects.filter((p) => picked.includes(p.id)).map((p) => ({ id: p.id, name: p.name })),
+      }).catch(() => null);
 
-      toast.success("Profile updated successfully!");
-      setCreated(true);
-    } catch (error) {
-      toast.error("Error updating profile");
-      console.error(error);
-      setLoading(false);
+      toast.success(`You're all set, ${name.trim().split(" ")[0]}`);
+      router.replace("/home");
+      router.refresh();
+    } catch (e) {
+      console.error(e);
+      setError("We couldn't save your profile. Check your connection and try again.");
+      setBusy(false);
     }
   }
 
-  useEffect(() => {
-    return () => {
-      setAvatar(null);
-    };
-  }, []);
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      const supabase = createClient();
-      const { data, error } = await supabase.from("projects").select("*");
-      if (error) throw error;
-      setAvailableProjects(data);
-    };
-    fetchProjects();
-  }, [roleType === "Join Existing"]);
+  const HEADINGS: Record<Step, { title: string; text: string }> = {
+    you: { title: "Set up your profile", text: "This is how people will see you." },
+    role: { title: "What do you do?", text: "Owners look for people by this." },
+    goal: { title: "What are you here for?", text: "This decides what we show you first. You can change it any time." },
+    projects: { title: "Any of these catch your eye?", text: "Pick the ones you'd like to hear from. You can skip this." },
+    skills: { title: "What are you good at?", text: `Pick ${MIN_SKILLS} or more. Projects that need them get suggested to you.` },
+    topics: { title: "What would you like to work on?", text: `Pick up to ${MAX_TOPICS} topics.` },
+  };
 
   return (
-    <div className="flex h-screen w-full items-center justify-center">
-      <SetupModal
-        className=""
-        questionNumber={questionNumber}
-        back={back}
-        next={next}
-        submit={submit}
-        width={
-          questionNumber === 1
-            ? "30%"
-            : questionNumber === 2
-              ? "40%"
-              : questionNumber === 3
-                ? "30%"
-                : questionNumber === 4
-                  ? "40%"
-                  : questionNumber === 5
-                    ? "30%"
-                    : questionNumber === 6
-                      ? "30%"
-                      : "50%"
-        }
-        height={
-          questionNumber === 1
-            ? "75%"
-            : questionNumber === 2
-              ? "75%"
-              : questionNumber === 3
-                ? "55%"
-                : questionNumber === 4
-                  ? "75%"
-                  : questionNumber === 5
-                    ? "75%"
-                    : questionNumber === 6
-                      ? "75%"
-                      : "75%"
-        }
-        loading={loading}
-        created={created}
-      >
-        {questionNumber === 1 && (
-          <SetupNames
-            username={username}
-            displayname={displayname}
-            avatar={avatar}
-            setUsername={setUsername}
-            setDisplayname={setDisplayname}
-            setAvatar={setAvatar}
-          />
-        )}
-        {questionNumber === 2 && (
-          <SetupRoles
-            role={role}
-            roleType={roleType}
-            setRole={setRole}
-            setRoleType={setRoleType}
-            developerYears={developerYears}
-            setDeveloperYears={setDeveloperYears}
-            designerYears={designerYears}
-            setDesignerYears={setDesignerYears}
-          />
-        )}
-        {questionNumber === 3 && <SetupRoleType role={role} roleType={roleType} setRoleType={setRoleType} />}
-        {questionNumber === 4 && <SetupProjects projectPurpose={projectPurpose} setProjectPurpose={setProjectPurpose} />}
-        {questionNumber === 5 && <SetupChooseProjects availableProjects={availableProjects} projects={projects} setProjects={setProjects} />}
-        {questionNumber === 6 && <SetupSkills skills={skills} setSkills={setSkills} />}
-        {questionNumber === 7 && <SetupTags tags={tags} setTags={setTags} />}
-        {questionNumber === 8 && <SetupComplete created={created} loading={loading} username={username} />}
-      </SetupModal>
-    </div>
-  );
-}
-
-function SetupModal({
-  children,
-  className,
-  questionNumber,
-  back,
-  next,
-  submit,
-  width = "30%",
-  height = "75%",
-  loading,
-  created,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  questionNumber: number;
-  back?: () => void;
-  next?: () => void;
-  submit?: () => void;
-  width?: string;
-  height?: string;
-  loading?: boolean;
-  created?: boolean;
-}) {
-  return (
-    <div
-      className={`mx-auto rounded-xl border-blackLighter bg-blackLight/50 transition-all duration-300 ease-in-out ${className}`}
-      style={{ width, height }}
-    >
-      <div className="flex h-full flex-col px-4 py-5">
-        <div className="flex-grow">{children}</div>
-        <div className="flex justify-between">
-          <button className="rounded-full bg-blackLight px-3 py-2 text-white" onClick={back}>
-            Back
+    <AuthShell
+      headline={
+        <>
+          Tell us what
+          <br />
+          you make.
+        </>
+      }
+      wide
+      nav={
+        <form action="/auth/signout" method="post">
+          <button className="ds-btn ds-btn-ghost -ml-3 px-3">
+            <LogOut size={16} strokeWidth={2} /> Sign out
           </button>
-          <button
-            className={loading ? "disabled rounded-full bg-blackLighter px-4 py-2 text-white" : "rounded-full bg-primary px-4 py-2 text-white"}
-            onClick={questionNumber === 8 ? submit : next}
-          >
-            {questionNumber === 8 ? "Submit" : "Next"}
+        </form>
+      }
+    >
+      <div className="mb-8 flex flex-col gap-3">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          {steps.map((s, i) => (
+            <span key={s} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${i <= index ? "bg-primary" : "bg-white/15"}`} />
+          ))}
+        </div>
+        <p className="ds-overline">
+          Step {index + 1} of {steps.length}
+        </p>
+      </div>
+
+      <h1 className="text-[28px] font-bold leading-9 tracking-tight">{HEADINGS[step].title}</h1>
+      <p className="mt-1.5 text-sm leading-6 text-white/60">{HEADINGS[step].text}</p>
+
+      <form
+        className="mt-7 flex flex-col"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!busy) next();
+        }}
+        noValidate
+      >
+        {step === "you" && <You name={name} setName={setName} username={username} setUsername={setUsername} avatar={avatar} setAvatar={setAvatar} />}
+        {step === "role" && <Role role={role} setRole={setRole} specialty={specialty} setSpecialty={setSpecialty} years={years} setYears={setYears} />}
+        {step === "goal" && <Goal goal={goal} setGoal={setGoal} hours={hours} setHours={setHours} />}
+        {step === "projects" && <Projects projects={projects} specialty={specialty} related={roleInfo?.specialties || []} picked={picked} setPicked={setPicked} />}
+        {step === "skills" && <Picker key="skills" value={skills} onChange={setSkills} max={MAX_SKILLS} suggested={roleInfo?.skills || []} all={ALL_SKILLS} noun="skill" placeholder="Search skills, like Figma or React" />}
+        {step === "topics" && (
+          <Picker
+            key="topics"
+            value={topics}
+            onChange={setTopics}
+            max={MAX_TOPICS}
+            suggested={TOPICS}
+            all={ALL_TAGS}
+            noun="topic"
+            placeholder="Search topics"
+          />
+        )}
+
+        {error && (
+          <p role="alert" className="mt-5 text-[13px] leading-5 text-[#FF8080]">
+            {error}
+          </p>
+        )}
+
+        <div className="mt-8 flex items-center justify-between gap-3">
+          {index > 0 ? (
+            <button type="button" onClick={back} disabled={busy} className="ds-btn ds-btn-tertiary h-11 px-5">
+              Back
+            </button>
+          ) : (
+            <span />
+          )}
+          <button type="submit" disabled={busy} className="ds-btn ds-btn-primary h-11 min-w-[132px] px-6" aria-busy={busy}>
+            {busy && last ? (
+              <>
+                <Loader2 size={16} className="animate-spin" /> Saving
+              </>
+            ) : last ? (
+              "Finish"
+            ) : step === "projects" && !picked.length ? (
+              "Skip"
+            ) : (
+              "Continue"
+            )}
           </button>
         </div>
-      </div>
-    </div>
+      </form>
+    </AuthShell>
   );
 }
 
-function SetupNames({
+/* ---------- Step 1: name, username, photo ---------- */
+function You({
+  name,
+  setName,
   username,
-  displayname,
-  avatar,
   setUsername,
-  setDisplayname,
+  avatar,
   setAvatar,
 }: {
+  name: string;
+  setName: (v: string) => void;
   username: string;
-  displayname: string;
+  setUsername: (v: string) => void;
   avatar: File | null;
-  setUsername: (username: string) => void;
-  setDisplayname: (displayname: string) => void;
-  setAvatar: (avatar: File | null) => void;
+  setAvatar: (f: File | null) => void;
 }) {
-  const avatarEntry = useRef<HTMLInputElement | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const preview = useMemo(() => (avatar ? URL.createObjectURL(avatar) : null), [avatar]);
+  useEffect(() => () => void (preview && URL.revokeObjectURL(preview)), [preview]);
 
-  function newAvatarEntry() {
-    const selectedFile = avatarEntry.current?.files?.[0];
-    setAvatar(selectedFile || null);
-    console.log(selectedFile);
-  }
+  const choose = (f?: File) => {
+    if (!f) return;
+    if (!f.type.startsWith("image/")) return toast.error("That isn't a picture. Try a JPG or PNG.");
+    if (f.size > 5 * 1024 * 1024) return toast.error("That picture is over 5 MB. Try a smaller one.");
+    setAvatar(f);
+  };
 
   return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex w-full flex-col space-y-4">
-        <div className="w-full">
-          <h1>Welcome, Setup your profile</h1>
-        </div>
-        <div className="flex w-full justify-center">
-          <label className="group relative size-32 cursor-pointer rounded-full bg-blackLight">
-            <svg
-              className="absolute left-0 top-0 z-20 size-32 rounded-full bg-black/50 stroke-white p-12 opacity-0 duration-200 group-hover:opacity-100"
-              width="26"
-              height="26"
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M20.173 10.4274L25.573 15.8274M6.6731 29.3274L13.2221 28.0078C13.5697 27.9378 13.889 27.7666 14.1397 27.5157L28.8002 12.8472C29.5031 12.1439 29.5026 11.0039 28.7991 10.3012L25.6935 7.1991C24.9903 6.49669 23.8509 6.49717 23.1483 7.20016L8.48624 21.8702C8.23602 22.1206 8.06517 22.4392 7.99505 22.7861L6.6731 29.3274Z"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-
-            {avatar && typeof avatar === "object" && (
-              <Image
-                src={URL.createObjectURL(avatar)}
-                width={100}
-                height={100}
-                alt="Uploaded Cover Page"
-                className="absolute left-0 top-0 z-10 size-32 rounded-full object-cover"
-                onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
-              />
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-4">
+        <button type="button" onClick={() => input.current?.click()} className="group relative size-20 shrink-0 overflow-hidden rounded-full bg-blackLight" aria-label="Choose a profile photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={preview || avatarUrl(null)} alt="" className="size-full object-cover" />
+          <span className="absolute inset-0 grid place-items-center bg-black/55 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <ImagePlus size={20} strokeWidth={1.75} />
+          </span>
+        </button>
+        <div className="flex flex-col gap-2">
+          <div className="flex gap-2">
+            <button type="button" onClick={() => input.current?.click()} className="ds-btn ds-btn-tertiary ds-btn-sm">
+              {avatar ? "Change photo" : "Add a photo"}
+            </button>
+            {avatar && (
+              <button type="button" onClick={() => setAvatar(null)} className="ds-btn ds-btn-ghost ds-btn-sm">
+                Remove
+              </button>
             )}
-            {!avatar && (
-              <Image
-                src={Default}
-                width={100}
-                height={100}
-                alt="Avatar"
-                className="absolute left-0 top-0 z-10 size-32 rounded-full border-[3px] border-black"
-              />
-            )}
-
-            <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
-          </label>
-        </div>
-        <div className="w-full space-y-4">
-          <div>
-            <label htmlFor="username" className="mb-2 flex items-center text-xl font-bold">
-              Username <span className="text-xs text-gray-400">*Cannot be changed</span>
-            </label>
-            <input
-              type="text"
-              id="username"
-              value={username}
-              onChange={(e) => {
-                const value = e.target.value.replace(/[^a-zA-Z0-9_]/g, "");
-
-                setUsername(e.target.value);
-              }}
-              className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
-            />
           </div>
-          <div>
-            <label htmlFor="displayname" className="mb-2 flex items-center text-xl font-bold">
-              Display name
-            </label>
-            <input
-              type="text"
-              id="displayname"
-              value={displayname}
-              onChange={(e) => setDisplayname(e.target.value)}
-              className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
-            />
-          </div>
+          <p className="ds-caption">Optional. JPG or PNG, up to 5 MB.</p>
         </div>
+        <input ref={input} type="file" accept="image/*" className="hidden" onChange={(e) => (choose(e.target.files?.[0]), (e.target.value = ""))} />
       </div>
+
+      <AuthField id="name" label="Your name">
+        <input id="name" value={name} onChange={(e) => setName(e.target.value.slice(0, 40))} className="ds-input h-11 px-5" placeholder="Alex Kim" autoComplete="name" autoFocus />
+      </AuthField>
+
+      <AuthField id="username" label="Username" aside={<span className="ds-caption">Can&apos;t be changed later</span>}>
+        <div className="relative">
+          <span className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-white/45">@</span>
+          <input
+            id="username"
+            value={username}
+            onChange={(e) => setUsername(cleanUsername(e.target.value))}
+            className="ds-input h-11 pl-9 pr-5"
+            placeholder="alexkim"
+            autoComplete="username"
+            spellCheck={false}
+            aria-describedby="username-hint"
+          />
+        </div>
+        <p id="username-hint" className="ds-caption">
+          Letters, numbers, dots and underscores. People find you as @{username || "you"}.
+        </p>
+      </AuthField>
     </div>
   );
 }
 
-function SetupRoles({
+/* ---------- Step 2: what you do ---------- */
+function Role({
   role,
-  roleType,
   setRole,
-  setRoleType,
-  developerYears,
-  setDeveloperYears,
-  designerYears,
-  setDesignerYears,
+  specialty,
+  setSpecialty,
+  years,
+  setYears,
 }: {
   role: string;
-  roleType: string;
-  setRole: (role: string) => void;
-  setRoleType: (roleType: string) => void;
-  developerYears: number;
-  setDeveloperYears: (developerYears: number) => void;
-  designerYears: number;
-  setDesignerYears: (designerYears: number) => void;
+  setRole: (v: string) => void;
+  specialty: string;
+  setSpecialty: (v: string) => void;
+  years: string;
+  setYears: (v: string) => void;
 }) {
-  const availableYears = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
-
-  const selectRole = (role: string) => {
-    setRole(role);
-  };
-
+  const info = ROLES.find((r) => r.value === role);
   return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col">
-        <div className="w-full">
-          <h1>What's your role?</h1>
-        </div>
-        <div className="flex h-full w-full items-center justify-center space-x-4">
-          <div
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-blackLight transition-all duration-300 ease-in-out ${role === "Developer" ? "border-primary" : "border-transparent"}`}
-          >
-            <button onClick={() => selectRole("Developer")} className="flex w-full flex-1 flex-col items-center justify-center space-y-4">
-              <Image src={AngledBrackets} width={100} height={100} alt="Developer" />
-              <h2 className="text-lg font-medium">Developer</h2>
-            </button>
-
-            <div className="mb-4 w-3/4">
-              <Select
-                placeholder="Select years of experience"
-                selectedKeys={developerYears ? [developerYears.toString()] : []}
-                className="w-full"
-                onChange={(e) => setDeveloperYears(parseInt(e.target.value))}
-                renderValue={(items) => {
-                  return items.length > 0 ? (
-                    <div className="flex items-center gap-2">
-                      <div>
-                        {developerYears} {developerYears === 1 ? "year" : "years"} experience
-                      </div>
-                    </div>
-                  ) : null;
-                }}
-                classNames={{
-                  base: "w-full",
-                  trigger: "bg-blackLight/50 rounded-full py-1 min-h-0 h-auto data-[hover=true]:bg-blackLight/80",
-                  value: "text-white text-sm font-medium text-center",
-                  listbox: "bg-blackLight rounded-xl text-white",
-                  popoverContent: "bg-blackLight rounded-xl text-white",
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (role !== "Developer") selectRole("Developer");
-                }}
-              >
-                {availableYears.map((year) => (
-                  // @ts-expect-error
-                  <SelectItem key={year.toString()} value={year.toString()} className="text-white hover:bg-blackLight/50">
-                    {year} {year === 1 ? "year" : "years"}
-                  </SelectItem>
-                ))}
-              </Select>
-            </div>
-          </div>
-
-          <div
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-blackLight transition-all duration-300 ease-in-out ${role === "Designer" ? "border-primary" : "border-transparent"}`}
-          >
-            <button onClick={() => selectRole("Designer")} className="flex w-full flex-1 flex-col items-center justify-center space-y-4">
-              <Image src={ConnectedNodes} width={100} height={100} alt="Designer" />
-              <h2 className="text-lg font-medium">Designer</h2>
-            </button>
-
-            <div className="mb-4 w-3/4">
-              <Select
-                placeholder="Select years of experience"
-                selectedKeys={designerYears ? [designerYears.toString()] : []}
-                className="w-full"
-                onChange={(e) => setDesignerYears(parseInt(e.target.value))}
-                renderValue={(items) => {
-                  return items.length > 0 ? (
-                    <div className="flex items-center gap-2">
-                      <div>
-                        {designerYears} {designerYears === 1 ? "year" : "years"} experience
-                      </div>
-                    </div>
-                  ) : null;
-                }}
-                classNames={{
-                  base: "w-full",
-                  trigger: "bg-blackLight/50 rounded-full py-1 min-h-0 h-auto data-[hover=true]:bg-blackLight/80",
-                  value: "text-white text-sm font-medium text-center",
-                  listbox: "bg-blackLight rounded-xl text-white",
-                  popoverContent: "bg-blackLight rounded-xl text-white",
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (role !== "Designer") selectRole("Designer");
-                }}
-              >
-                {availableYears.map((year) => (
-                  // @ts-expect-error
-                  <SelectItem key={year.toString()} value={year.toString()} className="text-white hover:bg-blackLight/50">
-                    {year} {year === 1 ? "year" : "years"}
-                  </SelectItem>
-                ))}
-              </Select>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SetupRoleType({ role, roleType, setRoleType }: { role: string; roleType: string; setRoleType: (roleType: string) => void }) {
-  // Define role types based on selected role
-  const roleTypes =
-    role === "Developer"
-      ? ["Web Developer", "Frontend Developer", "Backend Developer", "Full Stack Developer", "Mobile Developer", "Game Developer", "DevOps Developer"]
-      : ["UI Designer", "UX Designer", "Graphic Designer", "Motion Designer", "3D Designer", "Product Designer"];
-
-  return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col">
-        <div className="w-full">
-          <h1>What describes you best?</h1>
-        </div>
-        <div className="flex h-full w-full flex-col items-center justify-center space-y-4 py-4">
-          <div className="w-full rounded-full bg-blackLight py-2 text-center text-lg font-medium">{role}</div>
-
-          <Select
-            label=""
-            placeholder="Select your specialty"
-            selectedKeys={roleType ? [roleType] : []}
-            className="w-full"
-            onChange={(e) => setRoleType(e.target.value)}
-            classNames={{
-              base: "w-full",
-              trigger: "bg-blackLight rounded-full py-2 min-h-0 h-auto data-[hover=true]:bg-blackLight/80",
-              value: "text-white text-lg font-medium text-center hover:bg-blackLight/50",
-              listbox: "bg-blackLight rounded-xl text-white ",
-              popoverContent: "bg-blackLight rounded-xl ",
+    <div className="flex flex-col gap-6">
+      <div role="radiogroup" aria-label="What you do" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {ROLES.map((r) => (
+          <ChoiceCard
+            key={r.value}
+            checked={role === r.value}
+            onSelect={() => {
+              if (role !== r.value) setSpecialty("");
+              setRole(r.value);
             }}
-          >
-            {roleTypes.map((type: any) => (
-              // @ts-expect-error
-              <SelectItem key={type} value={type} className="text-white hover:bg-blackLight/50">
-                {type}
-              </SelectItem>
-            ))}
-          </Select>
-        </div>
+            icon={r.icon}
+            title={r.label || r.value}
+            text={r.blurb}
+            compact
+          />
+        ))}
       </div>
+
+      {info && (
+        <>
+          <div className="flex flex-col gap-2.5">
+            <p className="text-sm font-medium text-white/80">Which fits you best?</p>
+            <div role="radiogroup" aria-label="Which fits you best" className="flex flex-wrap gap-2">
+              {info.specialties.map((s) => (
+                <button key={s} type="button" role="radio" aria-checked={specialty === s} onClick={() => setSpecialty(s)} className={`ds-chip h-8 px-3.5 text-[13px] ${specialty === s ? "ds-chip-active" : ""}`}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <p className="text-sm font-medium text-white/80">How long have you been doing it?</p>
+            <Select value={years} onChange={setYears} options={YEARS} label="Years of experience" className="h-11" />
+          </div>
+        </>
+      )}
     </div>
   );
 }
 
-function SetupProjects({ projectPurpose, setProjectPurpose }: { projectPurpose: string; setProjectPurpose: (projectPurpose: string) => void }) {
-  const selectChoice = (role: string) => {
-    setProjectPurpose(role);
-  };
+/* ---------- Step 3: what you're here for, and time ---------- */
+function Goal({ goal, setGoal, hours, setHours }: { goal: string; setGoal: (v: string) => void; hours: string; setHours: (v: string) => void }) {
   return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col">
-        <div className="w-full">
-          <h1>What are you here for?</h1>
-        </div>
-        <div className="flex h-full w-full items-center justify-center space-x-4">
-          <button
-            onClick={() => selectChoice("Create Projects")}
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-blackLight transition-all duration-300 ease-in-out ${projectPurpose === "Create Projects" ? "border-primary" : "border-transparent"}`}
-          >
-            <Image src={ProfilePlus} width={100} height={100} alt="Developer" />
-            <h2 className="text-lg font-medium">Create Projects</h2>
-          </button>
-          <button
-            onClick={() => selectChoice("Join Projects")}
-            className={`flex h-2/3 w-1/2 flex-col items-center justify-center space-y-4 rounded-xl border bg-blackLight transition-all duration-300 ease-in-out ${projectPurpose === "Join Projects" ? "border-primary" : "border-transparent"}`}
-          >
-            <Image src={ConnectedNodes} width={100} height={100} alt="Designer" />
-            <h2 className="text-lg font-medium">Join Existing Projects</h2>
-          </button>
-        </div>
+    <div className="flex flex-col gap-6">
+      <div role="radiogroup" aria-label="What you're here for" className="flex flex-col gap-3">
+        {GOALS.map((g) => (
+          <ChoiceCard key={g.value} checked={goal === g.value} onSelect={() => setGoal(g.value)} icon={g.icon} title={g.title} text={g.text} />
+        ))}
       </div>
-    </div>
-  );
-}
-
-function SetupChooseProjects({
-  availableProjects,
-  projects,
-  setProjects,
-}: {
-  availableProjects: any[];
-  projects: any[];
-  setProjects: (projects: any[]) => void;
-}) {
-  const toggleProject = (project: any) => {
-    // Check if project is already selected
-    const isSelected = projects.some((p) => p.id === project.id);
-
-    if (isSelected) {
-      // Remove project if already selected
-      setProjects(projects.filter((p) => p.id !== project.id));
-    } else {
-      // Add project if not selected
-      setProjects([...projects, project]);
-    }
-  };
-
-  const isProjectSelected = (project: any) => {
-    return projects.some((p) => p.id === project.id);
-  };
-
-  return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col">
-        <div className="flex w-full space-x-8">
-          <h1>
-            Select Projects <span className="text-sm text-white/50">{projects.length ? `(${projects.length})` : 0} projects selected.</span>
-          </h1>
-        </div>
-        <div className="grid h-[75%] w-full grid-flow-row grid-cols-4 items-center justify-center overflow-y-auto py-2">
-          {availableProjects.map((project) => (
-            <button
-              key={project.id}
-              onClick={() => toggleProject(project)}
-              className={`flex h-20 w-20 flex-col items-center justify-center rounded-xl border bg-blackLight p-1 transition-all duration-300 ease-in-out ${isProjectSelected(project) ? "border-primary" : "border-transparent"}`}
-            >
-              <Image
-                src={`http://localhost:54321/storage/v1/object/public/projects/${project.name}/avatar.png`}
-                width={40}
-                height={40}
-                alt={project.name}
-                className="size-10 rounded-full"
-              />
-              <h2 className="mt-1 text-xs font-medium">{project.name}</h2>
+      <div className="flex flex-col gap-2.5">
+        <p className="text-sm font-medium text-white/80">
+          Time you can give a project <span className="font-normal text-white/45">(optional)</span>
+        </p>
+        <div role="radiogroup" aria-label="Time you can give a project" className="flex flex-wrap gap-2">
+          {HOURS.map((h) => (
+            <button key={h} type="button" role="radio" aria-checked={hours === h} onClick={() => setHours(hours === h ? "" : h)} className={`ds-chip h-8 px-3.5 text-[13px] ${hours === h ? "ds-chip-active" : ""}`}>
+              {h}
             </button>
           ))}
         </div>
@@ -699,189 +473,154 @@ function SetupChooseProjects({
   );
 }
 
-function SetupSkills({ skills, setSkills }: { skills: string[]; setSkills: (skills: string[]) => void }) {
-  const [listSkills, setListSkills] = useState<string[]>(availableSkills);
-  const [query, setQuery] = useState("");
-
-  const toggleSkill = (skill: string) => {
-    // Check if skill is already selected
-    const isSelected = skills.includes(skill);
-
-    if (isSelected) {
-      // Remove skill if already selected
-      setSkills(skills.filter((s) => s !== skill));
-    } else {
-      // Add skill if not selected
-      setSkills([...skills, skill]);
-    }
-  };
-
-  const isSkillSelected = (skill: string) => {
-    return skills.includes(skill);
-  };
-
-  const updateSearchQuery = (newQuery: string) => {
-    setQuery(newQuery);
-
-    if (newQuery.trim() === "") {
-      setListSkills(availableSkills);
-      return;
-    }
-
-    const filteredSkills = availableSkills.filter((skill) => skill.toLowerCase().includes(newQuery.toLowerCase()));
-
-    setListSkills(filteredSkills);
-  };
-
+/* ---------- Step 4: projects to hear from ---------- */
+function Projects({ projects, specialty, related, picked, setPicked }: { projects: Project[]; specialty: string; related: string[]; picked: number[]; setPicked: (v: number[]) => void }) {
+  // open teams only: the ones that need exactly what you do first, then the ones that need something close
+  const open = (p: Project) => p.looking_for || [];
+  const needs = (p: Project) => open(p).find((l) => l.role === specialty) || open(p).find((l) => related.includes(l.role));
+  const rank = (p: Project) => (open(p).some((l) => l.role === specialty) ? 2 : needs(p) ? 1 : 0);
+  const list = projects.filter((p) => (p.status || "recruiting") === "recruiting").sort((a, b) => rank(b) - rank(a));
+  if (!list.length) return <p className="ds-meta">No teams are looking for people right now. You'll hear when one is.</p>;
   return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col space-y-4">
-        <div className="flex w-full items-center justify-between space-x-4">
-          <h1>
-            Skills <span className="text-sm text-white/50">{skills.length ? `(${skills.length})` : 0} skills selected.</span>
-          </h1>
-          <div className="w-1/2">
-            <nav className="flex items-center justify-between gap-5">
-              <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
-                <label className="cursor-pointer" htmlFor="searchInput">
-                  <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
-                </label>
-                <input
-                  id="searchInput"
-                  placeholder="Search"
-                  value={query}
-                  onChange={(e) => {
-                    updateSearchQuery(e.target.value);
-                  }}
-                  type="text"
-                  className="w-full flex-1 border-none bg-transparent py-2 text-sm text-white outline-none"
-                  // className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
-                />
-              </div>
-            </nav>
-          </div>
-        </div>
-        <div className="scrollbar-thin flex h-[23rem] w-full flex-col items-center overflow-y-auto">
-          <div className="flex h-full w-full flex-wrap gap-2">
-            {listSkills.map((skill) => (
-              <button
-                key={skill}
-                className={`rounded-full border bg-blackLight px-4 py-2 text-sm transition-all duration-300 ease-in-out hover:bg-blackLight/50 ${isSkillSelected(skill) ? "border-primary" : "border-transparent"}`}
-                onClick={() => toggleSkill(skill)}
-              >
-                {skill}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    <ul className="flex flex-col gap-2">
+      {list.map((p) => {
+        const on = picked.includes(p.id);
+        const need = needs(p);
+        return (
+          <li key={p.id}>
+            <button
+              type="button"
+              role="checkbox"
+              aria-checked={on}
+              onClick={() => setPicked(on ? picked.filter((id) => id !== p.id) : [...picked, p.id])}
+              className={`flex w-full items-center gap-3.5 rounded-2xl border p-3 text-left transition-colors ${on ? "border-primary bg-primary/10" : "border-blackLighter bg-[#151515] hover:border-white/20 hover:bg-blackLight"}`}
+            >
+              <ProjectAvatar name={p.name} size={44} />
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex items-center gap-2 text-sm font-semibold">
+                  {p.name}
+                  {need && (
+                    <span className="truncate text-xs font-medium text-[#4ADE80]">
+                      Needs {/^[aeio]/i.test(need.role) ? "an" : "a"} {need.role}
+                    </span>
+                  )}
+                </span>
+                {p.description && <span className="line-clamp-1 text-[13px] leading-5 text-white/55">{p.description}</span>}
+              </span>
+              <Tick on={on} square />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-function SetupTags({ tags, setTags }: { tags: string[]; setTags: (tags: string[]) => void }) {
-  const [listTags, setListTags] = useState<string[]>(availableTags);
-  const [query, setQuery] = useState("");
-
-  const toggleTag = (tag: string) => {
-    // Check if tag is already selected
-    const isSelected = tags.includes(tag);
-
-    if (isSelected) {
-      // Remove tag if already selected
-      setTags(tags.filter((s) => s !== tag));
-    } else {
-      // Add tag if not selected
-      setTags([...tags, tag]);
-    }
+/* ---------- Steps 5 and 6: skills and topics ---------- */
+function Picker({ value, onChange, max, suggested, all, noun, placeholder }: { value: string[]; onChange: (v: string[]) => void; max: number; suggested: string[]; all: string[]; noun: string; placeholder: string }) {
+  const [q, setQ] = useState("");
+  const full = value.length >= max;
+  const has = (s: string) => value.some((v) => v.toLowerCase() === s.toLowerCase());
+  const add = (s: string) => {
+    const t = s.trim();
+    if (!t || has(t) || full) return;
+    onChange([...value, t]);
+    setQ("");
   };
-
-  const isTagSelected = (tag: string) => {
-    return tags.includes(tag);
-  };
-
-  const updateSearchQuery = (newQuery: string) => {
-    setQuery(newQuery);
-
-    if (newQuery.trim() === "") {
-      setListTags(availableTags);
-      return;
-    }
-
-    const filteredTags = availableTags.filter((tag) => tag.toLowerCase().includes(newQuery.toLowerCase()));
-
-    setListTags(filteredTags);
-  };
+  const query = q.trim().toLowerCase();
+  const options = query ? all.filter((s) => s.toLowerCase().includes(query) && !has(s)).slice(0, 24) : suggested.filter((s) => !has(s));
+  const exact = all.some((s) => s.toLowerCase() === query) || has(q);
 
   return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col space-y-4">
-        <div className="flex w-full items-center justify-between space-x-4">
-          <h1>
-            Tags <span className="text-sm text-white/50">{tags.length ? `(${tags.length}/10)` : "0/10"} tags selected.</span>
-          </h1>
-          <div className="w-1/2">
-            <nav className="flex items-center justify-between gap-5">
-              <div className="flex flex-1 items-center gap-1.5 rounded-full bg-blackLight">
-                <label className="cursor-pointer" htmlFor="searchInput">
-                  <IoIosSearch className="ml-3 text-2xl text-white opacity-75" />
-                </label>
-                <input
-                  id="searchInput"
-                  placeholder="Search"
-                  value={query}
-                  onChange={(e) => {
-                    updateSearchQuery(e.target.value);
-                  }}
-                  type="text"
-                  className="w-full flex-1 border-none bg-transparent py-2 text-sm text-white outline-none"
-                  // className="w-full rounded-full border border-transparent bg-blackLight px-4 py-2 text-sm font-semibold text-white outline-none duration-300 focus:border-white/50 focus:outline-none"
-                />
-              </div>
-            </nav>
-          </div>
-        </div>
-        <div className="scrollbar-thin flex h-[23rem] w-full flex-col items-center overflow-y-auto">
-          <div className="flex h-full w-full flex-wrap gap-2">
-            {listTags.map((tag) => (
-              <button
-                key={tag}
-                className={`rounded-full border bg-blackLight px-4 py-2 text-sm transition-all duration-300 ease-in-out hover:bg-blackLight/50 ${isTagSelected(tag) ? "border-primary" : "border-transparent"}`}
-                onClick={() => toggleTag(tag)}
-              >
-                {tag}
+    <div className="flex flex-col gap-5">
+      <div className="flex min-h-8 flex-wrap items-center gap-2">
+        {value.length ? (
+          value.map((s) => (
+            <span key={s} className="ds-chip ds-chip-active h-8 pl-3.5 pr-1.5 text-[13px]">
+              {s}
+              <button type="button" onClick={() => onChange(value.filter((v) => v !== s))} className="rounded-full p-0.5 text-white/75 hover:bg-white/15 hover:text-white" aria-label={`Remove ${s}`}>
+                <X size={13} strokeWidth={2.5} />
               </button>
-            ))}
-          </div>
-        </div>
+            </span>
+          ))
+        ) : (
+          <span className="ds-meta">No {noun}s picked yet.</span>
+        )}
+        <span className="ml-auto ds-caption">
+          {value.length}/{max}
+        </span>
       </div>
-    </div>
-  );
-}
 
-function SetupComplete({ created, loading, username }: { created: boolean; loading: boolean; username: string }) {
-  const router = useRouter();
-  if (created) {
-    toast.success("Profile created successfully!");
-    router.push(`/profile/${username}`);
-  }
-  return (
-    <div className="h-full w-full text-2xl font-bold text-white transition-all duration-300 ease-in-out">
-      <div className="flex h-full w-full flex-col space-y-4">
-        <div className="flex w-full items-center justify-between space-x-4">
-          <h1>Setup Complete!</h1>
-        </div>
-        <div className="flex h-full w-full items-center justify-center">
-          {/* Check animation */}{" "}
-          {loading ? (
-            <div className="flex h-full w-full flex-col items-center justify-center space-y-2">
-              <BlueLoadingSpinner /> <p>Building your profile...</p>
-            </div>
-          ) : (
-            <p className="text-4xl">✅</p>
+      <div className="relative">
+        <Search size={17} strokeWidth={1.75} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/45" />
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              add(all.find((s) => s.toLowerCase() === query) || q);
+            }
+          }}
+          disabled={full}
+          className="ds-input h-11 pl-11 pr-5"
+          placeholder={full ? `That's the most ${noun}s you can pick` : placeholder}
+          aria-label={placeholder}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        <p className="ds-overline">{query ? "Matches" : "Suggested"}</p>
+        <div className="flex flex-wrap gap-2">
+          {options.map((s) => (
+            <button key={s} type="button" onClick={() => add(s)} disabled={full} className="ds-chip h-8 px-3.5 text-[13px] disabled:opacity-40">
+              <Plus size={13} strokeWidth={2.25} className="-ml-0.5 text-white/50" />
+              {s}
+            </button>
+          ))}
+          {query && !exact && (
+            <button type="button" onClick={() => add(q)} disabled={full} className="ds-chip h-8 px-3.5 text-[13px] disabled:opacity-40">
+              <Plus size={13} strokeWidth={2.25} className="-ml-0.5 text-white/50" />
+              Add &ldquo;{q.trim()}&rdquo;
+            </button>
           )}
+          {!options.length && !query && <span className="ds-meta">Search for more.</span>}
         </div>
       </div>
     </div>
+  );
+}
+
+/* ---------- shared pieces ---------- */
+function ChoiceCard({ checked, onSelect, icon: Icon, title, text, compact }: { checked: boolean; onSelect: () => void; icon: typeof Rocket; title: string; text: string; compact?: boolean }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={checked}
+      onClick={onSelect}
+      className={`relative flex rounded-2xl border text-left transition-colors ${compact ? "flex-row items-center gap-3 p-4 sm:flex-col sm:items-start" : "items-center gap-4 p-4"} ${
+        checked ? "border-primary bg-primary/10" : "border-blackLighter bg-[#151515] hover:border-white/20 hover:bg-blackLight"
+      }`}
+    >
+      <span className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors ${checked ? "bg-primary text-white" : "bg-blackLight text-white/80"}`}>
+        <Icon size={19} strokeWidth={1.75} />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-sm font-semibold">{title}</span>
+        <span className="text-[13px] leading-5 text-white/55">{text}</span>
+      </span>
+      <span className={compact ? "sm:absolute sm:right-3 sm:top-3" : ""}>
+        <Tick on={checked} />
+      </span>
+    </button>
+  );
+}
+
+function Tick({ on, square }: { on: boolean; square?: boolean }) {
+  return (
+    <span className={`grid size-5 shrink-0 place-items-center border transition-colors ${square ? "rounded-md" : "rounded-full"} ${on ? "border-transparent bg-primary text-white" : "border-white/25"}`}>
+      {on && <Check size={12} strokeWidth={3} />}
+    </span>
   );
 }
