@@ -48,7 +48,8 @@ export default function SearchBox({
     loadIndex().then(setIndex);
   }, []);
   useEffect(() => {
-    if (autoFocus) input.current?.focus();
+    // not on touch screens: focusing would throw the keyboard over the page before they ask for it
+    if (autoFocus && window.matchMedia("(hover: hover)").matches) input.current?.focus();
   }, [autoFocus]);
   // a click anywhere else closes the panel
   useEffect(() => {

@@ -110,7 +110,8 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
 
   // Inside a chat on a phone the chat goes full screen (its header has a back arrow)
   const fullChat = pathname.startsWith("/messages/u/");
-  const isActive = (item) => !notifOpen && (pathname.startsWith(item.match || item.href) || (!!item.also && pathname.startsWith(item.also)));
+  // /projects/create belongs to the + button, not Explore
+  const isActive = (item) => !notifOpen && !pathname.startsWith("/projects/create") && (pathname.startsWith(item.match || item.href) || (!!item.also && pathname.startsWith(item.also)));
 
   return (
     <>
