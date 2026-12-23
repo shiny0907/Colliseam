@@ -8,9 +8,11 @@ import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import { avatarUrl } from "@/ui/ds";
+import UserHoverCard from "@/ui/ds/UserHoverCard";
+import { tagHref } from "@/lib/search";
 
 type Tag = { id: string; name: string; slug?: string; num_posts?: number };
-type Person = { id: string; username: string; full_name?: string; avatar_url?: string };
+type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } | null; skills?: string[] | null; followsYou?: boolean; score?: number };
 
 // Right side of Community on wide screens: trending tags and people you could follow.
 export default function CommunitySideNav() {
@@ -26,10 +28,21 @@ export default function CommunitySideNav() {
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data: follows } = await supabase.from("user_follows").select("followed_id").eq("follower_id", user.id);
-      const skip = new Set([user.id, ...((follows || []) as any[]).map((f) => f.followed_id)]);
-      const { data } = await supabase.from("profiles").select("id, username, full_name, avatar_url").limit(20);
-      setPeople(((data as Person[]) || []).filter((p) => !skip.has(p.id)).slice(0, 4));
+      const [{ data: following }, { data: followers }, { data: me }, { data }] = await Promise.all([
+        supabase.from("user_follows").select("followed_id").eq("follower_id", user.id),
+        supabase.from("user_follows").select("follower_id").eq("followed_id", user.id),
+        supabase.from("profiles").select("skills").eq("id", user.id).maybeSingle(),
+        supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme, skills").limit(200),
+      ]);
+      const skip = new Set([user.id, ...((following || []) as any[]).map((f) => f.followed_id)]);
+      const fans = new Set(((followers || []) as any[]).map((f) => f.follower_id));
+      const mine = new Set((((me as any)?.skills as string[]) || []).map((s) => s.toLowerCase()));
+      // people who follow you come first (Follow back), then people with skills you share or that fill a gap
+      const ranked = ((data as Person[]) || [])
+        .filter((p) => !skip.has(p.id) && p.username)
+        .map((p) => ({ ...p, followsYou: fans.has(p.id), score: (fans.has(p.id) ? 10 : 0) + (p.skills || []).filter((s) => mine.has(s.toLowerCase())).length }))
+        .sort((a, b) => b.score - a.score || a.username.localeCompare(b.username));
+      setPeople(ranked.slice(0, 4));
     })();
   }, [user]);
 
@@ -42,7 +55,7 @@ export default function CommunitySideNav() {
         <ul className="-mx-3 flex flex-col">
           {tags.map((t, i) => (
             <li key={t.id}>
-              <Link href={`/explore?tag=${encodeURIComponent(t.name)}`} className="ds-row py-2">
+              <Link href={tagHref(t.name)} className="ds-row py-2">
                 <span className="flex size-8 items-center justify-center rounded-lg bg-blackLight text-white/60">
                   <Hash size={16} strokeWidth={1.75} />
                 </span>
@@ -63,18 +76,20 @@ export default function CommunitySideNav() {
           <ul className="flex flex-col gap-1">
             {people.map((p) => (
               <li key={p.id} className="flex items-center gap-3 py-1.5">
-                <Link href={`/profile/${p.username}`} className="flex min-w-0 flex-1 items-center gap-3">
-                  <img src={avatarUrl(p.avatar_url)} alt="" className="size-10 shrink-0 rounded-full bg-blackLight object-cover" />
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-white">{p.full_name || p.username}</span>
-                    <span className="block truncate text-xs text-white/50">@{p.username}</span>
-                  </span>
-                </Link>
+                <UserHoverCard username={p.username} className="min-w-0 flex-1">
+                  <Link href={`/profile/${p.username}`} className="flex min-w-0 flex-1 items-center gap-3">
+                    <img src={avatarUrl(p.avatar_url)} alt="" className="size-10 shrink-0 rounded-full bg-blackLight object-cover" />
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-white">{p.full_name || p.username}</span>
+                      <span className="block truncate text-xs text-white/50">{p.followsYou ? "Follows you" : p.aboutme?.title || `@${p.username}`}</span>
+                    </span>
+                  </Link>
+                </UserHoverCard>
                 <UserFollowButton
                   targetUsername={p.username}
                   initialIsFollowing={false}
-                  initialIsFollowed={false}
-                  classNames={{ base: "shrink-0" }}
+                  initialIsFollowed={!!p.followsYou}
+                  classNames={{ base: "shrink-0 min-w-[104px]" }}
                 />
               </li>
             ))}

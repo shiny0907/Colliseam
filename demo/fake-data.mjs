@@ -105,3 +105,30 @@ export const moreProjects = [
   ['Habitude', 'arjun', 'A habit tracker that celebrates streaks without guilt trips.', ['Mobile', 'Health', 'Productivity'], ['Product Designer'], 'olivia zoe'],
   ['OpenAlt', 'nina', 'A browser extension that suggests alt text and flags missing labels while you design.', ['Accessibility', 'Open Source', 'AI'], ['Frontend Developer', 'ML Engineer'], 'grace marcus kai'],
 ];
+
+// ---------- what each tag is about ----------
+// [description, followers]; shown on a tag's search page and in tag hover cards
+export const tagInfo = {
+  'Design': ['Visual and product design: layouts, color, type and the reasons behind them.', 156],
+  'UI/UX': ['Interfaces and the experience of using them. Flows, usability and research.', 143],
+  'React': ['The JavaScript library for building interfaces out of components.', 131],
+  'Next.js': ['The React framework for full-stack web apps: routing, server actions and more.', 80],
+  'Career': ['Portfolios, interviews, first jobs and growing as a designer or developer.', 110],
+  'Figma': ['Files, components, variables and plugins. Tips for working faster in Figma.', 98],
+  'Feedback': ['Share your work and ask for honest critique. Be kind, be specific.', 64],
+  'Open Source': ['Projects anyone can read, use and help with. Find one to contribute to.', 55],
+  'Python': ['Scripts, data, machine learning and the backend in Python.', 70],
+  'Game Dev': ['Making games: engines, design, art, sound and shipping.', 49],
+  'Mobile': ['iOS, Android and cross-platform apps.', 45],
+  'Accessibility': ['Making products everyone can use: screen readers, contrast, keyboard and more.', 36],
+  'Motion': ['Animation and transitions that explain, guide and delight.', 32],
+  'Backend': ['APIs, databases, auth and the parts users never see.', 42],
+  'TypeScript': ['JavaScript with types. Catch bugs before your users do.', 61],
+  'Looking for Team': ['Projects looking for people, and people looking for projects.', 88],
+  'Illustration': ['Drawings, mascots, icons and spot art.', 27],
+  'Data Viz': ['Charts, dashboards and telling stories with data.', 24],
+  'Side Projects': ['What you build after hours. Ideas, progress and launches.', 58],
+  'DevOps': ['Deploys, CI/CD, cloud and keeping things running.', 22],
+};
+// tags Shiny follows
+export const shinyTags = ['Design', 'UI/UX', 'Figma', 'React'];

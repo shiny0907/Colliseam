@@ -16,6 +16,7 @@ import Menu from "@/ui/ds/Menu";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import PhotoGrid from "@/ui/ds/PhotoGrid";
 import PostBody, { Markdown, toParts } from "@/ui/ds/PostBody";
+import { tagHref } from "@/lib/search";
 
 export const postHref = (id: string) => `/post/${encodeURIComponent(id)}`;
 
@@ -256,7 +257,7 @@ export default function PostCard({ post, className, full = false, onRemoved }: {
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {post.tags.map((t) => (
-              <Tag key={t} href={`/explore?tag=${encodeURIComponent(t)}`}>
+              <Tag key={t} href={tagHref(t)}>
                 {t}
               </Tag>
             ))}

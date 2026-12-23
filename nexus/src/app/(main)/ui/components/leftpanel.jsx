@@ -44,7 +44,7 @@ const ICON = { size: 22, strokeWidth: 1.75 };
 
 export const NAV = [
   { href: "/home", label: "Home", icon: House },
-  { href: "/projects/discover", match: "/projects", label: "Explore", icon: Search },
+  { href: "/projects/discover", match: "/projects", also: "/search", label: "Explore", icon: Search },
   { href: "/community", label: "Community", icon: Users },
   { href: "/messages", label: "Messages", icon: MessageCircle },
 ];
@@ -111,7 +111,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
 
   // Inside a chat on a phone the chat goes full screen (its header has a back arrow)
   const fullChat = pathname.startsWith("/messages/u/");
-  const isActive = (item) => !notifOpen && pathname.startsWith(item.match || item.href);
+  const isActive = (item) => !notifOpen && (pathname.startsWith(item.match || item.href) || (!!item.also && pathname.startsWith(item.also)));
 
   return (
     <>

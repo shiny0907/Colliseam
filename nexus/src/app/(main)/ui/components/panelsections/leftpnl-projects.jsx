@@ -7,6 +7,8 @@ import { Tooltip } from "@heroui/react";
 import { usePathname } from "next/navigation";
 import { tooltipClasses } from "../leftpanel";
 import { Reorder } from "framer-motion";
+import Link from "next/link";
+import { Plus } from "lucide-react";
 
 export default function LeftPnlProjects() {
   const supabase = createClient();
@@ -102,8 +104,6 @@ export default function LeftPnlProjects() {
 
   const pathname = usePathname();
 
-  if (!projects.length) return null;
-
   return (
     <section ref={containerRef} className="mt-3 flex w-full flex-col items-center border-t border-blackLighter pt-3">
       <Reorder.Group axis="y" onReorder={handleReorder} values={projects} className="flex flex-col items-center gap-2">
@@ -131,6 +131,18 @@ export default function LeftPnlProjects() {
           );
         })}
       </Reorder.Group>
+      {/* start a new project: a square like the project icons, dashed because it is empty */}
+      <Tooltip content="New project" placement="right" offset={14} delay={150} closeDelay={0} classNames={tooltipClasses}>
+        <Link
+          href="/projects/create"
+          aria-label="New project"
+          className={`flex size-11 items-center justify-center rounded-xl border border-dashed transition-colors ${
+            pathname.startsWith("/projects/create") ? "border-primary bg-blackLight text-white" : "border-white/25 text-white/55 hover:border-white/50 hover:bg-blackLight hover:text-white"
+          } ${projects.length ? "mt-2" : ""}`}
+        >
+          <Plus size={20} strokeWidth={2} />
+        </Link>
+      </Tooltip>
     </section>
   );
 }

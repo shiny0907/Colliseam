@@ -12,6 +12,7 @@ import { useUser, useProfile } from "@/lib/store/zustand/user";
 import { fetchRecommendedRepositories } from "@/lib/algorithms/recommendations";
 import { ProjectAvatar, RepositoryCard } from "@/ui/standards/Cards";
 import { avatarUrl } from "@/ui/ds";
+import SearchBox from "@/ui/ds/SearchBox";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,7 @@ export default function Discover() {
 
   const [source, setSource] = useState<Source>("colliseam");
   const [query, setQuery] = useState(params?.get("q") || "");
+  const [pickedTags, setPickedTags] = useState<string[]>([]);
   const [topic, setTopic] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -61,7 +63,7 @@ export default function Discover() {
         supabase.from("projects").select("*"),
         supabase.from("project_members").select("project_id, user_id, profiles(username, avatar_url)"),
       ]);
-      setProjects((p as Project[]) || []);
+      setProjects((p as unknown as Project[]) || []);
       setMembers((m as Member[]) || []);
       setLoading(false);
     })();
@@ -133,6 +135,11 @@ export default function Discover() {
     <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-5 px-4 py-6 md:px-8">
       {/* Search and source */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
+        {/* Colliseam: one search for everything (suggestions as you type; Enter opens all results).
+            The project list below also narrows as you type. */}
+        {source === "colliseam" ? (
+          <SearchBox value={query} onValueChange={setQuery} tags={pickedTags} onTagsChange={setPickedTags} className="flex-1" placeholder="Search projects, people, skills and #tags" />
+        ) : (
         <label className="ds-search flex-1">
           <Search size={18} strokeWidth={1.75} />
           <input
@@ -148,6 +155,7 @@ export default function Discover() {
             </button>
           )}
         </label>
+        )}
         <div className="ds-tabs shrink-0" role="tablist" aria-label="Where to search">
           {(["colliseam", "github"] as Source[]).map((s) => (
             <button

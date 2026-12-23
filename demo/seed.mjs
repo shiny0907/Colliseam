@@ -1,6 +1,6 @@
 // Made-up data for the Colliseam demo. Everyone here is fictional except Shiny0907.
 // The extra people, posts, replies, tags and follows live in fake-data.mjs.
-import { roles as personRoles, morePeople, followPairs, followShiny, shinyFollows, moreTags, morePosts, moreReplies, moreProjects } from './fake-data.mjs';
+import { roles as personRoles, morePeople, followPairs, followShiny, shinyFollows, moreTags, morePosts, moreReplies, moreProjects, tagInfo, shinyTags } from './fake-data.mjs';
 const day = 86400000;
 const now = Date.now();
 const ago = (d, h = 0) => new Date(now - d * day - h * 3600000).toISOString();
@@ -236,7 +236,9 @@ say(102, 'shiny', 'Agree on both. Updating the style guide tonight.', 5, 6);
 say(103, 'maya', 'The heat map idea came straight from this. Love it.', 19, 4);
 
 // ---------- community posts ----------
-const tags = [...['Design', 'UI/UX', 'React', 'Next.js', 'Career', 'Figma', 'Feedback', 'Open Source', 'Python', 'Game Dev'].map((n, i) => [n, [342, 289, 251, 198, 176, 165, 140, 96, 88, 61][i]]), ...moreTags].map(([name, n], i) => ({ id: `tag-${i + 1}`, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), num_posts: n, created_at: ago(300) }));
+const tags = [...['Design', 'UI/UX', 'React', 'Next.js', 'Career', 'Figma', 'Feedback', 'Open Source', 'Python', 'Game Dev'].map((n, i) => [n, [342, 289, 251, 198, 176, 165, 140, 96, 88, 61][i]]), ...moreTags].map(([name, n], i) => ({ id: `tag-${i + 1}`, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), num_posts: n, description: tagInfo[name]?.[0] || null, num_followers: tagInfo[name]?.[1] || 0, created_at: ago(300) }));
+// demo only: which tags people follow (the real app keeps this behind toggle_tag_follow)
+const tag_follows = shinyTags.map((name, i) => ({ id: i + 1, user_id: U.shiny, tag_id: tags.find(t => t.name === name).id, created_at: ago(30 + i) }));
 const postDefs = [
   ['shiny', 'How I built a design system for a team of 7', 'Tips & Tricks', 'We had three different buttons and five shades of blue. Here is how we cleaned it up: one source of truth in Figma, tokens for color and spacing, and a weekly 15 minute design check with the developers.', ['Design', 'Figma'], 2],
   ['maya', 'Feedback on my recipe app onboarding?', 'Critique Help', 'First time designing a camera flow. Does the "snap your fridge" step feel clear? Be honest!', ['Feedback', 'UI/UX'], 1],
@@ -318,7 +320,7 @@ export const seed = {
   profiles, users, roles, subscriptions, user_follows, projects, project_members, project_categories, project_channels,
   project_discussions, announcements, project_stickynotes, kanban_board, kanban_column, kanban_tag, kanban_task,
   kanban_task_tag, kanban_task_assignee, chats, chat_participants, chat_messages, tags, posts, content_blocks, post_tags,
-  post_likes, comments, media, bookmarks, notifications, communities, top_topics, user_data_points,
+  post_likes, comments, media, bookmarks, notifications, communities, top_topics, user_data_points, tag_follows,
 };
 
 // ---------- database functions the app calls ----------
@@ -363,7 +365,8 @@ export const rpc = {
   get_recommended_posts: (a, db) => withProfile(db.posts, db),
   get_personalized_recommendations: (a, db) => db.projects.filter(p => p.owner !== DEMO_USER.id).slice(0, 6),
   get_projects_by_member_count: (a, db) => db.projects.map(p => ({ ...p, member_count: db.project_members.filter(m => m.project_id === p.id).length })).sort((x, y) => y.member_count - x.member_count),
-  get_followed_tags: (a, db) => db.tags.slice(0, 4),
+  get_followed_tags: (a, db) => db.tag_follows.filter(f => f.user_id === DEMO_USER.id).map(f => db.tags.find(t => t.id === f.tag_id)).filter(Boolean).slice(0, a.max || 50),
+  is_following_tag: (a, db) => { const t = db.tags.find(x => x.name.toLowerCase() === String(a.target_tag || '').toLowerCase()); return !!t && db.tag_follows.some(f => f.user_id === DEMO_USER.id && f.tag_id === t.id); },
   get_tag_details: (a, db) => db.tags.find(t => t.name === a.tag_name || t.id === a.tag_id) || null,
   get_post_content_blocks: (a, db) => db.content_blocks.filter(c => c.post_id === (a.post_id || a.p_post_id)),
   get_user_metrics: () => [],
@@ -390,6 +393,14 @@ export const rpc = {
     if (i >= 0) { db.user_follows.splice(i, 1); return false; }
     db.user_follows.push({ id: Date.now(), follower_id: DEMO_USER.id, followed_id: t.id, created_at: new Date().toISOString() });
     return true;
-  }, toggle_tag_follow: () => true, change_points: () => null, upsert_user_metric: () => null,
+  }, toggle_tag_follow: (a, db) => {
+    const t = db.tags.find(x => x.name.toLowerCase() === String(a.target_tag || '').toLowerCase());
+    if (!t) return false;
+    const i = db.tag_follows.findIndex(f => f.user_id === DEMO_USER.id && f.tag_id === t.id);
+    if (i >= 0) { db.tag_follows.splice(i, 1); t.num_followers = Math.max(0, (t.num_followers || 1) - 1); return false; }
+    db.tag_follows.push({ id: Date.now(), user_id: DEMO_USER.id, tag_id: t.id, created_at: new Date().toISOString() });
+    t.num_followers = (t.num_followers || 0) + 1;
+    return true;
+  }, change_points: () => null, upsert_user_metric: () => null,
   update_post_like_count: () => null, update_post_comment_count: () => null, update_post_share_count: () => null, update_post_bookmark_count: () => null,
 };
