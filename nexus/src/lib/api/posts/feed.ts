@@ -860,7 +860,8 @@ export async function getCustomFeed(
   userId: string,
   filter: 'posted' | 'upvoted' | 'bookmarked',
   limit: number = 10,
-  offset: number = 0
+  offset: number = 0,
+  viewerId: string = userId // whose likes and saves to show (the person looking, not the profile's owner)
 ): Promise<FeedPost[]> {
   try {
     const supabase = await createClient();
@@ -955,9 +956,9 @@ export async function getCustomFeed(
     
     // Get likes and bookmarks for the current user
     const { data: userLikes, error: likesError } = await supabase
-      .from('likes')
+      .from('post_likes')
       .select('post_id')
-      .eq('user_id', userId);
+      .eq('user_id', viewerId);
     
     if (likesError) {
       console.error('Error fetching likes:', likesError);
@@ -966,7 +967,7 @@ export async function getCustomFeed(
     const { data: userBookmarks, error: bookmarksError } = await supabase
       .from('bookmarks')
       .select('post_id')
-      .eq('user_id', userId);
+      .eq('user_id', viewerId);
     
     if (bookmarksError) {
       console.error('Error fetching bookmarks:', bookmarksError);
@@ -974,6 +975,15 @@ export async function getCustomFeed(
     
     // Get comment counts for posts
     const postIds = postsData.map(post => post.id);
+
+    // The posts' text and photos, in order (cards were empty without these)
+    const { data: blockRows } = await supabase
+      .from('content_blocks')
+      .select('id, post_id, type, content, position')
+      .in('post_id', postIds)
+      .order('position', { ascending: true });
+    const blocksByPost: Record<string, any[]> = {};
+    (blockRows || []).forEach((b: any) => (blocksByPost[b.post_id] ||= []).push(b));
     // First, count all comments for each post
     const { data: commentData, error: commentsError } = await supabase
       .from('comments')
@@ -1016,7 +1026,8 @@ export async function getCustomFeed(
         isBookmarked: isBookmarked,
         commentCount: commentCount,
         // Add properties expected by FeedPost type
-        contentBlocks: post.contentBlocks || [],
+        contentBlocks: blocksByPost[post.id] || [],
+        comment_count: commentCount,
         has_liked: isLiked,
         has_bookmarked: isBookmarked
       } as FeedPost;
