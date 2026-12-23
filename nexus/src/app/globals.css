@@ -926,3 +926,9 @@ img { user-select: none; }
 @keyframes dsFadeIn { from { opacity: 0; } to { opacity: 1; } }
 .ds-fade-in { animation: dsFadeIn 140ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .ds-pop-in, .ds-fade-in { animation: none; } }
+
+/* Keep room for the page scrollbar, so pages don't shift sideways when it comes and goes
+   (switching tabs, opening a dialog). */
+html {
+  scrollbar-gutter: stable;
+}
