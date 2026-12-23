@@ -1,7 +1,7 @@
 // Does an open role fit what someone says they do? `about` is their title, subtitle and skills in one string.
 // Used for the "Fits you" mark on project pages, Explore and Home.
 const FITS: [RegExp, RegExp][] = [
-  [/(?<!sound |audio |game )design|\bux\b|\bui\b/i, /design|figma|\bux\b|\bui\b|prototyp/i],
+  [/(?<!sound |audio |game )design|\bui\b|\bux\b(?! ?(research|writ))/i, /design|figma|\bux\b|\bui\b|prototyp/i],
   [/artist|illustrat|pixel/i, /illustrat|pixel|procreate|\bart\b/i],
   [/front.?end|web/i, /react|front.?end|typescript|javascript|next|css/i],
   [/back.?end|rust|server/i, /node|back.?end|python|rust|\bgo\b|sql|api/i],
@@ -9,6 +9,7 @@ const FITS: [RegExp, RegExp][] = [
   [/\bml\b|machine|data/i, /python|\bml\b|machine|data|pytorch|tensorflow/i],
   [/sound|audio|music/i, /audio|sound|music/i],
   [/research/i, /research|interview|usability/i],
+  [/writ|content/i, /writ|content|copy/i],
   [/\bqa\b|test/i, /test|\bqa\b|cypress|playwright/i],
 ];
 
