@@ -64,7 +64,8 @@ export default function Discover() {
         supabase.from("projects").select("*"),
         supabase.from("project_members").select("project_id, user_id, profiles(username, avatar_url)"),
       ]);
-      setProjects((p as unknown as Project[]) || []);
+      // projects whose owners turned off "Show in Discover" stay out
+      setProjects(((p as unknown as Project[]) || []).filter((x) => !x.private));
       setMembers((m as Member[]) || []);
       setLoading(false);
     })();

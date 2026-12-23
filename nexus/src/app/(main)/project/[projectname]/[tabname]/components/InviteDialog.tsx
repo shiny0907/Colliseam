@@ -42,9 +42,11 @@ export default function InviteDialog({
         .from("user_follows")
         .select("follower_id")
         .eq("followed_id", me?.id || ""),
-    ]).then(([p, m, f]) => {
+      supabase.from("projects").select("bannedUsers").eq("id", projectId).maybeSingle(),
+    ]).then(([p, m, f, b]) => {
       setPeople((p.data || []) as Person[]);
-      setMembers(new Set((m.data || []).map((r: any) => r.user_id)));
+      // banned people are left out like members are: they can't be invited back until unbanned
+      setMembers(new Set([...(m.data || []).map((r: any) => r.user_id), ...(((b.data as any)?.bannedUsers as string[]) || [])]));
       setFans(new Set((f.data || []).map((r: any) => r.follower_id)));
     });
   }, [open, projectId, me?.id]);

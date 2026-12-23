@@ -28,7 +28,7 @@ export function SettingsShell({ back, title, groups, children }: { back: { href:
   }, [active]);
 
   return (
-    <div ref={top} className="mx-auto flex w-full max-w-[1040px] gap-10 px-4 pb-24 pt-5 md:px-8 md:pt-8">
+    <div ref={top} className="mx-auto flex w-full max-w-[1040px] gap-10 px-4 pb-24 pt-5 text-white md:px-8 md:pt-8">
       <nav aria-label={title} className="sticky top-8 hidden w-56 shrink-0 self-start md:block">
         <Link href={back.href} className="inline-flex max-w-full items-center gap-1.5 text-sm font-medium text-white/60 transition-colors hover:text-white">
           <ArrowLeft size={16} className="shrink-0" /> <span className="truncate">{back.label}</span>
@@ -129,16 +129,23 @@ export function SettingRow({ title, description, children, className }: { title:
 
 /** A labelled field, with a character count and an error line when given. */
 export function Field({ label = "", hint, count, max, error, children, className }: { label?: string; hint?: ReactNode; count?: number; max?: number; error?: string; children: ReactNode; className?: string }) {
+  const counter = max !== undefined && <span className={twMerge("ml-auto shrink-0 ds-caption", (count || 0) > max && "text-[#FF8080]")}>{count || 0}/{max}</span>;
   return (
     <label className={twMerge("flex flex-col gap-2", className)}>
-      {(label || max !== undefined) && (
+      {label && (
         <span className="flex items-baseline justify-between gap-3">
-          {label && <span className="ds-field-label">{label}</span>}
-          {max !== undefined && <span className={twMerge("ml-auto ds-caption", (count || 0) > max && "text-[#FF8080]")}>{count || 0}/{max}</span>}
+          <span className="ds-field-label">{label}</span>
+          {counter}
         </span>
       )}
       {children}
-      {error ? <span className="text-[13px] text-[#FF8080]">{error}</span> : hint ? <span className="text-[13px] leading-5 text-white/50">{hint}</span> : null}
+      {/* with no label, the count sits under the field, on the right */}
+      {(error || hint || (!label && counter)) && (
+        <span className="flex items-baseline justify-between gap-3">
+          {error ? <span className="text-[13px] text-[#FF8080]">{error}</span> : hint ? <span className="text-[13px] leading-5 text-white/50">{hint}</span> : <span />}
+          {!label && counter}
+        </span>
+      )}
     </label>
   );
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, CalendarDays, Check, Clock, Flag, Inbox, Link2, LogOut, MessageCircle, Sparkles, UsersRound, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Clock, Flag, Inbox, Link2, LogOut, MessageCircle, Pencil, Settings, Sparkles, UsersRound, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
@@ -117,6 +117,7 @@ export default function ProjectPublic({ name }: { name: string }) {
   const owner = members.find((m) => m.role === "owner");
   const isMember = !!me && members.some((m) => m.id === me);
   const isOwner = !!me && project?.owner === me;
+  const canManage = isOwner || (!!me && members.some((m) => m.id === me && m.role === "admin"));
   const roles = useMemo(() => (project?.looking_for || []).filter((r) => r?.role), [project]);
   const about = useMemo(() => aboutOf(myProfile), [myProfile]);
   const questions = form?.questions || [];
@@ -129,6 +130,7 @@ export default function ProjectPublic({ name }: { name: string }) {
 
   const startJoin = (pick?: string) => {
     if (!me) return router.push(`/login?next=${encodeURIComponent(`/project/${name}`)}`);
+    if (((project as any)?.bannedUsers || []).includes(me)) return toast.error(`You can't ask to join ${name}`);
     if (pick) setRole(pick);
     else if (!role && roles.length === 1) setRole(roles[0].role);
     setJoining(true);
@@ -222,8 +224,11 @@ export default function ProjectPublic({ name }: { name: string }) {
 
   const workspace = `/project/${encodeURIComponent(project.name)}/dashboard`;
   const requestsHref = `/project/${encodeURIComponent(project.name)}/requests`;
+  const settingsHref = `/project/${encodeURIComponent(project.name)}/settings`;
   const menu = [
     { label: "Copy link", icon: Link2, onSelect: copyLink },
+    canManage && { label: "Project settings", icon: Settings, href: settingsHref },
+    canManage && { label: "Edit join questions", icon: Pencil, href: `${settingsHref}/joining` },
     isOwner && requests.length > 0 && { label: "Review requests", icon: Inbox, href: requestsHref },
     mine && "separator",
     mine && { label: "Withdraw request", icon: X, onSelect: withdraw, danger: true },
@@ -320,9 +325,16 @@ export default function ProjectPublic({ name }: { name: string }) {
 
           {/* open roles */}
           <section>
-            <div className="mb-3 flex items-baseline justify-between">
+            <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="ds-h2">Looking for</h2>
-              {!!roles.length && <span className="text-sm text-white/50">{roles.length} open {roles.length === 1 ? "role" : "roles"}</span>}
+              <div className="flex items-center gap-3">
+                {!!roles.length && <span className="text-sm text-white/50">{roles.length} open {roles.length === 1 ? "role" : "roles"}</span>}
+                {canManage && (
+                  <Link href={`${settingsHref}/roles`} className="ds-btn ds-btn-ghost ds-btn-sm">
+                    <Pencil size={14} /> Edit
+                  </Link>
+                )}
+              </div>
             </div>
             {roles.length ? (
               <div className="grid gap-3 sm:grid-cols-2">
@@ -351,7 +363,19 @@ export default function ProjectPublic({ name }: { name: string }) {
                 })}
               </div>
             ) : (
-              <p className="ds-card p-4 text-sm text-white/60">No open roles right now. You can still ask to join, or follow the team to see what they post.</p>
+              <p className="ds-card p-4 text-sm text-white/60">
+                {canManage ? (
+                  <>
+                    You aren&apos;t looking for anyone right now.{" "}
+                    <Link href={`${settingsHref}/roles`} className="font-medium text-[#8FB4FF] hover:underline">
+                      Add open roles
+                    </Link>{" "}
+                    so the right people find {project.name}.
+                  </>
+                ) : (
+                  "No open roles right now. You can still ask to join, or follow the team to see what they post."
+                )}
+              </p>
             )}
           </section>
 

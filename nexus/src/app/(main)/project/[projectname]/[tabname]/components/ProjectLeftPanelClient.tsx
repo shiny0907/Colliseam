@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ChevronDown, Flag, Inbox, Link2, LogOut, Pencil, Plus, Trash2, ExternalLink, UserPlus, FolderPlus } from "lucide-react";
+import { ChevronDown, Flag, Inbox, Link2, LogOut, Pencil, Plus, Trash2, ExternalLink, UserPlus, FolderPlus, Settings } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
@@ -177,6 +177,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
     { label: "Invite people", icon: UserPlus, onSelect: () => setInviting(true) },
     { label: "Copy invite link", icon: Link2, onSelect: copyInvite },
     ["owner", "admin"].includes(userRole) && { label: "Requests to join", icon: Inbox, href: `/project/${encodeURIComponent(project)}/requests`, hint: requests ? `${requests} waiting` : undefined },
+    ["owner", "admin"].includes(userRole) && { label: "Project settings", icon: Settings, href: `/project/${encodeURIComponent(project)}/settings` },
     canManage && "separator",
     canManage && { label: "New channel", icon: Plus, onSelect: () => setNewChannel(String(categoriesInfo?.[0]?.id ?? "")) },
     canManage && { label: "New category", icon: FolderPlus, onSelect: () => setNewCategory(true) },

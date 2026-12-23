@@ -1,17 +1,10 @@
-import { Metadata } from "next";
-import SettingsNav from "@/app/(main)/project/components/SettingsNav";
+import type { Metadata } from "next";
+import Shell from "./Shell";
 
-export const metadata: Metadata = {
-  title: "Nexus | Project Settings",
-  description:
-    "A home for developers, market for recruiters. Whether you're a beginner, or senior level developer, you can find your place here at Nexus.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ projectname: string }> }): Promise<Metadata> {
+  return { title: `Colliseam | ${decodeURIComponent((await params).projectname)} settings` };
+}
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex w-full h-full">
-      <SettingsNav />
-      <div className="flex-grow">{children}</div>
-    </div>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <Shell>{children}</Shell>;
 }
