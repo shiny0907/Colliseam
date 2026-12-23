@@ -8,7 +8,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Tooltip } from "@heroui/react";
-import { Bell, Check, ChevronDown, FolderPlus, House, LogOut, MessageCircle, Moon, PenSquare, Plus, Search, Settings, UserRound, Users, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Bell,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  FolderPlus,
+  House,
+  LogOut,
+  MessageCircle,
+  Moon,
+  PenSquare,
+  Plus,
+  Search,
+  Settings,
+  UserRound,
+  Users,
+  X,
+} from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 import ColliseamLogo from "public/brand/c_logo.svg";
@@ -147,7 +165,11 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
               aria-expanded={!!createMenu && !createMenu.phone}
               className="mt-2 flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primaryHover"
             >
-              <Plus size={22} strokeWidth={2.25} className={`transition-transform duration-200 ${createMenu && !createMenu.phone ? "rotate-45" : ""}`} />
+              <Plus
+                size={22}
+                strokeWidth={2.25}
+                className={`transition-transform duration-200 ${createMenu && !createMenu.phone ? "rotate-45" : ""}`}
+              />
             </button>
           </RailTip>
 
@@ -170,7 +192,9 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       </nav>
 
       {/* ---------- Phone top bar ---------- */}
-      <header className={`fixed inset-x-0 top-0 z-[60] h-14 items-center justify-between border-b border-blackLighter bg-black/90 px-4 backdrop-blur md:hidden ${fullChat ? "hidden" : "flex"}`}>
+      <header
+        className={`fixed inset-x-0 top-0 z-[60] h-14 items-center justify-between border-b border-blackLighter bg-black/90 px-4 backdrop-blur md:hidden ${fullChat ? "hidden" : "flex"}`}
+      >
         <Link href="/home" className="flex items-center gap-2" aria-label="Colliseam home">
           <Image src={ColliseamLogo} alt="" width={28} height={28} priority />
           <span className="text-base font-bold text-white">Colliseam</span>
@@ -194,7 +218,9 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       </header>
 
       {/* ---------- Phone bottom tab bar ---------- */}
-      <nav className={`fixed inset-x-0 bottom-0 z-[60] h-16 items-stretch justify-around border-t border-blackLighter bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden ${fullChat ? "hidden" : "flex"}`}>
+      <nav
+        className={`fixed inset-x-0 bottom-0 z-[60] h-16 items-stretch justify-around border-t border-blackLighter bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden ${fullChat ? "hidden" : "flex"}`}
+      >
         {[NAV[0], NAV[1], null, NAV[2], NAV[3]].map((item) => {
           if (!item)
             return (
@@ -285,7 +311,8 @@ function CreateMenu({ anchor, phone, onClose, onPost }) {
     };
   }, [onClose]);
 
-  const item = "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left outline-none transition-colors hover:bg-blackLight focus-visible:bg-blackLight";
+  const item =
+    "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left outline-none transition-colors hover:bg-blackLight focus-visible:bg-blackLight";
   const icon = "flex size-10 shrink-0 items-center justify-center rounded-full";
   const items = (
     <>
@@ -314,7 +341,12 @@ function CreateMenu({ anchor, phone, onClose, onPost }) {
     return (
       <>
         <div className="fixed inset-0 z-[65] bg-black/60 md:hidden" aria-hidden />
-        <div ref={ref} role="menu" aria-label="Create" className="ds-sheet-in fixed inset-x-0 bottom-0 z-[66] rounded-t-3xl border-t border-blackLighter bg-[#151515] p-2 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden">
+        <div
+          ref={ref}
+          role="menu"
+          aria-label="Create"
+          className="ds-sheet-in fixed inset-x-0 bottom-0 z-[66] rounded-t-3xl border-t border-blackLighter bg-[#151515] p-2 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden"
+        >
           <div className="mx-auto mb-2 mt-1 h-1 w-10 rounded-full bg-blackLighter" />
           <p className="px-3 pb-1 pt-1 text-sm font-semibold text-white/60">Create</p>
           {items}
@@ -336,7 +368,7 @@ function CreateMenu({ anchor, phone, onClose, onPost }) {
 }
 
 const STATUS_CHOICES = [
-  { id: "auto", status: "active", label: "Active", hint: "Away after 5 minutes without activity" },
+  { id: "auto", status: "active", label: "Active" },
   { id: "away", status: "away", label: "Away" },
   { id: "dnd", status: "dnd", label: "Do not disturb" },
   { id: "invisible", status: "offline", label: "Appear offline" },
@@ -396,30 +428,15 @@ function ProfileMenu({ avatar, username, fullName, status, onClose }) {
       role="menu"
       className="ds-panel-in fixed right-3 top-16 z-[70] w-[calc(100vw-24px)] max-w-72 rounded-2xl border border-blackLighter bg-[#151515] p-1.5 shadow-2xl md:bottom-3 md:left-[84px] md:right-auto md:top-auto"
     >
-      {/* who you are */}
-      <Link href={`/profile/${username}`} onClick={onClose} className="flex items-center gap-3 rounded-xl p-2.5 pr-9 transition-colors hover:bg-blackLight">
-        <span className="relative shrink-0">
-          <img src={avatar} alt="" className="size-11 rounded-full bg-blackLight object-cover" />
-          <PresenceDot status={status} size="lg" ring="border-[#151515]" />
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-[15px] font-semibold text-white">{fullName || username}</span>
-          {username && <span className="block truncate text-sm text-white/55">@{username}</span>}
-        </span>
-      </Link>
-      <button onClick={onClose} aria-label="Close menu" className="ds-icon-btn ds-icon-btn-sm absolute right-2.5 top-2.5">
-        <X size={16} />
-      </button>
-
-      {/* status */}
-      <div className="mt-1 border-t border-blackLighter pt-1.5">
-        <button type="button" className={row} aria-expanded={picking} onClick={() => setPicking((v) => !v)}>
-          <StatusIcon status={status} />
-          <span className="flex-1">{statusLabel}</span>
-          <ChevronDown size={16} strokeWidth={2} className={twMerge("text-white/50 transition-transform", picking && "rotate-180")} />
-        </button>
-        {picking && (
-          <div role="radiogroup" aria-label="Your status" className="ds-panel-in mb-1 ml-[30px] flex flex-col border-l border-blackLighter pl-1.5">
+      {picking ? (
+        <div className="ds-panel-in" role="radiogroup" aria-label="Your status">
+          <div className="flex items-center gap-1 p-1 pb-2">
+            <button type="button" onClick={() => setPicking(false)} className="ds-icon-btn ds-icon-btn-sm" aria-label="Back">
+              <ArrowLeft size={18} strokeWidth={1.75} />
+            </button>
+            <p className="text-[15px] font-semibold text-white">Status</p>
+          </div>
+          <div className="-mx-1.5 border-t border-blackLighter px-1.5 pt-1.5">
             {STATUS_CHOICES.map((c) => (
               <button
                 key={c.id}
@@ -427,52 +444,82 @@ function ProfileMenu({ avatar, username, fullName, status, onClose }) {
                 role="radio"
                 aria-checked={c.id === choice}
                 onClick={() => (setChoice(c.id), setPicking(false))}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-white/80 transition-colors hover:bg-blackLight hover:text-white"
+                className={twMerge(row, c.id === choice && "text-white")}
               >
                 <StatusIcon status={c.status} />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{c.label}</span>
-                  {c.hint && <span className="block text-xs text-white/45">{c.hint}</span>}
-                </span>
-                {c.id === choice && <Check size={16} strokeWidth={2.25} className="shrink-0 text-[#8FB4FF]" />}
+                <span className="flex-1">{c.label}</span>
+                {c.id === choice && <Check size={16} strokeWidth={2.25} className="text-[#8FB4FF]" />}
               </button>
             ))}
           </div>
-        )}
-      </div>
-
-      {/* places */}
-      <div className="mt-1 border-t border-blackLighter pt-1.5">
-        <Link href={`/profile/${username}`} onClick={onClose} className={row}>
-          <UserRound size={18} strokeWidth={1.75} /> My profile
-        </Link>
-        <Link href="/profile/edit" onClick={onClose} className={row}>
-          <PenSquare size={18} strokeWidth={1.75} /> Edit profile
-        </Link>
-        <Link href="/settings" onClick={onClose} className={row}>
-          <Settings size={18} strokeWidth={1.75} /> Settings
-        </Link>
-        <button
-          className={row}
-          role="menuitemcheckbox"
-          aria-checked={!light}
-          onClick={() => {
-            document.documentElement.classList.toggle("light");
-            setLight((v) => !v);
-          }}
-        >
-          <Moon size={18} strokeWidth={1.75} /> Dark mode
-          <span className={twMerge("ml-auto flex h-5 w-9 items-center rounded-full p-0.5 transition-colors", light ? "bg-blackLighter" : "bg-primary")}>
-            <span className={twMerge("size-4 rounded-full bg-white transition-transform", !light && "translate-x-4")} />
-          </span>
-        </button>
-      </div>
-
-      <div className="mt-1 border-t border-blackLighter pt-1.5">
-        <button className={twMerge(row, "text-[#FF8080] hover:text-[#FF8080]")} onClick={logout}>
-          <LogOut size={18} strokeWidth={1.75} /> Log out
-        </button>
-      </div>
+          <p className="px-3 pb-1.5 pt-2 text-xs leading-4 text-white/45">Active switches to Away after 5 minutes without activity.</p>
+        </div>
+      ) : (
+        <>
+          {/* who you are */}
+          <Link
+            href={`/profile/${username}`}
+            onClick={onClose}
+            className="flex items-center gap-3 rounded-xl p-2.5 pr-9 transition-colors hover:bg-blackLight"
+          >
+            <span className="relative shrink-0">
+              <img src={avatar} alt="" className="size-11 rounded-full bg-blackLight object-cover" />
+              <PresenceDot status={status} size="lg" ring="border-[#151515]" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-semibold text-white">{fullName || username}</span>
+              {username && <span className="block truncate text-sm text-white/55">@{username}</span>}
+            </span>
+          </Link>
+          <button onClick={onClose} aria-label="Close menu" className="ds-icon-btn ds-icon-btn-sm absolute right-2.5 top-2.5">
+            <X size={16} />
+          </button>
+          {/* status: one row; the choices open on their own page */}
+          <div className="-mx-1.5 mt-1 border-t border-blackLighter px-1.5 pt-1.5">
+            <button type="button" className={row} onClick={() => setPicking(true)}>
+              <StatusIcon status={status} />
+              <span className="flex-1">{statusLabel}</span>
+              <ChevronRight size={16} strokeWidth={2} className="text-white/40" />
+            </button>
+          </div>
+          {/* places */}
+          <div className="-mx-1.5 mt-1 border-t border-blackLighter px-1.5 pt-1.5">
+            <Link href={`/profile/${username}`} onClick={onClose} className={row}>
+              <UserRound size={18} strokeWidth={1.75} /> My profile
+            </Link>
+            <Link href="/profile/edit" onClick={onClose} className={row}>
+              <PenSquare size={18} strokeWidth={1.75} /> Edit profile
+            </Link>
+            <Link href="/settings" onClick={onClose} className={row}>
+              <Settings size={18} strokeWidth={1.75} /> Settings
+            </Link>
+            <button
+              className={row}
+              role="menuitemcheckbox"
+              aria-checked={!light}
+              onClick={() => {
+                document.documentElement.classList.toggle("light");
+                setLight((v) => !v);
+              }}
+            >
+              <Moon size={18} strokeWidth={1.75} /> Dark mode
+              <span
+                className={twMerge(
+                  "ml-auto flex h-5 w-9 items-center rounded-full p-0.5 transition-colors",
+                  light ? "bg-blackLighter" : "bg-primary",
+                )}
+              >
+                <span className={twMerge("size-4 rounded-full bg-white transition-transform", !light && "translate-x-4")} />
+              </span>
+            </button>
+          </div>
+          <div className="-mx-1.5 mt-1 border-t border-blackLighter px-1.5 pt-1.5">
+            <button className={twMerge(row, "text-[#FF8080] hover:text-[#FF8080]")} onClick={logout}>
+              <LogOut size={18} strokeWidth={1.75} /> Log out
+            </button>
+          </div>{" "}
+        </>
+      )}
     </div>
   );
 }
