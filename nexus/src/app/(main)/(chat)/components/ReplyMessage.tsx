@@ -1,57 +1,55 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import { CornerUpLeft } from "lucide-react";
 import { ChatMessage, useMessage } from "@/lib/store/zustand/messages";
-export default function ReplyMessage({ messageID, className }: { messageID: string; className: string }) {
-  const supabase = createClient();
-  const [message, setMessage] = useState<ChatMessage | null>(null);
-  async function getMessage() {
-    try {
-      if (messageID) {
-        const { data: messageData, error: messageError } = await supabase
-          .from(`chat_messages`)
-          .select("*, profiles!chat_messages_sender_id_fkey(*)")
-          .eq("id", messageID)
-          .single();
+import { useUser } from "@/lib/store/zustand/user";
 
-        if (messageError) throw messageError;
-        setMessage(messageData as ChatMessage);
-        console.log("Message content:", messageData.content);
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  }
+// "You replied to Maya", then the quoted message as a faded bubble.
+// It shares the reply bubble's edge, with the same small gap as any two bubbles.
+// Click the quote to jump to the original.
+export default function ReplyMessage({ messageID, mine, replier }: { messageID: string; mine?: boolean; replier?: string }) {
+  const supabase = createClient();
+  const me = useUser((s) => s.user);
+  const inStore = useMessage((s) => s.messages.find((m) => String(m.id) === String(messageID)));
+  const [fetched, setFetched] = useState<ChatMessage | null>(null);
+  const message = inStore || fetched;
 
   useEffect(() => {
-    getMessage();
-  }, [messageID, supabase]);
+    if (inStore || !messageID) return;
+    supabase
+      .from("chat_messages")
+      .select("*, profiles!chat_messages_sender_id_fkey(*)")
+      .eq("id", messageID)
+      .single()
+      .then(({ data }) => data && setFetched(data as ChatMessage));
+  }, [messageID, inStore]);
+
+  const original = message?.sender_id === me?.id ? (mine ? "yourself" : "you") : message?.profiles?.username || "a message";
+  const who = mine ? "You" : replier || "Someone";
+
+  const jump = () => {
+    const el = document.getElementById(`msg-${messageID}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("ds-flash");
+    setTimeout(() => el.classList.remove("ds-flash"), 1200);
+  };
 
   return (
-    <>
-      <Image
-        width={24}
-        height={24}
-        src={`http://localhost:54321/storage/v1/object/public/avatars/${message?.profiles?.avatar_url}`}
-        alt={`${message?.profiles?.username || "User"}'s profile`}
-        className="mx-2 size-6 rounded-full"
-      />
-      <span className={`${className} font-medium text-white`}>{message?.profiles?.username || "Unknown User"}</span>
-      <span className="ml-2 line-clamp-1">{message?.content}</span>
-    </>
+    <div className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
+      <span className="mb-1 flex items-center gap-1 px-1 text-xs text-white/50">
+        <CornerUpLeft className="size-3" strokeWidth={2} />
+        {who} replied to <span className="font-semibold text-white/70">{original}</span>
+      </span>
+      <button
+        type="button"
+        onClick={jump}
+        title="Go to the message"
+        className="mb-1 max-w-[min(520px,75%)] rounded-[18px] border border-blackLighter bg-[#161616] px-4 py-2 text-left text-sm leading-5 text-white/50 transition-colors hover:border-white/20 hover:text-white/70"
+      >
+        <span className="line-clamp-2">{message ? message.content : "This message was deleted"}</span>
+      </button>
+    </div>
   );
 }
-// <div className={`${className} text-white flex flex-col spacey-2`}>
-//   <div className="flex items-center space-x-2">
-//     <Image
-//       width={10}
-//       height={10}
-//       src={`http://localhost:54321/storage/v1/object/public/avatars/${message?.profiles?.avatar_url}`}
-//       alt={`${message?.profiles?.username || "User"}'s profile`}
-//       className="size-10 rounded-full"
-//     />
-//     {message?.profiles?.username}
-//   </div>
-//   <p className="text-white">{message?.content}</p>
-// </div>

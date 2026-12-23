@@ -26,7 +26,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <div className="relative flex h-[100dvh] flex-col md:flex-row">
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden pb-16 pt-14 md:pb-0 md:pt-0">
+      <main className="app-main flex min-w-0 flex-1 flex-col overflow-hidden pb-16 pt-14 md:pb-0 md:pt-0">
         {/* <TabNavigationWrapper defaultTabs={defaultTabs} /> */}
         <div className="custom-scrollbar flex-1 overflow-y-auto">{children}</div>
       </main>

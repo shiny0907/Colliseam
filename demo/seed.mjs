@@ -167,6 +167,12 @@ say(21, 'shiny', 'Thank you! I went back and forth on the bottom sheet vs a moda
 say(21, 'maya', 'Bottom sheet for sure. Can I borrow your card component for PixelPantry?', 0, 4);
 say(21, 'shiny', 'Of course, it is in the shared library now. Grab the dark variant.', 0, 4);
 say(21, 'maya', 'You are the best. Coffee on me Friday.', 0, 3);
+{ // a reply and a couple of reactions, so the chat shows them
+  const m21 = chat_messages.filter(m => m.chat_id === 21);
+  m21[3].reply_to = m21[2].id;
+  m21[4].attachments = { reactions: [{ user_id: U.shiny, emoji: '❤️', created_at: ago(0, 3) }] };
+  m21[0].attachments = { reactions: [{ user_id: U.shiny, emoji: '🙌', created_at: ago(0, 5) }] };
+}
 chat(22, 'direct_message', {}, ['shiny', 'diego']);
 say(22, 'diego', 'Heat map is working with real data now. Want to see it?', 1, 2);
 say(22, 'shiny', 'Yes!! Send me a link.', 1, 2);
@@ -319,6 +325,14 @@ export const rpc = {
   get_user_metrics: () => [],
   search_data: (a, db) => { const q = String(a.search_query || a.query || a.search_term || '').toLowerCase(); return db.profiles.filter(p => (p.username + p.full_name).toLowerCase().includes(q)); },
   search_data_strict: (a, db) => rpc.search_data(a, db),
+  toggle_reaction: (a, db) => {
+    const m = db.chat_messages.find(x => String(x.id) === String(a.message_id_input));
+    if (!m) return null;
+    const att = m.attachments || {}; const list = att.reactions || [];
+    const i = list.findIndex(r => r.user_id === a.user_id_input && r.emoji === a.emoji_input);
+    m.attachments = { ...att, reactions: i >= 0 ? list.filter((_, j) => j !== i) : [...list, { user_id: a.user_id_input, emoji: a.emoji_input, created_at: new Date().toISOString() }] };
+    return m.attachments.reactions;
+  },
   mark_messages_as_read: () => null, mark_notification_read: () => null, archive_notifications: () => null,
   toggle_follow: (a, db) => {
     const t = db.profiles.find(p => p.username === a.target_username);

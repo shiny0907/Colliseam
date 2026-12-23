@@ -769,6 +769,10 @@ em-emoji-picker {
   }
 
   /* ---------- Avatars ---------- */
+  /* Dialogs (HeroUI ModalContent) */
+  .ds-dialog {
+    @apply rounded-2xl border border-blackLighter bg-[#151515] text-white shadow-2xl;
+  }
   .ds-avatar {
     @apply relative shrink-0 overflow-hidden rounded-full bg-blackLight object-cover;
   }
@@ -807,4 +811,40 @@ em-emoji-picker {
   margin-left: -2px;
   border-radius: 9999px;
   background: #8fb4ff;
+}
+
+/* Jump-to-message highlight */
+@keyframes dsFlash { 0%,40% { background-color: rgb(65 120 230 / 0.18); } 100% { background-color: transparent; } }
+.ds-flash { animation: dsFlash 1.2s ease-out; border-radius: 16px; }
+
+/* Double-click heart on a chat message */
+@keyframes dsHeartPop {
+  0% { transform: scale(0.2); opacity: 0; }
+  35% { transform: scale(1.25); opacity: 1; }
+  60% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+.ds-heart-pop span, .ds-heart-pop { animation: dsHeartPop 0.7s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .ds-heart-pop { animation: none; opacity: 0; } }
+
+/* Emoji picker (emoji-mart) in Colliseam colors */
+em-emoji-picker {
+  --rgb-background: 21, 21, 21;
+  --rgb-input: 34, 34, 34;
+  --rgb-color: 255, 255, 255;
+  --rgb-accent: 65, 120, 230;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-over: rgba(255, 255, 255, 0.12);
+  --border-radius: 16px;
+  --category-icon-size: 18px;
+  --font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-size: 14px;
+  --shadow: none;
+  height: 380px;
+  min-height: 300px;
+}
+
+/* Phones: a direct chat fills the screen (the shell hides its bars there too) */
+@media (max-width: 767px) {
+  body:has(.chat-fullscreen) .app-main { padding-top: 0; padding-bottom: env(safe-area-inset-bottom); }
 }

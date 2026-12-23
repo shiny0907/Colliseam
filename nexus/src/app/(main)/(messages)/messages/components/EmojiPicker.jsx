@@ -1,9 +1,9 @@
 import data from "@emoji-mart/data";
 import Picker from "@emoji-mart/react";
-import { EmojiIcon } from "./MessagesIcons";
+import { Smile } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicker, setShowPicker, newMessage, setNewMessage }) => {
+const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicker, setShowPicker, newMessage, setNewMessage, align = "right" }) => {
   function addEmojiToInput(emoji) {
     if (inputRef && inputRef.current) {
       const input = inputRef.current;
@@ -38,15 +38,20 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
   return (
     <div className="relative flex items-center">
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => setShowPicker(!showPicker)}
-        className={`box-content rounded-full p-1 hover:bg-blackLighter hover:opacity-100 ${showPicker ? "opacity-100" : "opacity-75"}`}
+        aria-label="Add an emoji"
+        title="Add an emoji"
+        aria-expanded={showPicker}
+        className={`flex size-9 items-center justify-center rounded-full transition-colors hover:bg-blackLighter hover:text-white ${showPicker ? "bg-blackLighter text-white" : "text-white/60"}`}
       >
-        <EmojiIcon />
+        <Smile className="size-5" strokeWidth={1.75} />
       </button>
       <AnimatePresence>
         {showPicker && (
           <motion.div
-            className="absolute bottom-0 right-8"
+            className={`absolute bottom-full z-40 mb-4 overflow-hidden rounded-2xl border border-blackLighter shadow-2xl ${align === "left" ? "-left-2" : "-right-2"}`}
             initial="hidden"
             animate="visible"
             exit="exit"
@@ -58,6 +63,12 @@ const EmojiPicker = ({ inputRef, emojiSize = 24, emojiButtonSize = 36, showPicke
               emojiButtonSize={emojiButtonSize}
               emojiSize={emojiSize}
               previewPosition={"none"}
+              theme="dark"
+              navPosition="bottom"
+              searchPosition="sticky"
+              skinTonePosition="none"
+              maxFrequentRows={2}
+              perLine={8}
               data={data}
               onEmojiSelect={(emoji) => addEmojiToInput(emoji)}
             />

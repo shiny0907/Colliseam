@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
-import Image from "next/image";
+import Link from "next/link";
+import { Reply, MoreHorizontal, Copy, Pencil, Trash2, ArrowDown } from "lucide-react";
+import { avatarUrl } from "@/ui/ds";
+import { QuickReact, ReactionPills, useToggleReaction } from "./Reactions";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
 import MessageTimestamp from "../../project/[projectname]/[tabname]/components/MessageTimestamp";
 
@@ -9,10 +12,6 @@ import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/
 import { useUser } from "@/lib/store/zustand/user";
 import { createClient } from "@/utils/supabase/client";
 
-import { EmojiIcon, ReplyIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons";
-import EmojiReaction from "@/app/(main)/(messages)/messages/components/EmojiReaction";
-import MessageReactions from "@/app/(main)/(messages)/messages/components/MessageReactions";
-import { HiDotsHorizontal } from "react-icons/hi";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@heroui/react";
 import { DeleteAlert, EditAlert } from "./MessageActions";
 import { NotificationSound } from "@/utils/sounds";
@@ -117,7 +116,8 @@ export default function ListMessages({
 
       const timeDifference = (currentTime.getTime() - previousTime.getTime()) / 1000 / 60; // Time difference in minutes
 
-      if (message.sender_id !== previousMessage.sender_id || timeDifference > 5) {
+      const newDay = currentTime.toDateString() !== previousTime.toDateString();
+      if (message.sender_id !== previousMessage.sender_id || timeDifference > 10 || newDay) {
         grouped.push(currentGroup); // Push the current group
         currentGroup = [message]; // Start a new group
       } else {
@@ -407,186 +407,229 @@ useEffect(() => {
     setActiveEmojiMessageId((prev) => (prev === messageId ? null : messageId));
   };
 
+  // Double-click a message to heart it (a heart pops on the bubble)
+  const toggleReaction = useToggleReaction();
+  const [heartBurst, setHeartBurst] = useState<string | null>(null);
+  const heartIt = (id: string) => {
+    toggleReaction(id, "❤️");
+    shouldPreventScroll.current = true;
+    setHeartBurst(id);
+    setTimeout(() => setHeartBurst((b) => (b === id ? null : b)), 700);
+  };
+
+  // Names for reaction tooltips
+  const names: Record<string, string> = {};
+  messages.forEach((m) => m.profiles && (names[m.sender_id] = m.profiles.username));
+
+  const scrollToBottom = () => chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+
   return (
-    <div className="relative flex-1 overflow-hidden">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       {chat_id ? (
-        <section className="flex h-full grow flex-col">
-          <div className="scroll flex-1 overflow-y-auto" onScroll={handleOnScroll}>
-            <div className="flex h-full flex-col justify-end">
-              <div className="mx-5 flex h-full flex-col gap-1" ref={scrollRef}>
-                {isLoading ? (
-                  renderSkeleton()
-                ) : groupedMessages.length ? (
-                  groupedMessages.map((messageGroup: ChatMessage[], groupIndex: number) => {
-                    const isSender: boolean = messageGroup[0]?.sender_id === user?.id;
-                    const senderInfo = messageGroup[0]?.profiles;
+        <div
+          ref={scrollRef}
+          className="scroll flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden"
+          onScroll={handleOnScroll}
+        >
+          {/* push short chats to the bottom, like every chat app */}
+          <div className="flex-1" />
+          <div className="flex flex-col px-3 pb-4 pt-6 md:px-6">
+            {isLoading ? (
+              renderSkeleton()
+            ) : groupedMessages.length ? (
+              groupedMessages.map((messageGroup: ChatMessage[], groupIndex: number) => {
+                const first = messageGroup[0];
+                const mine: boolean = first?.sender_id === user?.id;
+                const sender = first?.profiles;
+                const prev = groupedMessages[groupIndex - 1] as ChatMessage[] | undefined;
+                const newDay = !prev || dayKey(prev[0].created_at) !== dayKey(first.created_at);
 
-                    return (
-                      <main
-                        className={`group mt-4 flex w-full items-end gap-2 ${isSender ? "flex-row-reverse justify-end" : "justify-start"}`}
-                        key={groupIndex}
-                      >
-                        <div 
-                          className={`flex w-full flex-row items-end gap-2 ${
-                            groupIndex === groupedMessages.length - 1 ? "mb-5" : ""
-                          }`} 
-                          style={isSender ? { flexDirection: "row-reverse" } : {}}
-                        >
-                          {/* Avatar image */}
-                          <div className="size-10 flex-shrink-0">
-                            <Image
-                              width={40}
-                              height={40}
-                              src={
-                                senderInfo?.avatar_url
-                                  ? `http://localhost:54321/storage/v1/object/public/avatars/${senderInfo.avatar_url}`
-                                  : DEFAULT_AVATAR
-                              }
-                              alt={`${senderInfo?.username || "User"}'s profile`}
-                              className="size-10 rounded-full"
-                            />
-                          </div>
+                return (
+                  <section key={first?.id || groupIndex}>
+                    {newDay && (
+                      <div className="my-5 flex items-center gap-3" role="separator">
+                        <span className="h-px flex-1 bg-blackLighter" />
+                        <span className="text-xs font-semibold text-white/50">{dayLabel(first.created_at)}</span>
+                        <span className="h-px flex-1 bg-blackLighter" />
+                      </div>
+                    )}
 
-                          {/* Username | Date&Time | Messages */}
-                          <div className="flex w-full flex-col">
-                            <div
-                              className="flex w-full items-center gap-2 text-sm font-medium text-white/75"
-                              style={isSender ? { marginLeft: "auto", flexDirection: "row-reverse" } : {}}
-                            >
-                              <p>{senderInfo?.username}</p>
-                              <div className="hidden group-hover:block">{<MessageTimestamp date={messageGroup[0]?.created_at} />}</div>
-                            </div>
+                    <div className={`mt-4 flex gap-3 ${mine ? "flex-row-reverse" : ""}`}>
+                      {/* room for the avatar, which is pinned to the first bubble below */}
+                      <div className="w-9 shrink-0" />
 
-                            <article className={`group w-full`}>
-                              {messageGroup.map((message: ChatMessage, messageIndex: number) => {
-                                const isFirstMessage = messageIndex === 0;
-                                const isLastMessage = messageIndex === messageGroup.length - 1;
-                                const isMiddleMessage = !isFirstMessage && !isLastMessage;
-
-                                const borderRadiusClass = () => {
-                                  if (messageGroup.length === 1) return "rounded-[1.25rem]";
-                                  if (isFirstMessage) return "rounded-t-[1.25rem] rounded-b-[4px]";
-                                  if (isLastMessage) return "rounded-t-[4px] rounded-b-[1.25rem]";
-                                  if (isMiddleMessage) return "rounded-[4px]";
-                                  return "";
-                                };
-
-                                return (
-                                  <div className="relative group/small" key={message.id}>
-                                    <div
-                                      className={`relative my-[2px] w-fit max-w-[75%] bg-blackLight px-3 py-2 
-                                        ${isSender ? "ml-auto !rounded-l-[1.25rem] bg-primary" : "mr-auto !rounded-r-[1.25rem]"} 
-                                        ${borderRadiusClass()}`}
-                                      style={{ wordBreak: "break-word" }}
-                                    >
-                                      {/* Message reaction buttons - always visible for active message */}
-                                      <div
-                                        className={`absolute top-1/2 -translate-y-1/2 flex gap-2 px-2 z-10
-                                          ${isSender ? "right-full -translate-x-2" : "left-full translate-x-2"}
-                                          ${activeEmojiMessageId === message.id ? "" : "group-hover/small:flex hidden"}`}
-                                      >
-                                        <div
-                                          className="emoji-trigger cursor-pointer opacity-75 hover:opacity-100 rounded-full"
-                                          onMouseDown={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                          }}
-                                          onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                            shouldPreventScroll.current = true;
-                                            handleEmojiClick(message.id);
-                                          }}
-                                        >
-                                          <EmojiReaction message_id={message.id} />
-                                        </div>
-                                        <button 
-                                          type="button" 
-                                          className="cursor-pointer opacity-75 hover:opacity-100"
-                                          onMouseDown={(e) => e.preventDefault()}
-                                          onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                            setReplyToMessage(message);
-                                          }}
-                                        >
-                                          <ReplyIcon />
-                                        </button>
-                                        <Dropdown>
-                                          <DropdownTrigger>
-                                            <button className="cursor-pointer">
-                                              <HiDotsHorizontal className="text-2xl text-white/75 hover:text-white" />
-                                            </button>
-                                          </DropdownTrigger>
-                                          <DropdownMenu aria-label="Message actions" className="rounded-xl border border-white/10 bg-black">
-                                            <DropdownItem
-                                              key="edit"
-                                              className="rounded-xl text-white hover:bg-blackLighter"
-                                              onClick={() => {
-                                                onOpen2();
-                                                setActionMessage(message);
-                                              }}
-                                            >
-                                              Edit Message
-                                            </DropdownItem>
-
-                                            <DropdownItem
-                                              key="delete"
-                                              className="rounded-xl text-danger hover:bg-blackLighter"
-                                              onClick={() => {
-                                                onOpen();
-                                                setActionMessage(message);
-                                              }}
-                                              // @ts-expect-error
-                                              isVisible={message.sender_id === user?.id}
-                                            >
-                                              Delete Message
-                                            </DropdownItem>
-                                          </DropdownMenu>
-                                        </Dropdown>
-                                      </div>
-
-                                      <div className="whitespace-pre-wrap text-white">
-                                        {message.reply_to && (
-                                          <article
-                                            className={`-mx-1 -mt-0.5 mb-1.5 flex items-center rounded-t-2xl rounded-b-lg p-2 pl-0 text-sm text-white/75 ${isSender ? "border-blackLight bg-blackLight/50" : "border-primary bg-primary/50"}`}
-                                          >
-                                            {isSender ? (
-                                              <ReplyMessage messageID={message.reply_to} className="text-white" />
-                                            ) : (
-                                              <ReplyMessage messageID={message.reply_to} className="" />
-                                            )}
-                                          </article>
-                                        )}
-                                        <MessageWithReadMore text={message.content} isEdit={message.is_edit} isSender={isSender}/>
-                                        {message.is_edit && <p className="text-xs text-white/50">(Edited)</p>}
-                                      </div>
-                                      <MessageReactions message_id={message.id} isSender={isSender}/>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </article>
-                          </div>
+                      <div className={`flex min-w-0 flex-1 flex-col ${mine ? "items-end" : "items-start"}`}>
+                        {/* Name and time (Figma: "Donyall 5:39pm") */}
+                        <div className={`mb-1 flex items-baseline gap-2 px-1 ${mine ? "flex-row-reverse" : ""}`}>
+                          <span className="text-sm font-semibold text-white/85">{mine ? "You" : sender?.username}</span>
+                          <span className="text-xs text-white/45">{clock(first.created_at)}</span>
                         </div>
-                      </main>
-                    );
-                  })
-                ) : (
-                  <div className="flex h-full items-center justify-center">
-                    <p className="text-white/50">No messages yet</p>
-                  </div>
-                )}
 
-                <div ref={chatEndRef} className="h-1" />
+                        <div className={`flex w-full flex-col gap-1 ${mine ? "items-end" : "items-start"}`}>
+                          {messageGroup.map((message: ChatMessage, i: number) => {
+                            const only = messageGroup.length === 1;
+                            const top = i === 0;
+                            const bottom = i === messageGroup.length - 1;
+                            // tighter corners where bubbles of one group touch
+                            const corners = only
+                              ? "rounded-[20px]"
+                              : mine
+                                ? `rounded-[20px] ${top ? "" : "rounded-tr-md"} ${bottom ? "" : "rounded-br-md"}`
+                                : `rounded-[20px] ${top ? "" : "rounded-tl-md"} ${bottom ? "" : "rounded-bl-md"}`;
+                            const menuOpen = activeEmojiMessageId === message.id;
+                            const pending = optimisticIds.includes(String(message.id));
+
+                            return (
+                              <div key={message.id} id={`msg-${message.id}`} className="group/msg flex w-full flex-col">
+                                {message.reply_to && <ReplyMessage messageID={message.reply_to} mine={mine} replier={sender?.username} />}
+
+                                <div className={`relative flex items-center gap-1 ${mine ? "flex-row-reverse" : ""}`}>
+                                  {/* Avatar beside the group's first bubble (also when that bubble is a reply) */}
+                                  {i === 0 && (
+                                    <Link
+                                      href={`/profile/${sender?.username}`}
+                                      className={`absolute top-1 ${mine ? "-right-12" : "-left-12"}`}
+                                      tabIndex={-1}
+                                      aria-hidden
+                                    >
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img src={avatarUrl(sender?.avatar_url)} alt="" className="size-9 rounded-full object-cover" />
+                                    </Link>
+                                  )}
+                                  <div
+                                    title={new Date(message.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
+                                    onDoubleClick={() => heartIt(String(message.id))}
+                                    onMouseDown={(e) => e.detail > 1 && e.preventDefault()}
+                                    className={`relative max-w-[min(640px,80%)] cursor-default select-text px-4 py-2.5 text-[15px] leading-6 ${corners} ${
+                                      mine ? "bg-primary text-white" : "bg-blackLight text-white"
+                                    } ${pending ? "opacity-70" : ""}`}
+                                    style={{ wordBreak: "break-word" }}
+                                  >
+                                    {heartBurst === String(message.id) && (
+                                      <span aria-hidden className="ds-heart-pop pointer-events-none absolute inset-0 flex items-center justify-center text-3xl">
+                                        ❤️
+                                      </span>
+                                    )}
+                                    <MessageWithReadMore text={message.content} isEdit={false} isSender={mine} />
+                                    {message.is_edit && <span className={`text-xs ${mine ? "text-white/70" : "text-white/45"}`}> (edited)</span>}
+                                  </div>
+
+                                  {/* Hover bar: react, reply, more (Figma) */}
+                                  <div
+                                    className={`flex shrink-0 items-center transition-opacity ${
+                                      menuOpen ? "opacity-100" : "opacity-0 focus-within:opacity-100 group-hover/msg:opacity-100"
+                                    } ${mine ? "flex-row-reverse" : ""}`}
+                                  >
+                                    <QuickReact
+                                      messageId={String(message.id)}
+                                      align={mine ? "right" : "left"}
+                                      onOpenChange={(o) => {
+                                        shouldPreventScroll.current = true;
+                                        setActiveEmojiMessageId(o ? message.id : null);
+                                      }}
+                                    />
+                                    <button
+                                      type="button"
+                                      className="flex size-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-blackLight hover:text-white"
+                                      onMouseDown={(e) => e.preventDefault()}
+                                      onClick={() => {
+                                        setReplyToMessage(message);
+                                        document.getElementById("chat-composer")?.focus();
+                                      }}
+                                      aria-label="Reply"
+                                      title="Reply"
+                                    >
+                                      <Reply className="size-[18px]" strokeWidth={1.75} />
+                                    </button>
+                                    <Dropdown placement={mine ? "bottom-end" : "bottom-start"} classNames={{ content: "min-w-[180px] rounded-xl border border-blackLighter bg-[#1C1C1C] p-1" }}>
+                                      <DropdownTrigger>
+                                        <button
+                                          type="button"
+                                          className="flex size-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-blackLight hover:text-white"
+                                          aria-label="More"
+                                          title="More"
+                                        >
+                                          <MoreHorizontal className="size-[18px]" strokeWidth={1.75} />
+                                        </button>
+                                      </DropdownTrigger>
+                                      <DropdownMenu
+                                        aria-label="Message actions"
+                                        disabledKeys={mine ? [] : ["edit", "delete"]}
+                                        itemClasses={{ base: "rounded-lg px-3 py-2 text-sm text-white data-[hover=true]:bg-blackLight data-[hover=true]:text-white" }}
+                                        onAction={(key) => {
+                                          if (key === "reply") setReplyToMessage(message);
+                                          if (key === "copy") navigator.clipboard?.writeText(message.content);
+                                          if (key === "edit") {
+                                            setActionMessage(message);
+                                            onOpen2();
+                                          }
+                                          if (key === "delete") {
+                                            setActionMessage(message);
+                                            onOpen();
+                                          }
+                                        }}
+                                      >
+                                        <DropdownItem key="reply" startContent={<Reply className="size-4" strokeWidth={1.75} />}>
+                                          Reply
+                                        </DropdownItem>
+                                        <DropdownItem key="copy" startContent={<Copy className="size-4" strokeWidth={1.75} />}>
+                                          Copy text
+                                        </DropdownItem>
+                                        {mine ? (
+                                          <DropdownItem key="edit" startContent={<Pencil className="size-4" strokeWidth={1.75} />}>
+                                            Edit
+                                          </DropdownItem>
+                                        ) : null}
+                                        {mine ? (
+                                          <DropdownItem
+                                            key="delete"
+                                            className="text-[#FF8080] data-[hover=true]:!bg-danger/15 data-[hover=true]:!text-[#FF8080]"
+                                            startContent={<Trash2 className="size-4" strokeWidth={1.75} />}
+                                          >
+                                            Delete
+                                          </DropdownItem>
+                                        ) : null}
+                                      </DropdownMenu>
+                                    </Dropdown>
+                                  </div>
+                                </div>
+
+                                <ReactionPills message={message} mine={mine} names={names} />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                );
+              })
+            ) : (
+              <div className="flex flex-col items-center py-16 text-center">
+                <span className="mb-3 flex size-14 items-center justify-center rounded-full bg-blackLight text-2xl">👋</span>
+                <p className="font-semibold text-white">No messages yet</p>
+                <p className="mt-1 text-sm text-white/60">Say hi to start the conversation.</p>
               </div>
-            </div>
+            )}
+            <div ref={chatEndRef} className="h-px" />
           </div>
-        </section>
+        </div>
       ) : (
         <div className="flex h-full items-center justify-center">
-          <p className="my-4 text-center text-3xl text-white/50">Select a chat to start messaging</p>
+          <p className="text-white/50">Select a chat to start messaging</p>
         </div>
+      )}
+
+      {/* Back to the newest message */}
+      {showBackToBottomBtn && (
+        <button
+          type="button"
+          onClick={scrollToBottom}
+          className="ds-panel-in absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-blackLighter bg-[#1C1C1C] px-3.5 py-2 text-xs font-semibold text-white shadow-xl hover:bg-blackLight"
+        >
+          <ArrowDown className="size-4" strokeWidth={1.75} />
+          Newest messages
+        </button>
       )}
 
       {/* Message Action Modals */}
@@ -594,4 +637,16 @@ useEffect(() => {
       <EditAlert isOpen={isOpen2} onOpen={onOpen2} onOpenChange={onOpenChange2} />
     </div>
   );
+}
+
+// ---------- time helpers ----------
+const dayKey = (d: string) => new Date(d).toDateString();
+const clock = (d: string) => new Date(d).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).toLowerCase().replace(" ", "");
+function dayLabel(d: string) {
+  const date = new Date(d);
+  const days = Math.round((new Date(new Date().toDateString()).getTime() - new Date(date.toDateString()).getTime()) / 864e5);
+  if (days === 0) return "Today";
+  if (days === 1) return "Yesterday";
+  const sameYear = date.getFullYear() === new Date().getFullYear();
+  return date.toLocaleDateString([], { weekday: days < 7 ? "long" : undefined, month: "long", day: "numeric", year: sameYear ? undefined : "numeric" });
 }

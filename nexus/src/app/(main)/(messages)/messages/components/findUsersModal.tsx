@@ -1,119 +1,172 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Autocomplete, AutocompleteItem, Avatar, Button } from "@heroui/react";
-import { useInfiniteScroll } from "@heroui/use-infinite-scroll";
-import { useProfilesList } from "./useProfilesList";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Search, X, Loader2, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
+import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { handleMessageRequestNotification, createChat } from "@/lib/api/messages";
-import { toast } from "sonner";
+import { avatarUrl } from "@/ui/ds";
 
-export default function FindUsersModal({ onClose }: { onClose: () => void }) {
+type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } };
+
+// Figma: a search box with people under it, each with their role.
+// Picking someone opens your chat with them, or starts one if there is none yet.
+export default function FindUsersModal({ onClose }: { onClose?: () => void }) {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
-  const { items, hasMore, isLoading, onLoadMore } = useProfilesList({ fetchDelay: 1500 });
-
+  const supabase = createClient();
   const user = useUser((state) => state.user);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  async function goToCreateMessages(user_id: string, username: string) {
-    // console.log("clicked");
+  const [people, setPeople] = useState<Person[]>([]);
+  const [existing, setExisting] = useState<Record<string, number>>({});
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [opening, setOpening] = useState<string | null>(null);
+  const [cursor, setCursor] = useState(0);
+
+  useEffect(() => {
+    (async () => {
+      const {
+        data: { user: me },
+      } = await supabase.auth.getUser();
+      if (!me) return setLoading(false);
+      const [{ data: profiles }, chats] = await Promise.all([
+        supabase.from("profiles").select("id, username, full_name, avatar_url, aboutme").neq("id", me.id).order("username").limit(200),
+        fetch(`/api/messages?userId=${me.id}`).then((r) => r.json()).catch(() => ({ chats: [] })),
+      ]);
+      const map: Record<string, number> = {};
+      (chats.chats || []).forEach((c: any) => c.type === "direct_message" && c.participants?.[0] && (map[c.participants[0].id] = c.id));
+      setExisting(map);
+      setPeople((profiles as Person[]) || []);
+      setLoading(false);
+    })();
+    setTimeout(() => inputRef.current?.focus(), 50);
+  }, []);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase().replace(/^@/, "");
+    const list = q
+      ? people.filter((p) => [p.full_name, p.username, p.aboutme?.title].some((v) => v?.toLowerCase().includes(q)))
+      : people;
+    // people you already talk to first
+    return [...list].sort((a, b) => Number(!!existing[b.id]) - Number(!!existing[a.id]));
+  }, [people, query, existing]);
+
+  useEffect(() => setCursor(0), [query]);
+
+  async function open(person: Person) {
+    if (opening) return;
+    const chatId = existing[person.id];
+    if (chatId) {
+      router.push(`/messages/u/${person.username}?type=direct_message&id=${btoa(String(chatId))}`);
+      onClose?.();
+      return;
+    }
     try {
-      let participants = [user?.id, user_id];
-      let messageUser = await createChat(participants, "direct_message");
-      // console.log("Message user result:", messageUser);
-
-      // console.log("Username", username);
-      // console.log("Chat id:", messageUser?.chat?.id);
-
-      // Only navigate if we have a valid chat ID
-      if (messageUser?.chat?.id) {
-        const encodedChatId = btoa(messageUser.chat.id.toString());
-        router.push(`/messages/u/${username}?type=direct_message&id=${encodedChatId}`);
-        await handleMessageRequestNotification(user?.id!, user_id);
-        onClose();
-
-        router.refresh();
-      } else {
-        // console.error("Error: No chat ID returned from createChat");
-
-        toast.error("Failed to create chat. Please try again.");
-      }
-    } catch (error) {
-      // console.error("Error in goToCreateMessages:", error);
-
-      toast.error("An error occurred while creating the chat. Please try again.");
+      setOpening(person.id);
+      const result = await createChat([user?.id, person.id], "direct_message");
+      if (!result?.chat?.id) throw new Error("No chat id");
+      router.push(`/messages/u/${person.username}?type=direct_message&id=${btoa(String(result.chat.id))}`);
+      handleMessageRequestNotification(user?.id!, person.id).catch(() => {});
+      onClose?.();
+      router.refresh();
+    } catch {
+      toast.error("Could not start the chat. Please try again.");
+    } finally {
+      setOpening(null);
     }
   }
 
-  const [, scrollerRef] = useInfiniteScroll({
-    hasMore,
-    isEnabled: isOpen,
-    shouldUseLoader: false, // We don't want to show the loader at the bottom of the list
-    onLoadMore,
-  });
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setCursor((c) => Math.min(c + 1, results.length - 1));
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setCursor((c) => Math.max(c - 1, 0));
+    }
+    if (e.key === "Enter" && results[cursor]) {
+      e.preventDefault();
+      open(results[cursor]);
+    }
+  };
+
+  useEffect(() => {
+    document.getElementById(`person-${cursor}`)?.scrollIntoView({ block: "nearest" });
+  }, [cursor]);
 
   return (
-    <>
-      <div className={`no-scrollbar top-0 flex h-full min-w-[400px] items-center justify-center overflow-hidden`}>
-        <div className="h-[23.5rem] w-full overflow-hidden rounded-2xl border border-blackLighter bg-black p-5">
-          <div className="h-full w-full overflow-y-clip">
-            {/* <input type="text" 
-                            className="h-5 w-full text-white rounded-3xl bg-blackLight focus:outline-none border border-gray2  p-4 "
-                        /> */}
-            <Autocomplete
-              className="no-scrollbar"
-              scrollRef={scrollerRef}
-              isLoading={isLoading}
-              onOpenChange={setIsOpen}
-              // selectionMode="single"
-              classNames={{
-                listboxWrapper: "h-full text-white no-scrollbar",
-                selectorButton: "text-default-500",
-              }}
-              // @ts-expect-error
-              color="white"
-              defaultItems={items}
-              inputProps={{
-                // @ts-expect-error
-                color: "white",
-                className: "text-white bg-blackLight rounded-full",
-              }}
-              listboxProps={{
-                hideSelectedIcon: true,
-              }}
-              aria-label="Select a username"
-              placeholder="Search for a user"
-              radius="full"
-              variant="bordered"
-            >
-              {(item: { id: number; username: string; avatar_url: string; aboutme: { title: string } }) => (
-                <AutocompleteItem key={item.id} textValue={item.username}>
-                  <div className="flex items-center justify-between text-white">
-                    <div className="flex items-center gap-2">
-                      <Avatar
-                        alt={item.username}
-                        className="size-10 flex-shrink-0 rounded-full"
-                        src={`http://localhost:54321/storage/v1/object/public/avatars/${item.avatar_url}`}
-                      />
-                      <div className="flex flex-col">
-                        <span className="text-base font-bold">{item.username}</span>
-                        <span className="text-sm font-semibold opacity-75">{item.aboutme.title}</span>
-                      </div>
-                    </div>
-                    <Button
-                      onPress={() => goToCreateMessages(item.id.toString(), item.username)}
-                      className="mr-0.5 rounded-full border-2 border-blackLighter text-sm font-medium text-white hover:bg-blackLight"
-                    >
-                      Message
-                    </Button>
-                  </div>
-                </AutocompleteItem>
-              )}
-            </Autocomplete>
-          </div>
-          <div>{/* Results */}</div>
-        </div>
+    <div className="flex max-h-[min(560px,80vh)] flex-col text-white" onKeyDown={onKeyDown}>
+      <div className="flex items-center justify-between px-5 pb-3 pt-5">
+        <h2 className="ds-h2">New message</h2>
+        <button onClick={onClose} className="ds-icon-btn ds-icon-btn-sm -mr-1.5" aria-label="Close">
+          <X className="size-[18px]" strokeWidth={1.75} />
+        </button>
       </div>
-    </>
+
+      <div className="px-5 pb-3">
+        <label className="ds-search">
+          <Search className="size-4 shrink-0" strokeWidth={1.75} />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search people by name or role"
+            aria-label="Search people"
+            role="combobox"
+            aria-expanded
+            aria-controls="people-list"
+            aria-activedescendant={results[cursor] ? `person-${cursor}` : undefined}
+          />
+        </label>
+      </div>
+
+      <ul id="people-list" role="listbox" className="scroll min-h-0 flex-1 overflow-y-auto px-2 pb-3">
+        {loading ? (
+          Array.from({ length: 5 }).map((_, i) => (
+            <li key={i} className="flex items-center gap-3 px-3 py-2.5">
+              <div className="size-10 animate-pulse rounded-full bg-blackLight" />
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="h-3.5 w-1/3 animate-pulse rounded-full bg-blackLight" />
+                <div className="h-3 w-1/2 animate-pulse rounded-full bg-blackLight" />
+              </div>
+            </li>
+          ))
+        ) : results.length ? (
+          results.map((p, i) => (
+            <li key={p.id} id={`person-${i}`} role="option" aria-selected={i === cursor}>
+              <button
+                onClick={() => open(p)}
+                onMouseEnter={() => setCursor(i)}
+                className={`ds-row w-full text-left ${i === cursor ? "ds-row-active" : ""}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={avatarUrl(p.avatar_url)} alt="" className="size-10 shrink-0 rounded-full object-cover" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-semibold">{p.full_name || p.username}</span>
+                  <span className="block truncate text-sm text-white/55">
+                    {p.aboutme?.title ? `${p.aboutme.title} · ` : ""}@{p.username}
+                  </span>
+                </span>
+                {opening === p.id ? (
+                  <Loader2 className="size-4 animate-spin text-white/60" />
+                ) : existing[p.id] ? (
+                  <span className="ds-chip">
+                    <MessageCircle className="size-3" strokeWidth={2} /> Open chat
+                  </span>
+                ) : null}
+              </button>
+            </li>
+          ))
+        ) : (
+          <li className="px-6 py-10 text-center">
+            <p className="font-semibold">No one matches “{query}”</p>
+            <p className="mt-1 text-sm text-white/60">Try their name, @username or role.</p>
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }

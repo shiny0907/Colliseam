@@ -67,6 +67,8 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
+  // Inside a chat on a phone the chat goes full screen (its header has a back arrow)
+  const fullChat = pathname.startsWith("/messages/u/");
   const isActive = (item) => !notifOpen && pathname.startsWith(item.match || item.href);
 
   return (
@@ -139,7 +141,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       </nav>
 
       {/* ---------- Phone top bar ---------- */}
-      <header className="fixed inset-x-0 top-0 z-[60] flex h-14 items-center justify-between border-b border-blackLighter bg-black/90 px-4 backdrop-blur md:hidden">
+      <header className={`fixed inset-x-0 top-0 z-[60] h-14 items-center justify-between border-b border-blackLighter bg-black/90 px-4 backdrop-blur md:hidden ${fullChat ? "hidden" : "flex"}`}>
         <Link href="/home" className="flex items-center gap-2" aria-label="Colliseam home">
           <Image src={ColliseamLogo} alt="" width={28} height={28} priority />
           <span className="text-base font-bold text-white">Colliseam</span>
@@ -160,7 +162,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       </header>
 
       {/* ---------- Phone bottom tab bar ---------- */}
-      <nav className="fixed inset-x-0 bottom-0 z-[60] flex h-16 items-stretch justify-around border-t border-blackLighter bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav className={`fixed inset-x-0 bottom-0 z-[60] h-16 items-stretch justify-around border-t border-blackLighter bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden ${fullChat ? "hidden" : "flex"}`}>
         {[NAV[0], NAV[1], null, NAV[2], NAV[3]].map((item) => {
           if (!item)
             return (

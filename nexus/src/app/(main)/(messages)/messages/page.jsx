@@ -1,24 +1,26 @@
 "use client";
 import { Modal, ModalContent, useDisclosure } from "@heroui/react";
+import { MessagesSquare, SquarePen } from "lucide-react";
 import FindUsersModal from "../messages/components/findUsersModal";
 
+// Shown beside the list on tablets and up. On phones the list fills the screen instead.
 export default function Messages() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   return (
     <>
-      <div className="h-full">
-        <div className="flex h-full w-full flex-col items-center justify-center p-5">
-          <div className="flex flex-col items-center text-white">
-            <h1 className="text-3xl font-bold">Your Messages</h1>
-            <p className="mt-2 font-semibold text-white/75">Start a conversation with someone!</p>
-            <button onClick={onOpen} className="mt-5 rounded-full bg-primary px-4 py-2 text-sm font-bold hover:bg-primaryHover">
-              Message
-            </button>
-          </div>
-        </div>
+      <div className="hidden h-full flex-col items-center justify-center p-6 text-center text-white md:flex">
+        <span className="mb-5 flex size-16 items-center justify-center rounded-full bg-blackLight text-white/70">
+          <MessagesSquare className="size-7" strokeWidth={1.75} />
+        </span>
+        <h1 className="ds-h1">Your messages</h1>
+        <p className="mt-2 max-w-sm text-white/60">Pick a chat on the left, or start a conversation with someone new.</p>
+        <button onClick={onOpen} className="ds-btn ds-btn-primary mt-6">
+          <SquarePen className="size-4" strokeWidth={2} />
+          New message
+        </button>
       </div>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="xs" hideCloseButton scrollBehavior="inside">
-        <ModalContent>{(onClose) => <FindUsersModal />}</ModalContent>
+      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="opaque" size="md" hideCloseButton placement="center">
+        <ModalContent className="ds-dialog">{(onClose) => <FindUsersModal onClose={onClose} />}</ModalContent>
       </Modal>
     </>
   );

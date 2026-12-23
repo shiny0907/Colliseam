@@ -1,61 +1,102 @@
+import Link from "next/link";
+import { ArrowLeft, UserRound, Hash } from "lucide-react";
 import ChatInput from "./ChatInput";
 import ChatMessages from "./ChatMessages";
 import { createClient } from "@/utils/supabase/server";
+import { avatarUrl } from "@/ui/ds";
+
+type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } };
 
 export default async function AllChats({ chat_id, isDiscussion }: { chat_id: number; isDiscussion?: boolean }) {
   const supabase = await createClient();
-  console.log("Chat ID: ", chat_id);
-  // Get chat details with conditional foreign key selection
-  let theChat: any = [];
-  if (isDiscussion) {
-    const { data: chat } = await supabase
-      .from("chats")
-      .select("*, project_discussions!chats_discussion_parent_fkey(discussion_name)")
-      .eq("id", chat_id)
-      .single();
-    theChat = chat;
-    console.log("Chat: ", theChat);
-  } else {
-    const { data: chat } = await supabase.from("chats").select("*").eq("id", chat_id).single();
-    theChat = chat;
-  }
 
-  // console.log("Chat: ", chat);
+  const { data: theChat }: { data: any } = isDiscussion
+    ? await supabase.from("chats").select("*, project_discussions!chats_discussion_parent_fkey(discussion_name)").eq("id", chat_id).single()
+    : await supabase.from("chats").select("*").eq("id", chat_id).single();
 
   if (!theChat) {
-    return <div className="flex h-full w-full flex-col items-center justify-center text-3xl font-bold text-white">Chat not found</div>;
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
+        <h1 className="ds-h2">Chat not found</h1>
+        <p className="text-sm text-white/60">It may have been deleted, or you are not in it anymore.</p>
+        {!isDiscussion && (
+          <Link href="/messages" className="ds-btn ds-btn-tertiary mt-2">
+            Back to messages
+          </Link>
+        )}
+      </div>
+    );
   }
 
-  // Get chat name based on type
-  let chatName = "";
-  if (theChat.type === "discussion") {
-    console.log("Chat name:", theChat.project_discussions?.discussion_name);
-    chatName = theChat.project_discussions?.discussion_name || "Discussion";
-  } else {
-    // For direct messages, get participants' username
+  const isDM = theChat.type === "direct_message";
+  let others: Person[] = [];
+  if (theChat.type !== "discussion") {
     const { data: participantsData } = await supabase
       .from("chat_participants")
-      .select("user_id, profiles!chat_participants_user_id_fkey(id, username)")
+      .select("user_id, profiles!chat_participants_user_id_fkey(id, username, full_name, avatar_url, aboutme)")
       .eq("chat_id", chat_id);
-
-    // Get the current user's ID from the server session
     const {
       data: { user },
     } = await supabase.auth.getUser();
-
-    // Filter out the current user and get only the receiver's username
-    const receiver = participantsData?.find(
-      (participant) => participant.user_id !== user?.id
-    );
-    
-    chatName = receiver?.profiles?.username || "Chat";
+    others = (participantsData || []).filter((p: any) => p.user_id !== user?.id).map((p: any) => p.profiles).filter(Boolean);
   }
 
+  const first = others[0];
+  const title =
+    theChat.type === "discussion"
+      ? theChat.project_discussions?.discussion_name || "Discussion"
+      : isDM
+        ? first?.full_name || first?.username || "Chat"
+        : theChat.name || others.map((p) => (p.full_name || p.username).split(" ")[0]).join(", ") || "Group chat";
+  const subtitle =
+    theChat.type === "discussion"
+      ? "Discussion"
+      : isDM
+        ? first?.aboutme?.title || (first ? `@${first.username}` : "")
+        : `${others.length + 1} members`;
+
   return (
-    <div className="flex h-[calc(100vh-3rem)] flex-col overflow-hidden">
-      <nav className="flex shrink-0 items-center justify-between border-b border-blackLighter p-5 text-white">
-        <h1 className="text-xl font-bold text-white">{chatName}</h1>
-      </nav>
+    <div className={`flex h-full min-h-0 flex-col overflow-hidden bg-black ${isDiscussion ? "" : "chat-fullscreen"}`}>
+      {/* Figma: name with role under it, actions on the right */}
+      <header className="flex h-[72px] shrink-0 items-center gap-3 border-b border-blackLighter px-3 text-white md:px-6">
+        {!isDiscussion && (
+          <Link href="/messages" className="ds-icon-btn md:hidden" aria-label="Back to messages">
+            <ArrowLeft className="size-5" strokeWidth={1.75} />
+          </Link>
+        )}
+        {theChat.type === "discussion" ? (
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blackLight text-white/70">
+            <Hash className="size-5" strokeWidth={1.75} />
+          </span>
+        ) : isDM ? (
+          <Link href={`/profile/${first?.username}`} className="shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={avatarUrl(first?.avatar_url)} alt="" className="size-10 rounded-full object-cover" />
+          </Link>
+        ) : (
+          <div className="relative size-10 shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={avatarUrl(others[0]?.avatar_url)} alt="" className="absolute left-0 top-0 size-7 rounded-full object-cover" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={avatarUrl(others[1]?.avatar_url)} alt="" className="absolute bottom-0 right-0 size-7 rounded-full border-2 border-black object-cover" />
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          {isDM ? (
+            <Link href={`/profile/${first?.username}`} className="block truncate text-base font-bold leading-6 hover:underline">
+              {title}
+            </Link>
+          ) : (
+            <h1 className="truncate text-base font-bold leading-6">{title}</h1>
+          )}
+          <p className="truncate text-sm text-white/60">{subtitle}</p>
+        </div>
+        {isDM && first && (
+          <Link href={`/profile/${first.username}`} className="ds-icon-btn" aria-label="View profile" title="View profile">
+            <UserRound className="size-5" strokeWidth={1.75} />
+          </Link>
+        )}
+      </header>
 
       <ChatMessages chat_id={chat_id} />
       <ChatInput chat_id={chat_id} />
