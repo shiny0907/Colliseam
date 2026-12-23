@@ -11,6 +11,7 @@ export interface StickyNote {
     background: string | null;
     header: string | null;
     hover: boolean | null;
+    style?: any;
     width: number;
     height: number;
     x: number;

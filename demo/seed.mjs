@@ -129,8 +129,11 @@ const notes = [
   ['Idea', 'Show overlapping free time as a heat map on the week view.', 'red', 640, 300],
   ['Research', '6 of 8 students said they use group chats to plan, and hate it.', 'purple', 940, 40],
   ['To explore', 'Room booking API from the library? Ask Priya.', 'red', 940, 300],
+  ['Inspiration', 'Calm planner layouts: https://dribbble.com/tags/study_planner', 'yellow', 1240, 40],
+  ['', 'Ship the matching screen first. Rooms can wait.', 'green', 1240, 300],
 ];
-const project_stickynotes = notes.map(([title, content, c, x, y], i) => ({ id: i + 1, channel_parent: 4, title, content, color: `sticky-${c}`, header: `${c}-stickyheader`, hover: `${c}-stickyhover`, x, y, width: 260, height: 200, is_pinned: i < 2, is_edited: false, creator: [U.shiny, U.maya, U.amara][i % 3], created_at: ago(30 - i) }));
+const stickyText = { id: 100, channel_parent: 4, title: "", content: "StudySync moodboard", color: "sticky-white", style: { kind: "text", size: 32 }, x: 40, y: -40, width: 420, height: 48, is_pinned: false, is_edited: false, creator: U.shiny, created_at: ago(31) };
+const project_stickynotes = notes.map(([title, content, c, x, y], i) => ({ id: i + 1, channel_parent: 4, title, content, color: `sticky-${c}`, header: `${c}-stickyheader`, hover: `${c}-stickyhover`, x, y, width: 260, height: 200, is_pinned: i < 2, is_edited: false, creator: [U.shiny, U.maya, U.amara][i % 3], created_at: ago(30 - i) })).concat(stickyText);
 
 // kanban
 const kanban_board = [{ id: 1, project_id: 1, channel_id: 7, title: 'Sprint Board', description: 'Sprint 6: rooms and scheduling', created_at: ago(40), updated_at: ago(1) }];

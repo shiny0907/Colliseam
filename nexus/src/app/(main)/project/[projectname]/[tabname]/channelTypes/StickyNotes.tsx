@@ -1,34 +1,25 @@
 import { createClient } from "@/utils/supabase/server";
-import StickyNoteCanvas from "./stickynotes/StickyNoteCanvas";
-import InitStickyNotes from "@/lib/store/initialize/InitStickyNotes";
-import { StickyNote } from "@/lib/store/zustand/stickynotes";
+import { channelInfo, projectMembers } from "@/lib/workspace";
+import type { StickyNote } from "@/lib/store/zustand/stickynotes";
+import StickyBoard from "./stickynotes/StickyBoard";
+
 export default async function StickyNotes({ channelID }: { channelID: number }) {
   const supabase = await createClient();
-
-  console.log("channelID:", channelID);
-  const { data: StickyNotes, error: StickyNotesError } = await supabase.from("project_stickynotes").select("*").eq("channel_parent", channelID);
-  if (StickyNotesError) {
-    console.log(StickyNotesError);
+  const [{ data: notes, error }, channel] = await Promise.all([supabase.from("project_stickynotes").select("*").eq("channel_parent", channelID).order("id"), channelInfo(channelID)]);
+  if (error || !channel) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center overflow-hidden text-white">
-        <h1 className="text-2xl font-bold">Can't load or find Sticky Notes</h1>
-        <p className="font-medium text-white/50">Error: {StickyNotesError.message}</p>
+      <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+        <p className="ds-h3">Couldn't open this board</p>
+        <p className="ds-meta">It may have been deleted. Pick another channel from the list.</p>
       </div>
     );
   }
-
-  // console.log("Sticky Notes:", StickyNotes);
+  const members = await projectMembers(channel.project_id);
   return (
-    <div className="flex h-full w-full flex-col text-white">
-      <div className="flex h-full flex-col">
-        <div className="border-b border-blackLight px-5 py-[1.14rem]">
-          <h1 className="text-2xl font-bold">Sticky Notes</h1>
-        </div>
-        <div className="w-full flex-1">
-          <StickyNoteCanvas channelID={channelID} />
-        </div>
-      </div>
-      <InitStickyNotes StickyNotes={StickyNotes as StickyNote[]} />
-    </div>
+    <StickyBoard
+      channel={{ id: channel.id, name: channel.channel_name, projectId: channel.project_id, projectName: channel.project_name }}
+      notes={(notes || []) as StickyNote[]}
+      members={members}
+    />
   );
 }

@@ -241,9 +241,6 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
           </button>
         </div>
       </form>
-      <p className="mt-1.5 hidden px-4 text-[11px] text-white/35 md:block">
-        <b className="font-semibold text-white/50">Enter</b> to send · <b className="font-semibold text-white/50">Shift + Enter</b> for a new line
-      </p>
     </div>
   );
 }

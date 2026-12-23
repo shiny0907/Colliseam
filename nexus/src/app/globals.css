@@ -46,6 +46,10 @@
   --sticky-red-bg: 253 150 150;
   --sticky-red-header: 150 70 70;
   --sticky-red-hover: 140 60 60;
+
+  --sticky-yellow-bg: 250 226 140;
+  --sticky-green-bg: 160 222 176;
+  --sticky-white-bg: 240 240 240;
 }
 
 :root.light {

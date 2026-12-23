@@ -39,7 +39,8 @@ export default function Menu({ items, label = "More options", align = "end", tri
   const menu = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
-  const list = items.filter(Boolean) as Exclude<MenuItem, null | false | undefined>[];
+  // no separator at the start or end, and never two in a row
+  const list = (items.filter(Boolean) as Exclude<MenuItem, null | false | undefined>[]).filter((it, i, all) => it !== "separator" || (i > 0 && i < all.length - 1 && all[i + 1] !== "separator"));
 
   const set = useCallback(
     (v: boolean) => {
