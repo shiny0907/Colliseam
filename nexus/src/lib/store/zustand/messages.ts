@@ -20,6 +20,7 @@ export type ChatMessage = {
   profiles?: {
     id: string
     username: string
+    full_name?: string | null
     avatar_url: string
   } | null
   replied_to_message?: ChatMessage | null

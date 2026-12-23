@@ -141,7 +141,8 @@ export default function ProjectPublic({ name }: { name: string }) {
     setSending(true);
     const supabase = createClient();
     const now = new Date().toISOString();
-    const body = [...questions.map((_, i) => answers[i].trim()), ...(role ? [`Role: ${role}`] : [])];
+    // each answer carries its question, so it still reads right if the owner changes the questions later
+    const body = [...questions.map((q, i) => `Q: ${q}\nA: ${answers[i].trim()}`), ...(role ? [`Role: ${role}`] : [])];
     const { data, error } = await supabase
       .from("project_questionaire_responses")
       .insert({ questionaire_id: form?.id ?? null, project_id: project.id, project_name: project.name, user_id: me, answers: body, status: "pending", created_at: now, updatedAt: now } as any)

@@ -1,12 +1,14 @@
 "use client"
+import dynamic from "next/dynamic";
+// The picker and its emoji list (a few hundred KB) load the first time someone opens it, not with every chat
+const Picker = dynamic(() => import("@emoji-mart/react"), { ssr: false });
+const data = async () => (await import("@emoji-mart/data")).default;
 
 import { useState, useRef, useEffect } from "react"
 import { createClient } from "@/utils/supabase/client"
 import { useUser } from "@/lib/store/zustand/user"
 import { useMessage } from "@/lib/store/zustand/messages"
 import { EmojiIcon } from "@/app/(main)/(messages)/messages/components/MessagesIcons"
-import Picker from "@emoji-mart/react"
-import data from "@emoji-mart/data"
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function EmojiReaction({ message_id }) {

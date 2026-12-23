@@ -1,5 +1,7 @@
-import data from "@emoji-mart/data";
-import Picker from "@emoji-mart/react";
+import dynamic from "next/dynamic";
+// The picker and its emoji list (a few hundred KB) load the first time someone opens it, not with every chat
+const Picker = dynamic(() => import("@emoji-mart/react"), { ssr: false });
+const data = async () => (await import("@emoji-mart/data")).default;
 import { Smile } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 

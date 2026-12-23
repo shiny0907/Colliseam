@@ -6,7 +6,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-import { ImagePlus, Plus, Search, Trash2, UsersRound, X } from "lucide-react";
+import { ImagePlus, Minus, Plus, Search, Trash2, UsersRound, X } from "lucide-react";
 
 import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/ui/styles.module.css";
@@ -110,7 +110,7 @@ export default function CreateProject() {
   };
 
   const addRole = () => {
-    setRoles([...roles, { title: "", description: "" }]);
+    if (roles.length < 8) setRoles([...roles, { role: "", count: 1 }]);
   };
 
   const handleRoleChange = (index, field, value) => {
@@ -197,23 +197,10 @@ export default function CreateProject() {
     //   validationErrors.lookingFor = "Please enter at least 100 characters";
     // }
 
-    roles.map((role, index) => {
-      if (role.title === "") {
-        validationErrors.lookingFor = "Please fill in this field";
-        toast.error("Please add a title for each role.");
-      } else if (role.title.length < 5) {
-        validationErrors.lookingFor = "Please enter at least 5 characters";
-        toast.error("Please add a title for each role.");
-      }
-
-      if (role.description === "") {
-        validationErrors.lookingFor = "Please fill in this field";
-        toast.error("Please add a description for each role.");
-      } else if (role.description.length < 20) {
-        validationErrors.lookingFor = "Please enter at least 20 characters";
-        toast.error("Please add a description for each role.");
-      }
-    });
+    // open roles are { role, count }, the same as Project settings > Open roles
+    const roleNames = roles.map((r) => r.role.trim().toLowerCase());
+    if (roleNames.some((n) => !n)) validationErrors.lookingFor = "Name each role, or remove it.";
+    else if (roleNames.some((n, i) => roleNames.indexOf(n) !== i)) validationErrors.lookingFor = "Each role can only be on the list once.";
 
     if (budgetOrNone === "budget" && budget === "") {
       validationErrors.budget = "Please fill in this field";
@@ -235,22 +222,26 @@ export default function CreateProject() {
     }
   };
 
+  const createProjectErrorRef = useRef(null);
   const createProjectFinal = async () => {
+    createProjectErrorRef.current = null;
     setCreatingProject(true);
 
     const {
       data: { user },
       error: userError,
     } = await supabase.auth.getUser();
+    const { data: myProfile } = await supabase.from("profiles").select("username").eq("id", user?.id).maybeSingle();
     try {
-      const { error: createProjectError } = await supabase
+      const { data: made, error: createProjectError } = await supabase
         .from("projects")
         .insert([
           {
             name: replaceSpaces(projectName),
             description: about,
             tags: chosenTags,
-            looking_for: roles,
+            looking_for: roles.map((r) => ({ role: r.role.trim(), count: r.count || 1 })),
+            owner_username: myProfile?.username || null,
             budget: budgetOrNone === "budget" ? budget : "0",
             thumbnail_url: "thumbnail.png",
             avatar_url: "avatar.png",
@@ -261,12 +252,11 @@ export default function CreateProject() {
         .select();
 
       if (createProjectError) {
-        console.log(createProjectError);
-        setCreatingProject(false);
+        createProjectErrorRef.current = createProjectError;
         throw createProjectError;
       }
       console.log("Create Questionaire reached");
-      await createQuestionaire();
+      await createQuestionaire(made?.[0]?.id);
 
       let filePath = `${projectName}/thumbnail.png`;
       let filePath2 = `${projectName}/avatar.png`;
@@ -285,6 +275,11 @@ export default function CreateProject() {
       }
     } catch (error) {
       console.error(error);
+      // the project itself wasn't made: stay here so nothing is lost
+      if (error === createProjectErrorRef.current) {
+        setCreatingProject(false);
+        return toast.error("Couldn't create the project. Try again.");
+      }
     }
     await addProjectMember(projectName, null, user?.id, "owner");
 
@@ -292,7 +287,8 @@ export default function CreateProject() {
     // await createProjectMessageTable(projectName + "_project_groupchat", projectName);
   };
 
-  const createQuestionaire = async () => {
+  // starts the join form with one question; the owner changes it in Project settings > Joining
+  const createQuestionaire = async (projectId) => {
     console.log("Create Questionaire Function called.");
     try {
       const { error: createProjectQuestionaireError } = await supabase
@@ -300,9 +296,10 @@ export default function CreateProject() {
         .insert([
           {
             created_at: new Date(),
-            questions: ["", "", ""],
+            questions: ["What would you like to work on here?"],
             msg_from_owner: "",
-            project_name: projectName,
+            project_name: replaceSpaces(projectName),
+            project_id: projectId ?? null,
           },
         ])
         .select();
@@ -447,32 +444,34 @@ export default function CreateProject() {
               <p className="text-sm text-white/60">Add the roles you are looking for. They show up as chips in Discover.</p>
             </div>
             {roles.map((role, index) => (
-              <div key={index} className="ds-inset flex flex-col gap-3 p-4">
+              <div key={index}>
                 <div className="flex items-center gap-2">
                   <input
                     aria-label="Role name"
-                    value={role.title}
-                    onChange={(e) => handleRoleChange(index, "title", e.target.value)}
-                    className="ds-input bg-black"
-                    placeholder="UI Designer"
-                    maxLength={20}
+                    value={role.role}
+                    onChange={(e) => handleRoleChange(index, "role", e.target.value)}
+                    className="ds-input min-w-0 flex-1 bg-black"
+                    placeholder="Frontend Developer"
+                    maxLength={30}
                   />
-                  <button onClick={() => setRoles(roles.filter((_, i) => i !== index))} className="ds-icon-btn shrink-0" aria-label="Remove role">
+                  <div className="flex h-10 shrink-0 items-center rounded-full bg-black px-1" role="group" aria-label="Spots">
+                    <button type="button" onClick={() => handleRoleChange(index, "count", Math.max(1, (role.count || 1) - 1))} disabled={(role.count || 1) <= 1} className="ds-icon-btn size-8 disabled:opacity-30" aria-label="One spot fewer">
+                      <Minus size={14} />
+                    </button>
+                    <span className="w-14 text-center text-sm font-medium tabular-nums">
+                      {role.count || 1} {(role.count || 1) === 1 ? "spot" : "spots"}
+                    </span>
+                    <button type="button" onClick={() => handleRoleChange(index, "count", Math.min(9, (role.count || 1) + 1))} disabled={(role.count || 1) >= 9} className="ds-icon-btn size-8 disabled:opacity-30" aria-label="One more spot">
+                      <Plus size={14} />
+                    </button>
+                  </div>
+                  <button type="button" onClick={() => setRoles(roles.filter((_, i) => i !== index))} className="ds-icon-btn shrink-0" aria-label="Remove role">
                     <Trash2 size={16} strokeWidth={1.75} />
                   </button>
                 </div>
-                <textarea
-                  aria-label="Role description"
-                  value={role.description}
-                  onChange={(e) => handleRoleChange(index, "description", e.target.value)}
-                  rows={2}
-                  className="ds-textarea bg-black"
-                  placeholder="What they would work on"
-                  maxLength={100}
-                />
               </div>
             ))}
-            <button onClick={addRole} className="ds-btn ds-btn-tertiary self-start">
+            <button type="button" onClick={addRole} disabled={roles.length >= 8} className="ds-btn ds-btn-tertiary self-start disabled:opacity-40">
               <Plus size={16} strokeWidth={2.25} /> Add a role
             </button>
             <Err msg={error.lookingFor} />
@@ -551,13 +550,13 @@ export default function CreateProject() {
                 </p>
               </div>
               <p className="text-sm leading-6 text-white/70">{about || "What it is will show here."}</p>
-              {roles.some((r) => r.title) && (
+              {roles.some((r) => r.role) && (
                 <div className="flex flex-wrap gap-1.5">
                   {roles
-                    .filter((r) => r.title)
+                    .filter((r) => r.role)
                     .map((r, i) => (
                       <span key={i} className="ds-chip">
-                        <UsersRound size={12} strokeWidth={2} /> {r.title}
+                        <UsersRound size={12} strokeWidth={2} /> {r.role}
                       </span>
                     ))}
                 </div>

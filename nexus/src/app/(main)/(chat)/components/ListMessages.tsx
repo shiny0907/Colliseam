@@ -154,7 +154,7 @@ export default function ListMessages({
       
           // Add message from other users
           if (!messages.some((m) => m.id?.toString() === payload.new.id?.toString())) {
-            const { error, data } = await supabase.from("profiles").select("id, username, avatar_url").eq("id", payload.new.sender_id).single();
+            const { error, data } = await supabase.from("profiles").select("id, username, full_name, avatar_url").eq("id", payload.new.sender_id).single();
             if (error) {
               console.error(error);
             } else {
@@ -419,7 +419,7 @@ useEffect(() => {
 
   // Names for reaction tooltips
   const names: Record<string, string> = {};
-  messages.forEach((m) => m.profiles && (names[m.sender_id] = m.profiles.username));
+  messages.forEach((m) => m.profiles && (names[m.sender_id] = (m.profiles.full_name || m.profiles.username).split(" ")[0]));
 
   const scrollToBottom = () => chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
 
@@ -461,7 +461,7 @@ useEffect(() => {
                       <div className={`flex min-w-0 flex-1 flex-col ${mine ? "items-end" : "items-start"}`}>
                         {/* Name and time (Figma: "Donyall 5:39pm") */}
                         <div className={`mb-1 flex items-baseline gap-2 px-1 ${mine ? "flex-row-reverse" : ""}`}>
-                          <span className="text-sm font-semibold text-white/85">{mine ? "You" : sender?.username}</span>
+                          <span className="text-sm font-semibold text-white/85">{mine ? "You" : sender?.full_name || sender?.username}</span>
                           <span className="text-xs text-white/45">{clock(first.created_at)}</span>
                         </div>
 
@@ -481,7 +481,7 @@ useEffect(() => {
 
                             return (
                               <div key={message.id} id={`msg-${message.id}`} className="group/msg flex w-full flex-col">
-                                {message.reply_to && <ReplyMessage messageID={message.reply_to} mine={mine} replier={sender?.username} />}
+                                {message.reply_to && <ReplyMessage messageID={message.reply_to} mine={mine} replier={(sender?.full_name || sender?.username || "").split(" ")[0] || undefined} />}
 
                                 <div className={`relative flex items-center gap-1 ${mine ? "flex-row-reverse" : ""}`}>
                                   {/* Avatar beside the group's first bubble (also when that bubble is a reply) */}

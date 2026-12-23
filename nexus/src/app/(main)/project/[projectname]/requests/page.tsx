@@ -24,6 +24,11 @@ const TABS: [Tab, string][] = [
 
 const roleOf = (r: Req) => r.answers.map((a) => /^Role: (.+)$/.exec(a)?.[1]).find(Boolean) || "";
 const replies = (r: Req) => r.answers.filter((a) => !/^Role: /.test(a));
+// answers sent since questions could change carry their question ("Q: ...\nA: ..."); older ones go by position
+const qa = (a: string, i: number, questions: string[]) => {
+  const m = /^Q: (.*)\nA: ([\s\S]*)$/.exec(a);
+  return m ? { q: m[1], a: m[2] } : { q: questions[i] || "", a };
+};
 
 export default function ProjectRequests() {
   const router = useRouter();
@@ -231,12 +236,15 @@ function RequestCard({ r, questions, busy, onAccept, onDecline, onMessage, onUnd
 
       {!!said.length && (
         <dl className="mt-4 flex flex-col gap-3 rounded-2xl bg-blackLight p-4">
-          {said.map((a, i) => (
-            <div key={i}>
-              {questions[i] && <dt className="text-xs font-semibold text-white/50">{questions[i]}</dt>}
-              <dd className="mt-0.5 text-sm leading-6 text-white/90">{a}</dd>
-            </div>
-          ))}
+          {said.map((raw, i) => {
+            const { q, a } = qa(raw, i, questions);
+            return (
+              <div key={i}>
+                {q && <dt className="text-xs font-semibold text-white/50">{q}</dt>}
+                <dd className="mt-0.5 whitespace-pre-line text-sm leading-6 text-white/90">{a}</dd>
+              </div>
+            );
+          })}
         </dl>
       )}
 

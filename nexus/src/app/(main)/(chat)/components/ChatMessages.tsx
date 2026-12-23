@@ -16,6 +16,7 @@ export default async function ChatMessages({ chat_id }: { chat_id: number }) {
       profiles:sender_id (
         id,
         username,
+        full_name,
         avatar_url
       ),
       read_status:message_read_status!message_id(
@@ -47,6 +48,7 @@ export default async function ChatMessages({ chat_id }: { chat_id: number }) {
       ? {
           id: msg.profiles.id,
           username: msg.profiles.username,
+          full_name: (msg.profiles as any).full_name || null,
           avatar_url: msg.profiles.avatar_url || "",
         }
       : null,

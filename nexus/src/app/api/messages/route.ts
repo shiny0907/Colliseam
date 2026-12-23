@@ -65,16 +65,13 @@ export async function GET(request: Request) {
       throw allParticipantsError;
     }
 
-    const { data: latestMessages, error: messagesError } = await supabase
-      .from("chat_messages")
-      .select("*")
-      .in("chat_id", chatIds)
-      .order("created_at", { ascending: false });
-
-    if (messagesError) {
-      // console.log("[API] Error fetching messages:", messagesError);
-      throw messagesError;
-    }
+    // only the newest message of each chat (not every message ever sent), fetched side by side
+    const latestRows = await Promise.all(
+      chatIds.map((id) => supabase.from("chat_messages").select("*").eq("chat_id", id).order("created_at", { ascending: false }).limit(1)),
+    );
+    const failed = latestRows.find((r) => r.error);
+    if (failed) throw failed.error;
+    const latestMessages = latestRows.flatMap((r) => r.data || []);
 
     // console.log("[API] Latest messages:", latestMessages);
 
