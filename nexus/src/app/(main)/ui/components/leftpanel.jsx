@@ -7,14 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Modal, ModalContent, Tooltip, useDisclosure } from "@heroui/react";
-import { Bell, House, LogOut, MessageCircle, Moon, Plus, Search, Settings, UserRound, Users, X } from "lucide-react";
+import { Tooltip } from "@heroui/react";
+import { Bell, FolderPlus, House, LogOut, MessageCircle, Moon, PenSquare, Plus, Search, Settings, UserRound, Users, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 import ColliseamLogo from "public/brand/c_logo.svg";
 import LeftPnlProjects from "./panelsections/leftpnl-projects";
 import Notifications from "@/app/(main)/ui/components/Notifications/Notifications";
-import CreatePostOrProjectModal from "@/ui/components/global/PostOrProjectModal";
+import PostComposer from "@/ui/ds/composer/PostComposer";
 import { useGlobalState } from "@/lib/store/zustand/globalcontext";
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 import { useGithub } from "@/lib/store/zustand/github";
@@ -55,7 +55,10 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
   const pathname = usePathname() || "";
   const { isToggled: notifOpen, setToggled: setNotif } = useGlobalState();
   const unread = useUnreadNotifications();
-  const create = useDisclosure();
+  // Create: a small menu (Post or Project); Post opens the composer
+  const [createMenu, setCreateMenu] = useState(null); // { rect, phone }
+  const [composerOpen, setComposerOpen] = useState(false);
+  const openCreate = (e, phone = false) => setCreateMenu(createMenu ? null : { rect: e.currentTarget.getBoundingClientRect(), phone });
   const [menuOpen, setMenuOpen] = useState(false);
   const avatar = toAvatarUrl(avatarUrl);
 
@@ -117,11 +120,13 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
 
           <RailTip label="Create">
             <button
-              onClick={create.onOpen}
-              aria-label="Create a post or project"
+              onClick={(e) => openCreate(e)}
+              aria-label="Create"
+              aria-haspopup="menu"
+              aria-expanded={!!createMenu && !createMenu.phone}
               className="mt-2 flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primaryHover"
             >
-              <Plus size={22} strokeWidth={2.25} />
+              <Plus size={22} strokeWidth={2.25} className={`transition-transform duration-200 ${createMenu && !createMenu.phone ? "rotate-45" : ""}`} />
             </button>
           </RailTip>
 
@@ -168,11 +173,13 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
             return (
               <div key="create" className="flex flex-1 items-center justify-center">
                 <button
-                  onClick={create.onOpen}
-                  aria-label="Create a post or project"
+                  onClick={(e) => openCreate(e, true)}
+                  aria-label="Create"
+                  aria-haspopup="menu"
+                  aria-expanded={!!createMenu?.phone}
                   className="flex size-11 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primaryHover"
                 >
-                  <Plus size={22} strokeWidth={2.25} />
+                  <Plus size={22} strokeWidth={2.25} className={`transition-transform duration-200 ${createMenu?.phone ? "rotate-45" : ""}`} />
                 </button>
               </div>
             );
@@ -212,19 +219,92 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       {/* ---------- Account menu ---------- */}
       {menuOpen && <ProfileMenu avatar={avatar} username={username} fullName={fullName} onClose={() => setMenuOpen(false)} />}
 
-      <Modal
-        isOpen={create.isOpen}
-        onOpenChange={create.onOpenChange}
-        size="4xl"
-        hideCloseButton
-        isDismissable={false}
-        scrollBehavior="inside"
-        placement="center"
-        classNames={{ backdrop: "bg-black/70" }}
-      >
-        <ModalContent>{(onClose) => <CreatePostOrProjectModal onClose={onClose} />}</ModalContent>
-      </Modal>
+      {createMenu && (
+        <CreateMenu
+          anchor={createMenu.rect}
+          phone={createMenu.phone}
+          onClose={() => setCreateMenu(null)}
+          onPost={() => {
+            setCreateMenu(null);
+            setComposerOpen(true);
+          }}
+        />
+      )}
+      {composerOpen && <PostComposer variant="modal" onClose={() => setComposerOpen(false)} />}
     </>
+  );
+}
+
+// Two choices, each with a line saying what it is. Desktop: beside the + button. Phone: a sheet from the bottom.
+function CreateMenu({ anchor, phone, onClose, onPost }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.querySelector("[role=menuitem]")?.focus();
+    const key = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const items = [...(ref.current?.querySelectorAll("[role=menuitem]") || [])];
+        const i = items.indexOf(document.activeElement);
+        items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
+      }
+    };
+    const click = (e) => !ref.current?.contains(e.target) && !e.target.closest?.("[aria-haspopup=menu]") && onClose();
+    document.addEventListener("keydown", key);
+    document.addEventListener("mousedown", click);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("mousedown", click);
+    };
+  }, [onClose]);
+
+  const item = "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left outline-none transition-colors hover:bg-blackLight focus-visible:bg-blackLight";
+  const icon = "flex size-10 shrink-0 items-center justify-center rounded-full";
+  const items = (
+    <>
+      <button role="menuitem" onClick={onPost} className={item}>
+        <span className={twMerge(icon, "bg-primary text-white")}>
+          <PenSquare size={18} strokeWidth={1.75} />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-semibold text-white">Post</span>
+          <span className="block text-sm text-white/60">Share an update, ask for feedback or show your work</span>
+        </span>
+      </button>
+      <Link role="menuitem" href="/projects/create" onClick={onClose} className={item}>
+        <span className={twMerge(icon, "bg-blackLighter text-white")}>
+          <FolderPlus size={18} strokeWidth={1.75} />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-semibold text-white">Project</span>
+          <span className="block text-sm text-white/60">Start something and find people to build it with</span>
+        </span>
+      </Link>
+    </>
+  );
+
+  if (phone)
+    return (
+      <>
+        <div className="fixed inset-0 z-[65] bg-black/60 md:hidden" aria-hidden />
+        <div ref={ref} role="menu" aria-label="Create" className="ds-sheet-in fixed inset-x-0 bottom-0 z-[66] rounded-t-3xl border-t border-blackLighter bg-[#151515] p-2 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden">
+          <div className="mx-auto mb-2 mt-1 h-1 w-10 rounded-full bg-blackLighter" />
+          <p className="px-3 pb-1 pt-1 text-sm font-semibold text-white/60">Create</p>
+          {items}
+        </div>
+      </>
+    );
+
+  return (
+    <div
+      ref={ref}
+      role="menu"
+      aria-label="Create"
+      className="ds-panel-in fixed z-[70] hidden w-[320px] rounded-2xl border border-blackLighter bg-[#151515] p-1.5 shadow-2xl md:block"
+      style={{ left: anchor.right + 12, top: Math.max(8, anchor.top - 8) }}
+    >
+      {items}
+    </div>
   );
 }
 

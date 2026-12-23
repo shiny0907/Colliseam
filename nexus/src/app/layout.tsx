@@ -23,10 +23,24 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className}`}>
+      {/* browser extensions such as Grammarly add attributes to body; that is not an app error */}
+      <body className={`${inter.className}`} suppressHydrationWarning>
         <main className={`no-scrollbar bg-bodybg`}>
           <HeroUIClientProvider>{children}</HeroUIClientProvider>
-          <Toaster position="top-center" />
+          <Toaster
+            position="top-center"
+            theme="dark"
+            toastOptions={{
+              classNames: {
+                toast: "!rounded-2xl !border !border-blackLighter !bg-[#1C1C1C] !text-white !shadow-2xl !font-medium",
+                description: "!text-white/60",
+                actionButton: "!rounded-full !bg-primary !font-bold",
+                cancelButton: "!rounded-full !bg-blackLight",
+                error: "!text-[#FF8080]",
+                success: "[&_[data-icon]]:!text-[#4ADE80]",
+              },
+            }}
+          />
           <Analytics />
           <SpeedInsights />
         </main>

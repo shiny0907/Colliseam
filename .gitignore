@@ -130,3 +130,6 @@ dist
 .pnp.*
 git-diagnostics-2024-03-12-0618.zip
 .vercel
+
+# pictures uploaded while trying the demo
+demo/images/posts/

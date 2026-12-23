@@ -9,7 +9,10 @@ import { twMerge } from "tailwind-merge";
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 import { useUser } from "@/lib/store/zustand/user";
 import CommentsModal from "@/app/(main)/community/components/comments/CommentsModal";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Avatar, Tag, avatarUrl } from "@/ui/ds";
+import PhotoGrid from "@/ui/ds/PhotoGrid";
 
 export type PostCardData = {
   id: string;
@@ -42,7 +45,7 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
   const blocks = [...(post.blocks?.length ? post.blocks : post.body ? [{ type: "text" as const, content: post.body, position: 0 }] : [])].sort(
     (a, b) => (a.position || 0) - (b.position || 0),
   );
-  const text = blocks.filter((b) => b.type === "text").map((b) => b.content).join("\n");
+  const text = blocks.filter((b) => b.type === "text").map((b) => b.content).join("\n\n");
   const images = [...blocks.filter((b) => b.type === "image").map((b) => b.content), ...(post.images || [])];
   const long = text.length > 320 || text.split("\n").length > 5;
 
@@ -107,7 +110,22 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
         <div className="flex flex-col gap-2">
           <h3 className="ds-h2">{post.title}</h3>
           {text && (
-            <div className={twMerge("ds-body flex flex-col gap-3 whitespace-pre-line break-words", !expanded && long && "line-clamp-5")}>{text}</div>
+            <div
+              className={twMerge(
+                "ds-md ds-body break-words",
+                !expanded && long && "max-h-[7.5rem] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]",
+              )}
+            >
+              {/* posts are Markdown: bold, italic, strikethrough, code and links (no raw HTML) */}
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                allowedElements={["p", "strong", "em", "del", "code", "a", "br"]}
+                unwrapDisallowed
+                components={{ a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}
+              >
+                {text}
+              </ReactMarkdown>
+            </div>
           )}
           {long && (
             <button onClick={() => setExpanded((e) => !e)} className="ds-link self-start text-sm">
@@ -116,14 +134,7 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
           )}
         </div>
 
-        {images.length > 0 && (
-          <div className={twMerge("grid gap-2 overflow-hidden rounded-xl", images.length > 1 && "grid-cols-2")}>
-            {images.slice(0, 4).map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" className="max-h-[420px] w-full rounded-xl border border-blackLighter object-cover" loading="lazy" />
-            ))}
-          </div>
-        )}
+        <PhotoGrid photos={images} />
 
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">

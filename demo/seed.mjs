@@ -231,12 +231,20 @@ const postDefs = [
   ['priya', 'Row level security, explained with pizza', 'Tips & Tricks', 'Everyone can see the menu. Only you can see your order. Only the kitchen can change it. That is RLS.', ['Open Source'], 11],
   ['sofia', 'Beatboard logo explorations', 'Critique Help', 'Three directions: waveform, grid and the B monogram. Which one feels like music to you?', ['Design', 'Feedback'], 13],
 ];
+// pictures from demo/seed-images.mjs: one post with 1, two with 3, one with 4
+const postPhotos = {
+  'post-1': ['ds-colors', 'ds-buttons', 'ds-spacing', 'ds-type'],
+  'post-2': ['pantry-welcome', 'pantry-snap', 'pantry-results'],
+  'post-5': ['trailmate-map'],
+  'post-9': ['beatboard-waveform', 'beatboard-grid', 'beatboard-monogram'],
+};
 const posts = [], content_blocks = [], post_tags = [], post_likes = [], comments = [], media = [], bookmarks = [];
 postDefs.forEach(([who, title, type, body, ptags, d], i) => {
   const id = `post-${i + 1}`;
   const likers = Object.keys(U).filter((k, j) => k !== who && (j + i) % 3 !== 0);
   posts.push({ id, user_id: U[who], title, description: body, type, like_count: likers.length * 3 + i, comment_count: 2, share_count: i, bookmark_count: i % 4, created_at: ago(d, i), updated_at: ago(d, i) });
   content_blocks.push({ id: uuid(), post_id: id, type: 'text', content: body, position: 0, created_at: ago(d) });
+  (postPhotos[id] || []).forEach((name, j) => content_blocks.push({ id: uuid(), post_id: id, type: 'image', content: `http://localhost:54321/storage/v1/object/public/seed/${name}.svg`, position: j + 1, created_at: ago(d) }));
   ptags.forEach(n => post_tags.push({ post_id: id, tag_id: tags.find(t => t.name === n).id }));
   likers.forEach(k => post_likes.push({ id: uuid(), post_id: id, user_id: U[k], created_at: ago(d) }));
 });
@@ -325,6 +333,11 @@ export const rpc = {
   get_user_metrics: () => [],
   search_data: (a, db) => { const q = String(a.search_query || a.query || a.search_term || '').toLowerCase(); return db.profiles.filter(p => (p.username + p.full_name).toLowerCase().includes(q)); },
   search_data_strict: (a, db) => rpc.search_data(a, db),
+  insert_content_blocks: (a, db) => {
+    const rows = (a.blocks || []).map((b, i) => ({ id: crypto.randomUUID(), created_at: new Date().toISOString(), position: i, ...b }));
+    db.content_blocks.push(...rows);
+    return rows;
+  },
   toggle_reaction: (a, db) => {
     const m = db.chat_messages.find(x => String(x.id) === String(a.message_id_input));
     if (!m) return null;

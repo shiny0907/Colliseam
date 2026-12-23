@@ -848,3 +848,17 @@ em-emoji-picker {
 @media (max-width: 767px) {
   body:has(.chat-fullscreen) .app-main { padding-top: 0; padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* Rich text: composer and post bodies share these */
+.ds-rich p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: rgb(255 255 255 / 0.4); }
+.ds-rich a, .ds-md a { color: #8fb4ff; text-decoration: none; }
+.ds-rich a:hover, .ds-md a:hover { text-decoration: underline; }
+.ds-rich code, .ds-md code { border-radius: 6px; background: #222; padding: 1px 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ds-rich p + p { margin-top: 0.5rem; }
+.ds-md p + p { margin-top: 0.75rem; }
+.ds-md strong, .ds-rich strong { font-weight: 700; color: #fff; }
+
+/* Bottom sheet on phones */
+@keyframes dsSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.ds-sheet-in { animation: dsSheetIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .ds-sheet-in { animation: none; } }

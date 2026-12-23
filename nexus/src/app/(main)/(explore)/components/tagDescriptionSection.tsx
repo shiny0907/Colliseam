@@ -24,7 +24,7 @@ export default function TagDescriptionSection({ tag }: { tag: string }) {
     <section className="flex flex-col gap-2 border-b border-blackLight p-5">
       <header className="flex items-center justify-between">
         <h2 className="text-2xl font-bold">{tagData?.tag_name}</h2>
-        <TagFollowButton targetTag={tag} initialIsFollowing={tagData?.is_followed} classNames={{ base: "px-4 py-2" }} />
+        <TagFollowButton targetTag={tag} initialIsFollowing={tagData?.is_followed} />
       </header>
       <p className="text-sm font-medium">{tagData?.tag_description}</p>
       <footer className="flex items-center justify-between text-sm font-medium text-white/75">

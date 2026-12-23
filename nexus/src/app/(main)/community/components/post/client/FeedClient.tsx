@@ -63,6 +63,13 @@ export default function FeedClient({ user_id }: { user_id: string }) {
     }
   };
 
+  // A new post from any composer: show it at the top right away
+  useEffect(() => {
+    const onPosted = () => user_id && fetchFilteredFeed(user_id, feedFilter, true);
+    window.addEventListener("colliseam:post-created", onPosted);
+    return () => window.removeEventListener("colliseam:post-created", onPosted);
+  }, [user_id, feedFilter]);
+
   // Handle feed filter change
   const handleFilterChange = (filter: string) => {
     setFeedFilter(filter);

@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchTagCounts } from "@/lib/api/tagCounts";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Hash, TrendingUp } from "lucide-react";
@@ -19,12 +20,7 @@ export default function CommunitySideNav() {
   const [people, setPeople] = useState<Person[]>([]);
 
   useEffect(() => {
-    supabase
-      .from("tags")
-      .select("id, name, slug, num_posts")
-      .order("num_posts", { ascending: false })
-      .limit(8)
-      .then(({ data }) => setTags((data as Tag[]) || []));
+    fetchTagCounts(supabase, 8).then((t) => setTags(t as unknown as Tag[]));
   }, []);
 
   useEffect(() => {
@@ -52,7 +48,7 @@ export default function CommunitySideNav() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-white">{t.name}</span>
-                  {t.num_posts !== undefined && <span className="block text-xs text-white/50">{t.num_posts} posts</span>}
+                  {t.num_posts !== undefined && <span className="block text-xs text-white/50">{t.num_posts} {t.num_posts === 1 ? "post" : "posts"}</span>}
                 </span>
                 <span className="text-xs font-medium text-white/30">{i + 1}</span>
               </Link>
@@ -78,7 +74,7 @@ export default function CommunitySideNav() {
                   targetUsername={p.username}
                   initialIsFollowing={false}
                   initialIsFollowed={false}
-                  classNames={{ base: "ds-btn-sm min-w-[88px]" }}
+                  classNames={{ base: "shrink-0" }}
                 />
               </li>
             ))}

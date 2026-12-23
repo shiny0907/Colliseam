@@ -282,6 +282,19 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=3600' });
         return res.end(avatarSvg(decodeURIComponent(m[1])));
       }
+      // uploads: POST/PUT /storage/v1/object/<bucket>/<path> with the raw file as the body
+      const up = p.match(/^\/storage\/v1\/object\/(?!public\/|sign\/|list\/)(.+)$/);
+      if (up && (req.method === 'POST' || req.method === 'PUT')) {
+        const rel = decodeURIComponent(up[1]);
+        const file = path.join(IMG_DIR, rel);
+        if (!file.startsWith(IMG_DIR)) return send(res, 400, { error: 'bad path' });
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, Buffer.concat(chunks));
+        log('UPLOAD', rel, Buffer.concat(chunks).length, 'bytes');
+        return send(res, 200, { Key: rel, path: rel.split('/').slice(1).join('/'), id: crypto.randomUUID() });
+      }
       log('STORAGE', req.method, p);
       if (p.includes('/object/list')) return send(res, 200, []);
       return send(res, 200, { Key: p, path: p.split('/').slice(4).join('/'), id: crypto.randomUUID() });
