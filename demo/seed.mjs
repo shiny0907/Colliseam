@@ -1,6 +1,6 @@
 // Made-up data for the Colliseam demo. Everyone here is fictional except Shiny0907.
 // The extra people, posts, replies, tags and follows live in fake-data.mjs.
-import { roles as personRoles, morePeople, followPairs, followShiny, shinyFollows, moreTags, morePosts, moreReplies, moreProjects, tagInfo, shinyTags } from './fake-data.mjs';
+import { roles as personRoles, morePeople, followPairs, followShiny, shinyFollows, moreTags, morePosts, moreReplies, moreProjects, tagInfo, shinyTags, questionnaires, pendingRequests } from './fake-data.mjs';
 const day = 86400000;
 const now = Date.now();
 const ago = (d, h = 0) => new Date(now - d * day - h * 3600000).toISOString();
@@ -305,6 +305,16 @@ const notifications = [
   note('follow', 'hana', 'New follower', 'hanasato started following you', 5),
 ];
 
+// ---------- joining projects ----------
+// the role someone applies for rides along as a last "Role: ..." answer (the table has no role column)
+const project_questionaire = projects.map((p, i) => {
+  const [msg, questions] = questionnaires[p.name] || ['', []];
+  return { id: i + 1, project_id: p.id, project_name: p.name, msg_from_owner: msg, questions, responses: {}, statuses: {}, created_at: p.created_at, updated_at: p.created_at };
+});
+const project_questionaire_responses = pendingRequests.map(([who, role, answers, d], i) => ({
+  id: i + 1, questionaire_id: 1, project_id: 1, project_name: 'StudySync', user_id: U[who], answers: [...answers, `Role: ${role}`], status: 'pending', created_at: ago(d, i), updatedAt: ago(d, i),
+}));
+
 // ---------- other ----------
 const communities = [
   { id: 1, name: 'Designers', description: 'UI, UX, brand and motion. Share work, get feedback.', owner: U.shiny, bynexus: true, verified: true, icon_image: 'communities/designers.png', banner: 'communities/designers-banner.png', list_members: Object.values(U).slice(0, 8), list_moderators: [U.shiny, U.maya], list_posts: [], links: {}, medals: {}, connections: {}, website: null, created_at: ago(350) },
@@ -321,6 +331,7 @@ export const seed = {
   project_discussions, announcements, project_stickynotes, kanban_board, kanban_column, kanban_tag, kanban_task,
   kanban_task_tag, kanban_task_assignee, chats, chat_participants, chat_messages, tags, posts, content_blocks, post_tags,
   post_likes, comments, media, bookmarks, notifications, communities, top_topics, user_data_points, tag_follows,
+  project_questionaire, project_questionaire_responses,
 };
 
 // ---------- database functions the app calls ----------

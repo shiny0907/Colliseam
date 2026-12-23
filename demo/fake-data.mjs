@@ -132,3 +132,24 @@ export const tagInfo = {
 };
 // tags Shiny follows
 export const shinyTags = ['Design', 'UI/UX', 'Figma', 'React'];
+
+// ---------- joining a project ----------
+// what each owner asks people who want to join: [message from the owner, three questions]
+export const questionnaires = {
+  StudySync: ['We are four students building the planner we wish we had. We meet on Sundays at 7pm Eastern and ship something every two weeks.', ['What would you like to work on here, and why StudySync?', 'Tell us about something you built or designed that you are proud of.', 'How many hours a week can you give us for the next two months?']],
+  TrailMate: ['Small team, big trails. We test the app on real hikes, so expect to go outside now and then.', ['Have you worked with maps or location before?', 'Show us a mobile app or screen you like and tell us why.', 'How many hours a week can you give us?']],
+  PixelPantry: ['We want cooking at home to feel easy. Be ready to try a lot of weird fridge photos.', ['What part of PixelPantry would you take on?', 'Tell us about a time you turned messy data or a messy idea into something simple.', 'How many hours a week can you give us?']],
+  Beatboard: ['Producers and developers making music tools together. Headphones recommended.', ['What do you make: music, code, or both?', 'Share a track, a tool or a project you worked on.', 'How many hours a week can you give us?']],
+  CampusMarket: ['Built by students, for students. Safety and trust come first.', ['What would you like to build or design here?', 'How would you make buying from a stranger feel safe?', 'How many hours a week can you give us?']],
+  EcoTrack: ['Small daily check-ins, big change over a year. We care about clear charts and kind words.', ['What would you work on first?', 'Tell us about a chart or a habit app you think gets it right.', 'How many hours a week can you give us?']],
+  'Lumen Notes': ['Open source, so everything you do is public and yours to show.', ['What would you like to work on?', 'Have you contributed to open source before? Where?', 'How many hours a week can you give us?']],
+  Hearth: ['We are making a cozy game we would play ourselves. Art and sound matter as much as code.', ['Which part of Hearth would you take on?', 'Show us pixel art, sound or a game you made.', 'How many hours a week can you give us?']],
+  Habitude: ['No guilt trips, only gentle nudges. We want designers who care about tone as much as layout.', ['What would you design or build first?', 'How would you make a missed day feel okay?', 'How many hours a week can you give us?']],
+  OpenAlt: ['Accessibility for everyone, open source from day one.', ['What would you work on?', 'Tell us about an accessibility problem you have run into.', 'How many hours a week can you give us?']],
+};
+// people waiting to join Shiny's project, so the owner's side has something to review: [who, role, answers, days ago]
+export const pendingRequests = [
+  ['ethan', 'Frontend Developer', ['The mobile layouts. I build iOS apps and want to make StudySync great on phones.', 'TrailMate: I built its map screen in MapKit with offline trails.', 'About 8 hours a week.'], 1],
+  ['ben', 'UX Researcher', ['I would love to help with research: interviews with students about how they plan group study.', 'A class project: I redesigned our campus library booking page and tested it with 6 classmates.', 'About 15 hours a week until May.'], 1],
+  ['samuel', 'Frontend Developer', ['The rooms and scheduling screens. I have built calendar views before in Compose and want to try React.', 'An Android app for my running club that 40 people use every week.', '10 to 12 hours a week.'], 2],
+];

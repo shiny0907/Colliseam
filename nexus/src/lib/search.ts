@@ -117,7 +117,8 @@ export function match(index: Index, q: string, chosen: string[] = []) {
 }
 
 // posts with all the chosen tags whose title, text, type or author match the words; newest first
-export async function searchPosts(q: string, chosen: string[], viewerId?: string): Promise<PostCardData[]> {
+// authors: only posts by these user ids (a project page shows its team's posts)
+export async function searchPosts(q: string, chosen: string[], viewerId?: string, authors?: string[]): Promise<PostCardData[]> {
   const supabase = createClient();
   const ws = words(q);
   const [{ data: posts }, { data: blocks }, { data: postTags }, { data: tags }, { data: people }] = await Promise.all([
@@ -138,6 +139,7 @@ export async function searchPosts(q: string, chosen: string[], viewerId?: string
       return { p, pb, pt, a };
     })
     .filter(({ p, pb, pt, a }) => {
+      if (authors && !authors.includes(p.user_id)) return false;
       if (lower.length && !lower.every((t) => pt.some((x) => x.toLowerCase() === t))) return false;
       if (!ws.length) return true;
       return hit([p.title, p.description, p.type, a?.username, a?.full_name, ...pt, ...pb.filter((b) => b.type === "text").map((b) => b.content)], ws);

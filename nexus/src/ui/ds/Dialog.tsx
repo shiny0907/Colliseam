@@ -18,6 +18,9 @@ type Props = {
 
 export default function Dialog({ open, onClose, title, children, footer, width = 420, className }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  // the latest onClose, so a new function each render doesn't re-run the effect (and steal focus from a field)
+  const close = useRef(onClose);
+  close.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -27,7 +30,7 @@ export default function Dialog({ open, onClose, title, children, footer, width =
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        close.current();
       } else if (e.key === "Tab" && box.current) {
         const all = [...box.current.querySelectorAll<HTMLElement>("button, a[href], input, textarea, select, [tabindex]:not([tabindex='-1'])")].filter((x) => !x.hasAttribute("disabled"));
         if (!all.length) return;
@@ -44,7 +47,7 @@ export default function Dialog({ open, onClose, title, children, footer, width =
       document.body.style.overflow = overflow;
       back?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   return createPortal(
@@ -63,7 +66,7 @@ export default function Dialog({ open, onClose, title, children, footer, width =
             <X size={18} />
           </button>
         </div>
-        {children && <div className="overflow-y-auto px-5 pb-2 text-[15px] leading-6 text-white/70">{children}</div>}
+        {children && <div className="scroll overflow-y-auto px-5 pb-2 text-[15px] leading-6 text-white/70">{children}</div>}
         {footer && <div className="flex justify-end gap-2 px-5 pb-5 pt-4">{footer}</div>}
       </div>
     </div>,
