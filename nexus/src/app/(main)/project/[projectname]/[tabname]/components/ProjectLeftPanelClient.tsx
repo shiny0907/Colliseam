@@ -70,7 +70,7 @@ function ChannelRow({ channel, category, project, active, canManage, onRename, o
     toast.success("Link copied");
   };
   return (
-    <div className="group/row relative">
+    <div data-menu-host className="group/row relative">
     <Link
       href={channelHref(project, category, channel)}
       aria-current={active ? "page" : undefined}
@@ -219,7 +219,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
     <>
       <aside className="flex h-full w-64 flex-col border-r border-blackLighter bg-black text-white">
         {/* project */}
-        <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-blackLighter pl-4 pr-2.5">
+        <div data-menu-host className="flex h-16 shrink-0 items-center gap-2.5 border-b border-blackLighter pl-4 pr-2.5">
           <Link href={`/project/${encodeURIComponent(project)}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg py-1 transition-opacity hover:opacity-80" title="Project page">
             <ProjectIcon project={projectInfo} size="size-8" />
             <span className="truncate text-[17px] font-bold">{project}</span>
@@ -258,7 +258,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
             const closed = collapsed.includes(String(category.id));
             return (
               <div key={category.id} className="flex flex-col gap-0.5">
-                <div className="group/cat flex h-7 items-center gap-1 pl-1 pr-0.5">
+                <div data-menu-host className="group/cat flex h-7 items-center gap-1 pl-1 pr-0.5">
                   <button
                     type="button"
                     onClick={() => toggle(String(category.id))}

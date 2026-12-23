@@ -1,19 +1,19 @@
 "use client";
 // The task board: columns of task cards. Drag a card to move it (between columns or up and down),
-// add tasks right in a column, and open a card to set its status, priority, due date, people and
+// add a task from a column (one window with every field, set to that column), and open a card to set its status, priority, due date, people and
 // tags. Columns can be added, renamed and deleted. Every change saves as you make it.
 // Dragging follows the pointer directly (a lifted copy of the card under the mouse), and the board
 // scrolls sideways when you hold a card near its edge. On touch screens, move a task from its Status.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
-import { CalendarDays, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { ArrowRight, CalendarDays, Flag, Maximize2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import type { Member } from "@/lib/workspace";
 import { Avatar, AvatarStack, avatarUrl } from "@/ui/ds";
 import { PriorityChip, dueParts } from "@/ui/ds/Tasks";
-import Menu from "@/ui/ds/Menu";
+import Menu, { type MenuItem } from "@/ui/ds/Menu";
 import Dialog from "@/ui/ds/Dialog";
 import Select from "@/ui/ds/Select";
 import DatePicker from "@/ui/ds/DatePicker";
@@ -90,16 +90,27 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
     }
   };
 
-  const addTask = async (col: number, title: string) => {
+  const addTask = async (d: Draft) => {
+    const col = d.column;
     const position = inCol(col).length;
     const now = stamp();
     const { data, error } = await supabase
       .from("kanban_task")
-      .insert({ board_id: boardId, column_id: col, title, description: "", priority: "medium", status: statusOf(col), position, created_at: now, updated_at: now } as any)
+      .insert({ board_id: boardId, column_id: col, title: d.title, description: d.description, priority: d.priority, due_date: d.due, status: statusOf(col), position, created_at: now, updated_at: now } as any)
       .select()
       .single();
-    if (error || !data) return toast.error("Couldn't add the task");
-    setTasks((ts) => [...ts, { id: (data as any).id, column: col, title, description: "", priority: "medium", due: null, position, tags: [], people: [] }]);
+    if (error || !data) return void toast.error("Couldn't add the task");
+    const id = (data as any).id as number;
+    setTasks((ts) => [...ts, { id, column: col, title: d.title, description: d.description, priority: d.priority, due: d.due, position, tags: d.tags, people: d.people }]);
+    if (d.people.length) {
+      const { error: e2 } = await supabase.from("kanban_task_assignee").insert(d.people.map((user_id) => ({ task_id: id, user_id, assigned_at: now })) as any);
+      if (e2) toast.error("Added the task, but couldn't add the people");
+    }
+    if (d.tags.length) {
+      const { error: e3 } = await supabase.from("kanban_task_tag").insert(d.tags.map((tag_id) => ({ task_id: id, tag_id })) as any);
+      if (e3) toast.error("Added the task, but couldn't add the tags");
+    }
+    return id;
   };
 
   const toggleTag = async (t: Task, tag: number) => {
@@ -313,7 +324,7 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
           const isOver = over?.col === c.id;
           return (
             <section key={c.id} data-col={c.id} className="flex max-h-full w-[min(296px,85vw)] shrink-0 flex-col rounded-2xl bg-white/[0.03]" aria-label={c.title}>
-              <header className="group/col flex h-12 shrink-0 items-center gap-2 pl-4 pr-1.5">
+              <header data-menu-host className="group/col flex h-12 shrink-0 items-center gap-2 pl-4 pr-1.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: c.color || "#6B7280" }} aria-hidden />
                 {renaming === c.id ? (
                   <input
@@ -355,6 +366,15 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
                       tags={t.tags.map((id) => T.get(id)).filter(Boolean) as Tag[]}
                       people={t.people.map((id) => M.get(id)).filter(Boolean) as Member[]}
                       done={c.id === doneCol}
+                      menu={[
+                        { label: "Open task", icon: Maximize2, onSelect: () => setOpen(t.id) },
+                        "separator",
+                        ...cols.filter((x) => x.id !== t.column).map((x) => ({ label: `Move to ${x.title}`, icon: ArrowRight, onSelect: () => move(t.id, x.id, null) })),
+                        "separator",
+                        ...PRIORITIES.map((p) => ({ label: `${p.label} priority`, icon: Flag, checked: String(t.priority).toLowerCase() === p.value, onSelect: () => patch(t.id, { priority: p.value }) })),
+                        "separator",
+                        { label: "Delete task", icon: Trash2, danger: true, onSelect: () => removeTask(t) },
+                      ]}
                       dragging={drag === t.id}
                       onOpen={() => !dragged.current && setOpen(t.id)}
                       onPointerDown={(e) => startDrag(e, t)}
@@ -362,15 +382,12 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
                   </div>
                 ))}
                 {isOver && over?.before === null && <Drop />}
-                {!visible.length && !isOver && adding !== c.id && <p className="px-2 py-3 text-center text-xs text-white/30">{list.length ? "No matching tasks" : "Nothing here yet"}</p>}
-                {adding === c.id && <Composer onAdd={(title) => addTask(c.id, title)} onDone={() => setAdding(null)} />}
+                {!visible.length && !isOver && <p className="px-2 py-3 text-center text-xs text-white/30">{list.length ? "No matching tasks" : "Nothing here yet"}</p>}
               </div>
 
-              {adding !== c.id && (
-                <button type="button" onClick={() => setAdding(c.id)} className="mx-2 mb-2 flex h-9 shrink-0 items-center gap-2 rounded-xl px-2.5 text-sm font-medium text-white/45 transition-colors hover:bg-white/[0.05] hover:text-white">
-                  <Plus size={16} /> Add task
-                </button>
-              )}
+              <button type="button" onClick={() => setAdding(c.id)} className="mx-2 mb-2 flex h-9 shrink-0 items-center gap-2 rounded-xl px-2.5 text-sm font-medium text-white/45 transition-colors hover:bg-white/[0.05] hover:text-white">
+                <Plus size={16} /> Add task
+              </button>
             </section>
           );
         })}
@@ -396,6 +413,23 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
           )}
         </div>
       </div>
+
+      {adding !== null && (
+        <NewTaskDialog
+          column={adding}
+          cols={cols}
+          tags={tags}
+          members={members}
+          onClose={() => setAdding(null)}
+          onAdd={async (d, another) => {
+            const id = await addTask(d);
+            if (!id) return false;
+            toast.success(`Added “${d.title}”`);
+            if (!another) setAdding(null);
+            return true;
+          }}
+        />
+      )}
 
       {openTask && (
         <TaskDialog
@@ -447,6 +481,7 @@ function Card({
   people,
   done,
   dragging,
+  menu,
   onOpen,
   onPointerDown,
 }: {
@@ -455,6 +490,7 @@ function Card({
   people: Member[];
   done: boolean;
   dragging: boolean;
+  menu: MenuItem[];
   onOpen: () => void;
   onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => void;
 }) {
@@ -462,6 +498,7 @@ function Card({
   return (
     <div
       data-task={t.id}
+      data-menu-host
       onPointerDown={onPointerDown}
       onClick={onOpen}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
@@ -469,18 +506,22 @@ function Card({
       tabIndex={0}
       aria-label={t.title}
       className={twMerge(
-        "cursor-pointer select-none rounded-xl border border-white/[0.06] bg-[#181818] p-3.5 outline-none transition-colors hover:border-white/15 focus-visible:ring-2 focus-visible:ring-primary/60",
+        "group/card relative cursor-pointer select-none rounded-xl border border-white/[0.06] bg-[#181818] p-3.5 outline-none transition-colors hover:border-white/15 focus-visible:ring-2 focus-visible:ring-primary/60",
         dragging && "opacity-40",
       )}
     >
+      {/* … on hover (and right-click anywhere on the card) */}
+      <span onPointerDown={(e) => e.stopPropagation()} className="absolute right-2 top-2 rounded-full bg-[#181818] opacity-0 transition-opacity focus-within:opacity-100 group-hover/card:opacity-100">
+        <Menu label={`Options for ${t.title}`} items={menu} width={220} triggerClassName="size-7" />
+      </span>
       {tags.length > 0 && (
-        <div className="mb-2 flex flex-wrap gap-1.5">
+        <div className="mb-2 flex flex-wrap gap-1.5 pr-6">
           {tags.map((tag) => (
             <TagChip key={tag.id} tag={tag} />
           ))}
         </div>
       )}
-      <p className={twMerge("text-sm font-semibold leading-5 text-white", done && "text-white/60 line-through decoration-white/30")}>{t.title}</p>
+      <p className={twMerge("text-sm font-semibold leading-5 text-white", !tags.length && "pr-6", done && "text-white/60 line-through decoration-white/30")}>{t.title}</p>
       {t.description && <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/50">{t.description}</p>}
       <div className="mt-3 flex items-center gap-2.5">
         <PriorityChip priority={t.priority} className="px-2 py-0.5" />
@@ -515,41 +556,121 @@ function TagChip({ tag, on, onClick }: { tag: Tag; on?: boolean; onClick?: () =>
   );
 }
 
-function Composer({ onAdd, onDone }: { onAdd: (title: string) => void; onDone: () => void }) {
-  const [v, setV] = useState("");
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const add = () => {
-    const title = v.trim();
-    if (!title) return onDone();
-    onAdd(title);
-    setV("");
-    ref.current?.focus();
+type Draft = { title: string; column: number; priority: string; due: string | null; description: string; people: string[]; tags: number[] };
+
+// Adding a task: the same fields as an open task, set to the column you added from. "Add task" closes it,
+// "Add another" keeps it open (empty again, same column) for the next one.
+function NewTaskDialog({
+  column,
+  cols,
+  tags,
+  members,
+  onClose,
+  onAdd,
+}: {
+  column: number;
+  cols: Column[];
+  tags: Tag[];
+  members: Member[];
+  onClose: () => void;
+  onAdd: (d: Draft, another: boolean) => Promise<boolean>;
+}) {
+  const blank = (): Draft => ({ title: "", column, priority: "medium", due: null, description: "", people: [], tags: [] });
+  const [d, setD] = useState<Draft>(blank);
+  const [busy, setBusy] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const set = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
+  const flip = <K extends "people" | "tags">(k: K, v: Draft[K][number]) =>
+    setD((x) => ({ ...x, [k]: (x[k] as any[]).includes(v) ? (x[k] as any[]).filter((y) => y !== v) : [...(x[k] as any[]), v] }));
+  const ok = d.title.trim().length > 0;
+
+  const submit = async (another: boolean) => {
+    if (!ok || busy) return titleRef.current?.focus();
+    setBusy(true);
+    const done = await onAdd({ ...d, title: d.title.trim(), description: d.description.trim() }, another);
+    setBusy(false);
+    if (done && another) {
+      setD({ ...blank(), column: d.column });
+      titleRef.current?.focus();
+    }
   };
+
   return (
-    <div className="rounded-xl border border-primary/50 bg-[#181818] p-2">
-      <textarea
-        ref={ref}
-        autoFocus
-        rows={2}
-        value={v}
-        onChange={(e) => setV(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey) (e.preventDefault(), add());
-          if (e.key === "Escape") onDone();
-        }}
-        onBlur={() => !v.trim() && onDone()}
-        placeholder="What needs doing?"
-        className="w-full resize-none bg-transparent px-1.5 py-1 text-sm text-white outline-none placeholder:text-white/35"
-      />
-      <div className="flex items-center justify-end gap-1">
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={onDone} className="ds-btn ds-btn-sm ds-btn-tertiary">
-          Cancel
-        </button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={add} disabled={!v.trim()} className="ds-btn ds-btn-sm ds-btn-primary">
-          Add
-        </button>
+    <Dialog
+      open
+      onClose={onClose}
+      title="New task"
+      width={560}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="ds-btn ds-btn-tertiary mr-auto">
+            Cancel
+          </button>
+          <button type="button" onClick={() => submit(true)} disabled={!ok || busy} className="ds-btn ds-btn-tertiary">
+            Add another
+          </button>
+          <button type="button" onClick={() => submit(false)} disabled={!ok || busy} className="ds-btn ds-btn-primary">
+            {busy ? "Adding..." : "Add task"}
+          </button>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-5 pb-2">
+        <input
+          ref={titleRef}
+          autoFocus
+          value={d.title}
+          onChange={(e) => set({ title: e.target.value.slice(0, 120) })}
+          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), submit(false))}
+          placeholder="What needs doing?"
+          aria-label="Task title"
+          data-gramm="false"
+          data-gramm_editor="false"
+          data-enable-grammarly="false"
+          className="-mx-2 rounded-lg bg-transparent px-2 py-1 text-xl font-bold text-white outline-none transition-colors placeholder:text-white/30 hover:bg-white/[0.04] focus:bg-blackLight"
+        />
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_1fr_1.3fr]">
+          <Field label="Status">
+            <Select label="Status" value={String(d.column)} onChange={(v) => set({ column: Number(v) })} options={cols.map((c) => ({ value: String(c.id), label: c.title }))} />
+          </Field>
+          <Field label="Priority">
+            <Select label="Priority" value={d.priority} onChange={(v) => set({ priority: v })} options={PRIORITIES} />
+          </Field>
+          <Field label="Due" className="col-span-2 sm:col-span-1">
+            <DatePicker label="Due date" placeholder="No due date" value={d.due ? new Date(d.due) : null} onChange={(x) => set({ due: x ? x.toISOString() : null })} />
+          </Field>
+        </div>
+
+        <Field label="Description">
+          <textarea value={d.description} onChange={(e) => set({ description: e.target.value })} rows={4} placeholder="Add details, links or acceptance criteria" className="ds-textarea" />
+        </Field>
+
+        <Field label="Who's on it">
+          <div className="flex flex-wrap gap-2">
+            {members.map((m) => {
+              const on = d.people.includes(m.id);
+              return (
+                <button key={m.id} type="button" onClick={() => flip("people", m.id)} aria-pressed={on} className={twMerge("ds-chip h-8 gap-2 pl-1 pr-3 text-sm", on && "ds-chip-active")}>
+                  <Avatar src={avatarUrl(m.avatar_url)} size="xs" />
+                  {firstName(m)}
+                </button>
+              );
+            })}
+          </div>
+        </Field>
+
+        {tags.length > 0 && (
+          <Field label="Tags">
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <TagChip key={tag.id} tag={tag} on={d.tags.includes(tag.id)} onClick={() => flip("tags", tag.id)} />
+              ))}
+            </div>
+          </Field>
+        )}
       </div>
-    </div>
+    </Dialog>
   );
 }
 

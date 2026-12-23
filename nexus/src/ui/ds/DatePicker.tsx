@@ -19,8 +19,9 @@ const addMonths = (d: Date, n: number) => {
 };
 export const formatDay = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
 
-/** value and onChange use Date (midday local, so time zones never shift the day) or null. */
-export default function DatePicker({ value, onChange, label, placeholder = "Pick a date", className }: { value: Date | null; onChange: (d: Date | null) => void; label: string; placeholder?: string; className?: string }) {
+/** value and onChange use Date (midday local, so time zones never shift the day) or null.
+ *  compact: a small chip-sized button (for quick add), cleared from the calendar's Clear. */
+export default function DatePicker({ value, onChange, label, placeholder = "Pick a date", className, compact }: { value: Date | null; onChange: (d: Date | null) => void; label: string; placeholder?: string; className?: string; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(() => day0(value || new Date()));
   const [focus, setFocus] = useState(() => day0(value || new Date()));
@@ -105,12 +106,16 @@ export default function DatePicker({ value, onChange, label, placeholder = "Pick
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={key}
-        className={twMerge("ds-input flex w-full cursor-pointer items-center gap-2.5 text-left", open && "border-primary/60", value && "pr-10")}
+        className={
+          compact
+            ? twMerge("ds-chip h-7 cursor-pointer gap-1.5 px-2.5 outline-none transition-colors hover:bg-blackLighter hover:text-white focus-visible:ring-2 focus-visible:ring-primary/60", open && "bg-blackLighter text-white", value && "text-white")
+            : twMerge("ds-input flex w-full cursor-pointer items-center gap-2.5 text-left", open && "border-primary/60", value && "pr-10")
+        }
       >
-        <CalendarDays size={16} strokeWidth={1.75} className="shrink-0 text-white/50" />
-        <span className={twMerge("truncate", !value && "text-white/40")}>{value ? formatDay(value) : placeholder}</span>
+        <CalendarDays size={compact ? 13 : 16} strokeWidth={1.75} className={twMerge("shrink-0", compact ? "text-white/60" : "text-white/50")} />
+        <span className={twMerge("truncate", !value && !compact && "text-white/40")}>{value ? formatDay(value) : placeholder}</span>
       </button>
-      {value && (
+      {value && !compact && (
         <button type="button" onClick={() => onChange(null)} className="ds-icon-btn absolute right-1.5 top-1/2 size-7 -translate-y-1/2" aria-label={`Clear ${label.toLowerCase()}`} title="Clear">
           <X size={14} />
         </button>

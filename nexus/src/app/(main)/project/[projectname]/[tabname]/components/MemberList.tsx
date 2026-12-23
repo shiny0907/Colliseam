@@ -79,8 +79,8 @@ export default function MemberList({ members: initial, projectId, projectName }:
     if (!me?.id) return router.push("/login");
     try {
       router.push(await openDirectChat(me.id, { id: m.id, username: m.username }));
-    } catch {
-      toast.error("Couldn't open the chat");
+    } catch (e) {
+      toast.error((e as Error).message);
     }
   };
 
@@ -113,7 +113,7 @@ export default function MemberList({ members: initial, projectId, projectName }:
               {label} <span className="text-white/35">{list.length}</span>
             </h3>
             {list.map((m) => (
-              <div key={m.id} className="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-blackLight">
+              <div key={m.id} data-menu-host className="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-blackLight">
                 <Link href={`/profile/${m.username}`} className="shrink-0" tabIndex={-1}>
                   <Avatar src={avatarUrl(m.avatar_url)} alt="" size="sm" />
                 </Link>

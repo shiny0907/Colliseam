@@ -35,17 +35,17 @@ export default function NotFound() {
           </p>
 
           {/* a sticky note stuck on the 4 */}
-          <div aria-hidden className="absolute -left-10 -top-6 w-36 -rotate-[8deg] rounded-md bg-[rgb(var(--sticky-yellow-bg))] p-3 text-left text-black shadow-[0_14px_30px_rgba(0,0,0,0.5)] sm:-left-16 sm:w-40">
-            <p className="text-[13px] font-semibold leading-snug">Where did this page go?</p>
+          <div aria-hidden className="absolute -left-12 -top-12 w-28 -rotate-[8deg] rounded-md bg-[rgb(var(--sticky-yellow-bg))] p-2.5 sm:-left-16 sm:-top-6 sm:w-40 sm:p-3 text-left text-black shadow-[0_14px_30px_rgba(0,0,0,0.5)]">
+            <p className="text-xs font-semibold leading-snug sm:text-[13px]">Where did this page go?</p>
             <p className="mt-1.5 text-[11px] font-medium text-black/55">Moodboard · just now</p>
           </div>
 
           {/* a task card that slipped off the board */}
-          <div aria-hidden className="absolute -bottom-10 -right-8 w-52 rotate-[6deg] rounded-2xl border border-blackLighter bg-[#151515] p-3 text-left shadow-[0_18px_40px_rgba(0,0,0,0.6)] sm:-right-20 sm:w-56">
+          <div aria-hidden className="absolute -bottom-16 -right-12 w-40 rotate-[6deg] rounded-2xl border border-blackLighter bg-[#151515] p-2.5 text-left shadow-[0_18px_40px_rgba(0,0,0,0.6)] sm:-bottom-10 sm:-right-20 sm:w-56 sm:p-3">
             <span className="ds-chip h-5 px-2 text-[11px]">
               <span className="size-1.5 rounded-full bg-[#FF5C5C]" /> Bug
             </span>
-            <p className="mt-2 text-sm font-semibold text-white line-through decoration-white/40">Find this page</p>
+            <p className="mt-2 text-sm font-semibold text-white">Find this page</p>
             <div className="mt-2 flex items-center gap-2 text-[11px] font-medium text-white/50">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F04848]/15 px-2 py-0.5 text-[#FF8080]">
                 <span className="size-1.5 rounded-full bg-[#FF5C5C]" /> High
@@ -57,7 +57,7 @@ export default function NotFound() {
           </div>
         </div>
 
-        <h1 className="ds-h1 mt-20 sm:mt-16">This page doesn&apos;t exist</h1>
+        <h1 className="ds-h1 mt-24 sm:mt-16">This page doesn&apos;t exist</h1>
         <p className="ds-meta mt-2 max-w-sm">The link may be old, or the page was moved or deleted. Let&apos;s get you back to your team.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-2">
           <Link href="/home" className="ds-btn ds-btn-primary">
