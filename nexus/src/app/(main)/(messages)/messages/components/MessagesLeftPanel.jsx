@@ -10,6 +10,7 @@ import usePresenceStore from "@/lib/store/usePresenceStore";
 import useChatStore from "@/lib/store/useChatStore";
 import { avatarUrl, PresenceDot } from "@/ui/ds";
 import ScrollRow from "@/ui/ds/ScrollRow";
+import { useBlocked } from "@/lib/useBlocked";
 
 const FILTERS = ["All", "Unread", "People", "Groups"];
 
@@ -213,15 +214,16 @@ export default function MessagesLeftPanel() {
       });
   }, [usersData, filter, query, seen, myId, activeId]);
 
-  // People you talk to, online first
+  // People you talk to, online first; never someone on either side of a block
+  const blocked = useBlocked();
   const people = useMemo(() => {
     const map = new Map();
     usersData
-      .filter((c) => c.type === "direct_message")
+      .filter((c) => c.type === "direct_message" && !(c.participants?.[0] && blocked.has(c.participants[0].id)))
       .sort((a, b) => new Date(b.latestMessage?.created_at || 0) - new Date(a.latestMessage?.created_at || 0))
       .forEach((c) => c.participants?.[0] && map.set(c.participants[0].id, { person: c.participants[0], chat: c }));
     return [...map.values()].sort((a, b) => Number(isUserOnline(b.person.id)) - Number(isUserOnline(a.person.id)));
-  }, [usersData, peers]);
+  }, [usersData, peers, blocked]);
   const onlineCount = people.filter((p) => isUserOnline(p.person.id)).length;
   const totalUnread = usersData.filter((c) => unreadOf(c)).length;
 

@@ -16,6 +16,7 @@ import { usePresence } from "@/lib/store/usePresenceStore";
 import { openDirectChat } from "@/lib/openChat";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
+import { useBlocked } from "@/lib/useBlocked";
 
 type CardData = {
   id: string;
@@ -77,6 +78,7 @@ export default function UserHoverCard({ username, children, className }: { usern
   const [pos, setPos] = useState<{ top: number; left: number; above: boolean } | null>(null);
   const [data, setData] = useState<CardData | null | undefined>(undefined);
   const me = useUser((s) => s.user);
+  const blocked = useBlocked();
 
   const show = useCallback(() => {
     clearTimeout(closeT.current);
@@ -126,6 +128,7 @@ export default function UserHoverCard({ username, children, className }: { usern
         {children}
       </span>
       {open &&
+        !(data && blocked.has(data.id)) &&
         createPortal(
           <div
             ref={card}

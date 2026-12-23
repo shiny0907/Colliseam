@@ -9,6 +9,7 @@ import { handleMessageRequestNotification, createChat } from "@/lib/api/messages
 import { openDirectChat } from "@/lib/openChat";
 import { allowed, readPrefs } from "@/lib/prefs";
 import { avatarUrl } from "@/ui/ds";
+import { useBlocked } from "@/lib/useBlocked";
 
 type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string }; settings?: unknown };
 const MAX_GROUP = 19; // people besides you
@@ -57,12 +58,14 @@ export default function FindUsersModal({ onClose }: { onClose?: () => void }) {
   const closed = (p: Person) => !existing[p.id] && !allowed(readPrefs(p.settings).messages, fans.has(p.id));
   const isPicked = (p: Person) => picked.some((x) => x.id === p.id);
 
+  const blocked = useBlocked();
   const results = useMemo(() => {
     const q = query.trim().toLowerCase().replace(/^@/, "");
-    const list = q ? people.filter((p) => [p.full_name, p.username, p.aboutme?.title].some((v) => v?.toLowerCase().includes(q))) : people;
+    const open = people.filter((p) => !blocked.has(p.id));
+    const list = q ? open.filter((p) => [p.full_name, p.username, p.aboutme?.title].some((v) => v?.toLowerCase().includes(q))) : open;
     // people you already talk to first
     return [...list].sort((a, b) => Number(!!existing[b.id]) - Number(!!existing[a.id]));
-  }, [people, query, existing]);
+  }, [people, query, existing, blocked]);
 
   useEffect(() => setCursor(0), [query]);
 

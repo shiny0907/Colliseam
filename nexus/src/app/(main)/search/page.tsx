@@ -15,6 +15,7 @@ import PostCard, { type PostCardData } from "@/ui/ds/PostCard";
 import SearchBox, { ProjectIcon } from "@/ui/ds/SearchBox";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
+import { useBlocked } from "@/lib/useBlocked";
 
 const TABS = ["All", "Posts", "People", "Projects", "Tags"] as const;
 type Tab = (typeof TABS)[number];
@@ -38,7 +39,7 @@ function SearchView() {
   const [text, setText] = useState(urlQ);
   const [chips, setChips] = useState<string[]>(urlTags);
   const [index, setIndex] = useState<Awaited<ReturnType<typeof loadIndex>> | null>(null);
-  const [posts, setPosts] = useState<PostCardData[] | null>(null);
+  const [foundPosts, setPosts] = useState<PostCardData[] | null>(null);
   const [mine, setMine] = useState<string[] | null>(null);
   const [graph, setGraph] = useState<{ following: Set<string>; fans: Set<string> }>({ following: new Set(), fans: new Set() });
 
@@ -75,12 +76,16 @@ function SearchView() {
     };
   }, [urlQ, urlTags, user?.id, searching]);
 
+  const blocked = useBlocked();
+  // posts only carry a username, so blocked people are matched by name for those
+  const blockedNames = useMemo(() => new Set((index?.people || []).filter((p) => blocked.has(p.id)).map((p) => p.username.toLowerCase())), [index, blocked]);
+  const posts = useMemo(() => foundPosts && foundPosts.filter((p) => !blockedNames.has((p.author?.username || "").toLowerCase())), [foundPosts, blockedNames]);
   const matched = useMemo(() => {
     if (!index) return null;
     const m = match(index, urlQ, urlTags);
-    // you are in the results too, but last
-    return { ...m, people: [...m.people].sort((a, b) => Number(a.id === user?.id) - Number(b.id === user?.id)) };
-  }, [index, urlQ, urlTags, user?.id]);
+    // you are in the results too, but last; people on either side of a block aren't
+    return { ...m, people: m.people.filter((p) => !blocked.has(p.id)).sort((a, b) => Number(a.id === user?.id) - Number(b.id === user?.id)) };
+  }, [index, urlQ, urlTags, user?.id, blocked]);
   const tagPage = !urlQ.trim() && urlTags.length === 1 ? index?.tags.find((t) => t.name.toLowerCase() === urlTags[0].toLowerCase()) : undefined;
   // tags often used with the chosen ones
   const related = useMemo(() => {

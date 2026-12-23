@@ -9,6 +9,7 @@ import { ArrowUpRight, Hash, Search, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { Avatar, avatarUrl, storageUrl } from "@/ui/ds";
 import { loadIndex, match, searchHref, type SearchPerson, type SearchProject, type SearchTag } from "@/lib/search";
+import { useBlocked } from "@/lib/useBlocked";
 
 type Row =
   | { kind: "search"; key: string }
@@ -62,7 +63,12 @@ export default function SearchBox({
   // "#rea" looks for tags only
   const tagOnly = value.trimStart().startsWith("#");
   const q = tagOnly ? value.trimStart().slice(1) : value;
-  const found = useMemo(() => (index ? match(index, q, tags) : { tags: [], people: [], projects: [] }), [index, q, tags]);
+  const blocked = useBlocked();
+  const found = useMemo(() => {
+    if (!index) return { tags: [], people: [], projects: [] };
+    const m = match(index, q, tags);
+    return { ...m, people: m.people.filter((p) => !blocked.has(p.id)) };
+  }, [index, q, tags, blocked]);
   const popular = useMemo(() => (index ? [...index.tags].filter((t) => !tags.includes(t.name)).sort((a, b) => b.posts - a.posts || b.followers - a.followers).slice(0, 8) : []), [index, tags]);
 
   const rows: Row[] = useMemo(() => {
