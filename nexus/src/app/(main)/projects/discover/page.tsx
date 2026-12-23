@@ -5,8 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, Bell, BellRing, Github, Search, SlidersHorizontal, UsersRound, X, Clock } from "lucide-react";
+import { ArrowRight, Bell, Github, Search, SlidersHorizontal, UsersRound, X, Clock } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
+import Switch from "@/ui/ds/Switch";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
 import { useUser, useProfile } from "@/lib/store/zustand/user";
@@ -259,16 +260,11 @@ export default function Discover() {
                 </button>
               )}
               {role && prefs && (
-                <button
-                  type="button"
-                  onClick={toggleAlert}
-                  aria-pressed={watchingRole}
-                  title={watchingRole ? `You'll hear when a project starts looking for a ${role}. Click to stop.` : `Get a notification when a project starts looking for a ${role}`}
-                  className={twMerge("ds-chip h-7 gap-1.5 px-3 text-xs", watchingRole && "ds-chip-active")}
-                >
-                  {watchingRole ? <BellRing size={13} /> : <Bell size={13} />}
+                <span className="inline-flex items-center gap-2 text-white/80">
+                  <Bell size={14} className="text-white/50" />
                   Alert me about new {role} roles
-                </button>
+                  <Switch checked={watchingRole} onChange={toggleAlert} label={`Alert me about new ${role} roles`} />
+                </span>
               )}
             </div>
             <Link href="/projects/create" className="text-sm text-white/60 transition-colors hover:text-white">
