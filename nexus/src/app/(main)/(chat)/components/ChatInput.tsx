@@ -9,8 +9,10 @@ import { ChatMessage, useMessage } from "@/lib/store/zustand/messages";
 import useChatStore from "@/lib/store/useChatStore";
 import debounce from "lodash.debounce";
 import { v4 as uuidv4 } from "uuid";
+import { useTextareaMentions } from "@/ui/ds/Mentions";
+import { notifyMentions } from "@/lib/social";
 
-export default function ChatInput({ chat_id }: { chat_id: number }) {
+export default function ChatInput({ chat_id, where = "a chat" }: { chat_id: number; where?: string }) {
   const [newMessage, setNewMessage] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const { updateTypingStatus } = useChatStore();
@@ -21,6 +23,9 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
   const profile = useProfile.getState().profile;
   const { messages, addMessage, setOptimisticIds, replyToMessage, setReplyToMessage } = useMessage((state) => state);
   const supabase = createClient();
+  // @mentions: people who wrote in this chat come first
+  const talkers = [...new Set(messages.map((m) => m.sender_id).filter((id) => id && id !== user?.id))];
+  const mentions = useTextareaMentions(newMessage, setNewMessage, inputRef, talkers);
 
   // const mostRecentMessageId: number = messages[messages.length - 1]?.id || 0;
 
@@ -135,6 +140,10 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
           .single();
 
         if (error) throw error;
+        // tell anyone @mentioned; a project channel says which one ("#general in StudySync")
+        const seg = location.pathname.split("/").map(decodeURIComponent);
+        const place = seg[1] === "project" && seg.length >= 5 ? `#${seg[4]} in ${seg[2]}` : where;
+        notifyMentions(newMessage, { id: user.id, username: profile?.username || "Someone", avatar_url: profile?.avatar_url }, place, location.pathname + location.search).catch(() => 0);
 
         // The real message will be handled by the subscription
         console.log("Message sent successfully:", data);
@@ -212,6 +221,7 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
               e.target.style.height = Math.min(e.target.scrollHeight, 200) + "px";
             }}
             onKeyDown={(e) => {
+              if (mentions.onKeyDown(e)) return;
               if (e.key === "Escape" && replyToMessage) {
                 e.preventDefault();
                 setReplyToMessage(undefined);
@@ -226,7 +236,10 @@ export default function ChatInput({ chat_id }: { chat_id: number }) {
             className={`max-h-[200px] min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-[15px] leading-6 text-white outline-none placeholder:text-white/40 ${styles.scroll}`}
             placeholder={replyToMessage ? "Write a reply" : "Message"}
             ref={inputRef}
+            onSelect={mentions.onSelect}
+            onBlur={mentions.onBlur}
           />
+          {mentions.menu}
 
           <button
             type="submit"

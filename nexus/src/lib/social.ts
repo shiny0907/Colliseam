@@ -123,3 +123,29 @@ export async function sendProjectAlerts(project: { id: number; name: string }, r
   }
   return told;
 }
+
+// @username in a chat, reply or post (ui/ds/Mentions renders them as links and suggests people)
+export const MENTION = /(^|[^\w@])@([\w][\w.-]{0,29}[\w]|[\w])/g;
+
+/** Usernames written as @username in a text, once each. */
+export function mentionedUsernames(text: string) {
+  const out = new Set<string>();
+  for (const m of (text || "").matchAll(MENTION)) out.add(m[2]);
+  return [...out];
+}
+
+/** Tells everyone @mentioned in `text` (skipping you, `skip` and blocked people). `where`: "#general in StudySync". */
+export async function notifyMentions(text: string, from: Note["from"], where: string, url: string, skip: string[] = []) {
+  const names = mentionedUsernames(text).slice(0, 20);
+  if (!names.length || !from.id) return 0;
+  const [{ data }, blocked] = await Promise.all([createClient().from("profiles").select("id, username").in("username", names), blockedIds(from.id)]);
+  const snippet = text.replace(/\s+/g, " ").trim();
+  const short = snippet.length > 80 ? `${snippet.slice(0, 79)}…` : snippet;
+  let told = 0;
+  for (const p of (data as any[]) || []) {
+    if (p.id === from.id || skip.includes(p.id) || blocked.has(p.id)) continue;
+    await notify({ type: "mention", to: p.id, from, title: "Mentioned you", content: `${from.username} mentioned you in ${where}: “${short}”`, url });
+    told++;
+  }
+  return told;
+}

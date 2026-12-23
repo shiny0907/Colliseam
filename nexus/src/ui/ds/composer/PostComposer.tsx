@@ -11,6 +11,7 @@ import { Avatar, avatarUrl } from "@/ui/ds";
 import RichText from "./RichText";
 import { isEmptyDoc, toMarkdown } from "./markdown";
 import { fetchTagCounts } from "@/lib/api/tagCounts";
+import { notifyMentions } from "@/lib/social";
 
 /* Figma "Create Post", one composer for every place a post is written
    (the Create button and the Community page):
@@ -312,6 +313,9 @@ export default function PostComposer({ variant = "modal", onClose }: { variant?:
       if (!postId) throw new Error("The post did not go through. Please try again.");
 
       if (draftId) deleteDraft(draftId);
+      // tell anyone @mentioned in the title or text
+      const said = [title, ...contentBlocks.filter((c) => c.type === "text").map((c) => c.content)].join(" ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+      notifyMentions(said, { id: user.id, username: profile?.username || "Someone", avatar_url: profile?.avatar_url }, "a post", `/post/${postId}`).catch(() => 0);
       window.dispatchEvent(new CustomEvent(POST_CREATED_EVENT, { detail: { postId } }));
       router.refresh();
       if (modal) {

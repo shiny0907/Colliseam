@@ -12,6 +12,7 @@ import Link from "@tiptap/extension-link";
 import HardBreak from "@tiptap/extension-hard-break";
 import History from "@tiptap/extension-history";
 import Placeholder from "@tiptap/extension-placeholder";
+import { MENTION_AT_CARET, MentionList, useMentionPeople, type MentionPerson } from "@/ui/ds/Mentions";
 import { Bold as BoldIcon, Italic as ItalicIcon, Strikethrough, Link2, Code as CodeIcon, Check, X } from "lucide-react";
 
 // Figma "Create Post": a formatting row (B, I, S, link, code) over the text.
@@ -37,6 +38,21 @@ export default function RichText({
   const pasteRef = useRef(onPasteFiles);
   pasteRef.current = onPasteFiles;
 
+  // @mentions: the word after @ at the caret, where to show the list, and which row is lit
+  const [query, setQuery] = useState<string | null>(null);
+  const [anchor, setAnchor] = useState<{ left: number; top: number; bottom: number } | null>(null);
+  const [active, setActive] = useState(0);
+  const items = useMentionPeople(query);
+  const menu = useRef({ open: false, items: [] as MentionPerson[], active: 0, pick: (_p: MentionPerson) => {}, close: () => {} });
+  const look = (ed: Editor) => {
+    const { $from, empty } = ed.state.selection;
+    const m = empty ? MENTION_AT_CARET.exec($from.parent.textBetween(Math.max(0, $from.parentOffset - 32), $from.parentOffset, undefined, "\ufffc")) : null;
+    if (!m) return setQuery(null);
+    const c = ed.view.coordsAtPos($from.pos);
+    setAnchor({ left: c.left, top: c.top, bottom: c.bottom });
+    setQuery(m[1]);
+  };
+
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -56,6 +72,23 @@ export default function RichText({
     autofocus: autoFocus ? "end" : false,
     editorProps: {
       attributes: { class: "ds-rich min-h-6 text-[15px] leading-6 text-white outline-none", "aria-label": placeholder },
+      handleKeyDown: (_view, e) => {
+        const m = menu.current;
+        if (!m.open || !m.items.length) return false;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          setActive((a) => (a + (e.key === "ArrowDown" ? 1 : m.items.length - 1)) % m.items.length);
+          return true;
+        }
+        if (e.key === "Enter" || e.key === "Tab") {
+          m.pick(m.items[m.active] || m.items[0]);
+          return true;
+        }
+        if (e.key === "Escape") {
+          m.close();
+          return true;
+        }
+        return false;
+      },
       handlePaste: (_view, event) => {
         const files = Array.from(event.clipboardData?.files || []).filter((f) => f.type.startsWith("image/"));
         if (files.length && pasteRef.current) {
@@ -65,12 +98,17 @@ export default function RichText({
         return false;
       },
     },
-    onUpdate: ({ editor }) => onChange(editor.getJSON()),
+    onUpdate: ({ editor }) => {
+      onChange(editor.getJSON());
+      look(editor);
+    },
+    onSelectionUpdate: ({ editor }) => look(editor),
     onFocus: () => {
       setFocused(true);
       onFocusChange?.(true);
     },
     onBlur: () => {
+      setTimeout(() => setQuery(null), 120);
       setFocused(false);
       onFocusChange?.(false);
     },
@@ -82,10 +120,32 @@ export default function RichText({
     if (JSON.stringify(editor.getJSON()) !== JSON.stringify(value)) editor.commands.setContent(value, false);
   }, [value, editor]);
 
+  useEffect(() => setActive(0), [query]);
+  // writes @username as a link to their profile, then a space
+  const pick = (p: MentionPerson) => {
+    if (!editor) return;
+    const { $from } = editor.state.selection;
+    const m = MENTION_AT_CARET.exec($from.parent.textBetween(Math.max(0, $from.parentOffset - 32), $from.parentOffset, undefined, "\ufffc"));
+    const from = $from.pos - ((m?.[1].length ?? 0) + 1);
+    editor
+      .chain()
+      .focus()
+      .deleteRange({ from, to: $from.pos })
+      .insertContent([
+        { type: "text", text: `@${p.username}`, marks: [{ type: "link", attrs: { href: `/profile/${p.username}`, target: null } }] },
+        { type: "text", text: " " },
+      ])
+      .unsetMark("link")
+      .run();
+    setQuery(null);
+  };
+  menu.current = { open: query !== null, items, active, pick, close: () => setQuery(null) };
+
   return (
     <div className={className}>
       <Toolbar editor={editor} visible={focused} />
       <EditorContent editor={editor} />
+      <MentionList items={query === null ? [] : items} active={active} onPick={pick} onHover={setActive} anchor={anchor} place="below" />
     </div>
   );
 }

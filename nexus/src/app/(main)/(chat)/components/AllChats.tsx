@@ -112,7 +112,7 @@ export default async function AllChats({ chat_id, isDiscussion, bare }: { chat_i
       )}
 
       <ChatMessages chat_id={chat_id} />
-      <ChatInput chat_id={chat_id} />
+      <ChatInput chat_id={chat_id} where={isDM ? "a message" : theChat.type === "discussion" ? "a discussion" : theChat.type === "group" ? title || "a group chat" : "a chat"} />
     </div>
   );
 }

@@ -13,6 +13,8 @@ import { Avatar, avatarUrl } from "@/ui/ds";
 import Dialog from "@/ui/ds/Dialog";
 import Menu from "@/ui/ds/Menu";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
+import { useTextareaMentions, withMentions } from "@/ui/ds/Mentions";
+import { notifyMentions } from "@/lib/social";
 
 const MAX_LEN = 2000;
 const count = (list: Comment[]): number => list.reduce((n, c) => n + 1 + count(c.replies || []), 0);
@@ -34,6 +36,7 @@ export default function Replies({ postId, postAuthor, onCount }: { postId: strin
   const [error, setError] = useState("");
   const [replyingTo, setReplyingTo] = useState<Comment | null>(null);
   const [fresh, setFresh] = useState<string | null>(null);
+  const { profile: me } = useProfile() as any;
 
   useEffect(() => {
     let live = true;
@@ -83,6 +86,7 @@ export default function Replies({ postId, postAuthor, onCount }: { postId: strin
     }
     setList((l) => swap(l || [], temp.id, { ...saved, replies: [] }));
     setFresh(saved.id);
+    if (me?.id) notifyMentions(text, { id: me.id, username: me.username, avatar_url: me.avatar_url }, `a reply on ${postAuthor}'s post`, `/post/${postId}#reply-${saved.id}`).catch(() => 0);
     return true;
   };
 
@@ -254,7 +258,7 @@ function ReplyItem({
               />
             </div>
           ) : (
-            <p className="mt-0.5 whitespace-pre-wrap break-words text-[15px] leading-6 text-white/90">{reply.content}</p>
+            <p className="mt-0.5 whitespace-pre-wrap break-words text-[15px] leading-6 text-white/90">{withMentions(reply.content)}</p>
           )}
           {!pending && !editing && !reported && (
             <div className="-ml-2 mt-1 flex items-center gap-1">
@@ -324,6 +328,7 @@ function ReplyBox({
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLTextAreaElement>(null);
   const ready = !!text.trim() && !busy;
+  const mentions = useTextareaMentions(text, setText, ref);
 
   useEffect(() => {
     if (!autoFocus || !ref.current) return;
@@ -369,7 +374,10 @@ function ReplyBox({
           value={text}
           maxLength={MAX_LEN}
           onChange={(e) => setText(e.target.value)}
+          onSelect={mentions.onSelect}
+          onBlur={mentions.onBlur}
           onKeyDown={(e) => {
+            if (mentions.onKeyDown(e)) return;
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) (e.preventDefault(), submit());
             if (e.key === "Escape" && onCancel) (e.preventDefault(), onCancel());
           }}
@@ -377,6 +385,7 @@ function ReplyBox({
           aria-label={placeholder}
           className={twMerge("scroll block w-full resize-none overflow-hidden bg-transparent py-2 text-[15px] leading-6 text-white outline-none placeholder:text-white/40", compact && "rounded-xl border border-blackLighter bg-blackLight px-3")}
         />
+        {mentions.menu}
         {(text || compact) && (
           <div className="mt-2 flex items-center justify-end gap-2">
             <span className="mr-auto hidden text-xs text-white/40 sm:inline">Ctrl + Enter to {submitLabel === "Save" ? "save" : "send"}</span>
