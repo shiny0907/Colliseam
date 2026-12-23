@@ -175,7 +175,7 @@ export default function PersonalizedFeed({
   };
 
   return (
-    <div className={`flex w-full flex-col`}>
+    <div className="flex w-full flex-col gap-4">
       {feed.map((post) => (
         <Post
           key={post.bodyData.postID}

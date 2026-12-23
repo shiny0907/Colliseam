@@ -1,10 +1,7 @@
 "use client";
+// Explore and project feed posts, shown with the design system's PostCard.
 import type { headerData, footerData, bodyData } from "./types";
-import PostHeader from "./PostHeader";
-import PostFooter from "./PostFooter";
-import PostBody from "./PostBody";
-import { useRouter } from "next/navigation";
-import { twMerge } from "tailwind-merge";
+import PostCard from "@/ui/ds/PostCard";
 
 export default function Post({
   headerData,
@@ -17,35 +14,23 @@ export default function Post({
   bodyData: bodyData;
   styleOverrides?: string;
 }) {
-  const styles = styleOverrides || "";
-  const router = useRouter();
-  const handlePostClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const targetElement = e.target as Element;
-
-    if (targetElement.closest("button") || targetElement.closest("a") || !targetElement.closest(".post-container")) {
-      return;
-    }
-
-    const zIndex = window.getComputedStyle(targetElement).zIndex;
-    if (zIndex && parseInt(zIndex, 10) > 5) {
-      return;
-    }
-
-    router.push(`/post/${footerData.postID}`);
-  };
-
   return (
-    <div
-      className={twMerge(
-        "post-container flex cursor-pointer flex-col gap-3 border-b border-blackLighter px-5 py-3 text-white duration-200 hover:bg-[#222]/40",
-        styles,
-      )}
-      onClick={handlePostClick}
-    >
-      <PostHeader {...headerData} />
-      <PostBody {...bodyData} />
-      <PostFooter {...footerData} />
-    </div>
+    <PostCard
+      className={styleOverrides}
+      post={{
+        id: String(footerData.postID),
+        title: bodyData.title,
+        body: bodyData.content,
+        images: (bodyData.images || []).map((img) => (/^https?:/.test(img) ? img : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/posts/${footerData.postID}/${img}`)),
+        createdAt: headerData.time,
+        type: headerData.type,
+        tags: headerData.tags,
+        author: { username: headerData.username, fullName: headerData.displayName, avatar: String(headerData.profilePicture) },
+        likeCount: footerData.voteStat,
+        commentCount: Number(footerData.numberOfComments) || 0,
+        liked: footerData.initialUpvote,
+        bookmarked: footerData.initialFavorite,
+      }}
+    />
   );
 }
