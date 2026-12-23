@@ -7,13 +7,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Flag, MessageCircle, UserMinus, UserPlus, UserRound, UserCheck } from "lucide-react";
+import { Flag, HeartHandshake, MessageCircle, UserMinus, UserPlus, UserRound, UserCheck } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { openDirectChat } from "@/lib/openChat";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import Menu, { type MenuItem } from "@/ui/ds/Menu";
 import Dialog from "@/ui/ds/Dialog";
+import { VouchDialog } from "@/ui/ds/Vouch";
 import UserHoverCard, { forgetHoverCard } from "@/ui/ds/UserHoverCard";
 import type { Member } from "@/lib/workspace";
 import { BUILT_IN, assignment, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
@@ -97,6 +98,7 @@ export default function MemberList({ members: initial, projectId, projectName }:
     }
   };
 
+  const [vouchFor, setVouchFor] = useState<Member | null>(null);
   const itemsFor = (m: Member): MenuItem[] => {
     const self = m.id === me?.id;
     const canRemove = canManage(m);
@@ -105,6 +107,7 @@ export default function MemberList({ members: initial, projectId, projectName }:
       { label: "View profile", icon: UserRound, href: `/profile/${m.username}` },
       !self && { label: "Message", icon: MessageCircle, onSelect: () => message(m) },
       !self && { label: follows ? "Unfollow" : "Follow", icon: follows ? UserCheck : UserPlus, onSelect: () => follow(m) },
+      !self && { label: `Vouch for ${nameOf(m).split(" ")[0]}`, icon: HeartHandshake, onSelect: () => setVouchFor(m) },
       canRemove && "separator",
       ...(canRemove ? choices.map((c) => ({ label: c.name, checked: c.id === m.roleInfo.id, onSelect: () => setRole(m, c) })) : []),
       (canRemove || !self) && "separator",
@@ -146,6 +149,7 @@ export default function MemberList({ members: initial, projectId, projectName }:
         );
       })}
 
+      {vouchFor && <VouchDialog person={vouchFor} open onClose={() => setVouchFor(null)} project={{ id: projectId, name: projectName }} />}
       <Dialog
         open={!!removing}
         onClose={() => setRemoving(null)}

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Check, ExternalLink, FolderOpen, Github, Globe, Link2, Linkedin, Loader2, MessageCircle, MoreHorizontal, PenSquare, Share2, Twitter } from "lucide-react";
+import { Check, ExternalLink, HeartHandshake, FolderOpen, Github, Globe, Link2, Linkedin, Loader2, MessageCircle, MoreHorizontal, PenSquare, Share2, Twitter } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { Avatar, avatarUrl, storageUrl } from "@/ui/ds";
 import { usePresence } from "@/lib/store/usePresenceStore";
@@ -16,6 +16,7 @@ import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import PostItem from "@/app/(main)/community/components/post/PostItem";
 import Menu from "@/ui/ds/Menu";
 import { useBlock } from "@/ui/ds/Block";
+import { VouchDialog, Vouches } from "@/ui/ds/Vouch";
 
 type Profile = {
   id: string;
@@ -52,6 +53,7 @@ export default function ProfileView(p: Props) {
   const [opening, setOpening] = useState(false);
   const [copied, setCopied] = useState(false);
   const block = useBlock(p.profile);
+  const [vouching, setVouching] = useState(false);
   const name = p.profile.full_name || p.profile.username;
   const first = name.split(" ")[0];
   const hire = p.profile.availability?.status === "available" ? p.profile.availability : null;
@@ -170,6 +172,8 @@ export default function ProfileView(p: Props) {
         </section>
       )}
 
+      <Vouches person={p.profile} isSelf={p.isSelf} onVouch={me && !block.state ? () => setVouching(true) : undefined} />
+
       {p.links.length > 0 && (
         <section className="border-t border-blackLighter px-5 py-4">
           <h3 className="mb-3 text-sm font-semibold text-white">Connections</h3>
@@ -248,9 +252,15 @@ export default function ProfileView(p: Props) {
                     label={`More for ${name}`}
                     triggerClassName="ds-icon-btn ds-icon-btn-filled size-10"
                     trigger={<MoreHorizontal size={18} strokeWidth={1.75} />}
-                    items={[{ label: copied ? "Link copied" : "Copy link to profile", icon: copied ? Check : Link2, onSelect: share }, "separator", block.item]}
+                    items={[
+                      !block.state && { label: `Vouch for ${first}`, icon: HeartHandshake, onSelect: () => setVouching(true) },
+                      { label: copied ? "Link copied" : "Copy link to profile", icon: copied ? Check : Link2, onSelect: share },
+                      "separator",
+                      block.item,
+                    ]}
                   />
                   {block.dialog}
+                  <VouchDialog person={p.profile} open={vouching} onClose={() => setVouching(false)} />
                 </>
               )}
             </div>

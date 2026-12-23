@@ -21,6 +21,7 @@ import UserHoverCard from "@/ui/ds/UserHoverCard";
 import { aboutOf, fits } from "@/lib/fits";
 import { fitsTime, hoursRank } from "@/lib/hours";
 import { useBlocked } from "@/lib/useBlocked";
+import { VouchDialog } from "@/ui/ds/Vouch";
 import { can, canOpenSettings, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
@@ -57,6 +58,7 @@ export default function ProjectPublic({ name }: { name: string }) {
   const me = user?.id;
   const inviteCode = useSearchParams()?.get("invite") || "";
   const blocked = useBlocked();
+  const [vouchFor, setVouchFor] = useState<Person | null>(null);
   const [project, setProject] = useState<Project | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [form, setForm] = useState<Questionnaire | null>(null);
@@ -368,6 +370,28 @@ export default function ProjectPublic({ name }: { name: string }) {
               </span>
               <span className="ds-btn ds-btn-secondary ds-btn-sm shrink-0">Review</span>
             </Link>
+          )}
+
+          {/* a finished project asks its team to vouch for each other */}
+          {project.status === "finished" && isMember && members.length > 1 && (
+            <section className="ds-card p-4 md:p-5">
+              <h2 className="ds-h3">{project.name} is finished</h2>
+              <p className="mt-1 text-sm text-white/60">Vouch for the people you built it with. It shows on their profile and helps them find their next team.</p>
+              <div className="mt-4 flex flex-col gap-1">
+                {members
+                  .filter((m) => m.id !== me && !blocked.has(m.id))
+                  .map((m) => (
+                    <div key={m.id} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5">
+                      <Avatar src={avatarUrl(m.avatar_url)} alt="" size="sm" />
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">{m.full_name || m.username}</span>
+                      <button type="button" onClick={() => setVouchFor(m)} className="ds-btn ds-btn-tertiary ds-btn-sm shrink-0">
+                        Vouch
+                      </button>
+                    </div>
+                  ))}
+              </div>
+              {vouchFor && <VouchDialog person={vouchFor} open onClose={() => setVouchFor(null)} project={{ id: project.id, name: project.name }} />}
+            </section>
           )}
 
           {/* open roles: hidden from visitors while the team isn't recruiting */}
