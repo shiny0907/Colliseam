@@ -693,6 +693,10 @@ em-emoji-picker {
   .ds-icon-btn-sm {
     @apply size-8;
   }
+  /* the height of a ds-btn, for icon buttons in a row with one (comes after -sm so it wins) */
+  .ds-icon-btn-md {
+    @apply size-9;
+  }
   .ds-icon-btn-filled {
     @apply bg-blackLight text-white hover:bg-blackLighter;
   }

@@ -14,6 +14,7 @@ import styles from "@/ui/styles.module.css";
 import CharacterCounter from "@/ui/components/CharacterCounter"; // Adjust the import path accordingly
 import { replaceSpaces } from "@/utils/importantfunctions2";
 import { toast } from "sonner";
+import Select from "@/ui/ds/Select";
 
 // import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
 import { addProjectMember } from "@/utils/processes/projectFunctions";
@@ -511,16 +512,17 @@ export default function CreateProject() {
                     }}
                   />
                 </label>
-                <select
+                <Select
                   value={selectedPayType}
-                  onChange={(e) => setSelectedPayType(e.target.value)}
-                  className="ds-input w-auto cursor-pointer pr-8"
-                  aria-label="Pay period"
-                >
-                  <option value="Hr">per hour</option>
-                  <option value="We">per week</option>
-                  <option value="Mo">per month</option>
-                </select>
+                  onChange={setSelectedPayType}
+                  label="Pay period"
+                  className="w-40"
+                  options={[
+                    { value: "Hr", label: "per hour" },
+                    { value: "We", label: "per week" },
+                    { value: "Mo", label: "per month" },
+                  ]}
+                />
               </div>
             )}
             <Err msg={error.budget} />
@@ -545,7 +547,7 @@ export default function CreateProject() {
               <div>
                 <p className="text-base font-semibold">{projectName || "Your project"}</p>
                 <p className="text-sm text-white/50">
-                  {budgetOrNone === "budget" && budget ? `$${budget} ${{ Hr: "per hour", We: "per week", Mo: "per month" }[selectedPayType]}` : "Unpaid"}
+                  {budgetOrNone === "budget" ? (budget ? `$${budget} ${{ Hr: "per hour", We: "per week", Mo: "per month" }[selectedPayType]}` : "Paid") : "Unpaid"}
                 </p>
               </div>
               <p className="text-sm leading-6 text-white/70">{about || "What it is will show here."}</p>

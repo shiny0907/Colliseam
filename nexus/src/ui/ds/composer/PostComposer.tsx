@@ -400,7 +400,8 @@ export default function PostComposer({ variant = "modal", onClose }: { variant?:
   const composeView = (
     <>
       <div
-        className={`relative flex flex-col ${modal ? "scroll min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-4" : "px-4 pb-3 pt-4 md:px-6 md:pt-5"}`}
+        className={`relative flex flex-col ${modal ? "scroll min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-4" : open ? "px-4 pb-3 pt-4 md:px-6 md:pt-5" : "cursor-text px-4 py-3 md:px-5"}`}
+        onClick={() => !open && titleRef.current?.focus()}
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("Files")) {
             e.preventDefault();
@@ -415,10 +416,11 @@ export default function PostComposer({ variant = "modal", onClose }: { variant?:
         }}
       >
         {/* Author, like the finished post */}
-        <div className="flex items-start gap-3">
-          <Avatar src={avatarUrl(profile?.avatar_url)} alt={name} size={modal ? "md" : "lg"} />
+        <div className={`flex gap-3 ${open || modal ? "items-start" : "items-center"}`}>
+          <Avatar src={avatarUrl(profile?.avatar_url)} alt={name} size={open && !modal ? "lg" : "md"} />
           <div className="min-w-0 flex-1">
-            <div className="flex min-w-0 items-center gap-2">
+            {/* closed, it's one row: the prompt, then photo and Post on the right */}
+            <div className={`flex min-w-0 items-center gap-2 ${open || modal ? "" : "hidden"}`}>
               <span className="min-w-0 truncate text-[15px] font-semibold">{name}</span>
               {open && <TypeMenu value={type} onChange={setType} />}
               {!modal && open && (
@@ -445,7 +447,7 @@ export default function PostComposer({ variant = "modal", onClose }: { variant?:
               onFocus={() => setOpen(true)}
               placeholder={open ? "Give your post a title" : "Share what you are building..."}
               aria-label="Post title"
-              className={`mt-1 w-full bg-transparent font-semibold text-white outline-none placeholder:font-semibold placeholder:text-white/40 ${open ? "text-lg leading-7" : "text-base leading-6 placeholder:font-medium"}`}
+              className={`w-full bg-transparent font-semibold text-white outline-none placeholder:font-semibold placeholder:text-white/40 ${open || modal ? "mt-1" : ""} ${open ? "text-lg leading-7" : "text-[15px] leading-6 placeholder:font-normal placeholder:text-white/45"}`}
             />
 
             {open && (
@@ -467,7 +469,24 @@ export default function PostComposer({ variant = "modal", onClose }: { variant?:
               </div>
             )}
           </div>
-
+          {!open && !modal && (
+            <div className="-mr-1 flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpen(true);
+                  pickPhotos(null);
+                }}
+                className="ds-icon-btn ds-icon-btn-md"
+                aria-label="Add photos"
+                title="Add photos"
+              >
+                <ImagePlus className="size-5" strokeWidth={1.75} />
+              </button>
+              <span className="ds-btn ds-btn-tertiary pointer-events-none text-white/50">Post</span>
+            </div>
+          )}
         </div>
 
         {dragging && (

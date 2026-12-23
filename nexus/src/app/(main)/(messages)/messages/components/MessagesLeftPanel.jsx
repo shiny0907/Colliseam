@@ -231,7 +231,8 @@ export default function MessagesLeftPanel() {
           </label>
         </div>
 
-        <div className="scroll min-h-0 flex-1 overflow-y-auto pb-4">
+        {/* Active, the header and filters stay put; only the chats below scroll */}
+        <div className="shrink-0">
           {/* Active / recent people */}
           {people.length > 0 && !query && (
             <section className="border-b border-blackLighter px-5 pb-5 pt-4">
@@ -277,6 +278,9 @@ export default function MessagesLeftPanel() {
             ))}
           </div>
 
+        </div>
+
+        <div className="scroll min-h-0 flex-1 overflow-y-auto pb-4">
           {/* Chat rows */}
           {loading ? (
             <ListSkeleton />

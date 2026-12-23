@@ -298,11 +298,11 @@ export default function ProjectPublic({ name }: { name: string }) {
                   </button>
                 )}
                 {!isOwner && owner && (
-                  <button type="button" onClick={message} className="ds-icon-btn ds-icon-btn-filled" aria-label={`Message ${owner.username}`} title={`Message ${owner.username}`}>
+                  <button type="button" onClick={message} className="ds-icon-btn ds-icon-btn-md ds-icon-btn-filled" aria-label={`Message ${owner.username}`} title={`Message ${owner.username}`}>
                     <MessageCircle size={18} />
                   </button>
                 )}
-                <Menu label="Project options" items={menu as any} triggerClassName="ds-icon-btn ds-icon-btn-filled" />
+                <Menu label="Project options" items={menu as any} triggerClassName="ds-icon-btn-md ds-icon-btn-filled" />
               </div>
               {mine && (
                 <p className="mt-3 text-sm text-white/50">
