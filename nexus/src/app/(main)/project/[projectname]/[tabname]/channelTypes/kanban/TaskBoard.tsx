@@ -4,7 +4,7 @@
 // tags. Columns can be added, renamed and deleted. Every change saves as you make it.
 // Dragging follows the pointer directly (a lifted copy of the card under the mouse), and the board
 // scrolls sideways when you hold a card near its edge. On touch screens, move a task from its Status.
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 import { CalendarDays, Pencil, Plus, Search, Trash2 } from "lucide-react";
@@ -243,6 +243,48 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
     window.addEventListener("pointercancel", up);
   };
 
+  // ---------- moving around the board ----------
+  // A mouse wheel scrolls the board sideways, unless the pointer is on a column that can still scroll up or down.
+  useEffect(() => {
+    const b = boardRef.current;
+    if (!b) return;
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || b.scrollWidth <= b.clientWidth) return;
+      const list = (e.target as HTMLElement).closest<HTMLElement>("[data-list]");
+      if (list && list.scrollHeight > list.clientHeight) {
+        const atTop = list.scrollTop <= 0;
+        const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atEnd)) return;
+      }
+      const max = b.scrollWidth - b.clientWidth;
+      if ((e.deltaY < 0 && b.scrollLeft <= 0) || (e.deltaY > 0 && b.scrollLeft >= max)) return;
+      e.preventDefault();
+      b.scrollLeft += e.deltaY;
+    };
+    b.addEventListener("wheel", wheel, { passive: false });
+    return () => b.removeEventListener("wheel", wheel);
+  }, []);
+
+  // Dragging the empty space between columns pans the board, like a canvas.
+  const [panning, setPanning] = useState(false);
+  const startPan = (e: React.PointerEvent<HTMLDivElement>) => {
+    const b = boardRef.current;
+    if (!b || e.button !== 0 || e.pointerType === "touch" || (e.target as HTMLElement).closest("section, button, input, textarea, a")) return;
+    const x0 = e.clientX;
+    const left0 = b.scrollLeft;
+    setPanning(true);
+    const onMove = (ev: PointerEvent) => (b.scrollLeft = left0 - (ev.clientX - x0));
+    const end = () => {
+      setPanning(false);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+  };
+
   const openTask = tasks.find((t) => t.id === open) || null;
   const shown = tasks.filter(shows).length;
 
@@ -261,7 +303,7 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
         </span>
       </div>
 
-      <div ref={boardRef} className="scroll flex min-h-0 flex-1 items-start gap-3 overflow-x-auto px-4 py-4 md:px-5">
+      <div ref={boardRef} onPointerDown={startPan} className={twMerge("scroll flex min-h-0 flex-1 items-start gap-3 overflow-x-auto px-4 py-4 md:px-5", panning && "cursor-grabbing select-none")}>
         {cols.map((c) => {
           const list = inCol(c.id);
           const visible = list.filter(shows);
@@ -301,7 +343,7 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
                 </span>
               </header>
 
-              <div className="scroll flex min-h-[56px] flex-col gap-2 overflow-y-auto px-2 pb-2">
+              <div data-list className="scroll flex min-h-[56px] flex-col gap-2 overflow-y-auto px-2 pb-2">
                 {visible.map((t) => (
                   <div key={t.id} className="flex flex-col gap-2">
                     {isOver && over?.before === t.id && <Drop />}

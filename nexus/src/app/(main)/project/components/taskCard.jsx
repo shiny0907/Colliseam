@@ -68,7 +68,7 @@ export default function TaskCard({title, description, tags, assignedMembers, pri
             <h2 className="rounded-full bg-blackLighter px-3 py-[6px] text-sm font-semibold text-white">{formattedDueDate}</h2>
 
             <button className="flex justify-center place-items-center bg-green-500/50 w-8 h-8 px-1 py-3 rounded-full">
-              <Image src={arrowupgreen} height={16} width={16}/>
+              <Image src={arrowupgreen} height={16} width={16} alt="" />
             </button>
           </div>
         </div>

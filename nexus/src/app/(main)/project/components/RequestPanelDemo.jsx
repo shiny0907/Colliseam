@@ -43,6 +43,7 @@ export default function RequestPanelDemo({ prjName, prjOwner, tags, msgFromOwner
                     <div className="flex flex-col border-r border-r-blackLight p-5">
                         <div className="flex items-center">
                             <Image
+                                alt=""
                                 width={80}
                                 height={80}
                                 className="rounded-full border-4 border-black"
