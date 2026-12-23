@@ -1,19 +1,22 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import ProjectLeftPanel from "@/app/(main)/project/[projectname]/[tabname]/components/ProjectLeftPanel";
+import WorkspaceShell from "@/app/(main)/project/[projectname]/[tabname]/components/WorkspaceShell";
 
-export const metadata: Metadata = {
-  title: "Colliseam | Your Project",
-  description:
-    "Colliseam - On this page, you can view and manage your project. You can add, edit, and delete files, as well as view and edit project settings. This page is where you can see the progress of your project and where you can collaborate with other developers.",
-};
+type Props = { children: React.ReactNode; params: Promise<{ projectname: string }> };
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const name = decodeURIComponent((await params).projectname);
+  return { title: `Colliseam | ${name}`, description: `${name}'s workspace on Colliseam: channels, tasks, notes and the team.` };
+}
+
+export default async function Layout({ children, params }: Props) {
+  const name = decodeURIComponent((await params).projectname);
   return (
-    <div className="flex h-full w-full overflow-hidden">
-      <div className="top-0">
-        <ProjectLeftPanel />
-      </div>
-      <div className="flex-grow">{children}</div>
-    </div>
+    <Suspense>
+      <WorkspaceShell project={name} sidebar={<ProjectLeftPanel />}>
+        {children}
+      </WorkspaceShell>
+    </Suspense>
   );
 }

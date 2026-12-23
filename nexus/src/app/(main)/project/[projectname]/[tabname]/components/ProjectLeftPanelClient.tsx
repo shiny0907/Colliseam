@@ -1,368 +1,484 @@
 "use client";
-
-// nextjs
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import { useNavigation } from "@/lib/store/zustand/navigation";
-import { useProject } from "@/lib/store/zustand/project";
-
+// The project workspace's sidebar: the project (with its menu), the fixed pages (Dashboard, Announcements,
+// Feed, Calendar), then categories of channels. Owners, admins and moderators can add channels and
+// categories, and rename or delete categories.
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
-// Components
-import CreateChannelModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateChannel";
-import CreateCategoryModal from "@/app/(main)/project/[projectname]/[tabname]/components/modals/CreateCategory";
-import { Modal, ModalContent, useDisclosure, Dropdown, DropdownMenu, DropdownTrigger, DropdownItem, Skeleton } from "@heroui/react";
-
-// icons and assets
-import { FaArrowLeft, FaPlus } from "react-icons/fa6";
-import { HiDotsHorizontal } from "react-icons/hi";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { ChevronDown, Flag, Inbox, Link2, LogOut, MessageSquare, MessagesSquare, Pencil, Plus, StickyNote, SquareKanban, Trash2, ExternalLink } from "lucide-react";
+import { twMerge } from "tailwind-merge";
+import { createClient } from "@/utils/supabase/client";
+import { useUser } from "@/lib/store/zustand/user";
 import { useUnreadChannelMessages } from "@/hooks/useUnreadChannelMessages";
-import Kanban from "public/icons/project-kanban.svg";
-import Discussion from "public/icons/project-discussion.svg";
-import DashboardIcon from "public/icons/project-dashboard.svg";
-import AnnouncementIcon from "public/icons/project-announcements.svg";
+import { createChannel } from "@/lib/api/channels";
+import { CHANNEL_KINDS, channelKind, type ChannelKind } from "@/lib/channelKinds";
+import Menu from "@/ui/ds/Menu";
+import Dialog from "@/ui/ds/Dialog";
+import Select from "@/ui/ds/Select";
+import { ProjectIcon } from "@/ui/ds/SearchBox";
+import KanbanIcon from "public/icons/project-kanban.svg";
+import DiscussionIcon from "public/icons/project-discussion.svg";
 import ChatIcon from "public/icons/project-chat.svg";
-import StickyNotes from "public/icons/project-stickynotes.svg";
-import SpeakerIcon from "public/icons/project-speaker.svg";
+import StickyIcon from "public/icons/project-stickynotes.svg";
 
 interface Category {
   id: string;
   category_name: string;
   project_id: string;
 }
-
 interface Channel {
   id: string;
   channel_name: string;
   channel_type: string;
+  channel_parent?: string | number;
   project_categories?: Category;
 }
-
 interface ProjectInfo {
   id: string;
   name: string;
+  owner?: string;
+  avatar_url?: string | null;
 }
-
 interface StaticLink {
   name: string;
   url: string;
   icon: any;
   key: string;
 }
-
-interface Icons {
-  [key: string]: any;
-}
-
-interface ChannelItemProps {
-  channel: Channel;
-  projectInfo: ProjectInfo;
-  category: Category;
-  currentTabRoute: string;
-  pathname: string | null;
-  icons: Icons;
-}
-
-function ChannelItem({ channel, projectInfo, category, currentTabRoute, pathname, icons }: ChannelItemProps) {
-  const unreadCount = useUnreadChannelMessages(channel.id);
-  return (
-    <Link
-      href={`/project/${projectInfo?.name}/${category.category_name}/${channel.channel_type === "Discussion" ? "Discussion" : `${channel.channel_name}`}/?type=${channel.channel_type}&id=${channel.channel_type === "Discussion" ? btoa(category.id) : btoa(channel.id)}`}
-      className={`group flex w-full items-center justify-between rounded-lg p-2.5 text-[15px] font-medium text-white transition-all duration-75 hover:bg-blackLight hover:text-white ${
-        pathname?.includes(btoa(channel.id)) ? "bg-[#2b2b2b] text-white" : "opacity-75"
-      }`}
-    >
-      <div className="flex items-center gap-2">
-        {channel.channel_type === "chat" ? (
-          <Image src={ChatIcon} alt="Chat" className="size-6 text-white/50" />
-        ) : channel.channel_type === "Kanban" ? (
-          <Image src={Kanban} alt="Kanban" className="size-6 text-white/50" />
-        ) : channel.channel_type === "Discussion" ? (
-          <Image src={Discussion} alt="Discussion" className="size-6 text-white/50" />
-        ) : channel.channel_type === "dashboard" ? (
-          <Image src={DashboardIcon} alt="Dashboard" className="size-6 text-white/50" />
-        ) : channel.channel_type === "announcements" ? (
-          <Image src={AnnouncementIcon} alt="Announcements" className="size-6 text-white/50" />
-        ) : channel.channel_type === "Sticky Notes" ? (
-          <Image src={StickyNotes} alt="Sticky Notes" className="size-6 text-white/50" />
-        ) : (
-          <Image src={SpeakerIcon} alt="Speaker" className="size-6 text-white/50" />
-        )}
-        <span className="line-clamp-1">{channel.channel_name}</span>
-      </div>
-      {unreadCount > 0 ? (
-        <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-white">
-          {unreadCount > 99 ? "99+" : unreadCount}
-        </div>
-      ) : null}
-    </Link>
-  );
-}
-
-interface ProjectLeftPanelClientProps {
+interface Props {
   projectInfo: ProjectInfo;
   categoriesInfo: Category[];
   channelsInfo: Channel[];
   userRole: string;
   staticLinks: StaticLink[];
   loaded?: boolean;
-  icons: Icons;
+  icons?: any;
   discussionsInfo?: any[];
 }
 
-export default function ProjectLeftPanelClient({
-  projectInfo,
-  categoriesInfo,
-  channelsInfo,
-  userRole,
-  staticLinks,
-  loaded = false,
-  icons,
-  discussionsInfo = [],
-}: ProjectLeftPanelClientProps) {
+const ICON: Record<ChannelKind, any> = { chat: ChatIcon, discussion: DiscussionIcon, kanban: KanbanIcon, sticky: StickyIcon, other: ChatIcon };
+const KIND_ICON = { chat: MessageSquare, discussion: MessagesSquare, kanban: SquareKanban, sticky: StickyNote };
+const LABELS: Record<string, string> = { dashboard: "Dashboard", announcement: "Announcements", feed: "Project feed", calendar: "Calendar" };
+
+const idFor = (category: Category, c: Channel) => (channelKind(c.channel_type) === "discussion" ? btoa(String(category.id)) : btoa(String(c.id)));
+const channelHref = (project: string, category: Category, c: Channel) =>
+  `/project/${encodeURIComponent(project)}/${encodeURIComponent(category.category_name)}/${channelKind(c.channel_type) === "discussion" ? "Discussion" : encodeURIComponent(c.channel_name)}/?type=${encodeURIComponent(c.channel_type)}&id=${idFor(category, c)}`;
+
+function ChannelRow({ channel, category, project, active }: { channel: Channel; category: Category; project: string; active: boolean }) {
+  const unread = useUnreadChannelMessages(String(channel.id));
+  return (
+    <Link
+      href={channelHref(project, category, channel)}
+      aria-current={active ? "page" : undefined}
+      className={twMerge(
+        "group flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[15px] font-medium transition-colors",
+        active ? "bg-blackLight text-white" : unread ? "text-white hover:bg-blackLight" : "text-white/65 hover:bg-blackLight hover:text-white",
+      )}
+    >
+      <Image src={ICON[channelKind(channel.channel_type)]} alt="" className={twMerge("size-5 shrink-0", !active && !unread && "opacity-70 group-hover:opacity-100")} />
+      <span className={twMerge("min-w-0 flex-1 truncate", unread > 0 && "font-semibold")}>{channel.channel_name}</span>
+      {unread > 0 && <span className="ds-badge">{unread > 99 ? "99+" : unread}</span>}
+    </Link>
+  );
+}
+
+export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, channelsInfo, userRole, staticLinks }: Props) {
   const router = useRouter();
-  const pathname = usePathname();
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
-  const [isLoaded, setIsLoaded] = useState(loaded);
-  const { setCategoryID } = useNavigation();
-  const { project } = useProject();
+  const pathname = usePathname() || "";
+  const search = useSearchParams();
+  const { user } = useUser();
+  const project = projectInfo?.name || "";
+  const canManage = ["owner", "admin", "moderator"].includes(userRole);
+  const tab = decodeURIComponent(pathname.split("/")[3] || "").toLowerCase();
+  const activeId = search?.get("id") || "";
 
-  // Group channels by category
-  const channelsByCategory: { [key: string]: Channel[] } = {};
-  channelsInfo?.forEach((channel) => {
-    const categoryName = channel.project_categories?.category_name;
-    if (categoryName) {
-      if (!channelsByCategory[categoryName]) {
-        channelsByCategory[categoryName] = [];
-      }
-      channelsByCategory[categoryName].push(channel);
-    }
-  });
-
-  // Extract the current tab route from the pathname
-  const pathSegments = pathname?.split("/") || [];
-  const projectIndex = pathSegments.findIndex((segment) => segment === "project");
-  const currentTabRoute = pathSegments[projectIndex + 2] || "";
-
-  const openCreateChannelModal = (categoryID: string) => {
-    setCategoryID(categoryID);
-    onOpen();
-  };
-
-  const updateLastPressed = (categoryID: string) => {
-    // Store the last pressed category ID in the navigation store
-    setCategoryID(categoryID);
-  };
-
+  // collapsed categories are remembered per project in this browser
+  const storeKey = `colliseam:collapsed:${projectInfo?.id}`;
+  const [collapsed, setCollapsed] = useState<string[]>([]);
   useEffect(() => {
-    // Set isLoaded to true once the component mounts
-    if (!isLoaded) {
-      setIsLoaded(true);
-    }
-  }, [isLoaded]);
+    try {
+      setCollapsed(JSON.parse(localStorage.getItem(storeKey) || "[]"));
+    } catch {}
+  }, [storeKey]);
+  const toggle = (id: string) =>
+    setCollapsed((c) => {
+      const next = c.includes(id) ? c.filter((x) => x !== id) : [...c, id];
+      localStorage.setItem(storeKey, JSON.stringify(next));
+      return next;
+    });
+
+  const [requests, setRequests] = useState(0);
+  useEffect(() => {
+    if (!["owner", "admin"].includes(userRole) || !projectInfo?.id) return;
+    createClient()
+      .from("project_questionaire_responses")
+      .select("id")
+      .eq("project_id", Number(projectInfo.id))
+      .eq("status", "pending")
+      .then(({ data }) => setRequests((data || []).length));
+  }, [userRole, projectInfo?.id]);
+
+  const byCategory = useMemo(() => {
+    const m = new Map<string, Channel[]>();
+    channelsInfo?.forEach((c) => {
+      const key = String(c.project_categories?.id ?? c.channel_parent ?? "");
+      m.set(key, [...(m.get(key) || []), c]);
+    });
+    return m;
+  }, [channelsInfo]);
+
+  // dialogs
+  const [newChannel, setNewChannel] = useState<string | null>(null); // category id
+  const [newCategory, setNewCategory] = useState(false);
+  const [renaming, setRenaming] = useState<Category | null>(null);
+  const [deleting, setDeleting] = useState<Category | null>(null);
+  const [leaving, setLeaving] = useState(false);
+
+  const copyInvite = () => {
+    navigator.clipboard?.writeText(`${location.origin}/project/${encodeURIComponent(project)}`);
+    toast.success("Link copied. Anyone with it can ask to join.");
+  };
+
+  const leave = async () => {
+    if (!user) return;
+    await createClient().from("project_members").delete().eq("project_id", Number(projectInfo.id)).eq("user_id", user.id);
+    toast(`You left ${project}`);
+    router.push("/home");
+    router.refresh();
+  };
+
+  const items = [
+    { label: "Project page", icon: ExternalLink, href: `/project/${encodeURIComponent(project)}` },
+    { label: "Copy invite link", icon: Link2, onSelect: copyInvite },
+    ["owner", "admin"].includes(userRole) && { label: "Requests to join", icon: Inbox, href: `/project/${encodeURIComponent(project)}/requests`, hint: requests ? `${requests} waiting` : undefined },
+    canManage && { label: "New category", icon: Plus, onSelect: () => setNewCategory(true) },
+    userRole !== "owner" && "separator",
+    userRole !== "owner" && { label: "Leave project", icon: LogOut, danger: true, onSelect: () => setLeaving(true) },
+    userRole !== "owner" && { label: "Report project", icon: Flag, danger: true, onSelect: () => toast.success("Thanks for reporting. We'll take a look.") },
+  ] as any[];
+
+  const deletingCount = (byCategory.get(String(deleting?.id)) || []).length;
 
   return (
     <>
-      <aside className="scrollbar-thin h-full w-64 overflow-y-auto border-r border-blackLighter bg-black text-white">
-        <div className="scrollbar-thin flex h-[calc(100vh-129.6px)] flex-col overflow-y-auto">
-          <div className="flex items-center justify-between border-b border-blackLight px-5 py-2 text-xl font-bold">
-            <Skeleton isLoaded={isLoaded} className={`${!isLoaded && `animate-pulse`} rounded-full bg-blackLight`}>
-              <h2>{projectInfo?.name}</h2>
-            </Skeleton>
+      <aside className="flex h-full w-64 flex-col border-r border-blackLighter bg-black text-white">
+        {/* project */}
+        <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-blackLighter pl-4 pr-2.5">
+          <Link href={`/project/${encodeURIComponent(project)}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg py-1 transition-opacity hover:opacity-80" title="Project page">
+            <ProjectIcon project={projectInfo} size="size-8" />
+            <span className="truncate text-[17px] font-bold">{project}</span>
+          </Link>
+          <Menu label="Project options" items={items} width={240} />
+        </div>
 
-            <Dropdown
-              placement="bottom-end"
-              shouldBlockScroll={false}
-              classNames={{
-                content: "p-0",
-              }}
-              offset={0}
-            >
-              <DropdownTrigger>
-                <button className="flex translate-x-2 items-center justify-center rounded-full p-2.5 text-2xl font-semibold text-white hover:bg-blackLight">
-                  <HiDotsHorizontal />
-                </button>
-              </DropdownTrigger>
-              <DropdownMenu
-                itemClasses={{
-                  base: "rounded-lg hover:bg-blackLight text-white",
-                  title: "text-sm font-semibold flex gap-1.5 items-center",
-                }}
-                classNames={{
-                  base: "p-0",
-                  list: "bg-black border border-blackLight rounded-xl overflow-hidden p-2",
-                }}
-              >
-                <DropdownItem key="contact-owner" className="text-white" textValue="Contact Owner">
-                  <Link href={``} className="flex w-full items-center space-x-2">
-                    <p className="mr-4">Contact Owner</p>
-                  </Link>
-                </DropdownItem>
-
-                {userRole === "owner" ? (
-                  <DropdownItem key="settings" className="text-white" textValue="Settings">
-                    <Link href={`/project/${projectInfo?.name}/settings`} className="flex w-full items-center space-x-2">
-                      <p className="mr-4">Settings</p>
-                    </Link>
-                  </DropdownItem>
-                ) : null}
-
-                <DropdownItem key="report" className="text-danger" color="danger">
-                  Report Project
-                </DropdownItem>
-              </DropdownMenu>
-            </Dropdown>
-          </div>
-          <div className="flex flex-col gap-5 p-2.5">
-            {/* Static Links */}
-
-            <div className="flex flex-col gap-1">
-              {staticLinks?.map((link) => (
+        <nav className="scroll flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2.5 py-3">
+          {/* fixed pages */}
+          <div className="flex flex-col gap-0.5">
+            {staticLinks?.map((link) => {
+              const active = tab === link.url.toLowerCase();
+              return (
                 <Link
                   key={link.key}
-                  href={`/project/${projectInfo?.name}/${link.url}`}
-                  className={`group flex w-full items-center gap-2 rounded-lg p-2.5 text-[15px] font-medium text-white transition-all duration-75 hover:bg-blackLight hover:text-white ${
-                    pathname?.includes(link.url) ? "bg-[#2b2b2b] text-white" : "opacity-75"
-                  }`}
+                  href={`/project/${encodeURIComponent(project)}/${link.url}`}
+                  aria-current={active ? "page" : undefined}
+                  className={twMerge(
+                    "group flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[15px] font-medium transition-colors",
+                    active ? "bg-blackLight text-white" : "text-white/65 hover:bg-blackLight hover:text-white",
+                  )}
                 >
-                  <Image src={link.icon} alt={link.name} className="size-6 text-white/50" />
-                  <span>{link.name}</span>
+                  <Image src={link.icon} alt="" className={twMerge("size-5 shrink-0", !active && "opacity-70 group-hover:opacity-100")} />
+                  <span>{LABELS[link.key] || link.name}</span>
                 </Link>
-              ))}
-            </div>
-
-            {/* Categories and Channels */}
-
-            {categoriesInfo?.map((category) => {
-              const categoryChannels = channelsByCategory[category.category_name] || [];
-              return (
-                <div key={category.id} className="flex flex-col gap-1">
-                  <nav className="flex items-center justify-between px-2.5">
-                    <h2 className="text-xs font-semibold uppercase text-white/50" onClick={() => updateLastPressed(category.id)}>
-                      {category.category_name}
-                    </h2>
-                    <div className="flex items-center gap-1">
-                      {userRole === "owner" || userRole === "admin" || userRole === "moderator" ? (
-                        <>
-                          <button
-                            onClick={() => openCreateChannelModal(category.id)}
-                            className="rounded-lg p-1 transition-colors hover:bg-blackLight hover:text-primary"
-                            aria-label="Create channel"
-                            title="Create new channel"
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white/50 hover:text-primary"
-                            >
-                              <path d="M5 12h14" />
-                              <path d="M12 5v14" />
-                            </svg>
-                          </button>
-
-                          <Dropdown>
-                            <DropdownTrigger>
-                              <button className="rounded-lg p-1 transition-colors hover:bg-blackLight">
-                                <HiDotsHorizontal className="text-lg text-white/50" />
-                              </button>
-                            </DropdownTrigger>
-                            <DropdownMenu
-                              aria-label="Static Actions"
-                              className="bg-blackLight text-white"
-                              itemClasses={{
-                                base: "rounded-lg data-[hover=true]:bg-blackLighter data-[hover=true]:text-white outline-none",
-                              }}
-                            >
-                              <DropdownItem key="edit">Edit Category</DropdownItem>
-                              <DropdownItem key="delete" className="text-danger" color="danger">
-                                Delete Category
-                              </DropdownItem>
-                            </DropdownMenu>
-                          </Dropdown>
-                        </>
-                      ) : null}
-                    </div>
-                  </nav>
-                  {/* Channels */}
-                  <div className="flex flex-col gap-1">
-                    {categoryChannels?.map((channel) => (
-                      <ChannelItem
-                        key={channel.id}
-                        channel={channel}
-                        projectInfo={projectInfo}
-                        category={category}
-                        currentTabRoute={currentTabRoute}
-                        pathname={pathname}
-                        icons={icons}
-                      />
-                    ))}
-                  </div>
-                </div>
               );
             })}
           </div>
-        </div>
-        <div className="border-t border-blackLighter">
-          <button onClick={onOpen2} className="flex w-full items-center justify-center space-x-2 p-5 hover:bg-blackLight">
-            <FaPlus className="text-xl" />
-            <h1 className="text-sm font-bold">New Category</h1>
-          </button>
-          <button
-            onClick={() => router.push(`/project/${projectInfo?.name}`)}
-            className="flex w-full items-center justify-center space-x-2 p-5 hover:bg-blackLight"
-          >
-            <FaArrowLeft className="text-xl" />
-            <h1 className="text-sm font-bold">Back to Project Home</h1>
-          </button>
-        </div>
+
+          {/* categories */}
+          {categoriesInfo?.map((category) => {
+            const channels = byCategory.get(String(category.id)) || [];
+            const closed = collapsed.includes(String(category.id));
+            return (
+              <div key={category.id} className="flex flex-col gap-0.5">
+                <div className="group/cat flex h-7 items-center gap-1 pl-1 pr-0.5">
+                  <button
+                    type="button"
+                    onClick={() => toggle(String(category.id))}
+                    aria-expanded={!closed}
+                    className="flex min-w-0 flex-1 items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-white/45 transition-colors hover:text-white/80"
+                  >
+                    <ChevronDown size={14} className={twMerge("shrink-0 transition-transform", closed && "-rotate-90")} />
+                    <span className="truncate">{category.category_name}</span>
+                  </button>
+                  {canManage && (
+                    <span className="flex items-center opacity-60 transition-opacity focus-within:opacity-100 group-hover/cat:opacity-100">
+                      <button type="button" onClick={() => setNewChannel(String(category.id))} className="ds-icon-btn size-7" aria-label={`New channel in ${category.category_name}`} title="New channel">
+                        <Plus size={15} />
+                      </button>
+                      <Menu
+                        label={`${category.category_name} options`}
+                        width={200}
+                        triggerClassName="size-7"
+                        items={[
+                          { label: "New channel", icon: Plus, onSelect: () => setNewChannel(String(category.id)) },
+                          { label: "Rename category", icon: Pencil, onSelect: () => setRenaming(category) },
+                          "separator",
+                          { label: "Delete category", icon: Trash2, danger: true, onSelect: () => setDeleting(category) },
+                        ]}
+                      />
+                    </span>
+                  )}
+                </div>
+                {!closed &&
+                  (channels.length ? (
+                    channels.map((c) => <ChannelRow key={c.id} channel={c} category={category} project={project} active={activeId === idFor(category, c)} />)
+                  ) : canManage ? (
+                    <button type="button" onClick={() => setNewChannel(String(category.id))} className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm text-white/40 transition-colors hover:bg-blackLight hover:text-white/70">
+                      <Plus size={16} /> Add a channel
+                    </button>
+                  ) : (
+                    <p className="px-2.5 py-1.5 text-sm text-white/35">No channels yet</p>
+                  ))}
+              </div>
+            );
+          })}
+
+          {canManage && (
+            <button type="button" onClick={() => setNewCategory(true)} className="flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-white/45 transition-colors hover:bg-blackLight hover:text-white">
+              <Plus size={16} /> New category
+            </button>
+          )}
+        </nav>
       </aside>
-      <Modal
-        isOpen={isOpen}
-        onOpenChange={onOpenChange}
-        backdrop="opaque"
-        size="xl"
-        hideCloseButton
-        scrollBehavior="outside"
-        isDismissable={true}
-        classNames={{
-          base: "bg-black border border-blackLighter rounded-3xl",
-          wrapper: "overflow-hidden",
-          body: "p-0",
-          footer: "border-t border-blackLighter",
-          closeButton: "hover:bg-white/5 active:bg-white/10",
-          backdrop: "bg-black/50",
+
+      <NewChannelDialog
+        open={newChannel !== null}
+        onClose={() => setNewChannel(null)}
+        categories={categoriesInfo || []}
+        initialCategory={newChannel || ""}
+        projectId={Number(projectInfo?.id)}
+        onCreated={(c, cat) => {
+          router.refresh();
+          router.push(channelHref(project, cat, c));
         }}
-      >
-        <ModalContent>{(onClose) => <CreateChannelModal onClose={onClose} />}</ModalContent>
-      </Modal>
-      <Modal
-        isOpen={isOpen2}
-        onOpenChange={onOpenChange2}
-        backdrop="opaque"
-        size="xl"
-        hideCloseButton
-        scrollBehavior="outside"
-        isDismissable={true}
-        classNames={{
-          base: "bg-black border border-blackLighter rounded-3xl",
-          wrapper: "overflow-hidden",
-          body: "p-0",
-          footer: "border-t border-blackLighter",
-          closeButton: "hover:bg-white/5 active:bg-white/10",
-          backdrop: "bg-black/50",
+      />
+      <NameDialog
+        open={newCategory}
+        onClose={() => setNewCategory(false)}
+        title="New category"
+        label="Category name"
+        placeholder="e.g. Design, Development, Marketing"
+        submit="Create category"
+        onSubmit={async (name) => {
+          const res = await fetch("/api/projects/categories", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ categoryName: name, projectID: Number(projectInfo.id), projectName: project }),
+          });
+          if (!res.ok) throw new Error();
+          toast.success(`Added ${name}`);
+          router.refresh();
         }}
+      />
+      <NameDialog
+        open={!!renaming}
+        onClose={() => setRenaming(null)}
+        title="Rename category"
+        label="Category name"
+        initial={renaming?.category_name}
+        submit="Save"
+        onSubmit={async (name) => {
+          const { error } = await createClient().from("project_categories").update({ category_name: name } as any).eq("id", Number(renaming!.id));
+          if (error) throw error;
+          toast.success("Category renamed");
+          router.refresh();
+        }}
+      />
+      <Dialog
+        open={!!deleting}
+        onClose={() => setDeleting(null)}
+        title={`Delete ${deleting?.category_name}?`}
+        footer={
+          <>
+            <button type="button" onClick={() => setDeleting(null)} className="ds-btn ds-btn-tertiary">
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="ds-btn ds-btn-danger"
+              onClick={async () => {
+                const cat = deleting!;
+                const supabase = createClient();
+                await supabase.from("project_channels").delete().eq("channel_parent", Number(cat.id));
+                await supabase.from("project_categories").delete().eq("id", Number(cat.id));
+                setDeleting(null);
+                toast(`Deleted ${cat.category_name}`);
+                router.push(`/project/${encodeURIComponent(project)}/dashboard`);
+                router.refresh();
+              }}
+            >
+              Delete
+            </button>
+          </>
+        }
       >
-        <ModalContent>{(onClose) => <CreateCategoryModal onClose={onClose} />}</ModalContent>
-      </Modal>
+        {deletingCount
+          ? `Its ${deletingCount} ${deletingCount === 1 ? "channel" : "channels"} and everything in them will be deleted for everyone. This can't be undone.`
+          : "This can't be undone."}
+      </Dialog>
+      <Dialog
+        open={leaving}
+        onClose={() => setLeaving(false)}
+        title={`Leave ${project}?`}
+        footer={
+          <>
+            <button type="button" onClick={() => setLeaving(false)} className="ds-btn ds-btn-tertiary">
+              Cancel
+            </button>
+            <button type="button" onClick={leave} className="ds-btn ds-btn-danger">
+              Leave
+            </button>
+          </>
+        }
+      >
+        You&apos;ll lose access to its channels, tasks and files. To come back, you&apos;ll need to ask again.
+      </Dialog>
     </>
+  );
+}
+
+// a dialog with one text field: new category, rename
+function NameDialog({ open, onClose, title, label, placeholder, initial = "", submit, onSubmit }: { open: boolean; onClose: () => void; title: string; label: string; placeholder?: string; initial?: string; submit: string; onSubmit: (name: string) => Promise<void> }) {
+  const [name, setName] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (open) setName(initial);
+  }, [open, initial]);
+  const go = async () => {
+    const n = name.trim();
+    if (!n || busy || n === initial) return;
+    setBusy(true);
+    try {
+      await onSubmit(n);
+      onClose();
+    } catch {
+      toast.error("That didn't work. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={title}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="ds-btn ds-btn-tertiary">
+            Cancel
+          </button>
+          <button type="button" onClick={go} disabled={!name.trim() || busy || name.trim() === initial} className="ds-btn ds-btn-primary">
+            {busy ? "Saving…" : submit}
+          </button>
+        </>
+      }
+    >
+      <label className="block pb-2">
+        <span className="mb-2 block text-sm font-semibold text-white">{label}</span>
+        <input autoFocus value={name} onChange={(e) => setName(e.target.value.slice(0, 40))} onKeyDown={(e) => e.key === "Enter" && go()} placeholder={placeholder} className="ds-input" />
+      </label>
+    </Dialog>
+  );
+}
+
+function NewChannelDialog({ open, onClose, categories, initialCategory, projectId, onCreated }: { open: boolean; onClose: () => void; categories: Category[]; initialCategory: string; projectId: number; onCreated: (c: Channel, cat: Category) => void }) {
+  const { user } = useUser();
+  const [name, setName] = useState("");
+  const [kind, setKind] = useState<(typeof CHANNEL_KINDS)[number]["kind"]>("chat");
+  const [category, setCategory] = useState(initialCategory);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    setName("");
+    setKind("chat");
+    setCategory(initialCategory || String(categories[0]?.id || ""));
+  }, [open, initialCategory, categories]);
+
+  const meta = CHANNEL_KINDS.find((k) => k.kind === kind)!;
+  // chat channels read best as lowercase-with-dashes, like "design-feedback"
+  const finalName = kind === "chat" ? name.trim().toLowerCase().replace(/\s+/g, "-") : name.trim();
+
+  const go = async () => {
+    if (!finalName || !category || busy) return;
+    setBusy(true);
+    const { channel, channelError } = await createChannel({ projectID: projectId, channelName: finalName, channelType: meta.type, categoryID: Number(category), user_id: user?.id || "" });
+    setBusy(false);
+    if (channelError || !channel) return toast.error("Couldn't make the channel. Try again.");
+    toast.success(`Made ${finalName}`);
+    onClose();
+    onCreated(channel as any, categories.find((c) => String(c.id) === category)!);
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="New channel"
+      width={520}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="ds-btn ds-btn-tertiary">
+            Cancel
+          </button>
+          <button type="button" onClick={go} disabled={!finalName || busy} className="ds-btn ds-btn-primary">
+            {busy ? "Making…" : "Make channel"}
+          </button>
+        </>
+      }
+    >
+      <fieldset className="mb-4">
+        <legend className="mb-2 text-sm font-semibold text-white">What kind?</legend>
+        <div role="radiogroup" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {CHANNEL_KINDS.map((k) => {
+            const Icon = KIND_ICON[k.kind];
+            const on = kind === k.kind;
+            return (
+              <label
+                key={k.kind}
+                className={twMerge(
+                  "flex cursor-pointer gap-3 rounded-xl border p-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/60",
+                  on ? "border-[#4178E6]/60 bg-[#4178E6]/10" : "border-blackLighter hover:border-white/20 hover:bg-blackLight",
+                )}
+              >
+                <input type="radio" name="channel-kind" checked={on} onChange={() => setKind(k.kind)} className="sr-only" />
+                <Icon size={18} strokeWidth={1.75} className={twMerge("mt-0.5 shrink-0", on ? "text-[#8FB4FF]" : "text-white/50")} />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-white">{k.label}</span>
+                  <span className="block text-xs leading-4 text-white/50">{k.description}</span>
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+      <label className="mb-4 block">
+        <span className="mb-2 block text-sm font-semibold text-white">Name</span>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value.slice(0, 40))}
+          onKeyDown={(e) => e.key === "Enter" && go()}
+          placeholder={kind === "chat" ? "e.g. design-feedback" : kind === "kanban" ? "e.g. Sprint board" : kind === "sticky" ? "e.g. Moodboard" : "e.g. Ideas"}
+          className="ds-input"
+        />
+        {kind === "chat" && name.trim() && finalName !== name.trim() && <span className="mt-1.5 block text-xs text-white/40">It&apos;ll show as {finalName}</span>}
+      </label>
+      {categories.length > 1 && (
+        <div className="mb-2">
+          <span className="mb-2 block text-sm font-semibold text-white">Category</span>
+          <Select value={category} onChange={setCategory} label="Category" options={categories.map((c) => ({ value: String(c.id), label: c.category_name }))} />
+        </div>
+      )}
+    </Dialog>
   );
 }

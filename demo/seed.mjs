@@ -97,7 +97,8 @@ const project_categories = [
 ];
 const ch = (id, cat, name, type) => ({ id, project_id: 1, project_name: 'StudySync', channel_parent: cat, channel_name: name, channel_type: type, channel_id: `ch-${id}`, creator: U.shiny, created_at: ago(298), updated_at: ago(3) });
 const project_channels = [
-  ch(1, 1, 'Dashboard', 'dashboard'), ch(2, 1, 'Announcements', 'announcements'), ch(3, 1, 'general', 'chat'),
+  // Dashboard, Announcements, Feed and Calendar are fixed links in the sidebar, not channels
+  ch(3, 1, 'general', 'chat'),
   ch(4, 2, 'Moodboard', 'sticky notes'), ch(5, 2, 'design-feedback', 'chat'), ch(6, 2, 'Design Discussion', 'Discussion'),
   ch(7, 3, 'Sprint Board', 'Kanban'), ch(8, 3, 'dev-chat', 'chat'),
 ];

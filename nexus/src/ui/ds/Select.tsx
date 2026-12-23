@@ -1,27 +1,55 @@
 "use client";
 // The one dropdown for picking a value (instead of the browser's own <select>, which can't be styled).
-// It looks like a ds-input and opens a ds-menu list; arrow keys, Enter and Esc work.
-import { useEffect, useRef, useState } from "react";
+// It looks like a ds-input and opens a ds-menu list; arrow keys, Enter and Esc work. The list renders in a
+// portal at the button's position, so a dialog's or card's overflow never cuts it off; it opens upward when
+// there's no room below.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 type Option = { value: string; label: string };
+type Pos = { left: number; width: number; top?: number; bottom?: number };
 
 export default function Select({ value, onChange, options, label, className }: { value: string; onChange: (v: string) => void; options: Option[]; label: string; className?: string }) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
-  const [up, setUp] = useState(false); // open above when there's no room below
-  const box = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<Pos | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const current = options.find((o) => o.value === value);
+
+  const place = () => {
+    const r = button.current?.getBoundingClientRect();
+    if (!r) return;
+    const below = window.innerHeight - r.bottom;
+    const need = Math.min(options.length * 40 + 16, 320);
+    const up = below < need + 8 && r.top > below;
+    setPos(up ? { left: r.left, width: r.width, bottom: window.innerHeight - r.top + 6 } : { left: r.left, width: r.width, top: r.bottom + 6 });
+  };
+
+  useLayoutEffect(() => {
+    if (open) place();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
     setHi(Math.max(0, options.findIndex((o) => o.value === value)));
-    const r = box.current?.getBoundingClientRect();
-    if (r) setUp(window.innerHeight - r.bottom < options.length * 40 + 24 && r.top > window.innerHeight - r.bottom);
-    const away = (e: MouseEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const away = (e: MouseEvent) => {
+      const t = e.target as Node;
+      if (!button.current?.contains(t) && !list.current?.contains(t)) setOpen(false);
+    };
+    // scrolling anything but the list itself closes it (it would drift from its button)
+    const scrolled = (e: Event) => !list.current?.contains(e.target as Node) && setOpen(false);
     document.addEventListener("mousedown", away);
-    return () => document.removeEventListener("mousedown", away);
+    window.addEventListener("scroll", scrolled, true);
+    window.addEventListener("resize", place);
+    return () => {
+      document.removeEventListener("mousedown", away);
+      window.removeEventListener("scroll", scrolled, true);
+      window.removeEventListener("resize", place);
+    };
     // only when it opens: options is often a new array each render
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -29,6 +57,7 @@ export default function Select({ value, onChange, options, label, className }: {
   const pick = (v: string) => {
     onChange(v);
     setOpen(false);
+    button.current?.focus();
   };
 
   const key = (e: React.KeyboardEvent) => {
@@ -41,14 +70,17 @@ export default function Select({ value, onChange, options, label, className }: {
       if (open) pick(options[hi].value);
       else setOpen(true);
     } else if (e.key === "Escape" && open) {
+      // keep a dialog around it open
       e.stopPropagation();
+      e.nativeEvent.stopImmediatePropagation();
       setOpen(false);
-    }
+    } else if (e.key === "Tab") setOpen(false);
   };
 
   return (
-    <div ref={box} className={twMerge("relative", className)}>
+    <div className={twMerge("relative", className)}>
       <button
+        ref={button}
         type="button"
         aria-label={label}
         aria-haspopup="listbox"
@@ -60,24 +92,33 @@ export default function Select({ value, onChange, options, label, className }: {
         <span className="truncate">{current?.label ?? label}</span>
         <ChevronDown size={16} className={twMerge("shrink-0 text-white/50 transition-transform", open && "rotate-180")} />
       </button>
-      {open && (
-        <div role="listbox" aria-label={label} className={twMerge("ds-menu ds-pop-in absolute left-0 z-50 min-w-full", up ? "bottom-full mb-1.5" : "top-full mt-1.5")}>
-          {options.map((o, i) => (
-            <button
-              key={o.value}
-              type="button"
-              role="option"
-              aria-selected={o.value === value}
-              onMouseEnter={() => setHi(i)}
-              onClick={() => pick(o.value)}
-              className={twMerge("ds-menu-item whitespace-nowrap", i === hi && "bg-blackLight text-white")}
-            >
-              <span className="flex-1">{o.label}</span>
-              {o.value === value && <Check size={16} className="shrink-0 text-[#8FB4FF]" />}
-            </button>
-          ))}
-        </div>
-      )}
+      {open &&
+        pos &&
+        createPortal(
+          <div
+            ref={list}
+            role="listbox"
+            aria-label={label}
+            className="ds-menu ds-pop-in scroll fixed z-[100] max-h-[320px] overflow-y-auto"
+            style={{ left: pos.left, minWidth: pos.width, top: pos.top, bottom: pos.bottom }}
+          >
+            {options.map((o, i) => (
+              <button
+                key={o.value}
+                type="button"
+                role="option"
+                aria-selected={o.value === value}
+                onMouseEnter={() => setHi(i)}
+                onClick={() => pick(o.value)}
+                className={twMerge("ds-menu-item whitespace-nowrap", i === hi && "bg-blackLight text-white")}
+              >
+                <span className="flex-1">{o.label}</span>
+                {o.value === value && <Check size={16} className="shrink-0 text-[#8FB4FF]" />}
+              </button>
+            ))}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

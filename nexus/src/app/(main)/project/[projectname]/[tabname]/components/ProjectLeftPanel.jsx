@@ -16,9 +16,7 @@ export default async function ProjectLeftPanel() {
   const supabase = await createClient();
   const headerList = await headers();
 
-  // Debug logs for headers
   let pathname = headerList.get("x-current-path");
-  console.log("project left panel pathname", pathname);
 
   if (!pathname) {
     console.error("ProjectLeftPanel - No pathname found in headers");
@@ -147,7 +145,7 @@ export default async function ProjectLeftPanel() {
   };
 
   return (
-    <div className="scrollbar top-0 h-[calc(100vh-3rem)]">
+    <div className="h-full">
       <ProjectLeftPanelClient
         projectInfo={projectInfo}
         categoriesInfo={categories}
