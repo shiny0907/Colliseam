@@ -1,157 +1,193 @@
 "use client";
+// The Community composer. It is laid out exactly like a finished post (see ui/ds/PostCard),
+// so what you write sits where it will show: name and post type on top, a bold title,
+// the body, blue tags, then the bottom row.
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
-// components
-import { Hash, X } from "lucide-react";
+import { ChevronDown, Hash, Plus, X } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 import { PostInput, ContentBlock } from "@/ui/standards/Inputs";
 import { avatarUrl } from "@/ui/ds";
-//
 import { createPost } from "@/lib/api/posts/post";
 
-export default function QuickPost({ user_id, username, avatar_url }: { user_id: string; username: string; avatar_url: string }) {
-  // Rich content blocks for post content (text + images)
+const TYPES = ["Discussion", "Tips & Tricks", "Critique Help", "Showcase", "Question"];
+
+export default function QuickPost({
+  user_id,
+  username,
+  avatar_url,
+  full_name,
+}: {
+  user_id: string;
+  username: string;
+  avatar_url: string;
+  full_name?: string;
+}) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState("");
+  const [type, setType] = useState(TYPES[0]);
   const [contentBlocks, setContentBlocks] = useState<ContentBlock[]>([]);
-
-  // Tag management
   const [tags, setTags] = useState<string[]>([]);
-  const [tagInput, setTagInput] = useState<string>("");
-  const [isTagInputVisible, setIsTagInputVisible] = useState<boolean>(false);
-
-  // UI state
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [tagInput, setTagInput] = useState("");
+  const [isTagInputVisible, setIsTagInputVisible] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const router = useRouter();
+  const ready = title.trim().length > 0 && tags.length > 0;
 
-  // Add a tag to the list
   const addTag = () => {
-    if (tagInput.trim() && !tags.includes(tagInput.trim())) {
-      setTags([...tags, tagInput.trim()]);
-      setTagInput("");
-    }
+    const t = tagInput.trim().replace(/^#/, "");
+    if (t && !tags.includes(t)) setTags([...tags, t]);
+    setTagInput("");
   };
 
-  // Remove a tag from the list
-  const removeTag = (tagToRemove: string) => {
-    setTags(tags.filter((tag) => tag !== tagToRemove));
+  const reset = () => {
+    setTitle("");
+    setContentBlocks([]);
+    setTags([]);
+    setTagInput("");
+    setIsTagInputVisible(false);
+    setError(null);
+    setOpen(false);
   };
 
-  // Handle form submission
   const handleSubmit = async () => {
-    // Ensure we have properly sorted blocks
-    const sortedBlocks = [...contentBlocks].sort((a, b) => a.position - b.position);
-
-    // Extract text content for the title (from the first text block)
-    const firstTextBlock = sortedBlocks.find((block) => block.type === "text");
-    const title = firstTextBlock ? firstTextBlock.content.trim() : "";
-
-    // Create formatted content blocks to save
-    const formattedBlocks = sortedBlocks.map((block) => ({
-      type: block.type,
-      content: block.content,
-      position: block.position,
-    }));
-
-    // Validate form
-    if (!title) {
-      setError("Post content is required");
-      return;
-    }
-
-    if (tags.length === 0) {
-      setError("At least one tag is required");
-      return;
-    }
-
+    if (!title.trim()) return setError("Give your post a title.");
+    if (!tags.length) return setError("Add at least one tag so people can find it.");
     setIsSubmitting(true);
     setError(null);
-
     try {
-      // Use the user_id passed from the parent component
-      const userId = user_id;
-
-      const postId = await createPost({
-        title: title, // Use first text block as title
-        type: "text",
-        userId,
-        tagIds: tags, // Note: This would normally be tag IDs, not names
-        contentBlocks: formattedBlocks, // Send the formatted blocks with position
-      });
-
-      if (postId) {
-        // Reset form
-        setContentBlocks([]);
-        setTags([]);
-
-        // Refresh the feed
-        router.refresh();
-      } else {
-        setError("Failed to create post");
-      }
+      const blocks = [...contentBlocks]
+        .sort((a, b) => a.position - b.position)
+        .map((b) => ({ type: b.type, content: b.content, position: b.position }));
+      const postId = await createPost({ title: title.trim(), type, userId: user_id, tagIds: tags, contentBlocks: blocks });
+      if (!postId) return setError("The post did not go through. Try again.");
+      reset();
+      router.refresh();
     } catch (err) {
-      setError("An error occurred while creating the post");
       console.error(err);
+      setError("Something went wrong while posting.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="ds-card flex gap-3 p-4 md:gap-4 md:p-5">
-      <img src={avatarUrl(avatar_url)} alt="" className="hidden size-10 shrink-0 rounded-full bg-blackLight object-cover sm:block" />
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <PostInput
-          value={contentBlocks}
-          onChange={setContentBlocks}
-          placeholder="Share what you are building..."
-          className="w-full"
-          maxHeight="250px"
-          footer={
-            <>
-              {tags.map((tag) => (
-                <span key={tag} className="ds-tag gap-1 pr-1.5">
-                  #{tag}
-                  <button onClick={() => removeTag(tag)} className="rounded-full p-0.5 hover:bg-primary/30" aria-label={`Remove ${tag}`}>
-                    <X size={12} strokeWidth={2.5} />
-                  </button>
-                </span>
-              ))}
-              {isTagInputVisible ? (
-                <input
-                  autoFocus
-                  type="text"
-                  placeholder="Tag name, then Enter"
-                  value={tagInput}
-                  onChange={(e) => setTagInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") addTag();
-                    if (e.key === "Escape") setIsTagInputVisible(false);
-                  }}
-                  onBlur={() => {
-                    addTag();
-                    setIsTagInputVisible(false);
-                  }}
-                  className="h-7 w-40 rounded-full border border-blackLighter bg-black px-3 text-xs text-white outline-none placeholder:text-white/40 focus:border-primary/60"
-                />
-              ) : (
-                <button onClick={() => setIsTagInputVisible(true)} className="ds-chip">
-                  <Hash size={12} strokeWidth={2} /> {tags.length ? "Add tag" : "Add a tag"}
-                </button>
-              )}
-              <button
-                onClick={handleSubmit}
-                disabled={isSubmitting || contentBlocks.length === 0 || tags.length === 0}
-                className="ds-btn ds-btn-primary ds-btn-sm ml-auto px-4"
-                title={tags.length === 0 ? "Add at least one tag" : undefined}
-              >
-                {isSubmitting ? "Posting..." : "Post"}
-              </button>
-            </>
-          }
+    <div className="ds-card ds-card-pad flex flex-col gap-4">
+      {/* Author, like the post header */}
+      <header className="flex items-start gap-3">
+        <img src={avatarUrl(avatar_url)} alt="" className="size-12 shrink-0 rounded-full bg-blackLight object-cover" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="truncate text-base font-semibold text-white">{full_name || username}</span>
+            {open && (
+              <label className="relative inline-flex">
+                <select
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                  className="ds-chip cursor-pointer appearance-none pr-6 outline-none hover:bg-blackLighter"
+                  aria-label="Post type"
+                >
+                  {TYPES.map((t) => (
+                    <option key={t} value={t} className="bg-black">
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={12} strokeWidth={2} className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-white/60" />
+              </label>
+            )}
+          </div>
+          <p className="ds-meta truncate">@{username} · {open ? "posting to Community" : "share what you are building"}</p>
+        </div>
+        {open && (
+          <button onClick={reset} className="ds-icon-btn ds-icon-btn-sm -mr-1 -mt-1" aria-label="Discard post" title="Discard">
+            <X size={18} />
+          </button>
+        )}
+      </header>
+
+      {/* Title and body, like the post content */}
+      <div className="flex flex-col gap-2">
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          onFocus={() => setOpen(true)}
+          maxLength={140}
+          placeholder="Give your post a title"
+          className="w-full border-none bg-transparent p-0 text-xl font-semibold leading-7 text-white outline-none placeholder:text-white/35"
+          aria-label="Post title"
         />
-        {error && <p className="text-sm text-[#FF8080]">{error}</p>}
+        {open && (
+          <PostInput
+            value={contentBlocks}
+            onChange={setContentBlocks}
+            placeholder="Say more: what you made, what you need help with, links..."
+            variant="bare"
+            className="w-full"
+            maxHeight="320px"
+          />
+        )}
       </div>
+
+      {open && (
+        <div className="flex flex-wrap items-center gap-2">
+          {tags.map((tag) => (
+            <span key={tag} className="ds-tag pr-1">
+              {tag}
+              <button onClick={() => setTags(tags.filter((t) => t !== tag))} className="rounded-full p-0.5 hover:bg-primary/30" aria-label={`Remove ${tag}`}>
+                <X size={12} strokeWidth={2.5} />
+              </button>
+            </span>
+          ))}
+          {isTagInputVisible ? (
+            <span className="ds-tag pl-2">
+              <Hash size={12} strokeWidth={2} />
+              <input
+                autoFocus
+                value={tagInput}
+                onChange={(e) => setTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === ",") {
+                    e.preventDefault();
+                    addTag();
+                  }
+                  if (e.key === "Escape") setIsTagInputVisible(false);
+                  if (e.key === "Backspace" && !tagInput && tags.length) setTags(tags.slice(0, -1));
+                }}
+                onBlur={() => {
+                  addTag();
+                  setIsTagInputVisible(false);
+                }}
+                placeholder="tag"
+                className="w-20 border-none bg-transparent p-0 text-xs text-[#8FB4FF] outline-none placeholder:text-[#8FB4FF]/50"
+              />
+            </span>
+          ) : (
+            <button
+              onClick={() => setIsTagInputVisible(true)}
+              className="inline-flex h-6 items-center gap-1 rounded-full border border-dashed border-[#8FB4FF]/40 px-2.5 text-xs font-medium text-[#8FB4FF] transition-colors hover:border-[#8FB4FF] hover:bg-primary/10"
+            >
+              <Plus size={12} strokeWidth={2.5} /> {tags.length ? "Tag" : "Add a tag"}
+            </button>
+          )}
+          {!tags.length && <span className="text-xs text-white/40">At least one</span>}
+        </div>
+      )}
+
+      {error && <p className="text-sm text-[#FF8080]">{error}</p>}
+
+      {open && (
+        <footer className="flex items-center justify-end gap-2 border-t border-blackLighter pt-4">
+          <button onClick={reset} className="ds-btn ds-btn-ghost">
+            Cancel
+          </button>
+          <button onClick={handleSubmit} disabled={isSubmitting} className={twMerge("ds-btn px-6", ready ? "ds-btn-primary" : "ds-btn-tertiary text-white/50")}>
+            {isSubmitting ? "Posting..." : "Post"}
+          </button>
+        </footer>
+      )}
     </div>
   );
 }

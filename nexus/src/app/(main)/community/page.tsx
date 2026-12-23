@@ -10,7 +10,7 @@ export default async function Community() {
 
   const { data: profileData, error: profileError } = await supabase
     .from("profiles")
-    .select("username, avatar_url")
+    .select("username, avatar_url, full_name")
     .eq("id", user?.id || "")
     .single();
 
@@ -25,7 +25,7 @@ export default async function Community() {
         <h1 className="ds-h1">Community</h1>
         <p className="ds-meta">See what people are building, ask for feedback and share your work.</p>
       </header>
-      <QuickPost user_id={user?.id || ""} username={profileData?.username!} avatar_url={profileData?.avatar_url!} />
+      <QuickPost user_id={user?.id || ""} username={profileData?.username!} avatar_url={profileData?.avatar_url!} full_name={profileData?.full_name || ""} />
       <Feed user_id={user?.id || ""} />
     </div>
   );

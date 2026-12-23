@@ -37,6 +37,8 @@ type PostInputProps = {
   maxHeight?: string;
   /** Extra controls at the right end of the toolbar (for example tags and a Post button). */
   footer?: React.ReactNode;
+  /** "bare" drops the gray box, for an editor that sits straight on a card. */
+  variant?: "boxed" | "bare";
 };
 
 export function PostInput({
@@ -47,7 +49,9 @@ export function PostInput({
   disabled = false,
   maxHeight = "300px",
   footer,
+  variant = "boxed",
 }: PostInputProps) {
+  const bare = variant === "bare";
   const containerRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
@@ -488,13 +492,13 @@ export function PostInput({
   return (
     <div
       ref={containerRef}
-      className={`relative rounded-2xl border bg-blackLight transition-colors ${isDragging ? "border-primary" : "border-transparent focus-within:border-primary/60"} ${className}`}
+      className={`relative ${bare ? "rounded-xl" : "rounded-2xl border bg-blackLight transition-colors"} ${isDragging ? (bare ? "ring-2 ring-primary" : "border-primary") : bare ? "" : "border-transparent focus-within:border-primary/60"} ${className}`}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      <div className="overflow-y-auto px-4 pb-1 pt-3 text-white" style={{ maxHeight }}>
+      <div className={`overflow-y-auto text-white ${bare ? "pb-2 pt-1.5" : "px-4 pb-1 pt-3"}`} style={{ maxHeight }}>
         {sortedBlocks.map((block, index) => (
           <div key={block.id} className="mb-2">
             {block.type === "text" ? (
@@ -539,7 +543,7 @@ export function PostInput({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 px-2 pb-2">
+      <div className={`flex flex-wrap items-center gap-2 ${bare ? "-ml-2" : "px-2 pb-2"}`}>
         <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleFileSelect} multiple disabled={disabled} />
         <button
           type="button"
