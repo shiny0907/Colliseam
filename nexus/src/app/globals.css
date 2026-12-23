@@ -717,10 +717,13 @@ em-emoji-picker {
     @apply inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-full bg-blackLight px-2.5 text-xs font-medium text-white/80;
   }
   button.ds-chip {
-    @apply transition-colors hover:bg-blackLighter hover:text-white;
+    @apply outline-none transition-colors hover:bg-blackLighter hover:text-white focus-visible:ring-2 focus-visible:ring-primary/60;
   }
+  /* button.ds-chip-active too, so a chosen chip turns blue at once, even under the mouse */
   .ds-chip-active,
-  .ds-chip-primary {
+  .ds-chip-primary,
+  button.ds-chip-active,
+  button.ds-chip-primary {
     @apply bg-primary text-white hover:bg-primaryHover hover:text-white;
   }
   .ds-badge {
