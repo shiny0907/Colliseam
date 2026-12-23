@@ -26,6 +26,7 @@ export async function GET(request: Request) {
         chats!inner (
           id,
           type,
+          name,
           created_at,
           updated_at
         )
@@ -83,7 +84,7 @@ export async function GET(request: Request) {
       const latestMessage = latestMessages.find((msg) => msg.chat_id === participant.chat_id);
 
       return {
-        ...participant.chats,
+        ...(participant.chats as any),
         participants: otherParticipants,
         latestMessage,
       };
@@ -105,7 +106,7 @@ export async function POST(request: NextRequest) {
   const typeParam = searchParams.get("type") || "direct_message";
   
   // Validate that type is one of the allowed values
-  const validTypes = ["direct_message", "project_chat", "discussion"] as const;
+  const validTypes = ["direct_message", "group", "project_chat", "discussion"] as const;
   type ChatType = typeof validTypes[number];
   
   // Check if the type is valid
@@ -121,11 +122,20 @@ export async function POST(request: NextRequest) {
   if (!participantsArray || !Array.isArray(participantsArray)) {
     return NextResponse.json({ error: "Participants array is required" }, { status: 400 });
   }
+  // a group: you and 2 to 19 others, with an optional name
+  const name = type === "group" ? (searchParams.get("name") || "").trim().slice(0, 50) || null : null;
+  if (type === "group") {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user || !participantsArray.includes(user.id)) return NextResponse.json({ error: "You can only start groups you're in" }, { status: 403 });
+    if (new Set(participantsArray).size < 3 || participantsArray.length > 20) return NextResponse.json({ error: "A group has 3 to 20 people" }, { status: 400 });
+  }
 
   console.log("Participants array:", participantsArray)
 
   try {
-    const { data: chatData, error: chatError } = await serviceRole.from("chats").insert([{ type }]).select().single();
+    const { data: chatData, error: chatError } = await serviceRole.from("chats").insert([{ type, ...(name ? { name } : {}) } as any]).select().single();
 
     if (chatError) throw chatError;
     console.log("[API] Chat created in messages api:", chatData);

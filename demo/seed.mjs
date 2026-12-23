@@ -178,7 +178,7 @@ extra.forEach(([p, title, who], j) => {
 const chats = [], chat_participants = [], chat_messages = [];
 let cpid = 1;
 const chat = (id, type, extraCols, who) => {
-  chats.push({ id, type, created_at: ago(90), updated_at: ago(0, 1), project_id: null, channel_id: null, discussion_parent: null, ...extraCols });
+  chats.push({ id, type, name: null, created_at: ago(90), updated_at: ago(0, 1), project_id: null, channel_id: null, discussion_parent: null, ...extraCols });
   who.forEach(w => chat_participants.push({ id: cpid++, chat_id: id, user_id: U[w], chat_type: type, created_at: ago(90) }));
 };
 const say = (chatId, who, content, d, h) => chat_messages.push({ id: uuid(), chat_id: chatId, sender_id: U[who], content, created_at: ago(d, h), updated_at: ago(d, h), read: d > 0, is_edit: false, attachments: null, metadata: null, reply_to: null });
@@ -213,7 +213,7 @@ say(25, 'shiny', 'Welcome! Start with the invite links task on the Sprint Board,
 chat(26, 'direct_message', {}, ['shiny', 'priya']);
 say(26, 'priya', 'Tables are done. RLS is on for groups and sessions.', 5, 3);
 say(26, 'shiny', 'Legend. I will update the flows to match the new fields.', 5, 2);
-chat(27, 'project_chat', {}, ['shiny', 'maya', 'amara', 'sofia']);
+chat(27, 'group', { name: 'Design crew' }, ['shiny', 'maya', 'amara', 'sofia']);
 say(27, 'sofia', 'Design crew! Portfolio review this weekend?', 0, 7);
 say(27, 'amara', 'Saturday works for me', 0, 6);
 say(27, 'shiny', 'Saturday 2pm, I will bring the Figma files.', 0, 6);

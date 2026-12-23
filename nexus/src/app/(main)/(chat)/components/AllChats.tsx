@@ -5,6 +5,7 @@ import ChatMessages from "./ChatMessages";
 import { createClient } from "@/utils/supabase/server";
 import { avatarUrl } from "@/ui/ds";
 import { PresenceAvatar, PresenceLine } from "./PresenceBits";
+import GroupMenu from "./GroupMenu";
 
 type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } };
 
@@ -61,7 +62,9 @@ export default async function AllChats({ chat_id, isDiscussion, bare }: { chat_i
       ? "Discussion"
       : isDM
         ? first?.aboutme?.title || (first ? `@${first.username}` : "")
-        : `${others.length + 1} members`;
+        : others.length > 3
+          ? `You, ${others.slice(0, 3).map((p) => (p.full_name || p.username).split(" ")[0]).join(", ")} and ${others.length - 3} more`
+          : `You, ${others.map((p) => (p.full_name || p.username).split(" ")[0]).join(", ")}`;
 
   return (
     <div className={`flex h-full min-h-0 flex-col overflow-hidden bg-black ${isDiscussion || bare ? "" : "chat-fullscreen"}`}>
@@ -104,6 +107,7 @@ export default async function AllChats({ chat_id, isDiscussion, bare }: { chat_i
             <UserRound className="size-5" strokeWidth={1.75} />
           </Link>
         )}
+        {theChat.type === "group" && <GroupMenu chatId={chat_id} name={theChat.name || null} memberIds={others.map((p) => p.id)} />}
       </header>
       )}
 

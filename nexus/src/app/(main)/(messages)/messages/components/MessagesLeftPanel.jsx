@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import FindUsersModal from "./findUsersModal";
 import usePresenceStore from "@/lib/store/usePresenceStore";
 import useChatStore from "@/lib/store/useChatStore";
 import { avatarUrl, PresenceDot } from "@/ui/ds";
+import ScrollRow from "@/ui/ds/ScrollRow";
 
 const FILTERS = ["All", "Unread", "People", "Groups"];
 
@@ -106,9 +107,10 @@ export default function MessagesLeftPanel() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   // The chats you are in, with the other people and the latest message
-  const getDMs = async () => {
+  // quiet: reload without the skeleton (a new group, a rename, someone adding you)
+  const getDMs = async (quiet = false) => {
     try {
-      setLoading(true);
+      if (!quiet) setLoading(true);
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -143,6 +145,7 @@ export default function MessagesLeftPanel() {
       .channel("chat_updates")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, async (payload) => {
         const user = await getCurrentUser();
+        if (!latest.current.some((c) => c.id === payload.new.chat_id)) return getDMs(true);
         setUsersData((prev) =>
           prev.map((chat) => {
             if (chat.id !== payload.new.chat_id) return chat;
@@ -165,15 +168,24 @@ export default function MessagesLeftPanel() {
     };
   }, [usersData.length]);
 
-  // Opening a chat reads it
+  // Opening a chat reads it (and a chat the list doesn't have yet, like a group you just started, loads in)
+  const latest = useRef(usersData);
+  latest.current = usersData;
   useEffect(() => {
     if (!activeId) return;
     try {
       const id = Number(atob(activeId));
       clearUnread(id);
       markSeen(id);
+      if (!loading && !latest.current.some((c) => c.id === id)) getDMs(true);
     } catch {}
-  }, [activeId]);
+  }, [activeId, loading]);
+
+  useEffect(() => {
+    const reload = () => getDMs(true);
+    window.addEventListener("colliseam:chats", reload);
+    return () => window.removeEventListener("colliseam:chats", reload);
+  }, []);
 
   const unreadOf = (chat) => {
     if (activeId === btoa(String(chat.id))) return 0; // the chat you are looking at is read
@@ -240,7 +252,8 @@ export default function MessagesLeftPanel() {
                 <h2 className="text-sm font-semibold">{onlineCount ? "Active" : "Recent"}</h2>
                 <span className="text-xs font-medium text-white/50">{onlineCount ? `${onlineCount} online` : `${people.length} people`}</span>
               </div>
-              <div className="scroll -mx-5 flex gap-3 overflow-x-auto px-5">
+              <div className="-mx-5">
+              <ScrollRow className="gap-3 px-5">
                 {people.map(({ person, chat }) => (
                   <Link key={person.id} href={chatHref(chat)} className="group flex w-14 shrink-0 flex-col items-center gap-1.5" title={person.full_name || person.username}>
                     <span className="relative">
@@ -254,6 +267,7 @@ export default function MessagesLeftPanel() {
                     <span className="w-full truncate text-center text-xs text-white/60 group-hover:text-white">{(person.full_name || person.username).split(" ")[0]}</span>
                   </Link>
                 ))}
+              </ScrollRow>
               </div>
             </section>
           )}
