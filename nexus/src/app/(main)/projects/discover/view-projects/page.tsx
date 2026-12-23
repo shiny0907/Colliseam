@@ -2,7 +2,7 @@
 // Explore > Your projects: everything you own or are part of, with your role on each.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { FolderPlus, Github, Search } from "lucide-react";
+import { FolderPlus, Github, Plus, Search } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { ProjectsCard } from "@/ui/standards/Cards";
 
@@ -72,6 +72,9 @@ export default function YourProjects() {
             </button>
           ))}
         </div>
+        <Link href="/projects/create" className="ds-btn ds-btn-primary shrink-0">
+          <Plus size={16} strokeWidth={2.25} /> New project
+        </Link>
       </div>
 
       {loading ? (

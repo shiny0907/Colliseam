@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { FaGithub } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { Check, Github } from "lucide-react";
 import Link from "next/link";
 import { useUser } from "@/lib/store/zustand/user";
 import { checkUserAuthGithubApp } from "@/lib/auth";
@@ -42,58 +41,45 @@ export default function GithubAppAuthorization({ children }: GithubAppAuthorizat
     }
   }, [isAuthorized]);
 
-  // Show loading state while checking authorization
   if (isAuthorized === null) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-black text-white">
-        <div className="flex flex-col items-center space-y-4">
-          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-t-2 border-primary"></div>
-          <p className="text-white/50">Checking GitHub authorization...</p>
+      <div className="flex min-h-[60vh] w-full items-center justify-center text-white">
+        <div className="flex flex-col items-center gap-3">
+          <div className="size-8 animate-spin rounded-full border-2 border-white/15 border-t-primary" />
+          <p className="text-sm text-white/60">Checking your GitHub connection...</p>
         </div>
       </div>
     );
   }
 
-  // If authorized, show the children
-  if (isAuthorized) {
-    return <>{children}</>;
-  }
+  if (isAuthorized) return <>{children}</>;
 
-  // If not authorized, show the authorization screen
+  return <ConnectGithub />;
+}
+
+export function ConnectGithub() {
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-black text-white">
-      {!showButton ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 1 }}
-          className="flex flex-col items-center space-y-6 text-center"
-        >
-          <h1 className="text-3xl font-bold">GitHub Authorization Required</h1>
-          <p className="max-w-md text-white/70">
-            To access repository features, you need to authorize the Colliseam GitHub App.
-          </p>
-        </motion.div>
-      ) : (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="flex flex-col items-center space-y-6 text-center"
-        >
-          <h1 className="text-3xl font-bold">GitHub Authorization Required</h1>
-          <p className="max-w-md text-white/70">
-            To access repository features, you need to authorize the Colliseam GitHub App.
-          </p>
-          <Link
-            href={process.env.NEXT_PUBLIC_GITHUB_APP_URL!}
-            className="flex items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 font-medium text-white transition-all hover:bg-primaryHover"
-          >
-            <FaGithub className="size-5" /> Authorize GitHub App
-          </Link>
-        </motion.div>
-      )}
+    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-4 py-16 text-center text-white">
+      <span className="flex size-16 items-center justify-center rounded-2xl bg-blackLight">
+        <Github size={30} strokeWidth={1.5} />
+      </span>
+      <div className="flex flex-col gap-2">
+        <h2 className="ds-h1">Connect GitHub</h2>
+        <p className="text-sm leading-6 text-white/70">
+          Install the Colliseam GitHub app to turn your repositories into projects and to search GitHub from Explore. You choose which
+          repositories it can see.
+        </p>
+      </div>
+      <ul className="flex w-full flex-col gap-2 text-left">
+        {["Read your public repositories", "Only the repositories you pick", "Remove it any time from GitHub settings"].map((t) => (
+          <li key={t} className="ds-inset flex items-center gap-3 px-4 py-3 text-sm text-white/80">
+            <Check size={16} strokeWidth={2} className="text-[#8FB4FF]" /> {t}
+          </li>
+        ))}
+      </ul>
+      <Link href={process.env.NEXT_PUBLIC_GITHUB_APP_URL || "#"} className="ds-btn ds-btn-secondary ds-btn-lg">
+        <Github size={18} strokeWidth={2} /> Connect GitHub
+      </Link>
     </div>
   );
 }

@@ -172,7 +172,7 @@ export default function Discover() {
             <ChipRow label="Looking for" values={roles} value={role} onChange={setRole} />
           </div>
 
-          <div className="flex items-baseline justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-sm text-white/60">
               <span className="font-semibold text-white">{filtered.length}</span> {filtered.length === 1 ? "project" : "projects"}
               {(topic || role || query) && (
@@ -188,6 +188,9 @@ export default function Discover() {
                 </button>
               )}
             </p>
+            <Link href="/projects/create" className="text-sm text-white/60 transition-colors hover:text-white">
+              Can't find the right one? <span className="ds-link">Start your own</span>
+            </Link>
           </div>
 
           {loading ? (

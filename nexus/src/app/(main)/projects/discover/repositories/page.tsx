@@ -1,226 +1,151 @@
 "use client";
-import { createClient } from "@/utils/supabase/client";
-import { useState, useEffect, Suspense, useCallback } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { useUser } from "@/lib/store/zustand/user";
+// Explore > Add from GitHub: pick one of your repositories and turn it into a Colliseam project.
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Search from "@/app/(main)/home/components/search";
-import { motion } from "framer-motion";
-import AuthorizeGithubAppButton from "@/app/(main)/projects/discover/components/AuthorizeGithubApp";
-import LinesEllipsis from "react-lines-ellipsis";
-
-import { BlueLoadingSpinner } from "@/ui/Loading";
 import { useDisclosure } from "@heroui/react";
-import AddRepoToColliseam from "../components/AddRepoToColliseam";
-
-// Fucntions
+import { ExternalLink, Github, Lock, Search, Star } from "lucide-react";
+import { createClient } from "@/utils/supabase/client";
+import { useUser } from "@/lib/store/zustand/user";
 import { fetchRepositories } from "@/lib/api/github";
+import AddRepoToColliseam from "../components/AddRepoToColliseam";
+import { ConnectGithub } from "@/ui/components/auth/GithubAppAuthorization";
 
 export const dynamic = "force-dynamic";
 
-function BeforeGithub() {
-  const [showButton, setShowButton] = useState(false);
+async function saveInstallation(installation_id: string, username: string) {
+  const supabase = createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data?.user) return;
+  const { error } = await supabase.from("github_installations").upsert({ user_id: data.user.id, github_username: username, installation_id });
+  if (error) console.error("Error saving installation id:", error);
+}
+
+function AddFromGithub() {
+  const searchParams = useSearchParams();
+  const { user } = useUser();
+  const [repos, setRepos] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const installationParam = searchParams?.get("installation_id");
+
+  // Coming back from GitHub with a new installation: remember it once.
+  useEffect(() => {
+    if (installationParam) saveInstallation(installationParam, user?.user_metadata?.user_name || "");
+  }, [installationParam, user]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowButton(true);
-    }, 2000); // Delay before button appears
-
-    return () => clearTimeout(timer);
+    (async () => {
+      const { data } = await createClient().auth.getUser();
+      if (data?.user) setRepos((await fetchRepositories(data.user.id)) || []);
+      setLoading(false);
+    })();
   }, []);
 
+  const shown = useMemo(
+    () => repos.filter((r) => !query || [r.name, r.description].filter(Boolean).some((v: string) => v.toLowerCase().includes(query.toLowerCase()))),
+    [repos, query],
+  );
+
+  if (!loading && !installationParam && repos.length === 0) return <ConnectGithub />;
+
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-black text-white">
-      {!showButton ? (
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 1 }}
-          className="absolute text-3xl font-bold"
-        >
-          Welcome to Quick Find
-        </motion.h1>
+    <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-5 px-4 py-6 md:px-8">
+      <div className="flex flex-col gap-1">
+        <h2 className="ds-h2">Add from GitHub</h2>
+        <p className="ds-meta">Pick a repository to turn it into a project people can find and join.</p>
+      </div>
+      <label className="ds-search">
+        <Search size={18} strokeWidth={1.75} />
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search your repositories" />
+      </label>
+
+      {loading ? (
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="ds-card h-24 animate-pulse" />
+          ))}
+        </div>
+      ) : shown.length === 0 ? (
+        <div className="ds-empty">
+          <Github size={28} strokeWidth={1.5} className="text-white/40" />
+          <p className="text-sm font-semibold text-white">No public repositories found</p>
+          <p className="text-sm text-white/60">Make a repository public, or start a new one on GitHub.</p>
+          <div className="mt-2 flex gap-2">
+            <Link href={`https://github.com/${user?.user_metadata?.user_name || ""}?tab=repositories`} target="_blank" className="ds-btn ds-btn-tertiary ds-btn-sm">
+              Your repositories
+            </Link>
+            <Link href="https://github.com/new" target="_blank" className="ds-btn ds-btn-primary ds-btn-sm">
+              New repository
+            </Link>
+          </div>
+        </div>
       ) : (
-        <motion.button initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="px-4 py-2 text-white">
-          <AuthorizeGithubAppButton className="w-full px-2" />
-        </motion.button>
+        <ul className="flex flex-col gap-3">
+          {shown.map((repo) => (
+            <li key={repo.id}>
+              <RepoRow repo={repo} />
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
 }
 
-async function sendInstallationId({ installation_id, username }: { installation_id: string; username: string }) {
-  try {
-    const supabase = createClient();
-    const { data: userData, error: userDataError } = await supabase.auth.getUser();
-    if (userDataError) {
-      console.error("Error fetching user data:", userDataError);
-    }
-    const { data, error } = await supabase
-      .from("github_installations")
-      .upsert({ user_id: userData?.user!.id!, github_username: username, installation_id: installation_id });
-    if (error) {
-      console.error("Error sending installation id (quickfind/page):", error);
-      return;
-    }
-  } catch (error) {
-    console.error("Error sending installation id to database:", error);
-  }
-}
-
-export default function QuickFindAddGithubRepos() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const { user } = useUser();
-  const [userRepositories, setUserRepositories] = useState<any[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [ghUsername, setGhUsername] = useState("");
-  const [ghInstallationId, setGhInstallationId] = useState("");
-
-  useEffect(() => {
-    getUserRepositories();
-  }, []);
-
-  async function getUserRepositories() {
-    const { data: userData, error: userDataError } = await createClient().auth.getUser();
-    if (userDataError) {
-      console.error("Error fetching user data:", userDataError);
-      return;
-    }
-    if (userData?.user) {
-      const repositories = await fetchRepositories(userData?.user?.id);
-      setUserRepositories(repositories);
-      setLoading(false);
-    }
-  }
-
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (!searchParams.get("installation_id")) {
-    return <BeforeGithub />;
-  }
-
-  if (searchParams.get("installation_id")) {
-    const installationId = searchParams.get("installation_id")!;
-    setGhUsername(user?.user_metadata?.user_name || "");
-    setGhInstallationId(installationId);
-    sendInstallationId({ installation_id: ghInstallationId, username: ghUsername });
-  }
-
-  return (
-    <Suspense fallback={<BlueLoadingSpinner />}>
-      <div className="flex h-full flex-col p-4 px-12 text-white">
-        <div className="mt-8 flex flex-col items-center justify-center">
-          <div className="flex w-full flex-col items-center justify-center">
-            <h1 className="text-3xl font-bold">QuickFind</h1>
-            <p className="font-semibold text-white/50">Convert your Github repositories into projects.</p>
-          </div>
-          <div className="my-[2.15rem] flex w-full items-center justify-between space-x-4">
-            <Search />
-          </div>
-        </div>
-        <div className="flex space-x-4">
-          <div className="flex w-full flex-col items-center justify-center space-y-2">
-            <div className="flex w-full flex-col space-y-4">
-              {userRepositories?.map((repo: any) => (
-                <AddOrViewProjectsCard
-                  key={repo.id}
-                  name={repo.name}
-                  description={repo.description || "No description"}
-                  link={repo.html_url}
-                  repo={repo}
-                  className="w-4/5"
-                />
-              ))}
-              {userRepositories?.length === 0 && (
-                <div className="flex w-full flex-col items-center justify-center rounded-lg border border-white/10 p-4 text-white">
-                  <p className="mb-2 text-lg font-semibold text-white/50">No public repositories found!</p>
-                  <p className="mb-2 text-white/50">Make a repository public, or create a new one.</p>
-                  <div className="flex space-x-4">
-                    <Link
-                      href={`https://github.com/${user?.user_metadata?.user_name}?tab=repositories`}
-                      className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white hover:bg-primaryHover"
-                    >
-                      Make public
-                    </Link>
-                    <Link
-                      href="https://github.com/new"
-                      target="_blank"
-                      className="cursor-pointer rounded-full bg-primary px-3 py-1 font-semibold text-white hover:bg-primaryHover"
-                    >
-                      Create a new repo
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </Suspense>
-  );
-}
-
-function AddOrViewProjectsCard({
-  name,
-  description = "",
-  link,
-  repo,
-  className,
-}: {
-  name: string;
-  description?: string;
-  link: string;
-  repo: any;
-  className?: string;
-}) {
-  const router = useRouter();
+function RepoRow({ repo }: { repo: any }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [installationId, setInstallationId] = useState<string>("");
+  const [installationId, setInstallationId] = useState("");
 
-  // Get installation ID once when component mounts
   useEffect(() => {
-    const getInstallationId = async () => {
-      try {
-        const { data: userData } = await createClient().auth.getUser();
-        if (userData?.user) {
-          const { data } = await createClient().from("github_installations").select("installation_id").eq("user_id", userData.user.id).single();
-          if (data) {
-            setInstallationId(btoa(data.installation_id));
-          }
-        }
-      } catch (error) {
-        console.error("Error fetching installation id:", error);
-      }
-    };
-    
-    getInstallationId();
+    (async () => {
+      const supabase = createClient();
+      const { data: u } = await supabase.auth.getUser();
+      if (!u?.user) return;
+      const { data } = await supabase.from("github_installations").select("installation_id").eq("user_id", u.user.id).single();
+      if (data) setInstallationId(btoa(data.installation_id));
+    })();
   }, []);
 
   return (
     <>
-      <div
-        className={` ${className} flex w-full cursor-pointer items-center justify-between rounded-xl bg-blackLight/50 p-4 text-white transition-all hover:bg-blackLighter/50`}
-      >
-        <div className="flex w-full flex-col space-y-4">
-          <div className="flex flex-col text-left">
-            <div className="flex space-x-1 font-medium">
-              <h1 className="text-xl font-bold">{name}</h1>
-              <p className="mb-[0.1rem] mt-auto text-sm font-bold text-white/50">{repo?.private ? "Private" : "Public"}</p>
-            </div>
-            <div className="line-clamp-3 font-semibold text-white/50">{description}</div>
-          </div>
-          <div className="bottom-0 flex w-full">
-            <button onClick={onOpen} className="ml-auto rounded-full bg-primary px-3 py-1 font-medium">
-              Create
-            </button>
-          </div>
+      <div className="ds-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center md:p-5">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blackLight text-white/80">
+          <Github size={20} strokeWidth={1.75} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2 truncate text-base font-semibold text-white">
+            {repo.name}
+            {repo.private && <Lock size={14} strokeWidth={2} className="text-white/50" />}
+          </p>
+          <p className="line-clamp-2 text-sm text-white/60">{repo.description || "No description"}</p>
+          <p className="mt-1 flex items-center gap-3 text-xs text-white/50">
+            {repo.language && <span>{repo.language}</span>}
+            <span className="flex items-center gap-1">
+              <Star size={12} strokeWidth={2} /> {repo.stargazers_count ?? 0}
+            </span>
+          </p>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          {repo.html_url && (
+            <Link href={repo.html_url} target="_blank" className="ds-icon-btn" aria-label="Open on GitHub" title="Open on GitHub">
+              <ExternalLink size={18} strokeWidth={1.75} />
+            </Link>
+          )}
+          <button onClick={onOpen} className="ds-btn ds-btn-primary">
+            Make it a project
+          </button>
         </div>
       </div>
       <AddRepoToColliseam isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} repo={repo} installationId={installationId} />
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <AddFromGithub />
+    </Suspense>
   );
 }

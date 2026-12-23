@@ -2,20 +2,17 @@
 
 import { createClient } from "@/utils/supabase/client";
 
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/dropdown";
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-import { FaXmark } from "react-icons/fa6";
-import { Checkbox } from "@heroui/react";
+import { ImagePlus, Plus, Search, Trash2, UsersRound, X } from "lucide-react";
 
 import availableTagsJson from "@/utils/data/availableTags.json";
 import styles from "@/ui/styles.module.css";
 
 import CharacterCounter from "@/ui/components/CharacterCounter"; // Adjust the import path accordingly
 import { replaceSpaces } from "@/utils/importantfunctions2";
-import { BiChevronDown } from "react-icons/bi";
 import { toast } from "sonner";
 
 // import { createProjectMessageTable } from "@/utils/processes/messageFunctions";
@@ -323,329 +320,271 @@ export default function CreateProject() {
     }
   };
 
+  const [tagFilter, setTagFilter] = useState("");
+  const avatarPreview = avatar && typeof avatar === "object" ? URL.createObjectURL(avatar) : null;
+  const thumbPreview = files && typeof files === "object" ? URL.createObjectURL(files) : null;
+  // Hundreds of topics exist: show the first 40 until you search
+  const visibleTags = (tagFilter ? availableTags.filter((t) => t.toLowerCase().includes(tagFilter.toLowerCase())) : availableTags).slice(0, 40);
+  const Err = ({ msg }) => (msg ? <p className="text-sm text-[#FF8080]">{msg}</p> : null);
+
   return (
-    <div className="w-full p-8">
-      <div className="flex w-full flex-col items-center justify-center">
-        <h1 className="text-3xl font-bold text-white">Create Your Project</h1>
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-4 py-6 text-white md:px-8 md:py-8">
+      <header className="flex flex-col gap-1">
+        <h1 className="ds-h1">Create a project</h1>
+        <p className="ds-meta">Tell people what you are building and who you need. You can change all of this later.</p>
+      </header>
 
-        {/* File upload section */}
-        <div className="mt-20 flex flex-col gap-8 text-white">
-          <div className="flex flex-col gap-3">
-            <h1 className="text-xl font-bold">Add Project Avatar</h1>
-            <div className="relative size-24 p-1">
-              <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-blackLight duration-200 hover:bg-blackLight/75">
-                <svg
-                  className="size-6 rounded-full stroke-white/75 duration-200 group-hover:stroke-white"
-                  width="26"
-                  height="26"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M20.173 10.4274L25.573 15.8274M6.6731 29.3274L13.2221 28.0078C13.5697 27.9378 13.889 27.7666 14.1397 27.5157L28.8002 12.8472C29.5031 12.1439 29.5026 11.0039 28.7991 10.3012L25.6935 7.1991C24.9903 6.49669 23.8509 6.49717 23.1483 7.20016L8.48624 21.8702C8.23602 22.1206 8.06517 22.4392 7.99505 22.7861L6.6731 29.3274Z"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <input name="avatar" type="file" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
-              </label>
-
-              {/* Uploaded image */}
-              {avatar && typeof avatar === "object" && (
-                <img
-                  src={URL.createObjectURL(avatar)}
-                  alt="Uploaded Cover Page"
-                  className="absolute inset-0 z-10 h-full w-full rounded-full object-cover blur-[2px] transition-all duration-150 ease-in-out hover:blur-none"
-                  onLoad={() => URL.revokeObjectURL(URL.createObjectURL(avatar))}
-                />
-              )}
-            </div>
-
-            {error.coverPage && <label className="ml-2 text-sm font-medium text-red-500">{error.coverPage}</label>}
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h1 className="text-xl font-bold">Add Thumbnail</h1>
-            <div className="relative h-[16rem] w-[35rem]">
-              <label className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-2xl bg-blackLight duration-200 hover:bg-blackLight/75">
-                <svg
-                  className="size-6 rounded-full stroke-white duration-200 group-hover:stroke-white"
-                  width="26"
-                  height="26"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M20.173 10.4274L25.573 15.8274M6.6731 29.3274L13.2221 28.0078C13.5697 27.9378 13.889 27.7666 14.1397 27.5157L28.8002 12.8472C29.5031 12.1439 29.5026 11.0039 28.7991 10.3012L25.6935 7.1991C24.9903 6.49669 23.8509 6.49717 23.1483 7.20016L8.48624 21.8702C8.23602 22.1206 8.06517 22.4392 7.99505 22.7861L6.6731 29.3274Z"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <input name="thumbnail" type="file" ref={filesEntry} className="hidden" onChange={newFileEntry} />
-              </label>
-
-              {/* Uploaded image */}
-              {files && typeof files === "object" && (
-                <img
-                  src={URL.createObjectURL(files)}
-                  alt="Uploaded Cover Page"
-                  className="absolute inset-0 z-10 h-full w-full rounded-3xl object-cover blur-[2px] transition-all duration-150 ease-in-out hover:blur-none"
-                  onLoad={() => URL.revokeObjectURL(URL.createObjectURL(files))}
-                />
-              )}
-            </div>
-
-            {error.coverPage && <label className="ml-2 text-sm font-medium text-red-500">{error.coverPage}</label>}
-          </div>
-
-          {/* Project details section */}
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between">
-                <label className="text-xl font-bold">Project Name</label>
-                <label className="scale-90 text-white/75">
-                  <CharacterCounter value={projectName} maxLength={20} />
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="flex flex-col gap-6">
+          {/* Basics */}
+          <section className="ds-card ds-card-pad flex flex-col gap-5">
+            <h2 className="ds-h3">Basics</h2>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <div className="flex flex-col gap-2">
+                <span className="ds-field-label">Icon</span>
+                <label className="group relative flex size-24 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/20 bg-blackLight transition-colors hover:border-white/40">
+                  {avatarPreview ? (
+                    <img src={avatarPreview} alt="" className="size-full object-cover" />
+                  ) : (
+                    <ImagePlus size={22} strokeWidth={1.75} className="text-white/50 group-hover:text-white" />
+                  )}
+                  <input name="avatar" type="file" accept="image/*" ref={avatarEntry} className="hidden" onChange={newAvatarEntry} />
                 </label>
               </div>
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <span className="ds-field-label">Cover picture</span>
+                <label className="group relative flex h-24 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/20 bg-blackLight transition-colors hover:border-white/40">
+                  {thumbPreview ? (
+                    <img src={thumbPreview} alt="" className="size-full object-cover" />
+                  ) : (
+                    <span className="flex items-center gap-2 text-sm text-white/50 group-hover:text-white">
+                      <ImagePlus size={18} strokeWidth={1.75} /> Add a wide picture
+                    </span>
+                  )}
+                  <input name="thumbnail" type="file" accept="image/*" ref={filesEntry} className="hidden" onChange={newFileEntry} />
+                </label>
+              </div>
+            </div>
+            <Err msg={error.coverPage} />
 
+            <label className="flex flex-col gap-2">
+              <span className="flex items-baseline justify-between">
+                <span className="ds-field-label">Name</span>
+                <span className="ds-caption">{projectName.length}/20</span>
+              </span>
               <input
                 name="project_name"
-                type="text"
-                placeholder="Type Here"
-                required
-                className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                className="ds-input"
+                placeholder="StudySync"
+                maxLength={20}
                 onChange={(e) => {
                   setProjectName(e.target.value);
                   setError({ ...error, projectName: "" });
                 }}
-                maxLength={20}
               />
-              {error.projectName && <label className="ml-2 text-sm font-medium text-red-500">{error.projectName}</label>}
-            </div>
+              <Err msg={error.projectName} />
+            </label>
 
-            <div className="flex flex-col space-y-1">
-              <div className="flex items-center justify-between">
-                <label className="text-xl font-bold">About</label>
-                <label className="scale-90 text-white/75">
-                  <CharacterCounter value={about} maxLength={150} />
-                </label>
-              </div>
-
-              <input
+            <label className="flex flex-col gap-2">
+              <span className="flex items-baseline justify-between">
+                <span className="ds-field-label">What is it?</span>
+                <span className="ds-caption">{about.length}/150</span>
+              </span>
+              <textarea
                 name="about"
-                placeholder="Type Here"
-                className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                rows={3}
+                className="ds-textarea"
+                placeholder="One or two sentences on what you are building and for whom."
+                maxLength={150}
                 onChange={(e) => {
                   setAbout(e.target.value);
                   setError({ ...error, about: "" });
                 }}
-                maxLength={150}
               />
-              {error.about && <label className="ml-2 text-sm font-medium text-red-500">{error.about}</label>}
+              <Err msg={error.about} />
+            </label>
+          </section>
+
+          {/* Topics */}
+          <section className="ds-card ds-card-pad flex flex-col gap-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="ds-h3">Topics</h2>
+              <span className={`text-xs font-medium ${chosenTags.length >= 3 ? "text-[#6EE7A0]" : "text-white/50"}`}>
+                {chosenTags.length}/10 · at least 3
+              </span>
             </div>
-
-            {/* Tag selection section */}
-            <div className="mt-5 gap-5">
-              <div className="mb-2 flex gap-2">
-                <h1 className="text-xl font-bold">Add Tags</h1>
-
-                <div className="flex items-end gap-2">
-                  <p className="text-xs text-white/75">3 minimum | {chosenTags.length}/10</p>
-                </div>
-              </div>
-
-              <button onClick={displayTags} className="flex items-center gap-2 rounded-full bg-blackLight p-2 px-4 hover:bg-blackLight/75">
-                <svg className="stroke-white" width="24" height="24" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-                <h1 className="text-base font-semibold">Add Tag</h1>
-              </button>
-
-              <div className="mt-3 flex w-[35rem] flex-wrap gap-2">
-                {chosenTags.map((tag, tagIndex) => (
-                  <div key={tagIndex} className="flex gap-2 rounded-full bg-blackLight px-3 py-1">
-                    <p className="text-sm font-medium">{tag}</p>
-                    <button onClick={() => toggleTag(tag)} className="ml-auto">
-                      <FaXmark className="text-sm text-white" />
+            {chosenTags.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {chosenTags.map((tag) => (
+                  <span key={tag} className="ds-tag pr-1">
+                    {tag}
+                    <button onClick={() => toggleTag(tag)} className="rounded-full p-0.5 hover:bg-primary/30" aria-label={`Remove ${tag}`}>
+                      <X size={12} strokeWidth={2.5} />
                     </button>
-                  </div>
+                  </span>
                 ))}
               </div>
-              {error.tags && <label className="ml-2 text-sm font-medium text-red-500">{error.tags}</label>}
+            )}
+            <label className="ds-search">
+              <Search size={16} strokeWidth={1.75} />
+              <input value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} placeholder="Find a topic" />
+            </label>
+            <div className="custom-scrollbar flex max-h-48 flex-wrap gap-2 overflow-y-auto">
+              {visibleTags.map((tag) => (
+                <button key={tag} onClick={() => toggleTag(tag)} className={`ds-chip ${chosenTags.includes(tag) ? "ds-chip-active" : ""}`}>
+                  {tag}
+                </button>
+              ))}
             </div>
+            <Err msg={maxTagError || error.tags} />
+          </section>
 
-            {/* Tags selection modal */}
-            <div
-              className={`${tagsVisibility ? "opacity-100 backdrop-blur-sm" : "pointer-events-none opacity-0 backdrop-blur-none"} fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center rounded-xl bg-[#00000050] duration-300`}
-            >
-              <div className={`h-4/5 w-1/2 overflow-hidden overflow-y-scroll rounded-3xl bg-blackLight p-6 ${styles.scroll}`}>
-                <div className="flex w-full items-center">
-                  <h1 className="text-xl font-bold">Choose Tags:</h1>
-                  <h1 className="ml-2 mt-1 text-red-500">{maxTagError}</h1>
-                  <FaXmark onClick={displayTags} className="ml-auto text-xl hover:cursor-pointer" />
-                </div>
-
-                <div className="mt-8 grid grid-flow-row grid-cols-4 gap-5">
-                  {availableTags.map((tag, tagIndex) => (
-                    <button
-                      key={tagIndex}
-                      onClick={() => toggleTag(tag)}
-                      className={`rounded-full px-4 py-2 text-sm ${chosenTags.includes(tag) ? "bg-primary text-white" : "bg-blackLighter text-white"}`}
-                    >
-                      {tag}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          {/* Roles */}
+          <section className="ds-card ds-card-pad flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <h2 className="ds-h3">Who do you need?</h2>
+              <p className="text-sm text-white/60">Add the roles you are looking for. They show up as chips in Discover.</p>
             </div>
-
-            <div className="flex flex-col gap-3">
-              <h1 className="text-xl font-bold">Roles That You Are Looking For</h1>
-
-              {roles.map((role, index) => (
-                <div key={index} className="flex flex-col">
-                  <label htmlFor={`${index} role name`} className="mb-1 text-base font-semibold text-white/75">
-                    Role Name:
-                  </label>
+            {roles.map((role, index) => (
+              <div key={index} className="ds-inset flex flex-col gap-3 p-4">
+                <div className="flex items-center gap-2">
                   <input
-                    id={`${index} role name`}
-                    type="text"
+                    aria-label="Role name"
                     value={role.title}
                     onChange={(e) => handleRoleChange(index, "title", e.target.value)}
-                    className="h-10 w-[35rem] rounded-3xl border border-transparent bg-blackLight p-4 placeholder:text-white/50 focus:border-white/50 focus:outline-none"
+                    className="ds-input bg-black"
+                    placeholder="UI Designer"
                     maxLength={20}
                   />
-
-                  <label htmlFor={`${index} role desc`} className="mb-1 mt-2 text-base font-semibold text-white/75">
-                    Role Description:
-                  </label>
-                  <textarea
-                    id={`${index} role desc`}
-                    value={role.description}
-                    onChange={(e) => handleRoleChange(index, "description", e.target.value)}
-                    rows={5}
-                    className="scrollbar-none w-full resize-none rounded-2xl bg-blackLight p-4 font-normal text-white placeholder:text-white/50 focus:border-none focus:border-white/50 focus:outline-none focus:ring-primary focus:ring-opacity-50"
-                    maxLength={100}
-                  />
-
-                  {/* <div className="mt-2 flex justify-end gap-3">
-                    <button className="button bg-blackLight">Cancel</button>
-                    <button className="button bg-primary" onClick={``}>Done</button>
-                  </div> */}
+                  <button onClick={() => setRoles(roles.filter((_, i) => i !== index))} className="ds-icon-btn shrink-0" aria-label="Remove role">
+                    <Trash2 size={16} strokeWidth={1.75} />
+                  </button>
                 </div>
-              ))}
+                <textarea
+                  aria-label="Role description"
+                  value={role.description}
+                  onChange={(e) => handleRoleChange(index, "description", e.target.value)}
+                  rows={2}
+                  className="ds-textarea bg-black"
+                  placeholder="What they would work on"
+                  maxLength={100}
+                />
+              </div>
+            ))}
+            <button onClick={addRole} className="ds-btn ds-btn-tertiary self-start">
+              <Plus size={16} strokeWidth={2.25} /> Add a role
+            </button>
+            <Err msg={error.lookingFor} />
+          </section>
+
+          {/* Pay */}
+          <section className="ds-card ds-card-pad flex flex-col gap-4">
+            <h2 className="ds-h3">Pay</h2>
+            <div className="ds-tabs">
               <button
-                onClick={addRole}
-                className="flex w-[35rem] items-center justify-center gap-2 rounded-full bg-blackLight py-2 hover:bg-blackLight/75"
+                onClick={() => {
+                  setBudgetOrNone("none");
+                  setBudget("");
+                }}
+                className={`ds-tab ${budgetOrNone === "none" ? "ds-tab-active" : ""}`}
               >
-                <svg className="stroke-white" width="24" height="24" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-                <h1 className="text-base font-bold">Add Role</h1>
+                Unpaid
               </button>
-
-              {error.lookingFor && <label className="ml-2 text-sm font-medium text-red-500">{error.lookingFor}</label>}
+              <button onClick={() => setBudgetOrNone("budget")} className={`ds-tab ${budgetOrNone === "budget" ? "ds-tab-active" : ""}`}>
+                Paid
+              </button>
             </div>
-          </div>
-
-          {/* Budget section */}
-          <div>
-            <h1 className="mb-2 text-xl font-bold">Pay</h1>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-4">
-                <label
-                  style={budgetOrNone === "none" ? { opacity: 0.4 } : {}}
-                  htmlFor="budget"
-                  className="flex w-[15rem] items-center rounded-full bg-blackLight pl-3 pr-1 duration-200"
-                >
-                  <div>$</div>
+            {budgetOrNone === "budget" && (
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="ds-search w-48">
+                  <span className="text-white/60">$</span>
                   <input
                     id="budget"
                     type="number"
                     min={5}
                     max={5000}
-                    name="budget"
-                    placeholder="Type Here"
-                    disabled={budgetOrNone === "none"}
-                    className="mx-2 h-10 flex-1 bg-transparent focus:outline-none"
-                    required
-                    value={budgetOrNone === "none" ? "" : budget}
+                    placeholder="25"
+                    value={budget}
                     onChange={(e) => {
                       setBudget(e.target.value);
                       setError({ ...error, budget: "" });
                     }}
                   />
-
-                  <Dropdown
-                    classNames={{
-                      base: ["bg-blackLight", "border", "border-white/20", "rounded-lg"],
-                    }}
-                  >
-                    <DropdownTrigger>
-                      <span className="flex gap-2 rounded-full bg-blackLighter px-2 py-1">
-                        {selectedPayType}
-                        <BiChevronDown className="text-xl" />
-                      </span>
-                    </DropdownTrigger>
-
-                    <DropdownMenu
-                      onAction={(key) => setSelectedPayType(key)}
-                      itemClasses={{
-                        base: ["text-white", "data-[hover=true]:bg-black", "data-[pressed=true]:bg-blackLighter"],
-                      }}
-                      aria-label="Static Actions"
-                    >
-                      <DropdownItem key="Hr">Hourly</DropdownItem>
-                      <DropdownItem key="We">Weekly</DropdownItem>
-                      <DropdownItem key="Mo">Monthly</DropdownItem>
-                    </DropdownMenu>
-                  </Dropdown>
                 </label>
-
-                <Checkbox
-                  className="Checkbox"
-                  classNames={{
-                    wrapper: "bg-blackLight border-none outline-none",
-                  }}
-                  isSelected={budgetOrNone === "none"}
-                  onValueChange={(isChecked) => {
-                    setBudgetOrNone(isChecked ? "none" : "budget");
-                    if (isChecked) {
-                      setBudget("");
-                    }
-                  }}
-                  radius="full"
+                <select
+                  value={selectedPayType}
+                  onChange={(e) => setSelectedPayType(e.target.value)}
+                  className="ds-input w-auto cursor-pointer pr-8"
+                  aria-label="Pay period"
                 >
-                  None
-                </Checkbox>
+                  <option value="Hr">per hour</option>
+                  <option value="We">per week</option>
+                  <option value="Mo">per month</option>
+                </select>
               </div>
-              {error.budget && <label className="ml-2 text-sm font-medium text-red-500">{error.budget}</label>}
+            )}
+            <Err msg={error.budget} />
+          </section>
+        </div>
+
+        {/* Live preview */}
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+          <h2 className="ds-overline">Preview in Discover</h2>
+          <div className="ds-card overflow-hidden">
+            <div className="h-28 bg-blackLight">
+              {thumbPreview ? <img src={thumbPreview} alt="" className="size-full object-cover" /> : <div className="size-full bg-gradient-to-br from-primary/40 via-[#8FB4FF]/10 to-transparent" />}
+            </div>
+            <div className="-mt-8 flex flex-col gap-3 p-5">
+              <div className="size-14 overflow-hidden rounded-xl border-4 border-[#151515] bg-blackLight">
+                {avatarPreview ? (
+                  <img src={avatarPreview} alt="" className="size-full object-cover" />
+                ) : (
+                  <span className="flex size-full items-center justify-center text-lg font-bold">{projectName?.[0]?.toUpperCase() || "?"}</span>
+                )}
+              </div>
+              <div>
+                <p className="text-base font-semibold">{projectName || "Your project"}</p>
+                <p className="text-sm text-white/50">
+                  {budgetOrNone === "budget" && budget ? `$${budget} ${{ Hr: "per hour", We: "per week", Mo: "per month" }[selectedPayType]}` : "Unpaid"}
+                </p>
+              </div>
+              <p className="text-sm leading-6 text-white/70">{about || "What it is will show here."}</p>
+              {roles.some((r) => r.title) && (
+                <div className="flex flex-wrap gap-1.5">
+                  {roles
+                    .filter((r) => r.title)
+                    .map((r, i) => (
+                      <span key={i} className="ds-chip">
+                        <UsersRound size={12} strokeWidth={2} /> {r.title}
+                      </span>
+                    ))}
+                </div>
+              )}
+              {chosenTags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {chosenTags.map((t) => (
+                    <span key={t} className="ds-tag">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-
-          {/* Submit button */}
-          <div className="flex w-full justify-center">
-            <button
-              onClick={createProject}
-              className="button h-10 w-full bg-primary text-lg font-bold text-white transition-all duration-100 ease-in-out hover:bg-[#314bca]"
-            >
-              Submit
-            </button>
-          </div>
-        </div>
-
-        <div
-          className={`${creatingProject ? "opacity-100 backdrop-blur-sm" : "pointer-events-none opacity-0 backdrop-blur-none"} fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center rounded-xl bg-[#00000050] transition-all duration-700`}
-        >
-          <div className="flex w-full items-center justify-center">
-            <h1 className="text-5xl font-bold text-white">{projectName} is being created!</h1>
-          </div>
-        </div>
+          <button onClick={createProject} disabled={creatingProject} className="ds-btn ds-btn-primary ds-btn-lg ds-btn-block">
+            {creatingProject ? "Creating..." : "Create project"}
+          </button>
+        </aside>
       </div>
+
+      {creatingProject && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 backdrop-blur-sm">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <div className="size-10 animate-spin rounded-full border-2 border-white/15 border-t-primary" />
+            <p className="ds-h2">Setting up {projectName}...</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
