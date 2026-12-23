@@ -1,18 +1,18 @@
 "use client";
 // The one post card used everywhere: Community, Explore, profiles and project feeds.
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ReactTimeago from "react-timeago";
-import { ArrowBigUp, Bookmark, MessageSquare, Forward, MoreHorizontal } from "lucide-react";
-import { Modal, ModalContent, useDisclosure } from "@heroui/react";
+import { ArrowBigUp, ArrowRight, Bookmark, MessageSquare, Forward, MoreHorizontal } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 import { useUser } from "@/lib/store/zustand/user";
-import CommentsModal from "@/app/(main)/community/components/comments/CommentsModal";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { Avatar, Tag, avatarUrl } from "@/ui/ds";
 import PhotoGrid from "@/ui/ds/PhotoGrid";
+import PostBody, { Markdown, toParts } from "@/ui/ds/PostBody";
+
+export const postHref = (id: string) => `/post/${encodeURIComponent(id)}`;
 
 export type PostCardData = {
   id: string;
@@ -33,21 +33,33 @@ export type PostCardData = {
 
 const fmt = (n?: number) => (n ? (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : n.toLocaleString()) : "0");
 
-export default function PostCard({ post, className }: { post: PostCardData; className?: string }) {
+// In feeds: a preview (title, the first text, the first row of photos) and "Read all" when there is more.
+// On the post page (full): everything in the order it was written.
+export default function PostCard({ post, className, full = false }: { post: PostCardData; className?: string; full?: boolean }) {
+  const router = useRouter();
   const { user } = useUser();
   const [liked, setLiked] = useState(!!post.liked);
   const [likeCount, setLikeCount] = useState(post.likeCount || 0);
   const [bookmarked, setBookmarked] = useState(!!post.bookmarked);
   const [busy, setBusy] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const href = postHref(post.id);
 
-  const blocks = [...(post.blocks?.length ? post.blocks : post.body ? [{ type: "text" as const, content: post.body, position: 0 }] : [])].sort(
-    (a, b) => (a.position || 0) - (b.position || 0),
-  );
-  const text = blocks.filter((b) => b.type === "text").map((b) => b.content).join("\n\n");
-  const images = [...blocks.filter((b) => b.type === "image").map((b) => b.content), ...(post.images || [])];
-  const long = text.length > 320 || text.split("\n").length > 5;
+  const blocks = post.blocks?.length ? post.blocks : post.body ? [{ type: "text" as const, content: post.body, position: 0 }] : [];
+  const parts = toParts(blocks, post.images || []);
+  // preview: the first text and the first photo row, in their order
+  const firstText = parts.find((p) => p.kind === "text") as { kind: "text"; text: string } | undefined;
+  const firstPhotos = parts.find((p) => p.kind === "photos") as { kind: "photos"; photos: string[] } | undefined;
+  const longText = !!firstText && (firstText.text.length > 280 || firstText.text.split("\n").length > 4);
+  const hasMore = parts.length > Number(!!firstText) + Number(!!firstPhotos) || longText;
+  const preview = parts.filter((p) => p === firstText || p === firstPhotos);
+
+  // the whole card opens the post, except its links, buttons and photos
+  const openPost = (e: React.MouseEvent) => {
+    if (full) return;
+    const t = e.target as HTMLElement;
+    if (t.closest("a, button, input, textarea, [role=dialog]") || window.getSelection()?.toString()) return;
+    router.push(href);
+  };
 
   const like = async () => {
     if (!user || busy) return;
@@ -84,7 +96,7 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
 
   return (
     <>
-      <article className={twMerge("ds-card ds-card-pad flex flex-col gap-4", className)}>
+      <article onClick={openPost} className={twMerge("ds-card ds-card-pad flex flex-col gap-4", !full && "cursor-pointer transition-colors hover:border-[#3D3D3D]", className)}>
         {/* Author */}
         <header className="flex items-start gap-3">
           <Link href={profile} className="shrink-0">
@@ -107,34 +119,33 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
         </header>
 
         {/* Content */}
-        <div className="flex flex-col gap-2">
-          <h3 className="ds-h2">{post.title}</h3>
-          {text && (
-            <div
-              className={twMerge(
-                "ds-md ds-body break-words",
-                !expanded && long && "max-h-[7.5rem] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]",
-              )}
-            >
-              {/* posts are Markdown: bold, italic, strikethrough, code and links (no raw HTML) */}
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                allowedElements={["p", "strong", "em", "del", "code", "a", "br"]}
-                unwrapDisallowed
-                components={{ a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}
-              >
-                {text}
-              </ReactMarkdown>
-            </div>
-          )}
-          {long && (
-            <button onClick={() => setExpanded((e) => !e)} className="ds-link self-start text-sm">
-              {expanded ? "Show less" : "Read more"}
-            </button>
-          )}
-        </div>
-
-        <PhotoGrid photos={images} />
+        {full ? (
+          <>
+            <h1 className="ds-h1">{post.title}</h1>
+            <PostBody parts={parts} />
+          </>
+        ) : (
+          <>
+            <h3 className="ds-h2">
+              <Link href={href} className="hover:underline">
+                {post.title}
+              </Link>
+            </h3>
+            {preview.map((p, i) =>
+              p.kind === "text" ? (
+                <Markdown key={i} text={p.text} className={longText ? "max-h-[6.25rem] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" : ""} />
+              ) : (
+                <PhotoGrid key={i} photos={p.photos} />
+              ),
+            )}
+            {hasMore && (
+              <Link href={href} className="ds-btn ds-btn-outline ds-btn-block">
+                Read all
+                <ArrowRight size={16} strokeWidth={2} />
+              </Link>
+            )}
+          </>
+        )}
 
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
@@ -153,10 +164,10 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
               <ArrowBigUp size={20} strokeWidth={1.75} className={liked ? "fill-[#8FB4FF]" : ""} />
               {fmt(likeCount)}
             </button>
-            <button onClick={onOpen} className="ds-action" aria-label="Comments">
+            <Link href={`${href}#replies`} onClick={(e) => full && (e.preventDefault(), document.getElementById("reply-box")?.focus())} className="ds-action" aria-label="Replies">
               <MessageSquare size={18} strokeWidth={1.75} />
               {fmt(post.commentCount)}
-            </button>
+            </Link>
             <button className="ds-action" aria-label="Share">
               <Forward size={18} strokeWidth={1.75} />
               {fmt(post.shareCount)}
@@ -167,18 +178,6 @@ export default function PostCard({ post, className }: { post: PostCardData; clas
           </button>
         </footer>
       </article>
-
-      <Modal
-        isOpen={isOpen}
-        onOpenChange={onOpenChange}
-        size="2xl"
-        hideCloseButton
-        isDismissable={false}
-        scrollBehavior="inside"
-        classNames={{ backdrop: "bg-black/60 backdrop-blur-sm", base: "bg-transparent shadow-none" }}
-      >
-        <ModalContent>{(onClose) => <CommentsModal onClose={onClose} postId={post.id} />}</ModalContent>
-      </Modal>
     </>
   );
 }

@@ -233,7 +233,8 @@ const postDefs = [
 ];
 // pictures from demo/seed-images.mjs: one post with 1, two with 3, one with 4
 const postPhotos = {
-  'post-1': ['ds-colors', 'ds-buttons', 'ds-spacing', 'ds-type'],
+  // "text: ..." entries add text between the photos, like a Threads post written in parts
+  'post-1': ['ds-colors', 'ds-buttons', 'text: Step 2 was spacing and type. Every gap is a multiple of 4, and there are only six text sizes. Developers stopped asking "is this 14 or 15px?"', 'ds-spacing', 'ds-type', 'text: **What changed:** new screens take half the time to build, and design reviews are about ideas now, not pixels. If you want the Figma file, reply and I will share it.'],
   'post-2': ['pantry-welcome', 'pantry-snap', 'pantry-results'],
   'post-5': ['trailmate-map'],
   'post-9': ['beatboard-waveform', 'beatboard-grid', 'beatboard-monogram'],
@@ -244,7 +245,13 @@ postDefs.forEach(([who, title, type, body, ptags, d], i) => {
   const likers = Object.keys(U).filter((k, j) => k !== who && (j + i) % 3 !== 0);
   posts.push({ id, user_id: U[who], title, description: body, type, like_count: likers.length * 3 + i, comment_count: 2, share_count: i, bookmark_count: i % 4, created_at: ago(d, i), updated_at: ago(d, i) });
   content_blocks.push({ id: uuid(), post_id: id, type: 'text', content: body, position: 0, created_at: ago(d) });
-  (postPhotos[id] || []).forEach((name, j) => content_blocks.push({ id: uuid(), post_id: id, type: 'image', content: `http://localhost:54321/storage/v1/object/public/seed/${name}.svg`, position: j + 1, created_at: ago(d) }));
+  (postPhotos[id] || []).forEach((name, j) =>
+    content_blocks.push(
+      name.startsWith('text: ')
+        ? { id: uuid(), post_id: id, type: 'text', content: name.slice(6), position: j + 1, created_at: ago(d) }
+        : { id: uuid(), post_id: id, type: 'image', content: `http://localhost:54321/storage/v1/object/public/seed/${name}.svg`, position: j + 1, created_at: ago(d) },
+    ),
+  );
   ptags.forEach(n => post_tags.push({ post_id: id, tag_id: tags.find(t => t.name === n).id }));
   likers.forEach(k => post_likes.push({ id: uuid(), post_id: id, user_id: U[k], created_at: ago(d) }));
 });
