@@ -15,12 +15,16 @@ export default function BannerCard({
   initialFollowing,
   isFollowedBy,
   isSelf,
+  profileData,
 }: {
   initialFollowing: boolean;
   isFollowedBy: boolean;
   isSelf: boolean;
+  profileData?: any;
 }) {
-  const { profile } = useProfile();
+  // Show the profile being viewed; fall back to the logged-in user's own profile
+  const { profile: myProfile } = useProfile();
+  const profile = profileData || myProfile;
   const fac = new FastAverageColor();
   const router = useRouter();
 
@@ -38,12 +42,12 @@ export default function BannerCard({
   useEffect(() => {
     // First check if we have a banner
     if (profile?.banner_url) {
-      setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banner/${profile?.banner_url}`);
+      setBannerBackground(`http://localhost:54321/storage/v1/object/public/banner/${profile?.banner_url}`);
     }
     // If no banner, fall back to generating a color from avatar
     else if (profile?.avatar_url) {
       fac
-        .getColorAsync(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url}`)
+        .getColorAsync(`http://localhost:54321/storage/v1/object/public/avatars/${profile?.avatar_url}`)
         .then((color) => {
           setBannerBackground(color.hex);
         })
@@ -80,7 +84,7 @@ export default function BannerCard({
       ) : (
         <div className="flex h-[22.5%] w-full items-center self-end rounded-b-2xl border border-blackLighter bg-black px-5 pt-3">
           <Image
-            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile?.avatar_url || "default-avatar.png"}`}
+            src={`http://localhost:54321/storage/v1/object/public/avatars/${profile?.avatar_url || "default-avatar.png"}`}
             width={128}
             height={128}
             alt="Avatar"

@@ -93,7 +93,7 @@ export default function FindUsersModal({ onClose }: { onClose: () => void }) {
                       <Avatar
                         alt={item.username}
                         className="size-10 flex-shrink-0 rounded-full"
-                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${item.avatar_url}`}
+                        src={`http://localhost:54321/storage/v1/object/public/avatars/${item.avatar_url}`}
                       />
                       <div className="flex flex-col">
                         <span className="text-base font-bold">{item.username}</span>

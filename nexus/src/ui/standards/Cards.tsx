@@ -89,7 +89,7 @@ export function ProjectCardWTask({ name, numTasks = 0 }: { name: string; numTask
               height={80}
               alt="Project avatar"
               className="size-16 rounded-full border border-blackLighter"
-              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/avatar.png`}
+              src={`http://localhost:54321/storage/v1/object/public/projects/${name}/avatar.png`}
             />
             <div className="flex flex-col">
               <p className="truncate text-xl font-bold text-white">{name}</p>

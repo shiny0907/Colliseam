@@ -684,7 +684,7 @@ function SetupChooseProjects({
               className={`flex h-20 w-20 flex-col items-center justify-center rounded-xl border bg-blackLight p-1 transition-all duration-300 ease-in-out ${isProjectSelected(project) ? "border-primary" : "border-transparent"}`}
             >
               <Image
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/avatar.png`}
+                src={`http://localhost:54321/storage/v1/object/public/projects/${project.name}/avatar.png`}
                 width={40}
                 height={40}
                 alt={project.name}

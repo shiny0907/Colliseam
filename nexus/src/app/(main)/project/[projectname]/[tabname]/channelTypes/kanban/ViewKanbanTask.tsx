@@ -321,7 +321,7 @@ export default function ViewKanbanTask({ taskId, onClose }: ViewKanbanTaskProps)
                   {taskDetails.assignees.map((assignee: any) => (
                     <div key={assignee.id} className="flex items-center gap-2">
                       <Avatar
-                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${assignee.avatar}`}
+                        src={`http://localhost:54321/storage/v1/object/public/avatars/${assignee.avatar}`}
                         size="sm"
                         className="h-6 w-6"
                       />

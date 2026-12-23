@@ -141,7 +141,7 @@ export default function ProjectAnnouncements() {
                       <Image
                         width={40}
                         height={40}
-                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${announcement.profiles.avatar_url}`}
+                        src={`http://localhost:54321/storage/v1/object/public/avatars/${announcement.profiles.avatar_url}`}
                         alt="Profile"
                         className="size-16 h-full w-full object-cover"
                       />

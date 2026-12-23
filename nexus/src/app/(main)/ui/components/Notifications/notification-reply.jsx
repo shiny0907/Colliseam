@@ -21,7 +21,7 @@ export default async function NotificationReply({post_id, post_reply, creator_id
             <div className="grid grid-cols-3 items-center space-x-2">
                 <div className='col-span-1'>
                     <Image width={40} height={40} 
-                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarurl}`}
+                        src={`http://localhost:54321/storage/v1/object/public/avatars/${avatarurl}`}
                         alt="avatar" className="w-8 h-8 rounded-full"
                     />
                 </div>

@@ -65,7 +65,7 @@ export default async function Panel1({ prjName }: { prjName: string }) {
           height={80}
           alt="Project avatar"
           className="size-16 rounded-full"
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
+          src={`http://localhost:54321/storage/v1/object/public/projects/${project.name}/${project.avatar_url}`}
         />
         {/* </Skeleton> */}
         <h1 className="ml-3 text-2xl font-bold text-white">{project.name}</h1>
@@ -110,7 +110,7 @@ export default async function Panel1({ prjName }: { prjName: string }) {
               {avatarUrls.map((url, index) => (
                 <Image
                   key={index}
-                  src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`}
+                  src={`http://localhost:54321/storage/v1/object/public/avatars/${url}`}
                   alt=""
                   width={40}
                   height={40}

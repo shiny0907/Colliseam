@@ -14,7 +14,7 @@ export default function MiniThumbnail({ image, length }: { image: string | Stati
       <div className="relative h-[5.5rem] w-full">
         <Image
           fill
-          src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + image}
+          src={"http://localhost:54321/storage/v1/object/public/posts/" + image}
           alt="..."
           className="rounded-xl object-cover"
         />

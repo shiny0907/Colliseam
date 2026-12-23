@@ -27,7 +27,7 @@ export default function Carousel({ images, postID }: { images: string[]; postID:
           return (
             <img
               key={i}
-              src={"https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/" + postID + "/" + image}
+              src={"http://localhost:54321/storage/v1/object/public/posts/" + postID + "/" + image}
               alt="..."
               width="100%"
               style={{

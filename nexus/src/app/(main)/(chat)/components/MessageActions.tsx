@@ -48,7 +48,7 @@ export function DeleteAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
                   <Image
                     width={40}
                     height={40}
-                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${actionMessage?.profiles?.avatar_url}`}
+                    src={`http://localhost:54321/storage/v1/object/public/avatars/${actionMessage?.profiles?.avatar_url}`}
                     alt={actionMessage?.profiles?.username + "prf"}
                     className="mt-3 size-10 rounded-full"
                   />{" "}
@@ -131,7 +131,7 @@ export function EditAlert({ isOpen, onOpen, onOpenChange }: AlertProps) {
                   <Image
                     width={40}
                     height={40}
-                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${actionMessage?.profiles?.avatar_url}`}
+                    src={`http://localhost:54321/storage/v1/object/public/avatars/${actionMessage?.profiles?.avatar_url}`}
                     alt={actionMessage?.profiles?.username + "prf"}
                     className="mt-3 size-10 rounded-full"
                   />

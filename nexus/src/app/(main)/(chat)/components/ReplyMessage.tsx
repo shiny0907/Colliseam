@@ -33,7 +33,7 @@ export default function ReplyMessage({ messageID, className }: { messageID: stri
       <Image
         width={24}
         height={24}
-        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message?.profiles?.avatar_url}`}
+        src={`http://localhost:54321/storage/v1/object/public/avatars/${message?.profiles?.avatar_url}`}
         alt={`${message?.profiles?.username || "User"}'s profile`}
         className="mx-2 size-6 rounded-full"
       />
@@ -47,7 +47,7 @@ export default function ReplyMessage({ messageID, className }: { messageID: stri
 //     <Image
 //       width={10}
 //       height={10}
-//       src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${message?.profiles?.avatar_url}`}
+//       src={`http://localhost:54321/storage/v1/object/public/avatars/${message?.profiles?.avatar_url}`}
 //       alt={`${message?.profiles?.username || "User"}'s profile`}
 //       className="size-10 rounded-full"
 //     />

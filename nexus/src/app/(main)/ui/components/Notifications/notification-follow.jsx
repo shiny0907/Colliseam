@@ -17,7 +17,7 @@ export default function NotificationFollow({ follower }) {
         <Image
           width={40}
           height={40}
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarurl}`}
+          src={`http://localhost:54321/storage/v1/object/public/avatars/${avatarurl}`}
           alt="avatar"
           className="h-8 w-8 rounded-full"
         />

@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: Props) {
   const { projectname } = await params;
 
   let projectExists = false;
-  const comingSoon = true;
+  const comingSoon = false;
 
   const { data: projectsData, error } = await supabase.from("projects").select("*");
 

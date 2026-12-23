@@ -26,7 +26,7 @@ export default async function Trending() {
           const authorData = postData.profiles;
           const thumbnail =
             postData.images.length > 0
-              ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/posts/${postData.id}/${postData.images[0]}`
+              ? `http://localhost:54321/storage/v1/object/public/posts/${postData.id}/${postData.images[0]}`
               : null;
           return (
             <TrendItem

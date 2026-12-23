@@ -326,7 +326,7 @@ function PostModal({ onClose }: { onClose: () => void }) {
           <div className="relative overflow-hidden rounded-full">
             {profile?.avatar_url ? (
               <Image
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile.avatar_url}`}
+                src={`http://localhost:54321/storage/v1/object/public/avatars/${profile.avatar_url}`}
                 alt={profile?.username || "User"}
                 width={40}
                 height={40}

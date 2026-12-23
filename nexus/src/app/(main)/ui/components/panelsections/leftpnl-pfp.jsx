@@ -46,7 +46,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
       <div className="flex flex-col items-center gap-2 border-b border-blackLighter p-5">
         <Image
           className="size-20 rounded-full"
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
+          src={`http://localhost:54321/storage/v1/object/public/avatars/${avatar_urll}`}
           alt="profile picture"
           width={80}
           height={80}
@@ -154,7 +154,7 @@ export default function LeftPnlPFP({ username, avatar_urll, fullName }) {
       >
         <Image
           className="size-[45px] rounded-full"
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_urll}`}
+          src={`http://localhost:54321/storage/v1/object/public/avatars/${avatar_urll}`}
           alt="profile picture"
           width={45}
           height={45}

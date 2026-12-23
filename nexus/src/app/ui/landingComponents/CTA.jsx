@@ -15,7 +15,7 @@ const CTA = () => {
           <h1 className="font-mont mb-4 text-[2.4vw] font-semibold">Start Collaborating Today</h1>
 
           <AvatarGroup isBordered className="AvatarGroup pointer-events-none" max={4}>
-            {["", "", "", "", "", "", ""].map((index) => (
+            {["", "", "", "", "", "", ""].map((_, index) => (
               <Avatar key={index} src={`https://avatar.iran.liara.run/public`} />
             ))}
           </AvatarGroup>

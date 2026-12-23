@@ -55,7 +55,7 @@ export default function TaskCard({title, description, tags, assignedMembers, pri
             {assignedMembers.slice(0, 3).map((member) => (
               <Image 
                 key={member.username}
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${member.avatar_url}`}
+                src={`http://localhost:54321/storage/v1/object/public/avatars/${member.avatar_url}`}
                 height={32} 
                 width={32} 
                 className="rounded-full border-[3px] border-black"

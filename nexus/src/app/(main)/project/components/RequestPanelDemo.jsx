@@ -46,7 +46,7 @@ export default function RequestPanelDemo({ prjName, prjOwner, tags, msgFromOwner
                                 width={80}
                                 height={80}
                                 className="rounded-full border-4 border-black"
-                                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${prjName}/avatar.png`}
+                                src={`http://localhost:54321/storage/v1/object/public/projects/${prjName}/avatar.png`}
                             />
                             <div>
                                 <h1 className="ml-2 mt-2 text-lg font-bold text-white">{prjName}</h1>

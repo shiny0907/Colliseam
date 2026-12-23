@@ -219,7 +219,7 @@ export default function MessagesLeftPanel() {
                           <Image
                             src={
                               otherParticipant?.avatar_url
-                                ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${otherParticipant.avatar_url}`
+                                ? `http://localhost:54321/storage/v1/object/public/avatars/${otherParticipant.avatar_url}`
                                 : "/images/default-avatar.png"
                             }
                             alt={otherParticipant ? `${otherParticipant.username}'s avatar` : "Chat avatar"}

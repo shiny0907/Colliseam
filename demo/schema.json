@@ -1,0 +1,1373 @@
+{
+ "tables": {
+  "admin_logs": {
+   "view": false,
+   "columns": {
+    "action": "string",
+    "created_at": "string",
+    "details": "Json",
+    "id": "string",
+    "ip_address": "string | null",
+    "user_agent": "string | null",
+    "user_id": "string | null"
+   },
+   "rels": []
+  },
+  "ai_files": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "file_type": "string",
+    "id": "string",
+    "interaction_id": "string | null",
+    "metadata": "Json | null",
+    "original_name": "string | null",
+    "processed_at": "string | null",
+    "size_bytes": "number | null",
+    "storage_path": "string"
+   },
+   "rels": [
+    {
+     "fk": "ai_files_interaction_id_fkey",
+     "col": "interaction_id",
+     "ref": "ai_interactions",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "ai_interactions": {
+   "view": false,
+   "columns": {
+    "cost": "number | null",
+    "created_at": "string | null",
+    "error": "string | null",
+    "id": "string",
+    "input": "Json",
+    "model_used": "string | null",
+    "output": "Json | null",
+    "session_id": "string | null",
+    "status": "string | null",
+    "tokens_used": "number | null",
+    "type": "Database[\"public\"][\"Enums\"][\"ai_interaction_type\"]"
+   },
+   "rels": [
+    {
+     "fk": "ai_interactions_session_id_fkey",
+     "col": "session_id",
+     "ref": "ai_sessions",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "ai_sessions": {
+   "view": false,
+   "columns": {
+    "configuration": "Json | null",
+    "created_at": "string | null",
+    "id": "string",
+    "is_archived": "boolean | null",
+    "last_accessed": "string | null",
+    "title": "string | null",
+    "user_id": "string | null"
+   },
+   "rels": []
+  },
+  "ai_usage_history": {
+   "view": false,
+   "columns": {
+    "cost": "number",
+    "created_at": "string | null",
+    "estimated_cost": "string | null",
+    "estimated_tokens": "string | null",
+    "id": "string",
+    "model": "string",
+    "prompt": "string",
+    "provider": "string",
+    "response": "string | null",
+    "tokens_used": "number",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "ai_usage_history_user_id_fkey",
+     "col": "user_id",
+     "ref": "users",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "announcements": {
+   "view": false,
+   "columns": {
+    "content": "string",
+    "created_at": "string",
+    "id": "string",
+    "project_id": "number | null",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "announcements_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "announcements_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "bookmarks": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "string | null",
+    "post_id": "string",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "bookmarks_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "bookmarks_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "channel_categories": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "description": "string | null",
+    "id": "string",
+    "name": "string",
+    "types": "Json",
+    "updated_at": "string"
+   },
+   "rels": []
+  },
+  "chat_messages": {
+   "view": false,
+   "columns": {
+    "attachments": "Json | null",
+    "chat_id": "number",
+    "content": "string",
+    "created_at": "string",
+    "id": "string",
+    "is_edit": "boolean | null",
+    "metadata": "Json | null",
+    "read": "boolean | null",
+    "reply_to": "string | null",
+    "sender_id": "string",
+    "updated_at": "string"
+   },
+   "rels": [
+    {
+     "fk": "chat_messages_chat_id_fkey",
+     "col": "chat_id",
+     "ref": "chats",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "chat_messages_reply_to_fkey",
+     "col": "reply_to",
+     "ref": "chat_messages",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "chat_messages_sender_id_fkey",
+     "col": "sender_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "chat_participants": {
+   "view": false,
+   "columns": {
+    "chat_id": "number",
+    "chat_type": "Database[\"public\"][\"Enums\"][\"chat_type\"] | null",
+    "created_at": "string",
+    "id": "number",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "chat_participants_chat_id_fkey",
+     "col": "chat_id",
+     "ref": "chats",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "chat_participants_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "chats": {
+   "view": false,
+   "columns": {
+    "channel_id": "string | null",
+    "created_at": "string",
+    "discussion_parent": "number | null",
+    "id": "number",
+    "project_id": "number | null",
+    "type": "Database[\"public\"][\"Enums\"][\"chat_type\"]",
+    "updated_at": "string"
+   },
+   "rels": [
+    {
+     "fk": "chats_channel_id_fkey",
+     "col": "channel_id",
+     "ref": "project_channels",
+     "refCol": "channel_id",
+     "one": false
+    },
+    {
+     "fk": "chats_discussion_parent_fkey",
+     "col": "discussion_parent",
+     "ref": "project_discussions",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "chats_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "comments": {
+   "view": false,
+   "columns": {
+    "content": "string",
+    "created_at": "string | null",
+    "id": "string",
+    "parent_id": "string | null",
+    "post_id": "string | null",
+    "reply_level": "number",
+    "user_id": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "comments_parent_id_fkey",
+     "col": "parent_id",
+     "ref": "comments",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "comments_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "comments_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "communities": {
+   "view": false,
+   "columns": {
+    "banner": "string | null",
+    "bynexus": "boolean | null",
+    "connections": "Json | null",
+    "created_at": "string",
+    "description": "string | null",
+    "icon_image": "string | null",
+    "id": "number",
+    "links": "Json | null",
+    "list_members": "string[] | null",
+    "list_moderators": "string[] | null",
+    "list_posts": "Json | null",
+    "medals": "Json | null",
+    "name": "string | null",
+    "owner": "string | null",
+    "verified": "boolean | null",
+    "website": "string | null"
+   },
+   "rels": []
+  },
+  "content_blocks": {
+   "view": false,
+   "columns": {
+    "content": "string",
+    "created_at": "string",
+    "id": "string",
+    "position": "number",
+    "post_id": "string",
+    "type": "string"
+   },
+   "rels": [
+    {
+     "fk": "content_blocks_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "github_access_tokens": {
+   "view": false,
+   "columns": {
+    "access_token": "string | null",
+    "created_at": "string",
+    "expires_at": "string | null",
+    "id": "number",
+    "installation_id": "number"
+   },
+   "rels": []
+  },
+  "github_installations": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "github_username": "string",
+    "id": "number",
+    "installation_id": "string",
+    "user_id": "string"
+   },
+   "rels": []
+  },
+  "groupchattest": {
+   "view": false,
+   "columns": {
+    "content": "string",
+    "created_at": "string",
+    "id": "string",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "groupchattest_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_board": {
+   "view": false,
+   "columns": {
+    "channel_id": "number",
+    "created_at": "string | null",
+    "description": "string | null",
+    "id": "number",
+    "project_id": "number",
+    "title": "string",
+    "updated_at": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "kanban_board_channel_id_fkey",
+     "col": "channel_id",
+     "ref": "project_channels",
+     "refCol": "id",
+     "one": true
+    },
+    {
+     "fk": "kanban_board_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_column": {
+   "view": false,
+   "columns": {
+    "board_id": "number",
+    "color": "string | null",
+    "created_at": "string | null",
+    "id": "number",
+    "position": "number",
+    "title": "string",
+    "updated_at": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "kanban_column_board_id_fkey",
+     "col": "board_id",
+     "ref": "kanban_board",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_tag": {
+   "view": false,
+   "columns": {
+    "board_id": "number",
+    "color": "string",
+    "created_at": "string | null",
+    "id": "number",
+    "name": "string"
+   },
+   "rels": [
+    {
+     "fk": "kanban_tag_board_id_fkey",
+     "col": "board_id",
+     "ref": "kanban_board",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_task": {
+   "view": false,
+   "columns": {
+    "board_id": "number | null",
+    "column_id": "number",
+    "created_at": "string | null",
+    "description": "string | null",
+    "due_date": "string | null",
+    "id": "number",
+    "position": "number",
+    "priority": "string | null",
+    "status": "string | null",
+    "title": "string",
+    "updated_at": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "kanban_task_board_id_fkey",
+     "col": "board_id",
+     "ref": "kanban_board",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "kanban_task_column_id_fkey",
+     "col": "column_id",
+     "ref": "kanban_column",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_task_assignee": {
+   "view": false,
+   "columns": {
+    "assigned_at": "string | null",
+    "task_id": "number",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "kanban_task_assignee_task_id_fkey",
+     "col": "task_id",
+     "ref": "kanban_task",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "kanban_task_assignee_user_id_fkey",
+     "col": "user_id",
+     "ref": "users",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_task_attachment": {
+   "view": false,
+   "columns": {
+    "file_name": "string",
+    "file_path": "string",
+    "file_size": "number",
+    "file_type": "string",
+    "id": "number",
+    "task_id": "number",
+    "uploaded_at": "string | null",
+    "uploaded_by": "string"
+   },
+   "rels": [
+    {
+     "fk": "kanban_task_attachment_task_id_fkey",
+     "col": "task_id",
+     "ref": "kanban_task",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "kanban_task_attachment_uploaded_by_fkey",
+     "col": "uploaded_by",
+     "ref": "users",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_task_checklist_item": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "number",
+    "is_completed": "boolean | null",
+    "position": "number",
+    "task_id": "number",
+    "text": "string",
+    "updated_at": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "kanban_task_checklist_item_task_id_fkey",
+     "col": "task_id",
+     "ref": "kanban_task",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kanban_task_tag": {
+   "view": false,
+   "columns": {
+    "tag_id": "number",
+    "task_id": "number"
+   },
+   "rels": [
+    {
+     "fk": "kanban_task_tag_tag_id_fkey",
+     "col": "tag_id",
+     "ref": "kanban_tag",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "kanban_task_tag_task_id_fkey",
+     "col": "task_id",
+     "ref": "kanban_task",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "kv": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "key": "string",
+    "updated_at": "string | null",
+    "value": "Json"
+   },
+   "rels": []
+  },
+  "likes": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "string",
+    "post_id": "string | null",
+    "user_id": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "likes_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "likes_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "media": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "string",
+    "post_id": "string | null",
+    "type": "string",
+    "url": "string"
+   },
+   "rels": [
+    {
+     "fk": "media_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "message_read_status": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "number",
+    "message_id": "string | null",
+    "read_at": "string | null",
+    "user_id": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "message_read_status_message_id_fkey",
+     "col": "message_id",
+     "ref": "chat_messages",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "notifications": {
+   "view": false,
+   "columns": {
+    "action_url": "string | null",
+    "archived_at": "string | null",
+    "content": "string | null",
+    "created_at": "string | null",
+    "creator_id": "string | null",
+    "entity_id": "string | null",
+    "entity_type": "string | null",
+    "id": "number",
+    "image_url": "string | null",
+    "is_archived": "boolean | null",
+    "is_read": "boolean | null",
+    "metadata": "Json | null",
+    "priority": "Database[\"public\"][\"Enums\"][\"notification_priority\"] | null",
+    "read_at": "string | null",
+    "receiver_id": "string",
+    "title": "string",
+    "type": "Database[\"public\"][\"Enums\"][\"notification_type\"]",
+    "updated_at": "string | null"
+   },
+   "rels": []
+  },
+  "post_likes": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "string",
+    "post_id": "string",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "post_likes_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "post_likes_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "post_tags": {
+   "view": false,
+   "columns": {
+    "post_id": "string",
+    "tag_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "post_tags_post_id_fkey",
+     "col": "post_id",
+     "ref": "posts",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "post_tags_tag_id_fkey",
+     "col": "tag_id",
+     "ref": "tags",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "posts": {
+   "view": false,
+   "columns": {
+    "bookmark_count": "number",
+    "comment_count": "number",
+    "created_at": "string | null",
+    "description": "string | null",
+    "id": "string",
+    "like_count": "number",
+    "share_count": "number",
+    "title": "string",
+    "type": "string | null",
+    "updated_at": "string | null",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "posts_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "profiles": {
+   "view": false,
+   "columns": {
+    "aboutme": "Json | null",
+    "admin": "boolean | null",
+    "availability": "Json | null",
+    "avatar_url": "string | null",
+    "banner_url": "string | null",
+    "comments_saved": "number[] | null",
+    "connections": "Json | null",
+    "created_at": "string | null",
+    "display_name": "string | null",
+    "full_name": "string | null",
+    "id": "string",
+    "list_comments": "number[] | null",
+    "list_posts": "number[] | null",
+    "points": "number | null",
+    "posts_saved": "number[] | null",
+    "setup": "boolean",
+    "skills": "string[] | null",
+    "uemail": "string | null",
+    "updated_at": "string | null",
+    "username": "string | null",
+    "website": "string | null"
+   },
+   "rels": []
+  },
+  "project_categories": {
+   "view": false,
+   "columns": {
+    "category_id": "string | null",
+    "category_name": "string | null",
+    "created_at": "string",
+    "creator": "string | null",
+    "id": "number",
+    "project_id": "number | null",
+    "project_name": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "project_categories_creator_fkey",
+     "col": "creator",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_categories_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_categories_project_name_fkey",
+     "col": "project_name",
+     "ref": "projects",
+     "refCol": "name",
+     "one": false
+    }
+   ]
+  },
+  "project_channels": {
+   "view": false,
+   "columns": {
+    "channel_id": "string | null",
+    "channel_name": "string | null",
+    "channel_parent": "number | null",
+    "channel_type": "string | null",
+    "created_at": "string",
+    "creator": "string | null",
+    "id": "number",
+    "project_id": "number",
+    "project_name": "string | null",
+    "updated_at": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "project_channels_channel_id_fkey",
+     "col": "channel_id",
+     "ref": "project_channels",
+     "refCol": "channel_id",
+     "one": true
+    },
+    {
+     "fk": "project_channels_channel_parent_fkey",
+     "col": "channel_parent",
+     "ref": "project_categories",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_channels_creator_fkey",
+     "col": "creator",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_channels_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "project_discussions": {
+   "view": false,
+   "columns": {
+    "category_parent": "number | null",
+    "channel_parent": "string | null",
+    "chat_relation": "number | null",
+    "created_at": "string",
+    "creator_id": "string | null",
+    "description": "string | null",
+    "discussion_id": "string | null",
+    "discussion_name": "string | null",
+    "id": "number",
+    "project_id": "number | null"
+   },
+   "rels": [
+    {
+     "fk": "project_discussions_category_parent_fkey",
+     "col": "category_parent",
+     "ref": "project_categories",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_discussions_channel_parent_fkey",
+     "col": "channel_parent",
+     "ref": "project_channels",
+     "refCol": "channel_id",
+     "one": false
+    },
+    {
+     "fk": "project_discussions_chat_relation_fkey",
+     "col": "chat_relation",
+     "ref": "chats",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_discussions_creator_id_fkey",
+     "col": "creator_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_discussions_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "project_members": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "id": "number",
+    "project_id": "number",
+    "project_name": "string",
+    "role": "Database[\"public\"][\"Enums\"][\"project_role\"]",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "project_members_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_members_project_name_fkey",
+     "col": "project_name",
+     "ref": "projects",
+     "refCol": "name",
+     "one": false
+    },
+    {
+     "fk": "project_members_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "project_messages": {
+   "view": false,
+   "columns": {
+    "content": "Json",
+    "created_at": "string",
+    "hearted": "boolean",
+    "id": "number",
+    "recipient_id": "string | null",
+    "room_id": "string | null",
+    "sender_id": "string | null",
+    "thumbs_down": "boolean",
+    "thumbs_up": "boolean"
+   },
+   "rels": []
+  },
+  "project_questionaire": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "id": "number",
+    "msg_from_owner": "string | null",
+    "project_id": "number | null",
+    "project_name": "string",
+    "questions": "Json | null",
+    "responses": "Json | null",
+    "statuses": "Json | null",
+    "updated_at": "string"
+   },
+   "rels": [
+    {
+     "fk": "project_questionaire_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "project_questionaire_responses": {
+   "view": false,
+   "columns": {
+    "answers": "Json | null",
+    "created_at": "string",
+    "id": "number",
+    "project_id": "number | null",
+    "project_name": "string | null",
+    "questionaire_id": "number | null",
+    "status": "string | null",
+    "updatedAt": "string | null",
+    "user_id": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "project_questionaire_responses_project_id_fkey",
+     "col": "project_id",
+     "ref": "projects",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_questionaire_responses_project_name_fkey",
+     "col": "project_name",
+     "ref": "projects",
+     "refCol": "name",
+     "one": false
+    },
+    {
+     "fk": "questionaire_responses_questionaire_id_fkey",
+     "col": "questionaire_id",
+     "ref": "project_questionaire",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "questionaire_responses_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "project_stickynotes": {
+   "view": false,
+   "columns": {
+    "channel_parent": "number",
+    "color": "string",
+    "content": "string | null",
+    "created_at": "string",
+    "creator": "string | null",
+    "header": "Database[\"public\"][\"Enums\"][\"type_stickynote_color\"] | null",
+    "height": "number | null",
+    "hover": "Database[\"public\"][\"Enums\"][\"type_stickynote_color\"] | null",
+    "id": "number",
+    "is_edited": "boolean | null",
+    "is_pinned": "boolean | null",
+    "title": "string | null",
+    "width": "number | null",
+    "x": "number | null",
+    "y": "number | null"
+   },
+   "rels": [
+    {
+     "fk": "project_stickynote_creator_fkey",
+     "col": "creator",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_stickynotes_channel_parent_fkey",
+     "col": "channel_parent",
+     "ref": "project_channels",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "project_user_messages": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "id": "number",
+    "is_read": "boolean | null",
+    "message_id": "number | null",
+    "recipient_id": "string | null",
+    "sender_id": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "project_user_messages_recipient_id_fkey",
+     "col": "recipient_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "project_user_messages_sender_id_fkey",
+     "col": "sender_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "projects": {
+   "view": false,
+   "columns": {
+    "avatar_url": "string | null",
+    "bannedUsers": "Json | null",
+    "budget": "number | null",
+    "created_at": "string",
+    "description": "string | null",
+    "id": "number",
+    "looking_for": "Json[] | null",
+    "name": "string",
+    "on_github": "boolean",
+    "owner": "string | null",
+    "owner_username": "string",
+    "private": "boolean | null",
+    "repo_id": "number | null",
+    "repo_name": "string | null",
+    "tags": "string[] | null",
+    "thumbnail_url": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "projects_owner_fkey",
+     "col": "owner",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "projects_owner_username_fkey",
+     "col": "owner_username",
+     "ref": "profiles",
+     "refCol": "username",
+     "one": false
+    }
+   ]
+  },
+  "projects_github": {
+   "view": false,
+   "columns": {
+    "avatar_url": "string | null",
+    "bannedUsers": "Json | null",
+    "budget": "number | null",
+    "created_at": "string",
+    "description": "string | null",
+    "id": "number",
+    "looking_for": "Json[] | null",
+    "name": "string",
+    "owner": "string | null",
+    "tags": "string[] | null",
+    "thumbnail_url": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "projects_github_owner_fkey",
+     "col": "owner",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "rate_limit_test": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "data": "string | null",
+    "id": "number",
+    "ip_address": "string | null",
+    "user_id": "string | null"
+   },
+   "rels": []
+  },
+  "rate_limits": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "number",
+    "ip_address": "string | null",
+    "table_name": "string",
+    "user_id": "string | null"
+   },
+   "rels": []
+  },
+  "replies": {
+   "view": false,
+   "columns": {
+    "comment_id": "string | null",
+    "content": "string",
+    "created_at": "string | null",
+    "id": "string",
+    "user_id": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "replies_comment_id_fkey",
+     "col": "comment_id",
+     "ref": "comments",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "replies_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "roles": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "description": "string | null",
+    "id": "string",
+    "name": "string",
+    "permissions": "Json",
+    "updated_at": "string"
+   },
+   "rels": []
+  },
+  "subscriptions": {
+   "view": false,
+   "columns": {
+    "next_billing_date": "string | null",
+    "payment_date": "string | null",
+    "status": "Database[\"public\"][\"Enums\"][\"subscription_status\"]",
+    "tier": "Database[\"public\"][\"Enums\"][\"subscription_tier\"]",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "subscriptions_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": true
+    }
+   ]
+  },
+  "tags": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "string",
+    "name": "string"
+   },
+   "rels": []
+  },
+  "top_topics": {
+   "view": false,
+   "columns": {
+    "id": "number",
+    "link": "string",
+    "num_projects": "string",
+    "topic_name": "string"
+   },
+   "rels": []
+  },
+  "user_data_points": {
+   "view": false,
+   "columns": {
+    "created_at": "string | null",
+    "id": "string",
+    "metric_type": "string",
+    "metric_value": "Json",
+    "updated_at": "string | null",
+    "user_id": "string"
+   },
+   "rels": [
+    {
+     "fk": "user_data_points_user_id_fkey",
+     "col": "user_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "user_follows": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "followed_id": "string",
+    "follower_id": "string",
+    "id": "number"
+   },
+   "rels": [
+    {
+     "fk": "user_follows_followed_id_fkey",
+     "col": "followed_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "user_follows_follower_id_fkey",
+     "col": "follower_id",
+     "ref": "profiles",
+     "refCol": "id",
+     "one": false
+    }
+   ]
+  },
+  "users": {
+   "view": false,
+   "columns": {
+    "created_at": "string",
+    "email": "string | null",
+    "estimated_costs": "string | null",
+    "id": "string",
+    "last_active": "string | null",
+    "metadata": "Json | null",
+    "num_prompts": "number",
+    "role_id": "string | null",
+    "status": "string",
+    "subscription": "Database[\"public\"][\"Enums\"][\"subscription_type\"]",
+    "total_tokens_used": "string",
+    "updated_at": "string",
+    "username": "string | null"
+   },
+   "rels": [
+    {
+     "fk": "users_role_id_fkey",
+     "col": "role_id",
+     "ref": "roles",
+     "refCol": "id",
+     "one": false
+    },
+    {
+     "fk": "users_username_fkey",
+     "col": "username",
+     "ref": "profiles",
+     "refCol": "username",
+     "one": false
+    }
+   ]
+  },
+  "unread_notifications_count": {
+   "view": true,
+   "columns": {
+    "count": "number | null",
+    "receiver_id": "string | null"
+   },
+   "rels": []
+  }
+ },
+ "functions": [
+  "add_post_to_community",
+  "append_to_channels",
+  "append_to_message_list",
+  "append_to_msg_list",
+  "archive_notifications",
+  "change_points",
+  "cleanup_old_notifications",
+  "create_discussion_table",
+  "create_message_list",
+  "create_notification",
+  "create_project_channel",
+  "create_project_msg_table",
+  "delete_post",
+  "get_followed_tags",
+  "get_friends",
+  "get_personalized_recommendations",
+  "get_post_content_blocks",
+  "get_projects_by_member_count",
+  "get_recommended_posts",
+  "get_tag_details",
+  "get_user_feed",
+  "get_user_metrics",
+  "insert_message_list",
+  "insert_subscription",
+  "is_following",
+  "mark_messages_as_read",
+  "mark_notification_read",
+  "search_data",
+  "search_data_strict",
+  "toggle_follow",
+  "toggle_tag_follow",
+  "update_post_bookmark_count",
+  "update_post_comment_count",
+  "update_post_like_count",
+  "update_post_share_count",
+  "upsert_user_metric"
+ ]
+}

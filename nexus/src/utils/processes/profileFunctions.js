@@ -55,7 +55,7 @@ export async function getAvatarUrlByUsername(username) {
     }
     if (!error) {
       console.log("Avatar url:", data.avatar_url);
-      console.log("Formatted Avatar url:", `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`);
+      console.log("Formatted Avatar url:", `http://localhost:54321/storage/v1/object/public/avatars/${data.avatar_url}`);
       return data.avatar_url;
     }
   } catch (error) {

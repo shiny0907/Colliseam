@@ -59,10 +59,10 @@ export default async function ProfilePage(props: Props) {
   }
 
   // Safely get user data - only if profile exists
-  const postsPosted = (await getCustomFeed(user.id, "posted")) || [];
-  const postsUpvoted = (await getCustomFeed(user.id, "upvoted")) || [];
-  const postsSaved = (await getCustomFeed(user.id, "bookmarked")) || [];
-  const projects = (await getProjects(user.id)) || [];
+  const postsPosted = (await getCustomFeed(profileData.id, "posted")) || [];
+  const postsUpvoted = (await getCustomFeed(profileData.id, "upvoted")) || [];
+  const postsSaved = (await getCustomFeed(profileData.id, "bookmarked")) || [];
+  const projects = (await getProjects(profileData.id)) || [];
 
   // Safely get follow data with proper error handling
   const { data: followedUsers = [], error: userFollowError } = await supabase
@@ -101,17 +101,18 @@ export default async function ProfilePage(props: Props) {
   return (
     <div className="mx-auto flex flex-col gap-5 px-5 py-5 md:px-8">
       <BannerCard
-        initialFollowing={!!followedUsers?.some((follower: any) => follower.follower_id === user.id)}
-        isFollowedBy={!!followerUsers?.some((followed: any) => followed.followed_id === user.id)}
+        initialFollowing={!!followerUsers?.some((row: any) => row.follower_id === user.id)}
+        isFollowedBy={!!followedUsers?.some((row: any) => row.followed_id === user.id)}
         isSelf={user.id === profileData.id}
+        profileData={profileData}
       />
       <section className="flex min-h-screen gap-5">
         <BioCard
           title={aboutme.title || ""}
           subtitle={aboutme.subtitle || ""}
           bio={aboutme.bio || ""}
-          numFollowers={followedUsers?.length || 0}
-          numFollowing={followerUsers?.length || 0}
+          numFollowers={followerUsers?.length || 0}
+          numFollowing={followedUsers?.length || 0}
           nexPoints={profileData.points || 0}
           views={0}
           reached={0}

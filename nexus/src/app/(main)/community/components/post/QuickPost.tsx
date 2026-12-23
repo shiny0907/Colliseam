@@ -106,7 +106,7 @@ export default function QuickPost({ user_id, username, avatar_url }: { user_id: 
             <Image
               width={40}
               height={40}
-              src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatar_url}`}
+              src={`http://localhost:54321/storage/v1/object/public/avatars/${avatar_url}`}
               alt={username}
               className="h-12 w-12 rounded-full"
             />

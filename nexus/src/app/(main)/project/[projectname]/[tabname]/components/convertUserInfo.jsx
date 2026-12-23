@@ -41,7 +41,7 @@ export default function ConvertUserInfo({ user_id, username, getNameOnly, getOcc
     <>
       {user_id && user && !getNameOnly && !getOccupation && !getFollowers && !getFollowing && (
         <Image
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
+          src={`http://localhost:54321/storage/v1/object/public/avatars/${user.avatar_url}`}
           alt={user.username || user.avatar_url}
           width={imageSize ? Math.abs(imageSize - 40) : 40}
           height={imageSize ? Math.abs(imageSize - 40) : 40}
@@ -50,7 +50,7 @@ export default function ConvertUserInfo({ user_id, username, getNameOnly, getOcc
       )}
       {/* {user_id && user && getProfileOnly && (
         <Image
-          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
+          src={`http://localhost:54321/storage/v1/object/public/avatars/${user.avatar_url}`}
           alt={user.username || user.avatar_url}
           width={40}
           height={40}

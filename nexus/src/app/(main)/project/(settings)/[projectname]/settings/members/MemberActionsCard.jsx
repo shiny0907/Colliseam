@@ -32,7 +32,7 @@ export default function MemberActionsCard({user}){
         <div className="bg-white rounded-lg shadow-lg p-4">
             <div className="flex justify-between items-center">
                 <div className="flex items-center">
-                    <Image width={40} height={40} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${currentUser.avatar_url}`}
+                    <Image width={40} height={40} src={`http://localhost:54321/storage/v1/object/public/avatars/${currentUser.avatar_url}`}
                         alt={user.name} className="w-12 h-12 rounded-full"
                     />
                     <div className="ml-4">

@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { DotPulseSpinner } from "@/app/(main)/ui/components/spinner";
 import { usePostUpdate } from "@/app/(main)/utils/globalStates";
+import Post from "../../ui/components/post/Post";
 
 export default function PersonalizedFeed({
   searchQuery = "",
@@ -148,7 +149,7 @@ export default function PersonalizedFeed({
           tags: item.tags,
           time: item.date_created,
           type: item.type,
-          profilePicture: `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${item.profile_picture}`,
+          profilePicture: `http://localhost:54321/storage/v1/object/public/avatars/${item.profile_picture}`,
           postID: item.post_id,
         },
 

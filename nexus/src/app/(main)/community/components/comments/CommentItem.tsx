@@ -42,7 +42,7 @@ export default function CommentItem({
               <div className="relative h-8 w-8 overflow-hidden rounded-full border border-gray-600">
                 {comment.author?.avatar_url ? (
                   <Image
-                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${comment.author.avatar_url}`}
+                    src={`http://localhost:54321/storage/v1/object/public/avatars/${comment.author.avatar_url}`}
                     alt={comment.author?.username || "Your avatar"}
                     fill
                     sizes="32px"

@@ -2,6 +2,7 @@
 import createMDX from "@next/mdx";
 
 const nextConfig = {
+  reactStrictMode: false, // demo: no double-loading in developer mode
   transpilePackages: ["three"],
 
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
@@ -9,6 +10,7 @@ const nextConfig = {
     // serverActions: false
   },
   images: {
+    unoptimized: true, // demo: load pictures directly
     remotePatterns: [
       {
         protocol: "https",

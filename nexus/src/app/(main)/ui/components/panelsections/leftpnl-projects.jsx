@@ -93,8 +93,7 @@ export default function LeftPnlProjects() {
       e.preventDefault();
       return;
     }
-    // Navigate to project
-    router.push(`/projects/${prj.name}`);
+    // The project icon's own link does the navigating
   };
 
   useEffect(() => {

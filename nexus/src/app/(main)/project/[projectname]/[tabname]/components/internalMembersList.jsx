@@ -190,7 +190,7 @@ export default function MembersList({ isExpandable = true, showTitle = true, hid
                       width={40}
                       height={40}
                       className="size-10 rounded-full"
-                      src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarUrl}`}
+                      src={`http://localhost:54321/storage/v1/object/public/avatars/${avatarUrl}`}
                       alt={username + "prf"}
                     />
                   )}

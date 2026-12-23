@@ -73,7 +73,7 @@ export const usePostsStore = create<PostsState>()(
           const hasMore = feedPosts.length === limit;
           
           set((state) => ({
-            posts: refresh ? feedPosts : [...state.posts, ...feedPosts],
+            posts: refresh ? feedPosts : [...state.posts, ...feedPosts.filter((p) => !state.posts.some((x) => x.id === p.id))],
             hasMore,
             page: currentPage + 1,
             isLoading: false,
@@ -109,7 +109,7 @@ export const usePostsStore = create<PostsState>()(
           const hasMore = feedPosts.length === limit;
           
           set((state) => ({
-            posts: refresh ? feedPosts : [...state.posts, ...feedPosts],
+            posts: refresh ? feedPosts : [...state.posts, ...feedPosts.filter((p) => !state.posts.some((x) => x.id === p.id))],
             hasMore,
             page: currentPage + 1,
             isLoading: false,
@@ -145,7 +145,7 @@ export const usePostsStore = create<PostsState>()(
           const hasMore = feedPosts.length === limit;
           
           set((state) => ({
-            posts: refresh ? feedPosts : [...state.posts, ...feedPosts],
+            posts: refresh ? feedPosts : [...state.posts, ...feedPosts.filter((p) => !state.posts.some((x) => x.id === p.id))],
             hasMore,
             page: currentPage + 1,
             isLoading: false,

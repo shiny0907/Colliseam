@@ -64,7 +64,7 @@ const KanbanTask = ({ id, title, description, tags, assignees, dueDate, onClick,
               {assignees.slice(0, 3).map((assignee) => (
                 <Tooltip key={assignee.id} content={assignee.name}>
                   <Avatar
-                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${assignee.avatar}`}
+                    src={`http://localhost:54321/storage/v1/object/public/avatars/${assignee.avatar}`}
                     alt={assignee.name}
                     className="h-6 w-6 border-2 border-[#1a1a1a]"
                   />

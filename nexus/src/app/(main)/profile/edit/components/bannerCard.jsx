@@ -15,7 +15,7 @@ export default function BannerCard({ bannerUrl, avatarUrl }) {
             setBannerBackground(color.hex);
           });
         } else {
-          setBannerBackground(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/banners/${bannerUrl}`);
+          setBannerBackground(`http://localhost:54321/storage/v1/object/public/banners/${bannerUrl}`);
         }
     }, [bannerUrl, avatarUrl]);
     return (

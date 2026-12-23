@@ -9,7 +9,7 @@ export async function createProjectRequestNotification(project_id, user_id) {
     const username = await getUsernameByID(user_id);
     const projectName = await getProjectNameByID(project_id);
     const avatarUrl = await getAvatarUrlByUsername(username);
-    const formattedUrl = "https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/" + avatarUrl;
+    const formattedUrl = "http://localhost:54321/storage/v1/object/public/avatars/" + avatarUrl;
     const notification = {
       name: username.toString().toUpperCase() + " has requested to join your project:" + projectName.toString().toUpperCase(),
       link: "/project/" + projectName + "/requests",

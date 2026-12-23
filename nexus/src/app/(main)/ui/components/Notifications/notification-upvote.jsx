@@ -19,7 +19,7 @@ export default function NotificationUpvote({post_id, creator_id}) {
         <div className="flex flex-col hover:bg-white/20">
             <div className="flex items-center space-x-2">
                 <Image width={40} height={40} 
-                    src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${avatarurl}`}
+                    src={`http://localhost:54321/storage/v1/object/public/avatars/${avatarurl}`}
                     alt="avatar" className="w-8 h-8 rounded-full"
                 />
                 <p className="text-sm font-semibold">

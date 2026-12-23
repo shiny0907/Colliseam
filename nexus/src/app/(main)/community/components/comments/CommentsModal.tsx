@@ -295,7 +295,7 @@ export default function CommentsModal({ onClose, postId }: { onClose: () => void
           <div className="relative h-8 w-8 overflow-hidden rounded-full border border-gray-600">
             {profile?.avatar_url ? (
               <Image
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profile.avatar_url}`}
+                src={`http://localhost:54321/storage/v1/object/public/avatars/${profile.avatar_url}`}
                 alt={profile?.username || "Your avatar"}
                 fill
                 sizes="32px"

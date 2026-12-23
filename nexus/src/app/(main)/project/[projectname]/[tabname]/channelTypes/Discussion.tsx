@@ -91,7 +91,7 @@ export default async function DiscussionBoard({ categoryID }: { categoryID: numb
                     <div className="flex gap-5">
                       <Image
                         src={
-                          `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${discussion?.profiles?.avatar_url}` ||
+                          `http://localhost:54321/storage/v1/object/public/avatars/${discussion?.profiles?.avatar_url}` ||
                           defaultPic
                         }
                         alt="avatar"
@@ -111,7 +111,7 @@ export default async function DiscussionBoard({ categoryID }: { categoryID: numb
                     <div className="flex flex-col items-end gap-2 text-white/75">
                       {/* <AvatarGroup className="AvatarGroup pointer-events-none" max={4}>
                         {avatarUrls.slice(0, 3).map((url, index) => (
-                          <Avatar key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
+                          <Avatar key={index} src={`http://localhost:54321/storage/v1/object/public/avatars/${url}`} />
                         ))}
                       </AvatarGroup> */}
                       <h1 className="w-max">15 messages</h1>

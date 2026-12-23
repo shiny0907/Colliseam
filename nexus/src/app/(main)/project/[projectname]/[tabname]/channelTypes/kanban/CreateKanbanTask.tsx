@@ -314,7 +314,7 @@ export default function CreateKanbanTask({ columnId, onClose }: CreateKanbanTask
                     {selectedAssignee ? (
                       <div className="flex items-center gap-2">
                         <Avatar
-                          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${projectMembers.find((user) => user.id === selectedAssignee)?.avatar_url}`}
+                          src={`http://localhost:54321/storage/v1/object/public/avatars/${projectMembers.find((user) => user.id === selectedAssignee)?.avatar_url}`}
                           alt={projectMembers.find((user) => user.id === selectedAssignee)?.username || ""}
                           className="h-6 w-6"
                         />
@@ -330,7 +330,7 @@ export default function CreateKanbanTask({ columnId, onClose }: CreateKanbanTask
                     <DropdownItem key={user.id} onClick={() => setSelectedAssignee(user.id)} className="hover:bg-[#252525]">
                       <div className="flex items-center gap-2">
                         <Avatar
-                          src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${user.avatar_url}`}
+                          src={`http://localhost:54321/storage/v1/object/public/avatars/${user.avatar_url}`}
                           alt={user.username}
                           className="h-6 w-6"
                         />

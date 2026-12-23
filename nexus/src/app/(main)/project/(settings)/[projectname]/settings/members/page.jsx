@@ -85,7 +85,7 @@ export default function MembersSettingsPage() {
         </div>
         <div className="flex flex-col space-y-2">
           {avatarUrls.map((url, index) => (
-            <Avatar size="sm" key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${url}`} />
+            <Avatar size="sm" key={index} src={`http://localhost:54321/storage/v1/object/public/avatars/${url}`} />
           ))}
         </div>
       </div>

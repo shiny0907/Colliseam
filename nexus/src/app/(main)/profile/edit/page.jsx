@@ -141,7 +141,7 @@ export default function EditProfile() {
       if (!profileData || profileData.length === 0) {
         throw new Error("No profile data found.");
       }
-      setAvatarUrl(`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${profileData[0].avatar_url}`);
+      setAvatarUrl(`http://localhost:54321/storage/v1/object/public/avatars/${profileData[0].avatar_url}`);
       setBannerUrl(profileData[0].banner_url);
       setNewProfileInfo({
         full_name: profileData[0].full_name,

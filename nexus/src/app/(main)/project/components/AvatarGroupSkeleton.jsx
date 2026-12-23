@@ -9,7 +9,7 @@ export default function AvatarGroupSkeleton({ numAvatars }) {
         </h1>
         <AvatarGroup className="shimmer flex w-full flex-wrap justify-start" max={11} isGrid>
           {[...Array(numAvatars)].map((index) => (
-            <Avatar key={index} src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/default.jpg`} />
+            <Avatar key={index} src={`http://localhost:54321/storage/v1/object/public/avatars/default.jpg`} />
           ))}
         </AvatarGroup>
       </div>

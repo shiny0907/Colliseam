@@ -172,7 +172,7 @@ export default function SearchBar({ initialSelection = [], initialValue = "", on
             >
               <div className="flex items-center p-1">
                 <Image
-                  src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${data.avatar_url}`}
+                  src={`http://localhost:54321/storage/v1/object/public/avatars/${data.avatar_url}`}
                   width={64}
                   height={64}
                   alt={data.full_name}

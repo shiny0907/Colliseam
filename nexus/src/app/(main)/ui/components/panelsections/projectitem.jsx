@@ -24,7 +24,7 @@ export default function ProjectItem({ isPinned = false, name, title, image }) {
             >
                 {image !== `'''default.jpg''::text'::text` && (
                     <Image
-                        src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/${image}`}
+                        src={`http://localhost:54321/storage/v1/object/public/projects/${name}/${image}`}
                         alt={`Project Icon for ${title} project`}
                         width={100}
                         height={100}

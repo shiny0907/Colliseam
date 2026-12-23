@@ -181,7 +181,7 @@ export default function RequestPanel({ prjName, prjOwner, ownerID, projectID, ta
                 width={80}
                 height={80}
                 className="size-20 rounded-full border-4 border-black"
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${prjName}/avatar.png`}
+                src={`http://localhost:54321/storage/v1/object/public/projects/${prjName}/avatar.png`}
                 alt={`Project Avatar for ${prjName}`}
               />
               <div>

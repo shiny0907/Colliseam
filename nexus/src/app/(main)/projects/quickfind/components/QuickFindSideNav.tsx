@@ -81,7 +81,7 @@ export default function ProjectLeftPanelClient() {
           </div>
           <div className="mx-2.5 flex flex-col justify-start py-2.5">
             {routes.map((item) => (
-              <div className="flex items-center">
+              <div key={item.name} className="flex items-center">
                 <Link
                   key={item.name}
                   href={item.link}

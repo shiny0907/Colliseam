@@ -251,7 +251,7 @@ export default function PostItem({ post, className }: { post: FeedPost; classNam
           <Link href={`/profile/${post.author.username}`}>
             <div className="relative h-10 w-10 overflow-hidden rounded-full border border-blackLighter">
               <Image
-                src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${post.author.avatar_url}`}
+                src={`http://localhost:54321/storage/v1/object/public/avatars/${post.author.avatar_url}`}
                 alt={post.author.username}
                 fill
                 sizes="40px"

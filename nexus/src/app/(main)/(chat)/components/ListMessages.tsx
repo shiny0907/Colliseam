@@ -439,7 +439,7 @@ useEffect(() => {
                               height={40}
                               src={
                                 senderInfo?.avatar_url
-                                  ? `https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/avatars/${senderInfo.avatar_url}`
+                                  ? `http://localhost:54321/storage/v1/object/public/avatars/${senderInfo.avatar_url}`
                                   : DEFAULT_AVATAR
                               }
                               alt={`${senderInfo?.username || "User"}'s profile`}

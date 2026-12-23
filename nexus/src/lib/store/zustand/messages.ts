@@ -69,6 +69,11 @@ export const useMessage = create<MessageState>()((set) => ({
         }
       }
 
+      // Skip messages that are already in the list (the chat can load twice)
+      if (state.messages.some((m) => m.id === newMessage.id)) {
+        return { messages: state.messages, optimisticIds: state.optimisticIds }
+      }
+
       // Otherwise, add the new message to the list
       return {
         messages: [...state.messages, newMessage].sort(

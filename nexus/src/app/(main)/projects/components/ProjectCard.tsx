@@ -39,7 +39,7 @@ export default function ProjectCard({
       <div>
         {thumbnail_url && (
           <Image
-            src={`https://yerinlyysexrpzplasnt.supabase.co/storage/v1/object/public/projects/${name}/${thumbnail_url}`}
+            src={`http://localhost:54321/storage/v1/object/public/projects/${name}/${thumbnail_url}`}
             alt={name}
             width={400}
             height={220}
