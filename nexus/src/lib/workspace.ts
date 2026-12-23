@@ -37,3 +37,62 @@ export async function projectMembers(projectId: number): Promise<Member[]> {
     .filter(Boolean)
     .sort((a: any, b: any) => RANK[a.role as Member["role"]] - RANK[b.role as Member["role"]] || (a.full_name || a.username).localeCompare(b.full_name || b.username)) as Member[];
 }
+
+export type ProjectTask = {
+  id: number;
+  title: string;
+  priority: string;
+  due: string | null;
+  column: string;
+  columnPos: number;
+  columnColor: string;
+  done: boolean;
+  people: string[];
+  channelId: number | null;
+  createdAt: string;
+};
+
+// every task on every board in the project; a task in a board's last column counts as done
+export async function projectTasks(projectId: number): Promise<ProjectTask[]> {
+  const supabase = await createClient();
+  const { data: boards } = await supabase.from("kanban_board").select("id, channel_id").eq("project_id", projectId);
+  const ids = (boards || []).map((b: any) => b.id);
+  if (!ids.length) return [];
+  const [{ data: cols }, { data: tasks }] = await Promise.all([
+    supabase.from("kanban_column").select("id, board_id, title, position, color").in("board_id", ids),
+    supabase.from("kanban_task").select("id, board_id, column_id, title, priority, due_date, created_at").in("board_id", ids),
+  ]);
+  const taskIds = (tasks || []).map((t: any) => t.id);
+  const { data: people } = taskIds.length ? await supabase.from("kanban_task_assignee").select("task_id, user_id").in("task_id", taskIds) : { data: [] as any[] };
+  const last = new Map<number, number>();
+  for (const c of (cols || []) as any[]) if (!last.has(c.board_id) || c.position > ((cols || []) as any[]).find((x: any) => x.id === last.get(c.board_id))!.position) last.set(c.board_id, c.id);
+  const colById = new Map(((cols || []) as any[]).map((c) => [c.id, c]));
+  const channel = new Map(((boards || []) as any[]).map((b) => [b.id, b.channel_id]));
+  return ((tasks || []) as any[]).map((t) => ({
+    id: t.id,
+    title: t.title,
+    priority: t.priority || "medium",
+    due: t.due_date || null,
+    column: colById.get(t.column_id)?.title || "",
+    columnPos: colById.get(t.column_id)?.position ?? 0,
+    columnColor: colById.get(t.column_id)?.color || "#6B7280",
+    done: last.get(t.board_id) === t.column_id,
+    people: (people || []).filter((p: any) => p.task_id === t.id).map((p: any) => p.user_id),
+    channelId: channel.get(t.board_id) ?? null,
+    createdAt: t.created_at,
+  }));
+}
+
+// links to the project's channels by id, the same way the sidebar builds them
+export async function channelLinks(project: string, projectId: number) {
+  const supabase = await createClient();
+  const [{ data: chans }, { data: cats }] = await Promise.all([
+    supabase.from("project_channels").select("id, channel_name, channel_type, channel_id, channel_parent").eq("project_id", projectId),
+    supabase.from("project_categories").select("id, category_name").eq("project_id", projectId),
+  ]);
+  const cat = new Map(((cats || []) as any[]).map((c) => [c.id, c.category_name]));
+  const href = (c: any) =>
+    `/project/${encodeURIComponent(project)}/${encodeURIComponent(cat.get(c.channel_parent) || "General")}/${encodeURIComponent(c.channel_name)}/?type=${encodeURIComponent(c.channel_type)}&id=${btoa(String(c.id))}`;
+  const all = ((chans || []) as any[]).map((c) => ({ ...c, href: href(c) }));
+  return { byId: new Map(all.map((c) => [c.id, c])), byKey: new Map(all.filter((c) => c.channel_id).map((c) => [c.channel_id, c])) };
+}

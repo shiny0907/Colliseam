@@ -1,67 +1,67 @@
-"use client";
+// The workspace's fixed pages: Dashboard, Announcements, Project feed and Calendar. Each sits in
+// the same frame as a channel (header on top, members on the right).
+import { createClient } from "@/utils/supabase/server";
+import { channelLinks, projectMembers, projectTasks } from "@/lib/workspace";
+import ChannelFrame from "./components/ChannelFrame";
+import WorkspaceDashboard from "./internal/WorkspaceDashboard";
+import Announcements from "./internal/Announcements";
+import TeamFeed from "./internal/TeamFeed";
+import ProjectCalendar from "./internal/ProjectCalendar";
 
-import { createClient } from "@/utils/supabase/client";
+type Props = { params: Promise<{ projectname: string; tabname: string }> };
 
-import Dashboard from "@/app/(main)/project/[projectname]/[tabname]/internal/ProjectDashboard";
-import ProjectAnnouncements from "@/app/(main)/project/[projectname]/[tabname]/internal/ProjectAnnouncements";
-import ProjectFeed from "@/app/(main)/project/[projectname]/[tabname]/internal/ProjectFeed";
-import ProjectChat from "@/app/(main)/project/[projectname]/[tabname]/internal/ProjectChat";
+const PAGES = {
+  dashboard: { name: "Dashboard", note: undefined },
+  announcement: { name: "Announcements", note: "News for the whole team" },
+  feed: { name: "Project feed", note: "What the team posts on Colliseam" },
+  calendar: { name: "Calendar", note: "Every task with a due date" },
+} as const;
 
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { getUserProjectTasks } from "@/lib/api/kanban-direct";
-import { getProjectID } from "@/lib/api/projects";
-
-export default function InternalPage() {
-  const [tasks, setTasks] = useState<any[]>([]);
-  const pathname = usePathname();
-  const projectName = pathname.split("/")[2];
-  const capitalTabname = pathname.split("/")[3].charAt(0).toUpperCase() + pathname.split("/")[3].slice(1);
-  // let capitalTabname = params.tabname.charAt(0).toUpperCase() + params.tabname.slice(1);
-
-  const specialTabs = ["Dashboard", "Announcement", "Feed", "Calendar", "Chat"];
-
-  async function getTasks() {
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    const { projectID } = (await getProjectID(projectName)) || { projectID: 0 };
-    console.log("ProjectID", projectID);
-    const { projectTasks, error } = await getUserProjectTasks(user?.id!, projectID);
-    if (error) {
-      console.error(error);
-      throw error;
-    }
-    return projectTasks;
+export default async function WorkspacePage({ params }: Props) {
+  const { projectname, tabname } = await params;
+  const name = decodeURIComponent(projectname);
+  const tab = decodeURIComponent(tabname).toLowerCase() as keyof typeof PAGES;
+  const supabase = await createClient();
+  const { data: project }: { data: any } = await supabase.from("projects").select("id, name").eq("name", name).maybeSingle();
+  if (!project || !PAGES[tab]) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+        <p className="ds-h3">Nothing here</p>
+        <p className="ds-meta">Pick a page or a channel from the list.</p>
+      </div>
+    );
   }
+  const members = await projectMembers(project.id);
+  const frame = { page: tab, name: PAGES[tab].name, note: PAGES[tab].note, members, projectId: project.id, projectName: project.name };
 
-  useEffect(() => {
-    getTasks().then((tasks) => {
-      setTasks(tasks);
-    });
-  }, []);
-
-  useEffect(() => {
-    console.log(tasks);
-  }, [tasks]);
-
+  if (tab === "dashboard")
+    return (
+      <ChannelFrame {...frame}>
+        <WorkspaceDashboard project={project} members={members} />
+      </ChannelFrame>
+    );
+  if (tab === "announcement") {
+    const { data } = await supabase.from("announcements").select("id, user_id, content, created_at").eq("project_id", project.id);
+    return (
+      <ChannelFrame {...frame}>
+        <Announcements projectId={project.id} items={(data || []) as any[]} members={members} />
+      </ChannelFrame>
+    );
+  }
+  if (tab === "feed")
+    return (
+      <ChannelFrame {...frame}>
+        <TeamFeed memberIds={members.map((m) => m.id)} />
+      </ChannelFrame>
+    );
+  const [tasks, links] = await Promise.all([projectTasks(project.id), channelLinks(project.name, project.id)]);
   return (
-    <>
-      {specialTabs.includes(capitalTabname) && specialTabs[0] === capitalTabname && <Dashboard tasks={tasks} />}
-      {specialTabs.includes(capitalTabname) && specialTabs[1] === capitalTabname && <ProjectAnnouncements />}
-      {specialTabs.includes(capitalTabname) && specialTabs[2] === capitalTabname && <ProjectFeed prjName={projectName} />}
-      {specialTabs.includes(capitalTabname) && specialTabs[3] === capitalTabname && (
-        <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
-          <h1 className="text-2xl">{capitalTabname}</h1>
-        </div>
-      )}
-      {specialTabs.includes(capitalTabname) && specialTabs[4] === capitalTabname && <ProjectChat prjName={projectName} />}
-      {/* {!specialTabs.includes(capitalTabname) && (
-        <div className="flex w-full items-center space-x-4 p-5 font-bold text-white">
-          <h1 className="text-2xl"></h1>
-        </div>
-      )} */}
-    </>
+    <ChannelFrame {...frame}>
+      <ProjectCalendar
+        tasks={tasks
+          .filter((t) => t.due)
+          .map((t) => ({ id: t.id, title: t.title, priority: t.priority, due: t.due!, done: t.done, column: t.column, people: t.people, href: t.channelId ? links.byId.get(t.channelId)?.href : undefined }))}
+      />
+    </ChannelFrame>
   );
 }

@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from "react";
 import { Link2 } from "lucide-react";
 import { AvatarStack, avatarUrl, EmptyState } from "@/ui/ds";
-import { KIND_ICON } from "@/lib/channelIcons";
+import { KIND_ICON, PAGE_ICON } from "@/lib/channelIcons";
 import type { ChannelKind } from "@/lib/channelKinds";
 import type { Member } from "@/lib/workspace";
 import ChannelHeader from "./ChannelHeader";
@@ -16,7 +16,8 @@ export type SharedLink = { url: string; by?: string | null; at?: string | null }
 const NOTE: Record<ChannelKind, string> = { chat: "Chat", discussion: "Discussion", kanban: "Task board", sticky: "Sticky notes", other: "Channel" };
 
 export default function ChannelFrame({
-  kind,
+  kind = "other",
+  page,
   name,
   note,
   members,
@@ -27,7 +28,8 @@ export default function ChannelFrame({
   back,
   children,
 }: {
-  kind: ChannelKind;
+  kind?: ChannelKind;
+  page?: keyof typeof PAGE_ICON; // a fixed workspace page (Dashboard, Calendar…) instead of a channel
   name: string;
   note?: string;
   members: Member[];
@@ -65,7 +67,7 @@ export default function ChannelFrame({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <ChannelHeader icon={KIND_ICON[kind]} name={name} note={note ?? NOTE[kind]} back={back}>
+      <ChannelHeader icon={page ? PAGE_ICON[page] : KIND_ICON[kind]} name={name} note={page ? note : (note ?? NOTE[kind])} back={back}>
         {actions}
         <button type="button" onClick={() => (panel.toggle(true), setTab("Members"))} className="mr-1 hidden rounded-full lg:block" aria-label={`${members.length} members`} title="Members">
           <AvatarStack people={members.map((m) => ({ src: avatarUrl(m.avatar_url), alt: m.full_name || m.username }))} max={4} size="xs" />
