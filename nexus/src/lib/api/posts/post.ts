@@ -198,3 +198,49 @@ export async function getPostIDs(userId: string): Promise<string[]> {
   }
   return postIds.map((post) => post.id);
 }
+export interface UpdatePostInput {
+  postId: string;
+  userId: string;
+  title: string;
+  type?: string;
+  tagIds: string[];
+  contentBlocks: { type: "text" | "image"; content: string; position: number }[];
+}
+
+/**
+ * Saves an edited post: its title, type, text and photos (in order) and tags.
+ * Only the author can edit. Returns true when everything saved.
+ */
+export async function updatePost(input: UpdatePostInput): Promise<boolean> {
+  try {
+    if (!input.title.trim()) return false;
+    const supabase = await createClient();
+    const { data: post } = await supabase.from("posts").select("user_id").eq("id", input.postId).single();
+    if (!post || post.user_id !== input.userId) return false;
+
+    const { error: postError } = await supabase
+      .from("posts")
+      .update({ title: input.title.trim(), ...(input.type ? { type: input.type } : {}), description: null, updated_at: new Date().toISOString() })
+      .eq("id", input.postId);
+    if (postError) return false;
+
+    // the blocks and tags are replaced as a whole, which keeps their order simple
+    await supabase.from("content_blocks" as any).delete().eq("post_id", input.postId);
+    if (input.contentBlocks.length) {
+      const { error } = await supabase
+        .from("content_blocks" as any)
+        .insert(input.contentBlocks.map((b, i) => ({ post_id: input.postId, type: b.type, content: b.content, position: i })));
+      if (error) return false;
+    }
+    await supabase.from("post_tags").delete().eq("post_id", input.postId);
+    if (input.tagIds.length) {
+      const { error } = await supabase.from("post_tags").insert(input.tagIds.map((tag_id) => ({ post_id: input.postId, tag_id })) as any);
+      if (error) return false;
+    }
+    revalidatePath("/community");
+    return true;
+  } catch (err) {
+    console.error("Unexpected error in updatePost:", err);
+    return false;
+  }
+}

@@ -773,6 +773,56 @@ em-emoji-picker {
   .ds-dialog {
     @apply rounded-2xl border border-blackLighter bg-[#151515] text-white shadow-2xl;
   }
+
+  /* ---------- Menus and pop-overs (same rows as the account menu) ---------- */
+  .ds-menu {
+    @apply rounded-2xl border border-blackLighter bg-[#151515] p-1.5 text-white shadow-2xl;
+  }
+  .ds-menu-item {
+    @apply flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white/80 outline-none transition-colors hover:bg-blackLight hover:text-white focus-visible:bg-blackLight focus-visible:text-white disabled:pointer-events-none disabled:opacity-40;
+  }
+  .ds-menu-item-danger {
+    @apply text-[#FF6B6B] hover:bg-danger/10 hover:text-[#FF8080] focus-visible:bg-danger/10 focus-visible:text-[#FF8080];
+  }
+  .ds-menu-sep {
+    @apply -mx-1.5 my-1.5 border-t border-blackLighter;
+  }
+  .ds-popover {
+    @apply rounded-2xl border border-blackLighter bg-[#151515] text-white shadow-2xl;
+  }
+  /* Radio and checkbox: drawn by us, so they match the dark UI on every browser */
+  .ds-radio,
+  .ds-check {
+    @apply relative inline-grid size-[18px] shrink-0 cursor-pointer appearance-none place-content-center border-[1.5px] border-white/30 bg-transparent transition-colors;
+  }
+  .ds-radio {
+    @apply rounded-full;
+  }
+  .ds-check {
+    @apply rounded-[5px];
+  }
+  .ds-radio:hover,
+  .ds-check:hover {
+    @apply border-white/50;
+  }
+  .ds-radio:checked {
+    @apply border-[#4178E6] bg-transparent;
+  }
+  .ds-radio:checked::after {
+    content: "";
+    @apply size-2 rounded-full bg-[#4178E6];
+  }
+  .ds-check:checked {
+    @apply border-[#4178E6] bg-[#4178E6];
+  }
+  .ds-check:checked::after {
+    content: "";
+    @apply mb-0.5 h-2 w-1 rotate-45 border-b-2 border-r-2 border-white;
+  }
+  .ds-radio:focus-visible,
+  .ds-check:focus-visible {
+    @apply outline-none ring-2 ring-[#4178E6]/60 ring-offset-2 ring-offset-[#151515];
+  }
   .ds-avatar {
     @apply relative shrink-0 overflow-hidden rounded-full bg-blackLight object-cover;
   }
@@ -869,3 +919,10 @@ body[data-rail-menu] .rail-tip { display: none; }
 /* Pictures and links never drag out as a ghost copy (Chrome, Safari; Firefox is handled in the app shell) */
 img, a { -webkit-user-drag: none; }
 img { user-select: none; }
+
+/* pop-overs (hover cards) and dialogs fade and rise a little */
+@keyframes dsPopIn { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ds-pop-in { animation: dsPopIn 140ms ease-out; }
+@keyframes dsFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.ds-fade-in { animation: dsFadeIn 140ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .ds-pop-in, .ds-fade-in { animation: none; } }

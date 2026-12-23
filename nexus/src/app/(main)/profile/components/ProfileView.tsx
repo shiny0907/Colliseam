@@ -11,7 +11,7 @@ import { twMerge } from "tailwind-merge";
 import { Avatar, avatarUrl, storageUrl } from "@/ui/ds";
 import { usePresence } from "@/lib/store/usePresenceStore";
 import { useUser } from "@/lib/store/zustand/user";
-import { createChat, handleMessageRequestNotification } from "@/lib/api/messages";
+import { openDirectChat } from "@/lib/openChat";
 import { UserFollowButton } from "@/app/(main)/ui/components/followButtons";
 import PostItem from "@/app/(main)/community/components/post/PostItem";
 
@@ -81,16 +81,7 @@ export default function ProfileView(p: Props) {
     if (!me || opening) return;
     setOpening(true);
     try {
-      const chats = await fetch(`/api/messages?userId=${me.id}`).then((r) => r.json());
-      const existing = (chats.chats || []).find((c: any) => c.type === "direct_message" && c.participants?.some((x: any) => x.id === p.profile.id));
-      let id = existing?.id;
-      if (!id) {
-        const made = await createChat([me.id, p.profile.id], "direct_message");
-        id = made?.chat?.id;
-        if (id) handleMessageRequestNotification(me.id, p.profile.id).catch(() => {});
-      }
-      if (!id) throw new Error("no chat");
-      router.push(`/messages/u/${p.profile.username}?type=direct_message&id=${btoa(String(id))}`);
+      router.push(await openDirectChat(me.id, p.profile));
     } catch {
       toast.error("Could not open the chat. Please try again.");
       setOpening(false);

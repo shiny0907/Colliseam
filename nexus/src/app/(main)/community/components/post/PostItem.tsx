@@ -8,6 +8,7 @@ interface FeedPost {
   id: string;
   title: string;
   created_at: string;
+  updated_at?: string | null;
   type?: string | null;
   tags?: string[];
   author: { username: string; avatar_url: string | null; full_name: string | null };
@@ -53,6 +54,7 @@ export default function PostItem({ post, className }: { post: FeedPost; classNam
         id: post.id,
         title: post.title,
         createdAt: post.created_at,
+        updatedAt: post.updated_at,
         type: post.type,
         tags,
         author: { username: post.author.username, fullName: post.author.full_name, avatar: post.author.avatar_url },

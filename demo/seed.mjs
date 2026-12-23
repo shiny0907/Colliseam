@@ -1,4 +1,6 @@
 // Made-up data for the Colliseam demo. Everyone here is fictional except Shiny0907.
+// The extra people, posts, replies, tags and follows live in fake-data.mjs.
+import { roles as personRoles, morePeople, followPairs, followShiny, shinyFollows, moreTags, morePosts, moreReplies, moreProjects } from './fake-data.mjs';
 const day = 86400000;
 const now = Date.now();
 const ago = (d, h = 0) => new Date(now - d * day - h * 3600000).toISOString();
@@ -19,7 +21,9 @@ const people = [
   ['ethan', 'ethanpark', 'Ethan Park', 'Mobile developer. Swift and React Native.', ['Swift', 'React Native', 'iOS']],
   ['hana', 'hanasato', 'Hana Sato', 'Data and ML enthusiast. Turning messy data into answers.', ['Python', 'Machine Learning', 'SQL']],
   ['noah', 'noahwilliams', 'Noah Williams', 'Computer science student learning web development.', ['HTML', 'CSS', 'JavaScript']],
+  ...morePeople.map(([key, username, full_name, bio, skills]) => [key, username, full_name, bio, skills]),
 ];
+const personRole = { ...personRoles, ...Object.fromEntries(morePeople.map(p => [p[0], { title: p[5], subtitle: p[6], availability: p[7] }])) };
 const U = { shiny: DEMO_USER.id };
 const profiles = [{
   id: DEMO_USER.id, username: DEMO_USER.username, full_name: DEMO_USER.full_name, display_name: DEMO_USER.full_name,
@@ -34,8 +38,10 @@ for (const [key, username, full_name, bio, skills] of people) {
   U[key] = uuid();
   profiles.push({
     id: U[key], username, full_name, display_name: full_name, avatar_url: `${key}.svg`, banner_url: `${key}-banner.png`, setup: true, admin: false,
-    points: 200 + Math.floor((username.length * 137) % 1500), uemail: `${username.replace('.', '')}@example.com`, aboutme: { title: skills[0] + ' ' + (bio.includes('design') ? 'Designer' : 'Developer'), subtitle: '', bio }, skills,
-    website: null, availability: { status: 'available' }, connections: [], posts_saved: [], comments_saved: [], list_posts: [], list_comments: [],
+    points: 200 + Math.floor((username.length * 137) % 1500), uemail: `${username.replace('.', '')}@example.com`, aboutme: { title: personRole[key]?.title || '', subtitle: personRole[key]?.subtitle || '', bio }, skills,
+    website: null, availability: personRole[key]?.availability || { status: 'available' },
+    // made-up links; example.com so they never point at a real person
+    connections: username.length % 2 ? [{ name: 'Portfolio', url: `https://example.com/${username}` }] : [{ name: 'GitHub', url: `https://example.com/gh/${username}` }, { name: 'LinkedIn', url: `https://example.com/in/${username}` }], posts_saved: [], comments_saved: [], list_posts: [], list_comments: [],
     created_at: ago(380 - username.length * 9), updated_at: ago(5),
   });
 }
@@ -52,6 +58,16 @@ const follow = (a, b, d) => user_follows.push({ id: fid++, follower_id: U[a], fo
 ['maya', 'diego', 'priya', 'amara', 'sofia', 'leo', 'hana'].forEach((k, i) => follow('shiny', k, 60 + i * 5));
 ['maya', 'diego', 'priya', 'jordan', 'amara', 'leo', 'sofia', 'ethan', 'hana', 'noah'].forEach((k, i) => follow(k, 'shiny', 50 + i * 4));
 follow('maya', 'amara', 30); follow('diego', 'priya', 40); follow('jordan', 'diego', 12); follow('noah', 'maya', 8);
+followShiny.forEach((k, i) => follow(k, 'shiny', 3 + i * 4));
+shinyFollows.forEach((k, i) => follow('shiny', k, 2 + i * 6));
+{
+  const seen = new Set(user_follows.map(f => `${f.follower_id}>${f.followed_id}`));
+  followPairs(Object.keys(U).filter(k => k !== 'shiny')).forEach(([a, b], i) => {
+    if (seen.has(`${U[a]}>${U[b]}`)) return;
+    seen.add(`${U[a]}>${U[b]}`);
+    follow(a, b, 1 + (i % 90));
+  });
+}
 
 // ---------- projects ----------
 const projectDefs = [
@@ -62,6 +78,7 @@ const projectDefs = [
   ['CampusMarket', 'diego', 'A safe marketplace for students to buy, sell and swap textbooks and dorm gear.', ['Marketplace', 'Students', 'Next.js'], ['Designer', 'QA Tester'], 'jordan priya noah'],
   ['EcoTrack', 'hana', 'Track your carbon footprint with simple daily check-ins and friendly team challenges.', ['Sustainability', 'Data', 'Health'], ['Data Visualization', 'Frontend Developer'], 'amara ethan'],
   ['Lumen Notes', 'priya', 'A markdown notes app that links ideas automatically, so your notes become a map.', ['Productivity', 'Open Source'], ['Rust Developer'], 'diego jordan'],
+  ...moreProjects,
 ];
 const projects = [], project_members = [];
 let pmid = 1;
@@ -219,7 +236,7 @@ say(102, 'shiny', 'Agree on both. Updating the style guide tonight.', 5, 6);
 say(103, 'maya', 'The heat map idea came straight from this. Love it.', 19, 4);
 
 // ---------- community posts ----------
-const tags = ['Design', 'UI/UX', 'React', 'Next.js', 'Career', 'Figma', 'Feedback', 'Open Source', 'Python', 'Game Dev'].map((name, i) => ({ id: `tag-${i + 1}`, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), num_posts: [342, 289, 251, 198, 176, 165, 140, 96, 88, 61][i], created_at: ago(300) }));
+const tags = [...['Design', 'UI/UX', 'React', 'Next.js', 'Career', 'Figma', 'Feedback', 'Open Source', 'Python', 'Game Dev'].map((n, i) => [n, [342, 289, 251, 198, 176, 165, 140, 96, 88, 61][i]]), ...moreTags].map(([name, n], i) => ({ id: `tag-${i + 1}`, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), num_posts: n, created_at: ago(300) }));
 const postDefs = [
   ['shiny', 'How I built a design system for a team of 7', 'Tips & Tricks', 'We had three different buttons and five shades of blue. Here is how we cleaned it up: one source of truth in Figma, tokens for color and spacing, and a weekly 15 minute design check with the developers.', ['Design', 'Figma'], 2],
   ['maya', 'Feedback on my recipe app onboarding?', 'Critique Help', 'First time designing a camera flow. Does the "snap your fridge" step feel clear? Be honest!', ['Feedback', 'UI/UX'], 1],
@@ -231,6 +248,8 @@ const postDefs = [
   ['priya', 'Row level security, explained with pizza', 'Tips & Tricks', 'Everyone can see the menu. Only you can see your order. Only the kitchen can change it. That is RLS.', ['Open Source'], 11],
   ['sofia', 'Beatboard logo explorations', 'Critique Help', 'Three directions: waveform, grid and the B monogram. Which one feels like music to you?', ['Design', 'Feedback'], 13],
 ];
+const firstPosts = postDefs.length;
+postDefs.push(...morePosts);
 // pictures from demo/seed-images.mjs: one post with 1, two with 3, one with 4
 const postPhotos = {
   // "text: ..." entries add text between the photos, like a Threads post written in parts
@@ -243,7 +262,7 @@ const posts = [], content_blocks = [], post_tags = [], post_likes = [], comments
 postDefs.forEach(([who, title, type, body, ptags, d], i) => {
   const id = `post-${i + 1}`;
   const likers = Object.keys(U).filter((k, j) => k !== who && (j + i) % 3 !== 0);
-  posts.push({ id, user_id: U[who], title, description: body, type, like_count: likers.length * 3 + i, comment_count: 2, share_count: i, bookmark_count: i % 4, created_at: ago(d, i), updated_at: ago(d, i) });
+  posts.push({ id, user_id: U[who], title, description: body, type, like_count: likers.length * 3 + i, comment_count: 0, share_count: i, bookmark_count: i % 4, created_at: ago(d, i), updated_at: ago(d, i) });
   content_blocks.push({ id: uuid(), post_id: id, type: 'text', content: body, position: 0, created_at: ago(d) });
   (postPhotos[id] || []).forEach((name, j) =>
     content_blocks.push(
@@ -265,6 +284,10 @@ cm('post-6', 'shiny', 'So happy to have you on the team!', 7); cm('post-6', 'die
 cm('post-7', 'priya', 'Build something you care about. Joins click fast that way.', 8); cm('post-7', 'noah', 'Following, same question.', 8);
 cm('post-8', 'jordan', 'Finally I understand RLS.', 10); cm('post-8', 'diego', 'The kitchen part is perfect.', 10);
 cm('post-9', 'shiny', 'The grid one. It feels like a sequencer.', 12); cm('post-9', 'leo', 'Waveform for me!', 12);
+moreReplies.forEach(([post, who, content, d]) => cm(typeof post === 'number' ? `post-${firstPosts + post + 1}` : post, who, content, d));
+// newest replies last, and each post counts its own replies
+comments.sort((a, b) => a.created_at.localeCompare(b.created_at));
+posts.forEach(p => (p.comment_count = comments.filter(c => c.post_id === p.id).length));
 bookmarks.push({ id: uuid(), post_id: 'post-4', user_id: U.shiny, created_at: ago(3) }, { id: uuid(), post_id: 'post-8', user_id: U.shiny, created_at: ago(9) });
 
 // ---------- notifications ----------

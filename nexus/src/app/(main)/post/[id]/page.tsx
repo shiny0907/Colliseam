@@ -1,13 +1,14 @@
 "use client";
 // One post on its own page, like Threads: the whole post in the order it was written, replies under it.
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
-import { useUser } from "@/lib/store/zustand/user";
+import { useProfile, useUser } from "@/lib/store/zustand/user";
 import PostCard, { type PostCardData } from "@/ui/ds/PostCard";
 import Replies from "@/ui/ds/Replies";
+import PostEditor from "@/ui/ds/composer/PostEditor";
 
 async function loadPost(id: string, userId?: string): Promise<PostCardData | null> {
   const supabase = createClient();
@@ -25,6 +26,7 @@ async function loadPost(id: string, userId?: string): Promise<PostCardData | nul
     id: String(p.id),
     title: p.title || "",
     createdAt: p.created_at || new Date().toISOString(),
+    updatedAt: p.updated_at,
     type: p.type,
     author: { username: a?.username || "", fullName: a?.full_name, avatar: a?.avatar_url },
     blocks: ((blocks.data as any[]) || []).length ? (blocks.data as any[]) : undefined,
@@ -44,6 +46,14 @@ export default function PostPage() {
   const user = useUser((s) => s.user);
   const [post, setPost] = useState<PostCardData | null | undefined>(undefined);
   const [replies, setReplies] = useState<number | null>(null);
+  const { profile } = useProfile();
+  const search = useSearchParams();
+  // ?edit=1 opens the post in the editor, only for its author
+  const editing = search.get("edit") === "1" && !!post && !!profile?.username && profile.username === post.author.username;
+  const stopEditing = (saved: boolean) => {
+    router.replace(`/post/${id}`, { scroll: false });
+    if (saved) loadPost(decodeURIComponent(id), user?.id).then((p) => p && setPost(p));
+  };
 
   useEffect(() => {
     let live = true;
@@ -67,7 +77,7 @@ export default function PostPage() {
         <button type="button" onClick={back} className="ds-icon-btn -ml-2" aria-label="Back">
           <ArrowLeft className="size-5" strokeWidth={1.75} />
         </button>
-        <h1 className="text-base font-bold">Post</h1>
+        <h1 className="text-base font-bold">{editing ? "Edit post" : "Post"}</h1>
       </div>
 
       {post === undefined ? (
@@ -97,8 +107,12 @@ export default function PostPage() {
         </div>
       ) : (
         <>
-          <PostCard post={{ ...post, commentCount: replies ?? post.commentCount }} full />
-          <Replies postId={post.id} postAuthor={post.author.fullName?.split(" ")[0] || post.author.username} onCount={setReplies} />
+          {editing ? (
+            <PostEditor key={post.id} post={post} onDone={stopEditing} />
+          ) : (
+            <PostCard post={{ ...post, commentCount: replies ?? post.commentCount }} full />
+          )}
+          {!editing && <Replies postId={post.id} postAuthor={post.author.fullName?.split(" ")[0] || post.author.username} onCount={setReplies} />}
         </>
       )}
     </div>

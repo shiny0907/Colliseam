@@ -30,17 +30,17 @@ const MAX_TAGS = 5;
 const DRAFTS_KEY = "colliseam:post-drafts";
 export const POST_CREATED_EVENT = "colliseam:post-created";
 
-type Photo = { id: string; src: string; w: number; h: number };
+export type Photo = { id: string; src: string; w: number; h: number };
 type Block = { id: string; kind: "text"; doc: JSONContent | null } | { id: string; kind: "photos"; items: Photo[] };
-type TagPick = { id?: number | string; name: string };
+export type TagPick = { id?: number | string; name: string };
 type Draft = { id: string; title: string; type: string; blocks: Block[]; tags: TagPick[]; savedAt: string };
 type TagRow = { id: number | string; name: string; num_posts?: number };
 
-const uid = () => Math.random().toString(36).slice(2, 10);
+export const uid = () => Math.random().toString(36).slice(2, 10);
 const textBlock = (): Block => ({ id: uid(), kind: "text", doc: null });
 
 // Shrink big photos before upload (longest side 1600px). GIFs stay as they are so they keep moving.
-async function readPhoto(file: File): Promise<Photo | null> {
+export async function readPhoto(file: File): Promise<Photo | null> {
   const asDataUrl = (blob: Blob) =>
     new Promise<string>((ok, fail) => {
       const r = new FileReader();
@@ -600,7 +600,7 @@ export default function PostComposer({ variant = "modal", onClose }: { variant?:
 }
 
 // ---------- photo row: one row of photos you can scroll, each with a remove button ----------
-function PhotoRow({ row, onRemove, onAddMore, full }: { row: { id: string; items: Photo[] }; onRemove: (id: string) => void; onAddMore: () => void; full: boolean }) {
+export function PhotoRow({ row, onRemove, onAddMore, full }: { row: { id: string; items: Photo[] }; onRemove: (id: string) => void; onAddMore: () => void; full: boolean }) {
   const single = row.items.length === 1;
   return (
     <div className="flex flex-col gap-2">
@@ -712,7 +712,7 @@ const menuPanel = "ds-panel-in z-[95] overflow-hidden rounded-xl border border-b
 const menuRow = (active: boolean) => `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${active ? "bg-blackLight" : ""}`;
 
 // ---------- post type: a chip that opens a dark menu (the browser's own menu is white) ----------
-function TypeMenu({ value, onChange }: { value: string; onChange: (t: string) => void }) {
+export function TypeMenu({ value, onChange }: { value: string; onChange: (t: string) => void }) {
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -780,7 +780,7 @@ function TypeMenu({ value, onChange }: { value: string; onChange: (t: string) =>
 }
 
 // ---------- tags: a "# Add tags" line under the text, chips as you pick, a search with post counts ----------
-function TagPicker({ inputId, value, onChange }: { inputId: string; value: TagPick[]; onChange: (t: TagPick[]) => void }) {
+export function TagPicker({ inputId, value, onChange }: { inputId: string; value: TagPick[]; onChange: (t: TagPick[]) => void }) {
   const supabase = createClient();
   const [focused, setFocused] = useState(false);
   const [q, setQ] = useState("");

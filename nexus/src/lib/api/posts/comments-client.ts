@@ -243,3 +243,18 @@ export async function deleteComment(commentId: string): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * Change the words of your own reply
+ */
+export async function updateComment(commentId: string, content: string): Promise<boolean> {
+  try {
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user || !content.trim()) return false;
+    const { error } = await supabase.from('comments').update({ content: content.trim() }).eq('id', commentId).eq('user_id', user.id);
+    return !error;
+  } catch {
+    return false;
+  }
+}

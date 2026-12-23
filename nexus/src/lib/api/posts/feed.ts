@@ -33,6 +33,7 @@ export interface FeedPost {
   id: string;
   title: string;
   created_at: string;
+  updated_at?: string | null;
   author: {
     user_id: string;
     username: string;
