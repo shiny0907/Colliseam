@@ -104,11 +104,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Mobile device redirection
-  const userAgent = request.headers.get("user-agent") || "";
-  if (isMobileDevice(userAgent) && !pathname.startsWith("/under-construction")) {
-    return NextResponse.redirect(new URL("/under-construction", request.url));
-  }
+  // The app is responsive now, so phones get the real pages (no more under-construction redirect).
 
   // Get user data
   const supabase = await createClient();

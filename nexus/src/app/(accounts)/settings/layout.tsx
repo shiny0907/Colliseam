@@ -32,13 +32,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     // <GlobalStateProvider>
-    <div className="relative text-white md:flex md:flex-row">
+    <div className="relative flex h-[100dvh] flex-col text-white md:flex-row">
       <LeftPanel uuid={user?.id} avatarUrl={data?.avatar_url} username={data?.username} fullName={data?.full_name} />
 
-      <div className="flex flex-1">
+      <main className="flex min-w-0 flex-1 flex-col overflow-y-auto pb-16 pt-14 md:flex-row md:pb-0 md:pt-0">
         <Sidenav />
-        {children}
-      </div>
+        <div className="min-w-0 flex-1">{children}</div>
+      </main>
     </div>
     // </GlobalStateProvider>
   );

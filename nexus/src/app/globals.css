@@ -624,7 +624,7 @@ em-emoji-picker {
     @apply flex flex-col gap-4;
   }
   .ds-page-header {
-    @apply flex flex-col gap-4 border-b border-blackLighter pb-6 md:flex-row md:items-center md:justify-between md:gap-6 md:pb-8;
+    @apply flex flex-col gap-4 border-b border-blackLighter pb-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6 md:pb-8;
   }
   .ds-divider {
     @apply border-blackLighter;
@@ -670,19 +670,19 @@ em-emoji-picker {
     @apply bg-primary text-white hover:bg-primaryHover;
   }
   .ds-btn-secondary {
-    @apply bg-white text-black hover:bg-primary hover:text-white;
+    @apply bg-white text-black hover:bg-white/85;
   }
   .ds-btn-tertiary {
-    @apply bg-blackLight text-white hover:bg-white hover:text-black;
+    @apply bg-blackLight text-white hover:bg-blackLighter;
   }
   .ds-btn-outline {
-    @apply border border-white/50 text-white hover:border-white hover:bg-white hover:text-black;
+    @apply border border-white/30 text-white hover:border-white/60 hover:bg-white/5;
   }
   .ds-btn-danger {
     @apply bg-danger text-white hover:bg-dangerHover;
   }
   .ds-btn-danger-outline {
-    @apply border border-white/50 text-white hover:border-danger hover:text-danger;
+    @apply border border-white/30 text-white hover:border-danger/70 hover:bg-danger/10 hover:text-[#FF8080];
   }
   .ds-btn-ghost {
     @apply text-white/70 hover:bg-blackLight hover:text-white;
@@ -767,14 +767,36 @@ em-emoji-picker {
 
   /* ---------- Tables ---------- */
   .ds-th {
-    @apply py-3 text-left text-xs font-semibold uppercase tracking-[0.08em] text-white/50;
+    @apply px-3 py-3 text-left text-xs font-semibold uppercase tracking-[0.08em] text-white/50;
   }
   .ds-td {
-    @apply border-t border-blackLighter py-4 text-sm font-medium text-white;
+    @apply border-t border-blackLighter px-3 py-3.5 text-sm font-medium text-white;
   }
 
   /* ---------- Empty states ---------- */
   .ds-empty {
     @apply flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-blackLighter px-6 py-12 text-center;
   }
+}
+
+/* ---------- Design system motion ---------- */
+@keyframes dsPanelIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.ds-panel-in { animation: dsPanelIn 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .ds-panel-in { animation: none; } }
+
+/* A dot under calendar days that have something due */
+.ds-day-due { position: relative; }
+.ds-day-due::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 9999px;
+  background: #8fb4ff;
 }

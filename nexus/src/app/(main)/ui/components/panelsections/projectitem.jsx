@@ -1,39 +1,41 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { storageUrl } from "@/ui/ds";
 
-export default function ProjectItem({ isPinned = false, name, title, image }) {
-    if (title.length > 10) {
-        title = title.slice(0, 10) + "...";
-    }
+// One project in the side rail: its icon, or its first letter when it has none.
+export default function ProjectItem({ name, image, active }) {
+  const [href, setHref] = useState(`/project/${name}`);
+  const [broken, setBroken] = useState(false);
 
-    function getLastPressed() {
-        const projectStorage = JSON.parse(localStorage.getItem("projectStorage")) || {};
-        return projectStorage[name]?.currentRoute;
-    }
-    let lastPressed = getLastPressed();
-    // console.log("Last Pressed:", lastPressed);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("projectStorage") || "{}")[name]?.currentRoute;
+      if (saved) setHref(saved);
+    } catch {}
+  }, [name]);
 
-    return (
-        <div className="w-full rounded-full">
-            <Link
-                href={lastPressed !== undefined ? `${lastPressed}` : `/project/${name}`}
-                className="pointer-events-auto"
-                draggable="false"
-                onDragStart={(e) => e.preventDefault()}
-            >
-                {image !== `'''default.jpg''::text'::text` && (
-                    <Image
-                        src={`http://localhost:54321/storage/v1/object/public/projects/${name}/${image}`}
-                        alt={`Project Icon for ${title} project`}
-                        width={100}
-                        height={100}
-                        className="pointer-events-none size-[51px] select-none rounded-full border border-blackLighter object-cover"
-                        draggable="false"
-                        onDragStart={(e) => e.preventDefault()}
-                    />
-                )}
-            </Link>
-        </div>
-    );
+  const hasImage = image && !String(image).includes("default.jpg") && !broken;
+
+  return (
+    <Link
+      href={href}
+      aria-label={name}
+      draggable="false"
+      onDragStart={(e) => e.preventDefault()}
+      className={`block size-11 overflow-hidden rounded-xl ring-2 transition ${active ? "ring-primary" : "ring-transparent hover:ring-white/30"}`}
+    >
+      {hasImage ? (
+        <img
+          src={storageUrl("projects", `${name}/${image}`)}
+          alt=""
+          onError={() => setBroken(true)}
+          className="pointer-events-none size-full select-none bg-blackLight object-cover"
+          draggable="false"
+        />
+      ) : (
+        <span className="flex size-full items-center justify-center bg-blackLight text-base font-bold text-white">{name?.[0]?.toUpperCase()}</span>
+      )}
+    </Link>
+  );
 }

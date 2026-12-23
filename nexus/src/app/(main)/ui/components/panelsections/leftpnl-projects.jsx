@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import ProjectItem from "./projectitem.jsx";
 import { Tooltip } from "@heroui/react";
-import { usePathname } from "next/navigation.js";
+import { usePathname } from "next/navigation";
+import { tooltipClasses } from "../leftpanel";
 import { Reorder } from "framer-motion";
 
 export default function LeftPnlProjects() {
@@ -102,71 +102,35 @@ export default function LeftPnlProjects() {
 
   const pathname = usePathname();
 
-  return (
-    <section ref={containerRef} className="mt-5 flex flex-col gap-2 border-t border-t-blackLighter px-2.5 pt-3">
-      <Reorder.Group axis="y" onReorder={handleReorder} values={projects} className="flex flex-col gap-3">
-        {projects.map((prj) => {
-          const isActive = pathname.includes(prj.name);
+  if (!projects.length) return null;
 
+  return (
+    <section ref={containerRef} className="mt-3 flex w-full flex-col items-center border-t border-blackLighter pt-3">
+      <Reorder.Group axis="y" onReorder={handleReorder} values={projects} className="flex flex-col items-center gap-2">
+        {projects.map((prj) => {
+          const isActive = pathname.startsWith(`/project/${prj.name}`);
           return (
             <Reorder.Item
               key={prj.id}
               value={prj}
-              dragConstraints={containerRef} // Constrain dragging to the parent
-              dragElastic={0.1} // Adds slight "bounce" effect for smoother dragging
+              dragConstraints={containerRef}
+              dragElastic={0.1}
               onDragStart={handleDragStart}
               onDragEnd={handleDragEnd}
+              className="relative"
             >
-              <Tooltip
-                offset={25}
-                placement="right"
-                showArrow={true}
-                classNames={{
-                  base: ["Tooltip before:border before:border-blackLighter before:bg-black before:z-[99]"],
-                  content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLighter p-2.5 text-sm font-semibold text-white"],
-                }}
-                content={prj.name}
-              >
-                <div 
-                  className="group relative"
-                  onClick={(e) => handleClick(e, prj)}
-                >
-                  <div
-                    className={`${
-                      isActive ? "h-[70%] scale-100 bg-primary" : "bg-white"
-                    } absolute -left-[17px] top-1/2 h-3 w-[6px] origin-left -translate-y-1/2 scale-0 rounded-r-full duration-100 group-hover:scale-100 group-hover:scale-x-100`}
-                  ></div>
-                  <ProjectItem name={prj.name} title={prj.name} image={prj.avatar_url} />
+              <span
+                className={`absolute -left-[14px] top-1/2 w-1 -translate-y-1/2 rounded-r-full bg-white transition-all ${isActive ? "h-6 bg-primary" : "h-0"}`}
+              />
+              <Tooltip content={prj.name} placement="right" offset={14} delay={150} closeDelay={0} classNames={tooltipClasses}>
+                <div onClick={(e) => handleClick(e, prj)}>
+                  <ProjectItem name={prj.name} image={prj.avatar_url} active={isActive} />
                 </div>
               </Tooltip>
             </Reorder.Item>
           );
         })}
       </Reorder.Group>
-
-      {/* <Tooltip
-        offset={25}
-        placement="right"
-        showArrow={true}
-        classNames={{
-          base: ["Tooltip before:border before:border-blackLight before:bg-black before:z-[99]"],
-          content: ["py-2 px-4 bg-black shadow-xl", "rounded-lg border border-blackLight p-2.5 text-sm font-semibold text-white"],
-        }}
-        content={"Create Project"}
-      >
-        <Link href="/projects/create" className="group my-2 rounded-full border border-white/50 p-2.5 text-white hover:bg-white hover:stroke-black">
-          <svg
-            className="stroke-white group-hover:stroke-black"
-            width="29"
-            height="29"
-            viewBox="0 0 35 35"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M17.5 7L17.5 28M28 17.5L7 17.5" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-        </Link>
-      </Tooltip> */}
     </section>
   );
 }

@@ -1,164 +1,129 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { formatDistanceToNow } from "date-fns";
-import { HiXMark, HiArchiveBox, HiEye } from "react-icons/hi2";
+import { formatDistanceToNowStrict } from "date-fns";
+import {
+  ArrowBigUp,
+  AtSign,
+  Bell,
+  CalendarClock,
+  CheckCircle2,
+  ClipboardList,
+  Flag,
+  Mail,
+  Megaphone,
+  MessageSquare,
+  PencilLine,
+  UserPlus,
+  UsersRound,
+  X,
+} from "lucide-react";
 import type { NotificationProps } from "@/lib/types/notifications";
 import { cn } from "@/lib/utils";
 
+// One look per kind of notification: an icon and a tint for the small badge on the picture.
+const KIND: Record<string, { icon: any; tint: string }> = {
+  follow: { icon: UserPlus, tint: "bg-primary" },
+  like: { icon: ArrowBigUp, tint: "bg-primary" },
+  reply: { icon: MessageSquare, tint: "bg-primary" },
+  mention: { icon: AtSign, tint: "bg-primary" },
+  message: { icon: MessageSquare, tint: "bg-primary" },
+  project_request: { icon: UsersRound, tint: "bg-[#8B5CF6]" },
+  project_invite: { icon: Mail, tint: "bg-[#8B5CF6]" },
+  project_update: { icon: PencilLine, tint: "bg-blackLighter" },
+  task_assigned: { icon: ClipboardList, tint: "bg-[#F59E0B]" },
+  task_completed: { icon: CheckCircle2, tint: "bg-[#16A34A]" },
+  milestone_reached: { icon: Flag, tint: "bg-[#16A34A]" },
+  deadline_approaching: { icon: CalendarClock, tint: "bg-danger" },
+  system_announcement: { icon: Megaphone, tint: "bg-blackLighter" },
+};
+
+export function shortTime(date: string | Date) {
+  return formatDistanceToNowStrict(new Date(date))
+    .replace(/ seconds?/, "s")
+    .replace(/ minutes?/, "m")
+    .replace(/ hours?/, "h")
+    .replace(/ days?/, "d")
+    .replace(/ months?/, "mo")
+    .replace(/ years?/, "y");
+}
+
 export function NotificationCard({ notification, onRead, onArchive, onAction }: NotificationProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  const kind = KIND[notification.type as string] || { icon: Bell, tint: "bg-blackLighter" };
+  const Icon = kind.icon;
+  const unread = !notification.is_read;
 
-  const getNotificationIcon = () => {
-    switch (notification.type) {
-      case "follow":
-        return "👥";
-      case "like":
-        return "❤️";
-      case "reply":
-        return "💬";
-      case "mention":
-        return "@️";
-      case "project_request":
-        return "🤝";
-      case "project_invite":
-        return "📨";
-      case "project_update":
-        return "📝";
-      case "task_assigned":
-        return "📋";
-      case "task_completed":
-        return "✅";
-      case "milestone_reached":
-        return "🎯";
-      case "deadline_approaching":
-        return "⏰";
-      case "system_announcement":
-        return "📢";
-      default:
-        return "🔔";
-    }
-  };
+  const actions =
+    notification.type === "project_request"
+      ? [
+          { label: "Accept", action: "accept_request", cls: "ds-btn-primary" },
+          { label: "Decline", action: "decline_request", cls: "ds-btn-tertiary" },
+        ]
+      : notification.type === "project_invite"
+        ? [
+            { label: "Join", action: "accept_invite", cls: "ds-btn-primary" },
+            { label: "Decline", action: "decline_invite", cls: "ds-btn-tertiary" },
+          ]
+        : [];
 
-  const getActions = () => {
-    switch (notification.type) {
-      case "project_request":
-        return [
-          {
-            label: "Accept",
-            onClick: () => onAction?.(notification.id, "accept_request"),
-            variant: "primary",
-          },
-          {
-            label: "Decline",
-            onClick: () => onAction?.(notification.id, "decline_request"),
-            variant: "danger",
-          },
-        ];
-      case "project_invite":
-        return [
-          {
-            label: "Join",
-            onClick: () => onAction?.(notification.id, "accept_invite"),
-            variant: "primary",
-          },
-          {
-            label: "Decline",
-            onClick: () => onAction?.(notification.id, "decline_invite"),
-            variant: "secondary",
-          },
-        ];
-      default:
-        return [];
-    }
-  };
-
-  const handleMarkAsRead = () => {
-    if (!notification.is_read && onRead) {
-      onRead(notification.id);
-    }
+  const markRead = () => {
+    if (unread) onRead?.(notification.id);
   };
 
   return (
-    <div
-      className={cn("group relative flex items-start gap-4 p-4 transition-colors hover:bg-blackLight", !notification.is_read && "bg-blackLight/50")}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* Priority indicator */}
-      {notification.priority !== "medium" && (
-        <div
-          className={cn(
-            "absolute bottom-0 left-0 top-0 w-1",
-            notification.priority === "high" && "bg-orange-500",
-            notification.priority === "urgent" && "bg-red-500",
-          )}
-        />
-      )}
-
-      {/* Icon */}
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blackLight text-lg">
+    <div className={cn("group relative flex gap-3 px-5 py-4 transition-colors hover:bg-blackLight/60", unread && "bg-primary/[0.06]")}>
+      {/* Picture with a small kind badge */}
+      <div className="relative size-11 shrink-0">
         {notification.image_url ? (
-          <Image src={notification.image_url} alt="" width={40} height={40} className="rounded-full" />
+          <img src={notification.image_url} alt="" className="size-11 rounded-full bg-blackLight object-cover" />
         ) : (
-          getNotificationIcon()
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="min-w-0 flex-grow">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="font-medium text-white">{notification.title}</h3>
-            {notification.content && <p className="mt-1 text-sm text-gray-400">{notification.content}</p>}
+          <div className="flex size-11 items-center justify-center rounded-full bg-blackLight text-white/80">
+            <Icon size={20} strokeWidth={1.75} />
           </div>
-          {/* @ts-ignore */}
-          <div className="flex-shrink-0 text-xs text-gray-500">{formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}</div>
-        </div>
-
-        {/* Actions */}
-        <div className={cn("mt-2 flex items-center gap-3 transition-opacity", isHovered ? "opacity-100" : "opacity-0")}>
-          {getActions().map((action, index) => (
-            <button
-              key={index}
-              onClick={action.onClick}
-              className={cn(
-                "rounded px-2 py-1 text-xs transition-colors",
-                action.variant === "primary" && "bg-blue-500 text-white hover:bg-blue-600",
-                action.variant === "secondary" && "bg-gray-700 text-white hover:bg-gray-600",
-                action.variant === "danger" && "bg-red-500 text-white hover:bg-red-600",
-                action.variant === "default" && "bg-gray-800 text-white hover:bg-gray-700",
-              )}
-            >
-              {action.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Control buttons */}
-      <div
-        className={cn(
-          "absolute right-2 top-2 flex h-full place-items-end items-center justify-end gap-2 transition-opacity",
-          isHovered ? "opacity-100" : "opacity-0",
         )}
-      >
-        {!notification.is_read && onRead && (
-          <button onClick={handleMarkAsRead} className="p-1 text-gray-400 transition-colors hover:text-white" title="Mark as read">
-            <HiEye className="h-4 w-4" />
-          </button>
-        )}
-        {onArchive && (
-          <button onClick={() => onArchive(notification.id)} className="p-1 text-gray-400 transition-colors hover:text-white" title="Archive">
-            <HiArchiveBox className="h-4 w-4" />
-          </button>
+        {notification.image_url && (
+          <span className={cn("absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full text-white ring-2 ring-black", kind.tint)}>
+            <Icon size={11} strokeWidth={2.5} />
+          </span>
         )}
       </div>
 
-      {/* Action URL */}
-      {notification.action_url && <Link href={notification.action_url} className="absolute inset-0" onClick={handleMarkAsRead} />}
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start gap-2">
+          <p className={cn("min-w-0 flex-1 text-sm leading-5 text-white", unread ? "font-semibold" : "font-medium")}>{notification.title}</p>
+          {/* The time; with a mouse over the row it turns into a quiet dismiss button in the same spot */}
+          <div className="relative z-10 flex h-5 shrink-0 items-center gap-2">
+            {/* @ts-ignore created_at is a string */}
+            <span className="text-xs font-medium text-white/50 group-hover:invisible">{shortTime(notification.created_at)}</span>
+            {onArchive && (
+              <button
+                onClick={() => onArchive(notification.id)}
+                className="absolute right-0 top-1/2 hidden size-6 -translate-y-1/2 items-center justify-center rounded-full text-white/50 transition-colors hover:bg-blackLighter hover:text-white group-hover:flex"
+                title="Dismiss"
+                aria-label="Dismiss notification"
+              >
+                <X size={14} strokeWidth={2} />
+              </button>
+            )}
+          </div>
+          {unread && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary group-hover:hidden" aria-label="Unread" />}
+        </div>
+        {notification.content && <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-white/60">{notification.content}</p>}
+
+        {actions.length > 0 && (
+          <div className="relative z-10 mt-3 flex gap-2">
+            {actions.map((a) => (
+              <button key={a.action} onClick={() => onAction?.(notification.id, a.action)} className={cn("ds-btn ds-btn-sm", a.cls)}>
+                {a.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {notification.action_url && (
+        <Link href={notification.action_url} className="absolute inset-0" onClick={markRead} aria-label={notification.title || "Open"} />
+      )}
     </div>
   );
 }

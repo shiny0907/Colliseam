@@ -1,16 +1,6 @@
-import LowPriority from "public/icons/priority-low.svg";
-import MidPriority from "public/icons/priority-mid.svg";
-import HighPriority from "public/icons/priority-high.svg";
-import Image from "next/image";
-const Chip = ({ priority = "low", size = 7 }) => {
-  return (
-    <div className="flex items-center gap-2 text-sm">
-      {priority === "low" && <Image alt={priority + "priority icon"} className={`size-${size} rounded-full`} src={LowPriority} />}
-      {priority === "medium" && <Image alt={priority + "priority icon"} className={`size-${size} rounded-full`} src={MidPriority} />}
-      {priority === "high" && <Image alt={priority + "priority icon"} className={`size-${size} rounded-full`} src={HighPriority} />}
-      <h2 className="font-semibold capitalize text-white/90">{priority} </h2>
-    </div>
-  );
-};
+import { PriorityChip } from "@/ui/ds/Tasks";
+
+// Kept for the screens that import it; the look lives in the design system.
+const Chip = ({ priority = "low" }) => <PriorityChip priority={priority} />;
 
 export default Chip;

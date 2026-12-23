@@ -6,9 +6,9 @@ import { useUser } from "@/lib/store/zustand/user";
 import type { Notification } from "@/lib/types/notifications";
 import { NotificationCard } from "./notification-card";
 import { cn } from "@/lib/utils";
-import { RefreshCwIcon } from "lucide-react";
+import { BellOff, RefreshCw, X } from "lucide-react";
 
-export default function Notifications() {
+export default function Notifications({ onClose }: { onClose?: () => void }) {
   const supabase = createClient();
   const { user } = useUser();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -111,56 +111,102 @@ export default function Notifications() {
     }
   }, [user, filter]);
 
+  const markAllRead = async () => {
+    const ids = notifications.filter((n) => !n.is_read).map((n) => n.id);
+    if (!ids.length) return;
+    const { error } = await supabase.rpc("mark_notification_read", { notification_ids: ids });
+    if (!error) setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+  };
+
+  // Group into Today, This week and Earlier.
+  const groups = (() => {
+    const now = Date.now();
+    const day = 86400000;
+    const out: { label: string; items: Notification[] }[] = [
+      { label: "Today", items: [] },
+      { label: "This week", items: [] },
+      { label: "Earlier", items: [] },
+    ];
+    for (const n of notifications) {
+      // @ts-ignore created_at is a string
+      const age = now - new Date(n.created_at).getTime();
+      out[age < day ? 0 : age < 7 * day ? 1 : 2].items.push(n);
+    }
+    return out.filter((g) => g.items.length);
+  })();
+  const unreadCount = notifications.filter((n) => !n.is_read).length;
+
   return (
-    <div className="scrollbar-thin h-[calc(100vh-2rem)] border-r border-blackLighter bg-black text-white z-[800]">
-      <div className="flex w-full items-center justify-between border-b border-blackLighter p-5">
-        <h1 className="text-xl font-bold">Notifications</h1>
-        <div className="flex items-center gap-4">
-          <div className="flex overflow-hidden rounded-lg bg-blackLight">
-            <button
-              onClick={() => setFilter("all")}
-              className={cn("px-3 py-1 text-sm transition-colors", filter === "all" ? "bg-white text-black" : "text-gray-400 hover:text-white")}
-            >
-              All
+    <div className="flex h-full min-h-0 flex-col bg-black text-white">
+      <div className="flex flex-col gap-4 border-b border-blackLighter px-5 pb-4 pt-5">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xl font-bold leading-7">Notifications</h2>
+          <div className="flex items-center gap-1">
+            <button onClick={fetchNotifications} className="ds-icon-btn ds-icon-btn-sm" title="Refresh" aria-label="Refresh">
+              <RefreshCw size={16} strokeWidth={1.75} />
             </button>
-            <button
-              onClick={() => setFilter("unread")}
-              className={cn("px-3 py-1 text-sm transition-colors", filter === "unread" ? "bg-white text-black" : "text-gray-400 hover:text-white")}
-            >
-              Unread
-            </button>
+            {onClose && (
+              <button onClick={onClose} className="ds-icon-btn ds-icon-btn-sm" title="Close" aria-label="Close notifications">
+                <X size={18} strokeWidth={1.75} />
+              </button>
+            )}
           </div>
-          {notifications.length > 0 && (
-            <button onClick={fetchNotifications} className="text-sm text-gray-400 transition-colors hover:text-white">
-              {/* <Image height={10} width={10} alt="refresh Icon" src={} /> */}
-              <RefreshCwIcon className="size-4" />
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <div className="ds-tabs">
+            {(["all", "unread"] as const).map((f) => (
+              <button key={f} onClick={() => setFilter(f)} className={cn("ds-tab ds-btn-sm", filter === f && "ds-tab-active")}>
+                {f === "all" ? "All" : "Unread"}
+                {f === "unread" && unreadCount > 0 && filter !== "unread" && (
+                  <span className="ds-badge ml-0.5 h-4 min-w-4 text-[10px] leading-4">{unreadCount}</span>
+                )}
+              </button>
+            ))}
+          </div>
+          {unreadCount > 0 && (
+            <button onClick={markAllRead} className="text-sm font-medium text-[#8FB4FF] transition-colors hover:text-white">
+              Mark all as read
             </button>
           )}
         </div>
       </div>
 
-      <div className="mt-10 h-[calc(100%-3rem)] overflow-y-auto">
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
         {loading ? (
-          <div className="flex justify-center p-5">
-            <div className="h-8 w-8 animate-spin rounded-full border-t-2 border-white"></div>
-          </div>
-        ) : notifications.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center text-gray-400">
-            <p className="text-lg">No notifications</p>
-            <p className="text-sm">{filter === "unread" ? `You've read all your notifications` : `You're all caught up!`}</p>
-          </div>
-        ) : (
-          <div className="flex flex-col divide-y divide-blackLighter">
-            {notifications.map((notification) => (
-              <NotificationCard
-                key={notification.id}
-                notification={notification}
-                onRead={markAsRead}
-                onArchive={archiveNotification}
-                onAction={handleAction}
-              />
+          <div className="flex flex-col">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="flex gap-3 px-5 py-4">
+                <div className="size-11 shrink-0 animate-pulse rounded-full bg-blackLight" />
+                <div className="flex flex-1 flex-col gap-2 pt-1">
+                  <div className="h-3.5 w-3/4 animate-pulse rounded-full bg-blackLight" />
+                  <div className="h-3 w-1/2 animate-pulse rounded-full bg-blackLight" />
+                </div>
+              </div>
             ))}
           </div>
+        ) : notifications.length === 0 ? (
+          <div className="flex h-full flex-col items-center justify-center gap-3 px-8 py-16 text-center">
+            <div className="flex size-14 items-center justify-center rounded-full bg-blackLight text-white/70">
+              <BellOff size={24} strokeWidth={1.75} />
+            </div>
+            <p className="text-base font-semibold">{filter === "unread" ? "No unread notifications" : "No notifications yet"}</p>
+            <p className="text-sm text-white/60">{filter === "unread" ? "You have read everything." : "Follows, replies and project news will show up here."}</p>
+          </div>
+        ) : (
+          groups.map((g) => (
+            <section key={g.label} className="pb-2">
+              <h3 className="ds-overline px-5 pb-1 pt-4">{g.label}</h3>
+              {g.items.map((notification) => (
+                <NotificationCard
+                  key={notification.id}
+                  notification={notification}
+                  onRead={markAsRead}
+                  onArchive={archiveNotification}
+                  onAction={handleAction}
+                />
+              ))}
+            </section>
+          ))
         )}
       </div>
     </div>

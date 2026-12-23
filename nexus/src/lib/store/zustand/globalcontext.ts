@@ -1,20 +1,14 @@
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
 
+// Whether the notifications panel is open. Not saved between visits: a page always starts with it closed.
 interface GlobalState {
   isToggled: boolean;
   toggleState: () => void;
+  setToggled: (open: boolean) => void;
 }
 
-export const useGlobalState = create<GlobalState>()(
-  persist(
-    (set) => ({
-      isToggled: false,
-      toggleState: () => set((state) => ({ isToggled: !state.isToggled })),
-    }),
-    {
-      name: "global-state-storage", // unique name for the storage
-      storage: createJSONStorage(() => localStorage), // use localStorage for persistence
-    }
-  )
-);
+export const useGlobalState = create<GlobalState>()((set) => ({
+  isToggled: false,
+  toggleState: () => set((state) => ({ isToggled: !state.isToggled })),
+  setToggled: (open) => set({ isToggled: open }),
+}));
