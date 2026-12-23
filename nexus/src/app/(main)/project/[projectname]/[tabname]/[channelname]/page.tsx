@@ -1,5 +1,11 @@
-import { channelKind } from "@/lib/channelKinds";
 import { createClient } from "@/utils/supabase/server";
+import { channelKind } from "@/lib/channelKinds";
+import { channelInfo, projectMembers } from "@/lib/workspace";
+import AllChats from "@/app/(main)/(chat)/components/AllChats";
+import Kanban from "../channelTypes/kanban/Kanban";
+import StickyNotes from "../channelTypes/StickyNotes";
+import DiscussionBoard from "../channelTypes/discussion/DiscussionBoard";
+import ChannelFrame, { type SharedLink } from "../components/ChannelFrame";
 
 // A chat channel's messages live in a chat linked by the channel's channel_id. A new channel has no chat yet, so make one.
 async function chatFor(channelId: number) {
@@ -17,12 +23,15 @@ async function chatFor(channelId: number) {
   const { data: made } = await supabase.from("chats").insert({ type: "project_chat", project_id: (ch as any).project_id, channel_id: key, created_at: now, updated_at: now } as any).select("id").single();
   return ((made as any)?.id as number) ?? channelId;
 }
-import Kanban from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/kanban/Kanban";
-import Discussion from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/Discussion";
-import AllChats from "@/app/(main)/(chat)/components/AllChats";
-import Notes from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/Notes";
-import Calendar from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/Calendar";
-import StickyNotes from "@/app/(main)/project/[projectname]/[tabname]/channelTypes/StickyNotes";
+
+// links people pasted in a chat, newest first
+async function chatLinks(chatId: number, names: Map<string, string>): Promise<SharedLink[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("chat_messages").select("content, sender_id, created_at").eq("chat_id", chatId);
+  return ((data || []) as any[])
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
+    .flatMap((m) => (String(m.content || "").match(/https?:\/\/[^\s)<>"]+/g) || []).map((url) => ({ url, by: names.get(m.sender_id) || null, at: m.created_at })));
+}
 
 type Props = {
   params: Promise<{ projectname: string; tabname: string; channelname: string }>;
@@ -32,18 +41,41 @@ type Props = {
 export default async function ChannelPage({ params, searchParams }: Props) {
   const { projectname, tabname, channelname } = await params;
   const { type, id } = await searchParams;
-  const decodedId = id ? atob(id as string) : null;
+  const channelId = id ? Number(atob(id as string)) : 0;
   const kind = channelKind(type as string);
-  const chatId = kind === "chat" && decodedId ? await chatFor(+decodedId) : 0;
+  if (kind === "sticky") return <StickyNotes channelID={channelId} />;
 
+  const channel = channelId ? await channelInfo(channelId) : null;
+  if (!channel) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+        <p className="ds-h3">This channel isn&apos;t here anymore</p>
+        <p className="ds-meta">It may have been deleted or renamed. Pick another channel from the list.</p>
+      </div>
+    );
+  }
+  const members = await projectMembers(channel.project_id);
+  const frame = { kind, name: channel.channel_name, members, projectId: channel.project_id, projectName: channel.project_name };
+
+  if (kind === "chat") {
+    const chatId = await chatFor(channelId);
+    const links = await chatLinks(chatId, new Map(members.map((m) => [m.id, m.full_name || m.username])));
+    return (
+      <ChannelFrame {...frame} links={links}>
+        <AllChats chat_id={chatId} bare />
+      </ChannelFrame>
+    );
+  }
+  if (kind === "discussion") {
+    return (
+      <ChannelFrame {...frame}>
+        <DiscussionBoard channel={channel} base={`/project/${projectname}/${tabname}/${channelname}`} />
+      </ChannelFrame>
+    );
+  }
   return (
-    <div className="flex h-full flex-col">
-      {kind === "chat" && <AllChats chat_id={chatId} />}
-      {kind === "discussion" && <Discussion categoryID={+decodedId!} />}
-      {kind === "kanban" && <Kanban channelID={+decodedId!} />}
-      {type === "notes" && <Notes />}
-      {type === "calendar" && <Calendar />}
-      {kind === "sticky" && <StickyNotes channelID={+decodedId!} />}
-    </div>
+    <ChannelFrame {...frame}>
+      <Kanban channelID={channelId} />
+    </ChannelFrame>
   );
 }

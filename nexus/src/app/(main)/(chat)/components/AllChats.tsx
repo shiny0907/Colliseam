@@ -8,7 +8,8 @@ import { PresenceAvatar, PresenceLine } from "./PresenceBits";
 
 type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } };
 
-export default async function AllChats({ chat_id, isDiscussion }: { chat_id: number; isDiscussion?: boolean }) {
+// bare: no header of its own (a project channel puts its own header on top)
+export default async function AllChats({ chat_id, isDiscussion, bare }: { chat_id: number; isDiscussion?: boolean; bare?: boolean }) {
   const supabase = await createClient();
 
   const { data: theChat }: { data: any } = isDiscussion
@@ -63,8 +64,9 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
         : `${others.length + 1} members`;
 
   return (
-    <div className={`flex h-full min-h-0 flex-col overflow-hidden bg-black ${isDiscussion ? "" : "chat-fullscreen"}`}>
+    <div className={`flex h-full min-h-0 flex-col overflow-hidden bg-black ${isDiscussion || bare ? "" : "chat-fullscreen"}`}>
       {/* Figma: name with role under it, actions on the right */}
+      {!bare && (
       <header className="flex h-[72px] shrink-0 items-center gap-3 border-b border-blackLighter px-3 text-white md:px-6">
         {!isDiscussion && (
           <Link href="/messages" className="ds-icon-btn md:hidden" aria-label="Back to messages">
@@ -103,6 +105,7 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
           </Link>
         )}
       </header>
+      )}
 
       <ChatMessages chat_id={chat_id} />
       <ChatInput chat_id={chat_id} />

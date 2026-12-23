@@ -2,12 +2,18 @@
 // The bar on top of every workspace page and channel: its icon, its name, a short note on what it
 // is, and that page's own buttons on the right. Always 56px tall, so switching channels never jumps.
 import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-export default function ChannelHeader({ icon: Icon, name, note, children, className }: { icon: LucideIcon; name: ReactNode; note?: ReactNode; children?: ReactNode; className?: string }) {
+export default function ChannelHeader({ icon: Icon, name, note, back, children, className }: { icon: LucideIcon; name: ReactNode; note?: ReactNode; back?: { href: string; label: string }; children?: ReactNode; className?: string }) {
   return (
     <header className={twMerge("flex h-14 shrink-0 items-center gap-2.5 border-b border-blackLighter px-4 md:px-5", className)}>
+      {back && (
+        <Link href={back.href} className="ds-icon-btn ds-icon-btn-sm -ml-1.5" aria-label={back.label} title={back.label}>
+          <ArrowLeft size={18} strokeWidth={1.75} />
+        </Link>
+      )}
       <Icon size={18} strokeWidth={1.75} className="shrink-0 text-white/50" aria-hidden />
       <h1 className="min-w-0 truncate text-base font-semibold text-white">{name}</h1>
       {note && (

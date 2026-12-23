@@ -57,9 +57,9 @@ interface Props {
 
 const LABELS: Record<string, string> = { dashboard: "Dashboard", announcement: "Announcements", feed: "Project feed", calendar: "Calendar" };
 
-const idFor = (category: Category, c: Channel) => (channelKind(c.channel_type) === "discussion" ? btoa(String(category.id)) : btoa(String(c.id)));
+const idFor = (_category: Category, c: Channel) => btoa(String(c.id));
 const channelHref = (project: string, category: Category, c: Channel) =>
-  `/project/${encodeURIComponent(project)}/${encodeURIComponent(category.category_name)}/${channelKind(c.channel_type) === "discussion" ? "Discussion" : encodeURIComponent(c.channel_name)}/?type=${encodeURIComponent(c.channel_type)}&id=${idFor(category, c)}`;
+  `/project/${encodeURIComponent(project)}/${encodeURIComponent(category.category_name)}/${encodeURIComponent(c.channel_name)}/?type=${encodeURIComponent(c.channel_type)}&id=${idFor(category, c)}`;
 
 function ChannelRow({ channel, category, project, active, canManage, onRename, onDelete }: { channel: Channel; category: Category; project: string; active: boolean; canManage: boolean; onRename: () => void; onDelete: () => void }) {
   const unread = useUnreadChannelMessages(String(channel.id));
@@ -109,7 +109,8 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
   const project = projectInfo?.name || "";
   const canManage = ["owner", "admin", "moderator"].includes(userRole);
   const tab = decodeURIComponent(pathname.split("/")[3] || "").toLowerCase();
-  const activeId = search?.get("id") || "";
+  // a discussion thread names its channel in c (its id is the thread's chat)
+  const activeId = search?.get("c") || search?.get("id") || "";
 
   // collapsed categories are remembered per project in this browser
   const storeKey = `colliseam:collapsed:${projectInfo?.id}`;
