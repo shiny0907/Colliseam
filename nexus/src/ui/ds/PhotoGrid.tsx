@@ -232,7 +232,7 @@ function Lightbox({ photos, start, onClose }: { photos: string[]; start: number;
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photos[i]} alt="" className="max-h-[88vh] max-w-[92vw] rounded-lg object-contain" />
+      <img src={photos[i]} alt="" className="max-h-[88vh] max-w-[92vw] rounded-xl border border-blackLighter bg-[#111] object-contain shadow-2xl" />
       <button type="button" onClick={onClose} className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-[#1C1C1C] text-white ring-1 ring-white/10 hover:bg-blackLighter" aria-label="Close">
         <X className="size-5" strokeWidth={1.75} />
       </button>

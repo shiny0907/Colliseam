@@ -298,9 +298,9 @@ export const rpc = {
     if (a.cursor_oldest) return [];
     let list = db.posts.slice();
     const q = String(a.search_query || '').toLowerCase();
-    if (q) list = list.filter(p => (p.title + ' ' + p.description).toLowerCase().includes(q));
+    if (q) list = list.filter(p => (p.title + ' ' + (p.description || '')).toLowerCase().includes(q));
     if (a.includes_all_tags?.length) list = list.filter(p => a.includes_all_tags.every(n => db.post_tags.some(pt => pt.post_id === p.id && db.tags.find(t => t.id === pt.tag_id)?.name === n)));
-    list.sort((x, y) => (a.sort_by === 'like_count' ? y.like_count - x.like_count : y.created_at.localeCompare(x.created_at)));
+    list.sort((x, y) => (a.sort_by === 'like_count' ? (y.like_count || 0) - (x.like_count || 0) : String(y.created_at || '').localeCompare(String(x.created_at || ''))));
     return list.slice(0, a.result_limit || 20).map(p => {
       const u = db.profiles.find(x => x.id === p.user_id) || {};
       return {
@@ -308,11 +308,17 @@ export const rpc = {
         user_about: u.aboutme || {}, user_followers: db.user_follows.filter(f => f.followed_id === u.id).length, user_following: db.user_follows.filter(f => f.follower_id === u.id).length,
         user_skills: u.skills || [], user_points: u.points || 0,
         tags: db.post_tags.filter(pt => pt.post_id === p.id).map(pt => db.tags.find(t => t.id === pt.tag_id)?.name).filter(Boolean),
-        date_created: p.created_at, type: p.type, title: p.title, content: p.description, images: [], display_mode: 'Big',
-        vote_stat: p.like_count, number_of_comments: db.comments.filter(c => c.post_id === p.id).length, number_of_views: p.like_count * 9 + 40,
+        date_created: p.created_at, type: p.type, title: p.title, content: p.description ?? db.content_blocks.find(c => c.post_id === p.id && c.type === 'text')?.content ?? '', images: db.content_blocks.filter(c => c.post_id === p.id && c.type === 'image').map(c => c.content), display_mode: 'Big',
+        vote_stat: p.like_count || 0, number_of_comments: db.comments.filter(c => c.post_id === p.id).length, number_of_views: (p.like_count || 0) * 9 + 40,
       };
     });
   },
+  // demo only: who is around (the real app uses Supabase realtime presence)
+  demo_presence: () => [
+    ['maya', 'active'], ['diego', 'active'], ['amara', 'away'], ['leo', 'dnd'],
+    ['priya', 'offline', ago(0, 3)], ['ethan', 'offline', new Date(now - 25 * 60000).toISOString()], ['sofia', 'offline', ago(1)],
+    ['hana', 'offline', ago(0, 5)], ['jordan', 'offline', ago(2)], ['noah', 'offline', ago(6)],
+  ].filter(([k]) => U[k]).map(([k, status, last_seen]) => ({ user_id: U[k], status, last_seen: last_seen || null })),
   get_personal_post_ids: (a, db) => [{ posts_upvoted: db.post_likes.filter(l => l.user_id === a.target_user).map(l => l.post_id), posts_downvoted: [], posts_saved: db.bookmarks.filter(b => b.user_id === a.target_user).map(b => b.post_id) }],
   is_following: (a, db) => {
     // Called two ways: with both ids, or with just target_username (then the follower is the demo user)

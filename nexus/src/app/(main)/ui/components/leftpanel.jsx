@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Tooltip } from "@heroui/react";
-import { Bell, FolderPlus, House, LogOut, MessageCircle, Moon, PenSquare, Plus, Search, Settings, UserRound, Users, X } from "lucide-react";
+import { Bell, Check, ChevronDown, FolderPlus, House, LogOut, MessageCircle, Moon, PenSquare, Plus, Search, Settings, UserRound, Users, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 import ColliseamLogo from "public/brand/c_logo.svg";
@@ -19,7 +19,8 @@ import { useGlobalState } from "@/lib/store/zustand/globalcontext";
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 import { useGithub } from "@/lib/store/zustand/github";
 import { createClient } from "@/utils/supabase/client";
-import { avatarUrl as toAvatarUrl } from "@/ui/ds";
+import { avatarUrl as toAvatarUrl, PresenceDot } from "@/ui/ds";
+import usePresenceStore, { usePresence } from "@/lib/store/usePresenceStore";
 
 const ICON = { size: 22, strokeWidth: 1.75 };
 
@@ -31,6 +32,7 @@ export const NAV = [
 ];
 
 export const tooltipClasses = {
+  base: "rail-tip",
   content: "rounded-lg border border-blackLighter bg-black px-3 py-1.5 text-sm font-medium text-white shadow-xl",
 };
 
@@ -61,6 +63,25 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
   const openCreate = (e, phone = false) => setCreateMenu(createMenu ? null : { rect: e.currentTarget.getBoundingClientRect(), phone });
   const [menuOpen, setMenuOpen] = useState(false);
   const avatar = toAvatarUrl(avatarUrl);
+  // presence runs once for the whole app: your dot here, everyone's dots in Messages
+  const initializePresence = usePresenceStore((s) => s.initializePresence);
+  useEffect(() => {
+    if (uuid) initializePresence(uuid);
+  }, [uuid, initializePresence]);
+  const { status: myStatus } = usePresence(uuid);
+  // pictures and links never drag out as a ghost copy (CSS covers Chrome and Safari; this covers Firefox)
+  useEffect(() => {
+    const stop = (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && !el.closest('[draggable="true"]') && el.closest("img, a")) e.preventDefault();
+    };
+    document.addEventListener("dragstart", stop);
+    return () => document.removeEventListener("dragstart", stop);
+  }, []);
+  // rail tooltips would pop over an open menu
+  useEffect(() => {
+    document.body.toggleAttribute("data-rail-menu", !!(menuOpen || createMenu));
+  }, [menuOpen, createMenu]);
 
   // The panel state is saved in the browser; never start a page with it open, and close it when the page changes.
   useEffect(() => {
@@ -140,7 +161,10 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
             aria-expanded={menuOpen}
             className="profile-menu-toggle rounded-full ring-2 ring-transparent transition hover:ring-white/30"
           >
-            <img src={avatar} alt="" className="size-10 rounded-full bg-blackLight object-cover" />
+            <span className="relative block">
+              <img src={avatar} alt="" className="size-10 rounded-full bg-blackLight object-cover" />
+              <PresenceDot status={myStatus} size="md" />
+            </span>
           </button>
         </div>
       </nav>
@@ -161,7 +185,10 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
             <Badge count={unread} />
           </button>
           <button onClick={() => setMenuOpen((v) => !v)} aria-label="Your account" className="profile-menu-toggle ml-1 rounded-full">
-            <img src={avatar} alt="" className="size-8 rounded-full bg-blackLight object-cover" />
+            <span className="relative block">
+              <img src={avatar} alt="" className="size-8 rounded-full bg-blackLight object-cover" />
+              <PresenceDot status={myStatus} size="sm" />
+            </span>
           </button>
         </div>
       </header>
@@ -217,7 +244,7 @@ export default function LeftPanel({ uuid, avatarUrl, username, fullName }) {
       )}
 
       {/* ---------- Account menu ---------- */}
-      {menuOpen && <ProfileMenu avatar={avatar} username={username} fullName={fullName} onClose={() => setMenuOpen(false)} />}
+      {menuOpen && <ProfileMenu avatar={avatar} username={username} fullName={fullName} status={myStatus} onClose={() => setMenuOpen(false)} />}
 
       {createMenu && (
         <CreateMenu
@@ -308,25 +335,51 @@ function CreateMenu({ anchor, phone, onClose, onPost }) {
   );
 }
 
-function ProfileMenu({ avatar, username, fullName, onClose }) {
+const STATUS_CHOICES = [
+  { id: "auto", status: "active", label: "Active", hint: "Away after 5 minutes without activity" },
+  { id: "away", status: "away", label: "Away" },
+  { id: "dnd", status: "dnd", label: "Do not disturb" },
+  { id: "invisible", status: "offline", label: "Appear offline" },
+];
+
+// a dot the size of a menu icon (offline: an empty ring)
+function StatusIcon({ status }) {
+  const color = { active: "bg-[#22C55E]", away: "bg-[#F5A524]", dnd: "bg-[#F04848]" }[status];
+  return (
+    <span className="flex size-[18px] shrink-0 items-center justify-center">
+      <span className={twMerge("size-2.5 rounded-full", color || "border-2 border-white/50")} />
+    </span>
+  );
+}
+
+function ProfileMenu({ avatar, username, fullName, status, onClose }) {
   const ref = useRef(null);
   const supabase = createClient();
   const { clearGithub } = useGithub();
   const [light, setLight] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const choice = usePresenceStore((s) => s.choice);
+  const setChoice = usePresenceStore((s) => s.setChoice);
+  const current = STATUS_CHOICES.find((c) => c.id === choice) || STATUS_CHOICES[0];
+  const statusLabel = choice === "auto" && status === "away" ? "Away (idle)" : current.label;
 
   useEffect(() => {
     setLight(document.documentElement.classList.contains("light"));
     const close = (e) => {
       if (ref.current && !ref.current.contains(e.target) && !e.target.closest(".profile-menu-toggle")) onClose();
     };
-    const esc = (e) => e.key === "Escape" && onClose();
+    const esc = (e) => {
+      if (e.key !== "Escape") return;
+      if (picking) setPicking(false);
+      else onClose();
+    };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", esc);
     return () => {
       document.removeEventListener("mousedown", close);
       document.removeEventListener("keydown", esc);
     };
-  }, [onClose]);
+  }, [onClose, picking]);
 
   const logout = async () => {
     await supabase.auth.signOut();
@@ -335,29 +388,66 @@ function ProfileMenu({ avatar, username, fullName, onClose }) {
   };
 
   const row =
-    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-blackLight hover:text-white";
+    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white/80 transition-colors hover:bg-blackLight hover:text-white";
 
   return (
     <div
       ref={ref}
       role="menu"
-      className="fixed right-3 top-16 z-[70] w-[calc(100vw-24px)] max-w-72 rounded-2xl border border-blackLighter bg-[#151515] p-2 shadow-2xl md:bottom-3 md:left-[84px] md:right-auto md:top-auto"
+      className="ds-panel-in fixed right-3 top-16 z-[70] w-[calc(100vw-24px)] max-w-72 rounded-2xl border border-blackLighter bg-[#151515] p-1.5 shadow-2xl md:bottom-3 md:left-[84px] md:right-auto md:top-auto"
     >
-      <div className="flex items-center gap-3 p-3 pr-8">
-        <img src={avatar} alt="" className="size-12 rounded-full bg-blackLight object-cover" />
-        <div className="min-w-0">
-          <p className="truncate text-base font-semibold text-white">{fullName || username}</p>
-          {username && <p className="truncate text-sm text-white/60">@{username}</p>}
-        </div>
+      {/* who you are */}
+      <Link href={`/profile/${username}`} onClick={onClose} className="flex items-center gap-3 rounded-xl p-2.5 pr-9 transition-colors hover:bg-blackLight">
+        <span className="relative shrink-0">
+          <img src={avatar} alt="" className="size-11 rounded-full bg-blackLight object-cover" />
+          <PresenceDot status={status} size="lg" ring="border-[#151515]" />
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-[15px] font-semibold text-white">{fullName || username}</span>
+          {username && <span className="block truncate text-sm text-white/55">@{username}</span>}
+        </span>
+      </Link>
+      <button onClick={onClose} aria-label="Close menu" className="ds-icon-btn ds-icon-btn-sm absolute right-2.5 top-2.5">
+        <X size={16} />
+      </button>
+
+      {/* status */}
+      <div className="mt-1 border-t border-blackLighter pt-1.5">
+        <button type="button" className={row} aria-expanded={picking} onClick={() => setPicking((v) => !v)}>
+          <StatusIcon status={status} />
+          <span className="flex-1">{statusLabel}</span>
+          <ChevronDown size={16} strokeWidth={2} className={twMerge("text-white/50 transition-transform", picking && "rotate-180")} />
+        </button>
+        {picking && (
+          <div role="radiogroup" aria-label="Your status" className="ds-panel-in mb-1 ml-[30px] flex flex-col border-l border-blackLighter pl-1.5">
+            {STATUS_CHOICES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                role="radio"
+                aria-checked={c.id === choice}
+                onClick={() => (setChoice(c.id), setPicking(false))}
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-white/80 transition-colors hover:bg-blackLight hover:text-white"
+              >
+                <StatusIcon status={c.status} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">{c.label}</span>
+                  {c.hint && <span className="block text-xs text-white/45">{c.hint}</span>}
+                </span>
+                {c.id === choice && <Check size={16} strokeWidth={2.25} className="shrink-0 text-[#8FB4FF]" />}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-      <div className="px-1 pb-2">
-        <Link href="/profile/edit" onClick={onClose} className="ds-btn ds-btn-tertiary ds-btn-block">
-          Edit profile
-        </Link>
-      </div>
-      <div className="border-t border-blackLighter pt-2">
+
+      {/* places */}
+      <div className="mt-1 border-t border-blackLighter pt-1.5">
         <Link href={`/profile/${username}`} onClick={onClose} className={row}>
           <UserRound size={18} strokeWidth={1.75} /> My profile
+        </Link>
+        <Link href="/profile/edit" onClick={onClose} className={row}>
+          <PenSquare size={18} strokeWidth={1.75} /> Edit profile
         </Link>
         <Link href="/settings" onClick={onClose} className={row}>
           <Settings size={18} strokeWidth={1.75} /> Settings
@@ -376,13 +466,13 @@ function ProfileMenu({ avatar, username, fullName, onClose }) {
             <span className={twMerge("size-4 rounded-full bg-white transition-transform", !light && "translate-x-4")} />
           </span>
         </button>
-        <button className={twMerge(row, "text-danger hover:text-danger")} onClick={logout}>
+      </div>
+
+      <div className="mt-1 border-t border-blackLighter pt-1.5">
+        <button className={twMerge(row, "text-[#FF8080] hover:text-[#FF8080]")} onClick={logout}>
           <LogOut size={18} strokeWidth={1.75} /> Log out
         </button>
       </div>
-      <button onClick={onClose} aria-label="Close menu" className="ds-icon-btn ds-icon-btn-sm absolute right-2 top-2">
-        <X size={16} />
-      </button>
     </div>
   );
 }

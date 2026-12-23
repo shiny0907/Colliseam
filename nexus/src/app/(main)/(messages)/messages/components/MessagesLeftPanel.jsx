@@ -8,7 +8,7 @@ import { Search, SquarePen, X, MessageCircle } from "lucide-react";
 import FindUsersModal from "./findUsersModal";
 import usePresenceStore from "@/lib/store/usePresenceStore";
 import useChatStore from "@/lib/store/useChatStore";
-import { avatarUrl } from "@/ui/ds";
+import { avatarUrl, PresenceDot } from "@/ui/ds";
 
 const FILTERS = ["All", "Unread", "People", "Groups"];
 
@@ -36,7 +36,7 @@ function listTime(date) {
   return d.toLocaleDateString([], { month: "short", day: "numeric" });
 }
 
-function ChatPicture({ chat, online }) {
+function ChatPicture({ chat, status }) {
   const people = chat.participants || [];
   if (chat.type !== "direct_message" && people.length > 1) {
     return (
@@ -49,7 +49,7 @@ function ChatPicture({ chat, online }) {
   return (
     <div className="relative size-12 shrink-0">
       <img src={avatarUrl(people[0]?.avatar_url)} alt="" className="size-12 rounded-full object-cover" />
-      {online && <span className="absolute bottom-0 right-0 size-3.5 rounded-full border-2 border-black bg-[#22C55E]" />}
+      <PresenceDot status={status} size="lg" ring="border-black group-hover:border-[#1C1C1C]" />
     </div>
   );
 }
@@ -77,7 +77,9 @@ export default function MessagesLeftPanel() {
   const activeId = searchParams.get("id");
   const inChat = pathname.startsWith("/messages/u/");
 
-  const { isUserOnline, initializePresence } = usePresenceStore();
+  // presence starts once for the whole app (leftpanel); this list only reads it
+  const { statusOf, peers } = usePresenceStore();
+  const isUserOnline = (id) => statusOf(id) !== "offline";
   const { getTypingUsers, getUnreadCount, incrementUnread, clearUnread, initializeTypingChannel } = useChatStore();
 
   const [filter, setFilter] = useState("All");
@@ -129,15 +131,6 @@ export default function MessagesLeftPanel() {
   useEffect(() => {
     getDMs();
 
-    const {
-      data: { subscription: presenceSubscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === "SIGNED_IN" && session?.user) {
-        const cleanup = await initializePresence(session.user.id);
-        return () => cleanup && cleanup();
-      }
-    });
-
     const getCurrentUser = async () => {
       const {
         data: { user },
@@ -167,7 +160,6 @@ export default function MessagesLeftPanel() {
     })();
 
     return () => {
-      presenceSubscription?.unsubscribe();
       channel.unsubscribe();
       typingCleanups.forEach((cleanup) => cleanup && cleanup());
     };
@@ -217,7 +209,7 @@ export default function MessagesLeftPanel() {
       .sort((a, b) => new Date(b.latestMessage?.created_at || 0) - new Date(a.latestMessage?.created_at || 0))
       .forEach((c) => c.participants?.[0] && map.set(c.participants[0].id, { person: c.participants[0], chat: c }));
     return [...map.values()].sort((a, b) => Number(isUserOnline(b.person.id)) - Number(isUserOnline(a.person.id)));
-  }, [usersData]);
+  }, [usersData, peers]);
   const onlineCount = people.filter((p) => isUserOnline(p.person.id)).length;
   const totalUnread = usersData.filter((c) => unreadOf(c)).length;
 
@@ -256,7 +248,7 @@ export default function MessagesLeftPanel() {
                         alt=""
                         className="size-12 rounded-full object-cover ring-2 ring-transparent transition group-hover:ring-white/30"
                       />
-                      {isUserOnline(person.id) && <span className="absolute bottom-0 right-0 size-3.5 rounded-full border-2 border-black bg-[#22C55E]" />}
+                      <PresenceDot status={statusOf(person.id)} size="lg" />
                     </span>
                     <span className="w-full truncate text-center text-xs text-white/60 group-hover:text-white">{(person.full_name || person.username).split(" ")[0]}</span>
                   </Link>
@@ -304,7 +296,7 @@ export default function MessagesLeftPanel() {
                       aria-current={active ? "page" : undefined}
                       className={`ds-row py-3 ${active ? "ds-row-active" : ""}`}
                     >
-                      <ChatPicture chat={chat} online={chat.type === "direct_message" && isUserOnline(chat.participants?.[0]?.id)} />
+                      <ChatPicture chat={chat} status={chat.type === "direct_message" ? statusOf(chat.participants?.[0]?.id) : "offline"} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
                           <p className={`truncate text-[15px] ${unread ? "font-bold" : "font-semibold"}`}>{chatTitle(chat)}</p>

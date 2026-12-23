@@ -61,9 +61,57 @@ export function IconButton({
 
 // ---------- Avatar ----------
 const AVATAR = { xs: "size-6", sm: "size-8", md: "size-10", lg: "size-12", xl: "size-16", "2xl": "size-24", "3xl": "size-32" } as const;
-export function Avatar({ src, alt = "", size = "md", className }: { src?: string | null; alt?: string; size?: keyof typeof AVATAR; className?: string }) {
+export type PresenceStatus = "active" | "away" | "dnd" | "offline";
+const DOT = { xs: "size-2.5 border-[1.5px]", sm: "size-3 border-2", md: "size-3.5 border-2", lg: "size-3.5 border-2", xl: "size-4 border-[3px]", "2xl": "size-5 border-[3px]", "3xl": "size-6 border-4" } as const;
+export const PRESENCE_LABEL: Record<PresenceStatus, string> = { active: "Active", away: "Away", dnd: "Do not disturb", offline: "Offline" };
+
+// Plain dots: green active, amber away, red do not disturb. Offline shows nothing.
+// ring: the color behind the avatar, so the dot looks cut out of it.
+export function PresenceDot({ status, size = "md", ring = "border-black", className }: { status?: PresenceStatus; size?: keyof typeof DOT; ring?: string; className?: string }) {
+  if (!status || status === "offline") return null;
+  return (
+    <span
+      role="img"
+      aria-label={PRESENCE_LABEL[status]}
+      title={PRESENCE_LABEL[status]}
+      className={twMerge(
+        "pointer-events-auto absolute bottom-0 right-0 flex items-center justify-center rounded-full",
+        DOT[size],
+        ring,
+        status === "active" && "bg-[#22C55E]",
+        status === "away" && "bg-[#F5A524]",
+        status === "dnd" && "bg-[#F04848]",
+        className,
+      )}
+    >
+    </span>
+  );
+}
+
+export function Avatar({
+  src,
+  alt = "",
+  size = "md",
+  className,
+  status,
+  ring,
+}: {
+  src?: string | null;
+  alt?: string;
+  size?: keyof typeof AVATAR;
+  className?: string;
+  status?: PresenceStatus;
+  ring?: string;
+}) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src || avatarUrl(null)} alt={alt} className={twMerge("ds-avatar", AVATAR[size], className)} loading="lazy" />;
+  const img = <img src={src || avatarUrl(null)} alt={alt} className={twMerge("ds-avatar", AVATAR[size], className)} loading="lazy" />;
+  if (status === undefined) return img;
+  return (
+    <span className="relative inline-flex shrink-0">
+      {img}
+      <PresenceDot status={status} size={size} ring={ring} />
+    </span>
+  );
 }
 
 export function AvatarStack({ people, max = 5, size = "sm" }: { people: { src?: string | null; alt?: string }[]; max?: number; size?: keyof typeof AVATAR }) {

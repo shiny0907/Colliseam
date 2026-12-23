@@ -862,3 +862,10 @@ em-emoji-picker {
 @keyframes dsSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .ds-sheet-in { animation: dsSheetIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .ds-sheet-in { animation: none; } }
+
+/* Rail tooltips stay hidden while a rail menu (Create, account) is open */
+body[data-rail-menu] .rail-tip { display: none; }
+
+/* Pictures and links never drag out as a ghost copy (Chrome, Safari; Firefox is handled in the app shell) */
+img, a { -webkit-user-drag: none; }
+img { user-select: none; }

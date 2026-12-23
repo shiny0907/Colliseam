@@ -3,6 +3,7 @@ import createMDX from "@next/mdx";
 
 const nextConfig = {
   reactStrictMode: false, // demo: no double-loading in developer mode
+  devIndicators: false, // the dev badge sat on top of the profile button; errors still pop up
   transpilePackages: ["three"],
 
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],

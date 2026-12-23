@@ -4,6 +4,7 @@ import ChatInput from "./ChatInput";
 import ChatMessages from "./ChatMessages";
 import { createClient } from "@/utils/supabase/server";
 import { avatarUrl } from "@/ui/ds";
+import { PresenceAvatar, PresenceLine } from "./PresenceBits";
 
 type Person = { id: string; username: string; full_name?: string; avatar_url?: string; aboutme?: { title?: string } };
 
@@ -42,6 +43,12 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
   }
 
   const first = others[0];
+  // their last message here stands in for "last seen" (the database has no last-seen time)
+  let lastMessageAt: string | null = null;
+  if (isDM && first) {
+    const { data: last } = await supabase.from("chat_messages").select("created_at").eq("chat_id", chat_id).eq("sender_id", first.id).order("created_at", { ascending: false }).limit(1);
+    lastMessageAt = last?.[0]?.created_at || null;
+  }
   const title =
     theChat.type === "discussion"
       ? theChat.project_discussions?.discussion_name || "Discussion"
@@ -70,8 +77,7 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
           </span>
         ) : isDM ? (
           <Link href={`/profile/${first?.username}`} className="shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={avatarUrl(first?.avatar_url)} alt="" className="size-10 rounded-full object-cover" />
+            <PresenceAvatar userId={first?.id} src={avatarUrl(first?.avatar_url)} />
           </Link>
         ) : (
           <div className="relative size-10 shrink-0">
@@ -89,7 +95,7 @@ export default async function AllChats({ chat_id, isDiscussion }: { chat_id: num
           ) : (
             <h1 className="truncate text-base font-bold leading-6">{title}</h1>
           )}
-          <p className="truncate text-sm text-white/60">{subtitle}</p>
+          {isDM ? <PresenceLine userId={first?.id} detail={subtitle} lastMessageAt={lastMessageAt} /> : <p className="truncate text-sm text-white/60">{subtitle}</p>}
         </div>
         {isDM && first && (
           <Link href={`/profile/${first.username}`} className="ds-icon-btn" aria-label="View profile" title="View profile">
