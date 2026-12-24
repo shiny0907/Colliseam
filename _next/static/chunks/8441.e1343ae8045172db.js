@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[8441],{28441:(e,u,r)=>{r.r(u),r.d(u,{default:()=>l});var n=r(20048),t=r(61885);function l(e){let u=(0,n.useRef)(null),r=(0,n.useRef)(null);return r.current&&r.current.update(e),(0,n.useEffect)(()=>(r.current=new t.LC({...e,ref:u}),()=>{r.current=null}),[]),n.createElement("div",{ref:u})}}}]);
