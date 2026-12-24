@@ -1,7 +1,7 @@
 "use client";
 // The landing page's top bar: the logo, the sections of the page, then Sign in and Get started.
 // It hides while you scroll down and comes back when you scroll up, dark and blurred once off the top.
-// On phones the sections fold into a menu. The sections and Sign in are plain links (lp-nav); Get started is a design
+// On phones and tablets the sections fold into a menu. The sections and Sign in are plain links (lp-nav); Get started is a design
 // system button (ds-btn).
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -17,6 +17,7 @@ import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 export const LANDING_SECTIONS = [
   { label: "Why Colliseam", id: "whyus" },
   { label: "Features", id: "features" },
+  { label: "How it works", id: "how" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -76,7 +77,7 @@ const NavbarLanding = () => {
           <Image className="h-8 w-auto md:h-9" src={ColliseamLogo} alt="Colliseam" priority />
         </button>
 
-        <ul className="hidden items-center gap-8 md:flex lg:gap-10">
+        <ul className="hidden items-center gap-8 lg:flex xl:gap-10">
           {LANDING_SECTIONS.map((s) => (
             <li key={s.id}>
               <button type="button" onClick={() => go(s.id)} className="lp-nav py-2">
@@ -98,7 +99,7 @@ const NavbarLanding = () => {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid size-10 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white md:hidden"
+            className="grid size-10 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white lg:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -106,7 +107,7 @@ const NavbarLanding = () => {
       </nav>
 
       {open && (
-        <div className="border-b border-white/10 bg-black/90 px-6 pb-6 pt-2 backdrop-blur-md md:hidden">
+        <div className="border-b border-white/10 bg-black/90 px-6 pb-6 pt-2 backdrop-blur-md md:px-10 lg:hidden">
           <ul className="flex flex-col">
             {LANDING_SECTIONS.map((s) => (
               <li key={s.id}>

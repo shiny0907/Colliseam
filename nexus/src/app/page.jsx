@@ -7,6 +7,7 @@ import { Button } from "@/ui/ds";
 import NavbarLanding from "./ui/landingComponents/NavbarLanding";
 import AppShowcase from "./ui/landingComponents/AppShowcase";
 import FeatureSec from "./ui/landingComponents/FeatureSec";
+import HowItGoes from "./ui/landingComponents/HowItGoes";
 import CTA from "./ui/landingComponents/CTA";
 import Footer from "./ui/landingComponents/Footer";
 import CustomScrollbar from "./ui/landingComponents/CustomScrollbar";
@@ -74,6 +75,7 @@ export default function Home() {
         </section>
 
         <FeatureSec />
+        <HowItGoes />
         <CTA />
         <Footer />
       </main>
