@@ -1,6 +1,7 @@
 "use client";
 // Under the hero: the app itself, a recording of someone using it (home, requests to join, a project's workspace
-// and board, messages, community, discover), in a browser window that rises out of a blue glow.
+// and board, messages, community, discover), in a browser window over a blue glow. About half of it shows when the
+// page opens on a computer; scrolling down grows the window until it fills the whole blue box.
 // The still is the video's own first frame, so nothing jumps when the video starts over it. The video loads only
 // once the window is near the screen, plays while it's on screen and pauses off it, and never loads with reduced
 // motion, data saving, a 2G/3G connection or a low-memory device: those keep the still. Smaller screens get the
@@ -14,6 +15,8 @@ const STILL = asset("/images/landing/app-tour.webp");
 const STILL_SM = asset("/images/landing/app-tour-sm.webp");
 const VIDEO = asset("/images/landing/app-tour.webm");
 const VIDEO_SM = asset("/images/landing/app-tour-sm.webm");
+
+const START = 0.9; // the window's size when the page opens, next to the box's full width
 
 function videoAllowed() {
   if (typeof window === "undefined") return false;
@@ -37,10 +40,26 @@ const AppShowcase = () => {
   const [started, setStarted] = useState(false); // the video has played: it shows (still or moving) over the still
   const [paused, setPaused] = useState(false); // paused with the button: stays paused
 
-  // The window rises and settles as the section scrolls in
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "start 0.65"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [32, 0]);
+  // From the top of the page to where the box sits in the middle of the screen (or reaches the top, if it's
+  // taller), the window grows from START to the full box. It's laid out at full size and only scaled, from its
+  // bottom edge, so nothing on the page moves. With reduced motion it stays as it is.
+  const full = useRef(0); // how far down the page the window is full size
+  const { scrollY } = useScroll();
+  const scale = useTransform(scrollY, (at) => (reduce || !full.current ? START : START + (1 - START) * Math.min(1, Math.max(0, at / full.current))));
+  useEffect(() => {
+    const measure = () => {
+      const r = section.current.getBoundingClientRect();
+      full.current = Math.max(1, r.top + window.scrollY - Math.max(0, (window.innerHeight - r.height) / 2));
+    };
+    measure();
+    const ro = new ResizeObserver(measure); // the hero's height changes as fonts load and the window resizes
+    ro.observe(document.body);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   useEffect(() => setAllowed(videoAllowed()), []);
 
@@ -69,7 +88,7 @@ const AppShowcase = () => {
   }, [allowed, paused]);
 
   return (
-    <section ref={section} aria-label="The Colliseam app" className="relative mx-6 overflow-hidden rounded-3xl border border-white/10 bg-[#111] px-3 pt-8 sm:px-8 sm:pt-14 md:mx-10 lg:px-16 lg:pt-20">
+    <section ref={section} aria-label="The Colliseam app" className="relative mx-6 overflow-hidden rounded-3xl border border-white/10 bg-[#111] md:mx-10">
       {/* The glow: the brand blue rising from the bottom, a faint grid fading out around the window */}
       <div
         aria-hidden="true"
@@ -87,14 +106,14 @@ const AppShowcase = () => {
         }}
       />
 
-      <motion.div ref={frame} style={reduce ? undefined : { scale, y }} className="relative mx-auto max-w-6xl origin-bottom">
+      <motion.div ref={frame} style={{ scale, transformOrigin: "50% 100%" }} className="relative">
         <div className="overflow-hidden rounded-t-xl border border-b-0 border-white/15 bg-[#111] shadow-[0_-24px_90px_-30px_rgba(65,120,230,0.55)] sm:rounded-t-2xl">
           {/* Window bar */}
           <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-1 sm:px-4 sm:py-1.5">
             <span className="size-2 rounded-full bg-white/15 sm:size-2.5" />
             <span className="size-2 rounded-full bg-white/15 sm:size-2.5" />
             <span className="size-2 rounded-full bg-white/15 sm:size-2.5" />
-            <span aria-hidden="true" className="mx-auto hidden rounded-full bg-white/[0.06] px-3 py-0.5 text-xs text-white/45 sm:block">colliseam.com/home</span>
+            <span aria-hidden="true" className="mx-auto hidden rounded-full bg-white/[0.06] px-3 py-0.5 text-xs text-white/60 sm:block">colliseam.com/home</span>
             {/* as wide as the dots, so the address stays centered */}
             <span className="ml-auto flex w-[42px] justify-end sm:ml-0">
               {allowed && (
@@ -119,7 +138,7 @@ const AppShowcase = () => {
             <img
               src={STILL}
               srcSet={`${STILL_SM} 960w, ${STILL} 1600w`}
-              sizes="(min-width: 1280px) 1152px, 92vw"
+              sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
               alt="The Colliseam app: home, a project's workspace and task board, messages, community and discover"
               width={1600}
               height={900}

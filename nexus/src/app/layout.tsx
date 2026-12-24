@@ -17,7 +17,7 @@ import RateLimitPopup from "./components/universal/RateLimitPopup";
 export const metadata: Metadata = {
   title: "Colliseam",
   description:
-    "Colliseam - A place where developers and designers unite. Create projects, collaborate with others, and find inspiration for your next big idea. Use groundbreaking tools to bring your ideas to life. Seamless collaboration made simple. Don't miss out! Join the future of collaboration now.",
+    "Find people to build your next project with. Colliseam is where new developers and designers join a project, or start one and ask for the people they need.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -50,7 +50,7 @@ export function DueDate({ value, className }: { value?: string | null; className
 
 export type TaskRow = { id: number | string; name: string; time?: string; priority?: Priority; project?: string };
 
-/** A table on wide screens, a list of cards on phones. */
+/** A table where there is room for one, a list where there isn't. It goes by its own width, not the screen's. */
 export function TaskList({ tasks, showProject = true, empty = "No tasks yet" }: { tasks: TaskRow[]; showProject?: boolean; empty?: string }) {
   if (!tasks?.length)
     return (
@@ -62,9 +62,8 @@ export function TaskList({ tasks, showProject = true, empty = "No tasks yet" }: 
     );
 
   return (
-    <div className="ds-card overflow-hidden">
-      {/* Wide screens */}
-      <table className="hidden w-full md:table">
+    <div className={twMerge("ds-card ds-tasks overflow-hidden", showProject && "ds-tasks-wide")}>
+      <table className="w-full">
         <thead>
           <tr className="text-left">
             <th className="ds-th pl-6">Task</th>
@@ -99,8 +98,7 @@ export function TaskList({ tasks, showProject = true, empty = "No tasks yet" }: 
         </tbody>
       </table>
 
-      {/* Phones */}
-      <ul className="divide-y divide-blackLighter md:hidden">
+      <ul className="divide-y divide-blackLighter">
         {tasks.map((t) => (
           <li key={t.id} className="flex flex-col gap-2 p-4">
             <div className="flex items-start justify-between gap-3">

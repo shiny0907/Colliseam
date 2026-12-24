@@ -56,7 +56,7 @@ const SOCIAL = [
   { label: "Colliseam on X", icon: <FaXTwitter /> },
 ];
 
-const linkClass = "w-fit text-left text-sm text-white/55 transition-colors hover:text-white xl:text-base 2xl:text-lg 3xl:text-xl";
+const linkClass = "lp-small w-fit py-1 text-left transition-colors hover:text-white";
 
 const Footer = () => {
   const goTo = useGoToSection();
@@ -72,15 +72,15 @@ const Footer = () => {
   };
 
   return (
-    <footer id="contact" className="border-t border-white/15 bg-[#151515] px-6 pt-14 md:px-10 2xl:pt-20">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <footer id="contact" className="lp-x border-t border-white/15 bg-[#151515] pt-14 lg:pt-20">
+      <div className="grid grid-cols-1 gap-12 xl:grid-cols-[1fr_1.4fr] xl:gap-16">
         <div>
-          <h2 className="font-display text-4xl font-bold md:text-[3.2vw] md:leading-[1.05]">Never miss what’s next</h2>
-          <p className="mt-3 max-w-md text-white/60 xl:text-lg 2xl:text-xl">New features, open projects and community news, about once a month.</p>
+          <h2 className="lp-h2">One email a month</h2>
+          <p className="lp-body mt-3 max-w-md">Projects looking for people, what teams finished, and what we changed in the app.</p>
 
           {joined ? (
-            <p className="mt-6 flex items-center gap-2 font-medium text-[#4ADE80] xl:text-lg">
-              <Check size={18} /> You’re on the list. Watch your inbox.
+            <p className="lp-body mt-6 flex items-center gap-2 text-[#4ADE80]">
+              <Check size={18} /> You’re on the list.
             </p>
           ) : (
             <form onSubmit={join} noValidate className="mt-6 max-w-md">
@@ -93,7 +93,7 @@ const Footer = () => {
                   type="email"
                   value={email}
                   onChange={(e) => (setEmail(e.target.value), setError(""))}
-                  className="min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-white/40 xl:text-lg"
+                  className="min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/40"
                   placeholder="you@example.com"
                   aria-invalid={!!error}
                   aria-describedby={error ? "newsletter-error" : undefined}
@@ -111,19 +111,19 @@ const Footer = () => {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
           {COLUMNS.map((col) => (
-            <div key={col.title} className="flex flex-col gap-3">
-              <h3 className="text-sm font-semibold text-white xl:text-base 2xl:text-lg 3xl:text-xl">{col.title}</h3>
+            <div key={col.title} className="flex flex-col gap-1.5">
+              <h3 className="lp-label mb-1">{col.title}</h3>
               {col.links.map((l) =>
                 l.section ? (
                   <button key={l.label} type="button" onClick={() => goTo(l.section)} className={linkClass}>
                     {l.label}
                   </button>
                 ) : !l.href ? (
-                  <span key={l.label} className="flex w-fit items-center gap-2 text-sm text-white/35 xl:text-base 2xl:text-lg 3xl:text-xl">
+                  <span key={l.label} className="lp-small flex w-fit items-center gap-2 py-1 text-white/40">
                     {l.label}
-                    <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-wider text-white/45">Soon</span>
+                    <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-wider text-white/60">Soon</span>
                   </span>
                 ) : (
                   <Link key={l.label} href={l.href} className={linkClass}>
@@ -137,7 +137,7 @@ const Footer = () => {
       </div>
 
       <div className="mt-14 flex flex-col-reverse gap-5 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-white/45 xl:text-base">© {new Date().getFullYear()} Colliseam. Built for junior developers and designers.</p>
+        <p className="lp-small">© {new Date().getFullYear()} Colliseam. For developers and designers starting out.</p>
         <div className="flex gap-2">
           {SOCIAL.map((s) => (
             <span
@@ -145,7 +145,7 @@ const Footer = () => {
               role="img"
               aria-label={s.label + ", coming soon"}
               title="Coming soon"
-              className="grid size-9 place-items-center rounded-full border border-white/10 text-white/35 2xl:size-11 2xl:text-lg"
+              className="grid size-9 place-items-center rounded-full border border-white/10 text-white/40"
             >
               {s.icon}
             </span>

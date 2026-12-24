@@ -928,3 +928,106 @@ html {
   background: rgb(var(--bodybg));
   color-scheme: dark;
 }
+
+/* Landing page type: Inter, one scale for every section, sized to the screen. Bold is for the headline (and buttons,
+   ds-btn), semibold for the other headings, regular for text. Colors: white, white/75 for text, white/60 for small
+   text, white/40 for what isn't there yet. */
+@layer components {
+  .lp-h1 {
+    @apply font-bold text-white;
+    font-size: clamp(1.75rem, 0.9rem + 4.4vw, 6.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .lp-h2 {
+    @apply text-balance font-semibold text-white;
+    font-size: clamp(1.75rem, 1.35rem + 1.7vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .lp-h3 {
+    @apply font-semibold text-white;
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.625rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .lp-lead {
+    @apply text-pretty font-normal text-white/75;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .lp-body {
+    @apply text-pretty font-normal text-white/75;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.25rem);
+    line-height: 1.55;
+  }
+  .lp-small {
+    @apply text-sm font-normal text-white/60 2xl:text-base;
+  }
+  /* links in the top bar: words that light up, not buttons */
+  .lp-nav {
+    @apply rounded-sm text-base font-medium text-white/70 transition-colors duration-150 hover:text-white 2xl:text-lg;
+  }
+  .lp-label {
+    @apply text-sm font-semibold text-white 2xl:text-base;
+  }
+  /* every section's side margins and the space between sections */
+  .lp-x {
+    @apply px-6 md:px-10;
+  }
+  .lp-section {
+    @apply px-6 py-16 md:px-10 md:py-24 lg:py-32;
+    scroll-margin-top: 4rem;
+  }
+}
+
+/* These follow the room they have, not the screen: a project's workspace can have two sidebars and a member list open. */
+.ds-tasks,
+.dash {
+  container-type: inline-size;
+}
+.ds-tasks > table {
+  display: none;
+}
+@container (min-width: 28rem) {
+  .ds-tasks:not(.ds-tasks-wide) > table {
+    display: table;
+  }
+  .ds-tasks:not(.ds-tasks-wide) > ul {
+    display: none;
+  }
+}
+@container (min-width: 36rem) {
+  .ds-tasks-wide > table {
+    display: table;
+  }
+  .ds-tasks-wide > ul {
+    display: none;
+  }
+}
+
+/* A project's dashboard: the progress card, and its two columns */
+.dash-progress {
+  display: flex;
+  flex-direction: column;
+}
+.dash-figures {
+  @apply grid grid-cols-3 divide-x divide-blackLighter border-t border-blackLighter;
+}
+.dash-split {
+  @apply grid grid-cols-1 gap-6;
+}
+@container (min-width: 44rem) {
+  .dash-progress {
+    flex-direction: row;
+  }
+  .dash-figures {
+    @apply shrink-0 border-l border-t-0;
+  }
+  .dash-figures > li {
+    justify-content: center;
+  }
+  .dash-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}

@@ -1,86 +1,57 @@
 "use client";
+// The landing page. Its type is the lp-* classes and its buttons the ds-btn ones, both in globals.css.
+import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/ui/ds";
 
-// Next/React
-import { useEffect, useState, useCallback, useRef } from "react";
-import Image from "next/image";
-
-// Components/Sections/Functions
 import NavbarLanding from "./ui/landingComponents/NavbarLanding";
 import AppShowcase from "./ui/landingComponents/AppShowcase";
 import FeatureSec from "./ui/landingComponents/FeatureSec";
-import CustomScrollbar from "./ui/landingComponents/CustomScrollbar";
-
-// Images/Icons
-
-import UserDefaultPic from "public/images/default-jobs.jpg";
-
-import useEmblaCarousel from "embla-carousel-react";
-import SmoothScroll from "./ui/landingComponents/SmoothScroll";
-import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/ui/ds";
-import Footer from "./ui/landingComponents/Footer";
 import CTA from "./ui/landingComponents/CTA";
+import Footer from "./ui/landingComponents/Footer";
+import CustomScrollbar from "./ui/landingComponents/CustomScrollbar";
+import SmoothScroll from "./ui/landingComponents/SmoothScroll";
 
 export default function Home() {
-  //embla Slider
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
-
-  const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(emblaApi);
-
+  // The page has its own scrollbar (CustomScrollbar)
   useEffect(() => {
     document.body.classList.add("no-scrollbar");
   }, []);
 
-  const [isActive, setIsActive] = useState(false);
-  const previousState = useRef(isActive);
-
-  useEffect(() => {
-    if (previousState.current === true && isActive === false) {
-      setShowContent(true);
-    }
-    previousState.current = isActive;
-  }, [isActive]);
-
   return (
     <SmoothScroll>
       <CustomScrollbar />
-      <main className="font-outfit relative bg-black text-white">
+      <main className="relative bg-black text-white">
         <NavbarLanding />
 
-        {/* Phones and tablets: the headline, then the words and buttons under it. Wider: side by side, as before. */}
-        <header id="home" className="font-outfit mb-6 flex flex-col gap-6 px-6 pt-28 sm:pt-32 md:px-10 lg:h-[60vh] lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pt-0">
-          <h1 className="font-display text-[8vw] font-bold leading-[1.1] sm:text-[7vw] lg:text-[5vw] lg:leading-tight">
-            Find Collaborators.
+        {/* Phones and tablets: the headline, then the words and buttons under it. Wider: side by side, low enough on
+            the screen that about half of the app's window shows below. */}
+        <header
+          id="home"
+          className="lp-x mb-6 flex flex-col gap-6 pt-28 sm:pt-32 lg:min-h-[48vh] lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pt-24"
+        >
+          <h1 className="lp-h1">
+            Find people
             <br />
-            Make Projects.
+            to build your
             <br />
-            Build Your Future.
+            next project with
           </h1>
 
           <div className="flex flex-col items-start gap-4 lg:w-[35vw] lg:shrink-0 lg:items-end">
-            {/* Early Access Tag */}
-            <span className="rounded-full bg-primary/15 px-3 py-1 text-sm font-medium text-primary">Join Early Access</span>
+            <span className="ds-tag pointer-events-none">In early access</span>
 
-            <p className="font-outfit text-lg text-white/75 sm:text-xl lg:text-right lg:text-2xl">
-              Join a network of developers and designers working on real-world projects. Gain experience, showcase your skills, and make meaningful
-              connections.
+            <p className="lp-lead max-w-2xl lg:text-right">
+              Colliseam is where new developers and designers team up. Join a project that fits your skills and your week, or start your own and ask for
+              the people you need.
             </p>
 
-            {/* Design system buttons (ds-btn, large): sign up, or look at the projects first */}
             <div className="my-2 flex flex-wrap items-center gap-3 lg:justify-end">
               <Button href="/signup" size="lg">
                 Get started <ArrowUpRight size={18} strokeWidth={2.25} />
               </Button>
               <Button href="/projects/discover" variant="tertiary" size="lg">
-                View projects
+                See projects
               </Button>
             </div>
           </div>
@@ -88,155 +59,24 @@ export default function Home() {
 
         <AppShowcase />
 
-        {/* Information Section */}
-        <section id="whyus" className="my-16 flex justify-between px-10">
-          <h1 className="font-display text-[3.4vw] font-bold">Why Colliseam</h1>
+        <section id="whyus" className="lp-section flex flex-col gap-5 lg:flex-row lg:justify-between lg:gap-10">
+          <h2 className="lp-h2 lg:max-w-[12em]">Your first team is the hardest one to find</h2>
 
-          <p className="font-outfit mt-2 max-w-[50vw] text-2xl text-white/75">
-            Finding the right people to collaborate with can be difficult. Most projects are either too serious, require too many qualifications, or
-            don’t offer a casual learning environment.
-            <br />
-            <br />
-            Colliseam is a platform designed for young creatives—especially high school graduates and early-career professionals.
-          </p>
+          <div className="lp-lead flex max-w-2xl flex-col gap-6 lg:w-1/2 lg:max-w-none">
+            <p>
+              Most projects want people who already have experience. That leaves out everyone who’s still trying to get some.
+            </p>
+            <p>
+              We made Colliseam for them: students, recent graduates and anyone early in their career. Every project says who it’s looking for, so you
+              know before you ask to join.
+            </p>
+          </div>
         </section>
 
         <FeatureSec />
-
-        {/* Testimonial Section */}
-        {/* <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
-          <div className="text-center text-xl font-semibold 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-            <h1 className="font-display my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h1>
-          </div>
-
-          <div className="mx-auto flex w-[90vw] items-center justify-center">
-            <button className="embla__prev rounded-full border border-white/15 bg-[#151515] p-4" onClick={scrollPrev}>
-              <BiArrowBack className="size-4 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />
-            </button>
-
-            <main className="flex w-full flex-col items-center gap-8">
-              <div
-                className="embla flex w-full cursor-grab pt-12"
-                onPointerUp={(e) => e.target.classList.remove("!cursor-grabbing")}
-                onPointerDown={(e) => e.target.classList.add("!cursor-grabbing")}
-                ref={emblaRef}
-              >
-                <div className="embla__container">
-                  {[
-                    {
-                      message: `Colliseam made it so much easier to find the right projects and collaborate effectively. The project discovery feature connected me with the perfect developer for my skills. The integrated dashboard and chat system kept everything organized, making collaboration smooth and efficient.`,
-                      image: UserDefaultPic,
-                      name: "Sarah L.",
-                      job: "UX Designer",
-                    },
-                    {
-                      message: `As a developer, Colliseam helped me quickly find talented designers to collaborate with. The dashboard made task management straightforward, and the chat feature ensured we stayed aligned throughout the project. Colliseam has streamlined the way I work with others.`,
-                      image: UserDefaultPic,
-                      name: "John M.",
-                      job: "Full-Stack Developer",
-                    },
-                    {
-                      message: `The Colliseam community is incredibly supportive. Whenever I have coding issues or need advice, I can easily find help through the feed and tagging system. Colliseam has not only been a tool but also a network where I’ve learned and grown as a developer.`,
-                      image: UserDefaultPic,
-                      name: "Emily R.",
-                      job: "Front-End Developer",
-                    },
-                    {
-                      message: `Colliseam offers everything I need for successful project management in one place. From finding collaborators to staying organized, the platform is seamless. The dashboard keeps my projects on track, and the chat function is ideal for quick updates. Colliseam has significantly improved my workflow.`,
-                      image: UserDefaultPic,
-                      name: "Michael T.",
-                      job: "Graphic Designer",
-                    },
-                  ].map(({ message, image, name, job }, i) => (
-                    <div key={i} className="embla__slide flex select-none flex-col items-center gap-8">
-                      <p className="relative w-[60vw] text-center text-lg font-semibold leading-relaxed xl:text-xl 2xl:text-2xl 3xl:text-3xl">
-                        {message}
-                        <span className="absolute -left-12 -top-10 block h-full rotate-[16deg] text-7xl font-extrabold text-primary 2xl:-left-16 2xl:-top-16 2xl:text-[100px]">
-                          "
-                        </span>
-                        <span className="absolute -bottom-10 -right-12 block h-full rotate-[16deg] text-7xl font-extrabold text-primary 2xl:-bottom-16 2xl:-right-16 2xl:text-[100px]">
-                          "
-                        </span>
-                      </p>
-
-                      <div className="flex items-center gap-3">
-                        <Image src={image} className="size-12 rounded-full 2xl:size-14 3xl:size-20 4xl:size-24" alt={`${name}'s avatar`} />
-                        <div className="flex flex-col gap-0">
-                          <h2 className="text-base font-medium leading-snug xl:text-lg 2xl:text-xl 3xl:text-3xl 4xl:text-4xl">{name}</h2>
-                          <p className="text-sm font-semibold text-white/70 2xl:text-base 3xl:text-xl 4xl:text-2xl">{job}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-center gap-2 2xl:gap-3 3xl:gap-4">
-                {scrollSnaps.map((_, index) => (
-                  <DotButton
-                    key={index}
-                    onClick={() => onDotButtonClick(index)}
-                    className={`size-2 rounded-full duration-300 xl:size-[10px] 2xl:size-3 3xl:size-4 4xl:size-5 ${selectedIndex === index ? "w-3 bg-primary 2xl:w-6 3xl:w-8 4xl:w-12" : "bg-white"}`}
-                  />
-                ))}
-              </div>
-            </main>
-
-            <button className="embla__next rounded-full bg-blackLight p-4" onClick={scrollNext}>
-              <BiArrowBack className="size-4 rotate-180 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />
-            </button>
-          </div>
-        </section> */}
-
         <CTA />
-
-        {/* Footer */}
         <Footer />
       </main>
     </SmoothScroll>
   );
 }
-
-const useDotButton = (emblaApi) => {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollSnaps, setScrollSnaps] = useState([]);
-
-  const onDotButtonClick = useCallback(
-    (index) => {
-      if (!emblaApi) return;
-      emblaApi.scrollTo(index);
-    },
-    [emblaApi],
-  );
-
-  const onInit = useCallback((emblaApi) => {
-    setScrollSnaps(emblaApi.scrollSnapList());
-  }, []);
-
-  const onSelect = useCallback((emblaApi) => {
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, []);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    onInit(emblaApi);
-    onSelect(emblaApi);
-    emblaApi.on("reInit", onInit).on("reInit", onSelect).on("select", onSelect);
-  }, [emblaApi, onInit, onSelect]);
-
-  return {
-    selectedIndex,
-    scrollSnaps,
-    onDotButtonClick,
-  };
-};
-
-const DotButton = (props) => {
-  const { children, ...restProps } = props;
-
-  return (
-    <button type="button" {...restProps}>
-      {children}
-    </button>
-  );
-};

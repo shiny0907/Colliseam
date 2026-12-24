@@ -1,52 +1,33 @@
+"use client";
+// The big Colliseam wordmark at the bottom of the page: as wide as the footer's content at any screen size, with its
+// lower third cut off by the end of the page.
 import { useEffect, useRef } from "react";
 
 export const ScreenFitText = () => {
-  const containerRef = useRef(null);
-  const textRef = useRef(null);
+  const box = useRef(null);
+  const text = useRef(null);
 
   useEffect(() => {
-    resizeText();
-
-    window.addEventListener("resize", resizeText);
-
-    return () => {
-      window.removeEventListener("resize", resizeText);
+    const fit = () => {
+      if (!box.current || !text.current) return;
+      text.current.style.fontSize = "100px";
+      const size = (100 * box.current.clientWidth) / text.current.offsetWidth;
+      text.current.style.fontSize = size + "px";
+      // Room on top for the round letters, which reach a little above the flat ones. Capitals are 0.73 of the size, so
+      // half of it shows two thirds of them.
+      box.current.style.paddingTop = size * 0.03 + "px";
+      box.current.style.height = size * 0.53 + "px";
     };
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
   }, []);
 
-  const resizeText = () => {
-    const container = containerRef.current;
-    const text = textRef.current;
-
-    if (!container || !text) {
-      return;
-    }
-
-    const containerWidth = container.offsetWidth;
-    let min = 1;
-    let max = 2500;
-
-    while (min <= max) {
-      const mid = Math.floor((min + max) / 2);
-      text.style.fontSize = mid + "px";
-
-      if (text.offsetWidth <= containerWidth) {
-        min = mid + 1;
-      } else {
-        max = mid - 1;
-      }
-    }
-
-    text.style.fontSize = max + "px";
-  };
-
   return (
-    <div className="flex h-[50vh] w-full translate-x-4 items-center overflow-hidden" ref={containerRef}>
-      <span
-        className="font-display absolute bottom-0 left-0 mx-auto translate-y-1/3 whitespace-nowrap text-center font-bold uppercase text-white/25"
-        ref={textRef}
-      >
-        COLLISEAM
+    <div ref={box} aria-hidden="true" className="mt-10 h-[9vw] overflow-hidden md:mt-16">
+      <span ref={text} className="inline-block select-none whitespace-nowrap align-top text-[16vw] font-bold uppercase leading-[0.73] tracking-[-0.035em] text-white/25">
+        Colliseam
       </span>
     </div>
   );

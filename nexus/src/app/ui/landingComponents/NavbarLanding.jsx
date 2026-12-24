@@ -1,7 +1,8 @@
 "use client";
 // The landing page's top bar: the logo, the sections of the page, then Sign in and Get started.
 // It hides while you scroll down and comes back when you scroll up, dark and blurred once off the top.
-// On phones the sections fold into a menu. Sign in and Get started are design system buttons (ds-btn).
+// On phones the sections fold into a menu. The sections and Sign in are plain links (lp-nav); Get started is a design
+// system button (ds-btn).
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -62,7 +63,7 @@ const NavbarLanding = () => {
       className="fixed left-0 top-0 z-[200] w-full"
     >
       <nav
-        className={`flex w-full items-center justify-between border-b px-6 py-3 transition-colors duration-300 md:px-10 3xl:py-5 ${
+        className={`flex w-full items-center justify-between border-b lp-x py-3 transition-colors duration-300 ${
           scrolled || open ? "border-white/10 bg-black/70 backdrop-blur-md" : "border-transparent"
         }`}
       >
@@ -72,25 +73,21 @@ const NavbarLanding = () => {
           aria-label="Colliseam, back to the top"
           className="shrink-0"
         >
-          <Image className="h-8 w-auto 2xl:h-11 3xl:h-16" src={ColliseamLogo} alt="Colliseam" priority />
+          <Image className="h-8 w-auto md:h-9" src={ColliseamLogo} alt="Colliseam" priority />
         </button>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-8 md:flex lg:gap-10">
           {LANDING_SECTIONS.map((s) => (
             <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => go(s.id)}
-                className={btnClass("ghost")}
-              >
+              <button type="button" onClick={() => go(s.id)} className="lp-nav py-2">
                 {s.label}
               </button>
             </li>
           ))}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2 md:gap-3">
-          <Link href="/login" className={btnClass("ghost", "md", false, "hidden sm:inline-flex")}>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-6">
+          <Link href="/login" className="lp-nav hidden py-2 sm:block">
             Sign in
           </Link>
           <Link href="/signup" className={btnClass("primary")}>
@@ -113,7 +110,7 @@ const NavbarLanding = () => {
           <ul className="flex flex-col">
             {LANDING_SECTIONS.map((s) => (
               <li key={s.id}>
-                <button type="button" onClick={() => go(s.id)} className="w-full py-3 text-left text-lg font-medium text-white/80 hover:text-white">
+                <button type="button" onClick={() => go(s.id)} className="lp-body w-full py-3 text-left hover:text-white">
                   {s.label}
                 </button>
               </li>

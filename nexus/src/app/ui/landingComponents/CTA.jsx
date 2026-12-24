@@ -13,13 +13,13 @@ const CTA = () => {
   const toTop = () => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }));
 
   return (
-    <section className="my-[30vh] px-6 md:px-10">
-      <div className="flex flex-col gap-10 md:flex-row md:justify-between">
+    <section className="lp-section">
+      <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-10">
         <div>
-          <h2 className="font-display mb-6 text-4xl font-bold md:text-[2.4vw] md:leading-tight">Start Collaborating Today</h2>
+          <h2 className="lp-h2 mb-6">Start a project, or join one</h2>
 
-          <div className="flex items-center gap-4">
-            <div className="flex -space-x-3">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="flex shrink-0 -space-x-3">
               {MEMBERS.map((src, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -28,19 +28,18 @@ const CTA = () => {
                   alt=""
                   width={48}
                   height={48}
-                  className="relative size-11 rounded-full border-2 border-[#111] bg-white/10 2xl:size-14"
+                  className="relative size-11 rounded-full border-2 border-[#111] bg-white/10"
                   style={{ zIndex: MEMBERS.length - i }}
                 />
               ))}
             </div>
-            <p className="text-sm text-white/60 xl:text-base 2xl:text-lg">Developers and designers are building together</p>
+            <p className="lp-small text-balance">Developers, designers, and people still deciding which</p>
           </div>
         </div>
 
-        <article className="md:mt-2 md:w-2/5">
-          <p className="mb-10 text-xl text-white/75 md:text-2xl">
-            Join Colliseam today and take the first step toward building your portfolio, finding the right collaborators, and turning your ideas into
-            real projects.
+        <article className="max-w-2xl lg:w-1/2 lg:max-w-none">
+          <p className="lp-lead mb-8">
+            Tell us what you do and how many hours you have. We’ll show you the teams that need someone like you.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">

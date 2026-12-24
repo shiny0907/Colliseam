@@ -91,7 +91,7 @@ export default async function WorkspaceDashboard({ project, members }: { project
 
   return (
     <div className="scroll min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-6 px-4 py-6 md:px-6">
+      <div className="dash mx-auto flex w-full max-w-[1100px] flex-col gap-6 px-4 py-6 md:px-6">
         <div className="flex flex-col gap-1">
           <h2 className="ds-h1">
             {greeting()}
@@ -103,24 +103,28 @@ export default async function WorkspaceDashboard({ project, members }: { project
           </p>
         </div>
 
-        {/* where it stands */}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="Open tasks" value={open.length} note={open.length ? `${tasks.length} in all` : "Nothing open"} />
-          <Stat label="Due this week" value={week.length} note={week.length ? `Next: ${week.sort((a, b) => (a.due! < b.due! ? -1 : 1))[0].title}` : "Nothing due soon"} />
-          <Stat label="Late" value={late.length} note={late.length ? "Past their due date" : "Nothing late"} tone={late.length ? "danger" : undefined} />
-          <div className="ds-card ds-card-pad flex flex-col gap-2">
-            <span className="ds-meta">Done</span>
-            <span className="text-3xl font-bold leading-9 text-white">{pct}%</span>
-            <span className="h-1.5 overflow-hidden rounded-full bg-white/10">
-              <span className="block h-full rounded-full bg-[#22C55E]" style={{ width: `${pct}%` }} />
-            </span>
-            <span className="truncate text-xs text-white/50">
-              {done} of {tasks.length} tasks
-            </span>
+        {/* where it stands: how much is done, then what's left */}
+        <section className="ds-card dash-progress" aria-label="Progress">
+          <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 md:p-6">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="flex items-baseline gap-2">
+                <span className="text-3xl font-semibold leading-9 tracking-[-0.02em] text-white">{pct}%</span>
+                <span className="ds-meta">done</span>
+              </p>
+              <span className="ds-meta">{tasks.length ? `${done} of ${tasks.length} tasks` : "No tasks yet"}</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-[#22C55E]" style={{ width: `${pct}%` }} />
+            </div>
           </div>
-        </div>
+          <ul className="dash-figures">
+            <Figure value={open.length} label="Open" />
+            <Figure value={week.length} label="This week" />
+            <Figure value={late.length} label="Late" danger={late.length > 0} />
+          </ul>
+        </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="dash-split">
           <section className="flex min-w-0 flex-col gap-3">
             <Head title="Your tasks" count={mine.length} href={boardHref} link="Open board" />
             <TaskList tasks={mine} showProject={false} empty="Nothing on your plate" />
@@ -152,7 +156,7 @@ export default async function WorkspaceDashboard({ project, members }: { project
           </section>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="dash-split">
           <section className="flex min-w-0 flex-col gap-3">
             <Head title="Recent activity" />
             <div className="ds-card divide-y divide-blackLighter">
@@ -213,13 +217,12 @@ export default async function WorkspaceDashboard({ project, members }: { project
   );
 }
 
-function Stat({ label, value, note, tone }: { label: string; value: number; note: string; tone?: "danger" }) {
+function Figure({ value, label, danger }: { value: number; label: string; danger?: boolean }) {
   return (
-    <div className="ds-card ds-card-pad flex min-w-0 flex-col gap-2">
-      <span className="ds-meta">{label}</span>
-      <span className={twMerge("text-3xl font-bold leading-9 text-white", tone === "danger" && "text-[#FF8080]")}>{value}</span>
-      <span className="truncate text-xs text-white/50">{note}</span>
-    </div>
+    <li className="flex min-w-0 flex-col gap-0.5 px-4 py-4 md:px-6">
+      <span className={twMerge("text-2xl font-semibold leading-8 tabular-nums text-white", danger && "text-[#FF8080]")}>{value}</span>
+      <span className="ds-meta whitespace-nowrap">{label}</span>
+    </li>
   );
 }
 
