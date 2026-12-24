@@ -23,7 +23,7 @@ export default async function Profile() {
     if (!profileData) {
       throw new Error("No profile data found.");
     }
-    redirect(`profile/${profileData.username}`);
+    redirect(`/profile/${profileData.username}`);
   } catch (error) {
     console.error("Error in Profile component: ", error.message);
     throw error;
