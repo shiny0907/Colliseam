@@ -465,22 +465,20 @@ useEffect(() => {
                           <span className="text-xs text-white/45">{clock(first.created_at)}</span>
                         </div>
 
-                        <div className={`flex w-full flex-col gap-1 ${mine ? "items-end" : "items-start"}`}>
+                        <div className={`flex w-full flex-col gap-0.5 ${mine ? "items-end" : "items-start"}`}>
                           {messageGroup.map((message: ChatMessage, i: number) => {
-                            const only = messageGroup.length === 1;
-                            const top = i === 0;
-                            const bottom = i === messageGroup.length - 1;
-                            // tighter corners where bubbles of one group touch
-                            const corners = only
-                              ? "rounded-[20px]"
-                              : mine
-                                ? `rounded-[20px] ${top ? "" : "rounded-tr-md"} ${bottom ? "" : "rounded-br-md"}`
-                                : `rounded-[20px] ${top ? "" : "rounded-tl-md"} ${bottom ? "" : "rounded-bl-md"}`;
+                            // Messages sent one after another read as one block: the corners where two bubbles meet, on the
+                            // sender's side, are nearly square. A quoted message in between breaks the block.
+                            const joinsAbove = i > 0 && !message.reply_to;
+                            const joinsBelow = i < messageGroup.length - 1 && !messageGroup[i + 1].reply_to;
+                            const corners = mine
+                              ? `rounded-[20px] ${joinsAbove ? "rounded-tr-[4px]" : ""} ${joinsBelow ? "rounded-br-[4px]" : ""}`
+                              : `rounded-[20px] ${joinsAbove ? "rounded-tl-[4px]" : ""} ${joinsBelow ? "rounded-bl-[4px]" : ""}`;
                             const menuOpen = activeEmojiMessageId === message.id;
                             const pending = optimisticIds.includes(String(message.id));
 
                             return (
-                              <div key={message.id} id={`msg-${message.id}`} className="group/msg flex w-full flex-col">
+                              <div key={message.id} id={`msg-${message.id}`} className={`group/msg flex w-full flex-col ${i > 0 && message.reply_to ? "mt-2" : ""}`}>
                                 {message.reply_to && <ReplyMessage messageID={message.reply_to} mine={mine} replier={(sender?.full_name || sender?.username || "").split(" ")[0] || undefined} />}
 
                                 <div className={`relative flex items-center gap-1 ${mine ? "flex-row-reverse" : ""}`}>
