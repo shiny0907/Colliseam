@@ -964,9 +964,9 @@ html {
   .lp-small {
     @apply text-sm font-normal text-white/60 2xl:text-base;
   }
-  /* links in the top bar: words that light up, not buttons */
+  /* links in the top bar: words that light up, not buttons; the same size as the large button's text beside them */
   .lp-nav {
-    @apply rounded-sm text-base font-medium text-white/70 transition-colors duration-150 hover:text-white 2xl:text-lg;
+    @apply rounded-sm text-base font-medium text-white/70 transition-colors duration-150 hover:text-white;
   }
   .lp-label {
     @apply text-sm font-semibold text-white 2xl:text-base;

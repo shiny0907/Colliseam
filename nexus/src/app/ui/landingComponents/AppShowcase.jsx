@@ -1,6 +1,6 @@
 "use client";
-// Under the hero: the app itself, a recording of someone using it (home, requests to join, a project's workspace
-// and board, messages, community, discover), in a browser window over a blue glow. About half of it shows when the
+// Under the hero: the app itself, a 60 fps recording of someone using it (home, a project's workspace and board,
+// messages, community, explore, and back home, so it loops), in a browser window over a blue glow. About half of it shows when the
 // page opens on a computer; scrolling down grows the window until it fills the whole blue box.
 // The still is the video's own first frame, so nothing jumps when the video starts over it. The video loads only
 // once the window is near the screen, plays while it's on screen and pauses off it, and never loads with reduced
@@ -11,10 +11,10 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { Pause, Play } from "lucide-react";
 import { asset } from "@/lib/asset";
 
-const STILL = asset("/images/landing/app-tour.webp");
-const STILL_SM = asset("/images/landing/app-tour-sm.webp");
-const VIDEO = asset("/images/landing/app-tour.webm");
-const VIDEO_SM = asset("/images/landing/app-tour-sm.webm");
+const STILL = asset("/images/landing/app-tour-60.webp");
+const STILL_SM = asset("/images/landing/app-tour-60-sm.webp");
+const VIDEO = asset("/images/landing/app-tour-60.webm");
+const VIDEO_SM = asset("/images/landing/app-tour-60-sm.webm");
 
 const START = 0.9; // the window's size when the page opens, next to the box's full width
 
@@ -137,11 +137,11 @@ const AppShowcase = () => {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={STILL}
-              srcSet={`${STILL_SM} 960w, ${STILL} 1600w`}
+              srcSet={`${STILL_SM} 960w, ${STILL} 1920w`}
               sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)"
               alt="The Colliseam app: home, a project's workspace and task board, messages, community and discover"
-              width={1600}
-              height={900}
+              width={1920}
+              height={1080}
               className="absolute inset-0 size-full object-cover object-top"
             />
             {allowed && (

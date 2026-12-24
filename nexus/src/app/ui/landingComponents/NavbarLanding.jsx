@@ -90,7 +90,7 @@ const NavbarLanding = () => {
           <Link href="/login" className="lp-nav hidden py-2 sm:block">
             Sign in
           </Link>
-          <Link href="/signup" className={btnClass("primary")}>
+          <Link href="/signup" className={btnClass("primary", "lg", false, "max-sm:h-10 max-sm:px-4")}>
             Get started
           </Link>
           <button
