@@ -171,6 +171,7 @@ fs.writeFileSync(path.join(src, 'demo-pages', 'routes.ts'), `export const ROUTES
 
 // ---------- 5. the first visit: the service worker set up; signed in, the landing and sign-in pages go to Home ----------
 const BOOT = `(function(){var B=${JSON.stringify(BASE)};var k="sb-"+location.hostname.split(".")[0]+"-auth-token";var signed=document.cookie.indexOf(k+"=")>=0||document.cookie.indexOf(k+".0=")>=0;
+if(/[?&]reset-demo/.test(location.search)&&navigator.serviceWorker&&navigator.serviceWorker.controller){document.documentElement.classList.add("demo-boot");var ch=new MessageChannel();ch.port1.onmessage=function(){location.replace(B+"/home/")};navigator.serviceWorker.controller.postMessage("reset-demo",[ch.port2]);return;}
 var p=location.pathname.slice(B.length).replace(/\\/$/,"")||"/";
 if(signed&&(p==="/"||p==="/login"||p==="/signup")){location.replace(B+"/home/");return;}
 if(!("serviceWorker" in navigator))return;

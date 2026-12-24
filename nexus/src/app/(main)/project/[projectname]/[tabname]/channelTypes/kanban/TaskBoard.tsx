@@ -616,19 +616,21 @@ function NewTaskDialog({
       }
     >
       <div className="flex flex-col gap-5 pb-2">
-        <input
-          ref={titleRef}
-          autoFocus
-          value={d.title}
-          onChange={(e) => set({ title: e.target.value.slice(0, 120) })}
-          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), submit(false))}
-          placeholder="What needs doing?"
-          aria-label="Task title"
-          data-gramm="false"
-          data-gramm_editor="false"
-          data-enable-grammarly="false"
-          className="-mx-2 rounded-lg bg-transparent px-2 py-1 text-xl font-bold text-white outline-none transition-colors placeholder:text-white/30 hover:bg-white/[0.04] focus:bg-blackLight"
-        />
+        <Field label="Title">
+          <input
+            ref={titleRef}
+            autoFocus
+            value={d.title}
+            onChange={(e) => set({ title: e.target.value.slice(0, 120) })}
+            onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), submit(false))}
+            placeholder="What needs doing?"
+            aria-label="Task title"
+            data-gramm="false"
+            data-gramm_editor="false"
+            data-enable-grammarly="false"
+            className="ds-input text-base font-semibold"
+          />
+        </Field>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_1fr_1.3fr]">
           <Field label="Status">
@@ -718,14 +720,16 @@ function TaskDialog({
       }
     >
       <div className="flex flex-col gap-5 pb-2">
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value.slice(0, 120))}
-          onBlur={() => title.trim() && title.trim() !== t.title && onPatch({ title: title.trim() })}
-          onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-          aria-label="Task title"
-          className="-mx-2 rounded-lg bg-transparent px-2 py-1 text-xl font-bold text-white outline-none transition-colors hover:bg-white/[0.04] focus:bg-blackLight"
-        />
+        <Field label="Title">
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value.slice(0, 120))}
+            onBlur={() => title.trim() && title.trim() !== t.title && onPatch({ title: title.trim() })}
+            onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+            aria-label="Task title"
+            className="ds-input text-base font-semibold"
+          />
+        </Field>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_1fr_1.3fr]">
           <Field label="Status">

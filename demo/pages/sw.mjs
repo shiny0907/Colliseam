@@ -134,6 +134,16 @@ async function page(request, url) {
   return alt.ok ? new Response(alt.body, { status: 200, headers: alt.headers }) : res;
 }
 
+// <base>/?reset-demo asks for this: the visitor's copy goes back to the demo as it started
+self.addEventListener('message', e => {
+  if (e.data !== 'reset-demo') return;
+  e.waitUntil((async () => {
+    backendP = null;
+    await tx('kv', 'readwrite', st => st.clear()).catch(() => {});
+    await tx('files', 'readwrite', st => st.clear()).catch(() => {});
+    e.ports[0]?.postMessage('done');
+  })());
+});
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
