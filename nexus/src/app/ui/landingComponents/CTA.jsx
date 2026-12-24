@@ -4,8 +4,9 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useLenis } from "@studio-freight/react-lenis";
 import { Button } from "@/ui/ds";
+import { asset } from "@/lib/asset";
 
-const MEMBERS = [1, 2, 3, 4, 5].map((n) => `/images/landing/member-${n}.svg`);
+const MEMBERS = [1, 2, 3, 4, 5].map((n) => asset(`/images/landing/member-${n}.svg`));
 
 const CTA = () => {
   const lenis = useLenis();

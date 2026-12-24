@@ -6,7 +6,7 @@ import Image from "next/image";
 
 // Components/Sections/Functions
 import NavbarLanding from "./ui/landingComponents/NavbarLanding";
-import SlideshowSec from "./ui/landingComponents/SlideshowSec";
+import AppShowcase from "./ui/landingComponents/AppShowcase";
 import FeatureSec from "./ui/landingComponents/FeatureSec";
 import CustomScrollbar from "./ui/landingComponents/CustomScrollbar";
 
@@ -86,7 +86,7 @@ export default function Home() {
           </div>
         </header>
 
-        <SlideshowSec />
+        <AppShowcase />
 
         {/* Information Section */}
         <section id="whyus" className="my-16 flex justify-between px-10">

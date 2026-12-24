@@ -52,6 +52,7 @@ for (const f of codeFiles()) {
   s = s.replace(/process\.env\.NEXT_PUBLIC_SUPABASE_URL/g, SB_EXPR);
   s = s.replace(/process\.env\.NEXT_PUBLIC_BASE_URL/g, `(typeof window === "undefined" ? "http://localhost${BASE}" : window.location.origin + "${BASE}")`);
   s = s.replace(/process\.env\.SUPABASE_KEY\b/g, '"demo-anon-key"');
+  s = s.replace(/process\.env\.NEXT_PUBLIC_BASE_PATH/g, JSON.stringify(BASE));   // asset() in lib/asset.ts
   s = s.replace(/from\s+["']next\/headers["']/g, 'from "@/demo-pages/headers"');
   s = s.replace(/from\s+["']next\/cache["']/g, 'from "@/demo-pages/next-cache"');
   if (f.includes(`${path.sep}demo-api${path.sep}`)) s = s.replace(/from\s+["']next\/server["']/g, 'from "@/demo-pages/next-server"');
