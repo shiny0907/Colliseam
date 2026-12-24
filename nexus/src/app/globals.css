@@ -924,7 +924,9 @@ img { user-select: none; }
 @media (prefers-reduced-motion: reduce) { .ds-pop-in, .ds-fade-in { animation: none; } }
 
 /* Keep room for the page scrollbar, so pages don't shift sideways when it comes and goes
-   (switching tabs, opening a dialog). */
+   (switching tabs, opening a dialog). The page is dark under that room too, and so is the scrollbar. */
 html {
   scrollbar-gutter: stable;
+  background: rgb(var(--bodybg));
+  color-scheme: dark;
 }
