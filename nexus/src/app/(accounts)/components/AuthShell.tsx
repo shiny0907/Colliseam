@@ -4,14 +4,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
-import { ArrowLeft, Check, Eye, EyeOff, FolderKanban, UsersRound, Search } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff } from "lucide-react";
 import ColliseamLogo from "public/brand/c_logo-withtext.svg";
 
-const POINTS = [
-  { icon: Search, text: "Find projects that need what you do" },
-  { icon: UsersRound, text: "Find the designer or developer you're missing" },
-  { icon: FolderKanban, text: "Build it together: chat, tasks and files in one place" },
-];
 
 export default function AuthShell({
   headline,
@@ -83,16 +78,8 @@ export default function AuthShell({
           </div>
           </div>
           </div>
-          <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-12">
+          <div className="relative z-10 p-10 xl:p-12">
             <h2 className="max-w-md text-5xl font-bold leading-[1.08] tracking-tight text-black xl:text-6xl">{headline}</h2>
-            <ul className="flex max-w-md flex-col gap-3.5 rounded-2xl bg-black/60 p-5 backdrop-blur-md">
-              {POINTS.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-start gap-3 text-sm font-medium leading-5 text-white/90">
-                  <Icon size={18} strokeWidth={1.75} className="mt-px shrink-0 text-[#8FB4FF]" />
-                  {text}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </aside>
