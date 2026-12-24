@@ -6,12 +6,14 @@ import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { FaLinkedinIn, FaFacebookF, FaXTwitter } from "react-icons/fa6";
 
+import { btnClass } from "@/ui/ds";
 import { ScreenFitText } from "./ScreenFitText";
 import { useGoToSection } from "./NavbarLanding";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Links with no href are the idea of a page a product like this would have; they don't go anywhere yet.
+// Links with no href are the idea of a page a product like this would have; there's no page yet, so they show as
+// plain text marked Soon instead of a link that does nothing (and the social accounts the same way).
 const COLUMNS = [
   {
     title: "Product",
@@ -96,8 +98,8 @@ const Footer = () => {
                   aria-invalid={!!error}
                   aria-describedby={error ? "newsletter-error" : undefined}
                 />
-                <button type="submit" className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-white/85 xl:text-base">
-                  Subscribe <ArrowUpRight size={16} />
+                <button type="submit" className={btnClass("secondary", "md", false, "gap-1.5")}>
+                  Subscribe <ArrowUpRight size={16} strokeWidth={2.25} />
                 </button>
               </div>
               {error && (
@@ -119,9 +121,10 @@ const Footer = () => {
                     {l.label}
                   </button>
                 ) : !l.href ? (
-                  <a key={l.label} href="#" onClick={(e) => e.preventDefault()} className={linkClass}>
+                  <span key={l.label} className="flex w-fit items-center gap-2 text-sm text-white/35 xl:text-base 2xl:text-lg 3xl:text-xl">
                     {l.label}
-                  </a>
+                    <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-wider text-white/45">Soon</span>
+                  </span>
                 ) : (
                   <Link key={l.label} href={l.href} className={linkClass}>
                     {l.label}
@@ -137,15 +140,15 @@ const Footer = () => {
         <p className="text-sm text-white/45 xl:text-base">© {new Date().getFullYear()} Colliseam. Built for junior developers and designers.</p>
         <div className="flex gap-2">
           {SOCIAL.map((s) => (
-            <a
+            <span
               key={s.label}
-              href="#"
-              onClick={(e) => e.preventDefault()}
-              aria-label={s.label}
-              className="grid size-9 place-items-center rounded-full border border-white/15 text-white/60 transition-colors hover:border-white/30 hover:text-white 2xl:size-11 2xl:text-lg"
+              role="img"
+              aria-label={s.label + ", coming soon"}
+              title="Coming soon"
+              className="grid size-9 place-items-center rounded-full border border-white/10 text-white/35 2xl:size-11 2xl:text-lg"
             >
               {s.icon}
-            </a>
+            </span>
           ))}
         </div>
       </div>

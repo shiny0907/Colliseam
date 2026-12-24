@@ -11,14 +11,13 @@ import FeatureSec from "./ui/landingComponents/FeatureSec";
 import CustomScrollbar from "./ui/landingComponents/CustomScrollbar";
 
 // Images/Icons
-import { BiArrowBack } from "react-icons/bi";
 
 import UserDefaultPic from "public/images/default-jobs.jpg";
 
 import useEmblaCarousel from "embla-carousel-react";
 import SmoothScroll from "./ui/landingComponents/SmoothScroll";
-import SpecialButton from "./ui/landingComponents/SpecialButton";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/ui/ds";
 import Footer from "./ui/landingComponents/Footer";
 import CTA from "./ui/landingComponents/CTA";
 
@@ -56,8 +55,9 @@ export default function Home() {
       <main className="font-outfit relative bg-black text-white">
         <NavbarLanding />
 
-        <header id="home" className="font-outfit mb-6 flex h-[60vh] items-end justify-between px-10">
-          <h1 className="font-display text-[5vw] font-bold leading-tight">
+        {/* Phones and tablets: the headline, then the words and buttons under it. Wider: side by side, as before. */}
+        <header id="home" className="font-outfit mb-6 flex flex-col gap-6 px-6 pt-28 sm:pt-32 md:px-10 lg:h-[60vh] lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pt-0">
+          <h1 className="font-display text-[8vw] font-bold leading-[1.1] sm:text-[7vw] lg:text-[5vw] lg:leading-tight">
             Find Collaborators.
             <br />
             Make Projects.
@@ -65,27 +65,23 @@ export default function Home() {
             Build Your Future.
           </h1>
 
-          <div className="flex w-[35vw] flex-col items-end gap-4">
+          <div className="flex flex-col items-start gap-4 lg:w-[35vw] lg:shrink-0 lg:items-end">
             {/* Early Access Tag */}
             <span className="rounded-full bg-primary/15 px-3 py-1 text-sm font-medium text-primary">Join Early Access</span>
 
-            <p className="font-outfit text-right text-2xl text-white/75">
+            <p className="font-outfit text-lg text-white/75 sm:text-xl lg:text-right lg:text-2xl">
               Join a network of developers and designers working on real-world projects. Gain experience, showcase your skills, and make meaningful
               connections.
             </p>
 
-            <div className="my-2 flex items-center gap-4">
-              <Link href="/signup">
-                <SpecialButton icon={<BiArrowBack className="size-4 rotate-[140deg] xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12" />}>
-                  Get Started
-                </SpecialButton>
-              </Link>
-
-              <Link href="/signup">
-                <SpecialButton bgColor="bg-blackLight" textColor="text-white">
-                  View Projects
-                </SpecialButton>
-              </Link>
+            {/* Design system buttons (ds-btn, large): sign up, or look at the projects first */}
+            <div className="my-2 flex flex-wrap items-center gap-3 lg:justify-end">
+              <Button href="/signup" size="lg">
+                Get started <ArrowUpRight size={18} strokeWidth={2.25} />
+              </Button>
+              <Button href="/projects/discover" variant="tertiary" size="lg">
+                View projects
+              </Button>
             </div>
           </div>
         </header>

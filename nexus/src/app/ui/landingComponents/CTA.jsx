@@ -1,12 +1,11 @@
 "use client";
-// The last call to sign up, above the footer: the headline with a row of members' faces, then a line and two buttons.
-import Link from "next/link";
-import SpecialButton from "./SpecialButton";
-import { BiArrowBack } from "react-icons/bi";
+// The last call to sign up, above the footer: the headline with a row of members' faces, then a line and two
+// design system buttons (large): sign up, or back to the top.
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useLenis } from "@studio-freight/react-lenis";
+import { Button } from "@/ui/ds";
 
 const MEMBERS = [1, 2, 3, 4, 5].map((n) => `/images/landing/member-${n}.svg`);
-const iconClass = "size-4 xl:size-5 2xl:size-7 3xl:size-10 4xl:size-12";
 
 const CTA = () => {
   const lenis = useLenis();
@@ -43,15 +42,13 @@ const CTA = () => {
             real projects.
           </p>
 
-          <div className="flex items-center gap-3">
-            <Link href="/signup">
-              <SpecialButton icon={<BiArrowBack className={`${iconClass} rotate-[140deg]`} />}>Get Started</SpecialButton>
-            </Link>
-            <div onClick={toTop}>
-              <SpecialButton bgColor="bg-blackLight" textColor="text-white" icon={<BiArrowBack className={`${iconClass} rotate-90`} />}>
-                Back To Top
-              </SpecialButton>
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button href="/signup" size="lg">
+              Get started <ArrowUpRight size={18} strokeWidth={2.25} />
+            </Button>
+            <Button type="button" variant="tertiary" size="lg" onClick={toTop}>
+              Back to top <ArrowUp size={18} strokeWidth={2.25} />
+            </Button>
           </div>
         </article>
       </div>

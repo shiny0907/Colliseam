@@ -1,11 +1,12 @@
 "use client";
 // The landing page's top bar: the logo, the sections of the page, then Sign in and Get started.
 // It hides while you scroll down and comes back when you scroll up, dark and blurred once off the top.
-// On phones the sections fold into a menu.
+// On phones the sections fold into a menu. Sign in and Get started are design system buttons (ds-btn).
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { btnClass } from "@/ui/ds";
 
 import ColliseamLogo from "public/brand/c_logo-withtextnbk.svg";
 
@@ -80,7 +81,7 @@ const NavbarLanding = () => {
               <button
                 type="button"
                 onClick={() => go(s.id)}
-                className="rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary xl:text-base 2xl:text-lg 3xl:text-2xl"
+                className={btnClass("ghost")}
               >
                 {s.label}
               </button>
@@ -89,16 +90,10 @@ const NavbarLanding = () => {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2 md:gap-3">
-          <Link
-            href="/login"
-            className="hidden rounded-full px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white sm:block xl:text-base 2xl:text-lg 3xl:text-2xl"
-          >
+          <Link href="/login" className={btnClass("ghost", "md", false, "hidden sm:inline-flex")}>
             Sign in
           </Link>
-          <Link
-            href="/signup"
-            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primaryHover xl:text-base 2xl:px-6 2xl:py-2.5 2xl:text-lg 3xl:text-2xl"
-          >
+          <Link href="/signup" className={btnClass("primary")}>
             Get started
           </Link>
           <button
@@ -124,7 +119,7 @@ const NavbarLanding = () => {
               </li>
             ))}
           </ul>
-          <Link href="/login" className="mt-3 block rounded-full border border-white/15 py-3 text-center font-medium text-white sm:hidden">
+          <Link href="/login" className={btnClass("outline", "lg", true, "mt-3 sm:hidden")}>
             Sign in
           </Link>
         </div>
