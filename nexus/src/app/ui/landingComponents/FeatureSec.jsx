@@ -190,10 +190,11 @@ const FeatureSec = () => {
         ))}
       </div>
 
-      {/* The padding lets the first and last page reach the middle */}
+      {/* A page is as wide as fits, but never so tall that the title, tabs and words don’t fit on the screen with it
+          (1.6 and 0.609 are the pictures’ shapes). The padding lets the first and last page reach the middle. */}
       <div
         ref={row}
-        className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-[11vw] [--page:78vw] [scrollbar-width:none] sm:px-[9vw] sm:[--page:82vw] md:gap-6 lg:px-[16vw] lg:[--page:68vw]"
+        className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-[calc((100%-var(--page))/2)] [--page:clamp(58vw,(100svh_-_330px)_*_0.609,78vw)] [scrollbar-width:none] sm:[--page:clamp(36vw,(100svh_-_376px)_*_1.6,82vw)] md:gap-6 lg:[--page:clamp(36vw,(100svh_-_376px)_*_1.6,68vw)]"
       >
         {PAGES.map(({ id, tab, text, alt }, i) => (
           <div key={id} role="tabpanel" id={"page-" + id} aria-labelledby={"tab-" + id} className="w-[var(--page)] shrink-0 snap-center">
@@ -212,7 +213,7 @@ const FeatureSec = () => {
                 <img
                   src={src(id)}
                   srcSet={`${src(id, "-sm")} 960w, ${src(id)} 1920w`}
-                  sizes="(min-width: 1024px) 68vw, 82vw"
+                  sizes="(min-width: 1024px) min(68vw, (100vh - 376px) * 1.6), 82vw"
                   width={1920}
                   height={1200}
                   loading="lazy"
@@ -222,7 +223,7 @@ const FeatureSec = () => {
                 />
               </picture>
             </button>
-            <p className={`lp-body mx-auto mt-5 max-w-2xl transition-opacity duration-300 sm:text-center lg:mt-6 ${i === at ? "" : "opacity-0"}`}>
+            <p className={`lp-body pointer-events-none relative left-1/2 mt-5 w-[max(100%,min(88vw,42rem))] -translate-x-1/2 px-[max(0px,(100%-46rem)/2)] text-center transition-opacity duration-300 lg:mt-6 ${i === at ? "" : "opacity-0"}`}>
               {text}
             </p>
           </div>

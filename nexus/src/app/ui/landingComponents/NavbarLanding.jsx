@@ -21,12 +21,15 @@ export const LANDING_SECTIONS = [
   { label: "Contact", id: "contact" },
 ];
 
-// scroll to a section of the landing page, under the bar
+// scroll to a section of the landing page: its title lands a little under the bar, whatever space the section has on top
 export function useGoToSection() {
   const lenis = useLenis();
   return (id) => {
-    if (lenis) lenis.scrollTo("#" + id, { offset: -72 });
-    else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const offset = parseFloat(getComputedStyle(el).paddingTop) - 104;
+    if (lenis) lenis.scrollTo(el, { offset });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
   };
 }
 
