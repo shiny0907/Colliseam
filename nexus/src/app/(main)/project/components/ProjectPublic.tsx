@@ -519,7 +519,7 @@ export default function ProjectPublic({ name }: { name: string }) {
                         <span className="block truncate text-xs text-white/50">{titleOf(m) || `@${m.username}`}</span>
                       </span>
                       {roleLabel(m) && (
-                        <span className="ds-chip shrink-0" style={m.info.builtIn ? undefined : { color: m.info.color, background: `${m.info.color}1f` }}>
+                        <span className="ds-chip shrink-0" style={{ color: m.info.color, background: `${m.info.color}1f` }}>
                           {roleLabel(m)}
                         </span>
                       )}

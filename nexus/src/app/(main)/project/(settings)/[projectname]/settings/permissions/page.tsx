@@ -1,5 +1,5 @@
 "use client";
-// Roles: Owner, Admin and Member come with every project; custom roles ("Design lead", "Recruiter") give
+// Roles: Owner, Admin and Member come with every project (their colors can change, their powers can't); custom roles ("Design lead", "Recruiter") give
 // members some of the admin powers. Owners and admins make and edit them here, and give them out on Members.
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Check, ChevronDown, Lock, Plus, Trash2 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { createClient } from "@/utils/supabase/client";
-import { BUILT_IN, PERMS, ROLE_COLORS, customRoles, newRoleId, type CustomRole, type Perm } from "@/lib/projectRoles";
+import { BUILT_IN_IDS, PERMS, ROLE_COLORS, builtInColorEntries, builtInRoles, customRoles, newRoleId, type BuiltInId, type CustomRole, type Perm } from "@/lib/projectRoles";
 import Dialog from "@/ui/ds/Dialog";
 import Switch from "@/ui/ds/Switch";
 import { SaveBar, SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
@@ -19,13 +19,16 @@ const IDEAS: Omit<CustomRole, "id">[] = [
   { name: "Design lead", color: "#B794F6", perms: ["channels", "announcements"] },
   { name: "Tech lead", color: "#68D391", perms: ["channels", "requests"] },
   { name: "Recruiter", color: "#F6AD55", perms: ["requests", "settings"] },
-  { name: "Moderator", color: "#FF8080", perms: ["channels", "members"] },
+  { name: "Moderator", color: "#4FD1C5", perms: ["channels", "members"] },
 ];
 
 export default function RolesSettings() {
   const { project, setProject } = useProjectSettings();
   const saved = useMemo(() => customRoles(project), [project]);
+  const savedColors = useMemo(() => Object.fromEntries(Object.entries(builtInRoles(project)).map(([id, r]) => [id, r.color])) as Record<BuiltInId, string>, [project]);
   const [roles, setRoles] = useState<CustomRole[]>(saved);
+  const [colors, setColors] = useState(savedColors);
+  useEffect(() => setColors(savedColors), [savedColors]);
   const [open, setOpen] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [deleting, setDeleting] = useState<CustomRole | null>(null);
@@ -48,7 +51,7 @@ export default function RolesSettings() {
   }, [project.id, saved]);
 
   const clean = roles.map((r) => ({ ...r, name: r.name.trim() }));
-  const dirty = JSON.stringify(clean) !== JSON.stringify(saved);
+  const dirty = JSON.stringify(clean) !== JSON.stringify(saved) || JSON.stringify(colors) !== JSON.stringify(savedColors);
   const names = clean.map((r) => r.name.toLowerCase());
   const errorOf = (r: CustomRole, i: number) =>
     !r.name.trim() ? "Name the role" : ["owner", "admin", "member"].includes(names[i]) ? "That name is taken by a built-in role" : names.indexOf(names[i]) !== i ? "Another role has this name" : "";
@@ -70,39 +73,55 @@ export default function RolesSettings() {
     }
     setSaving(true);
     const supabase = createClient();
-    const { error } = await supabase.from("projects").update({ roles: clean } as any).eq("id", project.id);
+    const all = [...builtInColorEntries(colors), ...clean];
+    const { error } = await supabase.from("projects").update({ roles: all } as any).eq("id", project.id);
     // people whose role was deleted go back to Member
     const gone = saved.filter((r) => !clean.some((c) => c.id === r.id)).map((r) => r.id);
     if (!error && gone.length) await supabase.from("project_members").update({ custom_role: null } as any).eq("project_id", project.id).in("custom_role", gone);
     setSaving(false);
     if (error) return toast.error("Couldn't save the roles. Try again.");
-    setProject({ ...project, roles: clean });
+    setProject({ ...project, roles: all });
     toast.success("Roles saved");
   };
 
-  const built = [
-    { ...BUILT_IN.owner, about: "Everything, including transferring and deleting the project" },
-    { ...BUILT_IN.admin, about: "Everything except transferring and deleting the project" },
-    { ...BUILT_IN.member, about: "Chat, tasks, notes, files and the calendar" },
-  ];
+  const ABOUT: Record<BuiltInId, string> = {
+    owner: "Everything, including transferring and deleting the project",
+    admin: "Everything except transferring and deleting the project",
+    member: "Chat, tasks, notes, files and the calendar",
+  };
+  const names0: Record<BuiltInId, string> = { owner: "Owner", admin: "Admin", member: "Member" };
+  const built = BUILT_IN_IDS.map((id) => ({ id, name: names0[id], color: colors[id], about: ABOUT[id] }));
 
   return (
     <>
       <SettingsHeader title="Roles" description="Give people some of the admin powers without making them admins. Give someone a role on the Members page." />
 
-      <SettingsSection title="Built in" description="Every project has these. They can't be changed.">
-        <ul className="flex flex-col">
-          {built.map((b) => (
-            <li key={b.id} className="flex items-center gap-3 border-b border-blackLighter py-3 first:pt-0 last:border-0 last:pb-0">
-              <span className="size-2.5 shrink-0 rounded-full" style={{ background: b.color }} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold">{b.name}</span>
-                <span className="ds-meta block">{b.about}</span>
-              </span>
-              <span className="ds-caption shrink-0">{people(counts[b.id])}</span>
-              <Lock size={14} className="shrink-0 text-white/30" aria-label="Can't be changed" />
-            </li>
-          ))}
+      <SettingsSection title="Built in" description="Every project has these. You can change their colors; what they can do stays the same.">
+        <ul className="flex flex-col gap-2">
+          {built.map((b) => {
+            const expanded = open === b.id;
+            return (
+              <li key={b.id} className="rounded-xl bg-blackLight/60">
+                <button type="button" onClick={() => setOpen(expanded ? null : b.id)} aria-expanded={expanded} className="flex w-full items-center gap-3 px-4 py-3 text-left">
+                  <span className="size-2.5 shrink-0 rounded-full" style={{ background: b.color }} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">{b.name}</span>
+                    <span className="ds-meta block">{b.about}</span>
+                  </span>
+                  <span className="ds-caption shrink-0">{people(counts[b.id])}</span>
+                  <ChevronDown size={16} className={twMerge("shrink-0 text-white/40 transition-transform", expanded && "rotate-180")} />
+                </button>
+                {expanded && (
+                  <div className="flex flex-col gap-3 border-t border-blackLighter px-4 pb-4 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="flex items-center gap-1.5 text-sm text-white/60">
+                      <Lock size={14} className="text-white/40" /> Powers are the same on every project
+                    </span>
+                    <ColorPicker value={b.color} onChange={(c) => setColors((x) => ({ ...x, [b.id]: c }))} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </SettingsSection>
 
@@ -146,22 +165,7 @@ export default function RolesSettings() {
                           autoFocus={!r.name}
                           className="ds-input bg-black sm:flex-1"
                         />
-                        <div className="flex shrink-0 items-center gap-1.5" role="radiogroup" aria-label="Color">
-                          {ROLE_COLORS.map((c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              role="radio"
-                              aria-checked={r.color === c}
-                              aria-label={`Color ${c}`}
-                              onClick={() => update(r.id, { color: c })}
-                              className={twMerge("grid size-6 place-items-center rounded-full ring-offset-2 ring-offset-[#151515] transition", r.color === c ? "ring-2 ring-white/80" : "hover:scale-110")}
-                              style={{ background: c }}
-                            >
-                              {r.color === c && <Check size={12} strokeWidth={3} className="text-black/70" />}
-                            </button>
-                          ))}
-                        </div>
+                        <ColorPicker value={r.color} onChange={(c) => update(r.id, { color: c })} />
                       </div>
                       {err && r.name.trim() !== "" && <p className="-mt-2 text-[13px] text-[#FF8080]">{err}</p>}
                       <ul className="flex flex-col">
@@ -230,7 +234,28 @@ export default function RolesSettings() {
         {counts[deleting?.id || ""] === 1 ? "The person who has it goes back to Member" : `The ${counts[deleting?.id || ""] || 0} people who have it go back to Member`} when you save.
       </Dialog>
 
-      <SaveBar dirty={dirty} saving={saving} onSave={save} onReset={() => setRoles(saved)} />
+      <SaveBar dirty={dirty} saving={saving} onSave={save} onReset={() => (setRoles(saved), setColors(savedColors))} />
     </>
+  );
+}
+
+function ColorPicker({ value, onChange }: { value: string; onChange: (c: string) => void }) {
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Color">
+      {ROLE_COLORS.map((c) => (
+        <button
+          key={c}
+          type="button"
+          role="radio"
+          aria-checked={value === c}
+          aria-label={`Color ${c}`}
+          onClick={() => onChange(c)}
+          className={twMerge("grid size-6 place-items-center rounded-full ring-offset-2 ring-offset-[#151515] transition", value === c ? "ring-2 ring-white/80" : "hover:scale-110")}
+          style={{ background: c }}
+        >
+          {value === c && <Check size={12} strokeWidth={3} className="text-black/70" />}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -15,32 +15,49 @@ export type Perm = (typeof PERMS)[number]["key"];
 export type CustomRole = { id: string; name: string; color: string; perms: Perm[] };
 export type RoleInfo = { id: string; name: string; color: string; perms: Perm[]; builtIn: boolean; rank: number };
 
-// role colors, picked to read on the dark UI
-export const ROLE_COLORS = ["#8FB4FF", "#B794F6", "#F687B3", "#FF8080", "#F6AD55", "#F6E05E", "#68D391", "#4FD1C5"];
+// role colors, picked to read on the dark UI (the last, gray, is Member's)
+export const ROLE_COLORS = ["#8FB4FF", "#B794F6", "#F687B3", "#FF8080", "#F6AD55", "#F6E05E", "#68D391", "#4FD1C5", "#A0AEC0"];
 
 const ALL = PERMS.map((p) => p.key) as Perm[];
-export const BUILT_IN: Record<"owner" | "admin" | "member", RoleInfo> = {
-  owner: { id: "owner", name: "Owner", color: "#8FB4FF", perms: ALL, builtIn: true, rank: 0 },
-  admin: { id: "admin", name: "Admin", color: "#8FB4FF", perms: ALL, builtIn: true, rank: 1 },
-  member: { id: "member", name: "Member", color: "#FFFFFF99", perms: [], builtIn: true, rank: 3 },
+export type BuiltInId = "owner" | "admin" | "member";
+export const BUILT_IN_IDS: BuiltInId[] = ["owner", "admin", "member"];
+// every project has these; their powers are fixed, their colors can be changed (Settings > Roles)
+export const BUILT_IN: Record<BuiltInId, RoleInfo> = {
+  owner: { id: "owner", name: "Owner", color: "#F6E05E", perms: ALL, builtIn: true, rank: 0 },
+  admin: { id: "admin", name: "Admin", color: "#FF8080", perms: ALL, builtIn: true, rank: 1 },
+  member: { id: "member", name: "Member", color: "#A0AEC0", perms: [], builtIn: true, rank: 3 },
 };
+
+const rolesList = (project: unknown) => {
+  const roles = (project as { roles?: unknown } | null | undefined)?.roles;
+  return Array.isArray(roles) ? (roles as any[]) : [];
+};
+const isBuiltInId = (id: unknown): id is BuiltInId => BUILT_IN_IDS.includes(id as BuiltInId);
+
+/** The built-in roles with the project's own colors for them (saved in projects.roles as { id: "owner", color }). */
+export function builtInRoles(project: unknown): Record<BuiltInId, RoleInfo> {
+  const out = { ...BUILT_IN };
+  for (const r of rolesList(project)) if (r && isBuiltInId(r.id) && typeof r.color === "string") out[r.id as BuiltInId] = { ...BUILT_IN[r.id as BuiltInId], color: r.color };
+  return out;
+}
+/** What projects.roles saves for the built-in colors: only the ones changed from the default. */
+export const builtInColorEntries = (colors: Record<BuiltInId, string>) => BUILT_IN_IDS.filter((id) => colors[id] !== BUILT_IN[id].color).map((id) => ({ id, color: colors[id] }));
 
 /** The project's custom roles, cleaned up (the column is free-form JSON). */
 export function customRoles(project: unknown): CustomRole[] {
-  const roles = (project as { roles?: unknown } | null | undefined)?.roles;
-  const list = Array.isArray(roles) ? (roles as any[]) : [];
-  return list
-    .filter((r) => r && typeof r.id === "string" && typeof r.name === "string")
+  return rolesList(project)
+    .filter((r) => r && typeof r.id === "string" && typeof r.name === "string" && !isBuiltInId(r.id))
     .map((r) => ({ id: r.id, name: r.name, color: typeof r.color === "string" ? r.color : ROLE_COLORS[0], perms: (Array.isArray(r.perms) ? r.perms : []).filter((p: string) => ALL.includes(p as Perm)) }));
 }
 
 /** Someone's role on a project, from their membership row (role + custom_role). */
 export function roleOf(project: unknown, m: { role?: string | null; custom_role?: string | null } | null | undefined): RoleInfo | null {
   if (!m) return null;
-  if (m.role === "owner") return BUILT_IN.owner;
-  if (m.role === "admin") return BUILT_IN.admin;
+  const built = builtInRoles(project);
+  if (m.role === "owner") return built.owner;
+  if (m.role === "admin") return built.admin;
   const c = m.custom_role ? customRoles(project).find((r) => r.id === m.custom_role) : null;
-  return c ? { ...c, builtIn: false, rank: 2 } : BUILT_IN.member;
+  return c ? { ...c, builtIn: false, rank: 2 } : built.member;
 }
 
 export const can = (role: RoleInfo | null | undefined, perm: Perm) => !!role?.perms.includes(perm);

@@ -14,7 +14,7 @@ import Menu, { type MenuItem } from "@/ui/ds/Menu";
 import { SettingsHeader, SettingsSection } from "@/ui/ds/Settings";
 import InviteDialog from "@/app/(main)/project/[projectname]/[tabname]/components/InviteDialog";
 import { useProjectSettings } from "../Shell";
-import { BUILT_IN, assignment, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
+import { assignment, builtInRoles, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 type Person = { id: string; username: string; full_name: string | null; avatar_url: string | null };
 type Member = Person & { role: RoleInfo; joined: string };
@@ -65,7 +65,7 @@ export default function MembersSettings() {
 
   // who can change whose role: the owner, anyone's but their own; admins and roles that manage members,
   // anyone below Admin, and they can't hand out Admin
-  const choices: RoleInfo[] = [...(myRole.id === "owner" ? [BUILT_IN.admin] : []), ...customRoles(project).map((c) => roleOf(project, { role: "member", custom_role: c.id })!), BUILT_IN.member];
+  const choices: RoleInfo[] = [...(myRole.id === "owner" ? [builtInRoles(project).admin] : []), ...customRoles(project).map((c) => roleOf(project, { role: "member", custom_role: c.id })!), builtInRoles(project).member];
   const canManage = (m: Member) => m.id !== me && m.role.id !== "owner" && can(myRole, "members") && (myRole.id === "owner" || m.role.id !== "admin");
 
   const remove = async () => {

@@ -1,5 +1,5 @@
 "use client";
-// A project's members, grouped by role: Owner, Admins, each custom role (in its color), then Members.
+// A project's members, grouped by role, each heading in its role's color: Owner, Admins, each custom role, then Members.
 // Each row has a … menu, and what it offers depends on who is looking: everyone can open a profile,
 // message and follow; people who manage members change roles (only the owner gives Admin) and remove
 // people below them.
@@ -17,7 +17,7 @@ import Dialog from "@/ui/ds/Dialog";
 import { VouchDialog } from "@/ui/ds/Vouch";
 import UserHoverCard, { forgetHoverCard } from "@/ui/ds/UserHoverCard";
 import type { Member } from "@/lib/workspace";
-import { BUILT_IN, assignment, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
+import { assignment, builtInRoles, can, customRoles, roleOf, type RoleInfo } from "@/lib/projectRoles";
 
 const PLURAL: Record<string, string> = { owner: "Owner", admin: "Admins", member: "Members" };
 const nameOf = (m: Member) => m.full_name || m.username;
@@ -43,7 +43,7 @@ export default function MemberList({ members: initial, projectId, projectName }:
       .then(({ data }) => setProject((data as any) || null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId]);
-  const choices: RoleInfo[] = [...(mine?.id === "owner" ? [BUILT_IN.admin] : []), ...customRoles(project).map((c) => roleOf(project, { role: "member", custom_role: c.id })!), BUILT_IN.member];
+  const choices: RoleInfo[] = [...(mine?.id === "owner" ? [builtInRoles(project).admin] : []), ...customRoles(project).map((c) => roleOf(project, { role: "member", custom_role: c.id })!), builtInRoles(project).member];
   // the owner manages anyone; others who manage members, anyone below Admin; never yourself or the owner
   const canManage = (m: Member) => m.id !== me?.id && m.roleInfo.id !== "owner" && can(mine, "members") && (mine?.id === "owner" || m.roleInfo.id !== "admin");
 
@@ -122,8 +122,7 @@ export default function MemberList({ members: initial, projectId, projectName }:
         const list = members.filter((m) => m.roleInfo.id === role.id);
         return (
           <section key={role.id} className="flex flex-col gap-1">
-            <h3 className="ds-overline flex items-center gap-1.5 px-2 pb-1" style={role.builtIn ? undefined : { color: role.color }}>
-              {!role.builtIn && <span className="size-1.5 rounded-full" style={{ background: role.color }} />}
+            <h3 className="ds-overline flex items-center gap-1.5 px-2 pb-1" style={{ color: role.color }}>
               {PLURAL[role.id] || role.name} <span className="text-white/35">{list.length}</span>
             </h3>
             {list.map((m) => (
