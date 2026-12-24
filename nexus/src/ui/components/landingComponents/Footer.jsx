@@ -36,7 +36,7 @@ const Footer = () => {
     <footer className="border-t border-white/15 bg-[#151515] px-10 pt-10">
       <main className="flex justify-between">
         <div>
-          <h1 className="font-mont text-[3.2vw] font-semibold">Never miss what’s next</h1>
+          <h1 className="font-display text-[3.2vw] font-bold">Never miss what’s next</h1>
           <div className="relative mt-6 flex w-full max-w-xs items-center border-b border-white/15 md:max-w-sm lg:mt-8 lg:max-w-md">
             <input
               type="email"

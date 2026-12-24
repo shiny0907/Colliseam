@@ -20,7 +20,6 @@ import SmoothScroll from "./ui/landingComponents/SmoothScroll";
 import SpecialButton from "./ui/landingComponents/SpecialButton";
 import Link from "next/link";
 import Footer from "./ui/landingComponents/Footer";
-import QuickfindSec from "./ui/landingComponents/QuickfindSec";
 import CTA from "./ui/landingComponents/CTA";
 
 export default function Home() {
@@ -58,7 +57,7 @@ export default function Home() {
         <NavbarLanding />
 
         <header id="home" className="font-outfit mb-6 flex h-[60vh] items-end justify-between px-10">
-          <h1 className="font-mont text-[5vw] font-semibold leading-tight">
+          <h1 className="font-display text-[5vw] font-bold leading-tight">
             Find Collaborators.
             <br />
             Make Projects.
@@ -95,7 +94,7 @@ export default function Home() {
 
         {/* Information Section */}
         <section id="whyus" className="my-16 flex justify-between px-10">
-          <h1 className="font-mont text-[3.4vw] font-semibold">Why Us</h1>
+          <h1 className="font-display text-[3.4vw] font-bold">Why Colliseam</h1>
 
           <p className="font-outfit mt-2 max-w-[50vw] text-2xl text-white/75">
             Finding the right people to collaborate with can be difficult. Most projects are either too serious, require too many qualifications, or
@@ -108,12 +107,10 @@ export default function Home() {
 
         <FeatureSec />
 
-        <QuickfindSec />
-
         {/* Testimonial Section */}
         {/* <section id="testimonial" className="mt-24 flex h-screen flex-col items-center justify-center">
           <div className="text-center text-xl font-semibold 2xl:text-2xl 3xl:text-3xl 4xl:text-4xl">
-            <h1 className="font-mont my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h1>
+            <h1 className="font-display my-2 text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl">What Our Users Say</h1>
           </div>
 
           <div className="mx-auto flex w-[90vw] items-center justify-center">

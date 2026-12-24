@@ -8,7 +8,7 @@ import HeroUIClientProvider from "@/components/providers/HeroUIClientProvider";
 
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 import "./globals.css";
 
@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       {/* browser extensions such as Grammarly add attributes to body; that is not an app error */}
-      <body className={`${inter.className}`} suppressHydrationWarning>
+      <body className={`${inter.className} ${inter.variable}`} suppressHydrationWarning>
         <main className={`no-scrollbar bg-bodybg`}>
           <HeroUIClientProvider>{children}</HeroUIClientProvider>
           <Toaster

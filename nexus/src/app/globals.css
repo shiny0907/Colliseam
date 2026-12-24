@@ -7,10 +7,6 @@
   src: url("../../public/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
 }
 
-@font-face {
-  font-family: "Montserrat";
-  src: url("../../public/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
-}
 
 :root {
   --primary: 65 120 230;
@@ -57,8 +53,10 @@
   font-family: "Outfit";
 }
 
-.font-mont {
-  font-family: "Montserrat";
+/* Landing page headlines: Inter, bold and tight, like the app's own headlines (Sign in, Home) */
+.font-display {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 body {

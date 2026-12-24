@@ -1,93 +1,154 @@
+"use client";
+// The landing page's footer: the newsletter sign-up, links to the product, the company and the legal pages,
+// then the copyright and the social links, over the big Colliseam wordmark.
 import Link from "next/link";
-import { ScreenFitText } from "./ScreenFitText";
 import { useState } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { FaLinkedinIn, FaFacebookF, FaXTwitter } from "react-icons/fa6";
 
-import { FiArrowUpRight } from "react-icons/fi";
-import { FaLinkedinIn, FaFacebookF, FaTwitter } from "react-icons/fa";
+import { ScreenFitText } from "./ScreenFitText";
+import { useGoToSection } from "./NavbarLanding";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Links with no href are the idea of a page a product like this would have; they don't go anywhere yet.
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { label: "Features", section: "features" },
+      { label: "Discover projects", href: "/projects/discover" },
+      { label: "Community", href: "/community" },
+      { label: "Changelog" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Help center" },
+      { label: "Guidelines" },
+      { label: "Design system", href: "/design-system" },
+      { label: "Blog" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", section: "whyus" },
+      { label: "Careers" },
+      { label: "Contact us", href: "/contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/privacypolicy" },
+      { label: "Terms of Service", href: "/termsofservice" },
+    ],
+  },
+];
+
+const SOCIAL = [
+  { label: "Colliseam on LinkedIn", icon: <FaLinkedinIn /> },
+  { label: "Colliseam on Facebook", icon: <FaFacebookF /> },
+  { label: "Colliseam on X", icon: <FaXTwitter /> },
+];
+
+const linkClass = "w-fit text-left text-sm text-white/55 transition-colors hover:text-white xl:text-base 2xl:text-lg 3xl:text-xl";
 
 const Footer = () => {
+  const goTo = useGoToSection();
   const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [joined, setJoined] = useState(false);
 
-  const sections = [
-    {
-      title: "Contact",
-      items: ["colliseam@colliseam.com"],
-      isLink: false,
-    },
-    {
-      title: "Career",
-      items: ["Frontend Developer", "Backend Developer", "Fullstack Developer", "UI/UX Designer"],
-      isLink: false,
-    },
-    {
-      title: "Legal",
-      items: ["Privacy Policy", "Terms of Service", "Terms of Use"],
-      isLink: true,
-    },
-  ];
-
-  const socialLinks = [
-    { icon: <FaLinkedinIn />, link: "#" },
-    { icon: <FaFacebookF />, link: "#" },
-    { icon: <FaTwitter />, link: "#" },
-  ];
+  const join = (e) => {
+    e.preventDefault();
+    if (!EMAIL.test(email.trim())) return setError("Enter an email address, like you@example.com.");
+    setError("");
+    setJoined(true);
+  };
 
   return (
-    <footer id="contact" className="border-t border-white/15 bg-[#151515] px-10 pt-10">
-      <main className="flex justify-between">
+    <footer id="contact" className="border-t border-white/15 bg-[#151515] px-6 pt-14 md:px-10 2xl:pt-20">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
-          <h1 className="font-mont text-[3.2vw] font-semibold">Never miss what’s next</h1>
-          <div className="relative mt-6 flex w-full max-w-xs items-center border-b border-white/15 md:max-w-sm lg:mt-8 lg:max-w-md">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="block w-full bg-transparent px-3 py-1 text-sm text-white/75 outline-none placeholder:font-medium placeholder:text-white/50 focus:border-white/15 lg:text-base xl:text-lg 2xl:text-xl"
-              placeholder="Your Email"
-            />
-            <FiArrowUpRight className="ml-1 text-xl text-white opacity-50 md:ml-2 lg:text-3xl xl:text-4xl 2xl:text-5xl" />
-          </div>
-          <div className="mt-6 flex gap-3 md:gap-4 lg:mt-6">
-            {socialLinks.map((social, index) => (
-              <Link
-                key={index}
-                href={social.link}
-                className="flex size-6 items-center justify-center rounded-full border border-white/15 text-white/50 transition hover:text-white/75 lg:size-6 xl:size-8 2xl:size-10"
-              >
-                {social.icon}
-              </Link>
-            ))}
-          </div>
+          <h2 className="font-display text-4xl font-bold md:text-[3.2vw] md:leading-[1.05]">Never miss what’s next</h2>
+          <p className="mt-3 max-w-md text-white/60 xl:text-lg 2xl:text-xl">New features, open projects and community news, about once a month.</p>
+
+          {joined ? (
+            <p className="mt-6 flex items-center gap-2 font-medium text-[#4ADE80] xl:text-lg">
+              <Check size={18} /> You’re on the list. Watch your inbox.
+            </p>
+          ) : (
+            <form onSubmit={join} noValidate className="mt-6 max-w-md">
+              <div className={`flex items-center gap-2 rounded-full border bg-black/40 p-1.5 pl-5 transition-colors focus-within:border-white/40 ${error ? "border-[#FF8080]" : "border-white/15"}`}>
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Your email
+                </label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => (setEmail(e.target.value), setError(""))}
+                  className="min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-white/40 xl:text-lg"
+                  placeholder="you@example.com"
+                  aria-invalid={!!error}
+                  aria-describedby={error ? "newsletter-error" : undefined}
+                />
+                <button type="submit" className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-white/85 xl:text-base">
+                  Subscribe <ArrowUpRight size={16} />
+                </button>
+              </div>
+              {error && (
+                <p id="newsletter-error" className="mt-2 pl-5 text-sm text-[#FF8080]">
+                  {error}
+                </p>
+              )}
+            </form>
+          )}
         </div>
 
-        {
-          <div className="mt-4 flex w-2/5 justify-between">
-            {sections.map((section, index) => (
-              <div key={index} className="flex flex-col gap-2">
-                <h1 className="text-sm font-semibold text-white lg:text-base 2xl:text-lg 3xl:text-2xl 4xl:text-3xl">{section.title}</h1>
-                {section.items.map((item, i) =>
-                  section.isLink ? (
-                    <Link
-                      key={i}
-                      href={`/${item.toLowerCase().replace(/\s+/g, "")}`}
-                      className="w-fit text-left text-[8px] font-normal text-white/50 transition-all ease-in-out hover:text-white/75 lg:text-xs 2xl:text-base 3xl:text-xl 4xl:text-2xl"
-                    >
-                      {item}
-                    </Link>
-                  ) : (
-                    <button
-                      key={i}
-                      className="w-fit text-left text-[8px] font-normal text-white/50 transition-all ease-in-out hover:text-white/75 lg:text-xs 2xl:text-base 3xl:text-xl 4xl:text-2xl"
-                    >
-                      {item}
-                    </button>
-                  ),
-                )}
-              </div>
-            ))}
-          </div>
-        }
-      </main>
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="flex flex-col gap-3">
+              <h3 className="text-sm font-semibold text-white xl:text-base 2xl:text-lg 3xl:text-xl">{col.title}</h3>
+              {col.links.map((l) =>
+                l.section ? (
+                  <button key={l.label} type="button" onClick={() => goTo(l.section)} className={linkClass}>
+                    {l.label}
+                  </button>
+                ) : !l.href ? (
+                  <a key={l.label} href="#" onClick={(e) => e.preventDefault()} className={linkClass}>
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link key={l.label} href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-14 flex flex-col-reverse gap-5 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-white/45 xl:text-base">© {new Date().getFullYear()} Colliseam. Built for junior developers and designers.</p>
+        <div className="flex gap-2">
+          {SOCIAL.map((s) => (
+            <a
+              key={s.label}
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              aria-label={s.label}
+              className="grid size-9 place-items-center rounded-full border border-white/15 text-white/60 transition-colors hover:border-white/30 hover:text-white 2xl:size-11 2xl:text-lg"
+            >
+              {s.icon}
+            </a>
+          ))}
+        </div>
+      </div>
 
       <ScreenFitText />
     </footer>

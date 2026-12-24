@@ -133,3 +133,5 @@ git-diagnostics-2024-03-12-0618.zip
 
 # pictures uploaded while trying the demo
 demo/images/posts/
+
+.pages-build/

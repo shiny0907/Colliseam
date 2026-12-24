@@ -20,7 +20,7 @@ const QuickfindSec = () => {
     <section id="quickfind" ref={ref} className="mx-10 flex h-[90vh] justify-between">
       <article className="flex w-2/5 flex-col justify-between">
         <div>
-          <h1 className="font-mont text-[3.4vw] font-semibold">Quick Find</h1>
+          <h1 className="font-display text-[3.4vw] font-bold">Quick Find</h1>
           <p className="mt-2 text-2xl text-white/75">QuickFind is your hub for finding and creating projects.</p>
         </div>
 
