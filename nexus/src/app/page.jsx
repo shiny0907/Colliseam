@@ -60,7 +60,7 @@ export default function Home() {
 
         <AppShowcase />
 
-        <section id="whyus" className="lp-section flex flex-col gap-5 lg:flex-row lg:justify-between lg:gap-10">
+        <section id="whyus" className="lp-section flex flex-col gap-5 lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
           <h2 className="lp-h2 lg:max-w-[12em]">Your first team is the hardest one to find</h2>
 
           <div className="lp-lead flex max-w-2xl flex-col gap-6 lg:w-1/2 lg:max-w-none">

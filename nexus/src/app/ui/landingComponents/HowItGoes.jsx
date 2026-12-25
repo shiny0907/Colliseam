@@ -183,9 +183,11 @@ const HowItGoes = () => {
   const { scrollYProgress } = useScroll({ target: line, offset: [`start ${FILL_TO}`, `end ${FILL_TO}`] });
   return (
     <section id="how" className="lp-section">
-      <div className="mb-12 flex flex-col gap-4 lg:mb-24 lg:flex-row lg:justify-between lg:gap-10">
+      <div className="mb-12 flex flex-col gap-4 lg:mb-20 lg:items-center lg:gap-5 lg:text-center">
         <h2 className="lp-h2">From stranger to teammate</h2>
-        <p className="lp-lead max-w-2xl lg:w-1/2 lg:max-w-none">Asking is the part most people put off. Here’s what happens after you do.</p>
+        <p className="lp-lead max-w-2xl">
+          Asking is the part most people put off. <span className="lg:block">Here’s what happens after you do.</span>
+        </p>
       </div>
       {/* --t: how far down a card its number and branch sit, level with the title; --g: the space between cards. Wide: every card spans two rows and
           starts one row after the one before, so the two sides overlap. */}

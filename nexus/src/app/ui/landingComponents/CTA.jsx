@@ -14,7 +14,7 @@ const CTA = () => {
 
   return (
     <section className="lp-section">
-      <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-10">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
         <div>
           <h2 className="lp-h2 mb-6">Start a project, or join one</h2>
 
