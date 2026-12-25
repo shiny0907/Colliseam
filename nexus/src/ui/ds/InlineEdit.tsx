@@ -58,7 +58,7 @@ export default function InlineEdit({ value, label, onSave, maxLength = 60, allow
     );
   return (
     // the hidden copy of the text makes the field exactly as wide as what's in it
-    <span className={twMerge("-mx-1.5 inline-grid min-w-0 max-w-full", className)}>
+    <span className={twMerge("-mx-1.5 inline-grid min-w-0 max-w-[calc(100%+0.75rem)]", className)}>
       <span aria-hidden className="invisible col-start-1 row-start-1 min-w-[4ch] overflow-hidden whitespace-pre py-0.5 pl-1.5 pr-3">
         {draft || " "}
       </span>
