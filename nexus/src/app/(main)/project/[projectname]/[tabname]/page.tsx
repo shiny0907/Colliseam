@@ -22,7 +22,7 @@ export default async function WorkspacePage({ params }: Props) {
   const name = decodeURIComponent(projectname);
   const tab = decodeURIComponent(tabname).toLowerCase() as keyof typeof PAGES;
   const supabase = await createClient();
-  const { data: project }: { data: any } = await supabase.from("projects").select("id, name").eq("name", name).maybeSingle();
+  const { data: project }: { data: any } = await supabase.from("projects").select("*").eq("name", name).maybeSingle();
   if (!project || !PAGES[tab]) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
@@ -51,7 +51,7 @@ export default async function WorkspacePage({ params }: Props) {
   if (tab === "feed")
     return (
       <ChannelFrame {...frame}>
-        <TeamFeed memberIds={members.map((m) => m.id)} />
+        <TeamFeed projectId={project.id} feed={project.feed} members={members} />
       </ChannelFrame>
     );
   const [tasks, links] = await Promise.all([projectTasks(project.id), channelLinks(project.name, project.id)]);

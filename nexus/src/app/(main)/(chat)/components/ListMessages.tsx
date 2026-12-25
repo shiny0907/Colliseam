@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { Reply, MoreHorizontal, Copy, Pencil, Trash2, ArrowDown } from "lucide-react";
+import { Reply, Copy, Pencil, Trash2, ArrowDown } from "lucide-react";
 import { avatarUrl } from "@/ui/ds";
 import { QuickReact, ReactionPills, useToggleReaction } from "./Reactions";
 import MessageWithReadMore from "@/app/(main)/(messages)/messages/components/MessageWithReadMore";
@@ -12,8 +12,9 @@ import { ChatMessage, useMessage, MessageState, MessageReadStatus } from "@/lib/
 import { useUser } from "@/lib/store/zustand/user";
 import { createClient } from "@/utils/supabase/client";
 
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, useDisclosure } from "@heroui/react";
-import { DeleteAlert, EditAlert } from "./MessageActions";
+import { useDisclosure } from "@heroui/react";
+import Menu from "@/ui/ds/Menu";
+import { DeleteAlert } from "./MessageActions";
 import { NotificationSound } from "@/utils/sounds";
 
 import ReplyMessage from "./ReplyMessage";
@@ -25,8 +26,7 @@ export default function ListMessages({
 }: {
   chat_id: number | null;
 }) {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const { isOpen: isOpen2, onOpen: onOpen2, onOpenChange: onOpenChange2 } = useDisclosure();
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const chatEndRef = useRef<HTMLDivElement>(null) as React.MutableRefObject<HTMLDivElement>;
   const scrollRef = useRef<HTMLDivElement>(null) as React.MutableRefObject<HTMLDivElement>;
@@ -37,7 +37,7 @@ export default function ListMessages({
   const lastScrollPosition = useRef({ top: 0, height: 0 });
 
   const user = useUser.getState().user;
-  const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, setReplyToMessage } = useMessage(
+  const { messages, addMessage, setActionMessage, optimisticIds, optimisticDeleteMessage, optimisticEditMessage, replyToMessage, setReplyToMessage, editMessage, setEditMessage } = useMessage(
     (state) => state,
   );
 
@@ -46,6 +46,20 @@ export default function ListMessages({
   const [isLoading, setIsLoading] = useState(true);
   const [activeEmojiMessageId, setActiveEmojiMessageId] = useState<string | null>(null);
   
+  const [menuFor, setMenuFor] = useState<string | null>(null); // the message whose … menu is open
+
+  const reply = (message: ChatMessage) => {
+    setReplyToMessage(message);
+    document.getElementById("chat-composer")?.focus();
+  };
+  // the box grows while you reply or edit: keep the message you picked in view
+  const picked = editMessage?.id || replyToMessage?.id;
+  useEffect(() => {
+    if (!picked) return;
+    const t = setTimeout(() => document.getElementById(`msg-${picked}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+    return () => clearTimeout(t);
+  }, [picked]);
+
   const supabase = createClient();
   
   // Close emoji picker when clicking outside
@@ -71,6 +85,7 @@ export default function ListMessages({
         messages: [],
         optimisticIds: [],
         replyToMessage: undefined,
+        editMessage: undefined,
       }));
 
       // Fetch initial messages for the new chat
@@ -474,11 +489,11 @@ useEffect(() => {
                             const corners = mine
                               ? `rounded-[20px] ${joinsAbove ? "rounded-tr-[4px]" : ""} ${joinsBelow ? "rounded-br-[4px]" : ""}`
                               : `rounded-[20px] ${joinsAbove ? "rounded-tl-[4px]" : ""} ${joinsBelow ? "rounded-bl-[4px]" : ""}`;
-                            const menuOpen = activeEmojiMessageId === message.id;
-                            const pending = optimisticIds.includes(String(message.id));
+                            const menuOpen = activeEmojiMessageId === message.id || menuFor === message.id;
+                            const editing = editMessage?.id === message.id;
 
                             return (
-                              <div key={message.id} id={`msg-${message.id}`} className={`group/msg flex w-full flex-col ${i > 0 && message.reply_to ? "mt-2" : ""}`}>
+                              <div key={message.id} id={`msg-${message.id}`} data-menu-host className={`group/msg flex w-full scroll-mb-4 scroll-mt-4 flex-col ${i > 0 && message.reply_to ? "mt-2" : ""}`}>
                                 {message.reply_to && <ReplyMessage messageID={message.reply_to} mine={mine} replier={(sender?.full_name || sender?.username || "").split(" ")[0] || undefined} />}
 
                                 <div className={`relative flex items-center gap-1 ${mine ? "flex-row-reverse" : ""}`}>
@@ -500,7 +515,7 @@ useEffect(() => {
                                     onMouseDown={(e) => e.detail > 1 && e.preventDefault()}
                                     className={`relative max-w-[min(640px,80%)] cursor-default select-text px-4 py-2.5 text-[15px] leading-6 ${corners} ${
                                       mine ? "bg-primary text-white" : "bg-blackLight text-white"
-                                    } ${pending ? "opacity-70" : ""}`}
+                                    } ${editing ? "outline outline-2 outline-offset-2 outline-white/40" : ""}`}
                                     style={{ wordBreak: "break-word" }}
                                   >
                                     {heartBurst === String(message.id) && (
@@ -530,65 +545,34 @@ useEffect(() => {
                                       type="button"
                                       className="flex size-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-blackLight hover:text-white"
                                       onMouseDown={(e) => e.preventDefault()}
-                                      onClick={() => {
-                                        setReplyToMessage(message);
-                                        document.getElementById("chat-composer")?.focus();
-                                      }}
+                                      onClick={() => reply(message)}
                                       aria-label="Reply"
                                       title="Reply"
                                     >
                                       <Reply className="size-[18px]" strokeWidth={1.75} />
                                     </button>
-                                    <Dropdown placement={mine ? "bottom-end" : "bottom-start"} classNames={{ content: "min-w-[180px] rounded-xl border border-blackLighter bg-[#1C1C1C] p-1" }}>
-                                      <DropdownTrigger>
-                                        <button
-                                          type="button"
-                                          className="flex size-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-blackLight hover:text-white"
-                                          aria-label="More"
-                                          title="More"
-                                        >
-                                          <MoreHorizontal className="size-[18px]" strokeWidth={1.75} />
-                                        </button>
-                                      </DropdownTrigger>
-                                      <DropdownMenu
-                                        aria-label="Message actions"
-                                        disabledKeys={mine ? [] : ["edit", "delete"]}
-                                        itemClasses={{ base: "rounded-lg px-3 py-2 text-sm text-white data-[hover=true]:bg-blackLight data-[hover=true]:text-white" }}
-                                        onAction={(key) => {
-                                          if (key === "reply") setReplyToMessage(message);
-                                          if (key === "copy") navigator.clipboard?.writeText(message.content);
-                                          if (key === "edit") {
-                                            setActionMessage(message);
-                                            onOpen2();
-                                          }
-                                          if (key === "delete") {
+                                    <Menu
+                                      label="More"
+                                      width={180}
+                                      align={mine ? "end" : "start"}
+                                      triggerClassName="size-8 text-white/60"
+                                      onOpenChange={(o) => setMenuFor(o ? message.id : null)}
+                                      items={[
+                                        { label: "Reply", icon: Reply, onSelect: () => reply(message) },
+                                        { label: "Copy text", icon: Copy, onSelect: () => navigator.clipboard?.writeText(message.content) },
+                                        mine && { label: "Edit", icon: Pencil, onSelect: () => setEditMessage(message) },
+                                        mine && "separator",
+                                        mine && {
+                                          label: "Delete",
+                                          icon: Trash2,
+                                          danger: true,
+                                          onSelect: () => {
                                             setActionMessage(message);
                                             onOpen();
-                                          }
-                                        }}
-                                      >
-                                        <DropdownItem key="reply" startContent={<Reply className="size-4" strokeWidth={1.75} />}>
-                                          Reply
-                                        </DropdownItem>
-                                        <DropdownItem key="copy" startContent={<Copy className="size-4" strokeWidth={1.75} />}>
-                                          Copy text
-                                        </DropdownItem>
-                                        {mine ? (
-                                          <DropdownItem key="edit" startContent={<Pencil className="size-4" strokeWidth={1.75} />}>
-                                            Edit
-                                          </DropdownItem>
-                                        ) : null}
-                                        {mine ? (
-                                          <DropdownItem
-                                            key="delete"
-                                            className="text-[#FF8080] data-[hover=true]:!bg-danger/15 data-[hover=true]:!text-[#FF8080]"
-                                            startContent={<Trash2 className="size-4" strokeWidth={1.75} />}
-                                          >
-                                            Delete
-                                          </DropdownItem>
-                                        ) : null}
-                                      </DropdownMenu>
-                                    </Dropdown>
+                                          },
+                                        },
+                                      ]}
+                                    />
                                   </div>
                                 </div>
 
@@ -630,9 +614,7 @@ useEffect(() => {
         </button>
       )}
 
-      {/* Message Action Modals */}
-      <DeleteAlert isOpen={isOpen} onOpen={onOpen} onOpenChange={onOpenChange} />
-      <EditAlert isOpen={isOpen2} onOpen={onOpen2} onOpenChange={onOpenChange2} />
+      <DeleteAlert open={isOpen} onClose={onClose} />
     </div>
   );
 }

@@ -73,7 +73,7 @@ function smooth(pts: Pt[]) {
 }
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
-type Channel = { id: number; name: string; projectId: number; projectName: string };
+type Channel = { id: number; name: string; projectId: number; projectName: string; type: string; description?: string | null };
 
 export default function StickyBoard({ channel, notes: initial, members }: { channel: Channel; notes: Note[]; members: Member[] }) {
   const supabase = createClient();
@@ -456,7 +456,7 @@ export default function StickyBoard({ channel, notes: initial, members }: { chan
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <ChannelHeader icon={KIND_ICON.sticky} name={channel.name} note="Sticky notes">
+      <ChannelHeader icon={KIND_ICON.sticky} name={channel.name} note="Sticky notes" channel={channel} members={members}>
         <button type="button" onClick={() => (panel.toggle(true), setTab("Members"))} className="mr-1 hidden rounded-full lg:block" aria-label={`${members.length} members`} title="Members">
           <AvatarStack people={members.map((m) => ({ src: avatarUrl(m.avatar_url), alt: m.full_name || m.username }))} max={4} size="xs" />
         </button>

@@ -11,6 +11,9 @@ export function channelKind(type?: string | null): ChannelKind {
   return "other";
 }
 
+/** A channel's name the way it's saved: chat channels are lowercase with dashes, like #design-feedback. */
+export const cleanChannelName = (type: string | null | undefined, name: string) => (channelKind(type) === "chat" ? name.trim().toLowerCase().replace(/\s+/g, "-") : name.trim());
+
 // the type written to the database for each kind, and how it's described when you make one
 export const CHANNEL_KINDS: { kind: Exclude<ChannelKind, "other">; type: string; label: string; description: string }[] = [
   { kind: "chat", type: "chat", label: "Chat", description: "Talk in real time. Good for day-to-day questions." },

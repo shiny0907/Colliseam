@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ReactTimeago from "react-timeago";
 import { toast } from "sonner";
-import { ArrowBigUp, ArrowRight, Bookmark, EyeOff, Flag, Forward, Link2, MessageSquare, Pencil, Trash2 } from "lucide-react";
+import { ArrowBigUp, ArrowRight, Bookmark, EyeOff, Flag, Forward, Link2, MessageSquare, Pencil, Pin, Trash2 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { togglePostLike, togglePostBookmark } from "@/lib/api/posts/interactions";
 import { deletePost } from "@/lib/api/posts/post";
 import { useProfile, useUser } from "@/lib/store/zustand/user";
 import { Avatar, Tag, avatarUrl } from "@/ui/ds";
 import Dialog from "@/ui/ds/Dialog";
-import Menu from "@/ui/ds/Menu";
+import Menu, { type MenuItem } from "@/ui/ds/Menu";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
 import PhotoGrid from "@/ui/ds/PhotoGrid";
 import PostBody, { Markdown, toParts } from "@/ui/ds/PostBody";
@@ -80,7 +80,16 @@ export async function sharePost(id: string, title: string) {
   }
 }
 
-export default function PostCard({ post, className, full = false, onRemoved }: { post: PostCardData; className?: string; full?: boolean; onRemoved?: () => void }) {
+type Props = {
+  post: PostCardData;
+  className?: string;
+  full?: boolean;
+  onRemoved?: () => void;
+  pinned?: boolean; // shows "Pinned" on top
+  extra?: MenuItem[]; // more for the … menu, such as what a project's admins can do with it
+};
+
+export default function PostCard({ post, className, full = false, onRemoved, pinned = false, extra = [] }: Props) {
   const router = useRouter();
   const { user } = useUser();
   const { profile } = useProfile();
@@ -174,6 +183,8 @@ export default function PostCard({ post, className, full = false, onRemoved }: {
         { label: "Copy link", icon: Link2, onSelect: () => sharePost(post.id, post.title) },
         { label: "Edit post", icon: Pencil, href: `${href}?edit=1` },
         "separator" as const,
+        ...extra,
+        !!extra.length && ("separator" as const),
         { label: "Delete post", icon: Trash2, danger: true, onSelect: () => setConfirmDelete(true) },
       ]
     : [
@@ -181,6 +192,8 @@ export default function PostCard({ post, className, full = false, onRemoved }: {
         !full && { label: "Not interested", hint: "Show fewer posts like this", icon: EyeOff, onSelect: () => hide("hidden") },
         "separator" as const,
         { label: "Report post", icon: Flag, onSelect: () => setReporting(true) },
+        !!extra.length && ("separator" as const),
+        ...extra,
       ];
 
   if (gone) return null;
@@ -199,6 +212,11 @@ export default function PostCard({ post, className, full = false, onRemoved }: {
   return (
     <>
       <article onClick={openPost} className={twMerge("ds-card ds-card-pad flex flex-col gap-4", !full && "cursor-pointer transition-colors hover:border-[#3D3D3D]", className)}>
+        {pinned && (
+          <p className="-mb-1 flex items-center gap-1.5 text-xs font-semibold text-white/60">
+            <Pin size={14} strokeWidth={1.75} /> Pinned
+          </p>
+        )}
         {/* Author */}
         <header className="flex items-start gap-3">
           <UserHoverCard username={post.author.username} className="shrink-0">

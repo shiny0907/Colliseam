@@ -5,6 +5,7 @@
 // Dragging follows the pointer directly (a lifted copy of the card under the mouse), and the board
 // scrolls sideways when you hold a card near its edge. On touch screens, move a task from its Status.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 import { ArrowRight, CalendarDays, Flag, Maximize2, Pencil, Plus, Search, Trash2 } from "lucide-react";
@@ -45,6 +46,18 @@ export default function TaskBoard({ boardId, columns, tasks: initial, tags, memb
   const [newCol, setNewCol] = useState(false);
   const [renaming, setRenaming] = useState<number | null>(null);
   const [deletingCol, setDeletingCol] = useState<Column | null>(null);
+
+  // a link can open a task (?task=<id>, from a notification); it leaves the address once it's open
+  const linked = Number(useSearchParams().get("task"));
+  useEffect(() => {
+    if (!linked) return;
+    if (tasks.some((t) => t.id === linked)) setOpen(linked);
+    else toast.error("That task isn't on the board anymore");
+    const url = new URL(window.location.href);
+    url.searchParams.delete("task");
+    window.history.replaceState(null, "", url);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linked]);
 
   const M = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
   const T = useMemo(() => new Map(tags.map((t) => [t.id, t])), [tags]);

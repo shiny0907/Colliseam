@@ -32,13 +32,18 @@ export interface MessageState {
   messages: ChatMessage[]
   actionMessage: ChatMessage | undefined
   replyToMessage: ChatMessage | undefined
+  // The message being edited in the message box
+  editMessage: ChatMessage | undefined
   optimisticIds: string[]
   // State to track reaction operations
   reactionInProgress: boolean
   addMessage: (message: ChatMessage) => void
   setOptimisticIds: (id: string) => void
+  // The server has it (or it failed): no longer waiting
+  clearOptimisticId: (id: string) => void
   setActionMessage: (message: ChatMessage | undefined) => void
   setReplyToMessage: (message: ChatMessage | undefined) => void
+  setEditMessage: (message: ChatMessage | undefined) => void
   optimisticDeleteMessage: (messageId: string) => void
   optimisticEditMessage: (message: ChatMessage) => void
   updateMessageReactions: (messageId: string, reactions: any[]) => void
@@ -49,6 +54,7 @@ export const useMessage = create<MessageState>()((set) => ({
   messages: [],
   actionMessage: undefined,
   replyToMessage: undefined,
+  editMessage: undefined,
   optimisticIds: [],
   reactionInProgress: false,
 
@@ -58,6 +64,8 @@ export const useMessage = create<MessageState>()((set) => ({
     set((state) => ({
       optimisticIds: [...state.optimisticIds, id],
     })),
+
+  clearOptimisticId: (id) => set((state) => ({ optimisticIds: state.optimisticIds.filter((x) => x !== id) })),
 
   addMessage: (newMessage) =>
     set((state) => {
@@ -86,32 +94,25 @@ export const useMessage = create<MessageState>()((set) => ({
 
   setActionMessage: (message) => set({ actionMessage: message }),
 
-  setReplyToMessage: (message) => set({ replyToMessage: message }),
+  // Replying and editing share the message box, so starting one ends the other
+  setReplyToMessage: (message) => set(message ? { replyToMessage: message, editMessage: undefined } : { replyToMessage: undefined }),
+
+  setEditMessage: (message) => set(message ? { editMessage: message, replyToMessage: undefined } : { editMessage: undefined }),
 
   optimisticDeleteMessage: (messageId) =>
     set((state) => ({
       messages: state.messages.filter((message) => message.id !== messageId),
+      editMessage: state.editMessage?.id === messageId ? undefined : state.editMessage,
+      replyToMessage: state.replyToMessage?.id === messageId ? undefined : state.replyToMessage,
     })),
 
+  // Updates from the server carry only the row itself, so what came with the message (the sender, the quote) is kept
   optimisticEditMessage: (editedMessage) =>
-    set((state) => {
-      // Check if this update is for a reaction (preserve profiles)
-      const existingMessage = state.messages.find((msg) => msg.id === editedMessage.id)
-
-      if (existingMessage) {
-        // For reaction updates, ensure we don't lose the profiles data
-        if (existingMessage.content === editedMessage.content && !editedMessage.profiles && existingMessage.profiles) {
-          editedMessage = {
-            ...editedMessage,
-            profiles: existingMessage.profiles,
-          }
-        }
-      }
-
-      return {
-        messages: state.messages.map((message) => (message.id === editedMessage.id ? editedMessage : message)),
-      }
-    }),
+    set((state) => ({
+      messages: state.messages.map((message) =>
+        message.id === editedMessage.id ? { ...message, ...editedMessage, profiles: editedMessage.profiles ?? message.profiles } : message,
+      ),
+    })),
 
   updateMessageReactions: (messageId, reactions) =>
     set((state) => {

@@ -12,8 +12,8 @@ import { useUser } from "@/lib/store/zustand/user";
 import { openDirectChat } from "@/lib/openChat";
 import { Avatar, avatarUrl } from "@/ui/ds";
 import UserHoverCard from "@/ui/ds/UserHoverCard";
-import { assignment, can, customRoles, roleOf as projectRoleOf } from "@/lib/projectRoles";
-import { postToGeneral } from "@/lib/social";
+import { can, roleOf as projectRoleOf } from "@/lib/projectRoles";
+import { acceptRequest, declineRequest, requestedRole as roleOf, setRequestStatus } from "@/lib/joinRequests";
 
 type Person = { id: string; username: string; full_name?: string | null; avatar_url?: string | null; aboutme?: any; skills?: string[] | null };
 type Req = { id: number; user_id: string; status: string; created_at: string; updatedAt?: string; answers: string[]; person?: Person };
@@ -24,7 +24,6 @@ const TABS: [Tab, string][] = [
   ["declined", "Declined"],
 ];
 
-const roleOf = (r: Req) => r.answers.map((a) => /^Role: (.+)$/.exec(a)?.[1]).find(Boolean) || "";
 const replies = (r: Req) => r.answers.filter((a) => !/^(Role|Via): /.test(a));
 const viaInvite = (r: Req) => r.answers.includes("Via: invite link");
 // answers sent since questions could change carry their question ("Q: ...\nA: ..."); older ones go by position
@@ -75,73 +74,16 @@ export default function ProjectRequests() {
   const counts = useMemo(() => Object.fromEntries(TABS.map(([t]) => [t, (list || []).filter((r) => r.status === t).length])) as Record<Tab, number>, [list]);
   const shown = (list || []).filter((r) => r.status === tab);
 
-  const setStatus = async (r: Req, status: Tab) => {
-    const now = new Date().toISOString();
-    await createClient().from("project_questionaire_responses").update({ status, updatedAt: now } as any).eq("id", r.id);
-    setList((l) => (l || []).map((x) => (x.id === r.id ? { ...x, status, updatedAt: now } : x)));
-  };
-
-  const tell = (r: Req, content: string) =>
-    createClient()
-      .from("notifications")
-      .insert({
-        type: "project_update",
-        receiver_id: r.user_id,
-        creator_id: me,
-        title: project?.name,
-        content,
-        entity_id: String(project?.id),
-        entity_type: "project",
-        action_url: `/project/${project?.name}`,
-        is_read: false,
-        is_archived: false,
-        priority: "medium",
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      } as any);
-
-  const accept = async (r: Req) => {
-    if (!project) return;
+  const show = (r: Req) => (status: Tab) => setList((l) => (l || []).map((x) => (x.id === r.id ? { ...x, status, updatedAt: new Date().toISOString() } : x)));
+  const act = async (r: Req, how: typeof acceptRequest) => {
+    if (!project || !me) return;
     setBusy(r.id);
-    const supabase = createClient();
-    // the opening they applied for may give a team role
-    const role = roleOf(r);
-    const { data: pr } = await supabase.from("projects").select("looking_for, roles").eq("id", project.id).maybeSingle();
-    const opening = (((pr as any)?.looking_for as { role: string; team_role?: string }[]) || []).find((x) => x.role === role);
-    const team = opening?.team_role ? customRoles(pr).find((t) => t.id === opening.team_role) : undefined;
-    const give = team ? assignment(team.id) : { role: "member", custom_role: null };
-    const { data: there } = await supabase.from("project_members").select("id").eq("project_id", project.id).eq("user_id", r.user_id).maybeSingle();
-    if (!there)
-      await supabase.from("project_members").insert({ project_id: project.id, project_name: project.name, user_id: r.user_id, ...give, created_at: new Date().toISOString() } as any);
-    else if (team) await supabase.from("project_members").update({ custom_role: team.id } as any).eq("id", (there as any).id);
-    // the role they were taken on for has one spot fewer
-    if (role) {
-      const open = (((pr as any)?.looking_for as { role: string; count?: number }[]) || [])
-        .map((x) => (x.role === role ? { ...x, count: (x.count || 1) - 1 } : x))
-        .filter((x) => (x.count ?? 1) > 0);
-      await supabase.from("projects").update({ looking_for: open } as any).eq("id", project.id);
-    }
-    await setStatus(r, "accepted");
-    await tell(r, `You're in! You joined ${project.name}${roleOf(r) ? ` as ${roleOf(r)}` : ""}.`);
-    // say hello to the team in #general
-    if (me && !there) {
-      const who = r.person?.full_name || r.person?.username || "someone new";
-      await postToGeneral(project.id, me, `Everyone, say hi to ${who}${r.person?.username ? ` (@${r.person.username})` : ""}! They're joining${role ? ` as ${role}` : ""}${team ? ` with the ${team.name} role` : ""}. 👋`);
-    }
+    await how(project, r, me, show(r));
     setBusy(null);
-    toast.success(`${r.person?.full_name || r.person?.username || "They"} joined ${project.name}`);
   };
-
-  const decline = async (r: Req) => {
-    setBusy(r.id);
-    await setStatus(r, "declined");
-    setBusy(null);
-    toast(`Declined ${r.person?.full_name || r.person?.username || "the request"}`, {
-      action: { label: "Undo", onClick: () => setStatus(r, "pending") },
-      // they hear about it only once the undo window has passed
-      onAutoClose: () => tell(r, `${project?.name} isn't taking you on right now. Thanks for asking.`),
-    });
-  };
+  const accept = (r: Req) => act(r, acceptRequest);
+  const decline = (r: Req) => act(r, declineRequest);
+  const putBack = async (r: Req) => (await setRequestStatus(r, "pending")) && show(r)("pending");
 
   const message = async (r: Req) => {
     if (!me || !r.person) return;
@@ -186,7 +128,7 @@ export default function ProjectRequests() {
               [0, 1].map((i) => <div key={i} className="ds-card h-56 animate-pulse" />)
             ) : shown.length ? (
               shown.map((r) => (
-                <RequestCard key={r.id} r={r} questions={questions} busy={busy === r.id} onAccept={() => accept(r)} onDecline={() => decline(r)} onMessage={() => message(r)} onUndo={() => setStatus(r, "pending")} />
+                <RequestCard key={r.id} r={r} questions={questions} busy={busy === r.id} onAccept={() => accept(r)} onDecline={() => decline(r)} onMessage={() => message(r)} onUndo={() => putBack(r)} />
               ))
             ) : (
               <div className="ds-card flex flex-col items-center px-6 py-14 text-center">

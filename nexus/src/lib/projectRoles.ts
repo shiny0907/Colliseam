@@ -9,6 +9,7 @@ export const PERMS = [
   { key: "requests", label: "Review requests to join", hint: "Accept or decline people who ask to join" },
   { key: "members", label: "Manage members", hint: "Remove members and give them roles (not Admin)" },
   { key: "announcements", label: "Post announcements", hint: "Write in Announcements for the whole team" },
+  { key: "feed", label: "Manage the project feed", hint: "Pin posts and remove posts from the project feed" },
 ] as const;
 export type Perm = (typeof PERMS)[number]["key"];
 

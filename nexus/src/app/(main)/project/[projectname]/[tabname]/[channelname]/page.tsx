@@ -55,7 +55,7 @@ export default async function ChannelPage({ params, searchParams }: Props) {
     );
   }
   const members = await projectMembers(channel.project_id);
-  const frame = { kind, name: channel.channel_name, members, projectId: channel.project_id, projectName: channel.project_name };
+  const frame = { kind, name: channel.channel_name, channel: { id: channel.id, type: channel.channel_type, description: channel.description }, members, projectId: channel.project_id, projectName: channel.project_name };
 
   if (kind === "chat") {
     const chatId = await chatFor(channelId);

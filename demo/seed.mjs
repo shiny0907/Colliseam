@@ -334,7 +334,7 @@ const notifications = [
   note('reply', 'diego', 'New reply', 'diego.dev replied to your post', 1, { entity_id: 'post-1', entity_type: 'post' }),
   note('project_request', 'ethan', 'Project request', 'ethanpark asked to join StudySync', 1, { entity_id: '1', entity_type: 'project' }),
   note('task_assigned', 'diego', 'Task assigned', 'You were assigned "Weekly availability heat map"', 2, { entity_id: '2', entity_type: 'task' }),
-  note('mention', 'amara', 'Mentioned you', 'amaraux mentioned you in Design Discussion', 3),
+  note('mention', 'amara', 'Mentioned you', 'amaraux mentioned you in Design Discussion', 3, { action_url: `/project/StudySync/Design/Design%20Discussion/?type=Discussion&id=${btoa('6')}` }),
   note('follow', 'hana', 'New follower', 'hanasato started following you', 5),
   note('project_match', 'hana', 'Project alert', 'EcoTrack opened a role you watch: Data Visualization', 4, { entity_id: '6', entity_type: 'project', action_url: '/project/EcoTrack' }),
 ];
@@ -430,7 +430,9 @@ export const rpc = {
     m.attachments = { ...att, reactions: i >= 0 ? list.filter((_, j) => j !== i) : [...list, { user_id: a.user_id_input, emoji: a.emoji_input, created_at: new Date().toISOString() }] };
     return m.attachments.reactions;
   },
-  mark_messages_as_read: () => null, mark_notification_read: () => null, archive_notifications: () => null,
+  mark_messages_as_read: () => null,
+  mark_notification_read: (a, db) => (db.notifications.forEach(n => (a.notification_ids || []).includes(n.id) && Object.assign(n, { is_read: true, read_at: new Date().toISOString() })), null),
+  archive_notifications: (a, db) => (db.notifications.forEach(n => (a.notification_ids || []).includes(n.id) && Object.assign(n, { is_archived: true, archived_at: new Date().toISOString() })), null),
   toggle_follow: (a, db) => {
     const t = db.profiles.find(p => p.username === a.target_username);
     if (!t) return false;

@@ -7,7 +7,7 @@ import { AvatarStack, avatarUrl, EmptyState } from "@/ui/ds";
 import { KIND_ICON, PAGE_ICON } from "@/lib/channelIcons";
 import type { ChannelKind } from "@/lib/channelKinds";
 import type { Member } from "@/lib/workspace";
-import ChannelHeader from "./ChannelHeader";
+import ChannelHeader, { type EditableChannel } from "./ChannelHeader";
 import MemberList from "./MemberList";
 import SidePanel, { SidePanelButton, useSidePanel } from "./SidePanel";
 
@@ -20,6 +20,7 @@ export default function ChannelFrame({
   page,
   name,
   note,
+  channel,
   members,
   projectId,
   projectName,
@@ -32,6 +33,7 @@ export default function ChannelFrame({
   page?: keyof typeof PAGE_ICON; // a fixed workspace page (Dashboard, Calendar…) instead of a channel
   name: string;
   note?: string;
+  channel?: EditableChannel; // lets people who manage channels edit the name and description in the header
   members: Member[];
   projectId: number;
   projectName: string;
@@ -67,7 +69,7 @@ export default function ChannelFrame({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <ChannelHeader icon={page ? PAGE_ICON[page] : KIND_ICON[kind]} name={name} note={page ? note : (note ?? NOTE[kind])} back={back}>
+      <ChannelHeader icon={page ? PAGE_ICON[page] : KIND_ICON[kind]} name={name} note={page ? note : (note ?? NOTE[kind])} back={back} channel={channel} members={members}>
         {actions}
         <button type="button" onClick={() => (panel.toggle(true), setTab("Members"))} className="mr-1 hidden rounded-full lg:block" aria-label={`${members.length} members`} title="Members">
           <AvatarStack people={members.map((m) => ({ src: avatarUrl(m.avatar_url), alt: m.full_name || m.username }))} max={4} size="xs" />

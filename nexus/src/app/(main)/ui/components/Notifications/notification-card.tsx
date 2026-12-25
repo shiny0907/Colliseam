@@ -7,6 +7,7 @@ import {
   AtSign,
   Bell,
   CalendarClock,
+  Check,
   CheckCircle2,
   ClipboardList,
   Flag,
@@ -52,26 +53,30 @@ export function shortTime(date: string | Date) {
     .replace(/ years?/, "y");
 }
 
-export function NotificationCard({ notification, onRead, onArchive, onAction }: NotificationProps) {
+export function NotificationCard({ notification, href, request, busy, onOpen, onRead, onArchive, onAction }: NotificationProps) {
   const kind = KIND[notification.type as string] || { icon: Bell, tint: "bg-blackLighter" };
   const Icon = kind.icon;
   const unread = !notification.is_read;
 
   const actions =
     notification.type === "project_request"
-      ? [
-          { label: "Accept", action: "accept_request", cls: "ds-btn-primary" },
-          { label: "Decline", action: "decline_request", cls: "ds-btn-tertiary" },
-        ]
-      : notification.type === "project_invite"
-        ? [
-            { label: "Join", action: "accept_invite", cls: "ds-btn-primary" },
-            { label: "Decline", action: "decline_invite", cls: "ds-btn-tertiary" },
+      ? request !== "pending"
+        ? []
+        : [
+            { label: "Accept", action: "accept_request", cls: "ds-btn-primary" },
+            { label: "Decline", action: "decline_request", cls: "ds-btn-tertiary" },
           ]
+      : notification.type === "project_invite"
+        ? [{ label: "Decline", action: "decline_invite", cls: "ds-btn-tertiary" }]
         : [];
 
   const markRead = () => {
     if (unread) onRead?.(notification.id);
+  };
+  // opens what it's about and closes the panel
+  const open = () => {
+    markRead();
+    onOpen?.();
   };
 
   return (
@@ -114,10 +119,22 @@ export function NotificationCard({ notification, onRead, onArchive, onAction }: 
         </div>
         {notification.content && <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-white/60">{notification.content}</p>}
 
+        {(request === "accepted" || request === "declined") && (
+          <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-white/60">
+            {request === "accepted" ? <Check size={16} strokeWidth={1.75} /> : <X size={16} strokeWidth={1.75} />}
+            {request === "accepted" ? "Accepted" : "Declined"}
+          </p>
+        )}
+
         {actions.length > 0 && (
-          <div className="relative z-10 mt-3 flex gap-2">
+          <div className="relative z-10 mt-3 flex w-fit gap-2">
+            {notification.type === "project_invite" && href && (
+              <Link href={href} onClick={open} className="ds-btn ds-btn-primary ds-btn-sm">
+                View project
+              </Link>
+            )}
             {actions.map((a) => (
-              <button key={a.action} onClick={() => onAction?.(notification.id, a.action)} className={cn("ds-btn ds-btn-sm", a.cls)}>
+              <button key={a.action} disabled={busy} onClick={() => onAction?.(notification.id, a.action)} className={cn("ds-btn ds-btn-sm", a.cls)}>
                 {a.label}
               </button>
             ))}
@@ -125,9 +142,7 @@ export function NotificationCard({ notification, onRead, onArchive, onAction }: 
         )}
       </div>
 
-      {notification.action_url && (
-        <Link href={notification.action_url} className="absolute inset-0" onClick={markRead} aria-label={notification.title || "Open"} />
-      )}
+      {href && <Link href={href} className="absolute inset-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" onClick={open} aria-label={notification.content || notification.title || "Open"} />}
     </div>
   );
 }

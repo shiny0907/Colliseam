@@ -14,7 +14,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useUser } from "@/lib/store/zustand/user";
 import { useUnreadChannelMessages } from "@/hooks/useUnreadChannelMessages";
 import { createChannel } from "@/lib/api/channels";
-import { CHANNEL_KINDS, channelKind, type ChannelKind } from "@/lib/channelKinds";
+import { CHANNEL_KINDS, channelKind, cleanChannelName, type ChannelKind } from "@/lib/channelKinds";
 import Menu from "@/ui/ds/Menu";
 import Dialog from "@/ui/ds/Dialog";
 import Select from "@/ui/ds/Select";
@@ -190,7 +190,7 @@ export default function ProjectLeftPanelClient({ projectInfo, categoriesInfo, ch
 
   const renameChannel = async (name: string) => {
     const { c, cat } = renamingChannel!;
-    const clean = channelKind(c.channel_type) === "chat" ? name.toLowerCase().replace(/\s+/g, "-") : name;
+    const clean = cleanChannelName(c.channel_type, name);
     const { error } = await createClient().from("project_channels").update({ channel_name: clean } as any).eq("id", Number(c.id));
     if (error) throw error;
     toast.success("Channel renamed");

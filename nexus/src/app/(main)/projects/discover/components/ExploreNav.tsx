@@ -13,7 +13,8 @@ const TABS = [
 ];
 
 export default function ExploreNav() {
-  const pathname = usePathname() || "";
+  // addresses can end in a "/" (the live demo's do)
+  const pathname = (usePathname() || "").replace(/\/+$/, "");
   const active = (href: string) => (href === "/projects/discover" ? pathname === href : pathname.startsWith(href));
 
   return (

@@ -16,8 +16,8 @@ export type Member = {
 
 export async function channelInfo(id: number) {
   const supabase = await createClient();
-  const { data } = await supabase.from("project_channels").select("id, channel_name, channel_type, channel_id, channel_parent, project_id, project_name").eq("id", id).maybeSingle();
-  return data as { id: number; channel_name: string; channel_type: string; channel_id: string | null; channel_parent: number; project_id: number; project_name: string } | null;
+  const { data } = await supabase.from("project_channels").select("*").eq("id", id).maybeSingle();
+  return data as { id: number; channel_name: string; channel_type: string; channel_id: string | null; channel_parent: number; project_id: number; project_name: string; description?: string | null } | null;
 }
 
 export async function projectMembers(projectId: number): Promise<Member[]> {

@@ -17,7 +17,7 @@ export default async function StickyNotes({ channelID }: { channelID: number }) 
   const members = await projectMembers(channel.project_id);
   return (
     <StickyBoard
-      channel={{ id: channel.id, name: channel.channel_name, projectId: channel.project_id, projectName: channel.project_name }}
+      channel={{ id: channel.id, name: channel.channel_name, type: channel.channel_type, description: channel.description, projectId: channel.project_id, projectName: channel.project_name }}
       notes={(notes || []) as StickyNote[]}
       members={members}
     />

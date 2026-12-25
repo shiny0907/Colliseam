@@ -20,6 +20,9 @@ export function useUnreadNotifications() {
     // Initial fetch
     fetchUnreadCount();
 
+    // read or dismissed in the panel
+    window.addEventListener("colliseam:notifications", fetchUnreadCount);
+
     // Subscribe to changes
     const channel = supabase
       .channel("unread-notifications")
@@ -64,6 +67,7 @@ export function useUnreadNotifications() {
       .subscribe();
 
     return () => {
+      window.removeEventListener("colliseam:notifications", fetchUnreadCount);
       supabase.removeChannel(channel);
     };
   }, [user]);

@@ -8,6 +8,8 @@ import type { Notification } from "@/lib/types/notifications";
 import { NotificationCard } from "./notification-card";
 import { cn } from "@/lib/utils";
 import { BellOff, RefreshCw, X } from "lucide-react";
+import { acceptRequest, declineRequest, type RequestStatus } from "@/lib/joinRequests";
+import { notificationTargets, notificationsChanged, type NoteTargets } from "@/lib/notificationLinks";
 
 export default function Notifications({ onClose }: { onClose?: () => void }) {
   const supabase = createClient();
@@ -15,6 +17,19 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<"all" | "unread">("all");
+  // where each one goes, and the join request behind "asked to join"
+  const [targets, setTargets] = useState<NoteTargets>({ links: {}, requests: {} });
+  const [busy, setBusy] = useState<number | null>(null);
+  const ids = notifications.map((n) => n.id).join();
+  useEffect(() => {
+    if (!notifications.length) return;
+    let live = true;
+    notificationTargets(notifications).then((t) => live && setTargets(t));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids]);
 
   const fetchNotifications = async () => {
     setLoading(true);
@@ -55,6 +70,7 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
       setNotifications((prev) =>
         prev.map((notif) => (notif.id === notificationId ? { ...notif, is_read: true, read_at: new Date().toISOString() } : notif)),
       );
+      notificationsChanged();
     }
   };
 
@@ -65,17 +81,20 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
       console.error("Error archiving notification:", error);
     } else {
       setNotifications((prev) => prev.filter((notif) => notif.id !== notificationId));
+      notificationsChanged();
     }
   };
 
   const handleAction = async (notificationId: number, action: string) => {
-    // Handle the notification action
-    try {
-      // Add your action handling logic here
-      console.log(`Handling action ${action} for notification ${notificationId}`);
-    } catch (error) {
-      console.error("Error handling notification action:", error);
-    }
+    if (action === "decline_invite") return archiveNotification(notificationId);
+    const ask = targets.requests[notificationId];
+    if (!ask || !user || busy) return;
+    setBusy(notificationId);
+    const show = (status: RequestStatus) =>
+      setTargets((t) => ({ ...t, requests: { ...t.requests, [notificationId]: { ...ask, request: { ...ask.request, status } } } }));
+    await (action === "accept_request" ? acceptRequest : declineRequest)(ask.project, ask.request, user.id, show);
+    setBusy(null);
+    markAsRead(notificationId);
   };
 
   const subscribeToNotifications = (userId: string) => {
@@ -118,7 +137,9 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
     const ids = notifications.filter((n) => !n.is_read).map((n) => n.id);
     if (!ids.length) return;
     const { error } = await supabase.rpc("mark_notification_read", { notification_ids: ids });
-    if (!error) setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    if (error) return;
+    setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    notificationsChanged();
   };
 
   // Group into Today, This week and Earlier.
@@ -203,6 +224,10 @@ export default function Notifications({ onClose }: { onClose?: () => void }) {
                 <NotificationCard
                   key={notification.id}
                   notification={notification}
+                  href={targets.links[notification.id] || notification.action_url || undefined}
+                  request={targets.requests[notification.id]?.request.status as RequestStatus | undefined}
+                  busy={busy === notification.id}
+                  onOpen={onClose}
                   onRead={markAsRead}
                   onArchive={archiveNotification}
                   onAction={handleAction}
