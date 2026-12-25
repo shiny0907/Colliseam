@@ -66,35 +66,30 @@ const Answer = () => (
   </>
 );
 
-// The app's message bubbles (ListMessages): a few in a row from one person join up, nearly square where they meet
-const Said = ({ who, name, at, lines, mine }) => (
+// The app's message bubble (ListMessages)
+const Said = ({ who, name, at, mine, children }) => (
   <div className={`flex gap-3 ${mine ? "flex-row-reverse" : ""}`}>
     <Face who={who} size="mt-7 size-9" />
-    <div className={`flex min-w-0 flex-col gap-0.5 ${mine ? "items-end" : "items-start"}`}>
-      <p className={`mb-0.5 flex items-baseline gap-2 px-1 ${mine ? "flex-row-reverse" : ""}`}>
+    <div className={`flex min-w-0 flex-col ${mine ? "items-end" : "items-start"}`}>
+      <p className={`mb-1 flex items-baseline gap-2 px-1 ${mine ? "flex-row-reverse" : ""}`}>
         <span className="text-sm font-semibold text-white/85">{name}</span>
         <span className="text-xs text-white/45">{at}</span>
       </p>
-      {lines.map((line, i) => {
-        const above = i > 0;
-        const below = i < lines.length - 1;
-        const corners = mine
-          ? `${above ? "rounded-tr-[4px]" : ""} ${below ? "rounded-br-[4px]" : ""}`
-          : `${above ? "rounded-tl-[4px]" : ""} ${below ? "rounded-bl-[4px]" : ""}`;
-        return (
-          <p key={line} className={`rounded-[20px] px-4 py-2.5 text-[15px] leading-6 text-white ${mine ? "bg-primary" : "bg-blackLight"} ${corners}`}>
-            {line}
-          </p>
-        );
-      })}
+      <p className={`rounded-[20px] px-4 py-2.5 text-[15px] leading-6 text-white ${mine ? "bg-primary" : "bg-blackLight"}`}>{children}</p>
     </div>
   </div>
 );
 const Build = () => (
-  <div className="flex flex-col gap-4">
-    <Said who="maya" name="Maya Chen" at="1:24pm" lines={["Welcome to the team!", "Pick anything in To Do."]} />
-    <Said who="ethan" name="You" at="1:26pm" mine lines={["Thanks!", "I’ll take invite links."]} />
-    <Said who="maya" name="Maya Chen" at="1:27pm" lines={["Great, it’s yours."]} />
+  <div className="flex flex-col gap-5">
+    <Said who="maya" name="Maya Chen" at="1:24pm">
+      Welcome to the team! Pick anything in To Do.
+    </Said>
+    <Said who="ethan" name="You" at="1:26pm" mine>
+      Thanks! I’ll take invite links.
+    </Said>
+    <Said who="maya" name="Maya Chen" at="1:27pm">
+      Great, it’s yours.
+    </Said>
   </div>
 );
 
@@ -158,7 +153,7 @@ const Step = ({ title, text, Piece, place, i, reduce }) => {
       {/* the branch: from the line to the card */}
       <span
         aria-hidden="true"
-        className={`absolute right-full top-[--t] -mt-px h-0.5 w-9 bg-[#3A3A3A] lg:w-14 ${left ? "lg:left-full lg:right-auto" : ""}`}
+        className={`absolute right-full top-[--t] -mt-px h-0.5 w-9 bg-[#3A3A3A] lg:w-20 ${left ? "lg:left-full lg:right-auto" : ""}`}
       >
         <motion.span className={`block h-full origin-left bg-primary ${left ? "lg:origin-right" : ""}`} style={{ scaleX: reduce ? 1 : branch }} />
       </span>
@@ -166,15 +161,15 @@ const Step = ({ title, text, Piece, place, i, reduce }) => {
       <span
         ref={dot}
         aria-hidden="true"
-        className={`absolute -left-9 top-[--t] flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#3A3A3A] bg-[#151515] text-sm font-semibold text-white lg:size-11 lg:text-lg ${left ? "lg:left-[calc(100%_+_3.5rem)]" : "lg:-left-14"}`}
+        className={`absolute -left-9 top-[--t] flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#3A3A3A] bg-[#151515] text-sm font-semibold text-white lg:size-11 lg:text-lg ${left ? "lg:left-[calc(100%_+_5rem)]" : "lg:-left-20"}`}
       >
         <motion.span className="absolute -inset-0.5 rounded-full bg-primary" style={{ opacity: reduce ? 1 : lit }} />
         <span className="relative">{i + 1}</span>
       </span>
-      <div className="rounded-2xl border border-white/10 bg-[#151515] p-5 sm:p-6 lg:p-8">
+      <div className="rounded-2xl border border-white/10 bg-[#151515] p-5 sm:p-8 xl:p-10">
         <h3 className="lp-h3">{title}</h3>
         <p className="lp-body mt-2">{text}</p>
-        <div aria-hidden="true" className="mt-6 border-t border-white/10 pt-6">
+        <div aria-hidden="true" className="mt-6 border-t border-white/10 pt-6 lg:mt-8 lg:pt-8">
           <Piece />
         </div>
       </div>
@@ -188,19 +183,19 @@ const HowItGoes = () => {
   const { scrollYProgress } = useScroll({ target: line, offset: [`start ${FILL_TO}`, `end ${FILL_TO}`] });
   return (
     <section id="how" className="lp-section">
-      <div className="mb-10 flex flex-col gap-4 lg:mb-16 lg:flex-row lg:justify-between lg:gap-10">
+      <div className="mb-12 flex flex-col gap-4 lg:mb-24 lg:flex-row lg:justify-between lg:gap-10">
         <h2 className="lp-h2">From stranger to teammate</h2>
         <p className="lp-lead max-w-2xl lg:w-1/2 lg:max-w-none">Asking is the part most people put off. Here’s what happens after you do.</p>
       </div>
-      {/* --t: how far down a card its number and branch sit, level with the title. Wide: every card spans two rows and
+      {/* --t: how far down a card its number and branch sit, level with the title; --g: the space between cards. Wide: every card spans two rows and
           starts one row after the one before, so the two sides overlap. */}
-      <ol className="relative mx-auto grid max-w-[1240px] grid-cols-[2rem_minmax(0,1fr)] gap-x-5 gap-y-8 [--t:34px] sm:[--t:38px] lg:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)] lg:gap-x-0 lg:[--t:49px] 3xl:max-w-[1440px]">
+      <ol className="relative mx-auto grid max-w-[1320px] grid-cols-[2rem_minmax(0,1fr)] gap-x-5 gap-y-[--g] [--g:3rem] [--t:34px] sm:[--t:47px] lg:grid-cols-[minmax(0,1fr)_10rem_minmax(0,1fr)] lg:gap-x-0 lg:[--g:5rem] lg:[--t:49px] xl:[--t:57px] 3xl:max-w-[1520px]">
         {/* the line, from the first number to the last */}
         <li
           ref={line}
           role="presentation"
           aria-hidden="true"
-          className="col-start-1 row-start-1 row-end-4 mb-[calc(-2rem_-_var(--t))] mt-[--t] w-0.5 justify-self-center bg-[#3A3A3A] lg:col-start-2"
+          className="col-start-1 row-start-1 row-end-4 mb-[calc(-1_*_var(--g)_-_var(--t))] mt-[--t] w-0.5 justify-self-center bg-[#3A3A3A] lg:col-start-2"
         >
           <motion.div className="h-full origin-top bg-primary" style={{ scaleY: reduce ? 1 : scrollYProgress }} />
         </li>

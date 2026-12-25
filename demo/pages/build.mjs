@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -16,7 +17,6 @@ const work = path.join(root, '.pages-build');
 const BASE = '/Colliseam';
 const DEMO_EMAIL = 'demo@colliseam.demo'; // made up: any email and password signs in, nothing leaves the browser
 const DEMO_PASSWORD = 'demo1234';
-const DATA_VERSION = '2'; // raise it when the demo data changes, so visitors' saved copies start over
 const SB_EXPR = `(typeof window === "undefined" ? "http://localhost${BASE}/sb" : window.location.origin + "${BASE}/sb")`;
 
 // ---------- 1. a fresh copy of the app ----------
@@ -170,6 +170,9 @@ const ROUTES = walk(A).filter(f => /^page\.(tsx|jsx|ts|js|mdx)$/.test(path.basen
   .sort((a, b) => a.segs.filter(s => s.startsWith(':')).length - b.segs.filter(s => s.startsWith(':')).length || b.segs.length - a.segs.length);
 fs.writeFileSync(path.join(src, 'demo-pages', 'routes.ts'), `export const ROUTES: { segs: string[] }[] = ${JSON.stringify(ROUTES)};\n`);
 
+// Follows the demo data: when any of these files change, visitors' saved copies start over
+const DATA_VERSION = createHash('sha256').update(['seed.mjs', 'fake-data.mjs', 'schema.json'].map(f => fs.readFileSync(path.join(root, 'demo', f), 'utf8').replace(/\r\n/g, '\n')).join('\n')).digest('hex').slice(0, 10);
+
 // ---------- 5. the first visit: the service worker set up; signed in, the landing and sign-in pages go to Home ----------
 const BOOT = `(function(){var B=${JSON.stringify(BASE)};var k="sb-"+location.hostname.split(".")[0]+"-auth-token";var signed=document.cookie.indexOf(k+"=")>=0||document.cookie.indexOf(k+".0=")>=0;
 if(/[?&]reset-demo/.test(location.search)&&navigator.serviceWorker&&navigator.serviceWorker.controller){document.documentElement.classList.add("demo-boot");var ch=new MessageChannel();ch.port1.onmessage=function(){location.replace(B+"/home/")};navigator.serviceWorker.controller.postMessage("reset-demo",[ch.port2]);return;}
@@ -177,7 +180,8 @@ var p=location.pathname.slice(B.length).replace(/\\/$/,"")||"/";
 if(signed&&(p==="/"||p==="/login"||p==="/signup")){location.replace(B+"/home/");return;}
 if(!("serviceWorker" in navigator))return;
 var reg=navigator.serviceWorker.register(B+"/sw.js",{scope:B+"/"});
-if(navigator.serviceWorker.controller)return;
+// someone who was here before: when a newer demo takes over as the page opens, show it right away (not while they type)
+if(navigator.serviceWorker.controller){var went=false;navigator.serviceWorker.addEventListener("controllerchange",function(){var a=document.activeElement;if(went||performance.now()>12000||location.pathname===B+"/"||(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value))return;went=true;location.reload()});return;}
 var n=+(sessionStorage.getItem("demo-boot")||0);if(n>2)return;sessionStorage.setItem("demo-boot",String(n+1));
 document.documentElement.classList.add("demo-boot");
 reg.then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()}).catch(function(){document.documentElement.classList.remove("demo-boot")});
